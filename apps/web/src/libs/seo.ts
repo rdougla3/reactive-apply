@@ -24,8 +24,8 @@ export const serializeJsonLd = (data: Record<string, unknown>) =>
 
 /** The homepage's title and description in the active locale. The prerendered page and the route share them. */
 export const getHomepageMeta = () => ({
-	title: `${t`Email sync and automatic job tracking`} | ${appName}`,
-	description: t`Discover jobs, prepare applications, and track employer responses with Gmail or IMAP. An open-source fork of Reactive Resume.`,
+	title: `${t`Job discovery, 1-page resume fitting, and inbox tracking`} | ${appName}`,
+	description: t`Find ATS roles, fit modular 1-page resumes and 2-page cover letter packets, track referral link opens, and automate status updates via Gmail or IMAP.`,
 });
 
 /** The ATS checker's title and description in the active locale. The prerendered page and the route share them. */

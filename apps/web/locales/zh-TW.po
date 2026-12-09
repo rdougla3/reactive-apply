@@ -143,6 +143,10 @@ msgstr "技能中加入“{written}”"
 msgid "“How did you measure the onboarding redesign?”"
 msgstr "「您是如何衡量新手引導改版成效的？」"
 
+#: src/features/homepage/page.tsx
+msgid "“Thank you for applying to Cedar Labs” receipt detected via Gmail sync; promoted Draft → Applied."
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "(no header)"
 msgstr "（無標題）"
@@ -150,6 +154,10 @@ msgstr "（無標題）"
 #: src/features/career/knowledge/stories.tsx
 msgid "(optional)"
 msgstr "（選填）"
+
+#: src/features/homepage/page.tsx
+msgid "[Add as applied] [Dismiss]"
+msgstr ""
 
 #. placeholder {0}: applied.length
 #: src/features/resume/editor/proposals/proposals.ts
@@ -2033,6 +2041,10 @@ msgstr "≈ 每年 {yearly}（{months} × {monthly}）"
 msgid "0 hides it"
 msgstr "0 表示隱藏"
 
+#: src/features/homepage/page.tsx
+msgid "0 matching tags · Omitted to prevent 2-page overflow"
+msgstr ""
+
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "06/2017 – 2021"
@@ -2045,6 +2057,18 @@ msgstr "1 則留言，已處理"
 #: src/features/settings/account/security.tsx
 msgid "1 passkey · {first}"
 msgstr "1 個通行金鑰 · {first}"
+
+#: src/features/homepage/page.tsx
+msgid "1-Page Fit"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "1. Matched in Discovery Feed"
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "1. Set target roles & discovery preferences"
+msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
 msgid "10 to 11 reads best"
@@ -2076,9 +2100,29 @@ msgstr "2 個文件"
 msgid "2 hours before"
 msgstr "提前 2 小時"
 
+#: src/features/homepage/page.tsx
+msgid "2 pages · Forme WASM"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "2 verified human opens · 1 GitHub repository click (automated link scanners ignored)."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "2-Page Cover Letter + Resume PDF"
+msgstr ""
+
 #: src/features/resume/editor/write/summary-editor.tsx
 msgid "2–3 sentences reads best"
 msgstr "2-3 句話閱讀效果最佳"
+
+#: src/features/career/today.tsx
+msgid "2. Connect read-only Gmail, IMAP & Link Hub"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "2. Submission Packet Exported"
+msgstr ""
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -2107,14 +2151,38 @@ msgstr "提前 24 小時"
 msgid "3 supported · 1 partly · 1 missing"
 msgstr "3 項有證據 · 1 項部分 · 1 項缺少"
 
+#: src/features/homepage/page.tsx
+msgid "3-Stage In-Memory Email Triage (Zero Raw Bodies Stored)"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "3. Per-Application Link Hub"
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "3. Tailor a 2-page Cover Letter + 1-page Resume packet"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 #: src/features/settings/applicant-integrations.tsx
 msgid "30 days"
 msgstr "30天"
 
+#: src/features/career/today.tsx
+msgid "4. Add verified facts & STAR stories to Knowledge"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "4. Read-Only Inbox Sync"
+msgstr ""
+
 #: src/features/homepage/hero.tsx
 msgid "40% faster reviews"
 msgstr "審核速度提升 40%"
+
+#: src/features/career/today.tsx
+msgid "5. Practise interviews & compare offers with the coach"
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "7 days"
@@ -2136,6 +2204,10 @@ msgstr "A"
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
 msgstr "A 接受而 R 拒絕焦點編輯。 ↑ 和 ↓ 在編輯之間移動。"
+
+#: src/features/homepage/page.tsx
+msgid "A background daemon polls Greenhouse, Lever, Ashby, and Remotive every four hours (with an optional JobSpy worker for LinkedIn, Indeed, Glassdoor, and ZipRecruiter) and ranks postings with PostgreSQL full-text search against your target roles, salary floor, and excluded keywords."
+msgstr ""
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "A backup of this letter. Imports back into Reactive Apply as a letter."
@@ -2276,10 +2348,6 @@ msgstr "空檔本身不是問題。想的話可以加一行說明；許多出色
 msgid "A high bar for accessibility"
 msgstr "對無障礙設計要求很高"
 
-#: src/features/homepage/page.tsx
-msgid "A job search that keeps moving."
-msgstr ""
-
 #: src/features/settings/ai/api-keys.tsx
 msgid "A key acts as you, with the access you choose. Send it in the <0>x-api-key</0> header."
 msgstr "金鑰會以你的身分、依你選擇的權限運作。請在 <0>x-api-key</0> 標頭中傳送。"
@@ -2325,10 +2393,6 @@ msgstr "名稱可以幫助您區分通行金鑰，例如「工作筆電」。"
 msgid "A new fact is saved to Knowledge only after you agree"
 msgstr "新事實只有在你同意後才會儲存至知識庫"
 
-#: src/features/career/today.tsx
-msgid "A new interview or assessment request appears in Today."
-msgstr ""
-
 #: src/features/assistant/assistant-panel.tsx
 msgid "A new version of the whole letter, as edits to accept"
 msgstr "整封求職信的新版本，以待接受的編輯呈現"
@@ -2353,10 +2417,6 @@ msgstr "貼上的職位發布之後可以保存為職位申請。"
 #: src/features/career/schedule-sheet.tsx
 msgid "A paused schedule keeps its settings."
 msgstr "暫停的排程會保留其設定。"
-
-#: src/features/career/today.tsx
-msgid "A recognized receipt matches your draft and moves it to Applied."
-msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/applications/components/detail/next-step-card.tsx
@@ -2419,10 +2479,6 @@ msgstr "您後來刪除的故事"
 msgid "A strong match, with one question to resolve"
 msgstr "高度契合，還有一個問題待釐清"
 
-#: src/features/homepage/page.tsx
-msgid "A strong open-source foundation"
-msgstr ""
-
 #: src/features/assistant/assistant-panel.tsx
 msgid "A tailored copy, linked to the job"
 msgstr "已調整的副本，連結至該工作"
@@ -2442,10 +2498,6 @@ msgstr "依時間分配的計畫、您的開場白、要準備的故事和要提
 #: src/components/typography/combobox.tsx
 msgid "A to Z"
 msgstr "A 到 Z"
-
-#: src/features/homepage/page.tsx
-msgid "A tracker is useful when it reflects what happened. Reactive Apply looks for recruitment messages in your connected mailbox and turns recognized responses into updates you can review."
-msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "A video link, an office address or a phone number."
@@ -2594,6 +2646,10 @@ msgstr "啟用率從 31% 提升到…"
 #: src/features/settings/ai/web-access.tsx
 msgid "Active"
 msgstr "積極的"
+
+#: src/features/homepage/page.tsx
+msgid "Active (4)"
+msgstr ""
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "Activity"
@@ -3046,6 +3102,10 @@ msgstr "廣告"
 msgid "Advice for the person reading it. None of this affects the score."
 msgstr "給讀者的建議。這些都不會影響分數。"
 
+#: src/features/homepage/page.tsx
+msgid "AES-256-GCM Crypto & Web Push"
+msgstr ""
+
 #: src/libs/locale.ts
 msgid "Afrikaans"
 msgstr "南非荷蘭語"
@@ -3315,6 +3375,10 @@ msgstr "同時設定內文行高，目前為 {0}"
 msgid "Also shows the icons on skills, profiles and interests."
 msgstr "也顯示技能、個人資料和興趣的圖示。"
 
+#: src/features/homepage/page.tsx
+msgid "Also works on external job boards:"
+msgstr ""
+
 #: src/features/settings/preferences.tsx
 msgid "Always dark"
 msgstr "永遠深色"
@@ -3355,10 +3419,6 @@ msgstr "項目的第一列"
 #: src/features/career/offer-entry.tsx
 msgid "an hour"
 msgstr "每小時"
-
-#: src/features/career/today.tsx
-msgid "An unmatched receipt waits for you to confirm it."
-msgstr ""
 
 #. Hero headline, line 3 of 4: A free, open-source / resume builder / and / career manager.
 #: src/features/homepage/hero.tsx
@@ -3515,6 +3575,10 @@ msgstr "應徵 · {0} · {1} · 曾在{stage}"
 msgid "Application · {0} · was at {stage}"
 msgstr "應徵 · {0} · 曾在{stage}"
 
+#: src/features/homepage/page.tsx
+msgid "Application → Apply · Settings → Preferences → Hosted Link Hub"
+msgstr ""
+
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Application added"
 msgstr "應徵紀錄已新增"
@@ -3564,10 +3628,6 @@ msgstr "應徵進度"
 msgid "Application receipt"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Application receipts can move a matching draft to Applied."
-msgstr ""
-
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
 msgstr "應徵紀錄分頁"
@@ -3576,6 +3636,10 @@ msgstr "應徵紀錄分頁"
 #: src/features/career/workspace/messages.tsx
 msgid "Application updated"
 msgstr "應徵紀錄已更新"
+
+#: src/features/homepage/page.tsx
+msgid "Application workflow tutorial steps"
+msgstr ""
 
 #: src/features/career/workspace/shell.tsx
 msgid "Application workspace"
@@ -3593,6 +3657,14 @@ msgstr "應徵工作區"
 #: src/routes/dashboard/applications/index.tsx
 msgid "Applications"
 msgstr "應徵紀錄"
+
+#: src/features/homepage/page.tsx
+msgid "Applications · Application workspace → Fit, Prepare, Practise & Offers"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Applications Board · Default Filter: Under Consideration"
+msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Applications sent"
@@ -3947,6 +4019,7 @@ msgstr "在 Northwind Labs，大多數新團隊還沒完成設定就停滯了。
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/footer.tsx
+#: src/features/homepage/header.tsx
 #: src/features/homepage/marketing-layout.tsx
 #: src/features/homepage/sections.tsx
 msgid "ATS checker"
@@ -4026,6 +4099,18 @@ msgstr "具在此工作的許可"
 #: src/features/settings/profile.tsx
 msgid "Authorized to work in {name}"
 msgstr "具在{name}工作的許可"
+
+#: src/features/career/today.tsx
+msgid "Auto-promote drafts when employer receipts arrive, enable Browser Web Push alerts, and set up your /u/handle referral link page."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Auto-promoted"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Automate inbox updates"
+msgstr ""
 
 #: src/features/career/coach.tsx
 #: src/features/career/knowledge/facts.tsx
@@ -4200,6 +4285,14 @@ msgstr "底薪比它高 {gap}"
 #: src/features/career/offers.tsx
 msgid "Base is {gap} below it"
 msgstr "底薪比它低 {gap}"
+
+#: src/features/homepage/header.tsx
+msgid "Base platform"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Base platform included"
+msgstr ""
 
 #: src/features/career/offer-entry.tsx
 #: src/features/career/offers.tsx
@@ -4417,8 +4510,8 @@ msgstr "簡報自動更新已開啟 · {0}"
 msgid "Briefing refresh paused"
 msgstr "簡報自動更新已暫停"
 
-#: src/features/career/today.tsx
-msgid "Bring your experience"
+#: src/features/homepage/page.tsx
+msgid "Bring Your Own AI & Open Data"
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -4428,6 +4521,10 @@ msgstr "將此檔案匯入免費履歷並開啟檢查。"
 #: src/libs/seo.ts
 msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
 msgstr "瀏覽免費的履歷範本，比較一欄和兩欄版面，並下載範例 PDF 檔案。自訂您的履歷並匯出為 PDF 或 Microsoft Word。"
+
+#: src/features/homepage/page.tsx
+msgid "Browse resume templates"
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Browser push alerts"
@@ -4452,14 +4549,6 @@ msgstr "建立了六個產品團隊共用的設計系統。"
 #: src/features/homepage/prepare.tsx
 msgid "Built from the posting, Sam’s message and your two strongest stories."
 msgstr "根據職缺公告、Sam 的訊息和您最有力的兩個故事產生。"
-
-#: src/features/career/today.tsx
-msgid "Built on <0>Reactive Resume</0> by Amruth Pillai and its contributors. Reactive Apply adds email sync and job discovery to their resume and career tools."
-msgstr ""
-
-#: src/features/homepage/header.tsx
-msgid "Built on Reactive Resume"
-msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "built-in reader"
@@ -4670,6 +4759,10 @@ msgstr "職涯教練"
 msgid "Career coach (your key)"
 msgstr "職涯教練（您的金鑰）"
 
+#: src/features/homepage/page.tsx
+msgid "Career Knowledge Vault"
+msgstr ""
+
 #. Hero headline, line 4 of 4: A free, open-source / resume builder / and / career manager. Lines 2 and 4 are highlighted: keep each a complete phrase.
 #: src/features/homepage/hero.tsx
 msgid "career manager."
@@ -4678,6 +4771,10 @@ msgstr "職涯管理工具。"
 #: src/libs/locale.ts
 msgid "Catalan"
 msgstr "加泰隆尼亞語"
+
+#: src/features/homepage/page.tsx
+msgid "Cedar Labs · Staff Systems Engineer"
+msgstr ""
 
 #: src/libs/resume/section.tsx
 msgid "Certifications"
@@ -5022,6 +5119,7 @@ msgstr "繼續前請選擇目的地。先前的訊息可能會傳送給所選的
 msgid "Choose a document; review your question before sending"
 msgstr "選擇一份文件；傳送前請檢查您的問題"
 
+#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/documents/import/import-page.tsx
 msgid "Choose a file"
@@ -5124,8 +5222,8 @@ msgstr "選擇文件並準備表單回答"
 msgid "Choose model"
 msgstr "選擇模型"
 
-#: src/features/homepage/page.tsx
-msgid "Choose Tailor & draft to prepare your resume and cover letter in the application workspace. Review them, then apply with the employer."
+#: src/features/career/today.tsx
+msgid "Choose target roles, locations, remote preference, and minimum pay so Today → Matched jobs ranks ATS postings for you."
 msgstr ""
 
 #: src/features/applications/components/list-view.tsx
@@ -5164,6 +5262,10 @@ msgstr "城市"
 #: src/features/resume/editor/design/presets.ts
 msgid "Classic"
 msgstr "經典的"
+
+#: src/features/homepage/page.tsx
+msgid "Classifies receipts, rejections, pre-screens, coding challenges, and interview invites in memory using ATS rules + local CPU scoring without storing raw email bodies."
+msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Claude Desktop"
@@ -5238,6 +5340,14 @@ msgstr "點擊頁面上的任何區塊即可編輯。"
 msgid "Click anything on the page to style it. The rule you're in is outlined on the page."
 msgstr "點擊頁面上的任何內容以設定其樣式。您所遵循的規則已在頁面上概述。"
 
+#: src/features/homepage/page.tsx
+msgid "Click Tailor & draft on any posting to create a pre-filled Draft application with the full job description attached."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Click the Companion MV3 Extension on LinkedIn, Indeed, or Workday to clip the clean job description straight into a new Draft without copying navigation clutter."
+msgstr ""
+
 #: src/features/auth/pages/consent.tsx
 msgid "Client ID"
 msgstr "用戶端 ID"
@@ -5246,6 +5356,14 @@ msgstr "用戶端 ID"
 msgctxt "Template style tag"
 msgid "Client-facing"
 msgstr "面向客戶"
+
+#: src/features/homepage/page.tsx
+msgid "Clip external roles from LinkedIn, Indeed, Workday, Greenhouse, Lever, or Ashby using the Manifest V3 browser extension, paste an ATS URL to resolve its JSON API directly, or share a link from your phone."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Clips clean job descriptions from LinkedIn, Indeed, Workday, Greenhouse, Lever, and Ashby in a browser side panel, or resolves pasted ATS URLs and mobile shares."
+msgstr ""
 
 #. Command palette key hint: Escape closes the palette
 #: src/features/command-palette/content.tsx
@@ -5376,6 +5494,10 @@ msgstr "程式碼"
 msgid "Coding challenge"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Coding Challenge · Harbor AI"
+msgstr ""
+
 #: src/components/calm/category-strip.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -5411,6 +5533,10 @@ msgstr "欄數，1 到 6"
 #: src/features/ats-checker/checker.tsx
 msgid "Columns, tables and text boxes can scramble the reading order. Each problem is marked on your page."
 msgstr "欄位、表格和文字方塊可能打亂閱讀順序。每個問題都會在你的頁面上標示。"
+
+#: src/features/homepage/page.tsx
+msgid "Combined 2-Page PDF + Injected Link Hub Header"
+msgstr ""
 
 #: src/features/applications/components/calendar-view.tsx
 #: src/features/career/today.tsx
@@ -5637,25 +5763,20 @@ msgstr "連接另一個…"
 msgid "Connect Gmail"
 msgstr ""
 
-#: src/features/career/today.tsx
-msgid "Connect Gmail or IMAP in Preferences. Recognized receipts update matching applications; employer requests appear in Today."
-msgstr ""
-
 #: src/features/settings/applicant-integrations.tsx
 msgid "Connect IMAP"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Connect on your terms"
+msgid "Connect OpenAI, Anthropic, Gemini, Groq, Mistral, Ollama, or any compatible endpoint with explicit disclosure controls—or use every manual builder and sync tool without AI."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Connect read-only Gmail or IMAP so receipts, rejections, and interview invites update themselves"
 msgstr ""
 
 #: src/features/career/today.tsx
-#: src/features/homepage/page.tsx
-msgid "Connect your email"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Connect your email. Discover roles. Let application receipts and employer responses help keep your job search up to date."
+msgid "Connect your own AI key in Settings → AI when you want interactive coaching, role briefings, or Q&A practice."
 msgstr ""
 
 #: src/features/settings/account/security.tsx
@@ -5978,6 +6099,10 @@ msgstr "把匯出檔案中的文字複製出來通讀一遍；修正任何位置
 #: src/features/assistant/conversation.tsx
 msgid "Copy transcript"
 msgstr "複製成績單"
+
+#: src/features/homepage/page.tsx
+msgid "Core Experience — Distributed Queue Migration"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -7111,10 +7236,6 @@ msgstr "請先在文件中建立或匯入履歷。"
 msgid "Create resume"
 msgstr "建立履歷"
 
-#: src/features/homepage/page.tsx
-msgid "Create your account, connect your mailbox, and give your next application a place to land."
-msgstr ""
-
 #: src/features/documents/documents-page.tsx
 #: src/features/resume/share/format.ts
 #: src/routes/builder/$resumeId/-components/document-details.tsx
@@ -7626,6 +7747,10 @@ msgstr "設計類別"
 msgid "Design reset to defaults"
 msgstr "設計重設為預設值"
 
+#: src/features/homepage/page.tsx
+msgid "Design single-column and two-column resumes and cover letters with live PDF preview, custom typography, color palettes, PDF/DOCX import, and Word or JSON export."
+msgstr ""
+
 #: src/features/homepage/prepare.tsx
 msgid "Design system trade-offs"
 msgstr "設計系統中的取捨"
@@ -7710,6 +7835,10 @@ msgstr "發薪週期不同，不予比較"
 msgid "Digit {position} of {total}"
 msgstr "第 {position} 位數字，共 {total} 位"
 
+#: src/features/homepage/page.tsx
+msgid "Direct ATS & JobSpy Feed"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/prepare-review.tsx
 msgid "Discard"
@@ -7749,12 +7878,8 @@ msgstr "已中斷連結「{name}」。"
 msgid "Disconnecting your {providerName} account…"
 msgstr "正在取消連結您的 {providerName} 帳戶…"
 
-#: src/libs/seo.ts
-msgid "Discover jobs, prepare applications, and track employer responses with Gmail or IMAP. An open-source fork of Reactive Resume."
-msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Discover opportunities, prepare your applications, and let recognized employer emails help keep your tracker up to date. Start by connecting your mailbox."
+#: src/features/homepage/page.tsx
+msgid "Discover & clip roles"
 msgstr ""
 
 #: src/features/auth/layout.tsx
@@ -7762,7 +7887,7 @@ msgid "Discover roles, prepare your materials, and review employer responses in 
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Discover your next role"
+msgid "Discovery"
 msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
@@ -7782,6 +7907,10 @@ msgstr "關閉"
 msgid "Display name"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Displays active applications (Applied, Screening, Interview, Offer) by default while keeping unsubmitted drafts and closed roles behind one-click filter chips."
+msgstr ""
+
 #: src/features/resume/editor/chrome.tsx
 msgid "Document menu: {name}"
 msgstr "文件選單：{name}"
@@ -7799,6 +7928,10 @@ msgstr "文件類型"
 #: src/routes/dashboard/documents.tsx
 msgid "Documents"
 msgstr "文件"
+
+#: src/features/homepage/page.tsx
+msgid "Documents → Resume editor · Application → Apply"
+msgstr ""
 
 #: src/features/trash/trash-page.tsx
 msgid "Documents and applications stay here for 30 days, then are deleted for good."
@@ -8004,6 +8137,10 @@ msgstr "文件草稿"
 msgid "Draft · not kept yet"
 msgstr "草稿 · 尚未保留"
 
+#: src/features/homepage/page.tsx
+msgid "Draft → Applied"
+msgstr ""
+
 #: src/features/assistant/assistant-panel.tsx
 msgid "Draft a follow-up email"
 msgstr "起草後續電子郵件"
@@ -8015,6 +8152,10 @@ msgstr "草擬訊息"
 #: src/features/assistant/assistant-panel.tsx
 msgid "Draft a summary"
 msgstr "起草總結"
+
+#: src/features/homepage/page.tsx
+msgid "Draft a tailored cover letter using your own AI provider key (stored encrypted on your account or kept strictly in your browser), edit every paragraph freely, and export a submission-ready PDF."
+msgstr ""
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Draft from the posting"
@@ -8095,6 +8236,10 @@ msgstr "拖曳以調整大小。按兩下可重設。"
 #: src/features/documents/import/import-page.tsx
 msgid "Drop a file here"
 msgstr "將檔案拖放到這裡"
+
+#: src/features/career/today.tsx
+msgid "Drop a PDF, Word (.docx), or JSON file anywhere in this window (or start from scratch). Tag optional bullets with skill keywords so Reactive Apply can automatically fit a tailored 1-page resume for every application."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
@@ -8355,6 +8500,10 @@ msgstr "編輯連結"
 msgid "Edit this interview…"
 msgstr "編輯本次訪談..."
 
+#: src/features/homepage/page.tsx
+msgid "Editable cover letter body grounded in your verified Knowledge facts and role prompt…"
+msgstr ""
+
 #: src/features/documents/documents-page.tsx
 msgid "Edited"
 msgstr "已編輯"
@@ -8457,21 +8606,9 @@ msgstr "電子郵件地址將無法被識別"
 msgid "email and phone saved"
 msgstr "已儲存電子郵件和電話"
 
-#: src/features/homepage/page.tsx
-msgid "Email connection is optional. Disconnect in Settings whenever you want. You can still add and manage applications yourself."
-msgstr ""
-
 #: src/features/career/schedule-sheet.tsx
 msgid "Email copies are unavailable on this server. In-app notifications still appear in Today."
 msgstr "此伺服器無法寄送電子郵件副本。應用程式內通知仍會顯示在「今天」。"
-
-#: src/features/homepage/header.tsx
-msgid "Email integration"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Email is the missing connection"
-msgstr ""
 
 #. Label for login identifier input that accepts email or username
 #: src/features/auth/pages/login.tsx
@@ -8482,8 +8619,8 @@ msgstr "電子郵件或使用者名稱"
 msgid "email saved"
 msgstr "已儲存電子郵件"
 
-#: src/libs/seo.ts
-msgid "Email sync and automatic job tracking"
+#: src/features/homepage/page.tsx
+msgid "Email Sync"
 msgstr ""
 
 #: src/features/applications/components/detail/next-step-card.tsx
@@ -8525,6 +8662,14 @@ msgstr ""
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "End"
 msgstr "結尾"
+
+#: src/features/homepage/footer.tsx
+msgid "End-to-end job discovery, one-page resume fitting, combined cover letter packets, referral link tracking, and automated inbox pipeline updates."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Engagement"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -8737,6 +8882,10 @@ msgstr "每 {days} 天 {clock} · 下次 {next}"
 msgid "Every 3 days"
 msgstr "每 3 天"
 
+#: src/features/homepage/page.tsx
+msgid "Every core Reactive Resume capability stays intact"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Every day"
 msgstr "每天"
@@ -8812,7 +8961,7 @@ msgstr ""
 #: src/features/job-feed/recommended-feed.tsx
 #: src/features/settings/applicant-integrations.tsx
 msgid "Executive"
-msgstr ""
+msgstr "高階主管"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -8863,11 +9012,24 @@ msgstr "{0} 到期"
 msgid "explain one limit of the measurement clearly, without underselling the work."
 msgstr "清楚說明衡量方式的一項限制，同時不要低估這項工作。"
 
+#: src/features/homepage/page.tsx
+msgid "Explore templates"
+msgstr ""
+
+#: src/features/homepage/page.tsx
 #: src/features/settings/profile.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
 msgid "Export"
 msgstr "導出"
+
+#: src/features/homepage/page.tsx
+msgid "Export 2-page packet & Link Hub"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Export a combined 2-page PDF (Page 1 Cover Letter + Page 2 fitted 1-page Resume with matching typography and header styling) or download either document individually as a 1-page PDF."
+msgstr ""
 
 #: src/features/applications/components/export-applications-sheet.tsx
 msgid "Export applications"
@@ -8908,6 +9070,10 @@ msgstr "匯出已儲存的回答"
 #: src/features/ats-checker/messages.ts
 msgid "Export the resume as a text PDF rather than as an image or a scan."
 msgstr "將履歷匯出為文字型 PDF，而不是圖片或掃描檔。"
+
+#: src/features/homepage/page.tsx
+msgid "Export your complete account archive as JSON or delete your account and stored tokens permanently at any time."
+msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Exported PDF checked: {problems} more to look at."
@@ -9054,6 +9220,14 @@ msgstr ""
 msgid "Fictional Cedar Labs · Recruiting"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Fictional Cedar Labs · Remote (US) · Ashby ATS"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Fictional Pine Systems · Remote · USD 165,000–190,000 / year · greenhouse"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
 msgid "Field {0}"
@@ -9148,6 +9322,10 @@ msgctxt "Template style tag"
 msgid "Finance"
 msgstr "金融"
 
+#: src/libs/seo.ts
+msgid "Find ATS roles, fit modular 1-page resumes and 2-page cover letter packets, track referral link opens, and automate status updates via Gmail or IMAP."
+msgstr ""
+
 #: src/features/homepage/remember.tsx
 msgid "Find out why, and shorten setup without adding support work."
 msgstr "找出原因，並在不增加客服工作的前提下縮短設定流程。"
@@ -9156,6 +9334,10 @@ msgstr "找出原因，並在不增加客服工作的前提下縮短設定流程
 msgid "Find roles"
 msgstr "尋找職缺"
 
+#: src/features/homepage/page.tsx
+msgid "Find roles, tailor one-page application packets, and track replies automatically"
+msgstr ""
+
 #: src/features/career/workspace/fit-local.tsx
 msgid "Find them on the page"
 msgstr "在頁面上找出它們"
@@ -9163,10 +9345,6 @@ msgstr "在頁面上找出它們"
 #: src/features/assistant/assistant-panel.tsx
 msgid "Find weak bullets"
 msgstr "尋找弱清單條目"
-
-#: src/features/homepage/page.tsx
-msgid "Finding a role does not submit an application. Reading a message does not send a reply. Your application materials and decisions stay yours."
-msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Finding roles needs a working web search service. Set it up first, or save jobs manually in Applications."
@@ -9183,6 +9361,10 @@ msgstr "正在找出亮點"
 #: src/libs/locale.ts
 msgid "Finnish"
 msgstr "芬蘭語"
+
+#: src/features/homepage/page.tsx
+msgid "First five minutes after sign-in"
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "First run"
@@ -9201,6 +9383,10 @@ msgstr "顯示方式"
 msgctxt "Application workspace tab: how well a job fits your experience"
 msgid "Fit"
 msgstr "契合度"
+
+#: src/features/homepage/page.tsx
+msgid "Fit a 1-page resume"
+msgstr ""
 
 #: src/features/career/workspace/saved.tsx
 msgid "Fit checks, briefings, practice feedback, debriefs, answers, replies and offers land here as you save them."
@@ -9243,6 +9429,10 @@ msgstr "請在檔案中修正這些項目，或略過這些欄位"
 msgid "Fixing onboarding drop-off at Northwind Labs"
 msgstr "解決 Northwind Labs 的新手引導流失問題"
 
+#: src/features/homepage/page.tsx
+msgid "Flagged in Today → Mail to review with a direct link to the application."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "將表單平面化，使文字成為頁面的一部分。"
@@ -9250,6 +9440,10 @@ msgstr "將表單平面化，使文字成為頁面的一部分。"
 #: src/features/resume/editor/write/entries.tsx
 msgid "Fluency"
 msgstr "流利程度"
+
+#: src/features/homepage/page.tsx
+msgid "Focus & prep interviews"
+msgstr ""
 
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Focus mode"
@@ -9514,6 +9708,10 @@ msgstr "找到的職缺公告連結會由 Reactive Apply、所讀取的網站，
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "已在頁面上找到職位和公司。儲存前請核對詳細資料。"
 
+#: src/features/homepage/page.tsx
+msgid "Free and open-source · No credit card or AI key required to start"
+msgstr ""
+
 #: src/libs/seo.ts
 msgid "Free ATS resume checker"
 msgstr "免費 ATS 履歷檢查器"
@@ -9592,14 +9790,6 @@ msgstr "來自支持它的開發者"
 #: src/features/career/workspace/fit.tsx
 msgid "From Fit"
 msgstr "來自契合度檢查"
-
-#: src/features/career/today.tsx
-msgid "From receipt to next step"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "From setup to your next response"
-msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "from the assistant or API"
@@ -9688,6 +9878,10 @@ msgstr "全寬等級"
 #: src/features/career/workspace/practise.tsx
 msgid "General question"
 msgstr "一般問題"
+
+#: src/features/homepage/page.tsx
+msgid "Generate an editable cover letter, inject a tracked Link Hub URL, and export a unified PDF"
+msgstr ""
 
 #: src/features/settings/account/backup-codes.tsx
 msgid "Generate new codes"
@@ -9864,6 +10058,10 @@ msgstr ""
 #: src/features/homepage/remember.tsx
 msgid "Happy to walk you through it on our call."
 msgstr "很樂意在通話中詳細說明。"
+
+#: src/features/homepage/page.tsx
+msgid "Harbor AI · Principal Platform Engineer"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "Hard for software to read"
@@ -10117,6 +10315,10 @@ msgstr "水平線"
 msgid "Hosted Link Hub"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Hosted Link Hub & Open Signals"
+msgstr ""
+
 #: src/features/homepage/sections.tsx
 msgid "Hosting and development are paid for by people like you. Optional tip:"
 msgstr "託管和開發費用是由像您這樣的人支付的。可選提示："
@@ -10128,6 +10330,10 @@ msgstr "小時"
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "how a skill or language level is drawn"
 msgstr "技能或語言等級的呈現方式"
+
+#: src/features/homepage/page.tsx
+msgid "How an application moves from job posting to interview"
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "How did it go?"
@@ -10145,11 +10351,6 @@ msgstr "工作申請進度如何"
 #: src/features/career/offers.tsx
 msgid "How is the bonus decided, and how much of it was paid out last year?"
 msgstr "獎金如何決定？去年實際發放了多少？"
-
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
-msgid "How it works"
-msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "How it's used"
@@ -10387,6 +10588,14 @@ msgstr "導入履歷"
 msgid "Import a Word file instead"
 msgstr "改為匯入 Word 檔案"
 
+#: src/features/homepage/page.tsx
+msgid "Import an existing PDF, Word (.docx), or JSON resume to populate your master sections without retyping."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Import an existing PDF, Word, or JSON resume (or start blank), then tag optional bullets with skill keywords for automatic 1-page fitting."
+msgstr ""
+
 #: src/routes/dashboard/applications/index.tsx
 msgid "Import CSV…"
 msgstr "匯入 CSV…"
@@ -10429,12 +10638,8 @@ msgstr "匯入你現有的履歷，每個區段都會排好供你修改，或從
 msgid "Import the resume you have and every section is laid out for you to refine, or start from a blank page. Drop a PDF, Word or JSON file anywhere here."
 msgstr "匯入你現有的履歷，每個區段都會排好供你修改，或從空白頁面開始。將 PDF、Word 或 JSON 檔案拖放到這裡的任何位置。"
 
-#: src/features/career/today.tsx
-msgid "Import your resume"
-msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Import your resume and add facts about your work. Prepare a resume and cover letter for each role, then apply with the employer."
+#: src/features/homepage/page.tsx
+msgid "Import your current resume PDF or DOCX (and tag optional bullets with skill keywords if you want automatic 1-page fitting)."
 msgstr ""
 
 #: src/features/applications/components/detail/activity.tsx
@@ -10531,9 +10736,17 @@ msgstr "在 Word 中：檔案 › 另存新檔 › PDF。含真實文字的 PDF 
 msgid "In your resume"
 msgstr "在你的履歷中"
 
+#: src/features/homepage/page.tsx
+msgid "Included"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "增加行距，避免兩行文字被合併成一行。"
+
+#: src/features/homepage/page.tsx
+msgid "Incremental Gmail OAuth (gmail.readonly, gated separately from Sign in with Google) and TLS IMAP connectors scan new messages in memory every ten minutes without storing raw email bodies."
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Indent"
@@ -10563,9 +10776,21 @@ msgstr "行內"
 msgid "Insights"
 msgstr "深入分析"
 
+#: src/features/homepage/page.tsx
+msgid "Instead of duplicating and hand-trimming separate resume files for every employer, mark core entries as required and tag optional bullets, roles, and projects with skill keywords."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Intake"
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Integrations"
 msgstr "整合"
+
+#: src/features/homepage/page.tsx
+msgid "Interactive workflow tutorial"
+msgstr ""
 
 #: src/libs/resume/section.tsx
 msgid "Interests"
@@ -10578,7 +10803,7 @@ msgstr "介面語言"
 #: src/features/job-feed/recommended-feed.tsx
 #: src/features/settings/applicant-integrations.tsx
 msgid "Internship"
-msgstr ""
+msgstr "實習"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10608,6 +10833,10 @@ msgstr "面試 · {when} · {inDays}"
 msgid "Interview {time}"
 msgstr "面試 {time}"
 
+#: src/features/homepage/page.tsx
+msgid "Interview Briefings, Practice & Offers"
+msgstr ""
+
 #: src/features/applications/calendar.ts
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview deleted"
@@ -10621,10 +10850,6 @@ msgstr "面試已完成"
 #: src/features/homepage/prepare.tsx
 msgid "Interview in {duration}"
 msgstr "{duration} 後面試"
-
-#: src/features/homepage/page.tsx
-msgid "Interview invitations, screening requests, and coding assessments appear in Today."
-msgstr ""
 
 #: src/features/mail-sync/triage-banner.tsx
 msgid "Interview invite"
@@ -10663,6 +10888,10 @@ msgstr "面試準備 · 檢查清單、面試官、你的故事"
 msgid "Interview preparation"
 msgstr "面試準備"
 
+#: src/features/homepage/page.tsx
+msgid "Interview round scheduled · 2 Link Hub opens · Briefing ready"
+msgstr ""
+
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview saved"
 msgstr "已儲存面試"
@@ -10691,6 +10920,10 @@ msgstr "面試官"
 #: src/features/career/today.tsx
 msgid "Interviews, follow-ups and offer deadlines appear here once you save a job."
 msgstr "儲存工作後，面試、追蹤和錄取通知期限會顯示在這裡。"
+
+#: src/features/career/today.tsx
+msgid "Interviews, follow-ups, offer deadlines, and Link Hub open activity appear here once applications are under consideration."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Is equity part of the offer?"
@@ -10877,8 +11110,8 @@ msgstr "職缺描述"
 msgid "Job discovery filters"
 msgstr ""
 
-#: src/features/homepage/footer.tsx
-msgid "Job discovery, email sync, and application tracking. Together."
+#: src/libs/seo.ts
+msgid "Job discovery, 1-page resume fitting, and inbox tracking"
 msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
@@ -11061,6 +11294,10 @@ msgstr "保留我的備用碼"
 msgid "Keep on one page"
 msgstr "保留在一頁上"
 
+#: src/features/homepage/page.tsx
+msgid "Keep one master resume and automatically pack the best-matching excerpts onto a single page"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 msgid "Keep passkey"
 msgstr "保留通行金鑰"
@@ -11108,6 +11345,10 @@ msgstr "保留使用者名稱"
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
 msgid "Keep with it"
 msgstr "隨附內容"
+
+#: src/features/homepage/page.tsx
+msgid "Keep your board focused on active applications and prepare for every interview round"
+msgstr ""
 
 #. Title on the registration page for a guest, who is here to keep what they made
 #: src/features/auth/pages/register.tsx
@@ -11502,10 +11743,6 @@ msgstr "長度本身不是缺陷，也沒有放諸四海皆準的一頁規則。
 #: src/features/assistant/conversation.tsx
 msgid "Let the assistant search facts and stories you share with all applications, read-only"
 msgstr "讓助理以唯讀方式搜尋您與所有應徵分享的事實和故事"
-
-#: src/features/homepage/page.tsx
-msgid "Let the replies update you"
-msgstr ""
 
 #: src/features/settings/ai/mcp.tsx
 msgid "Lets an AI client work with your documents and applications. Sign in from the client, or use an API key."
@@ -12010,6 +12247,7 @@ msgid "locked"
 msgstr "已鎖定"
 
 #: src/features/documents/document-card.tsx
+#: src/features/homepage/page.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
 msgid "Locked"
@@ -12178,10 +12416,6 @@ msgstr "設為私密"
 #: src/features/documents/documents-page.tsx
 msgid "Make public"
 msgstr "設為公開"
-
-#: src/features/homepage/page.tsx
-msgid "Make the application yours"
-msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Make the opening stronger"
@@ -12356,6 +12590,14 @@ msgstr ""
 msgid "Matched on this device against <0>{0}</0>{1} · not scored"
 msgstr "已在此裝置上與 <0>{0}</0>{1} 比對 · 未評分"
 
+#: src/features/homepage/page.tsx
+msgid "Matched Receipt · Cedar Labs"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
+msgstr ""
+
 #. placeholder {0}: row.matches.join(", ")
 #: src/features/career/today.tsx
 msgid "matches {0}"
@@ -12372,6 +12614,14 @@ msgstr "與履歷表相符 ({summary})。"
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Matches: {0}"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Matches: Backend Engineer · Remote · Go · PostgreSQL"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Matching template typography, vector links, and 1-page Forme-fitted excerpts…"
 msgstr ""
 
 #: src/features/career/shared.tsx
@@ -12434,6 +12684,10 @@ msgstr "合併到上一個項目"
 msgid "Merged into the entry above"
 msgstr "已合併到上一個項目"
 
+#: src/features/homepage/page.tsx
+msgid "Merges your edited 1-page cover letter and fitted 1-page resume losslessly with pdf-lib, preserving vector text, embedded fonts, and clickable links."
+msgstr ""
+
 #: src/features/career/workspace/messages.tsx
 msgid "Message saved with this application"
 msgstr "已隨此應徵儲存的訊息"
@@ -12487,6 +12741,10 @@ msgstr "極簡"
 msgid "Minimum base salary"
 msgstr "最低底薪"
 
+#: src/features/homepage/page.tsx
+msgid "Mints an opaque /u/handle/token referral URL per application, injects it into your PDF headers, and counts human opens and clicks while filtering bots."
+msgstr ""
+
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "缺少證據只表示您的筆記中尚未呈現，並不代表您不具備。"
@@ -12494,6 +12752,10 @@ msgstr "缺少證據只表示您的筆記中尚未呈現，並不代表您不具
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
 msgstr "MIT 授權"
+
+#: src/features/homepage/page.tsx
+msgid "MIT licensed · AES-256-GCM encrypted credentials"
+msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
 #: src/features/homepage/prepare.tsx
@@ -12516,6 +12778,18 @@ msgstr "{label} 的模型"
 msgctxt "Template style tag"
 msgid "Modern"
 msgstr "現代"
+
+#: src/features/homepage/page.tsx
+msgid "Modular Excerpt 1-Page Budget Fitter"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Modular Excerpt Budget Fitter"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Monitor long-term funnel conversion, stage progression, and per-application Link Hub engagement signals in one place."
+msgstr ""
 
 #: src/features/homepage/sheet.tsx
 msgid "Mono"
@@ -12795,6 +13069,10 @@ msgstr "已取消移動 {item}。未移動任何內容。"
 msgctxt "Template style tag"
 msgid "Muted sidebar"
 msgstr "柔和側邊欄"
+
+#: src/features/homepage/page.tsx
+msgid "MV3 Extension, ATS URLs & Share Sheet"
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "My job was to find out why, without adding support work."
@@ -13143,6 +13421,7 @@ msgstr "下一輪"
 #: src/features/applications/components/detail/next-step-card.tsx
 #: src/features/applications/components/list-view.tsx
 #: src/features/career/workspace/overview.tsx
+#: src/features/homepage/page.tsx
 msgid "Next step"
 msgstr "下一步"
 
@@ -14424,6 +14703,10 @@ msgstr "開啟 AI 助理"
 msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "開啟一次嘗試，與這次比較並查看進步之處。"
 
+#: src/features/homepage/page.tsx
+msgid "Open any application workspace to run Reactive Resume's Fit analysis, generate interview briefings from your Knowledge facts and STAR stories, practise Q&A, log debrief notes, and compare offers side by side."
+msgstr ""
+
 #: src/features/career/offers.tsx
 #: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
@@ -14496,17 +14779,9 @@ msgstr "開啟履歷"
 msgid "Open sent version"
 msgstr "開啟已傳送的版本"
 
-#: src/features/homepage/page.tsx
-msgid "Open Settings → Preferences → Email Sync. Connect Gmail when available, or use an IMAP mailbox with an app password."
-msgstr ""
-
 #: src/features/resume/share/web-page-text.ts
 msgid "Open Share"
 msgstr "開啟「分享」"
-
-#: src/features/homepage/page.tsx
-msgid "Open source. Built on Reactive Resume. You stay in control."
-msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Open stories"
@@ -14552,6 +14827,14 @@ msgstr "開啟垃圾箱"
 msgid "Open web page"
 msgstr "開啟網頁"
 
+#: src/features/homepage/page.tsx
+msgid "Open workspace"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Open-source job application workstation · Built on Reactive Resume"
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "OpenAI, Anthropic, Gemini, Ollama and more"
 msgstr "OpenAI、Anthropic、Gemini、Ollama等"
@@ -14568,6 +14851,10 @@ msgstr "開啟於 {0}"
 #: src/features/homepage/remember.tsx
 msgid "Opening"
 msgstr "開場白"
+
+#: src/features/homepage/page.tsx
+msgid "Opening that referral link shows your curated portfolio links while recording employer opens and outbound clicks with bot, scanner, and self-view filtering (and zero visitor IP logging)."
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "Opening the file"
@@ -14602,11 +14889,11 @@ msgid "Optional · none selected"
 msgstr "選填 · 未選取"
 
 #: src/features/homepage/page.tsx
-msgid "Optional browser push alerts help you notice employer requests."
+msgid "Optional Excerpt — Legacy iOS Prototype (2021)"
 msgstr ""
 
-#: src/features/career/today.tsx
-msgid "Optional. You can explore jobs and manage applications without connecting email."
+#: src/features/homepage/page.tsx
+msgid "Optional Excerpt — PostgreSQL Query Planner Tuning"
 msgstr ""
 
 #: src/components/ui/combobox.tsx
@@ -14846,6 +15133,10 @@ msgstr "第 {pageNumber} 頁，共 {totalPages} 頁"
 msgid "Page 1"
 msgstr "第1頁"
 
+#: src/features/homepage/page.tsx
+msgid "PAGE 1 · COVER LETTER"
+msgstr ""
+
 #: src/routes/builder/letter/-components/letter-page.tsx
 msgid "Page 1 of {pages} · {formatLabel}"
 msgstr "第 1 頁，共 {pages} 頁 · {formatLabel}"
@@ -14854,9 +15145,21 @@ msgstr "第 1 頁，共 {pages} 頁 · {formatLabel}"
 msgid "Page 1 of {pages} · {formatLabel} · read-only"
 msgstr "第 1 頁，共 {pages} 頁 · {formatLabel} · 唯讀"
 
+#: src/features/homepage/page.tsx
+msgid "Page 1 tailored cover letter + Page 2 one-page resume (6 of 9 modular excerpts fitted cleanly)."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "PAGE 2 · 1-PAGE RESUME"
+msgstr ""
+
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/pages.tsx
 msgid "Page added"
 msgstr "已新增頁面"
+
+#: src/features/homepage/page.tsx
+msgid "Page budget: 1.0 / 1 page"
+msgstr ""
 
 #. placeholder {0}: fit.data.before
 #. placeholder {1}: fit.data.after
@@ -15202,6 +15505,14 @@ msgstr "相片設定"
 msgid "Pick a color from the screen"
 msgstr "從畫面上選取顏色"
 
+#: src/features/career/today.tsx
+msgid "Pick a posting from Matched jobs below, clip one with the browser extension, or paste an ATS URL to fit a one-page resume and cover letter."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Pick a role from Today → Matched jobs (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Pick a time after now."
 msgstr "請選擇晚於現在的時間。"
@@ -15302,6 +15613,10 @@ msgstr "波蘭語"
 msgctxt "Template style tag"
 msgid "Polished"
 msgstr "精緻"
+
+#: src/features/homepage/page.tsx
+msgid "Polls Greenhouse, Lever, Ashby, and Remotive JSON boards (plus optional JobSpy multi-board scraping) into a weighted PostgreSQL GIN full-text index."
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Port"
@@ -15535,6 +15850,7 @@ msgid "Preferences · what you are looking for"
 msgstr "偏好 · 你在尋找什麼"
 
 #: src/features/career/today.tsx
+#: src/features/homepage/page.tsx
 #: src/features/homepage/prepare.tsx
 msgid "Prepare"
 msgstr "準備"
@@ -15559,6 +15875,10 @@ msgstr "準備草稿"
 #: src/features/career/career-page.tsx
 msgid "Prepare for {day}'s interview at {0}"
 msgstr "準備{day}在 {0} 的面試"
+
+#: src/features/homepage/page.tsx
+msgid "Prepare for upcoming rounds with role-specific briefings, interactive Q&A practice, post-interview debrief transcripts, and structured multi-currency offer comparisons."
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Prepare me for the interview"
@@ -15666,6 +15986,10 @@ msgstr "上個月"
 msgid "Previous question"
 msgstr "上一個問題"
 
+#: src/features/homepage/page.tsx
+msgid "Previous step"
+msgstr ""
+
 #: src/features/templates/gallery.tsx
 msgid "Previous template"
 msgstr "上一個範本"
@@ -15698,6 +16022,10 @@ msgstr "在傳送之前，把表單列印或匯出為平面化的 PDF。"
 #: src/features/resume/share/share-panel.tsx
 msgid "Privacy"
 msgstr "隱私"
+
+#: src/features/homepage/page.tsx
+msgid "Privacy & Push"
+msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Privacy and downloads"
@@ -15786,6 +16114,10 @@ msgstr "進度條等級"
 msgid "Projects"
 msgstr "專案"
 
+#: src/features/homepage/page.tsx
+msgid "Promoted automatically to Under Consideration."
+msgstr ""
+
 #: src/features/homepage/hero.tsx
 msgid "Promoted to lead, 2021"
 msgstr "2021 年晉升領導"
@@ -15813,6 +16145,10 @@ msgstr "提出草稿。在你接受前，你的文字會保留。"
 #: src/features/resume/builder/password-dialog.tsx
 msgid "Protect your resume with a password"
 msgstr "用密碼保護您的履歷"
+
+#: src/features/homepage/page.tsx
+msgid "Protects mailbox credentials and push endpoints with HKDF-derived per-user AES-256-GCM keys and delivers VAPID Browser Web Push alerts on recruiter replies."
+msgstr ""
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
@@ -15894,6 +16230,10 @@ msgstr "從我的履歷擷取事實"
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Pull from my resume"
 msgstr "從我的履歷擷取"
+
+#: src/features/homepage/page.tsx
+msgid "Pull structured postings from employer ATS boards or clip any role in one click"
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Purple"
@@ -16045,25 +16385,45 @@ msgstr "Re: 高級產品設計師"
 msgid "Reactive Apply {__APP_VERSION__} · MIT"
 msgstr "Reactive Apply {__APP_VERSION__} · MIT"
 
+#: src/features/homepage/page.tsx
+msgid "Reactive Apply combines Reactive Resume’s document builder and career workspace with automated ATS job discovery, Forme WebAssembly one-page resume fitting, combined two-page Cover Letter + Resume PDFs, per-application referral link tracking, and read-only Gmail or IMAP pipeline updates."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Reactive Apply enhancements"
+msgstr ""
+
+#: src/features/homepage/header.tsx
+msgid "Reactive Apply features"
+msgstr ""
+
 #: src/features/homepage/footer.tsx
 msgid "Reactive Apply is an independent fork of <0>Reactive Resume</0>, created by <1>Amruth Pillai</1> and developed with its open-source contributors."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Reactive Apply is built directly on Reactive Resume v6, preserving its full resume studio, template library, career knowledge vault, interview coaching tools, and native mobile support."
 msgstr ""
 
 #: src/features/settings/preferences.tsx
 msgid "Reactive Apply is translated by volunteers."
 msgstr "Reactive Apply 由志工翻譯。"
 
+#: src/features/career/today.tsx
+msgid "Reactive Apply quick-start workflow"
+msgstr ""
+
 #: src/features/homepage/footer.tsx
 msgid "Reactive Apply source"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Reactive Resume handles document design and interview preparation; Reactive Apply closes the operational gaps around finding postings, fitting strict page budgets, bundling cover letters, and keeping your tracker accurate without manual data entry."
 msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Reactive Resume is open source under the MIT License. Amruth Pillai and a community of contributors keep it running, and donations pay for hosting and development. There’s no paid tier."
 msgstr "Reactive Resume 以 MIT 授權開源。Amruth Pillai 和貢獻者社群維持它的運作，捐款用於支付託管和開發費用。沒有付費方案。"
-
-#: src/features/homepage/page.tsx
-msgid "Reactive Resume provides the editor, templates, and career tools. Reactive Apply connects that foundation to your inbox and job discovery."
-msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -16191,6 +16551,10 @@ msgstr "讀取你的整個帳號，包括匯出內容和教練對話"
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Read your whole account, including exports and coaching conversations."
 msgstr "讀取您的整個帳戶，包括匯出檔和教練對話。"
+
+#: src/features/homepage/page.tsx
+msgid "Read-Only Gmail & IMAP Automation"
+msgstr ""
 
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Read, change and delete documents and applications (legacy connection)."
@@ -16331,10 +16695,6 @@ msgstr "收件人、日期和問候語已填好。內文由你撰寫。"
 msgid "Recognized receipt matched to your draft"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Recognized receipts update matching drafts. Interview invites and assessments surface in Today. Confirm unmatched receipts before adding them."
-msgstr ""
-
 #: src/features/settings/ai/provider-model.tsx
 msgid "Recommended"
 msgstr "推薦"
@@ -16350,6 +16710,10 @@ msgstr "重新錄音"
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Record application"
 msgstr "記錄工作申請"
+
+#: src/features/career/today.tsx
+msgid "Record quantified accomplishments once so cover letter drafts, Fit checks, and interview briefings stay grounded in real work."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Record your answer"
@@ -16530,6 +16894,10 @@ msgstr "已拒絕"
 msgid "Rejected"
 msgstr "被拒絕"
 
+#: src/features/homepage/page.tsx
+msgid "Rejection emails update application status automatically, while pre-screens, coding challenges, and interview invites surface at the top of Today and trigger optional Browser Web Push notifications."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Relationship"
 msgstr "關係"
@@ -16630,6 +16998,7 @@ msgid "remote only"
 msgstr "僅限遠端"
 
 #: src/features/career/offers.tsx
+#: src/features/homepage/page.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Remote only"
 msgstr "僅限遠端"
@@ -16975,6 +17344,10 @@ msgstr "期望薪資"
 #: src/features/resume/share/share-panel.tsx
 msgid "Require a password"
 msgstr "需要密碼"
+
+#: src/features/homepage/page.tsx
+msgid "Required item · Always included"
+msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/workspace/fit.tsx
@@ -17362,10 +17735,6 @@ msgstr "再次檢視"
 msgid "Review and use"
 msgstr "審閱並使用"
 
-#: src/features/homepage/page.tsx
-msgid "Review before you act"
-msgstr ""
-
 #: src/features/career/workspace/answer-library.tsx
 msgid "Review before you reuse it"
 msgstr "重複使用前請先檢視"
@@ -17583,6 +17952,10 @@ msgstr "線條標題"
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "Run again"
 msgstr "重新執行"
+
+#: src/features/homepage/page.tsx
+msgid "Run free browser ATS checker"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Run research with customers"
@@ -17867,14 +18240,6 @@ msgstr "儲存措辭"
 msgid "Save your backup codes"
 msgstr "儲存您的備份代碼"
 
-#: src/features/homepage/page.tsx
-msgid "Save your target roles, locations, and preferences. Matched jobs arrive in Today, ready for you to review."
-msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Save your target roles, locations, and preferences. Review matched jobs below and choose Tailor & draft to start an application."
-msgstr ""
-
 #: src/features/resume/share/format.ts
 msgid "saved"
 msgstr "已儲存"
@@ -17980,6 +18345,10 @@ msgstr "已儲存的副本"
 #: src/features/assistant/save-posting.tsx
 msgid "Saved description"
 msgstr "已儲存的描述"
+
+#: src/features/homepage/page.tsx
+msgid "Saved drafts (2)"
+msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Saved experience preferences"
@@ -18136,11 +18505,19 @@ msgstr "排程"
 msgid "School"
 msgstr "學校"
 
+#: src/features/homepage/page.tsx
+msgid "Scores skill-tagged bullets and projects against the job description and packs optional items greedily via Forme WASM so your resume never spills onto page two."
+msgstr ""
+
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
 #: src/features/applications/stages.ts
 msgid "Screening"
 msgstr "初步篩選"
+
+#: src/features/homepage/page.tsx
+msgid "Screening · Technical assessment due Friday"
+msgstr ""
 
 #: src/features/applications/components/calendar-view.tsx
 msgid "Screening {time}"
@@ -18440,6 +18817,10 @@ msgstr "選取所有可見的應徵"
 msgid "Select an AI provider"
 msgstr "選擇人工智慧提供者"
 
+#: src/features/homepage/page.tsx
+msgid "Select each stage below to see how Reactive Apply connects job intake, document fitting, referral link tracking, and inbox automation—and exactly where each tool lives once you sign in."
+msgstr ""
+
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Select new facts"
 msgstr "選擇新事實"
@@ -18562,15 +18943,20 @@ msgstr "將職缺公告、連結的履歷和已開啟的知識庫傳送給 {0}�
 msgid "Sends this story and the facts switched on to your AI connection. Without one, nothing is sent."
 msgstr "將此故事和已開啟的事實傳送到您的 AI 連線。沒有連線時不會傳送任何內容。"
 
+#: src/features/homepage/page.tsx
 #: src/features/job-feed/recommended-feed.tsx
 #: src/features/settings/applicant-integrations.tsx
 msgid "Senior"
-msgstr ""
+msgstr "資深"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Senior"
 msgstr "資深"
+
+#: src/features/homepage/page.tsx
+msgid "Senior Backend Engineer"
+msgstr ""
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -18675,15 +19061,15 @@ msgstr "設定密碼以啟用兩步驟驗證。"
 msgid "Set by you"
 msgstr "由你設定"
 
-#: src/features/career/today.tsx
-msgid "Set job preferences"
-msgstr ""
-
 #. Primary action button to add a password to an account without one
 #: src/dialogs/auth/set-password.tsx
 #: src/features/resume/builder/password-dialog.tsx
 msgid "Set password"
 msgstr "設定密碼"
+
+#: src/features/homepage/page.tsx
+msgid "Set target roles and salary/remote requirements in Career → Preferences, and optionally enable Gmail, IMAP, or Hosted Link Hub in Settings → Preferences."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Set the document language when exporting."
@@ -18700,10 +19086,6 @@ msgstr "設定"
 #: src/features/assistant/provider-setup.tsx
 msgid "Set up AI"
 msgstr "設定 AI"
-
-#: src/features/career/today.tsx
-msgid "Set up email sync"
-msgstr ""
 
 #: src/features/settings/account/security.tsx
 msgid "Set up two-step verification"
@@ -18754,6 +19136,10 @@ msgstr "正在設定您的密碼…"
 #: src/routes/dashboard/settings/route.tsx
 msgid "Settings"
 msgstr "設定"
+
+#: src/features/homepage/page.tsx
+msgid "Settings → Preferences → Mail sync · Today → Mail to review"
+msgstr ""
 
 #: src/routes/dashboard/settings/route.tsx
 msgid "Settings sections"
@@ -18970,10 +19356,6 @@ msgstr "顯示較少"
 #: src/features/resume/editor/write/fields.tsx
 msgid "Show link in title"
 msgstr "在標題中顯示連結"
-
-#: src/features/homepage/page.tsx
-msgid "Show me how"
-msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 #: src/features/resume/editor/check/writing-tab.tsx
@@ -19265,6 +19647,10 @@ msgstr "尺寸"
 msgid "Skill"
 msgstr "技能"
 
+#: src/features/homepage/page.tsx
+msgid "Skill tags matched: postgresql, indexing, latency (+94 fit)"
+msgstr ""
+
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -19279,11 +19665,8 @@ msgstr "略過"
 msgid "Skip and upload"
 msgstr "跳過並上傳"
 
-#: src/features/homepage/page.tsx
-msgid "Skip to content"
-msgstr "跳至內容"
-
 #: src/features/homepage/marketing-layout.tsx
+#: src/features/homepage/page.tsx
 #: src/routes/_home/route.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "Skip to main content"
@@ -19462,10 +19845,6 @@ msgstr "把月份拼寫出來，例如「2022 年 3 月」。"
 msgid "Spelling, length and what's missing"
 msgstr "拼字、長度和缺少的內容"
 
-#: src/features/homepage/page.tsx
-msgid "Spend less time updating.<0/>More time moving forward."
-msgstr ""
-
 #: src/features/career/workspace/practise.tsx
 #: src/features/career/workspace/saved.tsx
 msgid "spoken"
@@ -19505,6 +19884,10 @@ msgstr "堆疊標題"
 #: src/features/job-feed/recommended-feed.tsx
 #: src/features/settings/applicant-integrations.tsx
 msgid "Staff"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Staff Systems Engineer"
 msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
@@ -19604,6 +19987,7 @@ msgstr "開始回顧"
 msgid "Start a resume or a cover letter: blank, from a copy, or from a file."
 msgstr "建立履歷或求職信：空白、從副本或從檔案。"
 
+#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/documents/import/import-page.tsx
 msgid "Start blank"
@@ -19675,10 +20059,6 @@ msgstr "開始打字。要起草一份，請先連結簡歷或工作申請。"
 msgid "Start with the sections most resumes have."
 msgstr "從大多數履歷都有的部分開始。"
 
-#: src/features/homepage/page.tsx
-msgid "Start with your mailbox. Reactive Apply connects the jobs you find, the applications you prepare, and the replies that come back."
-msgstr ""
-
 #: src/features/homepage/ui.tsx
 msgid "Start your job search"
 msgstr ""
@@ -19736,6 +20116,10 @@ msgstr "步驟 {0}/3"
 #: src/features/career/workspace/apply.tsx
 msgid "Step {0} of 6"
 msgstr "步驟 {0}/6"
+
+#: src/features/career/today.tsx
+msgid "Step 0: Import or build your master resume"
+msgstr ""
 
 #: src/features/resume/builder/draft.ts
 msgid "Still saving your latest changes. They're kept on this device if you leave now."
@@ -19795,6 +20179,10 @@ msgstr "停了。沒有提出任何修改建議。"
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Store these backup codes somewhere safe. Each one signs you in once if you lose your device, and they won't be shown again."
 msgstr "請將這些備用碼存放在安全的地方。如果你遺失裝置，每組代碼可讓你登入一次，且之後不會再顯示。"
+
+#: src/features/homepage/page.tsx
+msgid "Store verified career facts, quantified accomplishments, STAR interview stories, and reusable application answers once so tailoring never invents unsupported claims."
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Stored encrypted and used only for your requests. The service may charge."
@@ -19860,6 +20248,10 @@ msgctxt "Template style tag"
 msgid "Structured"
 msgstr "結構化"
 
+#: src/features/homepage/page.tsx
+msgid "Structured Editor & Print Templates"
+msgstr ""
+
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Stylesheet editor"
 msgstr "樣式表編輯器"
@@ -19880,6 +20272,10 @@ msgstr "請自行在 {0} 的應徵頁面提交"
 #: src/features/career/workspace/apply.tsx
 msgid "Submit through the employer's application page yourself."
 msgstr "請自行透過雇主的應徵頁面送出。"
+
+#: src/features/homepage/page.tsx
+msgid "Submitted a quick application on an external board without creating a draft first? Unmatched receipts appear in Today → Mail to review so you can add or dismiss them in one click."
+msgstr ""
 
 #. placeholder {0}: application.coverLetterName ?? "PDF"
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -19983,6 +20379,10 @@ msgstr "交換開始日期和結束日期。 」"
 msgid "Swedish"
 msgstr "瑞典語"
 
+#: src/features/homepage/page.tsx
+msgid "Switch any resume to Whole-resume header-only mode whenever you want all entries kept intact while still tailoring your headline and header links for the target role."
+msgstr ""
+
 #: src/features/homepage/remember.tsx
 msgid "Switch it off"
 msgstr "關閉它"
@@ -19999,16 +20399,8 @@ msgstr "切換到一列"
 msgid "Switched to one column"
 msgstr "切換到一欄"
 
-#: src/features/career/today.tsx
-msgid "Sync is periodic. Check your mailbox for urgent requests and review detected updates."
-msgstr ""
-
 #: src/features/settings/applicant-integrations.tsx
 msgid "Sync needs attention. Check mailbox credentials or reconnect."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Sync runs periodically while the background service is available. Classification can miss a message or need correction. Check your mailbox for urgent requests."
 msgstr ""
 
 #: src/features/resume/builder/draft.ts
@@ -20077,6 +20469,7 @@ msgstr "標籤..."
 msgid "Tailor"
 msgstr "適應職位描述"
 
+#: src/features/homepage/page.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
 msgstr ""
@@ -20190,10 +20583,6 @@ msgstr "請談談一項由您主導的產品改善。您的貢獻是什麼？您
 msgid "Tell me about a time you disagreed with a colleague. How did you resolve it?"
 msgstr "請談談您與同事意見不合的一次經驗。您是如何解決的？"
 
-#: src/features/career/today.tsx
-msgid "Tell us what you're looking for"
-msgstr ""
-
 #: src/libs/locale.ts
 msgid "Telugu"
 msgstr "泰盧固語"
@@ -20225,6 +20614,7 @@ msgstr "模板、類型和顏色遵循簡歷，因此兩者始終匹配。"
 
 #: src/features/homepage/design.tsx
 #: src/features/homepage/footer.tsx
+#: src/features/homepage/header.tsx
 #: src/features/homepage/marketing-layout.tsx
 msgid "Templates"
 msgstr "範本"
@@ -20249,6 +20639,10 @@ msgstr "貼上的職缺公告強調的詞彙，在你檔案的文字中尋找。
 #: src/features/settings/ai/web-access.tsx
 msgid "Test"
 msgstr "測試"
+
+#: src/features/homepage/page.tsx
+msgid "Test a PDF in ATS checker"
+msgstr ""
 
 #: src/features/settings/ai/providers.tsx
 msgid "Test again"
@@ -20667,6 +21061,10 @@ msgstr "第一個連線為預設連線。每項任務在分享你的資料前都
 msgid "The form's exact address"
 msgstr "表單的確切網址"
 
+#: src/features/homepage/page.tsx
+msgid "The Forme WebAssembly layout engine measures real rendered page height, locks required sections, and greedily enables your highest-scoring optional excerpts while keeping the output strictly on one page."
+msgstr ""
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "The greeting follows the name."
 msgstr "問候語跟在名字之後。"
@@ -20897,10 +21295,6 @@ msgstr "原因保留為 Insights。連結的文檔不會受到影響。"
 msgid "The records aren't visible yet. Check again later."
 msgstr "尚未偵測到這些記錄。請稍後再檢查。"
 
-#: src/features/homepage/page.tsx
-msgid "The reply arrives.<0/>Your tracker catches up."
-msgstr ""
-
 #: src/routes/builder/letter/-components/design-panel.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "the resume"
@@ -20914,10 +21308,6 @@ msgstr "履歷「{0}」"
 #: src/features/resume/share/history-tab.tsx
 msgid "The resume as it is"
 msgstr "履歷原樣"
-
-#: src/features/homepage/footer.tsx
-msgid "The resume editor, templates, exports, and career workspace come from their work. This fork adds email-driven tracking and integrated job discovery. Thank you to everyone who built the foundation."
-msgstr ""
 
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 msgid "The resume editor."
@@ -21000,6 +21390,10 @@ msgstr "{0}開頭"
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "The steps your applications move through. Each one counts as a standard step, so reminders and Insights keep working."
 msgstr "應徵紀錄經歷的步驟。每個步驟都歸類為一個標準步驟，讓提醒和深入分析持續運作。"
+
+#: src/features/homepage/footer.tsx
+msgid "The structured resume builder, print templates, ATS readability checker, and interview workspace come from their foundation. Reactive Apply extends that platform with ATS and JobSpy discovery feeds, Forme WASM one-page excerpt fitting, two-page submission PDFs, Hosted Link Hub open tracking, browser extension clipping, and read-only Gmail or IMAP pipeline automation."
+msgstr ""
 
 #: src/features/settings/ai/providers.tsx
 msgid "The test didn't run. Try again."
@@ -21577,6 +21971,10 @@ msgstr "對話串"
 msgid "Three general questions for {0}'s {1} interview. They are simulated, not from {2}."
 msgstr "{0}{1}面試的三個一般問題。這些是模擬問題，並非來自 {2}。"
 
+#: src/features/homepage/page.tsx
+msgid "Three steps to set up your workspace"
+msgstr ""
+
 #: src/features/career/workspace/overview.tsx
 msgid "three stories"
 msgstr "三個故事"
@@ -21725,6 +22123,14 @@ msgstr "今天 {0}"
 msgid "Today {time}"
 msgstr "今天 {time}"
 
+#: src/features/homepage/page.tsx
+msgid "Today → Matched jobs · Browser extension · Mobile Share Sheet"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Today → Matched jobs (PostgreSQL GIN ranked)"
+msgstr ""
+
 #. placeholder {0}: time(item.createdAt)
 #: src/features/career/workspace/saved.tsx
 msgid "today, {0}"
@@ -21806,6 +22212,10 @@ msgstr ""
 msgid "Tracked using Reactive Apply"
 msgstr "使用 Reactive Apply 追蹤"
 
+#: src/features/homepage/page.tsx
+msgid "Tracker"
+msgstr ""
+
 #: src/features/homepage/sections.tsx
 msgid "Tracking"
 msgstr "追蹤"
@@ -21873,6 +22283,10 @@ msgstr "垃圾箱已空"
 msgid "Trash was already empty"
 msgstr "垃圾箱原本就是空的"
 
+#: src/features/homepage/page.tsx
+msgid "Trimmed"
+msgstr ""
+
 #: src/features/career/shared.tsx
 msgid "Trimming words"
 msgstr "正在刪減字詞"
@@ -21886,6 +22300,7 @@ msgstr "信任此裝置 30 天"
 msgid "Try {0}"
 msgstr "試試{0}"
 
+#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 msgid "Try a sample"
 msgstr "嘗試樣品"
@@ -22177,6 +22592,14 @@ msgstr "已解除封存 {0} 份文件中的 {unarchived} 份。"
 msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
 msgstr "已解除封存 {0} 份文件中的 {unarchived} 份。請重新整理後，再試著解除封存其餘文件。"
 
+#: src/features/homepage/page.tsx
+msgid "Under Consideration · Applied"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Under Consideration Default View"
+msgstr ""
+
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"
 msgstr "底線"
@@ -22273,7 +22696,7 @@ msgid "Unlock editing"
 msgstr "解鎖編輯"
 
 #: src/features/homepage/page.tsx
-msgid "Unmatched application receipts wait for your confirmation."
+msgid "Unmatched Quick-Apply Receipt · Northwind"
 msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
@@ -22393,6 +22816,10 @@ msgstr "US Letter"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Usage"
 msgstr "用量"
+
+#: src/features/homepage/page.tsx
+msgid "USD 175k–205k / yr"
+msgstr ""
 
 #. placeholder {0}: fallback.label
 #: src/features/assistant/connection-notice.tsx
@@ -22934,6 +23361,10 @@ msgstr "等待面試回饋"
 msgid "Waiting to hear back"
 msgstr "等待回音"
 
+#: src/features/homepage/page.tsx
+msgid "Walk through the 5-step tutorial"
+msgstr ""
+
 #: src/features/resume/editor/write/improve.tsx
 msgid "Warmer"
 msgstr "更親切"
@@ -23020,6 +23451,10 @@ msgstr "網頁預覽"
 msgid "Web page settings"
 msgstr "網頁設定"
 
+#: src/features/homepage/page.tsx
+msgid "Web Push sent"
+msgstr ""
+
 #: src/features/ai/usage.tsx
 #: src/features/career/coach-thread.tsx
 msgid "Web research"
@@ -23082,10 +23517,6 @@ msgstr "字重"
 #: src/features/auth/pages/login.tsx
 msgid "Welcome back"
 msgstr "歡迎回來"
-
-#: src/features/career/today.tsx
-msgid "Welcome to Reactive Apply"
-msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
 #: src/features/homepage/prepare.tsx
@@ -23236,6 +23667,10 @@ msgstr "重要事項"
 #: src/features/career/knowledge/preferences.tsx
 msgid "What matters to you"
 msgstr "對您重要的事"
+
+#: src/features/homepage/page.tsx
+msgid "What Reactive Apply adds on top of Reactive Resume"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What should change?"
@@ -23395,9 +23830,17 @@ msgstr "對於求職，你在想些什麼？"
 msgid "What's working"
 msgstr "什麼在起作用"
 
+#: src/features/homepage/page.tsx
+msgid "When an employer sends an application confirmation email, Reactive Apply matches it to your saved Draft and promotes it to Applied (Under Consideration) automatically."
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "When do they need your answer?"
 msgstr "對方何時需要您的答覆？"
+
+#: src/features/homepage/page.tsx
+msgid "When Hosted Link Hub is enabled, Reactive Apply mints an opaque per-application URL (/u/handle/token) and places it in your PDF headers—either consolidating your profile links or sitting alongside them."
+msgstr ""
 
 #: src/features/career/workspace/coach-starters.ts
 msgid "When should I follow up, and what should I say?"
@@ -23607,6 +24050,11 @@ msgstr "處理"
 msgid "Work that runs on a timer. Results wait in <0>Today</0>; nothing is sent or created for you."
 msgstr "依計時執行的工作。結果會在<0>今天</0>等待；不會替你寄出或建立任何內容。"
 
+#: src/features/homepage/footer.tsx
+#: src/features/homepage/header.tsx
+msgid "Workflow tutorial"
+msgstr ""
+
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
 msgid "Working on a copy made for {0}: the resume it came from is unchanged."
@@ -23631,6 +24079,10 @@ msgstr "正在處理副本。原始履歷維持不變。"
 #: src/features/career/today.tsx
 msgid "workplace not stated"
 msgstr "未說明工作地點"
+
+#: src/features/homepage/page.tsx
+msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Works without AI or new research"
@@ -24016,6 +24468,10 @@ msgstr "你的應徵資料和檢查清單不需要它也能使用。"
 msgid "Your application tracker"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Your Applications tracker defaults to roles currently Under Consideration (Applied, Screening, Interview, Offer), tucking unsubmitted drafts and closed roles behind quick filter chips."
+msgstr ""
+
 #: src/features/auth/layout.tsx
 msgid "Your applications, connected to your inbox."
 msgstr ""
@@ -24148,10 +24604,6 @@ msgstr "你的經歷，排版在一頁上。"
 msgid "Your file"
 msgstr "你的文件"
 
-#: src/features/career/today.tsx
-msgid "Your first three steps"
-msgstr ""
-
 #: src/features/career/workspace/prepare.tsx
 msgid "Your focus"
 msgstr "您的重點"
@@ -24175,18 +24627,6 @@ msgstr "您的標題看起來和內文一模一樣。"
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Your headline changed on the resume. The letter updated too."
 msgstr "您履歷上的標題發生了變化。這封信也更新了。"
-
-#: src/features/career/today.tsx
-msgid "Your inbox is part of your job search now."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Your inbox.<0/><1>Your next opportunity.</1>"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Your job search, connected"
-msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
 msgid "your Knowledge"

@@ -30,6 +30,7 @@ import {
 	Card,
 	DocThumb,
 	HeroCard,
+	Icon,
 	IconButton,
 	ListRow,
 	Monogram,
@@ -246,62 +247,67 @@ export function TodayScreen() {
 					<>
 						<FirstRunPart index={1}>
 							<HeroCard
-								keyLine={t`Welcome to Reactive Apply`}
-								title={t`Your inbox is part of your job search now.`}
-								body={t`Discover opportunities, prepare your applications, and let recognized employer emails help keep your tracker up to date. Start by connecting your mailbox.`}
+								keyLine={t`Start here`}
+								title={t`Bring in your resume`}
+								body={t`Import a PDF or Word file and we'll fill in every section. You can check each one after.`}
 							>
 								<Button
-									label={t`Connect your email`}
-									tone="primary"
+									label={t`Import a resume`}
 									size="lg"
+									tone="primary"
 									block
-									onPress={() => router.push("/settings/applicant")}
+									onPress={() => router.push("/import")}
 								/>
-								<Text
-									variant="caption"
-									color="ink2"
-									style={{ marginTop: 12 }}
-								>{t`Optional. You can explore jobs and manage applications without connecting email.`}</Text>
+								<View style={{ flexDirection: "row", justifyContent: "center", paddingTop: 12 }}>
+									<TextLink label={t`Start from a template instead`} onPress={() => router.push("/new?kind=resume")} />
+								</View>
 							</HeroCard>
 						</FirstRunPart>
 						<FirstRunPart index={2}>
-							<SectionHeading title={t`Your first three steps`} />
+							<SectionHeading title={t`How it works`} />
+							<ListRow
+								wrapTitle
+								wrapSecondary
+								title={t`Bring your resume`}
+								secondary={t`Import a file or start from a template`}
+								leading={
+									hasResume ? (
+										<Icon name="check-circle" size={40} color="accentText" />
+									) : (
+										<Monogram letters="1" numeral />
+									)
+								}
+							/>
+							<ListRow
+								wrapTitle
+								wrapSecondary
+								title={t`Save a job you want`}
+								secondary={t`Paste a link or share it from the browser`}
+								leading={<Monogram letters="2" numeral />}
+								onPress={hasResume ? () => router.push("/applications/new") : undefined}
+							/>
+							<ListRow
+								wrapTitle
+								wrapSecondary
+								title={t`Tailor and apply`}
+								secondary={t`Match the resume, write the letter, track it`}
+								leading={<Monogram letters="3" numeral />}
+								onPress={applications.length ? () => router.push("/applications") : undefined}
+								last
+							/>
+						</FirstRunPart>
+						<FirstRunPart index={3}>
+							<SectionHeading title={t`When you're ready`} />
 							<ListRow
 								wrapTitle
 								wrapSecondary
 								title={t`Connect your email`}
-								secondary={t`Recognized receipts update matching applications. Employer requests appear in Today. Confirm unmatched receipts before adding them.`}
-								leading={<Monogram letters="1" numeral />}
+								secondary={t`Track application updates and requests from employers in one place.`}
+								leading={<Icon name="envelope-simple" />}
 								onPress={() => router.push("/settings/applicant")}
-							/>
-							<ListRow
-								wrapTitle
-								wrapSecondary
-								title={t`Tell us what you're looking for`}
-								secondary={t`Save your target roles and locations. Review matched jobs and choose Tailor & draft to start an application.`}
-								leading={<Monogram letters="2" numeral />}
-								onPress={() => router.push("/career/knowledge/preferences")}
-							/>
-							<ListRow
-								wrapTitle
-								wrapSecondary
-								title={t`Bring your experience`}
-								secondary={t`Import your resume. Prepare your materials for each role, then apply with the employer.`}
-								leading={<Monogram letters="3" numeral />}
-								onPress={() => router.push("/import")}
 								last
 							/>
 						</FirstRunPart>
-						<View style={{ paddingHorizontal: 24, paddingVertical: 16, gap: 10 }}>
-							<Text
-								variant="caption"
-								color="ink2"
-							>{t`Sync is periodic. Check your mailbox for urgent requests and review detected updates.`}</Text>
-							<Text
-								variant="caption"
-								color="ink2"
-							>{t`Built on Reactive Resume by Amruth Pillai and its contributors. Reactive Apply adds email sync and job discovery.`}</Text>
-						</View>
 					</>
 				) : (
 					<>

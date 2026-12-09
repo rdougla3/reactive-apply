@@ -1,4 +1,4 @@
-// The Reactive Apply mark, never recoloured: the light file (dark marks) on light grounds, the dark file on dark.
+// The owner-supplied Reactive Apply mark; preserve its artwork and colors in both themes.
 // A1 draws it at 28 dp beside the wordmark, A4 at 32 dp inside a 56 dp icon tile.
 import { SvgXml } from "react-native-svg";
 import { logoDark, logoLight } from "./logo.gen";

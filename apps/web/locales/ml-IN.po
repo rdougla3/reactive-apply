@@ -143,6 +143,10 @@ msgstr "\"{written}\" നൈപുണ്യത്തിലേക്ക് ചേ
 msgid "“How did you measure the onboarding redesign?”"
 msgstr "“ഓൺബോർഡിംഗ് പുനർരൂപകൽപ്പന നിങ്ങൾ എങ്ങനെയാണ് അളന്നത്?”"
 
+#: src/features/homepage/page.tsx
+msgid "“Thank you for applying to Cedar Labs” receipt detected via Gmail sync; promoted Draft → Applied."
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "(no header)"
 msgstr "(തലക്കെട്ടില്ല)"
@@ -150,6 +154,10 @@ msgstr "(തലക്കെട്ടില്ല)"
 #: src/features/career/knowledge/stories.tsx
 msgid "(optional)"
 msgstr "(ഐച്ഛികം)"
+
+#: src/features/homepage/page.tsx
+msgid "[Add as applied] [Dismiss]"
+msgstr ""
 
 #. placeholder {0}: applied.length
 #: src/features/resume/editor/proposals/proposals.ts
@@ -2033,6 +2041,10 @@ msgstr "≈ വർഷത്തിൽ {yearly} ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 ഇത് മറയ്ക്കുന്നു"
 
+#: src/features/homepage/page.tsx
+msgid "0 matching tags · Omitted to prevent 2-page overflow"
+msgstr ""
+
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 msgid "06/2017 – 2021"
@@ -2045,6 +2057,18 @@ msgstr "1 കമന്റ്, പൂർത്തിയായി"
 #: src/features/settings/account/security.tsx
 msgid "1 passkey · {first}"
 msgstr "1 പാസ്‌കീ · {first}"
+
+#: src/features/homepage/page.tsx
+msgid "1-Page Fit"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "1. Matched in Discovery Feed"
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "1. Set target roles & discovery preferences"
+msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
 msgid "10 to 11 reads best"
@@ -2076,9 +2100,29 @@ msgstr "2 ഫയലുകൾ"
 msgid "2 hours before"
 msgstr "2 മണിക്കൂർ മുമ്പ്"
 
+#: src/features/homepage/page.tsx
+msgid "2 pages · Forme WASM"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "2 verified human opens · 1 GitHub repository click (automated link scanners ignored)."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "2-Page Cover Letter + Resume PDF"
+msgstr ""
+
 #: src/features/resume/editor/write/summary-editor.tsx
 msgid "2–3 sentences reads best"
 msgstr "2-3 വാക്യങ്ങൾ നന്നായി വായിക്കുന്നു"
+
+#: src/features/career/today.tsx
+msgid "2. Connect read-only Gmail, IMAP & Link Hub"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "2. Submission Packet Exported"
+msgstr ""
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -2107,14 +2151,38 @@ msgstr "24 മണിക്കൂർ മുമ്പ്"
 msgid "3 supported · 1 partly · 1 missing"
 msgstr "3 പിന്തുണയുള്ളത് · 1 ഭാഗികം · 1 ഇല്ല"
 
+#: src/features/homepage/page.tsx
+msgid "3-Stage In-Memory Email Triage (Zero Raw Bodies Stored)"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "3. Per-Application Link Hub"
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "3. Tailor a 2-page Cover Letter + 1-page Resume packet"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 #: src/features/settings/applicant-integrations.tsx
 msgid "30 days"
 msgstr "30 ദിവസം"
 
+#: src/features/career/today.tsx
+msgid "4. Add verified facts & STAR stories to Knowledge"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "4. Read-Only Inbox Sync"
+msgstr ""
+
 #: src/features/homepage/hero.tsx
 msgid "40% faster reviews"
 msgstr "40% വേഗത്തിലുള്ള അവലോകനങ്ങൾ"
+
+#: src/features/career/today.tsx
+msgid "5. Practise interviews & compare offers with the coach"
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "7 days"
@@ -2136,6 +2204,10 @@ msgstr "A"
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
 msgstr "ഫോക്കസ് ചെയ്ത എഡിറ്റ് A സ്വീകരിക്കുകയും R നിരസിക്കുകയും ചെയ്യുന്നു. ↑ ഒപ്പം ↓ എഡിറ്റുകൾക്കിടയിൽ നീങ്ങുക."
+
+#: src/features/homepage/page.tsx
+msgid "A background daemon polls Greenhouse, Lever, Ashby, and Remotive every four hours (with an optional JobSpy worker for LinkedIn, Indeed, Glassdoor, and ZipRecruiter) and ranks postings with PostgreSQL full-text search against your target roles, salary floor, and excluded keywords."
+msgstr ""
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "A backup of this letter. Imports back into Reactive Apply as a letter."
@@ -2276,10 +2348,6 @@ msgstr "ഒരു വിടവ് ഒരു പ്രശ്നമല്ല. ന�
 msgid "A high bar for accessibility"
 msgstr "പ്രവേശനക്ഷമതയ്ക്ക് ഉയർന്ന നിലവാരം"
 
-#: src/features/homepage/page.tsx
-msgid "A job search that keeps moving."
-msgstr ""
-
 #: src/features/settings/ai/api-keys.tsx
 msgid "A key acts as you, with the access you choose. Send it in the <0>x-api-key</0> header."
 msgstr "ഒരു കീ നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന ആക്സസോടെ നിങ്ങളായി പ്രവർത്തിക്കുന്നു. ഇത് <0>x-api-key</0> ഹെഡറിൽ അയയ്ക്കുക."
@@ -2325,10 +2393,6 @@ msgstr "“വർക്ക് ലാപ്‌ടോപ്പ്” പോലെ,
 msgid "A new fact is saved to Knowledge only after you agree"
 msgstr "നിങ്ങൾ സമ്മതിച്ചതിന് ശേഷം മാത്രമേ പുതിയ വസ്തുത അറിവിലേക്ക് സേവ് ചെയ്യൂ"
 
-#: src/features/career/today.tsx
-msgid "A new interview or assessment request appears in Today."
-msgstr ""
-
 #: src/features/assistant/assistant-panel.tsx
 msgid "A new version of the whole letter, as edits to accept"
 msgstr "മുഴുവൻ ലെറ്ററിൻ്റെ ഒരു പുതിയ പതിപ്പ്, സ്വീകരിക്കാനുള്ള തിരുത്തലുകളായി"
@@ -2353,10 +2417,6 @@ msgstr "ഒട്ടിച്ച ജോലി പോസ്റ്റിംഗ് 
 #: src/features/career/schedule-sheet.tsx
 msgid "A paused schedule keeps its settings."
 msgstr "താൽക്കാലികമായി നിർത്തിയ ഷെഡ്യൂൾ അതിന്റെ സെറ്റിംഗ്സ് നിലനിർത്തും."
-
-#: src/features/career/today.tsx
-msgid "A recognized receipt matches your draft and moves it to Applied."
-msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/applications/components/detail/next-step-card.tsx
@@ -2419,10 +2479,6 @@ msgstr "പിന്നീട് നിങ്ങൾ ഡിലീറ്റ് ച
 msgid "A strong match, with one question to resolve"
 msgstr "മികച്ച പൊരുത്തം, പരിഹരിക്കാൻ ഒരു ചോദ്യം"
 
-#: src/features/homepage/page.tsx
-msgid "A strong open-source foundation"
-msgstr ""
-
 #: src/features/assistant/assistant-panel.tsx
 msgid "A tailored copy, linked to the job"
 msgstr "ജോലിയുമായി ബന്ധിപ്പിച്ച, ക്രമീകരിച്ച പകർപ്പ്"
@@ -2442,10 +2498,6 @@ msgstr "സമയബന്ധിതമായ പ്ലാൻ, നിങ്ങള
 #: src/components/typography/combobox.tsx
 msgid "A to Z"
 msgstr "A മുതൽ Z വരെ"
-
-#: src/features/homepage/page.tsx
-msgid "A tracker is useful when it reflects what happened. Reactive Apply looks for recruitment messages in your connected mailbox and turns recognized responses into updates you can review."
-msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "A video link, an office address or a phone number."
@@ -2594,6 +2646,10 @@ msgstr "ആക്റ്റിവേഷൻ 31%-ൽ നിന്ന് ഉയർ�
 #: src/features/settings/ai/web-access.tsx
 msgid "Active"
 msgstr "സജീവമാണ്"
+
+#: src/features/homepage/page.tsx
+msgid "Active (4)"
+msgstr ""
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "Activity"
@@ -3046,6 +3102,10 @@ msgstr "പരസ്യങ്ങൾ"
 msgid "Advice for the person reading it. None of this affects the score."
 msgstr "ഇത് വായിക്കുന്ന ആൾക്കുള്ള ഉപദേശം. ഇതൊന്നും സ്കോറിനെ ബാധിക്കില്ല."
 
+#: src/features/homepage/page.tsx
+msgid "AES-256-GCM Crypto & Web Push"
+msgstr ""
+
 #: src/libs/locale.ts
 msgid "Afrikaans"
 msgstr "ആഫ്രിക്കാൻസ്"
@@ -3315,6 +3375,10 @@ msgstr "ബോഡി ലൈൻ ഉയരവും സജ്ജമാക്കു
 msgid "Also shows the icons on skills, profiles and interests."
 msgstr "കഴിവുകൾ, പ്രൊഫൈലുകൾ, താൽപ്പര്യങ്ങൾ എന്നിവയിലെ ഐക്കണുകളും കാണിക്കുന്നു."
 
+#: src/features/homepage/page.tsx
+msgid "Also works on external job boards:"
+msgstr ""
+
 #: src/features/settings/preferences.tsx
 msgid "Always dark"
 msgstr "എപ്പോഴും ഡാർക്ക്"
@@ -3355,10 +3419,6 @@ msgstr "ഒരു എൻട്രിയുടെ മുകളിലെ വരി
 #: src/features/career/offer-entry.tsx
 msgid "an hour"
 msgstr "ഒരു മണിക്കൂർ"
-
-#: src/features/career/today.tsx
-msgid "An unmatched receipt waits for you to confirm it."
-msgstr ""
 
 #. Hero headline, line 3 of 4: A free, open-source / resume builder / and / career manager.
 #: src/features/homepage/hero.tsx
@@ -3515,6 +3575,10 @@ msgstr "അപേക്ഷ · {0} · {1} · {stage}-ൽ ആയിരുന്ന
 msgid "Application · {0} · was at {stage}"
 msgstr "അപേക്ഷ · {0} · {stage}-ൽ ആയിരുന്നു"
 
+#: src/features/homepage/page.tsx
+msgid "Application → Apply · Settings → Preferences → Hosted Link Hub"
+msgstr ""
+
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Application added"
 msgstr "അപേക്ഷ ചേർത്തു"
@@ -3564,10 +3628,6 @@ msgstr "അപേക്ഷയുടെ പുരോഗതി"
 msgid "Application receipt"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Application receipts can move a matching draft to Applied."
-msgstr ""
-
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
 msgstr "അപേക്ഷ ടാബുകൾ"
@@ -3576,6 +3636,10 @@ msgstr "അപേക്ഷ ടാബുകൾ"
 #: src/features/career/workspace/messages.tsx
 msgid "Application updated"
 msgstr "അപേക്ഷ അപ്ഡേറ്റ് ചെയ്തു"
+
+#: src/features/homepage/page.tsx
+msgid "Application workflow tutorial steps"
+msgstr ""
 
 #: src/features/career/workspace/shell.tsx
 msgid "Application workspace"
@@ -3593,6 +3657,14 @@ msgstr "അപേക്ഷാ വർക്ക്‌സ്‌പേസ്"
 #: src/routes/dashboard/applications/index.tsx
 msgid "Applications"
 msgstr "അപേക്ഷകൾ"
+
+#: src/features/homepage/page.tsx
+msgid "Applications · Application workspace → Fit, Prepare, Practise & Offers"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Applications Board · Default Filter: Under Consideration"
+msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Applications sent"
@@ -3947,6 +4019,7 @@ msgstr "Northwind Labs-ൽ മിക്ക പുതിയ ടീമുകളു
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/homepage/footer.tsx
+#: src/features/homepage/header.tsx
 #: src/features/homepage/marketing-layout.tsx
 #: src/features/homepage/sections.tsx
 msgid "ATS checker"
@@ -4026,6 +4099,18 @@ msgstr "ഇവിടെ ജോലി ചെയ്യാൻ അനുമതിയ
 #: src/features/settings/profile.tsx
 msgid "Authorized to work in {name}"
 msgstr "{name}-ൽ ജോലി ചെയ്യാൻ അനുമതിയുണ്ട്"
+
+#: src/features/career/today.tsx
+msgid "Auto-promote drafts when employer receipts arrive, enable Browser Web Push alerts, and set up your /u/handle referral link page."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Auto-promoted"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Automate inbox updates"
+msgstr ""
 
 #: src/features/career/coach.tsx
 #: src/features/career/knowledge/facts.tsx
@@ -4200,6 +4285,14 @@ msgstr "അടിസ്ഥാന ശമ്പളം അതിനേക്കാ�
 #: src/features/career/offers.tsx
 msgid "Base is {gap} below it"
 msgstr "അടിസ്ഥാന ശമ്പളം അതിനേക്കാൾ {gap} കുറവ്"
+
+#: src/features/homepage/header.tsx
+msgid "Base platform"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Base platform included"
+msgstr ""
 
 #: src/features/career/offer-entry.tsx
 #: src/features/career/offers.tsx
@@ -4417,8 +4510,8 @@ msgstr "ബ്രീഫിംഗ് പുതുക്കൽ ഓണാണ് · 
 msgid "Briefing refresh paused"
 msgstr "ബ്രീഫിംഗ് പുതുക്കൽ താൽക്കാലികമായി നിർത്തി"
 
-#: src/features/career/today.tsx
-msgid "Bring your experience"
+#: src/features/homepage/page.tsx
+msgid "Bring Your Own AI & Open Data"
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -4428,6 +4521,10 @@ msgstr "ഈ ഫയൽ ഒരു സൗജന്യ റെസ്യൂമെയ�
 #: src/libs/seo.ts
 msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
 msgstr "സൗജന്യ CV ടെംപ്ലേറ്റുകൾ ബ്രൗസ് ചെയ്യുക, ഒരു കോളം, രണ്ട് കോളം ലേഔട്ടുകൾ താരതമ്യം ചെയ്യുക, സാമ്പിൾ PDF ഫയലുകൾ ഡൗൺലോഡ് ചെയ്യുക. നിങ്ങളുടെ CV ഇഷ്‌ടാനുസൃതമാക്കി PDF അല്ലെങ്കിൽ Microsoft Word-ലേക്ക് കയറ്റുമതി ചെയ്യുക."
+
+#: src/features/homepage/page.tsx
+msgid "Browse resume templates"
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Browser push alerts"
@@ -4452,14 +4549,6 @@ msgstr "ആറ് ഉൽപ്പന്ന ടീമുകൾ ഉപയോഗി
 #: src/features/homepage/prepare.tsx
 msgid "Built from the posting, Sam’s message and your two strongest stories."
 msgstr "പോസ്റ്റിംഗ്, Sam-ന്റെ സന്ദേശം, നിങ്ങളുടെ ഏറ്റവും ശക്തമായ രണ്ട് കഥകൾ എന്നിവയിൽ നിന്ന് തയ്യാറാക്കിയത്."
-
-#: src/features/career/today.tsx
-msgid "Built on <0>Reactive Resume</0> by Amruth Pillai and its contributors. Reactive Apply adds email sync and job discovery to their resume and career tools."
-msgstr ""
-
-#: src/features/homepage/header.tsx
-msgid "Built on Reactive Resume"
-msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "built-in reader"
@@ -4670,6 +4759,10 @@ msgstr "കരിയർ കോച്ച്"
 msgid "Career coach (your key)"
 msgstr "കരിയർ കോച്ച് (നിങ്ങളുടെ കീ)"
 
+#: src/features/homepage/page.tsx
+msgid "Career Knowledge Vault"
+msgstr ""
+
 #. Hero headline, line 4 of 4: A free, open-source / resume builder / and / career manager. Lines 2 and 4 are highlighted: keep each a complete phrase.
 #: src/features/homepage/hero.tsx
 msgid "career manager."
@@ -4678,6 +4771,10 @@ msgstr "കരിയർ കൈകാര്യം ചെയ്യാനുമു�
 #: src/libs/locale.ts
 msgid "Catalan"
 msgstr "കറ്റലാൻ"
+
+#: src/features/homepage/page.tsx
+msgid "Cedar Labs · Staff Systems Engineer"
+msgstr ""
 
 #: src/libs/resume/section.tsx
 msgid "Certifications"
@@ -5022,6 +5119,7 @@ msgstr "തുടരും മുമ്പ് ഒരു ലക്ഷ്യസ്
 msgid "Choose a document; review your question before sending"
 msgstr "ഒരു പ്രമാണം തിരഞ്ഞെടുക്കുക; അയയ്ക്കും മുമ്പ് നിങ്ങളുടെ ചോദ്യം അവലോകനം ചെയ്യുക"
 
+#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/documents/import/import-page.tsx
 msgid "Choose a file"
@@ -5124,8 +5222,8 @@ msgstr "പ്രമാണങ്ങൾ തിരഞ്ഞെടുത്ത് �
 msgid "Choose model"
 msgstr "മോഡൽ തിരഞ്ഞെടുക്കുക"
 
-#: src/features/homepage/page.tsx
-msgid "Choose Tailor & draft to prepare your resume and cover letter in the application workspace. Review them, then apply with the employer."
+#: src/features/career/today.tsx
+msgid "Choose target roles, locations, remote preference, and minimum pay so Today → Matched jobs ranks ATS postings for you."
 msgstr ""
 
 #: src/features/applications/components/list-view.tsx
@@ -5164,6 +5262,10 @@ msgstr "നഗരം"
 #: src/features/resume/editor/design/presets.ts
 msgid "Classic"
 msgstr "ക്ലാസിക്"
+
+#: src/features/homepage/page.tsx
+msgid "Classifies receipts, rejections, pre-screens, coding challenges, and interview invites in memory using ATS rules + local CPU scoring without storing raw email bodies."
+msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Claude Desktop"
@@ -5238,6 +5340,14 @@ msgstr "എഡിറ്റ് ചെയ്യാൻ പേജിലെ ഏത്
 msgid "Click anything on the page to style it. The rule you're in is outlined on the page."
 msgstr "അത് സ്റ്റൈൽ ചെയ്യാൻ പേജിൽ എന്തെങ്കിലും ക്ലിക്ക് ചെയ്യുക. നിങ്ങൾ ഉള്ള നിയമം പേജിൽ വിവരിച്ചിരിക്കുന്നു."
 
+#: src/features/homepage/page.tsx
+msgid "Click Tailor & draft on any posting to create a pre-filled Draft application with the full job description attached."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Click the Companion MV3 Extension on LinkedIn, Indeed, or Workday to clip the clean job description straight into a new Draft without copying navigation clutter."
+msgstr ""
+
 #: src/features/auth/pages/consent.tsx
 msgid "Client ID"
 msgstr "ക്ലയൻ്റ് ഐഡി"
@@ -5246,6 +5356,14 @@ msgstr "ക്ലയൻ്റ് ഐഡി"
 msgctxt "Template style tag"
 msgid "Client-facing"
 msgstr "ക്ലയന്റ് ഇടപെടൽ"
+
+#: src/features/homepage/page.tsx
+msgid "Clip external roles from LinkedIn, Indeed, Workday, Greenhouse, Lever, or Ashby using the Manifest V3 browser extension, paste an ATS URL to resolve its JSON API directly, or share a link from your phone."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Clips clean job descriptions from LinkedIn, Indeed, Workday, Greenhouse, Lever, and Ashby in a browser side panel, or resolves pasted ATS URLs and mobile shares."
+msgstr ""
 
 #. Command palette key hint: Escape closes the palette
 #: src/features/command-palette/content.tsx
@@ -5376,6 +5494,10 @@ msgstr "കോഡ്"
 msgid "Coding challenge"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Coding Challenge · Harbor AI"
+msgstr ""
+
 #: src/components/calm/category-strip.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -5411,6 +5533,10 @@ msgstr "കോളങ്ങൾ, 1 മുതൽ 6 വരെ"
 #: src/features/ats-checker/checker.tsx
 msgid "Columns, tables and text boxes can scramble the reading order. Each problem is marked on your page."
 msgstr "കോളങ്ങളും പട്ടികകളും ടെക്സ്റ്റ് ബോക്സുകളും വായനാക്രമം തെറ്റിച്ചേക്കാം. ഓരോ പ്രശ്നവും നിങ്ങളുടെ പേജിൽ അടയാളപ്പെടുത്തിയിട്ടുണ്ട്."
+
+#: src/features/homepage/page.tsx
+msgid "Combined 2-Page PDF + Injected Link Hub Header"
+msgstr ""
 
 #: src/features/applications/components/calendar-view.tsx
 #: src/features/career/today.tsx
@@ -5637,25 +5763,20 @@ msgstr "മറ്റൊന്ന് ബന്ധിപ്പിക്കുക..
 msgid "Connect Gmail"
 msgstr ""
 
-#: src/features/career/today.tsx
-msgid "Connect Gmail or IMAP in Preferences. Recognized receipts update matching applications; employer requests appear in Today."
-msgstr ""
-
 #: src/features/settings/applicant-integrations.tsx
 msgid "Connect IMAP"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Connect on your terms"
+msgid "Connect OpenAI, Anthropic, Gemini, Groq, Mistral, Ollama, or any compatible endpoint with explicit disclosure controls—or use every manual builder and sync tool without AI."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Connect read-only Gmail or IMAP so receipts, rejections, and interview invites update themselves"
 msgstr ""
 
 #: src/features/career/today.tsx
-#: src/features/homepage/page.tsx
-msgid "Connect your email"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Connect your email. Discover roles. Let application receipts and employer responses help keep your job search up to date."
+msgid "Connect your own AI key in Settings → AI when you want interactive coaching, role briefings, or Q&A practice."
 msgstr ""
 
 #: src/features/settings/account/security.tsx
@@ -5978,6 +6099,10 @@ msgstr "എക്സ്പോർട്ട് ചെയ്ത ഫയലിൽ ന
 #: src/features/assistant/conversation.tsx
 msgid "Copy transcript"
 msgstr "ട്രാൻസ്ക്രിപ്റ്റ് പകർത്തുക"
+
+#: src/features/homepage/page.tsx
+msgid "Core Experience — Distributed Queue Migration"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -7111,10 +7236,6 @@ msgstr "ആദ്യം രേഖകളിൽ ഒരു റെസ്യൂമെ
 msgid "Create resume"
 msgstr "റെസ്യൂമെ ഉണ്ടാക്കുക"
 
-#: src/features/homepage/page.tsx
-msgid "Create your account, connect your mailbox, and give your next application a place to land."
-msgstr ""
-
 #: src/features/documents/documents-page.tsx
 #: src/features/resume/share/format.ts
 #: src/routes/builder/$resumeId/-components/document-details.tsx
@@ -7626,6 +7747,10 @@ msgstr "ഡിസൈൻ വിഭാഗങ്ങൾ"
 msgid "Design reset to defaults"
 msgstr "ഡിഫോൾട്ടിലേക്ക് ഡിസൈൻ റീസെറ്റ് ചെയ്യുക"
 
+#: src/features/homepage/page.tsx
+msgid "Design single-column and two-column resumes and cover letters with live PDF preview, custom typography, color palettes, PDF/DOCX import, and Word or JSON export."
+msgstr ""
+
 #: src/features/homepage/prepare.tsx
 msgid "Design system trade-offs"
 msgstr "ഡിസൈൻ സിസ്റ്റത്തിലെ വിട്ടുവീഴ്ചകൾ"
@@ -7710,6 +7835,10 @@ msgstr "വ്യത്യസ്ത ശമ്പള കാലയളവ്, ത�
 msgid "Digit {position} of {total}"
 msgstr "{total} അക്കങ്ങളിൽ {position}-ാം അക്കം"
 
+#: src/features/homepage/page.tsx
+msgid "Direct ATS & JobSpy Feed"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/prepare-review.tsx
 msgid "Discard"
@@ -7749,12 +7878,8 @@ msgstr "“{name}” ഡിസ്കണക്ട് ചെയ്തു."
 msgid "Disconnecting your {providerName} account…"
 msgstr "നിങ്ങളുടെ {providerName} അക്കൗണ്ട് വിച്ഛേദിക്കുന്നു…"
 
-#: src/libs/seo.ts
-msgid "Discover jobs, prepare applications, and track employer responses with Gmail or IMAP. An open-source fork of Reactive Resume."
-msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Discover opportunities, prepare your applications, and let recognized employer emails help keep your tracker up to date. Start by connecting your mailbox."
+#: src/features/homepage/page.tsx
+msgid "Discover & clip roles"
 msgstr ""
 
 #: src/features/auth/layout.tsx
@@ -7762,7 +7887,7 @@ msgid "Discover roles, prepare your materials, and review employer responses in 
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Discover your next role"
+msgid "Discovery"
 msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
@@ -7782,6 +7907,10 @@ msgstr "നിരസിക്കുക"
 msgid "Display name"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Displays active applications (Applied, Screening, Interview, Offer) by default while keeping unsubmitted drafts and closed roles behind one-click filter chips."
+msgstr ""
+
 #: src/features/resume/editor/chrome.tsx
 msgid "Document menu: {name}"
 msgstr "ഡോക്യുമെൻ്റ് മെനു: {name}"
@@ -7799,6 +7928,10 @@ msgstr "പ്രമാണ തരം"
 #: src/routes/dashboard/documents.tsx
 msgid "Documents"
 msgstr "പ്രമാണങ്ങൾ"
+
+#: src/features/homepage/page.tsx
+msgid "Documents → Resume editor · Application → Apply"
+msgstr ""
 
 #: src/features/trash/trash-page.tsx
 msgid "Documents and applications stay here for 30 days, then are deleted for good."
@@ -8004,6 +8137,10 @@ msgstr "ഡോക്യുമെൻ്റ് ഡ്രാഫ്റ്റ്"
 msgid "Draft · not kept yet"
 msgstr "ഡ്രാഫ്റ്റ് · ഇതുവരെ സൂക്ഷിച്ചിട്ടില്ല"
 
+#: src/features/homepage/page.tsx
+msgid "Draft → Applied"
+msgstr ""
+
 #: src/features/assistant/assistant-panel.tsx
 msgid "Draft a follow-up email"
 msgstr "ഒരു ഫോളോ-അപ്പ് ഇമെയിൽ ഡ്രാഫ്റ്റ് ചെയ്യുക"
@@ -8015,6 +8152,10 @@ msgstr "ഒരു കുറിപ്പ് തയ്യാറാക്കുക"
 #: src/features/assistant/assistant-panel.tsx
 msgid "Draft a summary"
 msgstr "ഒരു സംഗ്രഹം തയ്യാറാക്കുക"
+
+#: src/features/homepage/page.tsx
+msgid "Draft a tailored cover letter using your own AI provider key (stored encrypted on your account or kept strictly in your browser), edit every paragraph freely, and export a submission-ready PDF."
+msgstr ""
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Draft from the posting"
@@ -8095,6 +8236,10 @@ msgstr "വലുപ്പം മാറ്റാൻ വലിക്കുക. �
 #: src/features/documents/import/import-page.tsx
 msgid "Drop a file here"
 msgstr "ഫയൽ ഇവിടെ ഇടുക"
+
+#: src/features/career/today.tsx
+msgid "Drop a PDF, Word (.docx), or JSON file anywhere in this window (or start from scratch). Tag optional bullets with skill keywords so Reactive Apply can automatically fit a tailored 1-page resume for every application."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
@@ -8355,6 +8500,10 @@ msgstr "ലിങ്ക് എഡിറ്റ് ചെയ്യുക"
 msgid "Edit this interview…"
 msgstr "ഈ അഭിമുഖം എഡിറ്റ് ചെയ്യുക..."
 
+#: src/features/homepage/page.tsx
+msgid "Editable cover letter body grounded in your verified Knowledge facts and role prompt…"
+msgstr ""
+
 #: src/features/documents/documents-page.tsx
 msgid "Edited"
 msgstr "എഡിറ്റ് ചെയ്തു"
@@ -8457,21 +8606,9 @@ msgstr "ഇമെയിൽ വിലാസം തിരിച്ചറിയപ�
 msgid "email and phone saved"
 msgstr "ഇമെയിലും ഫോണും സേവ് ചെയ്തു"
 
-#: src/features/homepage/page.tsx
-msgid "Email connection is optional. Disconnect in Settings whenever you want. You can still add and manage applications yourself."
-msgstr ""
-
 #: src/features/career/schedule-sheet.tsx
 msgid "Email copies are unavailable on this server. In-app notifications still appear in Today."
 msgstr "ഇമെയിൽ കോപ്പികൾ ഈ സെർവറിൽ ലഭ്യമല്ല. ഇൻ-ആപ്പ് അറിയിപ്പുകൾ ഇന്ന് ഭാഗത്ത് ഇപ്പോഴും കാണാം."
-
-#: src/features/homepage/header.tsx
-msgid "Email integration"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Email is the missing connection"
-msgstr ""
 
 #. Label for login identifier input that accepts email or username
 #: src/features/auth/pages/login.tsx
@@ -8482,8 +8619,8 @@ msgstr "ഇമെയിൽ അല്ലെങ്കിൽ ഉപയോക്ത�
 msgid "email saved"
 msgstr "ഇമെയിൽ സേവ് ചെയ്തു"
 
-#: src/libs/seo.ts
-msgid "Email sync and automatic job tracking"
+#: src/features/homepage/page.tsx
+msgid "Email Sync"
 msgstr ""
 
 #: src/features/applications/components/detail/next-step-card.tsx
@@ -8525,6 +8662,14 @@ msgstr ""
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "End"
 msgstr "അവസാനിക്കുന്നു"
+
+#: src/features/homepage/footer.tsx
+msgid "End-to-end job discovery, one-page resume fitting, combined cover letter packets, referral link tracking, and automated inbox pipeline updates."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Engagement"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -8737,6 +8882,10 @@ msgstr "ഓരോ {days} ദിവസത്തിലും {clock}-ന് · അ
 msgid "Every 3 days"
 msgstr "ഓരോ 3 ദിവസത്തിലും"
 
+#: src/features/homepage/page.tsx
+msgid "Every core Reactive Resume capability stays intact"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Every day"
 msgstr "എല്ലാ ദിവസവും"
@@ -8812,7 +8961,7 @@ msgstr ""
 #: src/features/job-feed/recommended-feed.tsx
 #: src/features/settings/applicant-integrations.tsx
 msgid "Executive"
-msgstr ""
+msgstr "എക്സിക്യൂട്ടീവ്"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -8863,11 +9012,24 @@ msgstr "കാലാവധി അവസാനിക്കുന്നത് {0}"
 msgid "explain one limit of the measurement clearly, without underselling the work."
 msgstr "ജോലിയുടെ മൂല്യം കുറച്ചുകാണിക്കാതെ, അളവെടുപ്പിന്റെ ഒരു പരിമിതി വ്യക്തമായി വിശദീകരിക്കുക."
 
+#: src/features/homepage/page.tsx
+msgid "Explore templates"
+msgstr ""
+
+#: src/features/homepage/page.tsx
 #: src/features/settings/profile.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
 msgid "Export"
 msgstr "എക്സ്പോർട്ട്"
+
+#: src/features/homepage/page.tsx
+msgid "Export 2-page packet & Link Hub"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Export a combined 2-page PDF (Page 1 Cover Letter + Page 2 fitted 1-page Resume with matching typography and header styling) or download either document individually as a 1-page PDF."
+msgstr ""
 
 #: src/features/applications/components/export-applications-sheet.tsx
 msgid "Export applications"
@@ -8908,6 +9070,10 @@ msgstr "സേവ് ചെയ്ത ഉത്തരങ്ങൾ എക്സ്
 #: src/features/ats-checker/messages.ts
 msgid "Export the resume as a text PDF rather than as an image or a scan."
 msgstr "ചിത്രമോ സ്കാനോ ആയിട്ടല്ല, ടെക്സ്റ്റ് PDF ആയി റിസ്യൂം എക്സ്പോർട്ട് ചെയ്യുക."
+
+#: src/features/homepage/page.tsx
+msgid "Export your complete account archive as JSON or delete your account and stored tokens permanently at any time."
+msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Exported PDF checked: {problems} more to look at."
@@ -9054,6 +9220,14 @@ msgstr ""
 msgid "Fictional Cedar Labs · Recruiting"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Fictional Cedar Labs · Remote (US) · Ashby ATS"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Fictional Pine Systems · Remote · USD 165,000–190,000 / year · greenhouse"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
 msgid "Field {0}"
@@ -9148,6 +9322,10 @@ msgctxt "Template style tag"
 msgid "Finance"
 msgstr "ധനകാര്യം"
 
+#: src/libs/seo.ts
+msgid "Find ATS roles, fit modular 1-page resumes and 2-page cover letter packets, track referral link opens, and automate status updates via Gmail or IMAP."
+msgstr ""
+
 #: src/features/homepage/remember.tsx
 msgid "Find out why, and shorten setup without adding support work."
 msgstr "കാരണം കണ്ടെത്തുക, സപ്പോർട്ട് ജോലി കൂട്ടാതെ സെറ്റപ്പ് ചുരുക്കുക."
@@ -9156,6 +9334,10 @@ msgstr "കാരണം കണ്ടെത്തുക, സപ്പോർട്
 msgid "Find roles"
 msgstr "റോളുകൾ കണ്ടെത്തുക"
 
+#: src/features/homepage/page.tsx
+msgid "Find roles, tailor one-page application packets, and track replies automatically"
+msgstr ""
+
 #: src/features/career/workspace/fit-local.tsx
 msgid "Find them on the page"
 msgstr "പേജിൽ അവ കണ്ടെത്തുക"
@@ -9163,10 +9345,6 @@ msgstr "പേജിൽ അവ കണ്ടെത്തുക"
 #: src/features/assistant/assistant-panel.tsx
 msgid "Find weak bullets"
 msgstr "ദുർബലമായ ലിസ്റ്റ് എൻട്രികൾ കണ്ടെത്തുക"
-
-#: src/features/homepage/page.tsx
-msgid "Finding a role does not submit an application. Reading a message does not send a reply. Your application materials and decisions stay yours."
-msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Finding roles needs a working web search service. Set it up first, or save jobs manually in Applications."
@@ -9183,6 +9361,10 @@ msgstr "ഫലിക്കുന്നത് കണ്ടെത്തുന്�
 #: src/libs/locale.ts
 msgid "Finnish"
 msgstr "ഫിന്നിഷ്"
+
+#: src/features/homepage/page.tsx
+msgid "First five minutes after sign-in"
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "First run"
@@ -9201,6 +9383,10 @@ msgstr "അനുയോജ്യം"
 msgctxt "Application workspace tab: how well a job fits your experience"
 msgid "Fit"
 msgstr "അനുയോജ്യത"
+
+#: src/features/homepage/page.tsx
+msgid "Fit a 1-page resume"
+msgstr ""
 
 #: src/features/career/workspace/saved.tsx
 msgid "Fit checks, briefings, practice feedback, debriefs, answers, replies and offers land here as you save them."
@@ -9243,6 +9429,10 @@ msgstr "ഇവ ഫയലിൽ ശരിയാക്കുക, അല്ലെ�
 msgid "Fixing onboarding drop-off at Northwind Labs"
 msgstr "Northwind Labs-ലെ ഓൺബോർഡിംഗ് ഡ്രോപ്പ്-ഓഫ് പരിഹരിക്കൽ"
 
+#: src/features/homepage/page.tsx
+msgid "Flagged in Today → Mail to review with a direct link to the application."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
 msgstr "ടെക്സ്റ്റ് പേജിന്റെ ഭാഗമാകുന്ന വിധം ഫോം ഫ്ലാറ്റൻ ചെയ്യുക."
@@ -9250,6 +9440,10 @@ msgstr "ടെക്സ്റ്റ് പേജിന്റെ ഭാഗമാ�
 #: src/features/resume/editor/write/entries.tsx
 msgid "Fluency"
 msgstr "ഫ്ലുവൻസി"
+
+#: src/features/homepage/page.tsx
+msgid "Focus & prep interviews"
+msgstr ""
 
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Focus mode"
@@ -9514,6 +9708,10 @@ msgstr "കണ്ടെത്തിയ പോസ്റ്റിംഗ് ലി�
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "പേജിൽ റോളും കമ്പനിയും കണ്ടെത്തി. സേവ് ചെയ്യുന്നതിന് മുമ്പ് വിശദാംശങ്ങൾ പരിശോധിക്കുക."
 
+#: src/features/homepage/page.tsx
+msgid "Free and open-source · No credit card or AI key required to start"
+msgstr ""
+
 #: src/libs/seo.ts
 msgid "Free ATS resume checker"
 msgstr "സൗജന്യ ATS റെസ്യൂമെ ചെക്കർ"
@@ -9592,14 +9790,6 @@ msgstr "ഇതിനെ പിന്തുണയ്ക്കുന്ന ഡെ�
 #: src/features/career/workspace/fit.tsx
 msgid "From Fit"
 msgstr "അനുയോജ്യതയിൽ നിന്ന്"
-
-#: src/features/career/today.tsx
-msgid "From receipt to next step"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "From setup to your next response"
-msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "from the assistant or API"
@@ -9688,6 +9878,10 @@ msgstr "പൂർണ്ണ വീതി ലെവലുകൾ"
 #: src/features/career/workspace/practise.tsx
 msgid "General question"
 msgstr "പൊതു ചോദ്യം"
+
+#: src/features/homepage/page.tsx
+msgid "Generate an editable cover letter, inject a tracked Link Hub URL, and export a unified PDF"
+msgstr ""
 
 #: src/features/settings/account/backup-codes.tsx
 msgid "Generate new codes"
@@ -9864,6 +10058,10 @@ msgstr ""
 #: src/features/homepage/remember.tsx
 msgid "Happy to walk you through it on our call."
 msgstr "നമ്മുടെ കോളിൽ ഇത് വിശദമായി പറഞ്ഞുതരാൻ സന്തോഷമേയുള്ളൂ."
+
+#: src/features/homepage/page.tsx
+msgid "Harbor AI · Principal Platform Engineer"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "Hard for software to read"
@@ -10117,6 +10315,10 @@ msgstr "തിരശ്ചീന രേഖ"
 msgid "Hosted Link Hub"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Hosted Link Hub & Open Signals"
+msgstr ""
+
 #: src/features/homepage/sections.tsx
 msgid "Hosting and development are paid for by people like you. Optional tip:"
 msgstr "നിങ്ങളെപ്പോലുള്ള ആളുകളാണ് ഹോസ്റ്റിംഗും വികസനവും പണം നൽകുന്നത്. ഓപ്ഷണൽ നുറുങ്ങ്:"
@@ -10128,6 +10330,10 @@ msgstr "മണിക്കൂർ"
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "how a skill or language level is drawn"
 msgstr "സ്കിൽ അല്ലെങ്കിൽ ഭാഷാ ലെവൽ എങ്ങനെ വരയ്ക്കുന്നു"
+
+#: src/features/homepage/page.tsx
+msgid "How an application moves from job posting to interview"
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "How did it go?"
@@ -10145,11 +10351,6 @@ msgstr "ജോലി അപേക്ഷകൾ എത്രത്തോളം ല
 #: src/features/career/offers.tsx
 msgid "How is the bonus decided, and how much of it was paid out last year?"
 msgstr "ബോണസ് എങ്ങനെയാണ് തീരുമാനിക്കുന്നത്, കഴിഞ്ഞ വർഷം അതിൽ എത്ര നൽകി?"
-
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
-msgid "How it works"
-msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "How it's used"
@@ -10387,6 +10588,14 @@ msgstr "ഒരു റെസ്യൂമെ ഇറക്കുമതി ചെയ
 msgid "Import a Word file instead"
 msgstr "പകരം ഒരു Word ഫയൽ ഇറക്കുമതി ചെയ്യുക"
 
+#: src/features/homepage/page.tsx
+msgid "Import an existing PDF, Word (.docx), or JSON resume to populate your master sections without retyping."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Import an existing PDF, Word, or JSON resume (or start blank), then tag optional bullets with skill keywords for automatic 1-page fitting."
+msgstr ""
+
 #: src/routes/dashboard/applications/index.tsx
 msgid "Import CSV…"
 msgstr "CSV ഇറക്കുമതി ചെയ്യുക…"
@@ -10429,12 +10638,8 @@ msgstr "നിങ്ങളുടെ കൈവശമുള്ള റെസ്യ�
 msgid "Import the resume you have and every section is laid out for you to refine, or start from a blank page. Drop a PDF, Word or JSON file anywhere here."
 msgstr "നിങ്ങളുടെ കൈവശമുള്ള റെസ്യൂമെ ഇംപോർട്ട് ചെയ്യുക, മെച്ചപ്പെടുത്താൻ എല്ലാ വിഭാഗവും ക്രമീകരിച്ച് നൽകും, അല്ലെങ്കിൽ ശൂന്യ പേജിൽ നിന്ന് തുടങ്ങുക. ഇവിടെ എവിടെയും PDF, Word അല്ലെങ്കിൽ JSON ഫയൽ ഇടുക."
 
-#: src/features/career/today.tsx
-msgid "Import your resume"
-msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Import your resume and add facts about your work. Prepare a resume and cover letter for each role, then apply with the employer."
+#: src/features/homepage/page.tsx
+msgid "Import your current resume PDF or DOCX (and tag optional bullets with skill keywords if you want automatic 1-page fitting)."
 msgstr ""
 
 #: src/features/applications/components/detail/activity.tsx
@@ -10531,9 +10736,17 @@ msgstr "Word-ൽ: File › Save as › PDF. യഥാർത്ഥ ടെക്�
 msgid "In your resume"
 msgstr "നിങ്ങളുടെ റെസ്യൂമെയിൽ"
 
+#: src/features/homepage/page.tsx
+msgid "Included"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "രണ്ട് വരികൾ ഒന്നായി ലയിക്കാതിരിക്കാൻ വരി അകലം കൂട്ടുക."
+
+#: src/features/homepage/page.tsx
+msgid "Incremental Gmail OAuth (gmail.readonly, gated separately from Sign in with Google) and TLS IMAP connectors scan new messages in memory every ten minutes without storing raw email bodies."
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Indent"
@@ -10563,9 +10776,21 @@ msgstr "ഇൻലൈൻ"
 msgid "Insights"
 msgstr "ഉൾക്കാഴ്ചകൾ"
 
+#: src/features/homepage/page.tsx
+msgid "Instead of duplicating and hand-trimming separate resume files for every employer, mark core entries as required and tag optional bullets, roles, and projects with skill keywords."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Intake"
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Integrations"
 msgstr "സംയോജനങ്ങൾ"
+
+#: src/features/homepage/page.tsx
+msgid "Interactive workflow tutorial"
+msgstr ""
 
 #: src/libs/resume/section.tsx
 msgid "Interests"
@@ -10578,7 +10803,7 @@ msgstr "ഇൻ്റർഫേസ് ഭാഷ"
 #: src/features/job-feed/recommended-feed.tsx
 #: src/features/settings/applicant-integrations.tsx
 msgid "Internship"
-msgstr ""
+msgstr "ഇന്റേൺഷിപ്പ്"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10608,6 +10833,10 @@ msgstr "അഭിമുഖം · {when} · {inDays}"
 msgid "Interview {time}"
 msgstr "അഭിമുഖം {time}"
 
+#: src/features/homepage/page.tsx
+msgid "Interview Briefings, Practice & Offers"
+msgstr ""
+
 #: src/features/applications/calendar.ts
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview deleted"
@@ -10621,10 +10850,6 @@ msgstr "അഭിമുഖം കഴിഞ്ഞു"
 #: src/features/homepage/prepare.tsx
 msgid "Interview in {duration}"
 msgstr "{duration}-ൽ അഭിമുഖം"
-
-#: src/features/homepage/page.tsx
-msgid "Interview invitations, screening requests, and coding assessments appear in Today."
-msgstr ""
 
 #: src/features/mail-sync/triage-banner.tsx
 msgid "Interview invite"
@@ -10663,6 +10888,10 @@ msgstr "അഭിമുഖ തയ്യാറെടുപ്പ് · ഒരു 
 msgid "Interview preparation"
 msgstr "അഭിമുഖ തയ്യാറെടുപ്പ്"
 
+#: src/features/homepage/page.tsx
+msgid "Interview round scheduled · 2 Link Hub opens · Briefing ready"
+msgstr ""
+
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview saved"
 msgstr "അഭിമുഖം സേവ് ചെയ്തു"
@@ -10691,6 +10920,10 @@ msgstr "അഭിമുഖം നടത്തുന്നയാൾ"
 #: src/features/career/today.tsx
 msgid "Interviews, follow-ups and offer deadlines appear here once you save a job."
 msgstr "നിങ്ങൾ ഒരു ജോലി സേവ് ചെയ്താൽ അഭിമുഖങ്ങളും ഫോളോ-അപ്പുകളും ഓഫർ അവസാന തീയതികളും ഇവിടെ കാണാം."
+
+#: src/features/career/today.tsx
+msgid "Interviews, follow-ups, offer deadlines, and Link Hub open activity appear here once applications are under consideration."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Is equity part of the offer?"
@@ -10877,8 +11110,8 @@ msgstr "ജോലി വിവരണം"
 msgid "Job discovery filters"
 msgstr ""
 
-#: src/features/homepage/footer.tsx
-msgid "Job discovery, email sync, and application tracking. Together."
+#: src/libs/seo.ts
+msgid "Job discovery, 1-page resume fitting, and inbox tracking"
 msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
@@ -11061,6 +11294,10 @@ msgstr "എൻ്റെ കോഡുകൾ നിലനിർത്തുക"
 msgid "Keep on one page"
 msgstr "ഒരു പേജിൽ സൂക്ഷിക്കുക"
 
+#: src/features/homepage/page.tsx
+msgid "Keep one master resume and automatically pack the best-matching excerpts onto a single page"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 msgid "Keep passkey"
 msgstr "പാസ്‌കീ നിലനിർത്തുക"
@@ -11108,6 +11345,10 @@ msgstr "ഉപയോക്തൃനാമം നിലനിർത്തുക"
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
 msgid "Keep with it"
 msgstr "ഇതോടൊപ്പം സൂക്ഷിക്കുക"
+
+#: src/features/homepage/page.tsx
+msgid "Keep your board focused on active applications and prepare for every interview round"
+msgstr ""
 
 #. Title on the registration page for a guest, who is here to keep what they made
 #: src/features/auth/pages/register.tsx
@@ -11502,10 +11743,6 @@ msgstr "നീളം ഒരു കുറവല്ല, ഒരു സാർവത�
 #: src/features/assistant/conversation.tsx
 msgid "Let the assistant search facts and stories you share with all applications, read-only"
 msgstr "എല്ലാ അപേക്ഷകളുമായി നിങ്ങൾ പങ്കിടുന്ന വസ്തുതകളും കഥകളും അസിസ്റ്റൻറിന് വായിക്കാൻ മാത്രം തിരയാൻ അനുവദിക്കുക"
-
-#: src/features/homepage/page.tsx
-msgid "Let the replies update you"
-msgstr ""
 
 #: src/features/settings/ai/mcp.tsx
 msgid "Lets an AI client work with your documents and applications. Sign in from the client, or use an API key."
@@ -12010,6 +12247,7 @@ msgid "locked"
 msgstr "ലോക്ക് ചെയ്തു"
 
 #: src/features/documents/document-card.tsx
+#: src/features/homepage/page.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
 msgid "Locked"
@@ -12178,10 +12416,6 @@ msgstr "സ്വകാര്യമാക്കുക"
 #: src/features/documents/documents-page.tsx
 msgid "Make public"
 msgstr "പൊതുവാക്കുക"
-
-#: src/features/homepage/page.tsx
-msgid "Make the application yours"
-msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Make the opening stronger"
@@ -12356,6 +12590,14 @@ msgstr ""
 msgid "Matched on this device against <0>{0}</0>{1} · not scored"
 msgstr "ഈ ഉപകരണത്തിൽ <0>{0}</0>{1}-മായി ഒത്തുനോക്കി · സ്കോർ ചെയ്തിട്ടില്ല"
 
+#: src/features/homepage/page.tsx
+msgid "Matched Receipt · Cedar Labs"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
+msgstr ""
+
 #. placeholder {0}: row.matches.join(", ")
 #: src/features/career/today.tsx
 msgid "matches {0}"
@@ -12372,6 +12614,14 @@ msgstr "റെസ്യൂമെയുമായി പൊരുത്തപ്�
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Matches: {0}"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Matches: Backend Engineer · Remote · Go · PostgreSQL"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Matching template typography, vector links, and 1-page Forme-fitted excerpts…"
 msgstr ""
 
 #: src/features/career/shared.tsx
@@ -12434,6 +12684,10 @@ msgstr "മുമ്പത്തെ എൻട്രിയിലേക്ക് �
 msgid "Merged into the entry above"
 msgstr "മുകളിലെ എൻട്രിയിലേക്ക് ലയിപ്പിച്ചു"
 
+#: src/features/homepage/page.tsx
+msgid "Merges your edited 1-page cover letter and fitted 1-page resume losslessly with pdf-lib, preserving vector text, embedded fonts, and clickable links."
+msgstr ""
+
 #: src/features/career/workspace/messages.tsx
 msgid "Message saved with this application"
 msgstr "ഈ അപേക്ഷയോടൊപ്പം സേവ് ചെയ്ത സന്ദേശം"
@@ -12487,6 +12741,10 @@ msgstr "മിനിമൽ"
 msgid "Minimum base salary"
 msgstr "കുറഞ്ഞ അടിസ്ഥാന ശമ്പളം"
 
+#: src/features/homepage/page.tsx
+msgid "Mints an opaque /u/handle/token referral URL per application, injects it into your PDF headers, and counts human opens and clicks while filtering bots."
+msgstr ""
+
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "തെളിവില്ല എന്നതിനർത്ഥം നിങ്ങളുടെ കുറിപ്പുകളിൽ അത് ഇതുവരെ കാണിക്കുന്നില്ല എന്നാണ്, നിങ്ങൾക്ക് അത് ഇല്ല എന്നല്ല."
@@ -12494,6 +12752,10 @@ msgstr "തെളിവില്ല എന്നതിനർത്ഥം നി�
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
 msgstr "MIT ലൈസൻസ്"
+
+#: src/features/homepage/page.tsx
+msgid "MIT licensed · AES-256-GCM encrypted credentials"
+msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
 #: src/features/homepage/prepare.tsx
@@ -12516,6 +12778,18 @@ msgstr "{label}-നുള്ള മോഡൽ"
 msgctxt "Template style tag"
 msgid "Modern"
 msgstr "ആധുനികം"
+
+#: src/features/homepage/page.tsx
+msgid "Modular Excerpt 1-Page Budget Fitter"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Modular Excerpt Budget Fitter"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Monitor long-term funnel conversion, stage progression, and per-application Link Hub engagement signals in one place."
+msgstr ""
 
 #: src/features/homepage/sheet.tsx
 msgid "Mono"
@@ -12795,6 +13069,10 @@ msgstr "{item} നീക്കുന്നത് റദ്ദാക്കി. �
 msgctxt "Template style tag"
 msgid "Muted sidebar"
 msgstr "മങ്ങിയ സൈഡ്ബാർ"
+
+#: src/features/homepage/page.tsx
+msgid "MV3 Extension, ATS URLs & Share Sheet"
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "My job was to find out why, without adding support work."
@@ -13143,6 +13421,7 @@ msgstr "അടുത്ത റൗണ്ട്"
 #: src/features/applications/components/detail/next-step-card.tsx
 #: src/features/applications/components/list-view.tsx
 #: src/features/career/workspace/overview.tsx
+#: src/features/homepage/page.tsx
 msgid "Next step"
 msgstr "അടുത്ത ഘട്ടം"
 
@@ -14424,6 +14703,10 @@ msgstr "AI സഹായിയെ തുറക്കുക"
 msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "ഇതുമായി താരതമ്യം ചെയ്ത് എന്ത് മെച്ചപ്പെട്ടു എന്ന് കാണാൻ ഒരു ശ്രമം തുറക്കുക."
 
+#: src/features/homepage/page.tsx
+msgid "Open any application workspace to run Reactive Resume's Fit analysis, generate interview briefings from your Knowledge facts and STAR stories, practise Q&A, log debrief notes, and compare offers side by side."
+msgstr ""
+
 #: src/features/career/offers.tsx
 #: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
@@ -14496,17 +14779,9 @@ msgstr "റെസ്യൂമെ തുറക്കുക"
 msgid "Open sent version"
 msgstr "അയച്ച പതിപ്പ് തുറക്കുക"
 
-#: src/features/homepage/page.tsx
-msgid "Open Settings → Preferences → Email Sync. Connect Gmail when available, or use an IMAP mailbox with an app password."
-msgstr ""
-
 #: src/features/resume/share/web-page-text.ts
 msgid "Open Share"
 msgstr "പങ്കിടുക തുറക്കുക"
-
-#: src/features/homepage/page.tsx
-msgid "Open source. Built on Reactive Resume. You stay in control."
-msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Open stories"
@@ -14552,6 +14827,14 @@ msgstr "ട്രാഷ് തുറക്കുക"
 msgid "Open web page"
 msgstr "വെബ് പേജ് തുറക്കുക"
 
+#: src/features/homepage/page.tsx
+msgid "Open workspace"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Open-source job application workstation · Built on Reactive Resume"
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "OpenAI, Anthropic, Gemini, Ollama and more"
 msgstr "OpenAI, Anthropic, Gemini, Ollama തുടങ്ങിയവ"
@@ -14568,6 +14851,10 @@ msgstr "{0}-ന് തുറന്നു"
 #: src/features/homepage/remember.tsx
 msgid "Opening"
 msgstr "ആമുഖം"
+
+#: src/features/homepage/page.tsx
+msgid "Opening that referral link shows your curated portfolio links while recording employer opens and outbound clicks with bot, scanner, and self-view filtering (and zero visitor IP logging)."
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "Opening the file"
@@ -14602,11 +14889,11 @@ msgid "Optional · none selected"
 msgstr "ഓപ്ഷണൽ · ഒന്നും തിരഞ്ഞെടുത്തിട്ടില്ല"
 
 #: src/features/homepage/page.tsx
-msgid "Optional browser push alerts help you notice employer requests."
+msgid "Optional Excerpt — Legacy iOS Prototype (2021)"
 msgstr ""
 
-#: src/features/career/today.tsx
-msgid "Optional. You can explore jobs and manage applications without connecting email."
+#: src/features/homepage/page.tsx
+msgid "Optional Excerpt — PostgreSQL Query Planner Tuning"
 msgstr ""
 
 #: src/components/ui/combobox.tsx
@@ -14846,6 +15133,10 @@ msgstr "പേജ് {pageNumber} / {totalPages}"
 msgid "Page 1"
 msgstr "പേജ് 1"
 
+#: src/features/homepage/page.tsx
+msgid "PAGE 1 · COVER LETTER"
+msgstr ""
+
 #: src/routes/builder/letter/-components/letter-page.tsx
 msgid "Page 1 of {pages} · {formatLabel}"
 msgstr "പേജ് 1 / {pages} · {formatLabel}"
@@ -14854,9 +15145,21 @@ msgstr "പേജ് 1 / {pages} · {formatLabel}"
 msgid "Page 1 of {pages} · {formatLabel} · read-only"
 msgstr "പേജ് 1 / {pages} · {formatLabel} · വായിക്കാൻ മാത്രം"
 
+#: src/features/homepage/page.tsx
+msgid "Page 1 tailored cover letter + Page 2 one-page resume (6 of 9 modular excerpts fitted cleanly)."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "PAGE 2 · 1-PAGE RESUME"
+msgstr ""
+
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/pages.tsx
 msgid "Page added"
 msgstr "പേജ് ചേർത്തു"
+
+#: src/features/homepage/page.tsx
+msgid "Page budget: 1.0 / 1 page"
+msgstr ""
 
 #. placeholder {0}: fit.data.before
 #. placeholder {1}: fit.data.after
@@ -15202,6 +15505,14 @@ msgstr "ഫോട്ടോ സെറ്റിംഗ്സ്"
 msgid "Pick a color from the screen"
 msgstr "സ്ക്രീനിൽ നിന്ന് ഒരു നിറം എടുക്കുക"
 
+#: src/features/career/today.tsx
+msgid "Pick a posting from Matched jobs below, clip one with the browser extension, or paste an ATS URL to fit a one-page resume and cover letter."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Pick a role from Today → Matched jobs (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Pick a time after now."
 msgstr "ഇപ്പോഴത്തേതിന് ശേഷമുള്ള ഒരു സമയം തിരഞ്ഞെടുക്കുക."
@@ -15302,6 +15613,10 @@ msgstr "പോളിഷ്"
 msgctxt "Template style tag"
 msgid "Polished"
 msgstr "മിനുസമാർന്നത്"
+
+#: src/features/homepage/page.tsx
+msgid "Polls Greenhouse, Lever, Ashby, and Remotive JSON boards (plus optional JobSpy multi-board scraping) into a weighted PostgreSQL GIN full-text index."
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Port"
@@ -15535,6 +15850,7 @@ msgid "Preferences · what you are looking for"
 msgstr "മുൻഗണനകൾ · നിങ്ങൾ തിരയുന്നത്"
 
 #: src/features/career/today.tsx
+#: src/features/homepage/page.tsx
 #: src/features/homepage/prepare.tsx
 msgid "Prepare"
 msgstr "തയ്യാറെടുപ്പ്"
@@ -15559,6 +15875,10 @@ msgstr "ഡ്രാഫ്റ്റുകൾ തയ്യാറാക്കു�
 #: src/features/career/career-page.tsx
 msgid "Prepare for {day}'s interview at {0}"
 msgstr "{0}-ലെ {day} അഭിമുഖത്തിന് തയ്യാറെടുക്കുക"
+
+#: src/features/homepage/page.tsx
+msgid "Prepare for upcoming rounds with role-specific briefings, interactive Q&A practice, post-interview debrief transcripts, and structured multi-currency offer comparisons."
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Prepare me for the interview"
@@ -15666,6 +15986,10 @@ msgstr "മുൻ മാസം"
 msgid "Previous question"
 msgstr "മുമ്പത്തെ ചോദ്യം"
 
+#: src/features/homepage/page.tsx
+msgid "Previous step"
+msgstr ""
+
 #: src/features/templates/gallery.tsx
 msgid "Previous template"
 msgstr "മുമ്പത്തെ ടെംപ്ലേറ്റ്"
@@ -15698,6 +16022,10 @@ msgstr "അയക്കുന്നതിന് മുൻപ് ഫോം ഒര
 #: src/features/resume/share/share-panel.tsx
 msgid "Privacy"
 msgstr "സ്വകാര്യത"
+
+#: src/features/homepage/page.tsx
+msgid "Privacy & Push"
+msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Privacy and downloads"
@@ -15786,6 +16114,10 @@ msgstr "പ്രോഗ്രസ് ബാർ ലെവലുകൾ"
 msgid "Projects"
 msgstr "പ്രോജക്ടുകൾ"
 
+#: src/features/homepage/page.tsx
+msgid "Promoted automatically to Under Consideration."
+msgstr ""
+
 #: src/features/homepage/hero.tsx
 msgid "Promoted to lead, 2021"
 msgstr "2021-ൽ ലീഡായി സ്ഥാനക്കയറ്റം ലഭിച്ചു"
@@ -15813,6 +16145,10 @@ msgstr "ഒരു ഡ്രാഫ്റ്റ് നിർദ്ദേശിക�
 #: src/features/resume/builder/password-dialog.tsx
 msgid "Protect your resume with a password"
 msgstr "നിങ്ങളുടെ റിസ്യൂം പാസ്‌വേഡ് കൊണ്ട് സംരക്ഷിക്കുക"
+
+#: src/features/homepage/page.tsx
+msgid "Protects mailbox credentials and push endpoints with HKDF-derived per-user AES-256-GCM keys and delivers VAPID Browser Web Push alerts on recruiter replies."
+msgstr ""
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/hero.tsx
@@ -15894,6 +16230,10 @@ msgstr "എന്റെ റെസ്യൂമെയിൽ നിന്ന് വ
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Pull from my resume"
 msgstr "എന്റെ റെസ്യൂമെയിൽ നിന്ന് എടുക്കുക"
+
+#: src/features/homepage/page.tsx
+msgid "Pull structured postings from employer ATS boards or clip any role in one click"
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Purple"
@@ -16045,25 +16385,45 @@ msgstr "Re: സീനിയർ പ്രോഡക്റ്റ് ഡിസൈന
 msgid "Reactive Apply {__APP_VERSION__} · MIT"
 msgstr "Reactive Apply {__APP_VERSION__} · MIT"
 
+#: src/features/homepage/page.tsx
+msgid "Reactive Apply combines Reactive Resume’s document builder and career workspace with automated ATS job discovery, Forme WebAssembly one-page resume fitting, combined two-page Cover Letter + Resume PDFs, per-application referral link tracking, and read-only Gmail or IMAP pipeline updates."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Reactive Apply enhancements"
+msgstr ""
+
+#: src/features/homepage/header.tsx
+msgid "Reactive Apply features"
+msgstr ""
+
 #: src/features/homepage/footer.tsx
 msgid "Reactive Apply is an independent fork of <0>Reactive Resume</0>, created by <1>Amruth Pillai</1> and developed with its open-source contributors."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Reactive Apply is built directly on Reactive Resume v6, preserving its full resume studio, template library, career knowledge vault, interview coaching tools, and native mobile support."
 msgstr ""
 
 #: src/features/settings/preferences.tsx
 msgid "Reactive Apply is translated by volunteers."
 msgstr "Reactive Apply വിവർത്തനം ചെയ്യുന്നത് സന്നദ്ധപ്രവർത്തകരാണ്."
 
+#: src/features/career/today.tsx
+msgid "Reactive Apply quick-start workflow"
+msgstr ""
+
 #: src/features/homepage/footer.tsx
 msgid "Reactive Apply source"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Reactive Resume handles document design and interview preparation; Reactive Apply closes the operational gaps around finding postings, fitting strict page budgets, bundling cover letters, and keeping your tracker accurate without manual data entry."
 msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Reactive Resume is open source under the MIT License. Amruth Pillai and a community of contributors keep it running, and donations pay for hosting and development. There’s no paid tier."
 msgstr "Reactive Resume MIT ലൈസൻസിന് കീഴിലുള്ള ഓപ്പൺ സോഴ്‌സാണ്. Amruth Pillai-യും ഒരു കൂട്ടം സംഭാവകരുമാണ് ഇത് നടത്തിക്കൊണ്ടുപോകുന്നത്, ഹോസ്റ്റിംഗിനും വികസനത്തിനുമുള്ള ചെലവ് സംഭാവനകളിലൂടെയാണ്. പണമടച്ചുള്ള പ്ലാൻ ഇല്ല."
-
-#: src/features/homepage/page.tsx
-msgid "Reactive Resume provides the editor, templates, and career tools. Reactive Apply connects that foundation to your inbox and job discovery."
-msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -16191,6 +16551,10 @@ msgstr "എക്സ്പോർട്ടുകളും കോച്ചിം�
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Read your whole account, including exports and coaching conversations."
 msgstr "എക്സ്പോർട്ടുകളും കോച്ചിംഗ് സംഭാഷണങ്ങളും ഉൾപ്പെടെ നിങ്ങളുടെ മുഴുവൻ അക്കൗൺ്റ്റും വായിക്കുക."
+
+#: src/features/homepage/page.tsx
+msgid "Read-Only Gmail & IMAP Automation"
+msgstr ""
 
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Read, change and delete documents and applications (legacy connection)."
@@ -16331,10 +16695,6 @@ msgstr "സ്വീകർത്താവ്, തീയതി, അഭിവാ�
 msgid "Recognized receipt matched to your draft"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Recognized receipts update matching drafts. Interview invites and assessments surface in Today. Confirm unmatched receipts before adding them."
-msgstr ""
-
 #: src/features/settings/ai/provider-model.tsx
 msgid "Recommended"
 msgstr "ശുപാർശ ചെയ്യുന്നവ"
@@ -16350,6 +16710,10 @@ msgstr "വീണ്ടും റെക്കോർഡ് ചെയ്യുക"
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Record application"
 msgstr "ജോലി അപേക്ഷ രേഖപ്പെടുത്തുക"
+
+#: src/features/career/today.tsx
+msgid "Record quantified accomplishments once so cover letter drafts, Fit checks, and interview briefings stay grounded in real work."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Record your answer"
@@ -16530,6 +16894,10 @@ msgstr "നിരസിച്ചു"
 msgid "Rejected"
 msgstr "നിരസിച്ചു"
 
+#: src/features/homepage/page.tsx
+msgid "Rejection emails update application status automatically, while pre-screens, coding challenges, and interview invites surface at the top of Today and trigger optional Browser Web Push notifications."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Relationship"
 msgstr "ബന്ധം"
@@ -16630,6 +16998,7 @@ msgid "remote only"
 msgstr "റിമോട്ട് മാത്രം"
 
 #: src/features/career/offers.tsx
+#: src/features/homepage/page.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Remote only"
 msgstr "റിമോട്ട് മാത്രം"
@@ -16975,6 +17344,10 @@ msgstr "ആവശ്യപ്പെട്ട ശമ്പളം"
 #: src/features/resume/share/share-panel.tsx
 msgid "Require a password"
 msgstr "ഒരു പാസ്‌വേഡ് ആവശ്യമാണ്"
+
+#: src/features/homepage/page.tsx
+msgid "Required item · Always included"
+msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/workspace/fit.tsx
@@ -17362,10 +17735,6 @@ msgstr "വീണ്ടും അവലോകനം ചെയ്യുക"
 msgid "Review and use"
 msgstr "അവലോകനം ചെയ്ത് ഉപയോഗിക്കുക"
 
-#: src/features/homepage/page.tsx
-msgid "Review before you act"
-msgstr ""
-
 #: src/features/career/workspace/answer-library.tsx
 msgid "Review before you reuse it"
 msgstr "വീണ്ടും ഉപയോഗിക്കുന്നതിന് മുമ്പ് അവലോകനം ചെയ്യുക"
@@ -17583,6 +17952,10 @@ msgstr "വരയിട്ട തലക്കെട്ടുകൾ"
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "Run again"
 msgstr "വീണ്ടും പ്രവർത്തിപ്പിക്കുക"
+
+#: src/features/homepage/page.tsx
+msgid "Run free browser ATS checker"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Run research with customers"
@@ -17867,14 +18240,6 @@ msgstr "വാചാലത സേവ് ചെയ്യുക"
 msgid "Save your backup codes"
 msgstr "നിങ്ങളുടെ ബാക്കപ്പ് കോഡുകൾ സേവ് ചെയ്യുക"
 
-#: src/features/homepage/page.tsx
-msgid "Save your target roles, locations, and preferences. Matched jobs arrive in Today, ready for you to review."
-msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Save your target roles, locations, and preferences. Review matched jobs below and choose Tailor & draft to start an application."
-msgstr ""
-
 #: src/features/resume/share/format.ts
 msgid "saved"
 msgstr "രക്ഷിച്ചു"
@@ -17980,6 +18345,10 @@ msgstr "സേവ് ചെയ്ത പകർപ്പ്"
 #: src/features/assistant/save-posting.tsx
 msgid "Saved description"
 msgstr "സംരക്ഷിച്ച വിവരണം"
+
+#: src/features/homepage/page.tsx
+msgid "Saved drafts (2)"
+msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Saved experience preferences"
@@ -18136,11 +18505,19 @@ msgstr "ഷെഡ്യൂളുകൾ"
 msgid "School"
 msgstr "സ്കൂൾ"
 
+#: src/features/homepage/page.tsx
+msgid "Scores skill-tagged bullets and projects against the job description and packs optional items greedily via Forme WASM so your resume never spills onto page two."
+msgstr ""
+
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
 #: src/features/applications/stages.ts
 msgid "Screening"
 msgstr "സ്ക്രീനിംഗ്"
+
+#: src/features/homepage/page.tsx
+msgid "Screening · Technical assessment due Friday"
+msgstr ""
 
 #: src/features/applications/components/calendar-view.tsx
 msgid "Screening {time}"
@@ -18440,6 +18817,10 @@ msgstr "കാണുന്ന എല്ലാ അപേക്ഷകളും ത
 msgid "Select an AI provider"
 msgstr "ഒരു AI ദാതാവിനെ തിരഞ്ഞെടുക്കുക"
 
+#: src/features/homepage/page.tsx
+msgid "Select each stage below to see how Reactive Apply connects job intake, document fitting, referral link tracking, and inbox automation—and exactly where each tool lives once you sign in."
+msgstr ""
+
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Select new facts"
 msgstr "പുതിയ വസ്തുതകൾ തിരഞ്ഞെടുക്കുക"
@@ -18562,15 +18943,20 @@ msgstr "ജോലി പോസ്റ്റിംഗ്, നിങ്ങൾ ല�
 msgid "Sends this story and the facts switched on to your AI connection. Without one, nothing is sent."
 msgstr "ഈ കഥയും ഓണാക്കിയ വസ്തുതകളും നിങ്ങളുടെ AI കണക്ഷനിലേക്ക് അയയ്ക്കുന്നു. കണക്ഷൻ ഇല്ലെങ്കിൽ ഒന്നും അയയ്ക്കില്ല."
 
+#: src/features/homepage/page.tsx
 #: src/features/job-feed/recommended-feed.tsx
 #: src/features/settings/applicant-integrations.tsx
 msgid "Senior"
-msgstr ""
+msgstr "സീനിയർ"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Senior"
 msgstr "സീനിയർ"
+
+#: src/features/homepage/page.tsx
+msgid "Senior Backend Engineer"
+msgstr ""
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -18675,15 +19061,15 @@ msgstr "രണ്ട് ഘട്ട സ്ഥിരീകരണം ഓണാക
 msgid "Set by you"
 msgstr "നിങ്ങൾ സജ്ജമാക്കിയത്"
 
-#: src/features/career/today.tsx
-msgid "Set job preferences"
-msgstr ""
-
 #. Primary action button to add a password to an account without one
 #: src/dialogs/auth/set-password.tsx
 #: src/features/resume/builder/password-dialog.tsx
 msgid "Set password"
 msgstr "പാസ്‌വേഡ് സജ്ജമാക്കുക"
+
+#: src/features/homepage/page.tsx
+msgid "Set target roles and salary/remote requirements in Career → Preferences, and optionally enable Gmail, IMAP, or Hosted Link Hub in Settings → Preferences."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Set the document language when exporting."
@@ -18700,10 +19086,6 @@ msgstr "സജ്ജമാക്കുക"
 #: src/features/assistant/provider-setup.tsx
 msgid "Set up AI"
 msgstr "AI സജ്ജീകരിക്കുക"
-
-#: src/features/career/today.tsx
-msgid "Set up email sync"
-msgstr ""
 
 #: src/features/settings/account/security.tsx
 msgid "Set up two-step verification"
@@ -18754,6 +19136,10 @@ msgstr "നിങ്ങളുടെ പാസ്‌വേഡ് സജ്ജമ�
 #: src/routes/dashboard/settings/route.tsx
 msgid "Settings"
 msgstr "സെറ്റിംഗ്സ്"
+
+#: src/features/homepage/page.tsx
+msgid "Settings → Preferences → Mail sync · Today → Mail to review"
+msgstr ""
 
 #: src/routes/dashboard/settings/route.tsx
 msgid "Settings sections"
@@ -18970,10 +19356,6 @@ msgstr "കുറച്ച് കാണിക്കുക"
 #: src/features/resume/editor/write/fields.tsx
 msgid "Show link in title"
 msgstr "ശീർഷകത്തിൽ ലിങ്ക് കാണിക്കുക"
-
-#: src/features/homepage/page.tsx
-msgid "Show me how"
-msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 #: src/features/resume/editor/check/writing-tab.tsx
@@ -19265,6 +19647,10 @@ msgstr "സൈസ്"
 msgid "Skill"
 msgstr "സ്കിൽ"
 
+#: src/features/homepage/page.tsx
+msgid "Skill tags matched: postgresql, indexing, latency (+94 fit)"
+msgstr ""
+
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -19279,11 +19665,8 @@ msgstr "ഒഴിവാക്കുക"
 msgid "Skip and upload"
 msgstr "ഒഴിവാക്കി അപ്‌ലോഡ് ചെയ്യുക"
 
-#: src/features/homepage/page.tsx
-msgid "Skip to content"
-msgstr "ഉള്ളടക്കത്തിലേക്ക് പോകുക"
-
 #: src/features/homepage/marketing-layout.tsx
+#: src/features/homepage/page.tsx
 #: src/routes/_home/route.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "Skip to main content"
@@ -19462,10 +19845,6 @@ msgstr "\"Mar 2022\" എന്ന പോലെ മാസം എഴുതുക."
 msgid "Spelling, length and what's missing"
 msgstr "അക്ഷരത്തെറ്റ്, നീളം, നഷ്ടമായവ"
 
-#: src/features/homepage/page.tsx
-msgid "Spend less time updating.<0/>More time moving forward."
-msgstr ""
-
 #: src/features/career/workspace/practise.tsx
 #: src/features/career/workspace/saved.tsx
 msgid "spoken"
@@ -19505,6 +19884,10 @@ msgstr "അടുക്കിയ ഹെഡറുകൾ"
 #: src/features/job-feed/recommended-feed.tsx
 #: src/features/settings/applicant-integrations.tsx
 msgid "Staff"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Staff Systems Engineer"
 msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
@@ -19604,6 +19987,7 @@ msgstr "ഒരു അവലോകനം തുടങ്ങുക"
 msgid "Start a resume or a cover letter: blank, from a copy, or from a file."
 msgstr "ഒരു റെസ്യൂമെയോ കവർ ലെറ്ററോ തുടങ്ങുക: ശൂന്യമായി, ഒരു പകർപ്പിൽ നിന്ന്, അല്ലെങ്കിൽ ഒരു ഫയലിൽ നിന്ന്."
 
+#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/documents/import/import-page.tsx
 msgid "Start blank"
@@ -19675,10 +20059,6 @@ msgstr "ടൈപ്പ് ചെയ്യാൻ തുടങ്ങുക. ഒ�
 msgid "Start with the sections most resumes have."
 msgstr "മിക്ക റെസ്യൂമെകളിലും ഉള്ള വിഭാഗങ്ങളിൽ നിന്ന് ആരംഭിക്കുക."
 
-#: src/features/homepage/page.tsx
-msgid "Start with your mailbox. Reactive Apply connects the jobs you find, the applications you prepare, and the replies that come back."
-msgstr ""
-
 #: src/features/homepage/ui.tsx
 msgid "Start your job search"
 msgstr ""
@@ -19736,6 +20116,10 @@ msgstr "ഘട്ടം {0} / 3"
 #: src/features/career/workspace/apply.tsx
 msgid "Step {0} of 6"
 msgstr "ഘട്ടം {0} / 6"
+
+#: src/features/career/today.tsx
+msgid "Step 0: Import or build your master resume"
+msgstr ""
 
 #: src/features/resume/builder/draft.ts
 msgid "Still saving your latest changes. They're kept on this device if you leave now."
@@ -19795,6 +20179,10 @@ msgstr "നിർത്തി. തിരുത്തലുകളൊന്നു�
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Store these backup codes somewhere safe. Each one signs you in once if you lose your device, and they won't be shown again."
 msgstr "ഈ ബാക്കപ്പ് കോഡുകൾ സുരക്ഷിതമായ എവിടെയെങ്കിലും സൂക്ഷിക്കുക. ഉപകരണം നഷ്ടപ്പെട്ടാൽ ഓരോന്നും ഒരിക്കൽ സൈൻ ഇൻ ചെയ്യാൻ സഹായിക്കും, ഇവ വീണ്ടും കാണിക്കില്ല."
+
+#: src/features/homepage/page.tsx
+msgid "Store verified career facts, quantified accomplishments, STAR interview stories, and reusable application answers once so tailoring never invents unsupported claims."
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Stored encrypted and used only for your requests. The service may charge."
@@ -19860,6 +20248,10 @@ msgctxt "Template style tag"
 msgid "Structured"
 msgstr "ഘടനാപരം"
 
+#: src/features/homepage/page.tsx
+msgid "Structured Editor & Print Templates"
+msgstr ""
+
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Stylesheet editor"
 msgstr "സ്റ്റൈൽഷീറ്റ് എഡിറ്റർ"
@@ -19880,6 +20272,10 @@ msgstr "{0}-ന്റെ അപേക്ഷാ പേജിൽ സ്വയം �
 #: src/features/career/workspace/apply.tsx
 msgid "Submit through the employer's application page yourself."
 msgstr "തൊഴിലുടമയുടെ അപേക്ഷാ പേജ് വഴി നിങ്ങൾ തന്നെ സമർപ്പിക്കുക."
+
+#: src/features/homepage/page.tsx
+msgid "Submitted a quick application on an external board without creating a draft first? Unmatched receipts appear in Today → Mail to review so you can add or dismiss them in one click."
+msgstr ""
 
 #. placeholder {0}: application.coverLetterName ?? "PDF"
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -19983,6 +20379,10 @@ msgstr "ആരംഭ, അവസാന തീയതികൾ മാറ്റു�
 msgid "Swedish"
 msgstr "സ്വീഡിഷ്"
 
+#: src/features/homepage/page.tsx
+msgid "Switch any resume to Whole-resume header-only mode whenever you want all entries kept intact while still tailoring your headline and header links for the target role."
+msgstr ""
+
 #: src/features/homepage/remember.tsx
 msgid "Switch it off"
 msgstr "ഇത് ഓഫാക്കുക"
@@ -19999,16 +20399,8 @@ msgstr "ഒരു നിരയിലേക്ക് മാറുക"
 msgid "Switched to one column"
 msgstr "ഒരു കോളത്തിലേക്ക് മാറി"
 
-#: src/features/career/today.tsx
-msgid "Sync is periodic. Check your mailbox for urgent requests and review detected updates."
-msgstr ""
-
 #: src/features/settings/applicant-integrations.tsx
 msgid "Sync needs attention. Check mailbox credentials or reconnect."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Sync runs periodically while the background service is available. Classification can miss a message or need correction. Check your mailbox for urgent requests."
 msgstr ""
 
 #: src/features/resume/builder/draft.ts
@@ -20077,6 +20469,7 @@ msgstr "ടാഗുകൾ…"
 msgid "Tailor"
 msgstr "ജോലി വിവരണവുമായി പൊരുത്തപ്പെടുക"
 
+#: src/features/homepage/page.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
 msgstr ""
@@ -20190,10 +20583,6 @@ msgstr "നിങ്ങൾ നയിച്ച ഒരു ഉൽപ്പന്ന
 msgid "Tell me about a time you disagreed with a colleague. How did you resolve it?"
 msgstr "ഒരു സഹപ്രവർത്തകനുമായി നിങ്ങൾ വിയോജിച്ച ഒരു സന്ദർഭത്തെക്കുറിച്ച് പറയൂ. അത് എങ്ങനെ പരിഹരിച്ചു?"
 
-#: src/features/career/today.tsx
-msgid "Tell us what you're looking for"
-msgstr ""
-
 #: src/libs/locale.ts
 msgid "Telugu"
 msgstr "തെലുങ്ക്"
@@ -20225,6 +20614,7 @@ msgstr "ടെംപ്ലേറ്റ്, തരം, നിറങ്ങൾ എ�
 
 #: src/features/homepage/design.tsx
 #: src/features/homepage/footer.tsx
+#: src/features/homepage/header.tsx
 #: src/features/homepage/marketing-layout.tsx
 msgid "Templates"
 msgstr "ടെംപ്ലേറ്റുകൾ"
@@ -20249,6 +20639,10 @@ msgstr "പേസ്റ്റ് ചെയ്ത പോസ്റ്റിംഗ�
 #: src/features/settings/ai/web-access.tsx
 msgid "Test"
 msgstr "ടെസ്റ്റ്"
+
+#: src/features/homepage/page.tsx
+msgid "Test a PDF in ATS checker"
+msgstr ""
 
 #: src/features/settings/ai/providers.tsx
 msgid "Test again"
@@ -20667,6 +21061,10 @@ msgstr "ആദ്യ കണക്ഷനാണ് ഡിഫോൾട്ട്. �
 msgid "The form's exact address"
 msgstr "ഫോമിന്റെ കൃത്യമായ വിലാസം"
 
+#: src/features/homepage/page.tsx
+msgid "The Forme WebAssembly layout engine measures real rendered page height, locks required sections, and greedily enables your highest-scoring optional excerpts while keeping the output strictly on one page."
+msgstr ""
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "The greeting follows the name."
 msgstr "പേരിന് പിന്നാലെയാണ് ആശംസ."
@@ -20897,10 +21295,6 @@ msgstr "കാരണം ഇൻസൈറ്റുകൾക്കായി സൂ�
 msgid "The records aren't visible yet. Check again later."
 msgstr "റെക്കോർഡുകൾ ഇതുവരെ ദൃശ്യമല്ല. പിന്നീട് വീണ്ടും പരിശോധിക്കുക."
 
-#: src/features/homepage/page.tsx
-msgid "The reply arrives.<0/>Your tracker catches up."
-msgstr ""
-
 #: src/routes/builder/letter/-components/design-panel.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "the resume"
@@ -20914,10 +21308,6 @@ msgstr "“{0}” എന്ന റെസ്യൂമെ"
 #: src/features/resume/share/history-tab.tsx
 msgid "The resume as it is"
 msgstr "റെസ്യൂമെ അതേപടി"
-
-#: src/features/homepage/footer.tsx
-msgid "The resume editor, templates, exports, and career workspace come from their work. This fork adds email-driven tracking and integrated job discovery. Thank you to everyone who built the foundation."
-msgstr ""
 
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 msgid "The resume editor."
@@ -21000,6 +21390,10 @@ msgstr "{0} ആരംഭം"
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "The steps your applications move through. Each one counts as a standard step, so reminders and Insights keep working."
 msgstr "നിങ്ങളുടെ അപേക്ഷകൾ കടന്നുപോകുന്ന ഘട്ടങ്ങൾ. ഓരോന്നും ഒരു സാധാരണ ഘട്ടമായി കണക്കാക്കും, അതിനാൽ ഓർമ്മപ്പെടുത്തലുകളും ഉൾക്കാഴ്ചകളും പ്രവർത്തിക്കും."
+
+#: src/features/homepage/footer.tsx
+msgid "The structured resume builder, print templates, ATS readability checker, and interview workspace come from their foundation. Reactive Apply extends that platform with ATS and JobSpy discovery feeds, Forme WASM one-page excerpt fitting, two-page submission PDFs, Hosted Link Hub open tracking, browser extension clipping, and read-only Gmail or IMAP pipeline automation."
+msgstr ""
 
 #: src/features/settings/ai/providers.tsx
 msgid "The test didn't run. Try again."
@@ -21577,6 +21971,10 @@ msgstr "ത്രെഡുകൾ"
 msgid "Three general questions for {0}'s {1} interview. They are simulated, not from {2}."
 msgstr "{0}-ലെ {1} അഭിമുഖത്തിനുള്ള മൂന്ന് പൊതു ചോദ്യങ്ങൾ. ഇവ സിമുലേറ്റ് ചെയ്തവയാണ്, {2}-ൽ നിന്നുള്ളതല്ല."
 
+#: src/features/homepage/page.tsx
+msgid "Three steps to set up your workspace"
+msgstr ""
+
 #: src/features/career/workspace/overview.tsx
 msgid "three stories"
 msgstr "മൂന്ന് കഥകൾ"
@@ -21725,6 +22123,14 @@ msgstr "ഇന്ന് {0}"
 msgid "Today {time}"
 msgstr "ഇന്ന് {time}"
 
+#: src/features/homepage/page.tsx
+msgid "Today → Matched jobs · Browser extension · Mobile Share Sheet"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Today → Matched jobs (PostgreSQL GIN ranked)"
+msgstr ""
+
 #. placeholder {0}: time(item.createdAt)
 #: src/features/career/workspace/saved.tsx
 msgid "today, {0}"
@@ -21806,6 +22212,10 @@ msgstr ""
 msgid "Tracked using Reactive Apply"
 msgstr "Reactive Apply ഉപയോഗിച്ച് ട്രാക്ക് ചെയ്തത്"
 
+#: src/features/homepage/page.tsx
+msgid "Tracker"
+msgstr ""
+
 #: src/features/homepage/sections.tsx
 msgid "Tracking"
 msgstr "ട്രാക്കിംഗ്"
@@ -21873,6 +22283,10 @@ msgstr "ട്രാഷ് ശൂന്യമാണ്"
 msgid "Trash was already empty"
 msgstr "ട്രാഷ് ഇതിനകം ശൂന്യമായിരുന്നു"
 
+#: src/features/homepage/page.tsx
+msgid "Trimmed"
+msgstr ""
+
 #: src/features/career/shared.tsx
 msgid "Trimming words"
 msgstr "വാക്കുകൾ കുറയ്ക്കുന്നു"
@@ -21886,6 +22300,7 @@ msgstr "ഈ ഉപകരണത്തെ 30 ദിവസത്തേക്ക് 
 msgid "Try {0}"
 msgstr "{0} പരീക്ഷിക്കുക"
 
+#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 msgid "Try a sample"
 msgstr "ഒരു സാമ്പിൾ പരീക്ഷിക്കുക"
@@ -22177,6 +22592,14 @@ msgstr "{0} പ്രമാണങ്ങളിൽ {unarchived} എണ്ണം �
 msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
 msgstr "{0} പ്രമാണങ്ങളിൽ {unarchived} എണ്ണം ആർക്കൈവിൽനിന്ന് തിരിച്ചെടുത്തു. പേജ് പുതുക്കിയ ശേഷം ആർക്കൈവിൽ ശേഷിക്കുന്നവ തിരിച്ചെടുക്കാൻ വീണ്ടും ശ്രമിക്കുക."
 
+#: src/features/homepage/page.tsx
+msgid "Under Consideration · Applied"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Under Consideration Default View"
+msgstr ""
+
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"
 msgstr "അടിവര"
@@ -22273,7 +22696,7 @@ msgid "Unlock editing"
 msgstr "എഡിറ്റിംഗ് അൺലോക്ക് ചെയ്യുക"
 
 #: src/features/homepage/page.tsx
-msgid "Unmatched application receipts wait for your confirmation."
+msgid "Unmatched Quick-Apply Receipt · Northwind"
 msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
@@ -22393,6 +22816,10 @@ msgstr "US Letter"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Usage"
 msgstr "ഉപയോഗം"
+
+#: src/features/homepage/page.tsx
+msgid "USD 175k–205k / yr"
+msgstr ""
 
 #. placeholder {0}: fallback.label
 #: src/features/assistant/connection-notice.tsx
@@ -22934,6 +23361,10 @@ msgstr "അഭിമുഖ ഫീഡ്ബാക്കിനായി കാത�
 msgid "Waiting to hear back"
 msgstr "തിരിച്ചു കേൾക്കാൻ കാത്തിരിക്കുന്നു"
 
+#: src/features/homepage/page.tsx
+msgid "Walk through the 5-step tutorial"
+msgstr ""
+
 #: src/features/resume/editor/write/improve.tsx
 msgid "Warmer"
 msgstr "കൂടുതൽ ഹൃദ്യമായി"
@@ -23020,6 +23451,10 @@ msgstr "വെബ് പേജ് പ്രിവ്യൂ"
 msgid "Web page settings"
 msgstr "വെബ് പേജ് സെറ്റിംഗ്സ്"
 
+#: src/features/homepage/page.tsx
+msgid "Web Push sent"
+msgstr ""
+
 #: src/features/ai/usage.tsx
 #: src/features/career/coach-thread.tsx
 msgid "Web research"
@@ -23082,10 +23517,6 @@ msgstr "വെയ്റ്റുകൾ"
 #: src/features/auth/pages/login.tsx
 msgid "Welcome back"
 msgstr "വീണ്ടും സ്വാഗതം"
-
-#: src/features/career/today.tsx
-msgid "Welcome to Reactive Apply"
-msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
 #: src/features/homepage/prepare.tsx
@@ -23236,6 +23667,10 @@ msgstr "പ്രധാനപ്പെട്ടത്"
 #: src/features/career/knowledge/preferences.tsx
 msgid "What matters to you"
 msgstr "നിങ്ങൾക്ക് പ്രധാനപ്പെട്ടത്"
+
+#: src/features/homepage/page.tsx
+msgid "What Reactive Apply adds on top of Reactive Resume"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What should change?"
@@ -23395,9 +23830,17 @@ msgstr "നിങ്ങളുടെ ജോലി തിരയലിനെക്�
 msgid "What's working"
 msgstr "എന്താണ് പ്രവർത്തിക്കുന്നത്"
 
+#: src/features/homepage/page.tsx
+msgid "When an employer sends an application confirmation email, Reactive Apply matches it to your saved Draft and promotes it to Applied (Under Consideration) automatically."
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "When do they need your answer?"
 msgstr "അവർക്ക് എപ്പോഴാണ് നിങ്ങളുടെ മറുപടി വേണ്ടത്?"
+
+#: src/features/homepage/page.tsx
+msgid "When Hosted Link Hub is enabled, Reactive Apply mints an opaque per-application URL (/u/handle/token) and places it in your PDF headers—either consolidating your profile links or sitting alongside them."
+msgstr ""
 
 #: src/features/career/workspace/coach-starters.ts
 msgid "When should I follow up, and what should I say?"
@@ -23607,6 +24050,11 @@ msgstr "ഇതിൽ ജോലി ചെയ്യുക"
 msgid "Work that runs on a timer. Results wait in <0>Today</0>; nothing is sent or created for you."
 msgstr "ടൈമറിൽ പ്രവർത്തിക്കുന്ന ജോലി. ഫലങ്ങൾ <0>ഇന്ന്</0> എന്നതിൽ കാത്തിരിക്കും; നിങ്ങൾക്കായി ഒന്നും അയയ്ക്കുകയോ സൃഷ്ടിക്കുകയോ ചെയ്യില്ല."
 
+#: src/features/homepage/footer.tsx
+#: src/features/homepage/header.tsx
+msgid "Workflow tutorial"
+msgstr ""
+
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
 msgid "Working on a copy made for {0}: the resume it came from is unchanged."
@@ -23631,6 +24079,10 @@ msgstr "ഒരു പകർപ്പിൽ ജോലി ചെയ്യുന്
 #: src/features/career/today.tsx
 msgid "workplace not stated"
 msgstr "ജോലിസ്ഥലം പറഞ്ഞിട്ടില്ല"
+
+#: src/features/homepage/page.tsx
+msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Works without AI or new research"
@@ -24016,6 +24468,10 @@ msgstr "നിങ്ങളുടെ അപേക്ഷാ പ്രൊഫൈല�
 msgid "Your application tracker"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Your Applications tracker defaults to roles currently Under Consideration (Applied, Screening, Interview, Offer), tucking unsubmitted drafts and closed roles behind quick filter chips."
+msgstr ""
+
 #: src/features/auth/layout.tsx
 msgid "Your applications, connected to your inbox."
 msgstr ""
@@ -24148,10 +24604,6 @@ msgstr "നിങ്ങളുടെ അനുഭവം, ഒരു പേജി�
 msgid "Your file"
 msgstr "നിങ്ങളുടെ ഫയൽ"
 
-#: src/features/career/today.tsx
-msgid "Your first three steps"
-msgstr ""
-
 #: src/features/career/workspace/prepare.tsx
 msgid "Your focus"
 msgstr "നിങ്ങളുടെ ശ്രദ്ധ"
@@ -24175,18 +24627,6 @@ msgstr "നിങ്ങളുടെ തലക്കെട്ടുകൾ ബോ�
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Your headline changed on the resume. The letter updated too."
 msgstr "റെസ്യൂമെയിൽ നിങ്ങളുടെ തലക്കെട്ട് മാറി. കത്തും പുതുക്കി."
-
-#: src/features/career/today.tsx
-msgid "Your inbox is part of your job search now."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Your inbox.<0/><1>Your next opportunity.</1>"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Your job search, connected"
-msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
 msgid "your Knowledge"

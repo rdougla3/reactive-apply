@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
@@ -64,13 +65,18 @@ it("keeps build-time prerender anonymous before any route is matched", async () 
 	expect(html).toContain('href="/auth/login"');
 	expect(html).not.toContain('href="/dashboard"');
 	expect(html).not.toContain("fictional-account");
+	expect(html).toContain('id="tutorial-panel-discover"');
+	expect(html).toContain("Pull structured postings from employer ATS boards or clip any role in one click");
 });
 
-it("introduces email tracking before job discovery and credits the original project", async () => {
+it("introduces the fork's features and preserves links to the original project and author", async () => {
 	render(await fixture(false));
-	expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Your inbox.Your next opportunity.");
-	expect(screen.getByRole("heading", { name: "Connect your email" })).toBeVisible();
-	expect(screen.getByText("Unmatched application receipts wait for your confirmation.")).toBeVisible();
+	expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+		"Find roles, tailor one-page application packets, and track replies automatically",
+	);
+	expect(screen.getByRole("heading", { name: "What Reactive Apply adds on top of Reactive Resume" })).toBeVisible();
+	expect(screen.getByRole("heading", { name: "Every core Reactive Resume capability stays intact" })).toBeVisible();
+
 	expect(screen.getByRole("link", { name: "Reactive Apply source" })).toHaveAttribute(
 		"href",
 		"https://github.com/rdougla3/reactive-apply",
@@ -83,4 +89,69 @@ it("introduces email tracking before job discovery and credits the original proj
 		"href",
 		"https://github.com/AmruthPillai",
 	);
+});
+
+it("switches all five tutorial panels and keeps Previous and Next within the workflow", async () => {
+	const user = userEvent.setup();
+	render(await fixture(false));
+	const tutorial = screen.getByRole("tablist", { name: "Application workflow tutorial steps" });
+	const previous = screen.getByRole("button", { name: "Previous step" });
+	const next = screen.getByRole("button", { name: "Next step" });
+	expect(within(tutorial).getByRole("tab", { selected: true })).toHaveAccessibleName(/Discover & clip roles/);
+	expect(previous).toBeDisabled();
+
+	for (const step of [
+		{ tab: /Discover & clip roles/, heading: /Pull structured postings/, example: "Senior Backend Engineer" },
+		{
+			tab: /Fit a 1-page resume/,
+			heading: /Keep one master resume/,
+			example: "Optional Excerpt — PostgreSQL Query Planner Tuning",
+		},
+		{
+			tab: /Export 2-page packet & Link Hub/,
+			heading: /Generate an editable cover letter/,
+			example: "submission-packet.pdf",
+		},
+		{
+			tab: /Automate inbox updates/,
+			heading: /Connect read-only Gmail or IMAP/,
+			example: "Matched Receipt · Cedar Labs",
+		},
+		{
+			tab: /Focus & prep interviews/,
+			heading: /Keep your board focused on active applications/,
+			example: "Interview round scheduled · 2 Link Hub opens · Briefing ready",
+		},
+	]) {
+		const tab = within(tutorial).getByRole("tab", { name: step.tab });
+		await user.click(tab);
+		expect(within(tutorial).getAllByRole("tab", { selected: true })).toEqual([tab]);
+		const panel = screen.getByRole("tabpanel");
+		expect(tab).toHaveAttribute("aria-controls", panel.id);
+		expect(panel).toHaveAttribute("aria-labelledby", tab.id);
+		expect(within(panel).getByRole("heading", { name: step.heading })).toBeVisible();
+		expect(within(panel).getByText(step.example)).toBeVisible();
+	}
+
+	expect(next).toBeDisabled();
+	await user.click(previous);
+	expect(screen.getByRole("tabpanel")).toHaveAccessibleName(/Automate inbox updates/);
+	await user.click(next);
+	expect(screen.getByRole("tabpanel")).toHaveAccessibleName(/Focus & prep interviews/);
+
+	await user.click(within(tutorial).getByRole("tab", { name: /Discover & clip roles/ }));
+	expect(previous).toBeDisabled();
+	await user.click(next);
+	expect(screen.getByRole("tabpanel")).toHaveAccessibleName(/Fit a 1-page resume/);
+});
+
+it("connects the updated navigation to the tutorial, enhancements, and base platform sections", async () => {
+	render(await fixture(false));
+	const site = screen.getByRole("navigation", { name: "Site" });
+	for (const name of ["Workflow tutorial", "Reactive Apply features", "Base platform"]) {
+		const href = within(site).getByRole("link", { name }).getAttribute("href");
+		expect(href).toMatch(/^#/);
+		if (!href) throw new Error(`Missing navigation target for ${name}`);
+		expect(document.querySelector(href)).not.toBeNull();
+	}
 });

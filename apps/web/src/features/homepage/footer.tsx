@@ -12,7 +12,10 @@ export function LandingFooter({ story = true }: LandingFooterProps) {
 						Reactive Apply
 					</a>
 					<p className="mt-3 max-w-sm text-sm leading-6 text-ink-2">
-						<Trans>Job discovery, email sync, and application tracking. Together.</Trans>
+						<Trans>
+							End-to-end job discovery, one-page resume fitting, combined cover letter packets, referral link tracking,
+							and automated inbox pipeline updates.
+						</Trans>
 					</p>
 					<p className="mt-3 font-mono text-xs text-ink-3">v{__APP_VERSION__} · MIT</p>
 				</div>
@@ -35,8 +38,10 @@ export function LandingFooter({ story = true }: LandingFooterProps) {
 					</p>
 					<p>
 						<Trans>
-							The resume editor, templates, exports, and career workspace come from their work. This fork adds
-							email-driven tracking and integrated job discovery. Thank you to everyone who built the foundation.
+							The structured resume builder, print templates, ATS readability checker, and interview workspace come from
+							their foundation. Reactive Apply extends that platform with ATS and JobSpy discovery feeds, Forme WASM
+							one-page excerpt fitting, two-page submission PDFs, Hosted Link Hub open tracking, browser extension
+							clipping, and read-only Gmail or IMAP pipeline automation.
 						</Trans>
 					</p>
 					<nav className="flex flex-wrap gap-x-6 gap-y-2">
@@ -69,7 +74,7 @@ export function LandingFooter({ story = true }: LandingFooterProps) {
 						</a>
 						{!story && (
 							<a href="/#how-it-works" className="underline underline-offset-4">
-								<Trans>How it works</Trans>
+								<Trans>Workflow tutorial</Trans>
 							</a>
 						)}
 					</nav>

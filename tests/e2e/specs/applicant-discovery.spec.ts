@@ -28,15 +28,18 @@ test("new accounts can triage mail, undo a dismissal, and open a discovered Draf
 			[randomUUID(), owner.id, mailboxId],
 		);
 		await page.goto("/");
-		await expect(page.getByRole("heading", { level: 1 })).toContainText("Your inbox.");
+		await expect(page.getByRole("heading", { level: 1 })).toContainText(
+			"Find roles, tailor one-page application packets, and track replies automatically",
+		);
 		await expect(page.getByRole("link", { name: "Original project" })).toHaveAttribute(
 			"href",
 			"https://github.com/reactive-resume/reactive-resume",
 		);
 		await page.screenshot({ path: info.outputPath("reactive-apply-home.png"), fullPage: true, animations: "disabled" });
 		await page.goto("/dashboard/");
-		await expect(page.getByRole("heading", { name: "Your inbox is part of your job search now." })).toBeVisible();
-		await page.getByRole("link", { name: "Connect your email", exact: true }).click();
+		await expect(page.getByRole("heading", { name: "Step 0: Import or build your master resume" })).toBeVisible();
+		const ready = page.getByRole("region", { name: "Reactive Apply quick-start workflow" });
+		await ready.getByRole("link", { name: /Connect read-only Gmail, IMAP & Link Hub/ }).click();
 		await page.waitForURL("**/dashboard/settings/preferences#mail-sync");
 		await expect(page.locator("#mail-sync").getByRole("heading", { name: "Mail sync and push alerts" })).toBeVisible();
 		await page.goto("/dashboard/");
