@@ -1,7 +1,7 @@
 {
 	"$schema": "https://unpkg.com/knip@6/schema.json",
 	"tags": ["-lintignore"],
-	"ignoreBinaries": ["pdftotext", "mktemp"],
+	"ignoreBinaries": ["pdftotext"],
 	"ignoreIssues": {
 		"apps/mobile/src/**": ["exports", "types", "duplicates"]
 	},
@@ -17,7 +17,7 @@
 		},
 		"apps/web": {
 			"entry": [
-				"lingui.config.ts",
+				"public/push-sw.js",
 				"vitest.config.ts",
 				"vitest.setup.ts",
 				"src/features/homepage/prerender.tsx",

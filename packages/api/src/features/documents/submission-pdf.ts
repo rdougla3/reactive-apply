@@ -17,7 +17,7 @@ import { linkHubService } from "../link-hub/service";
 import { resumeService } from "../resume/service";
 import { letterExportData } from "./exports";
 
-export const submissionPdfModeSchema = z.enum(["combined", "cover-letter", "resume"]);
+const submissionPdfModeSchema = z.enum(["combined", "cover-letter", "resume"]);
 export type SubmissionPdfMode = z.infer<typeof submissionPdfModeSchema>;
 
 export const submissionPdfInputSchema = z.object({

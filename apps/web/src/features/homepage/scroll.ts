@@ -87,11 +87,6 @@ function shareNight(progress: number) {
 	return smoothstep(clamp01((progress - 0.02) / 0.22)) * (1 - smoothstep(clamp01((progress - 0.72) / 0.28)));
 }
 
-/**
- * Prepare's clock, in minutes since midnight: the reply lands at 09:00, the day runs to the interview at 17:30, holds
- * there, then moves on to 19:00 for the debrief once the pause is over.
- */
-export const INTERVIEW_AT = 17 * 60 + 30;
 function prepareMinutes(progress: number) {
 	return 9 * 60 + 510 * clamp01((progress - 0.16) / 0.54) + 90 * clamp01((progress - 0.84) / 0.1);
 }

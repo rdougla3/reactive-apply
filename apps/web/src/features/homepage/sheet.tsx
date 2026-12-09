@@ -162,7 +162,7 @@ function Keyword({ id, children }: KeywordProps) {
 	);
 }
 
-export function ProfileSummary() {
+function ProfileSummary() {
 	return (
 		<Trans>
 			Product designer with nine years of experience building <Keyword id="a">design systems</Keyword> and research-led
@@ -171,7 +171,7 @@ export function ProfileSummary() {
 	);
 }
 
-export function ResearchBullet() {
+function ResearchBullet() {
 	return (
 		<Trans>
 			Led <Keyword id="b">user research</Keyword> for the onboarding redesign; activation rose from 31% to 44%.
@@ -179,7 +179,7 @@ export function ResearchBullet() {
 	);
 }
 
-export function AccessibilityBullet() {
+function AccessibilityBullet() {
 	return (
 		<Trans>
 			Shipped <Keyword id="c">accessible</Keyword> checkout flows for web and iOS, meeting WCAG 2.1 AA.
@@ -188,7 +188,7 @@ export function AccessibilityBullet() {
 }
 
 /** The rewritten line the assistant suggests in Write, and the line the page carries everywhere else. */
-export const designSystemBullet = () =>
+const designSystemBullet = () =>
 	t`Built a shared design system used by six product teams, cutting UI review time by 40%.`;
 
 type HeadingProps = {

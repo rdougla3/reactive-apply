@@ -53,9 +53,7 @@ export function handleLinkHubBeaconScript(): Response {
 	});
 }
 
-export function renderLinkHubHtml(
-	page: NonNullable<Awaited<ReturnType<typeof linkHubService.getPublicHubPage>>>,
-): string {
+function renderLinkHubHtml(page: NonNullable<Awaited<ReturnType<typeof linkHubService.getPublicHubPage>>>): string {
 	const title = escapeHtml(page.displayName);
 	const headlineHtml = page.headline ? `<p class="headline">${escapeHtml(page.headline)}</p>` : "";
 	const tokenAttr = page.validToken ? ` data-hub-token="${escapeHtml(page.validToken)}"` : "";

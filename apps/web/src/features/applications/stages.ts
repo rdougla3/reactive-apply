@@ -5,14 +5,6 @@ import { STAGES } from "@reactive-resume/schema/applications/data";
 /** The standard stages an application moves through; closed ends it from any of them. Lanes map onto these. */
 export const PIPELINE: readonly ApplicationStatus[] = ["saved", "applied", "screening", "interview", "offer"];
 
-/** Active submitted applications currently under employer consideration (excludes unsubmitted `saved` drafts and `closed`). */
-export const UNDER_CONSIDERATION_STATUSES: readonly ApplicationStatus[] = [
-	"applied",
-	"screening",
-	"interview",
-	"offer",
-];
-
 export function isUnderConsiderationStatus(status: ApplicationStatus): boolean {
 	return status !== "saved" && status !== "closed";
 }

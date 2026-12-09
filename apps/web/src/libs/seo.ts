@@ -10,18 +10,6 @@ const appName = "Reactive Apply";
 
 export const createNoindexFollowMeta = () => ({ name: "robots", content: "noindex, follow" });
 
-const jsonLdEscapes: Record<string, string> = {
-	"<": "\\u003C",
-	">": "\\u003E",
-	"&": "\\u0026",
-	"\u2028": "\\u2028",
-	"\u2029": "\\u2029",
-};
-
-/** JSON for an inline `application/ld+json` script, escaped so no string in it can close the script early. */
-export const serializeJsonLd = (data: Record<string, unknown>) =>
-	JSON.stringify(data).replace(/[<>&\u2028\u2029]/g, (character) => jsonLdEscapes[character] ?? character);
-
 /** The homepage's title and description in the active locale. The prerendered page and the route share them. */
 export const getHomepageMeta = () => ({
 	title: `${t`Job discovery, 1-page resume fitting, and inbox tracking`} | ${appName}`,

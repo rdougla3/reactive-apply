@@ -172,33 +172,3 @@ export function TypedText({ text, progress, className, charClassName, charStyle,
 		</span>
 	);
 }
-
-type StampProps = {
-	tone: "supported" | "partial" | "missing" | "applied";
-	children: ReactNode;
-	/** The CSS variable, from 0 to 1, that inks the stamp in. */
-	stamp: string;
-	className?: string;
-};
-
-/**
- * A rubber stamp in pencil-roughened ink, landing as `stamp` reaches 1: it comes down large and tilted, then settles.
- * Tailor stamps the posting Applied; Prepare stamps each requirement with what the evidence says.
- */
-export function Stamp({ tone, children, stamp, className }: StampProps) {
-	return (
-		<span
-			className={cn(
-				"font-martian inline-flex h-[2em] shrink-0 [transform:scale(calc(1.7-var(--s)*.7))_rotate(calc(-5deg-(1-var(--s))*10deg))] items-center rounded-paper border-2 border-current px-[.6em] text-[.72em] font-bold whitespace-nowrap opacity-[calc(var(--s)*.88)] mix-blend-multiply [filter:url(#landing-pencil)] [transition:transform_.2s_var(--ease-out-strong)] dark:mix-blend-normal",
-				tone === "supported" && "text-[oklch(0.48_0.11_150)]",
-				tone === "partial" && "text-[oklch(0.55_0.12_70)]",
-				tone === "missing" && "text-[oklch(0.5_0.01_95)]",
-				tone === "applied" && "text-[oklch(0.5_0.12_250)] dark:text-[oklch(0.72_0.11_250)]",
-				className,
-			)}
-			style={{ "--s": `var(${stamp})` } as CSSProperties}
-		>
-			{children}
-		</span>
-	);
-}
