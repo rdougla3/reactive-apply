@@ -1,0 +1,129 @@
+services:
+  applicant-postgres:
+    image: postgres:17-alpine
+    container_name: applicant-postgres
+    restart: unless-stopped
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "work_mem=4MB", "-c", "max_connections=30"]
+    env_file:
+      - path: /home/dougl/server-stack/secrets/applicant-postgres.env
+        required: true
+    volumes:
+      - applicant_pgdata:/var/lib/postgresql/data
+    networks:
+      - applicant_net
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 64
+    logging:
+      driver: local
+      options:
+        max-size: 2m
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "applicant", "-d", "applicant_dashboard"]
+      interval: 15s
+      timeout: 5s
+      start_period: 15s
+      retries: 5
+
+  applicant-server:
+    image: local/applicant-server:phase5
+    build:
+      context: /home/dougl/applicant-dashboard
+      dockerfile: Dockerfile
+    container_name: applicant-server
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "127.0.0.1:8082:3000"
+    env_file:
+      - path: /home/dougl/server-stack/secrets/applicant-server.env
+        required: true
+    volumes:
+      - applicant_data:/app/data
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    networks:
+      - applicant_net
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 768m
+    pids_limit: 128
+    depends_on:
+      applicant-postgres:
+        condition: service_healthy
+    logging:
+      driver: local
+      options:
+        max-size: 5m
+        max-file: "3"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then((r)=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 10s
+      start_period: 45s
+      retries: 3
+
+  applicant-daemon:
+    image: local/server-runtime:docker-migration
+    container_name: applicant-daemon
+    working_dir: /opt/applicant-daemon
+    command: ["python3", "-u", "/opt/applicant-daemon/daemon.py"]
+    restart: unless-stopped
+    env_file:
+      - path: /home/dougl/server-stack/secrets/applicant-daemon.env
+        required: false
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      DAEMON_STATUS_FILE: "/run/applicant-daemon/status.json"
+    volumes:
+      - /home/dougl/applicant-dashboard/services/daemon:/opt/applicant-daemon:ro
+    tmpfs:
+      - /run/applicant-daemon:rw,noexec,nosuid,size=4m
+      - /tmp:rw,noexec,nosuid,size=32m
+    networks:
+      - applicant_net
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 32
+    depends_on:
+      applicant-server:
+        condition: service_healthy
+    logging:
+      driver: local
+      options:
+        max-size: 2m
+        max-file: "3"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import json,time; d=json.load(open('/run/applicant-daemon/status.json')); assert time.time()-d['checked_at']<1200",
+        ]
+      interval: 60s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+networks:
+  applicant_net:
+    driver: bridge
+
+volumes:
+  applicant_pgdata:
+  applicant_data:

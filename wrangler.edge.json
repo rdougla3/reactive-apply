@@ -1,0 +1,43 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "applicant-dashboard-frontend",
+	"account_id": "cf06ba00d992019fea180bb605349f6c",
+	"main": "tooling/cloudflare/edge-worker.mjs",
+	"compatibility_date": "2026-11-28",
+	"compatibility_flags": ["global_fetch_private_origin"],
+	"workers_dev": false,
+	"preview_urls": false,
+	"routes": [{ "pattern": "applicant.observalabs.link/*", "zone_name": "observalabs.link" }],
+	"assets": {
+		"directory": "apps/web/dist",
+		"binding": "ASSETS",
+		"not_found_handling": "none",
+		"run_worker_first": [
+			"/",
+			"/index.html",
+			"/dashboard",
+			"/dashboard/*",
+			"/auth/*",
+			"/builder/*",
+			"/ats-checker",
+			"/privacy",
+			"/terms",
+			"/api/*",
+			"/u/*",
+			"/uploads/*",
+			"/cards/*",
+			"/mcp",
+			"/mcp/*",
+			"/.well-known/*",
+			"/_prerender",
+			"/_prerender/*",
+			"/robots.txt",
+			"/sitemap.xml",
+			"/sitemaps/*",
+			"/llms.txt",
+			"/schema.json",
+			"/openapi.json"
+		]
+	},
+	"observability": { "enabled": true, "head_sampling_rate": 0.1 }
+}
