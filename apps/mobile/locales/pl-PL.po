@@ -170,6 +170,13 @@ msgstr "{0} (kopia)"
 msgid "{0} (mine)"
 msgstr "{0} (moje)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -383,6 +390,10 @@ msgstr "{count, plural, one {Jedna rzecz do poprawy.} =2 {Dwie rzeczy do poprawy
 #: src/features/builder/share/activity-model.ts
 msgid "{days, plural, one {expires in # day} other {expires in # days}}"
 msgstr "{days, plural, one {wygasa za # dzień} few {wygasa za # dni} many {wygasa za # dni} other {wygasa za # dnia}}"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "{days} days"
+msgstr ""
 
 #. placeholder {0}: document.application.company
 #: src/features/documents/display.ts
@@ -800,6 +811,10 @@ msgstr "Dodaj rozmowę, aby się przygotować"
 msgid "Add an interview to prepare for it."
 msgstr "Dodaj rozmowę, aby się do niej przygotować."
 
+#: src/features/job-feed/feed.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Add award"
 msgstr "Dodaj nagrodę"
@@ -852,6 +867,7 @@ msgstr "Dodaj język"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Add link"
 msgstr "Dodaj link"
 
@@ -1046,6 +1062,10 @@ msgstr "Zezwól na tę operację"
 msgid "Almost none of your bullets carry a number."
 msgstr "Prawie żaden z Twoich punktów nie zawiera liczby."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Already covered"
 msgstr "Już uwzględnione"
@@ -1101,6 +1121,10 @@ msgstr "Klucz API"
 msgid "API keys"
 msgstr "Klucze API"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Appearance"
 msgstr "Wygląd"
@@ -1112,6 +1136,11 @@ msgstr "Wygląd, język, powiadomienia"
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Appears on the page once it has a {primaryLabel}."
 msgstr "Pojawi się na stronie po dodaniu: {primaryLabel}."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Applicant integrations"
+msgstr ""
 
 #: src/features/letters/letter-screen.tsx
 msgid "Application"
@@ -1134,6 +1163,10 @@ msgstr "Notatki do aplikacji"
 #: src/features/settings/SettingsScreen.tsx
 msgid "Application profile"
 msgstr "Profil aplikacji"
+
+#: src/features/job-feed/feed.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/career/coach.tsx
@@ -1462,6 +1495,10 @@ msgstr "Zaimportuj CV"
 msgid "Bring your resume"
 msgstr "Dodaj swoje CV"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "wbudowany czytnik"
@@ -1621,6 +1658,10 @@ msgstr "Sprawdź pocztę e-mail"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "Sprawdź wpisy i spróbuj ponownie."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -1823,6 +1864,10 @@ msgstr "Doradca"
 msgid "Code, 6 digits"
 msgstr "Kod, 6 cyfr"
 
+#: src/features/job-feed/feed.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
 #: src/features/letters/design-screen.tsx
@@ -1911,6 +1956,22 @@ msgstr "Połącz dostawcę AI, aby używać doradcy"
 msgid "Connect an application"
 msgstr "Połącz aplikację"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail in your browser while signed in to the same account."
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "Connect to make this format."
 msgstr "Połącz się, aby utworzyć ten format."
@@ -1920,6 +1981,7 @@ msgid "Connect to search everything."
 msgstr "Połącz się, aby przeszukać wszystko."
 
 #: src/features/settings/AIScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Connected"
 msgstr "Połączony"
 
@@ -1935,6 +1997,10 @@ msgstr "Połączone aplikacje"
 #: src/features/settings/AccountScreen.tsx
 msgid "Connected apps"
 msgstr "Połączone aplikacje"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 #: src/features/public/ats-messages.ts
@@ -2106,6 +2172,10 @@ msgstr "Nie usunięto wszystkich elementów. Odśwież kosz przed ponowną prób
 msgid "Couldn't delete this provider. Try again."
 msgstr "Nie usunięto dostawcy. Spróbuj ponownie."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "Nie pobrano wszystkich dokumentów. Gotowe pliki zachowano. Spróbuj ponownie."
@@ -2154,6 +2224,18 @@ msgstr "Nie udało się wczytać archiwum. Spróbuj ponownie."
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't load connected applications. Try again."
 msgstr "Nie udało się wczytać połączonych aplikacji. Spróbuj ponownie."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load jobs. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load mail. Try again."
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
@@ -2294,6 +2376,10 @@ msgstr "Nie udało się przywrócić dokumentu. Spróbuj ponownie."
 msgid "Couldn't restore the item. Try again."
 msgstr "Nie przywrócono elementu. Spróbuj ponownie."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/builder/preview/preview-screen.tsx
 msgid "Couldn't restore this version. Try again."
 msgstr "Nie udało się przywrócić tej wersji. Spróbuj ponownie."
@@ -2305,6 +2391,10 @@ msgstr "Nie udało się odwołać tego połączenia. Spróbuj ponownie."
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't revoke this key. Try again."
 msgstr "Nie udało się unieważnić tego klucza. Spróbuj ponownie."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Couldn't save that change. Try again. Your words are kept on this device."
@@ -2327,6 +2417,10 @@ msgstr "Nie zapisano oferty. Sprawdź warunki i spróbuj ponownie."
 msgid "Couldn't save the timezone. Try again."
 msgstr "Nie udało się zapisać strefy czasowej. Spróbuj ponownie."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't save this provider. Test the connection and try again."
 msgstr "Nie zapisano dostawcy. Przetestuj połączenie i spróbuj ponownie."
@@ -2334,6 +2428,10 @@ msgstr "Nie zapisano dostawcy. Przetestuj połączenie i spróbuj ponownie."
 #: src/features/career/schedules.tsx
 msgid "Couldn't save this schedule. Try again."
 msgstr "Nie udało się zapisać tego harmonogramu. Spróbuj ponownie."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save your changes. Check the settings and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
@@ -2417,6 +2515,10 @@ msgstr "Nie udało się zaktualizować aplikacji o pracę. Spróbuj ponownie."
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Couldn't update this document. Try again."
 msgstr "Nie zaktualizowano dokumentu. Spróbuj ponownie."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
@@ -2703,6 +2805,7 @@ msgid "Discard changes?"
 msgstr "Odrzucić zmiany?"
 
 #: src/features/settings/AccessScreens.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Disconnect"
 msgstr "Odłącz"
 
@@ -2729,6 +2832,10 @@ msgstr "Odkrywanie jest wyłączone."
 msgid "Discovery is paused."
 msgstr "Odkrywanie jest wstrzymane."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Discovery uses the web-search connection configured by your server administrator."
 msgstr "Odkrywanie używa połączenia wyszukiwania skonfigurowanego przez administratora serwera."
@@ -2737,8 +2844,13 @@ msgstr "Odkrywanie używa połączenia wyszukiwania skonfigurowanego przez admin
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "Odrzucać"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
@@ -2974,6 +3086,7 @@ msgid "Email"
 msgstr "E-mail"
 
 #: src/features/auth/SignInScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Email address"
 msgstr "Adres e-mail"
 
@@ -3008,6 +3121,10 @@ msgstr "Usunięto pusty wpis"
 #: src/features/documents/trash.tsx
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "Opróżnianie kosza wymaga wczytania wszystkich aplikacji."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "End"
@@ -3078,6 +3195,11 @@ msgstr "Przed usunięciem konta wpisz hasło lub użyj passkey."
 msgid "Enter your password."
 msgstr "Wpisz swoje hasło."
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Entry"
+msgstr ""
+
 #: src/features/builder/shared/entries.ts
 msgid "Entry deleted"
 msgstr "Wpis usunięty"
@@ -3102,10 +3224,23 @@ msgstr "Udziały"
 msgid "Every editing session is kept."
 msgstr "Każda sesja edycji jest zachowana."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
 msgstr "Doświadczenie"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
@@ -3461,6 +3596,10 @@ msgstr "Podaj okres dla każdej roli, np. \"Jan 2020 - Present\", aby można by�
 msgid "Give every role and qualification a date range."
 msgstr "Podaj zakres dat dla każdej roli i kwalifikacji."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "Przejdź do Reactive Resume"
@@ -3485,6 +3624,10 @@ msgstr "Grafit"
 msgid "Guest account"
 msgstr "Konto gościa"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Haptics"
 msgstr "Wibracje"
@@ -3499,6 +3642,7 @@ msgid "Heading changed"
 msgstr "Nagłówek zmieniony"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Headline"
 msgstr "Nagłówek"
 
@@ -3564,6 +3708,10 @@ msgstr "Zatrudnianie zespołu"
 #: src/features/career/offers.tsx
 msgid "Holidays"
 msgstr "Święta"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/StageSheet.tsx
@@ -3650,6 +3798,10 @@ msgstr "Ignorować"
 msgid "Images cover most of the page."
 msgstr "Obrazy zajmują większość strony."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Import"
 msgstr "Importuj"
@@ -3679,6 +3831,10 @@ msgstr "Importuj z CSV"
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "Importuj lub utwórz CV"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
@@ -3714,6 +3870,10 @@ msgstr "Na etapie Oferta, warunki niedodane"
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "Zwiększ odstęp między wierszami, aby dwa wiersze nie łączyły się w jeden."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Ink blue"
 msgstr "Atrament niebieski"
@@ -3728,6 +3888,11 @@ msgstr "Spostrzeżenia"
 msgid "Interests"
 msgstr "Zainteresowania"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Internship"
+msgstr ""
+
 #: src/features/applications/model.ts
 msgid "interview"
 msgstr "rozmowa"
@@ -3735,6 +3900,10 @@ msgstr "rozmowa"
 #: src/features/applications/model.ts
 msgid "Interview"
 msgstr "Rozmowa kwalifikacyjna"
+
+#: src/features/job-feed/feed.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/workspace/PrepScreen.tsx
@@ -3836,6 +4005,14 @@ msgstr "Zapisany klucz zostaje usunięty."
 #: src/features/career/preferences.tsx
 msgid "Job boards and 12 company sites"
 msgstr "Portale pracy i 12 stron firm"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
@@ -4002,6 +4179,11 @@ msgstr "Ostatnia sesja dzisiaj"
 msgid "Last session yesterday"
 msgstr "Ostatnia sesja wczoraj"
 
+#. placeholder {0}: new Date(connection.lastSyncedAt).toLocaleString()
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #: src/ui/ChatFollow.tsx
 msgid "Latest"
 msgstr "Najnowsze"
@@ -4016,6 +4198,11 @@ msgstr "Ułóż tekst poziomo. Obrócone fragmenty są często pomijane lub źle
 #: src/features/public/ats-messages.ts
 msgid "Layout"
 msgstr "Układ"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Leave at least half an inch around the page."
@@ -4136,6 +4323,14 @@ msgstr "Skopiowano link do schowka"
 msgid "Link expires"
 msgstr "Link wygasa"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link Hub saved"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link label"
+msgstr "Etykieta linku"
+
 #: src/features/documents/actions.tsx
 msgid "Link to an application…"
 msgstr "Połącz z aplikacją…"
@@ -4143,6 +4338,10 @@ msgstr "Połącz z aplikacją…"
 #: src/features/builder/check/issues.ts
 msgid "Link updated"
 msgstr "Link zaktualizowany"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link URL"
+msgstr ""
 
 #. placeholder {0}: doc.name
 #: src/features/applications/detail-sheets.tsx
@@ -4168,6 +4367,10 @@ msgstr "Wymień narzędzia i technologie, których używasz. Rekruterzy wyszukuj
 #: src/features/auth/ConsentScreen.tsx
 msgid "Loading connection request…"
 msgstr "Ładowanie prośby o połączenie…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading jobs…"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
@@ -4220,6 +4423,18 @@ msgstr "List motywacyjny do Lumen"
 msgid "Lumen posting"
 msgstr "Ogłoszenie Lumen"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Mail to review"
+msgstr ""
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Main column"
 msgstr "Główna kolumna"
@@ -4251,6 +4466,10 @@ msgstr "Ustawić to CV jako główne?"
 #: src/features/documents/actions.tsx
 msgid "Makes a copy linked to an application"
 msgstr "Tworzy kopię połączoną z aplikacją"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Manage browser push alerts in the browser where you want to receive them."
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Managed by your server"
@@ -4304,6 +4523,15 @@ msgstr "Dopasuj moje CV"
 msgid "Match the resume, write the letter, track it"
 msgstr "Dopasuj CV, napisz list, śledź aplikację"
 
+#: src/features/job-feed/feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/feed.tsx
+msgid "Matches: {0}"
+msgstr ""
+
 #: src/features/workspace/shared.tsx
 msgid "Matching your facts"
 msgstr "Dopasowywanie do Twoich faktów"
@@ -4340,6 +4568,11 @@ msgstr "Szkic wiadomości"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Messages"
 msgstr "Wiadomości"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
@@ -4821,6 +5054,10 @@ msgstr "Brak wyników dla „{debounced}”. Spróbuj innych słów."
 msgid "No matching documents"
 msgstr "Brak pasujących dokumentów"
 
+#: src/features/job-feed/feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/builder/share/activity-model.ts
 msgid "No new comments"
 msgstr "Brak nowych komentarzy"
@@ -4945,6 +5182,7 @@ msgstr "Jeszcze niesprawdzone"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "Za mało aplikacji do porównania: potrzeba po 3 z każdej grupy."
 
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "Nie dla mnie"
@@ -5419,6 +5657,7 @@ msgid "Pause"
 msgstr "Wstrzymaj"
 
 #: src/features/career/schedules.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Paused"
 msgstr "Wstrzymano"
 
@@ -5503,6 +5742,10 @@ msgstr "Zwykły tekst"
 msgid "Plum"
 msgstr "Śliwka"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Port"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Stanowisko"
@@ -5574,6 +5817,10 @@ msgstr "Przećwicz tę historię"
 msgid "Practise likely questions aloud"
 msgstr "Ćwicz możliwe pytania na głos"
 
+#: src/features/job-feed/feed.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "Preferuj układ jednokolumnowy albo ogranicz kolumnę boczną do krótkich, samodzielnych list."
@@ -5617,6 +5864,10 @@ msgstr "Przygotowanie…"
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Present"
 msgstr "Obecnie"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Previous month"
@@ -5799,6 +6050,7 @@ msgid "Read only"
 msgstr "Dostęp tylko do odczytu"
 
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Read posting"
 msgstr "Przeczytaj ogłoszenie o pracę"
 
@@ -5898,6 +6150,10 @@ msgstr "Ostatnie wyszukiwania"
 msgid "Recipient"
 msgstr "Odbiorca"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/workspace/Recorder.tsx
 msgid "Record again"
 msgstr "Nagraj ponownie"
@@ -5917,6 +6173,10 @@ msgstr "Nagrywanie. Dotknij, aby zatrzymać."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "nagrania"
+
+#: src/features/job-feed/feed.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -5942,6 +6202,10 @@ msgstr "Refleksja"
 #: src/ui/PullToRefresh.tsx
 msgid "Refresh"
 msgstr "Odśwież"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Refresh integrations"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "Refresh the briefing 24 hours before"
@@ -5988,6 +6252,10 @@ msgstr "Przypomnij dzień wcześniej"
 msgid "Reminder"
 msgstr "Przypomnienie"
 
+#: src/features/job-feed/feed.tsx
+msgid "Remote only"
+msgstr "Tylko zdalnie"
+
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
 msgstr "Data usunięcia: {date}"
@@ -5996,6 +6264,10 @@ msgstr "Data usunięcia: {date}"
 #: src/features/documents/search.tsx
 msgid "Remove"
 msgstr "Usunąć"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Remove link"
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Remove password"
@@ -6222,6 +6494,8 @@ msgstr "CV"
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -6305,6 +6579,10 @@ msgstr "Stanowisko"
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "Stanowiska"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6390,6 +6668,10 @@ msgstr "Zapisz niechronioną kopię, bez hasła i bez ograniczeń uprawnień."
 msgid "Save and prepare resume"
 msgstr "Zapisz i przygotuj CV"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "Zapisz rozmowę"
@@ -6398,6 +6680,10 @@ msgstr "Zapisz rozmowę"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save job"
 msgstr "Zapisz zadanie"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
@@ -6446,6 +6732,10 @@ msgstr "Zapisano {0}"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Saved briefings, fit results and drafts"
 msgstr "Zapisane przygotowania, oceny i szkice"
+
+#: src/features/job-feed/feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/settings/AccountScreen.tsx
@@ -6512,6 +6802,7 @@ msgid "Scrolls to the newest message"
 msgstr "Przewija do najnowszej wiadomości"
 
 #: src/features/documents/library.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Search"
@@ -6524,6 +6815,10 @@ msgstr "Przeszukaj wszystko"
 #: src/features/career/facts.tsx
 msgid "Search facts"
 msgstr "Szukaj faktów"
+
+#: src/features/job-feed/feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
@@ -6612,6 +6907,11 @@ msgstr "Wysłać do {label}?"
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "Wysyła ogłoszenie i CV do {0}, co może wiązać się z opłatą"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
@@ -6936,6 +7236,11 @@ msgstr "Zapisz nazwę miesiąca słownie, np. \"Mar 2022\"."
 msgid "spoken"
 msgstr "mówione"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Stage"
@@ -7151,6 +7456,10 @@ msgstr "Tagi oddzielone przecinkami"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "Tagi…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -7781,6 +8090,10 @@ msgstr "Śledź w Podaniach o pracę"
 msgid "Track your first job"
 msgstr "Śledź swoją pierwszą pracę"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Traditional"
 msgstr "Tradycyjny"
@@ -7909,9 +8222,14 @@ msgstr "Przywrócono z archiwum „{0}”"
 #: src/features/career/facts.tsx
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "Anulować"
+
+#: src/features/job-feed/feed.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
@@ -8141,6 +8459,7 @@ msgstr "Służy do szukania ofert i oceny dopasowania."
 #: src/features/auth/SignInScreen.tsx
 #: src/features/builder/shared/model.ts
 #: src/features/settings/AccountScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "Nazwa użytkownika"
 

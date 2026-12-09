@@ -58,6 +58,14 @@ export type MemoryMode = z.infer<typeof memoryModeSchema>;
 
 const currencySchema = z.string().regex(/^[A-Z]{3}$/);
 const payPeriodSchema = z.enum(["hour", "month", "year"]);
+export const experienceLevelSchema = z.enum(["internship", "entry", "mid", "senior", "staff", "lead", "executive"]);
+export const trackedAtsBoardSchema = z.object({
+	provider: z.enum(["greenhouse", "lever", "ashby"]),
+	slug: z
+		.string()
+		.trim()
+		.regex(/^[a-zA-Z0-9_-]{1,80}$/),
+});
 // Normalized length bounds belong to the output, not the raw OpenAPI input.
 const profileListEntrySchema = z
 	.string()
@@ -72,6 +80,9 @@ const profileListEntrySchema = z
 export const careerProfileUpdateSchema = z
 	.object({
 		targetRoles: z.array(profileListEntrySchema).max(20),
+		excludedKeywords: z.array(profileListEntrySchema).max(30),
+		experienceLevels: z.array(experienceLevelSchema).max(7),
+		trackedAtsBoards: z.array(trackedAtsBoardSchema).max(30),
 		locations: z.array(profileListEntrySchema).max(20),
 		/** "What matters to you", in the user's own words. */
 		priorities: z.string().max(4000),
@@ -96,12 +107,22 @@ export type CareerProfileUpdate = z.infer<typeof careerProfileUpdateSchema>;
 /** Stored preferences, used by discovery, Fit, Offers and the coach. Defaults apply only on reads. */
 export const careerProfileDataSchema = careerProfileUpdateSchema.extend({
 	targetRoles: careerProfileUpdateSchema.shape.targetRoles.default([]),
+	excludedKeywords: careerProfileUpdateSchema.shape.excludedKeywords.default([]),
+	experienceLevels: careerProfileUpdateSchema.shape.experienceLevels.default([]),
+	trackedAtsBoards: careerProfileUpdateSchema.shape.trackedAtsBoards.default([]),
 	locations: careerProfileUpdateSchema.shape.locations.default([]),
 	priorities: careerProfileUpdateSchema.shape.priorities.default(""),
 	minBase: careerProfileUpdateSchema.shape.minBase.default({ amount: null, currency: "USD", period: "year" }),
 	maxOfficeDays: careerProfileUpdateSchema.shape.maxOfficeDays.default(null),
 	noticeWeeks: careerProfileUpdateSchema.shape.noticeWeeks.default(null),
 	memoryMode: careerProfileUpdateSchema.shape.memoryMode.default("ask"),
+});
+/** Older full-save clients must leave newly added discovery preferences untouched. */
+export const careerProfileLegacySaveSchema = careerProfileDataSchema.extend({
+	memoryMode: memoryModeSchema.optional(),
+	excludedKeywords: careerProfileUpdateSchema.shape.excludedKeywords,
+	experienceLevels: careerProfileUpdateSchema.shape.experienceLevels,
+	trackedAtsBoards: careerProfileUpdateSchema.shape.trackedAtsBoards,
 });
 export type CareerProfileData = z.infer<typeof careerProfileDataSchema>;
 

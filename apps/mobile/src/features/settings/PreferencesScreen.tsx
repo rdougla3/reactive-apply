@@ -111,7 +111,14 @@ export function PreferencesScreen() {
 				accessibilityLabel={t`Timezone, ${zoneLabel}`}
 				onPress={() => router.push("/settings/timezone")}
 			/>
-			<ListRow title={t`Haptics`} trailing={<Switch value={haptics} interactive={false} />} last {...hapticsRow} />
+			<ListRow title={t`Haptics`} trailing={<Switch value={haptics} interactive={false} />} {...hapticsRow} />
+			<ListRow
+				title={t`Applicant integrations`}
+				secondary={t`Mail sync, Link Hub, and job discovery`}
+				trailing="caret"
+				last
+				onPress={() => router.push("/settings/applicant")}
+			/>
 			<SectionHeading title={t`Notify me about`} />
 			{channels.map((channel, i) => (
 				<ChannelRow

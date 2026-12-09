@@ -745,6 +745,13 @@ msgstr "{0} (kopija)"
 msgid "{0} (mine)"
 msgstr "{0} (mano)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2105,6 +2112,7 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "3 pagrįsti · 1 iš dalies · 1 trūksta"
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "30 days"
 msgstr "30 dienų"
 
@@ -2112,11 +2120,16 @@ msgstr "30 dienų"
 msgid "40% faster reviews"
 msgstr "40% greitesnės peržiūros"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "7 days"
+msgstr ""
+
 #: src/features/homepage/faq.tsx
 msgid "9 short answers to what people ask before they start. Anything else, ask on <0>Discord</0>."
 msgstr "9 trumpi atsakymai į tai, ko dažniausiai klausiama prieš pradedant. Kitus klausimus užduokite <0>Discord</0>."
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "90 days"
 msgstr "90 dienų"
 
@@ -2776,6 +2789,10 @@ msgstr "Pridėti paraišką"
 msgid "Add as a new stage"
 msgstr "Pridėti kaip naują etapą"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Add contact"
@@ -2823,6 +2840,7 @@ msgid "Add keyword"
 msgstr "Pridėti raktažodį"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Add link"
 msgstr "Pridėti nuorodą"
@@ -3233,6 +3251,10 @@ msgstr "Leisti šį veiksmą"
 msgid "Almost none of your bullets carry a number."
 msgstr "Beveik nė vienas jūsų punktas neturi skaičiaus."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/career/workspace/fit-local.tsx
 msgid "Already covered"
 msgstr "Jau paminėta"
@@ -3443,6 +3465,10 @@ msgstr "API raktai"
 msgid "API keys and MCP"
 msgstr "API raktai ir MCP"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
 msgstr "Išvaizda"
@@ -3521,6 +3547,10 @@ msgstr "Paraiškos profilis"
 #: src/features/feedback/review-page.tsx
 msgid "Application progress"
 msgstr "Paraiškos eiga"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
@@ -4379,6 +4409,10 @@ msgstr "Perkelia šį failą į nemokamą gyvenimo aprašymą ir atidaro Patikr�
 msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
 msgstr "Naršykite nemokamus CV šablonus, palyginkite vieno stulpelio ir dviejų stulpelių maketus ir atsisiųskite PDF failų pavyzdžius. Tinkinkite savo CV ir eksportuokite į PDF arba Microsoft Word."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/features/homepage/hero.tsx
 msgid "Build a professional resume, download it as PDF or Word, and manage your job search in one place. Free templates, no ads, no paywall."
 msgstr "Sukurkite profesionalų CV, atsisiųskite jį PDF arba Microsoft Word formatu ir tvarkykite darbo paiešką vienoje vietoje. Nemokami šablonai, nėra skelbimų, nėra mokamos sienos."
@@ -4867,6 +4901,10 @@ msgstr "Patikrinkite ryšį ir bandykite dar kartą."
 msgid "Check your email"
 msgstr "Patikrinkite el. paštą"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/homepage/check.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Patikrinkite savo CV ATS skaitomumą"
@@ -5311,6 +5349,10 @@ msgstr "Konsultantas"
 msgid "Code"
 msgstr "Kodas"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/components/calm/category-strip.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -5564,12 +5606,25 @@ msgstr "Prijunkite AI teikėją nustatymuose, kad ji būtų atnaujinama automati
 msgid "Connect an application"
 msgstr "Prijunkite programą"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
 #: src/features/assistant/chat-chrome.tsx
 msgid "Connect another…"
 msgstr "Prijunkite kitą…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Connected"
 msgstr "Prijungtas"
 
@@ -5606,6 +5661,10 @@ msgstr "Ryšys: {text}"
 #: src/features/settings/ai/providers.tsx
 msgid "Connections"
 msgstr "Ryšiai"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5943,6 +6002,10 @@ msgstr "Nepavyko perkelti pasirinktų dokumentų į archyvą. Bandykite dar kart
 msgid "Couldn't attach the file. Try again."
 msgstr "Nepavyko pridėti failo. Bandykite dar kartą."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't change push alerts. Check browser permissions and try again."
+msgstr ""
+
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "Couldn't change the design. Try again."
 msgstr "Nepavyko pakeisti dizaino. Bandykite dar kartą."
@@ -5993,6 +6056,10 @@ msgstr "Nepavyko užbaigti šio ryšio. Iš naujo paleiskite ryšį iš savo kli
 #: src/features/career/workspace/messages.tsx
 msgid "Couldn't confirm the application move. Reload this application before retrying."
 msgstr "Nepavyko patvirtinti paraiškos perkėlimo. Prieš bandydami dar kartą atnaujinkite šią paraišką."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't connect this mailbox. Check the settings and try again."
+msgstr ""
 
 #. Fallback toast when linking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
@@ -6092,10 +6159,18 @@ msgstr "Nepavyko ištrinti šio tvarkaraščio. Bandykite dar kartą."
 msgid "Couldn't delete your account. Try again."
 msgstr "Nepavyko ištrinti paskyros. Bandykite dar kartą."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't disconnect this mailbox. Try again."
+msgstr ""
+
 #. Fallback toast when unlinking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
 msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "Nepavyko atjungti jūsų {providerName} paskyros. Bandykite dar kartą."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -6113,6 +6188,10 @@ msgstr "Nepavyko eksportuoti jūsų duomenų. Bandykite dar kartą."
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Couldn't fill in the fields. Try again, or fill them in yourself."
 msgstr "Nepavyko užpildyti laukų. Bandykite dar kartą arba užpildykite juos patys."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't finish connecting Gmail. Verify your Google account and try again."
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't forget that fact. Try again."
@@ -6412,6 +6491,10 @@ msgstr "Nepavyko pervardyti prieigos rakto. Bandykite dar kartą."
 msgid "Couldn't rename this conversation. Try again."
 msgstr "Nepavyko pervardyti šio pokalbio. Bandykite dar kartą."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't request mail history. Try again."
+msgstr ""
+
 #: src/features/auth/pages/reset-password.tsx
 msgid "Couldn't reset your password. Try again."
 msgstr "Nepavyko iš naujo nustatyti slaptažodžio. Bandykite dar kartą."
@@ -6433,6 +6516,10 @@ msgstr "Nepavyko atkurti pasirinktų dokumentų. Bandykite dar kartą."
 msgid "Couldn't restore them. Try again."
 msgstr "Nepavyko jų atkurti. Bandykite dar kartą."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't revoke the key. Try again."
 msgstr "Nepavyko atšaukti rakto. Bandykite dar kartą."
@@ -6440,6 +6527,14 @@ msgstr "Nepavyko atšaukti rakto. Bandykite dar kartą."
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Couldn't revoke this connection. Try again."
 msgstr "Nepavyko atšaukti šio ryšio. Bandykite dar kartą."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save discovery preferences. Try again."
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/hooks.ts
 #: src/features/career/workspace/apply.tsx
@@ -6525,6 +6620,10 @@ msgstr "Nepavyko išsaugoti žymų. Bandykite dar kartą."
 #: src/features/settings/use-save-timezone.ts
 msgid "Couldn't save the timezone. Try again."
 msgstr "Nepavyko išsaugoti laiko juostos. Bandykite dar kartą."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -6630,6 +6729,10 @@ msgstr "Nepavyko atsijungti. Bandykite dar kartą."
 #: src/features/auth/pages/error.tsx
 msgid "Couldn't sign you in."
 msgstr "Nepavyko jūsų prijungti."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't start Gmail connection. Try again."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't start recording. Choose an audio file, or type your answer."
@@ -6758,6 +6861,10 @@ msgstr "Nepavyko atnaujinti laiko juostos. Bandykite dar kartą."
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "Couldn't update this letter's versions. Try again."
 msgstr "Nepavyko atnaujinti šio laiško versijų. Bandykite dar kartą."
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Couldn't upload the photo. Choose a readable PNG, JPEG, WebP or GIF photo up to 10 MB, then try again."
@@ -7587,6 +7694,7 @@ msgstr "Atmesti neišsaugotus pakeitimus?"
 
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/connected-apps.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Disconnect"
 msgstr "Atsijungti"
 
@@ -7606,13 +7714,22 @@ msgstr "„{name}“ atjungta."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Atjungiama jūsų {providerName} paskyra…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
+#: src/features/mail-sync/triage-banner.tsx
 #: src/features/resume/editor/write/write-panel.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Dismiss"
 msgstr "Atmesti"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/settings/project-links.ts
 msgid "Docs"
@@ -8285,6 +8402,7 @@ msgstr "El. paštas (neprivaloma)"
 #. Label for email input on registration form
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/register.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Email address"
 msgstr "El. pašto adresas"
 
@@ -8340,6 +8458,10 @@ msgstr "Išvalyti šiukšliadėžę?"
 #: src/features/trash/trash-page.tsx
 msgid "Empty Trash…"
 msgstr "Išvalyti šiukšliadėžę…"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "End"
@@ -8509,6 +8631,11 @@ msgstr "Didelės įmonės"
 msgid "Entries"
 msgstr "Įrašai"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Entry"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/entry-row.tsx
 msgid "Entry {0} of {count}"
@@ -8615,6 +8742,15 @@ msgstr "Lygiai minimumas"
 msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
 msgstr "Keiskitės atsiliepimais apie gyvenimo aprašymus, užduokite klausimus ir kartu su bendruomene kurkite Reactive Resume."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Executive"
@@ -8632,9 +8768,14 @@ msgstr "Numatoma"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Patirtis"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Experience, Education and more"
@@ -9564,6 +9705,18 @@ msgstr "Kad galėtumėte išsaugoti, suteikite istorijai pavadinimą."
 msgid "Given name"
 msgstr "Vardas"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connected"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection cancelled"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
 msgstr "Eik namo"
@@ -9637,6 +9790,10 @@ msgstr "Tinklelis"
 msgid "Guest and account Career preferences differ. Your guest work is unchanged. Match Career preferences and Knowledge memory settings in both accounts before trying again."
 msgstr "Svečio ir paskyros karjeros nuostatos skiriasi. Svečio darbas išsaugotas. Suderinkite abiejų paskyrų karjeros nuostatas bei Žinių atminties nustatymus ir bandykite dar kartą."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/homepage/remember.tsx
 msgid "Happy to walk you through it on our call."
 msgstr "Mielai viską papasakosiu per mūsų skambutį."
@@ -9706,6 +9863,7 @@ msgstr "Antraštės: {0}, {1} pt\n"
 "Pagrindinis tekstas: {2}, {3} pt"
 
 #: src/features/resume/editor/write/basics-card.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Headline"
 msgstr "Antraštė"
@@ -9887,6 +10045,10 @@ msgstr "Pagrindinis puslapis"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
 msgstr "Horizontali linija"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Hosting and development are paid for by people like you. Optional tip:"
@@ -10129,6 +10291,10 @@ msgstr "Ignoruotos problemos grįžta"
 msgid "Images cover most of the page."
 msgstr "Vaizdai užima didžiąją puslapio dalį."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -10166,6 +10332,10 @@ msgstr "Importuoti iš CSV"
 #: src/features/settings/ai/next-steps.tsx
 msgid "Import or create a resume"
 msgstr "Importuokite arba sukurkite gyvenimo aprašymą"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Import progress"
@@ -10305,6 +10475,10 @@ msgstr "Indoneziečių"
 msgid "Inferred"
 msgstr "Numanoma"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
 msgstr "Rašalas mėlynas"
@@ -10328,6 +10502,11 @@ msgstr "Pomėgiai"
 #: src/features/settings/preferences.tsx
 msgid "Interface language"
 msgstr "Sąsajos kalba"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Internship"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10370,6 +10549,10 @@ msgstr "Pokalbis įvyko"
 #: src/features/homepage/prepare.tsx
 msgid "Interview in {duration}"
 msgstr "Pokalbis po {duration}"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview is in another timezone"
@@ -10613,6 +10796,14 @@ msgstr "Darbo paraiškos darbo sritis"
 #: src/features/career/workspace/preparation.tsx
 msgid "Job description"
 msgstr "Darbo aprašymas"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
@@ -11075,6 +11266,11 @@ msgstr "Paskutinė žinutė {0}"
 msgid "Last run failed · open to check it"
 msgstr "Paskutinė eiga nepavyko · atidarykite ir patikrinkite"
 
+#. placeholder {0}: when(connection.lastSyncedAt)
+#: src/features/settings/applicant-integrations.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #. placeholder {0}: i18n.date(new Date(record.reviewedAt), { day: "numeric", month: "short" })
 #. placeholder {1}: i18n.date(new Date(record.reviewedAt), { timeStyle: "short" })
 #: src/features/settings/profile.tsx
@@ -11111,6 +11307,11 @@ msgstr "Išdėstykite tekstą horizontaliai. Pasukti teksto fragmentai dažnai p
 #: src/libs/resume/section.tsx
 msgid "Layout"
 msgstr "Išdėstymas"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Lead across functions"
@@ -11453,7 +11654,12 @@ msgstr "Nuorodos galiojimas baigėsi"
 msgid "Link expires"
 msgstr "Nuorodos galiojimas"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link Hub saved"
+msgstr ""
+
 #: src/components/input/url-input.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Link label"
 msgstr "Nuorodos pavadinimas"
 
@@ -11492,6 +11698,10 @@ msgstr "Nuoroda išjungta. Adresas saugomas"
 #: src/features/resume/editor/check/issues.ts
 msgid "Link updated"
 msgstr "Nuoroda atnaujinta"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link URL"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Linked · not sent yet"
@@ -11634,6 +11844,10 @@ msgstr "Kraunami dokumentai…"
 msgid "Loading interviews…"
 msgstr "Įkeliami pokalbiai…"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading jobs…"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "Prieš siunčiant įkeliamos Žinios…"
@@ -11692,6 +11906,7 @@ msgstr "Įkeliama darbo erdvė…"
 #: src/features/resume/editor/check/job-match.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
 msgstr "Įkeliama…"
@@ -11827,6 +12042,14 @@ msgstr "Žurnalinis"
 msgctxt "Template style tag"
 msgid "Magenta accent"
 msgstr "Purpurinis akcentas"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Mail to review"
+msgstr ""
 
 #. Layout editor column label for the primary content area
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/index.tsx
@@ -12047,6 +12270,10 @@ msgstr "Suderinkite sistemos temą"
 msgid "Match this posting"
 msgstr "Suderinkite šį darbo skelbimą"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
 #. placeholder {0}: resume.data.name
 #. placeholder {1}: sent ? t` (sent ${sent})` : ""
 #: src/features/career/workspace/fit-local.tsx
@@ -12065,6 +12292,11 @@ msgstr "Atitikimai – tai žodžiai, kurie sutampa jūsų pageidavimuose ir dar
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Atitinka gyvenimo aprašymą ({summary})."
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matches: {0}"
+msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
@@ -12160,6 +12392,11 @@ msgstr "Pranešimai aukščiau nebeteikiami DI, todėl ji jų nebeatsimins. Prad
 #: src/features/career/workspace/practise.tsx
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "Mikrofonas užblokuotas. Leiskite jį naršyklės nustatymuose arba įveskite atsakymą."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "min"
@@ -13095,6 +13332,10 @@ msgstr "Daugiau nepagrįsta: {0}"
 msgid "No matching applications"
 msgstr "Nėra atitinkamų darbo paraiškų"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "Nėra atitinkančių išsaugotų atsakymų. Išvalykite paiešką, kad pamatytumėte visus atsakymus."
@@ -13402,6 +13643,7 @@ msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Kol kas per mažai duomenų palyginti: reikia po 3 kiekvieno."
 
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "Ne man"
 
@@ -14107,6 +14349,7 @@ msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "Atidarykite bandymą, kad palygintumėte jį su šiuo ir pamatytumėte, kas pagerėjo."
 
 #: src/features/career/offers.tsx
+#: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
 msgstr "Atidaryti darbo paraišką"
 
@@ -14712,6 +14955,10 @@ msgstr "Įklijavus laukai užpildomi automatiškai."
 msgid "Pause the list of languages"
 msgstr "Pristabdykite kalbų sąrašą"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Paused"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Paused · {line}"
@@ -14735,6 +14982,10 @@ msgstr "PDF atsisiuntimas išjungtas"
 #: src/features/resume/share/share-panel.tsx
 msgid "PDF download on"
 msgstr "PDF atsisiuntimas įjungtas"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "PDF header links"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 msgid "PDF import"
@@ -14953,6 +15204,10 @@ msgctxt "Template style tag"
 msgid "Polished"
 msgstr "Išbaigtas"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Port"
+msgstr ""
+
 #. Preset button for setting picture aspect ratio to portrait orientation
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Portrait"
@@ -15145,6 +15400,10 @@ msgstr "Praktikuojate istoriją „{0}“. Klausimas sumodeliuotas, o ne gautas 
 msgid "Practicing your story “{0}”. The question is simulated."
 msgstr "Praktikuojate istoriją „{0}“. Klausimas sumodeliuotas."
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "Rinkitės vieną stulpelį arba šalutiniame stulpelyje palikite tik trumpus, savarankiškus sąrašus."
@@ -15258,6 +15517,10 @@ msgstr "Peržiūrėti {0}"
 #: src/features/templates/gallery.tsx
 msgid "Preview {name} sample PDF"
 msgstr "Peržiūrėkite {name} PDF pavyzdį"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/resume/share/web-page-preview.tsx
 msgid "Preview size"
@@ -15543,6 +15806,10 @@ msgstr "Paimti iš mano gyvenimo aprašymo"
 msgid "Purple"
 msgstr "Violetinė"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Push alerts are unavailable in this browser."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Įrašykite paprastą el. pašto adresą arti pirmo puslapio viršaus. Būtent pagal jį dauguma sistemų jus identifikuoja."
@@ -15752,6 +16019,7 @@ msgstr "Tik skaitymas negali nieko pakeisti ar ištrinti."
 
 #: src/features/ai/usage.tsx
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "Skaityti darbo skelbimą"
 
@@ -15958,6 +16226,10 @@ msgstr "Gavėjas, data ir pasisveikinimas užpildyti. Tekstą rašote jūs."
 msgid "Recommended"
 msgstr "Rekomenduojami"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Record again"
 msgstr "Įrašyti iš naujo"
@@ -16007,6 +16279,14 @@ msgstr "Atkurtas neišsaugotas juodraštis. Peržiūrėkite jį prieš išsaugod
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Recruiter"
 msgstr "Verbuotojas"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Recruiter inquiries on this browser."
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "Recruiter reply"
@@ -16239,6 +16519,7 @@ msgid "remote only"
 msgstr "tik nuotoliniu būdu"
 
 #: src/features/career/offers.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote only"
 msgstr "Tik nuotoliniu būdu"
 
@@ -16308,6 +16589,10 @@ msgstr "Pašalinti lauką"
 #: src/features/applications/components/file-attachment-field.tsx
 msgid "Remove file"
 msgstr "Pašalinti failą"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Remove link"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/settings/profile.tsx
@@ -17114,6 +17399,10 @@ msgstr "Vaidmuo, įmonė ar vieta"
 msgid "Roles"
 msgstr "Pozicijos"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Roles, places and companies. Starts from your preferences; this schedule keeps its own copy."
 msgstr "Pozicijos, vietos ir įmonės. Pradedama nuo jūsų pageidavimų; šis tvarkaraštis saugo savo kopiją."
@@ -17332,6 +17621,10 @@ msgstr "Išsaugokite pataisytas sąlygas kaip naują versiją. Ankstesnė versij
 msgid "Save correction"
 msgstr "Išsaugoti pataisymą"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 msgid "Save for other applications"
@@ -17362,6 +17655,10 @@ msgstr "Išsaugoti darbą, sukurti ir atidaryti"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Save link"
 msgstr "Išsaugoti nuorodą"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save message without AI"
@@ -17571,6 +17868,10 @@ msgstr "Išsaugota kopija"
 msgid "Saved description"
 msgstr "Išsaugotas aprašymas"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
+
 #: src/features/assistant/remember-message.tsx
 msgid "Saved from your message as you wrote it. Nothing is sent to the AI."
 msgstr "Išsaugota iš jūsų žinutės taip, kaip parašėte. DI nieko nesiunčiama."
@@ -17743,6 +18044,7 @@ msgid "Screening call debriefed {0}"
 msgstr "Atrankos skambutis aptartas {0}"
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Search"
 msgstr "Paieška"
 
@@ -17810,6 +18112,10 @@ msgstr "Ieškoti šriftų…"
 #: src/components/input/icon-picker-grid.tsx
 msgid "Search for an icon"
 msgstr "Ieškoti ikonos"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/command-palette/index.tsx
 msgid "Search or jump to"
@@ -18146,6 +18452,11 @@ msgstr "Siunčia darbo skelbimą, susietą gyvenimo aprašymą ir įjungtas Žin
 #: src/features/homepage/remember.tsx
 msgid "Sends this story and the facts switched on to your AI connection. Without one, nothing is sent."
 msgstr "Siunčia šią istoriją ir įjungtus faktus jūsų AI ryšiui. Be jo niekas nesiunčiama."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -19073,6 +19384,11 @@ msgstr "Vienas po kitu"
 msgid "Stacked headers"
 msgstr "Sudėtinės antraštės"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19579,6 +19895,10 @@ msgstr "Perjungti į vieną stulpelį"
 msgid "Switched to one column"
 msgstr "Perjungta į vieną stulpelį"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Sync needs attention. Check mailbox credentials or reconnect."
+msgstr ""
+
 #: src/features/resume/builder/draft.ts
 msgid "Synced changes made elsewhere."
 msgstr "Sinchronizuoti kitur atlikti pakeitimai."
@@ -19645,6 +19965,10 @@ msgstr "Žymos…"
 #: src/features/homepage/tailor.tsx
 msgid "Tailor"
 msgstr "Prisitaikykite prie darbo aprašymo"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/resume/editor/check/job-match.tsx
@@ -21343,6 +21667,10 @@ msgstr "Sekti ({0})"
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Sekite darbą, į kurį kandidatuojate, ir susiekite išsiųstą gyvenimo aprašymą."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "Tracked using Reactive Resume"
 msgstr "Sekama su Reactive Resume"
@@ -21752,6 +22080,7 @@ msgstr "Santūrus"
 #: src/features/career/workspace/prepare-review.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/resume/builder/undo-toast.ts
 #: src/features/resume/editor/proposals/proposals.ts
 #: src/features/resume/editor/write/picture-settings.tsx
@@ -21792,6 +22121,10 @@ msgstr "Nežinoma"
 #: src/features/settings/account/sessions.tsx
 msgid "Unknown device"
 msgstr "Nežinomas įrenginys"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Unlink"
@@ -22213,6 +22546,7 @@ msgstr "Naudotojų tyrimai"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/settings/account/profile.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Username"
 msgstr "Vartotojo vardas"
 

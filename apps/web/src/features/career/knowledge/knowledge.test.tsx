@@ -140,6 +140,9 @@ import { StoriesPage } from "./stories";
 import { setAccountScope } from "@/libs/auth/account-scope";
 
 const profile = (): CareerProfileData => ({
+	excludedKeywords: [],
+	experienceLevels: [],
+	trackedAtsBoards: [],
 	targetRoles: [],
 	locations: [],
 	priorities: "",

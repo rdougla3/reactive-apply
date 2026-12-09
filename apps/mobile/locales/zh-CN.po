@@ -170,6 +170,13 @@ msgstr "{0}（副本）"
 msgid "{0} (mine)"
 msgstr "{0}（我的）"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -383,6 +390,10 @@ msgstr "{count, plural, =2 {有两处需要修正。} =3 {有三处需要修正�
 #: src/features/builder/share/activity-model.ts
 msgid "{days, plural, one {expires in # day} other {expires in # days}}"
 msgstr "{days, plural, other {# 天后到期}}"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "{days} days"
+msgstr ""
 
 #. placeholder {0}: document.application.company
 #: src/features/documents/display.ts
@@ -800,6 +811,10 @@ msgstr "添加面试以进行准备"
 msgid "Add an interview to prepare for it."
 msgstr "添加面试，即可为其做准备。"
 
+#: src/features/job-feed/feed.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Add award"
 msgstr "添加奖励"
@@ -852,6 +867,7 @@ msgstr "添加语言"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Add link"
 msgstr "添加链接"
 
@@ -1046,6 +1062,10 @@ msgstr "允许此操作"
 msgid "Almost none of your bullets carry a number."
 msgstr "你的要点里几乎没有数字。"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Already covered"
 msgstr "已覆盖"
@@ -1101,6 +1121,10 @@ msgstr "API钥匙"
 msgid "API keys"
 msgstr "API按键"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Appearance"
 msgstr "外貌"
@@ -1112,6 +1136,11 @@ msgstr "外观、语言、通知"
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Appears on the page once it has a {primaryLabel}."
 msgstr "填写{primaryLabel}后会显示在页面上。"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Applicant integrations"
+msgstr ""
 
 #: src/features/letters/letter-screen.tsx
 msgid "Application"
@@ -1134,6 +1163,10 @@ msgstr "申请笔记"
 #: src/features/settings/SettingsScreen.tsx
 msgid "Application profile"
 msgstr "求职资料"
+
+#: src/features/job-feed/feed.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/career/coach.tsx
@@ -1462,6 +1495,10 @@ msgstr "导入简历"
 msgid "Bring your resume"
 msgstr "带上你的简历"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "内置阅读器"
@@ -1621,6 +1658,10 @@ msgstr "查看你的邮箱"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "请检查输入并重试。"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -1823,6 +1864,10 @@ msgstr "教练"
 msgid "Code, 6 digits"
 msgstr "6 位验证码"
 
+#: src/features/job-feed/feed.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
 #: src/features/letters/design-screen.tsx
@@ -1911,6 +1956,22 @@ msgstr "连接 AI 提供商以使用职业顾问"
 msgid "Connect an application"
 msgstr "连接应用"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail in your browser while signed in to the same account."
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "Connect to make this format."
 msgstr "请连接网络以生成此格式。"
@@ -1920,6 +1981,7 @@ msgid "Connect to search everything."
 msgstr "连接后可搜索所有内容。"
 
 #: src/features/settings/AIScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Connected"
 msgstr "已连接"
 
@@ -1935,6 +1997,10 @@ msgstr "已连接的应用"
 #: src/features/settings/AccountScreen.tsx
 msgid "Connected apps"
 msgstr "已连接的应用"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 #: src/features/public/ats-messages.ts
@@ -2106,6 +2172,10 @@ msgstr "无法删除全部项目。请刷新回收站后重试。"
 msgid "Couldn't delete this provider. Try again."
 msgstr "无法删除此提供商。请重试。"
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "无法下载全部文档。已完成的文件会保留。请重试。"
@@ -2154,6 +2224,18 @@ msgstr "无法加载存档。请重试。"
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't load connected applications. Try again."
 msgstr "无法加载已连接的应用。请重试。"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load jobs. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load mail. Try again."
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
@@ -2294,6 +2376,10 @@ msgstr "无法恢复文档。请重试。"
 msgid "Couldn't restore the item. Try again."
 msgstr "无法恢复项目。请重试。"
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/builder/preview/preview-screen.tsx
 msgid "Couldn't restore this version. Try again."
 msgstr "无法恢复此版本。请重试。"
@@ -2305,6 +2391,10 @@ msgstr "无法撤销此连接。请重试。"
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't revoke this key. Try again."
 msgstr "无法撤销此密钥。请重试。"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Couldn't save that change. Try again. Your words are kept on this device."
@@ -2327,6 +2417,10 @@ msgstr "无法保存录用通知。请检查条款后重试。"
 msgid "Couldn't save the timezone. Try again."
 msgstr "无法保存时区。请重试。"
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't save this provider. Test the connection and try again."
 msgstr "无法保存此提供商。请测试连接后重试。"
@@ -2334,6 +2428,10 @@ msgstr "无法保存此提供商。请测试连接后重试。"
 #: src/features/career/schedules.tsx
 msgid "Couldn't save this schedule. Try again."
 msgstr "无法保存此定时任务。请重试。"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save your changes. Check the settings and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
@@ -2417,6 +2515,10 @@ msgstr "无法更新申请。请重试。"
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Couldn't update this document. Try again."
 msgstr "无法更新文档。请重试。"
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
@@ -2703,6 +2805,7 @@ msgid "Discard changes?"
 msgstr "放弃更改？"
 
 #: src/features/settings/AccessScreens.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Disconnect"
 msgstr "断开连接"
 
@@ -2729,6 +2832,10 @@ msgstr "职位发现已关闭。"
 msgid "Discovery is paused."
 msgstr "职位发现已暂停。"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Discovery uses the web-search connection configured by your server administrator."
 msgstr "职位发现使用服务器管理员配置的网页搜索连接。"
@@ -2737,8 +2844,13 @@ msgstr "职位发现使用服务器管理员配置的网页搜索连接。"
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "忽略"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
@@ -2974,6 +3086,7 @@ msgid "Email"
 msgstr "电子邮件"
 
 #: src/features/auth/SignInScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Email address"
 msgstr "电子邮箱地址"
 
@@ -3008,6 +3121,10 @@ msgstr "已移除空白条目"
 #: src/features/documents/trash.tsx
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "加载所有申请后才能清空回收站。"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "End"
@@ -3078,6 +3195,11 @@ msgstr "删除账户前，请输入密码或使用通行密钥。"
 msgid "Enter your password."
 msgstr "请输入你的密码。"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Entry"
+msgstr ""
+
 #: src/features/builder/shared/entries.ts
 msgid "Entry deleted"
 msgstr "条目已删除"
@@ -3102,10 +3224,23 @@ msgstr "股权"
 msgid "Every editing session is kept."
 msgstr "每次编辑会话都会保留。"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
 msgstr "工作经历"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
@@ -3461,6 +3596,10 @@ msgstr "为每一段经历标注时间段，例如“2020 年 1 月 - 现在”�
 msgid "Give every role and qualification a date range."
 msgstr "为每一段经历和学历都标注时间段。"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "前往 Reactive Resume"
@@ -3485,6 +3624,10 @@ msgstr "石墨"
 msgid "Guest account"
 msgstr "访客账户"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Haptics"
 msgstr "触感反馈"
@@ -3499,6 +3642,7 @@ msgid "Heading changed"
 msgstr "标题已更改"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Headline"
 msgstr "标题"
 
@@ -3564,6 +3708,10 @@ msgstr "招聘团队"
 #: src/features/career/offers.tsx
 msgid "Holidays"
 msgstr "节假日"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/StageSheet.tsx
@@ -3650,6 +3798,10 @@ msgstr "忽略"
 msgid "Images cover most of the page."
 msgstr "图片占据了页面的大部分空间。"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Import"
 msgstr "导入"
@@ -3679,6 +3831,10 @@ msgstr "从 CSV 导入"
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "导入或创建简历"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
@@ -3714,6 +3870,10 @@ msgstr "处于录用阶段，尚未添加条款"
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "增加行距，避免两行文字被合并成一行。"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Ink blue"
 msgstr "墨蓝色"
@@ -3728,6 +3888,11 @@ msgstr "洞察"
 msgid "Interests"
 msgstr "兴趣爱好"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Internship"
+msgstr ""
+
 #: src/features/applications/model.ts
 msgid "interview"
 msgstr "面试"
@@ -3735,6 +3900,10 @@ msgstr "面试"
 #: src/features/applications/model.ts
 msgid "Interview"
 msgstr "面试"
+
+#: src/features/job-feed/feed.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/workspace/PrepScreen.tsx
@@ -3836,6 +4005,14 @@ msgstr "已保存的密钥会被删除。"
 #: src/features/career/preferences.tsx
 msgid "Job boards and 12 company sites"
 msgstr "招聘网站和 12 家公司网站"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
@@ -4002,6 +4179,11 @@ msgstr "上次会话在今天"
 msgid "Last session yesterday"
 msgstr "上次会话在昨天"
 
+#. placeholder {0}: new Date(connection.lastSyncedAt).toLocaleString()
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #: src/ui/ChatFollow.tsx
 msgid "Latest"
 msgstr "最新"
@@ -4016,6 +4198,11 @@ msgstr "将文字水平排列。旋转的文字段落常常会丢失或错位。
 #: src/features/public/ats-messages.ts
 msgid "Layout"
 msgstr "布局"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Leave at least half an inch around the page."
@@ -4136,6 +4323,14 @@ msgstr "链接已复制到剪贴板"
 msgid "Link expires"
 msgstr "链接过期时间"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link Hub saved"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link label"
+msgstr "链接标签"
+
 #: src/features/documents/actions.tsx
 msgid "Link to an application…"
 msgstr "关联到申请…"
@@ -4143,6 +4338,10 @@ msgstr "关联到申请…"
 #: src/features/builder/check/issues.ts
 msgid "Link updated"
 msgstr "链接已更新"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link URL"
+msgstr ""
 
 #. placeholder {0}: doc.name
 #: src/features/applications/detail-sheets.tsx
@@ -4168,6 +4367,10 @@ msgstr "列出你使用的工具和技术。招聘人员搜索技能的频率高
 #: src/features/auth/ConsentScreen.tsx
 msgid "Loading connection request…"
 msgstr "正在加载连接请求…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading jobs…"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
@@ -4220,6 +4423,18 @@ msgstr "Lumen 求职信"
 msgid "Lumen posting"
 msgstr "Lumen 招聘信息"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Mail to review"
+msgstr ""
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Main column"
 msgstr "主栏"
@@ -4251,6 +4466,10 @@ msgstr "要将此简历设为主简历吗？"
 #: src/features/documents/actions.tsx
 msgid "Makes a copy linked to an application"
 msgstr "创建与申请关联的副本"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Manage browser push alerts in the browser where you want to receive them."
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Managed by your server"
@@ -4304,6 +4523,15 @@ msgstr "匹配我的简历"
 msgid "Match the resume, write the letter, track it"
 msgstr "匹配简历、撰写求职信、跟踪申请"
 
+#: src/features/job-feed/feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/feed.tsx
+msgid "Matches: {0}"
+msgstr ""
+
 #: src/features/workspace/shared.tsx
 msgid "Matching your facts"
 msgstr "正在匹配您的事实"
@@ -4340,6 +4568,11 @@ msgstr "消息草稿"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Messages"
 msgstr "消息"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
@@ -4821,6 +5054,10 @@ msgstr "没有与“{debounced}”匹配的结果。请尝试其他词语。"
 msgid "No matching documents"
 msgstr "没有匹配的文档"
 
+#: src/features/job-feed/feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/builder/share/activity-model.ts
 msgid "No new comments"
 msgstr "没有新评论"
@@ -4945,6 +5182,7 @@ msgstr "尚未检查"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "申请数量不足，暂无法比较：每类各需要 3 个。"
 
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "不适合我"
@@ -5419,6 +5657,7 @@ msgid "Pause"
 msgstr "暂停"
 
 #: src/features/career/schedules.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Paused"
 msgstr "已暂停"
 
@@ -5503,6 +5742,10 @@ msgstr "纯文本"
 msgid "Plum"
 msgstr "梅子紫"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Port"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "职位"
@@ -5574,6 +5817,10 @@ msgstr "练习此故事"
 msgid "Practise likely questions aloud"
 msgstr "大声练习可能被问到的问题"
 
+#: src/features/job-feed/feed.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "优先使用单栏布局，或让侧栏只放简短、独立的列表。"
@@ -5617,6 +5864,10 @@ msgstr "正在准备……"
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Present"
 msgstr "至今"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Previous month"
@@ -5799,6 +6050,7 @@ msgid "Read only"
 msgstr "只读"
 
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Read posting"
 msgstr "阅读职位发布"
 
@@ -5898,6 +6150,10 @@ msgstr "最近搜索"
 msgid "Recipient"
 msgstr "收件人"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/workspace/Recorder.tsx
 msgid "Record again"
 msgstr "重新录音"
@@ -5917,6 +6173,10 @@ msgstr "正在录音。轻点以停止。"
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "录音"
+
+#: src/features/job-feed/feed.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -5942,6 +6202,10 @@ msgstr "反思"
 #: src/ui/PullToRefresh.tsx
 msgid "Refresh"
 msgstr "刷新"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Refresh integrations"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "Refresh the briefing 24 hours before"
@@ -5988,6 +6252,10 @@ msgstr "提前一天提醒我"
 msgid "Reminder"
 msgstr "提醒"
 
+#: src/features/job-feed/feed.tsx
+msgid "Remote only"
+msgstr "仅远程"
+
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
 msgstr "删除日期：{date}"
@@ -5996,6 +6264,10 @@ msgstr "删除日期：{date}"
 #: src/features/documents/search.tsx
 msgid "Remove"
 msgstr "消除"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Remove link"
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Remove password"
@@ -6222,6 +6494,8 @@ msgstr "简历"
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -6305,6 +6579,10 @@ msgstr "职位"
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "职位"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6390,6 +6668,10 @@ msgstr "保存一份不受保护的副本，不设密码，也不设权限限制
 msgid "Save and prepare resume"
 msgstr "保存并准备简历"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "保存面试"
@@ -6398,6 +6680,10 @@ msgstr "保存面试"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save job"
 msgstr "保存工作"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
@@ -6446,6 +6732,10 @@ msgstr "保存于{0}"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Saved briefings, fit results and drafts"
 msgstr "已保存的准备资料、匹配结果和草稿"
+
+#: src/features/job-feed/feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/settings/AccountScreen.tsx
@@ -6512,6 +6802,7 @@ msgid "Scrolls to the newest message"
 msgstr "滚动到最新消息"
 
 #: src/features/documents/library.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Search"
@@ -6524,6 +6815,10 @@ msgstr "搜索所有内容"
 #: src/features/career/facts.tsx
 msgid "Search facts"
 msgstr "搜索事实"
+
+#: src/features/job-feed/feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
@@ -6612,6 +6907,11 @@ msgstr "发送至 {label}？"
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "将招聘信息和简历发送给 {0}，可能收费"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
@@ -6936,6 +7236,11 @@ msgstr "把月份拼写出来，例如“2022 年 3 月”。"
 msgid "spoken"
 msgstr "语音"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Stage"
@@ -7151,6 +7456,10 @@ msgstr "标签，用逗号分隔"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "标签..."
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -7781,6 +8090,10 @@ msgstr "在“申请”中追踪"
 msgid "Track your first job"
 msgstr "追踪你的第一份工作"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Traditional"
 msgstr "传统"
@@ -7909,9 +8222,14 @@ msgstr "已取消存档“{0}”"
 #: src/features/career/facts.tsx
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "撤销"
+
+#: src/features/job-feed/feed.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
@@ -8141,6 +8459,7 @@ msgstr "用于寻找新岗位和判断匹配度。"
 #: src/features/auth/SignInScreen.tsx
 #: src/features/builder/shared/model.ts
 #: src/features/settings/AccountScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "用户名"
 

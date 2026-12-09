@@ -6,6 +6,7 @@ import hashlib
 import hmac
 import json
 import time
+import secrets
 import urllib.error
 import urllib.request
 from typing import Any
@@ -54,13 +55,17 @@ class WorkerSyncClient:
 
     def _request_json(self, method: str, path: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
         body_str = "" if payload is None else json.dumps(payload, separators=(",", ":"))
-        timestamp, signature = sign_internal_sync_request(body_str, self.sync_secret)
+        nonce = secrets.token_hex(16) if path in {"/api/internal/sync/job-queries", "/api/internal/sync/jobs"} else None
+        signing_body = body_str if nonce is None else f"v2\n{method}\n{path}\n{nonce}\n{hashlib.sha256(body_str.encode('utf-8')).hexdigest()}"
+        timestamp, signature = sign_internal_sync_request(signing_body, self.sync_secret)
         headers = {
             "Accept": "application/json",
             "User-Agent": USER_AGENT,
             "X-Sync-Timestamp": timestamp,
             "X-Sync-Signature": signature,
         }
+        if nonce is not None:
+            headers["X-Sync-Nonce"] = nonce
         data_bytes: bytes | None = None
         if payload is not None:
             headers["Content-Type"] = "application/json"
@@ -97,3 +102,9 @@ class WorkerSyncClient:
 
     def submit_mail_events(self, batch_payload: dict[str, Any]) -> dict[str, Any]:
         return self._request_json("POST", "/api/internal/sync/mail-events", batch_payload)
+
+    def fetch_job_queries(self) -> dict[str, Any]:
+        return self._request_json("GET", "/api/internal/sync/job-queries")
+
+    def submit_jobs_batch(self, postings: list[dict[str, Any]]) -> dict[str, Any]:
+        return self._request_json("POST", "/api/internal/sync/jobs", {"postings": postings})

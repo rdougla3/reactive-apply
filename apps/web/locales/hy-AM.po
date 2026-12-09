@@ -745,6 +745,13 @@ msgstr "{0} (պատճեն)"
 msgid "{0} (mine)"
 msgstr "{0} (իմը)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2105,6 +2112,7 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "3 աջակցություն · 1 մասամբ · 1 բացակայում է"
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "30 days"
 msgstr "30 օր"
 
@@ -2112,11 +2120,16 @@ msgstr "30 օր"
 msgid "40% faster reviews"
 msgstr "40% ավելի արագ ակնարկներ"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "7 days"
+msgstr ""
+
 #: src/features/homepage/faq.tsx
 msgid "9 short answers to what people ask before they start. Anything else, ask on <0>Discord</0>."
 msgstr "9 կարճ պատասխաններ, թե մարդիկ ինչ են հարցնում նախքան սկսելը: Ցանկացած այլ բան, հարցրեք <0>Discord</0>-ում:"
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "90 days"
 msgstr "90 օր"
 
@@ -2776,6 +2789,10 @@ msgstr "Ավելացնել դիմում"
 msgid "Add as a new stage"
 msgstr "Ավելացնել որպես նոր փուլ"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Add contact"
@@ -2823,6 +2840,7 @@ msgid "Add keyword"
 msgstr "Ավելացնել բանալի բառ"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Add link"
 msgstr "Ավելացնել հղում"
@@ -3233,6 +3251,10 @@ msgstr "Թույլատրել այս գործողությունը"
 msgid "Almost none of your bullets carry a number."
 msgstr "Ձեր ցանկի կետերից գրեթե ոչ մեկը թիվ չի պարունակում։"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/career/workspace/fit-local.tsx
 msgid "Already covered"
 msgstr "Արդեն ծածկված է"
@@ -3443,6 +3465,10 @@ msgstr "API բանալիներ"
 msgid "API keys and MCP"
 msgstr "API բանալիներ և MCP"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
 msgstr "Արտաքին տեսք"
@@ -3521,6 +3547,10 @@ msgstr "Դիմումի պրոֆիլ"
 #: src/features/feedback/review-page.tsx
 msgid "Application progress"
 msgstr "Դիմումի առաջընթաց"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
@@ -4379,6 +4409,10 @@ msgstr "Այս ֆայլը բերում է անվճար ռեզյումեի և բ�
 msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
 msgstr "Զննեք անվճար ռեզյումեների ձևանմուշները, համեմատեք մեկ սյունակ և երկու սյունակ դասավորություններ և ներբեռնեք PDF նմուշներ: Անհատականացրեք ձեր ռեզյումեն և արտահանեք PDF կամ Word:"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/features/homepage/hero.tsx
 msgid "Build a professional resume, download it as PDF or Word, and manage your job search in one place. Free templates, no ads, no paywall."
 msgstr "Ստեղծեք պրոֆեսիոնալ ռեզյումե, ներբեռնեք այն որպես PDF կամ Word և կառավարեք ձեր աշխատանքի որոնումը մեկ վայրում: Անվճար ձևանմուշներ, առանց գովազդի, առանց վճարման:"
@@ -4867,6 +4901,10 @@ msgstr "Ստուգեք ձեր կապը և նորից փորձեք:"
 msgid "Check your email"
 msgstr "Ստուգեք ձեր էլ"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/homepage/check.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Ստուգեք ձեր ռեզյումեի ATS ընթեռնելիությունը"
@@ -5311,6 +5349,10 @@ msgstr "Մարզիչ"
 msgid "Code"
 msgstr "Կոդ"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/components/calm/category-strip.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -5564,12 +5606,25 @@ msgstr "Միացրեք AI մատակարարին Կարգավորումներո�
 msgid "Connect an application"
 msgstr "Միացրեք դիմում"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
 #: src/features/assistant/chat-chrome.tsx
 msgid "Connect another…"
 msgstr "Միացրեք մեկ այլ…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Connected"
 msgstr "Միացված"
 
@@ -5606,6 +5661,10 @@ msgstr "Միացում՝ {text}"
 #: src/features/settings/ai/providers.tsx
 msgid "Connections"
 msgstr "Միացումներ"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5943,6 +6002,10 @@ msgstr "Չհաջողվեց արխիվացնել ընտրված փաստաթղթ�
 msgid "Couldn't attach the file. Try again."
 msgstr "Չհաջողվեց կցել ֆայլը: Նորից փորձեք:"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't change push alerts. Check browser permissions and try again."
+msgstr ""
+
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "Couldn't change the design. Try again."
 msgstr "Չհաջողվեց փոխել դիզայնը: Նորից փորձեք:"
@@ -5993,6 +6056,10 @@ msgstr "Չհաջողվեց ավարտել այս կապը: Վերագործար�
 #: src/features/career/workspace/messages.tsx
 msgid "Couldn't confirm the application move. Reload this application before retrying."
 msgstr "Չհաջողվեց հաստատել դիմումի տեղափոխումը: Վերբեռնեք այս դիմումը՝ նորից փորձելուց առաջ:"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't connect this mailbox. Check the settings and try again."
+msgstr ""
 
 #. Fallback toast when linking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
@@ -6092,10 +6159,18 @@ msgstr "Չհաջողվեց ջնջել այս ժամանակացույցը: Նո�
 msgid "Couldn't delete your account. Try again."
 msgstr "Չհաջողվեց ջնջել ձեր հաշիվը: Նորից փորձեք:"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't disconnect this mailbox. Try again."
+msgstr ""
+
 #. Fallback toast when unlinking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
 msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "Չհաջողվեց անջատել ձեր {providerName} հաշիվը: Նորից փորձեք:"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -6113,6 +6188,10 @@ msgstr "Չհաջողվեց արտահանել ձեր տվյալները: Նոր�
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Couldn't fill in the fields. Try again, or fill them in yourself."
 msgstr "Չհաջողվեց լրացնել դաշտերը: Կրկին փորձեք կամ լրացրեք դրանք ինքներդ:"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't finish connecting Gmail. Verify your Google account and try again."
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't forget that fact. Try again."
@@ -6412,6 +6491,10 @@ msgstr "Չհաջողվեց վերանվանել passkey-ը։ Նորից փորձ
 msgid "Couldn't rename this conversation. Try again."
 msgstr "Չհաջողվեց վերանվանել այս խոսակցությունը: Նորից փորձեք:"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't request mail history. Try again."
+msgstr ""
+
 #: src/features/auth/pages/reset-password.tsx
 msgid "Couldn't reset your password. Try again."
 msgstr "Չհաջողվեց վերականգնել ձեր գաղտնաբառը: Նորից փորձեք:"
@@ -6433,6 +6516,10 @@ msgstr "Չհաջողվեց վերականգնել ընտրված փաստաթղ�
 msgid "Couldn't restore them. Try again."
 msgstr "Չհաջողվեց վերականգնել դրանք: Նորից փորձեք:"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't revoke the key. Try again."
 msgstr "Չհաջողվեց հետ կանչել բանալին: Նորից փորձեք:"
@@ -6440,6 +6527,14 @@ msgstr "Չհաջողվեց հետ կանչել բանալին: Նորից փոր
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Couldn't revoke this connection. Try again."
 msgstr "Չհաջողվեց չեղարկել այս կապը: Նորից փորձեք:"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save discovery preferences. Try again."
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/hooks.ts
 #: src/features/career/workspace/apply.tsx
@@ -6525,6 +6620,10 @@ msgstr "Չհաջողվեց պահել պիտակները: Նորից փորձե�
 #: src/features/settings/use-save-timezone.ts
 msgid "Couldn't save the timezone. Try again."
 msgstr "Չհաջողվեց պահպանել ժամային գոտին: Նորից փորձեք:"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -6630,6 +6729,10 @@ msgstr "Չհաջողվեց դուրս գալ: Նորից փորձեք:"
 #: src/features/auth/pages/error.tsx
 msgid "Couldn't sign you in."
 msgstr "Չհաջողվեց մուտք գործել:"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't start Gmail connection. Try again."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't start recording. Choose an audio file, or type your answer."
@@ -6758,6 +6861,10 @@ msgstr "Չհաջողվեց թարմացնել ժամանակացույցը: Նո
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "Couldn't update this letter's versions. Try again."
 msgstr "Չհաջողվեց թարմացնել այս նամակի տարբերակները: Նորից փորձեք:"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Couldn't upload the photo. Choose a readable PNG, JPEG, WebP or GIF photo up to 10 MB, then try again."
@@ -7587,6 +7694,7 @@ msgstr "Չեղարկե՞լ չպահված փոփոխությունները:"
 
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/connected-apps.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Disconnect"
 msgstr "Անջատել"
 
@@ -7606,13 +7714,22 @@ msgstr "«{name}»-ն անջատված է:"
 msgid "Disconnecting your {providerName} account…"
 msgstr "Անջատվում է ձեր {providerName} հաշիվը…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
+#: src/features/mail-sync/triage-banner.tsx
 #: src/features/resume/editor/write/write-panel.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Dismiss"
 msgstr "Հեռացնել"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/settings/project-links.ts
 msgid "Docs"
@@ -8285,6 +8402,7 @@ msgstr "Էլփոստ (ըստ ցանկության)"
 #. Label for email input on registration form
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/register.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Email address"
 msgstr "Էլ. փոստի հասցե"
 
@@ -8340,6 +8458,10 @@ msgstr "Դատարկե՞լ աղբը:"
 #: src/features/trash/trash-page.tsx
 msgid "Empty Trash…"
 msgstr "Դատարկեք աղբը…"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "End"
@@ -8509,6 +8631,11 @@ msgstr "Ձեռնարկատիրական"
 msgid "Entries"
 msgstr "Գրառումներ"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Entry"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/entry-row.tsx
 msgid "Entry {0} of {count}"
@@ -8615,6 +8742,15 @@ msgstr "Հենց նվազագույնը"
 msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
 msgstr "Փոխանակեք ռեզյումեի կարծիքը, հարցեր տվեք և օգնեք Reactive Resume-ին ձևավորել համայնքի հետ:"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Executive"
@@ -8632,9 +8768,14 @@ msgstr "Սպասվող"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Փորձ"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Experience, Education and more"
@@ -9564,6 +9705,18 @@ msgstr "Պատմվածքին վերնագիր տվեք, նախքան պահպա�
 msgid "Given name"
 msgstr "Անուն"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connected"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection cancelled"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
 msgstr "Գնա տուն"
@@ -9637,6 +9790,10 @@ msgstr "Ցանց"
 msgid "Guest and account Career preferences differ. Your guest work is unchanged. Match Career preferences and Knowledge memory settings in both accounts before trying again."
 msgstr "Հյուրի և հաշվի Կարիերայի նախապատվությունները տարբերվում են: Ձեր հյուրի աշխատանքն անփոփոխ է: Նորից փորձելուց առաջ համապատասխանեցրեք Կարիերայի նախապատվությունները և Գիտելիքի հիշողության կարգավորումները երկու հաշիվներում:"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/homepage/remember.tsx
 msgid "Happy to walk you through it on our call."
 msgstr "Ուրախ եմ, որ ձեզ կուղեկցի մեր զանգով:"
@@ -9706,6 +9863,7 @@ msgstr "Վերնագրերը՝ {0}, {1} pt\n"
 "Հիմնական տեքստը՝ {2}, {3} pt"
 
 #: src/features/resume/editor/write/basics-card.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Headline"
 msgstr "Վերնագիր"
@@ -9887,6 +10045,10 @@ msgstr "Գլխավոր էջ"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
 msgstr "Հորիզոնական գիծ"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Hosting and development are paid for by people like you. Optional tip:"
@@ -10129,6 +10291,10 @@ msgstr "Անտեսված խնդիրները վերադառնում են"
 msgid "Images cover most of the page."
 msgstr "Պատկերները ծածկում են էջի մեծ մասը:"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -10166,6 +10332,10 @@ msgstr "Ներմուծում CSV-ից"
 #: src/features/settings/ai/next-steps.tsx
 msgid "Import or create a resume"
 msgstr "Ներմուծեք կամ ստեղծեք ռեզյումե"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Import progress"
@@ -10305,6 +10475,10 @@ msgstr "ինդոնեզերեն"
 msgid "Inferred"
 msgstr "Եզրակացվեց"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
 msgstr "Թանաք կապույտ"
@@ -10328,6 +10502,11 @@ msgstr "Հետաքրքրություններ"
 #: src/features/settings/preferences.tsx
 msgid "Interface language"
 msgstr "Ինտերֆեյսի լեզու"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Internship"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10370,6 +10549,10 @@ msgstr "Հարցազրույցն ավարտված է"
 #: src/features/homepage/prepare.tsx
 msgid "Interview in {duration}"
 msgstr "Հարցազրույց {duration}-ում"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview is in another timezone"
@@ -10613,6 +10796,14 @@ msgstr "Աշխատանքի դիմումի աշխատանքային տարածք"
 #: src/features/career/workspace/preparation.tsx
 msgid "Job description"
 msgstr "Աշխատանքի նկարագրություն"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
@@ -11075,6 +11266,11 @@ msgstr "Վերջին հաղորդագրությունը {0}"
 msgid "Last run failed · open to check it"
 msgstr "Վերջին գործարկումը ձախողվեց · բացեք այն ստուգելու համար"
 
+#. placeholder {0}: when(connection.lastSyncedAt)
+#: src/features/settings/applicant-integrations.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #. placeholder {0}: i18n.date(new Date(record.reviewedAt), { day: "numeric", month: "short" })
 #. placeholder {1}: i18n.date(new Date(record.reviewedAt), { timeStyle: "short" })
 #: src/features/settings/profile.tsx
@@ -11111,6 +11307,11 @@ msgstr "Տեքստը դրեք հորիզոնական: Պտտվող վազքնե�
 #: src/libs/resume/section.tsx
 msgid "Layout"
 msgstr "Դասավորություն"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Lead across functions"
@@ -11453,7 +11654,12 @@ msgstr "Հղման ժամկետը սպառվել է"
 msgid "Link expires"
 msgstr "Հղման ժամկետը լրանում է"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link Hub saved"
+msgstr ""
+
 #: src/components/input/url-input.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Link label"
 msgstr "Հղման պիտակ"
 
@@ -11492,6 +11698,10 @@ msgstr "Հղումն անջատված է։ Հասցեն պահպանվում է"
 #: src/features/resume/editor/check/issues.ts
 msgid "Link updated"
 msgstr "Հղումը թարմացվել է"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link URL"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Linked · not sent yet"
@@ -11634,6 +11844,10 @@ msgstr "Փաստաթղթերի բեռնում…"
 msgid "Loading interviews…"
 msgstr "Հարցազրույցների բեռնում…"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading jobs…"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "Գիտելիքը բեռնվում է նախքան ուղարկելը…"
@@ -11692,6 +11906,7 @@ msgstr "Աշխատանքային տարածքի բեռնում…"
 #: src/features/resume/editor/check/job-match.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
 msgstr "Բեռնվում է…"
@@ -11827,6 +12042,14 @@ msgstr "Ամսագիր"
 msgctxt "Template style tag"
 msgid "Magenta accent"
 msgstr "Մաջենտա շեշտադրում"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Mail to review"
+msgstr ""
 
 #. Layout editor column label for the primary content area
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/index.tsx
@@ -12047,6 +12270,10 @@ msgstr "Հետևել համակարգի թեմային"
 msgid "Match this posting"
 msgstr "Համապատասխանեցրեք այս հրապարակմանը"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
 #. placeholder {0}: resume.data.name
 #. placeholder {1}: sent ? t` (sent ${sent})` : ""
 #: src/features/career/workspace/fit-local.tsx
@@ -12065,6 +12292,11 @@ msgstr "Համընկնումներն այն բառերն են, որոնք ձեր
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Համապատասխանում է ռեզյումեին ({summary}):"
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matches: {0}"
+msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
@@ -12160,6 +12392,11 @@ msgstr "Վերևի հաղորդագրություններն այլևս չեն ո
 #: src/features/career/workspace/practise.tsx
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "Խոսափողն արգելափակված է։ Թույլ տվեք այն ձեր դիտարկիչի կարգավորումներում կամ մուտքագրեք ձեր պատասխանը:"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "min"
@@ -13095,6 +13332,10 @@ msgstr "Այլևս չի աջակցվում՝ {0}"
 msgid "No matching applications"
 msgstr "Համապատասխան դիմումներ չկան"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "Համապատասխան պահված պատասխաններ չկան: Բոլոր պատասխանները տեսնելու համար մաքրեք որոնումը:"
@@ -13402,6 +13643,7 @@ msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Համեմատելու համար դեռ բավարար չէ. սա յուրաքանչյուրից 3-ն է պետք:"
 
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "Ինձ համար չէ"
 
@@ -14107,6 +14349,7 @@ msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "Բացեք այն համեմատելու փորձը այս մեկի հետ և տեսեք, թե ինչն է բարելավվել:"
 
 #: src/features/career/offers.tsx
+#: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
 msgstr "Բացեք դիմումը"
 
@@ -14712,6 +14955,10 @@ msgstr "Տեղադրումը ավտոմատ կերպով լրացնում է դ�
 msgid "Pause the list of languages"
 msgstr "Դադարեցնել լեզուների ցանկը"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Paused"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Paused · {line}"
@@ -14735,6 +14982,10 @@ msgstr "PDF ներբեռնումն անջատված է"
 #: src/features/resume/share/share-panel.tsx
 msgid "PDF download on"
 msgstr "PDF ներբեռնումը միացված է"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "PDF header links"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 msgid "PDF import"
@@ -14953,6 +15204,10 @@ msgctxt "Template style tag"
 msgid "Polished"
 msgstr "Փայլուն"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Port"
+msgstr ""
+
 #. Preset button for setting picture aspect ratio to portrait orientation
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Portrait"
@@ -15145,6 +15400,10 @@ msgstr "Ձեր «{0}» պատմվածքի մարզումը: Հարցը մոդե�
 msgid "Practicing your story “{0}”. The question is simulated."
 msgstr "Ձեր «{0}» պատմվածքի մարզումը: Հարցը մոդելավորված է."
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "Նախընտրեք մեկ սյունակ կամ պահեք կողային սյունակը կարճ, ինքնամփոփ ցուցակներում:"
@@ -15258,6 +15517,10 @@ msgstr "Նախադիտել {0}"
 #: src/features/templates/gallery.tsx
 msgid "Preview {name} sample PDF"
 msgstr "Նախադիտել {name} նմուշ PDF"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/resume/share/web-page-preview.tsx
 msgid "Preview size"
@@ -15543,6 +15806,10 @@ msgstr "Վերցրեք իմ ռեզյումեն"
 msgid "Purple"
 msgstr "Մանուշակագույն"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Push alerts are unavailable in this browser."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Տեղադրեք պարզ էլփոստի հասցե առաջին էջի վերևի մոտ: Դա այն է, ինչի տակ համակարգերից շատերը ձեզ են ներկայացնում:"
@@ -15752,6 +16019,7 @@ msgstr "Միայն կարդալը չի ​​կարող որևէ բան փոխե
 
 #: src/features/ai/usage.tsx
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "Կարդացեք գրառումը"
 
@@ -15958,6 +16226,10 @@ msgstr "Ստացողը, ամսաթիվը և ողջույնը լրացվում ե
 msgid "Recommended"
 msgstr "Առաջարկվում է"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Record again"
 msgstr "Կրկին ձայնագրեք"
@@ -16007,6 +16279,14 @@ msgstr "Վերականգնվեց չպահված սևագիրը: Վերանայե
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Recruiter"
 msgstr "Հավաքագրող"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Recruiter inquiries on this browser."
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "Recruiter reply"
@@ -16239,6 +16519,7 @@ msgid "remote only"
 msgstr "միայն հեռավոր"
 
 #: src/features/career/offers.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote only"
 msgstr "Միայն հեռակառավարմամբ"
 
@@ -16308,6 +16589,10 @@ msgstr "Հեռացնել դաշտը"
 #: src/features/applications/components/file-attachment-field.tsx
 msgid "Remove file"
 msgstr "Հեռացնել ֆայլը"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Remove link"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/settings/profile.tsx
@@ -17114,6 +17399,10 @@ msgstr "Պաշտոն, ընկերություն կամ վայր"
 msgid "Roles"
 msgstr "Պաշտոներ"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Roles, places and companies. Starts from your preferences; this schedule keeps its own copy."
 msgstr "Պաշտոններ, վայրեր և ընկերություններ։ Սկսվում է ձեր նախապատվություններից․ այս ժամանակացույցը պահում է իր պատճենը։"
@@ -17332,6 +17621,10 @@ msgstr "Պահպանեք ուղղված պայմանները որպես նոր �
 msgid "Save correction"
 msgstr "Պահպանել ուղղումը"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 msgid "Save for other applications"
@@ -17362,6 +17655,10 @@ msgstr "Պահպանեք աշխատանքը, ստեղծեք և բացեք"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Save link"
 msgstr "Պահպանել հղումը"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save message without AI"
@@ -17571,6 +17868,10 @@ msgstr "Պահված պատճենը"
 msgid "Saved description"
 msgstr "Պահված նկարագրությունը"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
+
 #: src/features/assistant/remember-message.tsx
 msgid "Saved from your message as you wrote it. Nothing is sent to the AI."
 msgstr "Պահպանվել է ձեր հաղորդագրությունից, երբ այն գրել եք: Ոչինչ չի ուղարկվում AI-ին:"
@@ -17743,6 +18044,7 @@ msgid "Screening call debriefed {0}"
 msgstr "Սքրինինգի զանգը ամփոփվեց {0}"
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Search"
 msgstr "Որոնել"
 
@@ -17810,6 +18112,10 @@ msgstr "Որոնել տառատեսակներ…"
 #: src/components/input/icon-picker-grid.tsx
 msgid "Search for an icon"
 msgstr "Որոնել պատկերակ"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/command-palette/index.tsx
 msgid "Search or jump to"
@@ -18146,6 +18452,11 @@ msgstr "Ուղարկում է գրառումը, ձեր կցված ռեզյում
 #: src/features/homepage/remember.tsx
 msgid "Sends this story and the facts switched on to your AI connection. Without one, nothing is sent."
 msgstr "Ուղարկեք այս պատմությունը և միացված փաստերը ձեր AI կապին: Առանց մեկի, ոչինչ չի ուղարկվում:"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -19073,6 +19384,11 @@ msgstr "Դարձված"
 msgid "Stacked headers"
 msgstr "Դրսից վերնագրեր"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19579,6 +19895,10 @@ msgstr "Անցում մեկ սյունակի"
 msgid "Switched to one column"
 msgstr "Անցվել է մեկ սյունակի"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Sync needs attention. Check mailbox credentials or reconnect."
+msgstr ""
+
 #: src/features/resume/builder/draft.ts
 msgid "Synced changes made elsewhere."
 msgstr "Համաժամեցված փոփոխություններ, որոնք կատարվել են այլ վայրերում:"
@@ -19645,6 +19965,10 @@ msgstr "Պիտակներ…"
 #: src/features/homepage/tailor.tsx
 msgid "Tailor"
 msgstr "հարմարեցում"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/resume/editor/check/job-match.tsx
@@ -21343,6 +21667,10 @@ msgstr "Հետևել {0}"
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Հետևեք աշխատանքին, որին դիմում եք և կապեք ձեր ուղարկած ռեզյումեն:"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "Tracked using Reactive Resume"
 msgstr "Հետևվել է Reactive Resume-ի միջոցով"
@@ -21752,6 +22080,7 @@ msgstr "Թերագնահատված"
 #: src/features/career/workspace/prepare-review.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/resume/builder/undo-toast.ts
 #: src/features/resume/editor/proposals/proposals.ts
 #: src/features/resume/editor/write/picture-settings.tsx
@@ -21792,6 +22121,10 @@ msgstr "Անհայտ"
 #: src/features/settings/account/sessions.tsx
 msgid "Unknown device"
 msgstr "Անհայտ սարք"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Unlink"
@@ -22213,6 +22546,7 @@ msgstr "Օգտագործողի հետազոտություն"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/settings/account/profile.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Username"
 msgstr "Օգտանուն"
 

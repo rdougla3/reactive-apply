@@ -745,6 +745,13 @@ msgstr "{0} (kopie)"
 msgid "{0} (mine)"
 msgstr "{0} (van mij)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2105,6 +2112,7 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "3 onderbouwd · 1 deels · 1 ontbreekt"
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "30 days"
 msgstr "30 dagen"
 
@@ -2112,11 +2120,16 @@ msgstr "30 dagen"
 msgid "40% faster reviews"
 msgstr "40% snellere beoordelingen"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "7 days"
+msgstr ""
+
 #: src/features/homepage/faq.tsx
 msgid "9 short answers to what people ask before they start. Anything else, ask on <0>Discord</0>."
 msgstr "9 korte antwoorden op wat mensen vragen voordat ze beginnen. Nog iets anders? Vraag het op <0>Discord</0>."
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "90 days"
 msgstr "90 dagen"
 
@@ -2776,6 +2789,10 @@ msgstr "Sollicitatie toevoegen"
 msgid "Add as a new stage"
 msgstr "Toevoegen als nieuw stadium"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Add contact"
@@ -2823,6 +2840,7 @@ msgid "Add keyword"
 msgstr "Trefwoord toevoegen"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Add link"
 msgstr "Link toevoegen"
@@ -3233,6 +3251,10 @@ msgstr "Deze actie toestaan"
 msgid "Almost none of your bullets carry a number."
 msgstr "Bijna geen van je opsommingstekens bevat een getal."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/career/workspace/fit-local.tsx
 msgid "Already covered"
 msgstr "Al gedekt"
@@ -3443,6 +3465,10 @@ msgstr "API-sleutels"
 msgid "API keys and MCP"
 msgstr "API-sleutels en MCP"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
 msgstr "Verschijning"
@@ -3521,6 +3547,10 @@ msgstr "Sollicitatieprofiel"
 #: src/features/feedback/review-page.tsx
 msgid "Application progress"
 msgstr "Sollicitatievoortgang"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
@@ -4379,6 +4409,10 @@ msgstr "Zet dit bestand om in een gratis cv en opent Controle."
 msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
 msgstr "Blader door gratis CV-sjablonen, vergelijk lay-outs met één en twee kolommen en download voorbeeld-PDF-bestanden. Pas uw CV aan en exporteer naar PDF of Microsoft Word."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/features/homepage/hero.tsx
 msgid "Build a professional resume, download it as PDF or Word, and manage your job search in one place. Free templates, no ads, no paywall."
 msgstr "Stel een professioneel CV op, download het als PDF of Microsoft Word en beheer uw zoektocht naar een baan op één plek. Gratis sjablonen, geen advertenties, geen betaalmuur."
@@ -4867,6 +4901,10 @@ msgstr "Controleer uw verbinding en probeer het opnieuw."
 msgid "Check your email"
 msgstr "Controleer uw e-mail"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/homepage/check.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Controleer de ATS-leesbaarheid van uw CV"
@@ -5311,6 +5349,10 @@ msgstr "Coach"
 msgid "Code"
 msgstr "Code"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/components/calm/category-strip.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -5564,12 +5606,25 @@ msgstr "Verbind een AI-aanbieder in Instellingen om dit automatisch te verversen
 msgid "Connect an application"
 msgstr "Een applicatie koppelen"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
 #: src/features/assistant/chat-chrome.tsx
 msgid "Connect another…"
 msgstr "Verbind een andere…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Connected"
 msgstr "Aangesloten"
 
@@ -5606,6 +5661,10 @@ msgstr "Verbinding: {text}"
 #: src/features/settings/ai/providers.tsx
 msgid "Connections"
 msgstr "Verbindingen"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5943,6 +6002,10 @@ msgstr "De geselecteerde documenten konden niet worden gearchiveerd. Probeer het
 msgid "Couldn't attach the file. Try again."
 msgstr "Kan het bestand niet bijvoegen. Probeer het opnieuw."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't change push alerts. Check browser permissions and try again."
+msgstr ""
+
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "Couldn't change the design. Try again."
 msgstr "Kon het ontwerp niet veranderen. Probeer het opnieuw."
@@ -5993,6 +6056,10 @@ msgstr "Deze koppeling kon niet worden voltooid. Start de koppeling opnieuw vanu
 #: src/features/career/workspace/messages.tsx
 msgid "Couldn't confirm the application move. Reload this application before retrying."
 msgstr "Kon het verplaatsen van de sollicitatie niet bevestigen. Laad deze sollicitatie opnieuw voordat je het opnieuw probeert."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't connect this mailbox. Check the settings and try again."
+msgstr ""
 
 #. Fallback toast when linking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
@@ -6092,10 +6159,18 @@ msgstr "Kan deze planning niet verwijderen. Probeer het opnieuw."
 msgid "Couldn't delete your account. Try again."
 msgstr "Kan uw account niet verwijderen. Probeer het opnieuw."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't disconnect this mailbox. Try again."
+msgstr ""
+
 #. Fallback toast when unlinking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
 msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "Kan uw {providerName}-account niet ontkoppelen. Probeer het opnieuw."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -6113,6 +6188,10 @@ msgstr "Kan uw gegevens niet exporteren. Probeer het opnieuw."
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Couldn't fill in the fields. Try again, or fill them in yourself."
 msgstr "Kan de velden niet invullen. Probeer het opnieuw of vul ze zelf in."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't finish connecting Gmail. Verify your Google account and try again."
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't forget that fact. Try again."
@@ -6412,6 +6491,10 @@ msgstr "Kan de naam van de passleutel niet wijzigen. Probeer het opnieuw."
 msgid "Couldn't rename this conversation. Try again."
 msgstr "Kan de naam van dit gesprek niet wijzigen. Probeer het opnieuw."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't request mail history. Try again."
+msgstr ""
+
 #: src/features/auth/pages/reset-password.tsx
 msgid "Couldn't reset your password. Try again."
 msgstr "Kan uw wachtwoord niet opnieuw instellen. Probeer het opnieuw."
@@ -6433,6 +6516,10 @@ msgstr "Kon de geselecteerde documenten niet herstellen. Probeer het opnieuw."
 msgid "Couldn't restore them. Try again."
 msgstr "Kon ze niet herstellen. Probeer het opnieuw."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't revoke the key. Try again."
 msgstr "Kan de sleutel niet intrekken. Probeer het opnieuw."
@@ -6440,6 +6527,14 @@ msgstr "Kan de sleutel niet intrekken. Probeer het opnieuw."
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Couldn't revoke this connection. Try again."
 msgstr "Kan deze verbinding niet intrekken. Probeer het opnieuw."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save discovery preferences. Try again."
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/hooks.ts
 #: src/features/career/workspace/apply.tsx
@@ -6525,6 +6620,10 @@ msgstr "Kan de tags niet opslaan. Probeer het opnieuw."
 #: src/features/settings/use-save-timezone.ts
 msgid "Couldn't save the timezone. Try again."
 msgstr "Kan de tijdzone niet opslaan. Probeer het opnieuw."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -6630,6 +6729,10 @@ msgstr "Kan niet uitloggen. Probeer het opnieuw."
 #: src/features/auth/pages/error.tsx
 msgid "Couldn't sign you in."
 msgstr "Kan je niet inloggen."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't start Gmail connection. Try again."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't start recording. Choose an audio file, or type your answer."
@@ -6758,6 +6861,10 @@ msgstr "Kan de tijdlijn niet updaten. Probeer het opnieuw."
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "Couldn't update this letter's versions. Try again."
 msgstr "Kan de versies van deze brief niet bijwerken. Probeer het opnieuw."
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Couldn't upload the photo. Choose a readable PNG, JPEG, WebP or GIF photo up to 10 MB, then try again."
@@ -7587,6 +7694,7 @@ msgstr "Niet-opgeslagen wijzigingen negeren?"
 
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/connected-apps.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Disconnect"
 msgstr "Verbinding verbreken"
 
@@ -7606,13 +7714,22 @@ msgstr "“{name}” is losgekoppeld."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Uw {providerName}-account wordt ontkoppeld…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
+#: src/features/mail-sync/triage-banner.tsx
 #: src/features/resume/editor/write/write-panel.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Dismiss"
 msgstr "Afwijzen"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/settings/project-links.ts
 msgid "Docs"
@@ -8285,6 +8402,7 @@ msgstr "E-mail (optioneel)"
 #. Label for email input on registration form
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/register.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Email address"
 msgstr "E-mailadres"
 
@@ -8340,6 +8458,10 @@ msgstr "Prullenbak legen?"
 #: src/features/trash/trash-page.tsx
 msgid "Empty Trash…"
 msgstr "Prullenbak legen…"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "End"
@@ -8509,6 +8631,11 @@ msgstr "Grote bedrijven"
 msgid "Entries"
 msgstr "Vermeldingen"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Entry"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/entry-row.tsx
 msgid "Entry {0} of {count}"
@@ -8615,6 +8742,15 @@ msgstr "Precies het minimum"
 msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
 msgstr "Wissel feedback op cv’s uit, stel vragen en help Reactive Resume samen met de community vorm te geven."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Executive"
@@ -8632,9 +8768,14 @@ msgstr "Verwacht"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Ervaring"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Experience, Education and more"
@@ -9564,6 +9705,18 @@ msgstr "Geef het verhaal een titel voordat u opslaat."
 msgid "Given name"
 msgstr "Voornaam"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connected"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection cancelled"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
 msgstr "Ga naar huis"
@@ -9637,6 +9790,10 @@ msgstr "Raster"
 msgid "Guest and account Career preferences differ. Your guest work is unchanged. Match Career preferences and Knowledge memory settings in both accounts before trying again."
 msgstr "De loopbaanvoorkeuren van gast en account verschillen. Je gastwerk blijft intact. Maak de loopbaanvoorkeuren en geheugeninstellingen voor Kennis in beide accounts gelijk en probeer opnieuw."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/homepage/remember.tsx
 msgid "Happy to walk you through it on our call."
 msgstr "Ik licht het graag toe tijdens ons gesprek."
@@ -9706,6 +9863,7 @@ msgstr "Koppen in {0}, {1} pt\n"
 "Broodtekst in {2}, {3} pt"
 
 #: src/features/resume/editor/write/basics-card.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Headline"
 msgstr "Titel"
@@ -9887,6 +10045,10 @@ msgstr "Startpagina"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
 msgstr "Horizontale lijn"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Hosting and development are paid for by people like you. Optional tip:"
@@ -10129,6 +10291,10 @@ msgstr "Genegeerde problemen zijn terug"
 msgid "Images cover most of the page."
 msgstr "Afbeeldingen bedekken het grootste deel van de pagina."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -10166,6 +10332,10 @@ msgstr "Importeren uit CSV"
 #: src/features/settings/ai/next-steps.tsx
 msgid "Import or create a resume"
 msgstr "Importeer of maak een CV"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Import progress"
@@ -10305,6 +10475,10 @@ msgstr "Indonesisch"
 msgid "Inferred"
 msgstr "Afgeleid"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
 msgstr "Inkt blauw"
@@ -10328,6 +10502,11 @@ msgstr "Interesses"
 #: src/features/settings/preferences.tsx
 msgid "Interface language"
 msgstr "Interfacetaal"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Internship"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10370,6 +10549,10 @@ msgstr "Gesprek afgerond"
 #: src/features/homepage/prepare.tsx
 msgid "Interview in {duration}"
 msgstr "Gesprek over {duration}"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview is in another timezone"
@@ -10613,6 +10796,14 @@ msgstr "Werkruimte voor sollicitatie"
 #: src/features/career/workspace/preparation.tsx
 msgid "Job description"
 msgstr "Functieomschrijving"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
@@ -11075,6 +11266,11 @@ msgstr "Laatste bericht {0}"
 msgid "Last run failed · open to check it"
 msgstr "Laatste keer mislukt · open om het te controleren"
 
+#. placeholder {0}: when(connection.lastSyncedAt)
+#: src/features/settings/applicant-integrations.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #. placeholder {0}: i18n.date(new Date(record.reviewedAt), { day: "numeric", month: "short" })
 #. placeholder {1}: i18n.date(new Date(record.reviewedAt), { timeStyle: "short" })
 #: src/features/settings/profile.tsx
@@ -11111,6 +11307,11 @@ msgstr "Zet de tekst horizontaal. Gedraaide tekstdelen worden vaak weggelaten of
 #: src/libs/resume/section.tsx
 msgid "Layout"
 msgstr "Opmaak"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Lead across functions"
@@ -11453,7 +11654,12 @@ msgstr "Link verlopen"
 msgid "Link expires"
 msgstr "Link verloopt"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link Hub saved"
+msgstr ""
+
 #: src/components/input/url-input.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Link label"
 msgstr "Linklabel"
 
@@ -11492,6 +11698,10 @@ msgstr "Koppeling uitgeschakeld. Het adres wordt bewaard"
 #: src/features/resume/editor/check/issues.ts
 msgid "Link updated"
 msgstr "Link bijgewerkt"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link URL"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Linked · not sent yet"
@@ -11634,6 +11844,10 @@ msgstr "Documenten laden…"
 msgid "Loading interviews…"
 msgstr "Gesprekken laden…"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading jobs…"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "Kennis laden voordat u verstuurt…"
@@ -11692,6 +11906,7 @@ msgstr "Werkruimte laden…"
 #: src/features/resume/editor/check/job-match.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
 msgstr "Laden..."
@@ -11827,6 +12042,14 @@ msgstr "Magazine"
 msgctxt "Template style tag"
 msgid "Magenta accent"
 msgstr "Magenta accent"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Mail to review"
+msgstr ""
 
 #. Layout editor column label for the primary content area
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/index.tsx
@@ -12047,6 +12270,10 @@ msgstr "Match systeemthema"
 msgid "Match this posting"
 msgstr "Passend bij deze vacature"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
 #. placeholder {0}: resume.data.name
 #. placeholder {1}: sent ? t` (sent ${sent})` : ""
 #: src/features/career/workspace/fit-local.tsx
@@ -12065,6 +12292,11 @@ msgstr "Overeenkomsten zijn woorden die je voorkeuren met de vacature delen, gee
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Komt overeen met het cv ({summary})."
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matches: {0}"
+msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
@@ -12160,6 +12392,11 @@ msgstr "Berichten hierboven worden niet meer naar de AI gestuurd, dus onthoudt h
 #: src/features/career/workspace/practise.tsx
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "Microfoon geblokkeerd. Sta hem toe in uw browserinstellingen, of typ uw antwoord."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "min"
@@ -13095,6 +13332,10 @@ msgstr "Wordt niet langer onderbouwd door: {0}"
 msgid "No matching applications"
 msgstr "Geen overeenkomende sollicitaties"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "Geen overeenkomende opgeslagen antwoorden. Wis de zoekopdracht om alle antwoorden te zien."
@@ -13402,6 +13643,7 @@ msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Nog niet genoeg om te vergelijken: hiervoor zijn er 3 van elk nodig."
 
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "Niets voor mij"
 
@@ -14107,6 +14349,7 @@ msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "Open een poging om hem met deze te vergelijken en te zien wat beter is geworden."
 
 #: src/features/career/offers.tsx
+#: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
 msgstr "Sollicitatie openen"
 
@@ -14712,6 +14955,10 @@ msgstr "Plakken vult de velden automatisch in."
 msgid "Pause the list of languages"
 msgstr "Pauzeer de lijst met talen"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Paused"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Paused · {line}"
@@ -14735,6 +14982,10 @@ msgstr "PDF-download uit"
 #: src/features/resume/share/share-panel.tsx
 msgid "PDF download on"
 msgstr "PDF-download aan"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "PDF header links"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 msgid "PDF import"
@@ -14953,6 +15204,10 @@ msgctxt "Template style tag"
 msgid "Polished"
 msgstr "Verzorgd"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Port"
+msgstr ""
+
 #. Preset button for setting picture aspect ratio to portrait orientation
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Portrait"
@@ -15145,6 +15400,10 @@ msgstr "Je oefent je verhaal “{0}”. De vraag is gesimuleerd, niet afkomstig 
 msgid "Practicing your story “{0}”. The question is simulated."
 msgstr "Je oefent je verhaal “{0}”. De vraag is gesimuleerd."
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "Geef de voorkeur aan één kolom, of beperk de zijkolom tot korte, op zichzelf staande lijsten."
@@ -15258,6 +15517,10 @@ msgstr "Voorbeeld {0}"
 #: src/features/templates/gallery.tsx
 msgid "Preview {name} sample PDF"
 msgstr "Bekijk een voorbeeld-PDF van {name}"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/resume/share/web-page-preview.tsx
 msgid "Preview size"
@@ -15543,6 +15806,10 @@ msgstr "Ophalen uit mijn cv"
 msgid "Purple"
 msgstr "Paars"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Push alerts are unavailable in this browser."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Zet een eenvoudig e-mailadres bovenaan de eerste pagina. De meeste systemen identificeren je hiermee."
@@ -15752,6 +16019,7 @@ msgstr "Alleen-lezen kan niets wijzigen of verwijderen."
 
 #: src/features/ai/usage.tsx
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "Lees vacature"
 
@@ -15958,6 +16226,10 @@ msgstr "Ontvanger, datum en aanhef zijn ingevuld. De tekst is aan jou."
 msgid "Recommended"
 msgstr "Aanbevolen"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Record again"
 msgstr "Opnieuw opnemen"
@@ -16007,6 +16279,14 @@ msgstr "Een niet-opgeslagen concept is teruggevonden. Beoordeel het voordat je h
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Recruiter"
 msgstr "Recruiter"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Recruiter inquiries on this browser."
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "Recruiter reply"
@@ -16239,6 +16519,7 @@ msgid "remote only"
 msgstr "alleen op afstand"
 
 #: src/features/career/offers.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote only"
 msgstr "Alleen op afstand"
 
@@ -16308,6 +16589,10 @@ msgstr "Veld verwijderen"
 #: src/features/applications/components/file-attachment-field.tsx
 msgid "Remove file"
 msgstr "Bestand verwijderen"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Remove link"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/settings/profile.tsx
@@ -17114,6 +17399,10 @@ msgstr "Rol, bedrijf of locatie"
 msgid "Roles"
 msgstr "Functies"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Roles, places and companies. Starts from your preferences; this schedule keeps its own copy."
 msgstr "Functies, plaatsen en bedrijven. Begint bij je voorkeuren; deze planning houdt een eigen kopie bij."
@@ -17332,6 +17621,10 @@ msgstr "Sla gecorrigeerde voorwaarden op als nieuwe versie. De vorige versie bli
 msgid "Save correction"
 msgstr "Correctie opslaan"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 msgid "Save for other applications"
@@ -17362,6 +17655,10 @@ msgstr "Vacature opslaan, aanmaken en openen"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Save link"
 msgstr "Link opslaan"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save message without AI"
@@ -17571,6 +17868,10 @@ msgstr "Opgeslagen kopie"
 msgid "Saved description"
 msgstr "Beschrijving opgeslagen"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
+
 #: src/features/assistant/remember-message.tsx
 msgid "Saved from your message as you wrote it. Nothing is sent to the AI."
 msgstr "Opgeslagen uit je bericht zoals je het schreef. Er wordt niets naar de AI gestuurd."
@@ -17743,6 +18044,7 @@ msgid "Screening call debriefed {0}"
 msgstr "Screeningsgesprek nabesproken {0}"
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Search"
 msgstr "Zoekopdracht"
 
@@ -17810,6 +18112,10 @@ msgstr "Lettertypen zoeken…"
 #: src/components/input/icon-picker-grid.tsx
 msgid "Search for an icon"
 msgstr "Zoek naar een pictogram"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/command-palette/index.tsx
 msgid "Search or jump to"
@@ -18146,6 +18452,11 @@ msgstr "Stuurt de vacature, je gekoppelde cv en Kennis die aan staat naar {0}. J
 #: src/features/homepage/remember.tsx
 msgid "Sends this story and the facts switched on to your AI connection. Without one, nothing is sent."
 msgstr "Stuurt dit verhaal en de ingeschakelde feiten naar uw AI-verbinding. Zonder verbinding wordt er niets verstuurd."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -19073,6 +19384,11 @@ msgstr "Onder elkaar"
 msgid "Stacked headers"
 msgstr "Gestapelde koppen"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19579,6 +19895,10 @@ msgstr "Schakel over naar één kolom"
 msgid "Switched to one column"
 msgstr "Overgeschakeld naar één kolom"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Sync needs attention. Check mailbox credentials or reconnect."
+msgstr ""
+
 #: src/features/resume/builder/draft.ts
 msgid "Synced changes made elsewhere."
 msgstr "Elders aangebrachte wijzigingen zijn gesynchroniseerd."
@@ -19645,6 +19965,10 @@ msgstr "Labels…"
 #: src/features/homepage/tailor.tsx
 msgid "Tailor"
 msgstr "Pas je aan de functiebeschrijving aan"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/resume/editor/check/job-match.tsx
@@ -21343,6 +21667,10 @@ msgstr "{0} volgen"
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Volg een vacature waarop u solliciteert en koppel het cv dat u heeft verzonden."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "Tracked using Reactive Resume"
 msgstr "Bijgehouden met Reactive Resume"
@@ -21752,6 +22080,7 @@ msgstr "Ingetogen"
 #: src/features/career/workspace/prepare-review.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/resume/builder/undo-toast.ts
 #: src/features/resume/editor/proposals/proposals.ts
 #: src/features/resume/editor/write/picture-settings.tsx
@@ -21792,6 +22121,10 @@ msgstr "Onbekend"
 #: src/features/settings/account/sessions.tsx
 msgid "Unknown device"
 msgstr "Onbekend apparaat"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Unlink"
@@ -22213,6 +22546,7 @@ msgstr "Gebruikersonderzoek"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/settings/account/profile.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Username"
 msgstr "Gebruikersnaam"
 

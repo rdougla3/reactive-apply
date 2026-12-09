@@ -170,6 +170,13 @@ msgstr "{0} (αντίγραφο)"
 msgid "{0} (mine)"
 msgstr "{0} (δικό μου)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -383,6 +390,10 @@ msgstr "{count, plural, one {Ένα σημείο για διόρθωση.} =2 {�
 #: src/features/builder/share/activity-model.ts
 msgid "{days, plural, one {expires in # day} other {expires in # days}}"
 msgstr "{days, plural, one {λήγει σε # ημέρα} other {λήγει σε # ημέρες}}"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "{days} days"
+msgstr ""
 
 #. placeholder {0}: document.application.company
 #: src/features/documents/display.ts
@@ -800,6 +811,10 @@ msgstr "Προσθέστε συνέντευξη για προετοιμασία"
 msgid "Add an interview to prepare for it."
 msgstr "Προσθέστε συνέντευξη για να προετοιμαστείτε."
 
+#: src/features/job-feed/feed.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Add award"
 msgstr "Προσθήκη βραβείου"
@@ -852,6 +867,7 @@ msgstr "Προσθήκη γλώσσας"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Add link"
 msgstr "Προσθήκη συνδέσμου"
 
@@ -1046,6 +1062,10 @@ msgstr "Επιτρέψτε αυτήν τη λειτουργία"
 msgid "Almost none of your bullets carry a number."
 msgstr "Σχεδόν καμία από τις κουκκίδες σας δεν περιέχει αριθμό."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Already covered"
 msgstr "Καλύπτεται ήδη"
@@ -1101,6 +1121,10 @@ msgstr "Κλειδί API"
 msgid "API keys"
 msgstr "Πλήκτρα API"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Appearance"
 msgstr "Εμφάνιση"
@@ -1112,6 +1136,11 @@ msgstr "Εμφάνιση, γλώσσα, ειδοποιήσεις"
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Appears on the page once it has a {primaryLabel}."
 msgstr "Εμφανίζεται στη σελίδα μόλις αποκτήσει {primaryLabel}."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Applicant integrations"
+msgstr ""
 
 #: src/features/letters/letter-screen.tsx
 msgid "Application"
@@ -1134,6 +1163,10 @@ msgstr "Σημειώσεις αίτησης"
 #: src/features/settings/SettingsScreen.tsx
 msgid "Application profile"
 msgstr "Προφίλ αίτησης"
+
+#: src/features/job-feed/feed.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/career/coach.tsx
@@ -1462,6 +1495,10 @@ msgstr "Εισαγωγή του βιογραφικού σας"
 msgid "Bring your resume"
 msgstr "Φέρτε το βιογραφικό σας"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "εσωτερικό πρόγραμμα ανάγνωσης"
@@ -1621,6 +1658,10 @@ msgstr "Ελέγξτε το email σας"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "Ελέγξτε τις καταχωρίσεις σας και δοκιμάστε ξανά."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -1823,6 +1864,10 @@ msgstr "Σύμβουλος"
 msgid "Code, 6 digits"
 msgstr "Κωδικός 6 ψηφίων"
 
+#: src/features/job-feed/feed.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
 #: src/features/letters/design-screen.tsx
@@ -1911,6 +1956,22 @@ msgstr "Συνδέστε πάροχο AI για να χρησιμοποιήσε�
 msgid "Connect an application"
 msgstr "Συνδέστε μια εφαρμογή"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail in your browser while signed in to the same account."
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "Connect to make this format."
 msgstr "Συνδεθείτε για να δημιουργήσετε αυτή τη μορφή."
@@ -1920,6 +1981,7 @@ msgid "Connect to search everything."
 msgstr "Συνδεθείτε για αναζήτηση παντού."
 
 #: src/features/settings/AIScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Connected"
 msgstr "Συνδεδεμένος"
 
@@ -1935,6 +1997,10 @@ msgstr "Συνδεδεμένες εφαρμογές"
 #: src/features/settings/AccountScreen.tsx
 msgid "Connected apps"
 msgstr "Συνδεδεμένες εφαρμογές"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 #: src/features/public/ats-messages.ts
@@ -2106,6 +2172,10 @@ msgstr "Δεν ήταν δυνατή η διαγραφή όλων των στο�
 msgid "Couldn't delete this provider. Try again."
 msgstr "Δεν ήταν δυνατή η διαγραφή αυτού του παρόχου. Δοκιμάστε ξανά."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "Δεν ήταν δυνατή η λήψη όλων των εγγράφων. Τα ολοκληρωμένα αρχεία διατηρούνται. Δοκιμάστε ξανά."
@@ -2154,6 +2224,18 @@ msgstr "Δεν ήταν δυνατή η φόρτωση του αρχείου. Δ
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't load connected applications. Try again."
 msgstr "Δεν ήταν δυνατή η φόρτωση των συνδεδεμένων εφαρμογών. Δοκιμάστε ξανά."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load jobs. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load mail. Try again."
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
@@ -2294,6 +2376,10 @@ msgstr "Δεν ήταν δυνατή η επαναφορά του εγγράφο
 msgid "Couldn't restore the item. Try again."
 msgstr "Δεν ήταν δυνατή η επαναφορά του στοιχείου. Δοκιμάστε ξανά."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/builder/preview/preview-screen.tsx
 msgid "Couldn't restore this version. Try again."
 msgstr "Δεν ήταν δυνατή η επαναφορά αυτής της έκδοσης. Δοκιμάστε ξανά."
@@ -2305,6 +2391,10 @@ msgstr "Δεν ήταν δυνατή η ανάκληση αυτής της σύ�
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't revoke this key. Try again."
 msgstr "Δεν ήταν δυνατή η ανάκληση αυτού του κλειδιού. Δοκιμάστε ξανά."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Couldn't save that change. Try again. Your words are kept on this device."
@@ -2327,6 +2417,10 @@ msgstr "Δεν ήταν δυνατή η αποθήκευση της προσφο
 msgid "Couldn't save the timezone. Try again."
 msgstr "Δεν ήταν δυνατή η αποθήκευση της ζώνης ώρας. Προσπαθήστε ξανά."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't save this provider. Test the connection and try again."
 msgstr "Δεν ήταν δυνατή η αποθήκευση του παρόχου. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά."
@@ -2334,6 +2428,10 @@ msgstr "Δεν ήταν δυνατή η αποθήκευση του παρόχο
 #: src/features/career/schedules.tsx
 msgid "Couldn't save this schedule. Try again."
 msgstr "Δεν ήταν δυνατή η αποθήκευση αυτού του προγράμματος. Προσπαθήστε ξανά."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save your changes. Check the settings and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
@@ -2417,6 +2515,10 @@ msgstr "Δεν ήταν δυνατή η ενημέρωση της αίτησης
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Couldn't update this document. Try again."
 msgstr "Δεν ήταν δυνατή η ενημέρωση του εγγράφου. Δοκιμάστε ξανά."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
@@ -2703,6 +2805,7 @@ msgid "Discard changes?"
 msgstr "Απόρριψη αλλαγών;"
 
 #: src/features/settings/AccessScreens.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Disconnect"
 msgstr "Αποσύνδεση"
 
@@ -2729,6 +2832,10 @@ msgstr "Η εύρεση θέσεων είναι ανενεργή."
 msgid "Discovery is paused."
 msgstr "Η εύρεση θέσεων έχει τεθεί σε παύση."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Discovery uses the web-search connection configured by your server administrator."
 msgstr "Η εύρεση θέσεων χρησιμοποιεί τη σύνδεση αναζήτησης ιστού που όρισε ο διαχειριστής του διακομιστή."
@@ -2737,8 +2844,13 @@ msgstr "Η εύρεση θέσεων χρησιμοποιεί τη σύνδεσ�
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "Απολύω"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
@@ -2974,6 +3086,7 @@ msgid "Email"
 msgstr "Ηλ. ταχυδρομείο"
 
 #: src/features/auth/SignInScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Email address"
 msgstr "Διεύθυνση email"
 
@@ -3008,6 +3121,10 @@ msgstr "Η κενή καταχώριση αφαιρέθηκε"
 #: src/features/documents/trash.tsx
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "Το άδειασμα του Κάδου δεν είναι διαθέσιμο μέχρι να φορτωθούν όλες οι αιτήσεις."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "End"
@@ -3078,6 +3195,11 @@ msgstr "Εισαγάγετε τον κωδικό πρόσβασης ή χρησ�
 msgid "Enter your password."
 msgstr "Εισαγάγετε τον κωδικό πρόσβασής σας."
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Entry"
+msgstr ""
+
 #: src/features/builder/shared/entries.ts
 msgid "Entry deleted"
 msgstr "Η καταχώριση διαγράφηκε"
@@ -3102,10 +3224,23 @@ msgstr "Μετοχές"
 msgid "Every editing session is kept."
 msgstr "Κάθε συνεδρία επεξεργασίας διατηρείται."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
 msgstr "Εμπειρία"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
@@ -3461,6 +3596,10 @@ msgstr "Δώστε σε κάθε ρόλο μια περίοδο, όπως «Jan 
 msgid "Give every role and qualification a date range."
 msgstr "Δώστε σε κάθε ρόλο και προσόν ένα εύρος ημερομηνιών."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "Μετάβαση στο Reactive Resume"
@@ -3485,6 +3624,10 @@ msgstr "Γραφίτης"
 msgid "Guest account"
 msgstr "Λογαριασμός επισκέπτη"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Haptics"
 msgstr "Απτική ανάδραση"
@@ -3499,6 +3642,7 @@ msgid "Heading changed"
 msgstr "Η επικεφαλίδα άλλαξε"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Headline"
 msgstr "Επικεφαλίδα θέσης"
 
@@ -3564,6 +3708,10 @@ msgstr "Ομάδα πρόσληψης"
 #: src/features/career/offers.tsx
 msgid "Holidays"
 msgstr "Αργίες"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/StageSheet.tsx
@@ -3650,6 +3798,10 @@ msgstr "Αγνοώ"
 msgid "Images cover most of the page."
 msgstr "Οι εικόνες καλύπτουν το μεγαλύτερο μέρος της σελίδας."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Import"
 msgstr "Εισαγωγή"
@@ -3679,6 +3831,10 @@ msgstr "Εισαγωγή από CSV"
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "Εισαγάγετε ή δημιουργήστε ένα βιογραφικό"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
@@ -3714,6 +3870,10 @@ msgstr "Στο στάδιο Προσφοράς, οι όροι δεν προστ�
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "Αυξήστε το διάστιχο ώστε δύο γραμμές να μη συγχωνεύονται σε μία."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Ink blue"
 msgstr "Μελάνι μπλε"
@@ -3728,6 +3888,11 @@ msgstr "Πληροφορίες"
 msgid "Interests"
 msgstr "Ενδιαφέροντα"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Internship"
+msgstr ""
+
 #: src/features/applications/model.ts
 msgid "interview"
 msgstr "συνέντευξη"
@@ -3735,6 +3900,10 @@ msgstr "συνέντευξη"
 #: src/features/applications/model.ts
 msgid "Interview"
 msgstr "Συνέντευξη"
+
+#: src/features/job-feed/feed.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/workspace/PrepScreen.tsx
@@ -3836,6 +4005,14 @@ msgstr "Το αποθηκευμένο κλειδί του διαγράφεται
 #: src/features/career/preferences.tsx
 msgid "Job boards and 12 company sites"
 msgstr "Ιστότοποι εργασίας και 12 εταιρικοί ιστότοποι"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
@@ -4002,6 +4179,11 @@ msgstr "Τελευταία συνεδρία σήμερα"
 msgid "Last session yesterday"
 msgstr "Τελευταία συνεδρία χθες"
 
+#. placeholder {0}: new Date(connection.lastSyncedAt).toLocaleString()
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #: src/ui/ChatFollow.tsx
 msgid "Latest"
 msgstr "Πιο πρόσφατο"
@@ -4016,6 +4198,11 @@ msgstr "Διατάξτε το κείμενο οριζόντια. Τα περισ
 #: src/features/public/ats-messages.ts
 msgid "Layout"
 msgstr "Διάταξη"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Leave at least half an inch around the page."
@@ -4136,6 +4323,14 @@ msgstr "Ο σύνδεσμος αντιγράφηκε στο πρόχειρο"
 msgid "Link expires"
 msgstr "Λήξη συνδέσμου"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link Hub saved"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link label"
+msgstr "Ετικέτα συνδέσμου"
+
 #: src/features/documents/actions.tsx
 msgid "Link to an application…"
 msgstr "Σύνδεση με αίτηση…"
@@ -4143,6 +4338,10 @@ msgstr "Σύνδεση με αίτηση…"
 #: src/features/builder/check/issues.ts
 msgid "Link updated"
 msgstr "Ο σύνδεσμος ενημερώθηκε"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link URL"
+msgstr ""
 
 #. placeholder {0}: doc.name
 #: src/features/applications/detail-sheets.tsx
@@ -4168,6 +4367,10 @@ msgstr "Καταγράψτε τα εργαλεία και τις τεχνολο�
 #: src/features/auth/ConsentScreen.tsx
 msgid "Loading connection request…"
 msgstr "Φόρτωση αιτήματος σύνδεσης…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading jobs…"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
@@ -4220,6 +4423,18 @@ msgstr "Συνοδευτική επιστολή Lumen"
 msgid "Lumen posting"
 msgstr "Αγγελία Lumen"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Mail to review"
+msgstr ""
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Main column"
 msgstr "Κύρια στήλη"
@@ -4251,6 +4466,10 @@ msgstr "Να γίνει αυτό το κύριο βιογραφικό σας;"
 #: src/features/documents/actions.tsx
 msgid "Makes a copy linked to an application"
 msgstr "Δημιουργεί αντίγραφο συνδεδεμένο με αίτηση"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Manage browser push alerts in the browser where you want to receive them."
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Managed by your server"
@@ -4304,6 +4523,15 @@ msgstr "Αντιστοίχιση βιογραφικού μου"
 msgid "Match the resume, write the letter, track it"
 msgstr "Προσαρμόστε το βιογραφικό, γράψτε την επιστολή, παρακολουθήστε την αίτηση"
 
+#: src/features/job-feed/feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/feed.tsx
+msgid "Matches: {0}"
+msgstr ""
+
 #: src/features/workspace/shared.tsx
 msgid "Matching your facts"
 msgstr "Αντιστοίχιση των γεγονότων σας"
@@ -4340,6 +4568,11 @@ msgstr "Προσχέδιο μηνύματος"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Messages"
 msgstr "Μηνύματα"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
@@ -4821,6 +5054,10 @@ msgstr "Δεν βρέθηκε το «{debounced}». Δοκιμάστε άλλε�
 msgid "No matching documents"
 msgstr "Δεν βρέθηκαν έγγραφα"
 
+#: src/features/job-feed/feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/builder/share/activity-model.ts
 msgid "No new comments"
 msgstr "Δεν υπάρχουν νέα σχόλια"
@@ -4945,6 +5182,7 @@ msgstr "Δεν ελέγχθηκε ακόμη"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "Δεν υπάρχουν αρκετές αιτήσεις για σύγκριση ακόμα: χρειάζεται 3 από κάθε είδος."
 
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "Όχι για μένα"
@@ -5419,6 +5657,7 @@ msgid "Pause"
 msgstr "Παύση"
 
 #: src/features/career/schedules.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Paused"
 msgstr "Παύση"
 
@@ -5503,6 +5742,10 @@ msgstr "Απλό κείμενο"
 msgid "Plum"
 msgstr "Δαμάσκηνο"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Port"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Θέση"
@@ -5574,6 +5817,10 @@ msgstr "Εξάσκηση σε αυτή την ιστορία"
 msgid "Practise likely questions aloud"
 msgstr "Εξασκηθείτε μεγαλόφωνα σε πιθανές ερωτήσεις"
 
+#: src/features/job-feed/feed.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "Προτιμήστε μία μόνο στήλη ή κρατήστε την πλαϊνή στήλη για σύντομες, αυτοτελείς λίστες."
@@ -5617,6 +5864,10 @@ msgstr "Προετοιμασία…"
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Present"
 msgstr "Σήμερα"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Previous month"
@@ -5799,6 +6050,7 @@ msgid "Read only"
 msgstr "Πρόσβαση μόνο για ανάγνωση"
 
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Read posting"
 msgstr "Διαβάστε την ανάρτηση εργασίας"
 
@@ -5898,6 +6150,10 @@ msgstr "Πρόσφατες αναζητήσεις"
 msgid "Recipient"
 msgstr "Παραλήπτης"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/workspace/Recorder.tsx
 msgid "Record again"
 msgstr "Νέα ηχογράφηση"
@@ -5917,6 +6173,10 @@ msgstr "Εγγραφή. Πατήστε για διακοπή."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "εγγραφές"
+
+#: src/features/job-feed/feed.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -5942,6 +6202,10 @@ msgstr "Αναστοχασμός"
 #: src/ui/PullToRefresh.tsx
 msgid "Refresh"
 msgstr "Ανανέωση"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Refresh integrations"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "Refresh the briefing 24 hours before"
@@ -5988,6 +6252,10 @@ msgstr "Υπενθύμιση την προηγουμένη"
 msgid "Reminder"
 msgstr "Υπενθύμιση"
 
+#: src/features/job-feed/feed.tsx
+msgid "Remote only"
+msgstr "Μόνο εξ αποστάσεως"
+
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
 msgstr "Ημερομηνία αφαίρεσης: {date}"
@@ -5996,6 +6264,10 @@ msgstr "Ημερομηνία αφαίρεσης: {date}"
 #: src/features/documents/search.tsx
 msgid "Remove"
 msgstr "Αφαιρώ"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Remove link"
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Remove password"
@@ -6222,6 +6494,8 @@ msgstr "Βιογραφικά σημειώματα"
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -6305,6 +6579,10 @@ msgstr "Θέση εργασίας"
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "Θέσεις"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6390,6 +6668,10 @@ msgstr "Αποθηκεύστε ένα μη προστατευμένο αντίγ
 msgid "Save and prepare resume"
 msgstr "Αποθηκεύστε και ετοιμάστε βιογραφικό"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "Αποθήκευση συνέντευξης"
@@ -6398,6 +6680,10 @@ msgstr "Αποθήκευση συνέντευξης"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save job"
 msgstr "Αποθήκευση εργασίας"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
@@ -6446,6 +6732,10 @@ msgstr "Αποθηκεύτηκε {0}"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Saved briefings, fit results and drafts"
 msgstr "Αποθηκευμένες ενημερώσεις, αποτελέσματα καταλληλότητας και προσχέδια"
+
+#: src/features/job-feed/feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/settings/AccountScreen.tsx
@@ -6512,6 +6802,7 @@ msgid "Scrolls to the newest message"
 msgstr "Κύλιση στο νεότερο μήνυμα"
 
 #: src/features/documents/library.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Search"
@@ -6524,6 +6815,10 @@ msgstr "Αναζήτηση παντού"
 #: src/features/career/facts.tsx
 msgid "Search facts"
 msgstr "Αναζήτηση γεγονότων"
+
+#: src/features/job-feed/feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
@@ -6612,6 +6907,11 @@ msgstr "Αποστολή στο {label};"
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "Στέλνει την αγγελία και το βιογραφικό στο {0}, που μπορεί να χρεώσει"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
@@ -6936,6 +7236,11 @@ msgstr "Γράψτε τον μήνα ολογράφως, όπως στο «Mar 2
 msgid "spoken"
 msgstr "προφορικά"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Stage"
@@ -7151,6 +7456,10 @@ msgstr "Ετικέτες, χωρισμένες με κόμματα"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "Ετικέτες…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -7781,6 +8090,10 @@ msgstr "Παρακολούθηση στις Αιτήσεις"
 msgid "Track your first job"
 msgstr "Παρακολουθήστε την πρώτη σας δουλειά"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Traditional"
 msgstr "Παραδοσιακό"
@@ -7909,9 +8222,14 @@ msgstr "Το «{0}» ανακτήθηκε από το αρχείο"
 #: src/features/career/facts.tsx
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "Αναίρεση"
+
+#: src/features/job-feed/feed.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
@@ -8141,6 +8459,7 @@ msgstr "Χρησιμοποιείται για εύρεση νέων θέσεων
 #: src/features/auth/SignInScreen.tsx
 #: src/features/builder/shared/model.ts
 #: src/features/settings/AccountScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "Όνομα χρήστη"
 

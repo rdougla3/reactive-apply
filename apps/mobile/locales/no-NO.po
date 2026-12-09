@@ -170,6 +170,13 @@ msgstr "{0} (kopi)"
 msgid "{0} (mine)"
 msgstr "{0} (min)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -383,6 +390,10 @@ msgstr "{count, plural, one {Én ting å rette.} =2 {To ting å rette.} =3 {Tre 
 #: src/features/builder/share/activity-model.ts
 msgid "{days, plural, one {expires in # day} other {expires in # days}}"
 msgstr "{days, plural, one {utløper om # dag} other {utløper om # dager}}"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "{days} days"
+msgstr ""
 
 #. placeholder {0}: document.application.company
 #: src/features/documents/display.ts
@@ -800,6 +811,10 @@ msgstr "Legg til et intervju for å forberede deg"
 msgid "Add an interview to prepare for it."
 msgstr "Legg til et intervju for å forberede deg til det."
 
+#: src/features/job-feed/feed.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Add award"
 msgstr "Legg til pris"
@@ -852,6 +867,7 @@ msgstr "Legg til språk"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Add link"
 msgstr "Legg til lenke"
 
@@ -1046,6 +1062,10 @@ msgstr "Tillat denne operasjonen"
 msgid "Almost none of your bullets carry a number."
 msgstr "Nesten ingen av punktene dine inneholder et tall."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Already covered"
 msgstr "Allerede dekket"
@@ -1101,6 +1121,10 @@ msgstr "API nøkkel"
 msgid "API keys"
 msgstr "API nøkler"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Appearance"
 msgstr "Utseende"
@@ -1112,6 +1136,11 @@ msgstr "Utseende, språk, varsler"
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Appears on the page once it has a {primaryLabel}."
 msgstr "Vises på siden når den har en {primaryLabel}."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Applicant integrations"
+msgstr ""
 
 #: src/features/letters/letter-screen.tsx
 msgid "Application"
@@ -1134,6 +1163,10 @@ msgstr "Søknadsnotater"
 #: src/features/settings/SettingsScreen.tsx
 msgid "Application profile"
 msgstr "Søknadsprofil"
+
+#: src/features/job-feed/feed.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/career/coach.tsx
@@ -1462,6 +1495,10 @@ msgstr "Importer CV-en din"
 msgid "Bring your resume"
 msgstr "Ta med CV-en din"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "innebygd leser"
@@ -1621,6 +1658,10 @@ msgstr "Sjekk e-posten din"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "Kontroller opplysningene og prøv igjen."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -1823,6 +1864,10 @@ msgstr "Coach"
 msgid "Code, 6 digits"
 msgstr "Kode, 6 sifre"
 
+#: src/features/job-feed/feed.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
 #: src/features/letters/design-screen.tsx
@@ -1911,6 +1956,22 @@ msgstr "Koble til en KI-leverandør for å bruke veilederen"
 msgid "Connect an application"
 msgstr "Koble til en applikasjon"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail in your browser while signed in to the same account."
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "Connect to make this format."
 msgstr "Koble til for å lage dette formatet."
@@ -1920,6 +1981,7 @@ msgid "Connect to search everything."
 msgstr "Koble til for å søke i alt."
 
 #: src/features/settings/AIScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Connected"
 msgstr "Tilkoblet"
 
@@ -1935,6 +1997,10 @@ msgstr "Tilkoblede applikasjoner"
 #: src/features/settings/AccountScreen.tsx
 msgid "Connected apps"
 msgstr "Tilkoblede apper"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 #: src/features/public/ats-messages.ts
@@ -2106,6 +2172,10 @@ msgstr "Kunne ikke slette alle elementene. Oppdater papirkurven før du prøver 
 msgid "Couldn't delete this provider. Try again."
 msgstr "Kunne ikke slette denne leverandøren. Prøv igjen."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "Kunne ikke laste ned alle dokumentene. Fullførte filer beholdes. Prøv igjen."
@@ -2154,6 +2224,18 @@ msgstr "Kunne ikke laste inn arkivet. Prøv igjen."
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't load connected applications. Try again."
 msgstr "Kunne ikke laste tilkoblede apper. Prøv igjen."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load jobs. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load mail. Try again."
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
@@ -2294,6 +2376,10 @@ msgstr "Kunne ikke gjenopprette dokumentet. Prøv igjen."
 msgid "Couldn't restore the item. Try again."
 msgstr "Kunne ikke gjenopprette elementet. Prøv igjen."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/builder/preview/preview-screen.tsx
 msgid "Couldn't restore this version. Try again."
 msgstr "Kunne ikke gjenopprette denne versjonen. Prøv igjen."
@@ -2305,6 +2391,10 @@ msgstr "Kunne ikke oppheve denne tilkoblingen. Prøv igjen."
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't revoke this key. Try again."
 msgstr "Kunne ikke tilbakekalle denne nøkkelen. Prøv igjen."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Couldn't save that change. Try again. Your words are kept on this device."
@@ -2327,6 +2417,10 @@ msgstr "Kunne ikke lagre tilbudet. Kontroller vilkårene og prøv igjen."
 msgid "Couldn't save the timezone. Try again."
 msgstr "Kunne ikke lagre tidssonen. Prøv igjen."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't save this provider. Test the connection and try again."
 msgstr "Kunne ikke lagre denne leverandøren. Test tilkoblingen og prøv igjen."
@@ -2334,6 +2428,10 @@ msgstr "Kunne ikke lagre denne leverandøren. Test tilkoblingen og prøv igjen."
 #: src/features/career/schedules.tsx
 msgid "Couldn't save this schedule. Try again."
 msgstr "Kunne ikke lagre denne tidsplanen. Prøv igjen."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save your changes. Check the settings and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
@@ -2417,6 +2515,10 @@ msgstr "Kunne ikke oppdatere søknaden. Prøv igjen."
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Couldn't update this document. Try again."
 msgstr "Kunne ikke oppdatere dokumentet. Prøv igjen."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
@@ -2703,6 +2805,7 @@ msgid "Discard changes?"
 msgstr "Forkaste endringene?"
 
 #: src/features/settings/AccessScreens.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Disconnect"
 msgstr "Koble fra"
 
@@ -2729,6 +2832,10 @@ msgstr "Jobbsøk er av."
 msgid "Discovery is paused."
 msgstr "Jobbsøk er satt på pause."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Discovery uses the web-search connection configured by your server administrator."
 msgstr "Jobbsøk bruker nettsøktilkoblingen som serveradministratoren har satt opp."
@@ -2737,8 +2844,13 @@ msgstr "Jobbsøk bruker nettsøktilkoblingen som serveradministratoren har satt 
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "Avskjedige"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
@@ -2974,6 +3086,7 @@ msgid "Email"
 msgstr "E-post"
 
 #: src/features/auth/SignInScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Email address"
 msgstr "E-postadresse"
 
@@ -3008,6 +3121,10 @@ msgstr "Tom oppføring fjernet"
 #: src/features/documents/trash.tsx
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "Papirkurven kan ikke tømmes før alle søknader er lastet inn."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "End"
@@ -3078,6 +3195,11 @@ msgstr "Skriv inn passordet eller bruk en passnøkkel før du sletter kontoen."
 msgid "Enter your password."
 msgstr "Skriv inn passordet ditt."
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Entry"
+msgstr ""
+
 #: src/features/builder/shared/entries.ts
 msgid "Entry deleted"
 msgstr "Oppføring slettet"
@@ -3102,10 +3224,23 @@ msgstr "Eierandeler"
 msgid "Every editing session is kept."
 msgstr "Hver redigeringsøkt beholdes."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
 msgstr "Erfaring"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
@@ -3461,6 +3596,10 @@ msgstr "Gi hver rolle en periode, for eksempel \"jan. 2020 – nå\", slik at ti
 msgid "Give every role and qualification a date range."
 msgstr "Gi hver rolle og kvalifikasjon en datoperiode."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "Gå til Reactive Resume"
@@ -3485,6 +3624,10 @@ msgstr "grafitt"
 msgid "Guest account"
 msgstr "Gjestekonto"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Haptics"
 msgstr "Haptikk"
@@ -3499,6 +3642,7 @@ msgid "Heading changed"
 msgstr "Overskriften endret"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Headline"
 msgstr "Overskrift"
 
@@ -3564,6 +3708,10 @@ msgstr "Ansettelsesteam"
 #: src/features/career/offers.tsx
 msgid "Holidays"
 msgstr "Helligdager"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/StageSheet.tsx
@@ -3650,6 +3798,10 @@ msgstr "Overse"
 msgid "Images cover most of the page."
 msgstr "Bilder dekker det meste av siden."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Import"
 msgstr "Importer"
@@ -3679,6 +3831,10 @@ msgstr "Importer fra CSV"
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "Importer eller lag en CV"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
@@ -3714,6 +3870,10 @@ msgstr "I Tilbud-fasen, vilkår ikke lagt til"
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "Øk linjeavstanden slik at to linjer ikke smelter sammen til én."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Ink blue"
 msgstr "Blekkblå"
@@ -3728,6 +3888,11 @@ msgstr "Innsikt"
 msgid "Interests"
 msgstr "Interesser"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Internship"
+msgstr ""
+
 #: src/features/applications/model.ts
 msgid "interview"
 msgstr "intervju"
@@ -3735,6 +3900,10 @@ msgstr "intervju"
 #: src/features/applications/model.ts
 msgid "Interview"
 msgstr "Intervju"
+
+#: src/features/job-feed/feed.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/workspace/PrepScreen.tsx
@@ -3836,6 +4005,14 @@ msgstr "Den lagrede nøkkelen slettes."
 #: src/features/career/preferences.tsx
 msgid "Job boards and 12 company sites"
 msgstr "Jobbportaler og 12 bedriftssider"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
@@ -4002,6 +4179,11 @@ msgstr "Siste økt i dag"
 msgid "Last session yesterday"
 msgstr "Siste økt i går"
 
+#. placeholder {0}: new Date(connection.lastSyncedAt).toLocaleString()
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #: src/ui/ChatFollow.tsx
 msgid "Latest"
 msgstr "Siste"
@@ -4016,6 +4198,11 @@ msgstr "Legg teksten horisontalt. Roterte tekstpartier blir ofte droppet eller f
 #: src/features/public/ats-messages.ts
 msgid "Layout"
 msgstr "Utforming"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Leave at least half an inch around the page."
@@ -4136,6 +4323,14 @@ msgstr "Lenke kopiert til utklippstavlen"
 msgid "Link expires"
 msgstr "Lenken utløper"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link Hub saved"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link label"
+msgstr "Lenketekst"
+
 #: src/features/documents/actions.tsx
 msgid "Link to an application…"
 msgstr "Knytt til en søknad…"
@@ -4143,6 +4338,10 @@ msgstr "Knytt til en søknad…"
 #: src/features/builder/check/issues.ts
 msgid "Link updated"
 msgstr "Link oppdatert"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link URL"
+msgstr ""
 
 #. placeholder {0}: doc.name
 #: src/features/applications/detail-sheets.tsx
@@ -4168,6 +4367,10 @@ msgstr "List opp verktøyene og teknologiene du bruker. Rekrutterere søker på 
 #: src/features/auth/ConsentScreen.tsx
 msgid "Loading connection request…"
 msgstr "Laster inn tilkoblingsforespørsel …"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading jobs…"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
@@ -4220,6 +4423,18 @@ msgstr "Søknadsbrev til Lumen"
 msgid "Lumen posting"
 msgstr "Lumen-annonsen"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Mail to review"
+msgstr ""
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Main column"
 msgstr "Hovedkolonne"
@@ -4251,6 +4466,10 @@ msgstr "Vil du gjøre denne til din primære CV?"
 #: src/features/documents/actions.tsx
 msgid "Makes a copy linked to an application"
 msgstr "Lager en kopi knyttet til en søknad"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Manage browser push alerts in the browser where you want to receive them."
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Managed by your server"
@@ -4304,6 +4523,15 @@ msgstr "Sammenlign CV-en min"
 msgid "Match the resume, write the letter, track it"
 msgstr "Tilpass CV-en, skriv brevet, følg søknaden"
 
+#: src/features/job-feed/feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/feed.tsx
+msgid "Matches: {0}"
+msgstr ""
+
 #: src/features/workspace/shared.tsx
 msgid "Matching your facts"
 msgstr "Sammenholder med faktaene dine"
@@ -4340,6 +4568,11 @@ msgstr "Meldingsutkast"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Messages"
 msgstr "Meldinger"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
@@ -4821,6 +5054,10 @@ msgstr "Ingen treff for «{debounced}». Prøv andre ord."
 msgid "No matching documents"
 msgstr "Ingen samsvarende dokumenter"
 
+#: src/features/job-feed/feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/builder/share/activity-model.ts
 msgid "No new comments"
 msgstr "Ingen nye kommentarer"
@@ -4945,6 +5182,7 @@ msgstr "Ikke kontrollert ennå"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "Ikke nok søknader til å sammenligne ennå: dette krever 3 av hver."
 
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "Ikke for meg"
@@ -5419,6 +5657,7 @@ msgid "Pause"
 msgstr "Sett på pause"
 
 #: src/features/career/schedules.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Paused"
 msgstr "satt på pause"
 
@@ -5503,6 +5742,10 @@ msgstr "Ren tekst"
 msgid "Plum"
 msgstr "Plomme"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Port"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Posisjon"
@@ -5574,6 +5817,10 @@ msgstr "Øv på denne historien"
 msgid "Practise likely questions aloud"
 msgstr "Øv høyt på sannsynlige spørsmål"
 
+#: src/features/job-feed/feed.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "Foretrekk én kolonne, eller begrens sidekolonnen til korte, selvstendige lister."
@@ -5617,6 +5864,10 @@ msgstr "Forbereder …"
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Present"
 msgstr "Nå"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Previous month"
@@ -5799,6 +6050,7 @@ msgid "Read only"
 msgstr "Skrivebeskyttet tilgang"
 
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Read posting"
 msgstr "Les stillingsannonsen"
 
@@ -5898,6 +6150,10 @@ msgstr "Siste søk"
 msgid "Recipient"
 msgstr "Mottaker"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/workspace/Recorder.tsx
 msgid "Record again"
 msgstr "Ta opp på nytt"
@@ -5917,6 +6173,10 @@ msgstr "Tar opp. Trykk for å stoppe."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "opptak"
+
+#: src/features/job-feed/feed.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -5942,6 +6202,10 @@ msgstr "Refleksjon"
 #: src/ui/PullToRefresh.tsx
 msgid "Refresh"
 msgstr "Oppdater"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Refresh integrations"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "Refresh the briefing 24 hours before"
@@ -5988,6 +6252,10 @@ msgstr "Minn meg på dagen før"
 msgid "Reminder"
 msgstr "Påminnelse"
 
+#: src/features/job-feed/feed.tsx
+msgid "Remote only"
+msgstr "Bare fjernarbeid"
+
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
 msgstr "Dato for sletting: {date}"
@@ -5996,6 +6264,10 @@ msgstr "Dato for sletting: {date}"
 #: src/features/documents/search.tsx
 msgid "Remove"
 msgstr "Fjerne"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Remove link"
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Remove password"
@@ -6222,6 +6494,8 @@ msgstr "CV-er"
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -6305,6 +6579,10 @@ msgstr "Stilling"
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "Roller"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6390,6 +6668,10 @@ msgstr "Lagre en ubeskyttet kopi, uten passord og uten tillatelsesbegrensninger.
 msgid "Save and prepare resume"
 msgstr "Lagre og klargjør CV"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "Lagre intervju"
@@ -6398,6 +6680,10 @@ msgstr "Lagre intervju"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save job"
 msgstr "Lagre jobben"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
@@ -6446,6 +6732,10 @@ msgstr "Lagret {0}"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Saved briefings, fit results and drafts"
 msgstr "Lagrede forberedelser, samsvarsresultater og utkast"
+
+#: src/features/job-feed/feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/settings/AccountScreen.tsx
@@ -6512,6 +6802,7 @@ msgid "Scrolls to the newest message"
 msgstr "Ruller til den nyeste meldingen"
 
 #: src/features/documents/library.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Search"
@@ -6524,6 +6815,10 @@ msgstr "Søk i alt"
 #: src/features/career/facts.tsx
 msgid "Search facts"
 msgstr "Søk i fakta"
+
+#: src/features/job-feed/feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
@@ -6612,6 +6907,11 @@ msgstr "Sende til {label}?"
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "Sender annonsen og CV-en til {0}, som kan kreve betaling"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
@@ -6936,6 +7236,11 @@ msgstr "Skriv måneden med bokstaver, som i \"mar. 2022\"."
 msgid "spoken"
 msgstr "muntlig"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Stage"
@@ -7151,6 +7456,10 @@ msgstr "Tagger, atskilt med komma"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "Tagger..."
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -7781,6 +8090,10 @@ msgstr "Følg i Søknader"
 msgid "Track your first job"
 msgstr "Spor din første jobb"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Traditional"
 msgstr "Tradisjonell"
@@ -7909,9 +8222,14 @@ msgstr "«{0}» ble hentet tilbake fra arkivet"
 #: src/features/career/facts.tsx
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "Angre"
+
+#: src/features/job-feed/feed.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
@@ -8141,6 +8459,7 @@ msgstr "Brukes til å finne nye stillinger og vurdere samsvar."
 #: src/features/auth/SignInScreen.tsx
 #: src/features/builder/shared/model.ts
 #: src/features/settings/AccountScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "Brukernavn"
 

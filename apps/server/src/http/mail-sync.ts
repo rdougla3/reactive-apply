@@ -4,11 +4,12 @@ import {
 	internalMailEventsBatchSchema,
 	listDueMailboxesForDaemon,
 	mailSyncService,
+	sendInquiryPush,
 } from "@reactive-resume/api/features/mail-sync";
 import { auth } from "@reactive-resume/auth/config";
 import { env } from "@reactive-resume/env/server";
 import { verifyInternalSyncRequest } from "@reactive-resume/utils/field-crypto";
-import { getCloudflareWorkersAi } from "../cloudflare/index";
+import { getCloudflareWorkersAi } from "../cloudflare/ai";
 
 const NO_STORE_HEADERS = {
 	"Cache-Control": "private, no-store",
@@ -67,7 +68,7 @@ export async function handleGmailConnectRedirect(request: Request): Promise<Resp
 export async function handleGmailOAuthCallback(request: Request): Promise<Response> {
 	const reqUrl = new URL(request.url);
 	const errorParam = reqUrl.searchParams.get("error");
-	const settingsUrl = new URL("/dashboard/settings/job-search", env.APP_URL);
+	const settingsUrl = new URL("/dashboard/settings/preferences", env.APP_URL);
 
 	if (errorParam) {
 		settingsUrl.searchParams.set("gmail", "cancelled");
@@ -82,7 +83,13 @@ export async function handleGmailOAuthCallback(request: Request): Promise<Respon
 	}
 
 	try {
-		await mailSyncService.completeGmailOAuthCallback({ code, state });
+		const session = await auth.api.getSession({ headers: request.headers });
+		if (!session?.user) {
+			const login = new URL("/auth/login", env.APP_URL);
+			login.searchParams.set("callbackURL", "/dashboard/settings/preferences");
+			return new Response(null, { status: 302, headers: { ...NO_STORE_HEADERS, Location: login.toString() } });
+		}
+		await mailSyncService.completeGmailOAuthCallback({ code, state, expectedUserId: session.user.id });
 		settingsUrl.searchParams.set("gmail", "connected");
 	} catch {
 		settingsUrl.searchParams.set("gmail", "error");
@@ -109,6 +116,7 @@ export async function handleInternalIngestMailEvents(request: Request): Promise<
 	}
 
 	const result = await ingestDaemonMailEvents(payload);
+	await Promise.allSettled(result.alerts.map((alert) => sendInquiryPush(alert)));
 	return Response.json(result, { status: 200, headers: NO_STORE_HEADERS });
 }
 

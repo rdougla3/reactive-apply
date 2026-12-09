@@ -170,6 +170,13 @@ msgstr "{0} (कॉपी)"
 msgid "{0} (mine)"
 msgstr "{0} (माझे)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -383,6 +390,10 @@ msgstr "{count, plural, one {एक गोष्ट सुधारा.} =2 {द
 #: src/features/builder/share/activity-model.ts
 msgid "{days, plural, one {expires in # day} other {expires in # days}}"
 msgstr "{days, plural, one {# दिवसात मुदत संपते} other {# दिवसांत मुदत संपते}}"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "{days} days"
+msgstr ""
 
 #. placeholder {0}: document.application.company
 #: src/features/documents/display.ts
@@ -800,6 +811,10 @@ msgstr "तयारीसाठी मुलाखत जोडा"
 msgid "Add an interview to prepare for it."
 msgstr "तयारीसाठी मुलाखत जोडा."
 
+#: src/features/job-feed/feed.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Add award"
 msgstr "पुरस्कार जोडा"
@@ -852,6 +867,7 @@ msgstr "भाषा जोडा"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Add link"
 msgstr "दुवा जोडा"
 
@@ -1046,6 +1062,10 @@ msgstr "या ऑपरेशनला परवानगी द्या"
 msgid "Almost none of your bullets carry a number."
 msgstr "तुमच्या जवळपास कोणत्याही बुलेटमध्ये आकडा नाही."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Already covered"
 msgstr "आधीच समाविष्ट"
@@ -1101,6 +1121,10 @@ msgstr "API की"
 msgid "API keys"
 msgstr "API की"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Appearance"
 msgstr "देखावा"
@@ -1112,6 +1136,11 @@ msgstr "स्वरूप, भाषा, सूचना"
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Appears on the page once it has a {primaryLabel}."
 msgstr "{primaryLabel} असल्यावर पानावर दिसते."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Applicant integrations"
+msgstr ""
 
 #: src/features/letters/letter-screen.tsx
 msgid "Application"
@@ -1134,6 +1163,10 @@ msgstr "अर्जाच्या टिपा"
 #: src/features/settings/SettingsScreen.tsx
 msgid "Application profile"
 msgstr "अर्जाचे प्रोफाइल"
+
+#: src/features/job-feed/feed.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/career/coach.tsx
@@ -1462,6 +1495,10 @@ msgstr "रेझ्युमे आयात करा"
 msgid "Bring your resume"
 msgstr "तुमचा रेझ्युमे आणा"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "अंतर्निहित रीडर"
@@ -1621,6 +1658,10 @@ msgstr "तुमचा ईमेल तपासा"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "नोंदी तपासून पुन्हा प्रयत्न करा."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -1823,6 +1864,10 @@ msgstr "कोच"
 msgid "Code, 6 digits"
 msgstr "कोड, 6 अंक"
 
+#: src/features/job-feed/feed.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
 #: src/features/letters/design-screen.tsx
@@ -1911,6 +1956,22 @@ msgstr "कोचासाठी AI प्रदाता जोडा"
 msgid "Connect an application"
 msgstr "अनुप्रयोग कनेक्ट करा"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail in your browser while signed in to the same account."
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "Connect to make this format."
 msgstr "हे स्वरूप तयार करण्यासाठी कनेक्ट करा."
@@ -1920,6 +1981,7 @@ msgid "Connect to search everything."
 msgstr "सर्वत्र शोधण्यासाठी जोडा."
 
 #: src/features/settings/AIScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Connected"
 msgstr "जोडलेले"
 
@@ -1935,6 +1997,10 @@ msgstr "कनेक्ट केलेले अनुप्रयोग"
 #: src/features/settings/AccountScreen.tsx
 msgid "Connected apps"
 msgstr "जोडलेली अ‍ॅप्स"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 #: src/features/public/ats-messages.ts
@@ -2106,6 +2172,10 @@ msgstr "सर्व नोंदी हटल्या नाहीत. पु�
 msgid "Couldn't delete this provider. Try again."
 msgstr "प्रदाता हटला नाही. पुन्हा प्रयत्न करा."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "सर्व दस्तऐवज उतरले नाहीत. पूर्ण फाइल्स सुरक्षित आहेत. पुन्हा प्रयत्न करा."
@@ -2154,6 +2224,18 @@ msgstr "संग्रह लोड करता आला नाही. पु
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't load connected applications. Try again."
 msgstr "जोडलेली ॲप्स लोड करता आली नाहीत. पुन्हा प्रयत्न करा."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load jobs. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load mail. Try again."
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
@@ -2294,6 +2376,10 @@ msgstr "दस्तऐवज पुनर्संचयित करता आ
 msgid "Couldn't restore the item. Try again."
 msgstr "नोंद परत आली नाही. पुन्हा प्रयत्न करा."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/builder/preview/preview-screen.tsx
 msgid "Couldn't restore this version. Try again."
 msgstr "ही आवृत्ती पुनर्संचयित करता आली नाही. पुन्हा प्रयत्न करा."
@@ -2305,6 +2391,10 @@ msgstr "हे कनेक्शन मागे घेता आले ना�
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't revoke this key. Try again."
 msgstr "ही की रद्द करता आली नाही. पुन्हा प्रयत्न करा."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Couldn't save that change. Try again. Your words are kept on this device."
@@ -2327,6 +2417,10 @@ msgstr "ऑफर जतन झाली नाही. अटी तपासू
 msgid "Couldn't save the timezone. Try again."
 msgstr "टाइम झोन जतन करता आला नाही. पुन्हा प्रयत्न करा."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't save this provider. Test the connection and try again."
 msgstr "प्रदाता जतन झाला नाही. जोडणी तपासून पुन्हा प्रयत्न करा."
@@ -2334,6 +2428,10 @@ msgstr "प्रदाता जतन झाला नाही. जोडण�
 #: src/features/career/schedules.tsx
 msgid "Couldn't save this schedule. Try again."
 msgstr "हे वेळापत्रक जतन करता आले नाही. पुन्हा प्रयत्न करा."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save your changes. Check the settings and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
@@ -2417,6 +2515,10 @@ msgstr "अर्ज अपडेट करता आला नाही. पु
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Couldn't update this document. Try again."
 msgstr "दस्तऐवज अद्ययावत झाला नाही. पुन्हा प्रयत्न करा."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
@@ -2703,6 +2805,7 @@ msgid "Discard changes?"
 msgstr "बदल टाकून द्यायचे?"
 
 #: src/features/settings/AccessScreens.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Disconnect"
 msgstr "डिस्कनेक्ट"
 
@@ -2729,6 +2832,10 @@ msgstr "नोकरी शोध बंद आहे."
 msgid "Discovery is paused."
 msgstr "नोकरी शोध थांबवला आहे."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Discovery uses the web-search connection configured by your server administrator."
 msgstr "सर्व्हर प्रशासकाने ठरवलेली वेब-शोध जोडणी वापरते."
@@ -2737,8 +2844,13 @@ msgstr "सर्व्हर प्रशासकाने ठरवलेल�
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "बंद करा"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
@@ -2974,6 +3086,7 @@ msgid "Email"
 msgstr "ईमेल"
 
 #: src/features/auth/SignInScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Email address"
 msgstr "ईमेल पत्ता"
 
@@ -3008,6 +3121,10 @@ msgstr "रिकामी नोंद काढली"
 #: src/features/documents/trash.tsx
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "सर्व अर्ज लोड होईपर्यंत कचरा रिकामा करता येत नाही."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "End"
@@ -3078,6 +3195,11 @@ msgstr "खाते हटवण्यापूर्वी पासवर्�
 msgid "Enter your password."
 msgstr "तुमचा पासवर्ड टाका."
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Entry"
+msgstr ""
+
 #: src/features/builder/shared/entries.ts
 msgid "Entry deleted"
 msgstr "एंट्री हटवली"
@@ -3102,10 +3224,23 @@ msgstr "इक्विटी"
 msgid "Every editing session is kept."
 msgstr "प्रत्येक संपादन सत्र जतन होते."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
 msgstr "अनुभव"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
@@ -3461,6 +3596,10 @@ msgstr "तुमची टाइमलाइन पुन्हा तयार
 msgid "Give every role and qualification a date range."
 msgstr "प्रत्येक भूमिका आणि पात्रतेला तारीख श्रेणी द्या."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "Reactive Resume वर जा"
@@ -3485,6 +3624,10 @@ msgstr "ग्रेफाइट"
 msgid "Guest account"
 msgstr "पाहुणे खाते"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Haptics"
 msgstr "स्पर्श प्रतिसाद"
@@ -3499,6 +3642,7 @@ msgid "Heading changed"
 msgstr "शीर्षक बदलले"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Headline"
 msgstr "मथळा"
 
@@ -3564,6 +3708,10 @@ msgstr "कामावर घेणारी टीम"
 #: src/features/career/offers.tsx
 msgid "Holidays"
 msgstr "सुट्ट्या"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/StageSheet.tsx
@@ -3650,6 +3798,10 @@ msgstr "दुर्लक्ष करा"
 msgid "Images cover most of the page."
 msgstr "प्रतिमा पानाचा बहुतांश भाग व्यापतात."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Import"
 msgstr "आयात करा"
@@ -3679,6 +3831,10 @@ msgstr "CSV वरून आयात करा"
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "रेझ्युमे आयात करा किंवा तयार करा"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
@@ -3714,6 +3870,10 @@ msgstr "ऑफर स्टेजमध्ये अटी जोडलेल्
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "दोन ओळी एकत्र होऊ नयेत म्हणून ओळींमधील अंतर वाढवा."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Ink blue"
 msgstr "शाई निळा"
@@ -3728,6 +3888,11 @@ msgstr "अंतर्दृष्टी"
 msgid "Interests"
 msgstr "आवडी"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Internship"
+msgstr ""
+
 #: src/features/applications/model.ts
 msgid "interview"
 msgstr "मुलाखत"
@@ -3735,6 +3900,10 @@ msgstr "मुलाखत"
 #: src/features/applications/model.ts
 msgid "Interview"
 msgstr "मुलाखत"
+
+#: src/features/job-feed/feed.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/workspace/PrepScreen.tsx
@@ -3836,6 +4005,14 @@ msgstr "जतन केलेली की हटते."
 #: src/features/career/preferences.tsx
 msgid "Job boards and 12 company sites"
 msgstr "जॉब पोर्टल व 12 कंपनी संकेतस्थळे"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
@@ -4002,6 +4179,11 @@ msgstr "शेवटचे सत्र आज"
 msgid "Last session yesterday"
 msgstr "शेवटचे सत्र काल"
 
+#. placeholder {0}: new Date(connection.lastSyncedAt).toLocaleString()
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #: src/ui/ChatFollow.tsx
 msgid "Latest"
 msgstr "नवीनतम"
@@ -4016,6 +4198,11 @@ msgstr "मजकूर आडवा मांडा. फिरवलेले �
 #: src/features/public/ats-messages.ts
 msgid "Layout"
 msgstr "मांडणी"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Leave at least half an inch around the page."
@@ -4136,6 +4323,14 @@ msgstr "दुवा क्लिपबोर्डवर कॉपी झाल
 msgid "Link expires"
 msgstr "दुव्याची मुदत संपते"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link Hub saved"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link label"
+msgstr "दुव्याचे लेबल"
+
 #: src/features/documents/actions.tsx
 msgid "Link to an application…"
 msgstr "अर्जाशी जोडा…"
@@ -4143,6 +4338,10 @@ msgstr "अर्जाशी जोडा…"
 #: src/features/builder/check/issues.ts
 msgid "Link updated"
 msgstr "लिंक अपडेट केली"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link URL"
+msgstr ""
 
 #. placeholder {0}: doc.name
 #: src/features/applications/detail-sheets.tsx
@@ -4168,6 +4367,10 @@ msgstr "तुम्ही वापरत असलेली साधने �
 #: src/features/auth/ConsentScreen.tsx
 msgid "Loading connection request…"
 msgstr "कनेक्शन विनंती लोड होत आहे…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading jobs…"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
@@ -4220,6 +4423,18 @@ msgstr "Lumen चे कव्हर लेटर"
 msgid "Lumen posting"
 msgstr "Lumen ची जाहिरात"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Mail to review"
+msgstr ""
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Main column"
 msgstr "मुख्य स्तंभ"
@@ -4251,6 +4466,10 @@ msgstr "हा तुमचा प्राथमिक रेझ्युमे
 #: src/features/documents/actions.tsx
 msgid "Makes a copy linked to an application"
 msgstr "अर्जाशी जोडलेली प्रत बनवते"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Manage browser push alerts in the browser where you want to receive them."
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Managed by your server"
@@ -4304,6 +4523,15 @@ msgstr "माझा रेझ्युमे जुळवा"
 msgid "Match the resume, write the letter, track it"
 msgstr "रेझ्युमे जुळवा, पत्र लिहा, मागोवा ठेवा"
 
+#: src/features/job-feed/feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/feed.tsx
+msgid "Matches: {0}"
+msgstr ""
+
 #: src/features/workspace/shared.tsx
 msgid "Matching your facts"
 msgstr "तुमची तथ्ये जुळवत आहे"
@@ -4340,6 +4568,11 @@ msgstr "संदेशाचा मसुदा"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Messages"
 msgstr "संदेश"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
@@ -4821,6 +5054,10 @@ msgstr "“{debounced}” साठी जुळणी नाही. वेग�
 msgid "No matching documents"
 msgstr "जुळणारे दस्तऐवज नाहीत"
 
+#: src/features/job-feed/feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/builder/share/activity-model.ts
 msgid "No new comments"
 msgstr "नव्या टिप्पण्या नाहीत"
@@ -4945,6 +5182,7 @@ msgstr "अजून तपासलेले नाही"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "तुलनेसाठी पुरेसे अर्ज अजून नाहीत: यासाठी प्रत्येक पर्यायाला 3 अर्ज लागतात."
 
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "माझ्यासाठी नाही"
@@ -5419,6 +5657,7 @@ msgid "Pause"
 msgstr "थांबवा"
 
 #: src/features/career/schedules.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Paused"
 msgstr "विराम दिला"
 
@@ -5503,6 +5742,10 @@ msgstr "साधा मजकूर"
 msgid "Plum"
 msgstr "जांभळा"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Port"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "पद"
@@ -5574,6 +5817,10 @@ msgstr "या कथेचा सराव करा"
 msgid "Practise likely questions aloud"
 msgstr "संभाव्य प्रश्नांचा मोठ्याने सराव करा"
 
+#: src/features/job-feed/feed.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "एकच स्तंभ पसंत करा, किंवा साइड स्तंभ लहान, स्वयंपूर्ण याद्यांपुरता ठेवा."
@@ -5617,6 +5864,10 @@ msgstr "तयारी करत आहे..."
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Present"
 msgstr "सध्या"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Previous month"
@@ -5799,6 +6050,7 @@ msgid "Read only"
 msgstr "केवळ-वाचनीय प्रवेश"
 
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Read posting"
 msgstr "जॉब पोस्टिंग वाचा"
 
@@ -5898,6 +6150,10 @@ msgstr "अलीकडील शोध"
 msgid "Recipient"
 msgstr "प्राप्तकर्ता"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/workspace/Recorder.tsx
 msgid "Record again"
 msgstr "पुन्हा रेकॉर्ड करा"
@@ -5917,6 +6173,10 @@ msgstr "ध्वनिमुद्रण सुरू. थांबवण्य
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "ध्वनिमुद्रणे"
+
+#: src/features/job-feed/feed.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -5942,6 +6202,10 @@ msgstr "चिंतन"
 #: src/ui/PullToRefresh.tsx
 msgid "Refresh"
 msgstr "रिफ्रेश करा"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Refresh integrations"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "Refresh the briefing 24 hours before"
@@ -5988,6 +6252,10 @@ msgstr "आदल्या दिवशी आठवण करा"
 msgid "Reminder"
 msgstr "स्मरणपत्र"
 
+#: src/features/job-feed/feed.tsx
+msgid "Remote only"
+msgstr "फक्त रिमोट"
+
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
 msgstr "हटवण्याची तारीख: {date}"
@@ -5996,6 +6264,10 @@ msgstr "हटवण्याची तारीख: {date}"
 #: src/features/documents/search.tsx
 msgid "Remove"
 msgstr "काढा"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Remove link"
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Remove password"
@@ -6222,6 +6494,8 @@ msgstr "रेझ्युमे"
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -6305,6 +6579,10 @@ msgstr "पद"
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "भूमिका"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6390,6 +6668,10 @@ msgstr "पासवर्ड आणि परवानगी निर्बं
 msgid "Save and prepare resume"
 msgstr "सेव्ह करा आणि रेझ्युमे तयार करा"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "मुलाखत जतन करा"
@@ -6398,6 +6680,10 @@ msgstr "मुलाखत जतन करा"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save job"
 msgstr "नोकरी वाचवा"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
@@ -6446,6 +6732,10 @@ msgstr "जतन केले {0}"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Saved briefings, fit results and drafts"
 msgstr "जतन केलेली तयारी, सुसंगती व मसुदे"
+
+#: src/features/job-feed/feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/settings/AccountScreen.tsx
@@ -6512,6 +6802,7 @@ msgid "Scrolls to the newest message"
 msgstr "नवीनतम संदेशापर्यंत स्क्रोल करते"
 
 #: src/features/documents/library.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Search"
@@ -6524,6 +6815,10 @@ msgstr "सर्वत्र शोधा"
 #: src/features/career/facts.tsx
 msgid "Search facts"
 msgstr "तथ्ये शोधा"
+
+#: src/features/job-feed/feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
@@ -6612,6 +6907,11 @@ msgstr "{label} कडे पाठवायचे?"
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "जाहिरात व रेझ्युमे {0} कडे जातात; शुल्क लागू शकते"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
@@ -6936,6 +7236,11 @@ msgstr "\"Mar 2022\" प्रमाणे महिना शब्दांत
 msgid "spoken"
 msgstr "बोललेले"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Stage"
@@ -7151,6 +7456,10 @@ msgstr "टॅग, स्वल्पविरामाने वेगळे �
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "टॅग्ज…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -7781,6 +8090,10 @@ msgstr "अर्जांमध्ये ट्रॅक करा"
 msgid "Track your first job"
 msgstr "तुमच्या पहिल्या कामाचा मागोवा घ्या"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Traditional"
 msgstr "पारंपरिक"
@@ -7909,9 +8222,14 @@ msgstr "“{0}” संग्रहातून बाहेर काढले
 #: src/features/career/facts.tsx
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "पूर्ववत करा"
+
+#: src/features/job-feed/feed.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
@@ -8141,6 +8459,7 @@ msgstr "नवी पदे शोधण्यासाठी व सुसं�
 #: src/features/auth/SignInScreen.tsx
 #: src/features/builder/shared/model.ts
 #: src/features/settings/AccountScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "वापरकर्तानाव"
 

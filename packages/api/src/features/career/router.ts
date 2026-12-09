@@ -8,12 +8,12 @@ import {
 	careerOfferInputSchema,
 	careerProfileDataSchema,
 	careerProfileUpdateSchema,
+	careerProfileLegacySaveSchema,
 	careerScheduleInputSchema,
 	careerScopeSchema,
 	careerStoryInputSchema,
 	careerWorkspaceSchema,
 	generateTaskSchema,
-	memoryModeSchema,
 	roleSuggestionsInputSchema,
 	roleSuggestionsOutputSchema,
 	offerTermsSchema,
@@ -187,7 +187,7 @@ export const careerRouter = {
 			description:
 				"Legacy full save: omitted memoryMode and searchRegions retain stored values; other omitted fields use their defaults.",
 		})
-		.input(careerProfileDataSchema.extend({ memoryMode: memoryModeSchema.optional() }))
+		.input(careerProfileLegacySaveSchema)
 		.output(careerProfileDataSchema)
 		.handler(({ context, input }) => careerService.saveProfile(context.user.id, input)),
 	updateProfile: protectedProcedure

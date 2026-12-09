@@ -745,6 +745,13 @@ msgstr "{0} (kopija)"
 msgid "{0} (mine)"
 msgstr "{0} (savējais)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2105,6 +2112,7 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "3 pamatoti · 1 daļēji · 1 trūkst"
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "30 days"
 msgstr "30 dienas"
 
@@ -2112,11 +2120,16 @@ msgstr "30 dienas"
 msgid "40% faster reviews"
 msgstr "Par 40% ātrākas atsauksmes"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "7 days"
+msgstr ""
+
 #: src/features/homepage/faq.tsx
 msgid "9 short answers to what people ask before they start. Anything else, ask on <0>Discord</0>."
 msgstr "9 īsas atbildes uz to, ko cilvēki jautā pirms sākšanas. Ja ir citi jautājumi, uzdodiet tos <0>Discord</0>."
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "90 days"
 msgstr "90 dienas"
 
@@ -2776,6 +2789,10 @@ msgstr "Pievienot pieteikumu"
 msgid "Add as a new stage"
 msgstr "Pievienot kā jaunu posmu"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Add contact"
@@ -2823,6 +2840,7 @@ msgid "Add keyword"
 msgstr "Pievienot atslēgvārdu"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Add link"
 msgstr "Pievienot saiti"
@@ -3233,6 +3251,10 @@ msgstr "Atļaut šo darbību"
 msgid "Almost none of your bullets carry a number."
 msgstr "Gandrīz nevienā no jūsu aizzīmēm nav skaitļa."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/career/workspace/fit-local.tsx
 msgid "Already covered"
 msgstr "Jau iekļauts"
@@ -3443,6 +3465,10 @@ msgstr "API atslēgas"
 msgid "API keys and MCP"
 msgstr "API atslēgas un MCP"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
 msgstr "Izskats"
@@ -3521,6 +3547,10 @@ msgstr "Pieteikuma profils"
 #: src/features/feedback/review-page.tsx
 msgid "Application progress"
 msgstr "Pieteikuma norise"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
@@ -4379,6 +4409,10 @@ msgstr "Ievieto šo failu bezmaksas CV un atver Pārbaudi."
 msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
 msgstr "Pārlūkojiet bezmaksas CV veidnes, salīdziniet vienas un divu sleju izkārtojumus un lejupielādējiet PDF failu paraugus. Pielāgojiet savu CV un eksportējiet uz PDF vai Microsoft Word."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/features/homepage/hero.tsx
 msgid "Build a professional resume, download it as PDF or Word, and manage your job search in one place. Free templates, no ads, no paywall."
 msgstr "Izveidojiet profesionālu CV, lejupielādējiet to PDF vai Microsoft Word formātā un pārvaldiet savu darba meklēšanu vienuviet. Bezmaksas veidnes, bez reklāmām, bez maksas sienas."
@@ -4867,6 +4901,10 @@ msgstr "Pārbaudiet savienojumu un mēģiniet vēlreiz."
 msgid "Check your email"
 msgstr "Pārbaudiet savu e-pastu"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/homepage/check.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Pārbaudiet sava CV ATS lasāmību"
@@ -5311,6 +5349,10 @@ msgstr "Konsultants"
 msgid "Code"
 msgstr "Kods"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/components/calm/category-strip.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -5564,12 +5606,25 @@ msgstr "Pievienojiet AI nodrošinātāju iestatījumos, lai to atjauninātu auto
 msgid "Connect an application"
 msgstr "Pievienojiet lietojumprogrammu"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
 #: src/features/assistant/chat-chrome.tsx
 msgid "Connect another…"
 msgstr "Pievienojiet citu…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Connected"
 msgstr "Savienots"
 
@@ -5606,6 +5661,10 @@ msgstr "Savienojums: {text}"
 #: src/features/settings/ai/providers.tsx
 msgid "Connections"
 msgstr "Savienojumi"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5943,6 +6002,10 @@ msgstr "Neizdevās arhivēt atlasītos dokumentus. Mēģiniet vēlreiz."
 msgid "Couldn't attach the file. Try again."
 msgstr "Nevarēja pievienot failu. Mēģiniet vēlreiz."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't change push alerts. Check browser permissions and try again."
+msgstr ""
+
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "Couldn't change the design. Try again."
 msgstr "Nevarēja mainīt dizainu. Mēģiniet vēlreiz."
@@ -5993,6 +6056,10 @@ msgstr "Nevarēja pabeigt šo savienojumu. Restartējiet savienojumu no sava kli
 #: src/features/career/workspace/messages.tsx
 msgid "Couldn't confirm the application move. Reload this application before retrying."
 msgstr "Nevarēja apstiprināt pieteikuma pārvietošanu. Pirms atkārtota mēģinājuma pārlādējiet šo pieteikumu."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't connect this mailbox. Check the settings and try again."
+msgstr ""
 
 #. Fallback toast when linking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
@@ -6092,10 +6159,18 @@ msgstr "Nevarēja izdzēst šo grafiku. Mēģiniet vēlreiz."
 msgid "Couldn't delete your account. Try again."
 msgstr "Nevarēja izdzēst jūsu kontu. Mēģiniet vēlreiz."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't disconnect this mailbox. Try again."
+msgstr ""
+
 #. Fallback toast when unlinking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
 msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "Nevarēja atvienot jūsu {providerName} kontu. Mēģiniet vēlreiz."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -6113,6 +6188,10 @@ msgstr "Nevarēja eksportēt jūsu datus. Mēģiniet vēlreiz."
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Couldn't fill in the fields. Try again, or fill them in yourself."
 msgstr "Nevarēja aizpildīt laukus. Mēģiniet vēlreiz vai aizpildiet tos paši."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't finish connecting Gmail. Verify your Google account and try again."
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't forget that fact. Try again."
@@ -6412,6 +6491,10 @@ msgstr "Nevarēja pārdēvēt piekļuves atslēgu. Mēģiniet vēlreiz."
 msgid "Couldn't rename this conversation. Try again."
 msgstr "Nevarēja pārdēvēt šo sarunu. Mēģiniet vēlreiz."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't request mail history. Try again."
+msgstr ""
+
 #: src/features/auth/pages/reset-password.tsx
 msgid "Couldn't reset your password. Try again."
 msgstr "Nevarēja atiestatīt jūsu paroli. Mēģiniet vēlreiz."
@@ -6433,6 +6516,10 @@ msgstr "Nevarēja atjaunot atlasītos dokumentus. Mēģiniet vēlreiz."
 msgid "Couldn't restore them. Try again."
 msgstr "Nevarēja tos atjaunot. Mēģiniet vēlreiz."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't revoke the key. Try again."
 msgstr "Nevarēja atsaukt atslēgu. Mēģiniet vēlreiz."
@@ -6440,6 +6527,14 @@ msgstr "Nevarēja atsaukt atslēgu. Mēģiniet vēlreiz."
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Couldn't revoke this connection. Try again."
 msgstr "Nevarēja atsaukt šo savienojumu. Mēģiniet vēlreiz."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save discovery preferences. Try again."
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/hooks.ts
 #: src/features/career/workspace/apply.tsx
@@ -6525,6 +6620,10 @@ msgstr "Nevarēja saglabāt atzīmes. Mēģiniet vēlreiz."
 #: src/features/settings/use-save-timezone.ts
 msgid "Couldn't save the timezone. Try again."
 msgstr "Nevarēja saglabāt laika joslu. Mēģiniet vēlreiz."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -6630,6 +6729,10 @@ msgstr "Nevarēja izrakstīties. Mēģiniet vēlreiz."
 #: src/features/auth/pages/error.tsx
 msgid "Couldn't sign you in."
 msgstr "Neizdevās jūs pieteikt."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't start Gmail connection. Try again."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't start recording. Choose an audio file, or type your answer."
@@ -6758,6 +6861,10 @@ msgstr "Nevarēja atjaunināt laika skalu. Mēģiniet vēlreiz."
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "Couldn't update this letter's versions. Try again."
 msgstr "Nevarēja atjaunināt šīs vēstules versijas. Mēģiniet vēlreiz."
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Couldn't upload the photo. Choose a readable PNG, JPEG, WebP or GIF photo up to 10 MB, then try again."
@@ -7587,6 +7694,7 @@ msgstr "Vai atmest nesaglabātās izmaiņas?"
 
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/connected-apps.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Disconnect"
 msgstr "Atvienot"
 
@@ -7606,13 +7714,22 @@ msgstr "Atvienots: “{name}”."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Notiek {providerName} konta atvienošana…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
+#: src/features/mail-sync/triage-banner.tsx
 #: src/features/resume/editor/write/write-panel.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Dismiss"
 msgstr "Noraidīt"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/settings/project-links.ts
 msgid "Docs"
@@ -8285,6 +8402,7 @@ msgstr "E-pasts (neobligāti)"
 #. Label for email input on registration form
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/register.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Email address"
 msgstr "E-pasta adrese"
 
@@ -8340,6 +8458,10 @@ msgstr "Iztukšot miskasti?"
 #: src/features/trash/trash-page.tsx
 msgid "Empty Trash…"
 msgstr "Iztukšot miskasti…"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "End"
@@ -8509,6 +8631,11 @@ msgstr "Lieluzņēmumi"
 msgid "Entries"
 msgstr "Ieraksti"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Entry"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/entry-row.tsx
 msgid "Entry {0} of {count}"
@@ -8615,6 +8742,15 @@ msgstr "Tieši minimums"
 msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
 msgstr "Apmainieties ar atsauksmēm par CV, uzdodiet jautājumus un palīdziet kopā ar kopienu veidot Reactive Resume."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Executive"
@@ -8632,9 +8768,14 @@ msgstr "Paredzēts"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Pieredze"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Experience, Education and more"
@@ -9564,6 +9705,18 @@ msgstr "Lai saglabātu, piešķiriet stāstam nosaukumu."
 msgid "Given name"
 msgstr "Vārds"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connected"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection cancelled"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
 msgstr "Ej mājās"
@@ -9637,6 +9790,10 @@ msgstr "Režģis"
 msgid "Guest and account Career preferences differ. Your guest work is unchanged. Match Career preferences and Knowledge memory settings in both accounts before trying again."
 msgstr "Viesa un konta karjeras preferences atšķiras. Viesa darbs ir saglabāts. Saskaņojiet abu kontu karjeras preferences un Zināšanu atmiņas iestatījumus un mēģiniet vēlreiz."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/homepage/remember.tsx
 msgid "Happy to walk you through it on our call."
 msgstr "Labprāt visu izstāstīšu mūsu zvana laikā."
@@ -9706,6 +9863,7 @@ msgstr "Virsraksti: {0}, {1} pt\n"
 "Pamatteksts: {2}, {3} pt"
 
 #: src/features/resume/editor/write/basics-card.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Headline"
 msgstr "Īss apraksts"
@@ -9887,6 +10045,10 @@ msgstr "Sākumlapa"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
 msgstr "Horizontāla līnija"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Hosting and development are paid for by people like you. Optional tip:"
@@ -10129,6 +10291,10 @@ msgstr "Ignorētās problēmas ir atgriezušās"
 msgid "Images cover most of the page."
 msgstr "Attēli aizņem lielāko daļu lapas."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -10166,6 +10332,10 @@ msgstr "Importēt no CSV"
 #: src/features/settings/ai/next-steps.tsx
 msgid "Import or create a resume"
 msgstr "Importējiet vai izveidojiet CV"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Import progress"
@@ -10305,6 +10475,10 @@ msgstr "Indonēziešu"
 msgid "Inferred"
 msgstr "Secināts"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
 msgstr "Tintes zils"
@@ -10328,6 +10502,11 @@ msgstr "Intereses"
 #: src/features/settings/preferences.tsx
 msgid "Interface language"
 msgstr "Interfeisa valoda"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Internship"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10370,6 +10549,10 @@ msgstr "Intervija notikusi"
 #: src/features/homepage/prepare.tsx
 msgid "Interview in {duration}"
 msgstr "Intervija pēc {duration}"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview is in another timezone"
@@ -10613,6 +10796,14 @@ msgstr "Darba pieteikuma darbvieta"
 #: src/features/career/workspace/preparation.tsx
 msgid "Job description"
 msgstr "Darba apraksts"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
@@ -11075,6 +11266,11 @@ msgstr "Pēdējais ziņojums {0}"
 msgid "Last run failed · open to check it"
 msgstr "Pēdējā palaišana neizdevās · atveriet, lai pārbaudītu"
 
+#. placeholder {0}: when(connection.lastSyncedAt)
+#: src/features/settings/applicant-integrations.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #. placeholder {0}: i18n.date(new Date(record.reviewedAt), { day: "numeric", month: "short" })
 #. placeholder {1}: i18n.date(new Date(record.reviewedAt), { timeStyle: "short" })
 #: src/features/settings/profile.tsx
@@ -11111,6 +11307,11 @@ msgstr "Izkārtojiet tekstu horizontāli. Pagriezti teksta fragmenti bieži tiek
 #: src/libs/resume/section.tsx
 msgid "Layout"
 msgstr "Izkārtojums"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Lead across functions"
@@ -11453,7 +11654,12 @@ msgstr "Saitei beidzies derīgums"
 msgid "Link expires"
 msgstr "Saite derīga līdz"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link Hub saved"
+msgstr ""
+
 #: src/components/input/url-input.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Link label"
 msgstr "Saites nosaukums"
 
@@ -11492,6 +11698,10 @@ msgstr "Saite ir izslēgta. Adrese tiek saglabāta"
 #: src/features/resume/editor/check/issues.ts
 msgid "Link updated"
 msgstr "Saite atjaunināta"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link URL"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Linked · not sent yet"
@@ -11634,6 +11844,10 @@ msgstr "Ielādē dokumentus…"
 msgid "Loading interviews…"
 msgstr "Ielādē intervijas…"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading jobs…"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "Pirms sūtīšanas ielādē Zināšanas…"
@@ -11692,6 +11906,7 @@ msgstr "Ielādē darba telpu…"
 #: src/features/resume/editor/check/job-match.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
 msgstr "Notiek ielāde…"
@@ -11827,6 +12042,14 @@ msgstr "Žurnāls"
 msgctxt "Template style tag"
 msgid "Magenta accent"
 msgstr "Magenta akcents"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Mail to review"
+msgstr ""
 
 #. Layout editor column label for the primary content area
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/index.tsx
@@ -12047,6 +12270,10 @@ msgstr "Saskaņojiet sistēmas tēmu"
 msgid "Match this posting"
 msgstr "Saskaņojiet šo darba sludinājumu"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
 #. placeholder {0}: resume.data.name
 #. placeholder {1}: sent ? t` (sent ${sent})` : ""
 #: src/features/career/workspace/fit-local.tsx
@@ -12065,6 +12292,11 @@ msgstr "Atbilstības ir vārdi, kas jūsu vēlmēm ir kopīgi ar darba sludināj
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Atbilst CV ({summary})."
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matches: {0}"
+msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
@@ -12160,6 +12392,11 @@ msgstr "Ziņas augstāk vairs netiek sūtītas AI, tāpēc tas tās neatcerēsie
 #: src/features/career/workspace/practise.tsx
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "Mikrofons ir bloķēts. Atļaujiet to pārlūkprogrammas iestatījumos vai ievadiet atbildi."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "min"
@@ -13095,6 +13332,10 @@ msgstr "Vairs neatbalstīts ar: {0}"
 msgid "No matching applications"
 msgstr "Nav atbilstošu darba pieteikumu"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "Nav atbilstošu saglabātu atbilžu. Notīriet meklējumu, lai redzētu visas atbildes."
@@ -13402,6 +13643,7 @@ msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Vēl nepietiek salīdzināšanai: vajag 3 no katra."
 
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "Ne man"
 
@@ -14107,6 +14349,7 @@ msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "Atveriet mēģinājumu, lai to salīdzinātu ar šo un redzētu, kas uzlabojies."
 
 #: src/features/career/offers.tsx
+#: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
 msgstr "Atvērt pieteikumu"
 
@@ -14712,6 +14955,10 @@ msgstr "Ielīmējot lauki tiek aizpildīti automātiski."
 msgid "Pause the list of languages"
 msgstr "Pauzējiet valodu sarakstu"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Paused"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Paused · {line}"
@@ -14735,6 +14982,10 @@ msgstr "PDF lejupielāde izslēgta"
 #: src/features/resume/share/share-panel.tsx
 msgid "PDF download on"
 msgstr "PDF lejupielāde ieslēgta"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "PDF header links"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 msgid "PDF import"
@@ -14953,6 +15204,10 @@ msgctxt "Template style tag"
 msgid "Polished"
 msgstr "Izsmalcināts"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Port"
+msgstr ""
+
 #. Preset button for setting picture aspect ratio to portrait orientation
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Portrait"
@@ -15145,6 +15400,10 @@ msgstr "Vingrināšanās ar stāstu “{0}”. Jautājums ir simulēts, nevis no
 msgid "Practicing your story “{0}”. The question is simulated."
 msgstr "Vingrināšanās ar stāstu “{0}”. Jautājums ir simulēts."
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "Dodiet priekšroku vienai kolonnai vai izmantojiet sānu kolonnu tikai īsiem, patstāvīgiem sarakstiem."
@@ -15258,6 +15517,10 @@ msgstr "Priekšskatīt {0}"
 #: src/features/templates/gallery.tsx
 msgid "Preview {name} sample PDF"
 msgstr "Priekšskatiet {name} PDF paraugu"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/resume/share/web-page-preview.tsx
 msgid "Preview size"
@@ -15543,6 +15806,10 @@ msgstr "Ņemt no mana CV"
 msgid "Purple"
 msgstr "Violeta"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Push alerts are unavailable in this browser."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Ievietojiet vienkāršu e-pasta adresi pirmās lapas augšdaļas tuvumā. Pēc tās jūs klasificē lielākā daļa sistēmu."
@@ -15752,6 +16019,7 @@ msgstr "Tikai lasīšanas piekļuve nevar neko mainīt vai izdzēst."
 
 #: src/features/ai/usage.tsx
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "Izlasi darba sludinājumu"
 
@@ -15958,6 +16226,10 @@ msgstr "Adresāts, datums un uzruna ir aizpildīti. Pamatteksts ir jūsu ziņā.
 msgid "Recommended"
 msgstr "Ieteiktie"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Record again"
 msgstr "Ierakstīt vēlreiz"
@@ -16007,6 +16279,14 @@ msgstr "Atjaunots nesaglabāts melnraksts. Pārskatiet to, pirms saglabājat pa�
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Recruiter"
 msgstr "Vervētājs"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Recruiter inquiries on this browser."
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "Recruiter reply"
@@ -16239,6 +16519,7 @@ msgid "remote only"
 msgstr "tikai attālināti"
 
 #: src/features/career/offers.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote only"
 msgstr "Tikai attālināti"
 
@@ -16308,6 +16589,10 @@ msgstr "Noņemt lauku"
 #: src/features/applications/components/file-attachment-field.tsx
 msgid "Remove file"
 msgstr "Noņemt failu"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Remove link"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/settings/profile.tsx
@@ -17114,6 +17399,10 @@ msgstr "Loma, uzņēmums vai atrašanās vieta"
 msgid "Roles"
 msgstr "Amati"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Roles, places and companies. Starts from your preferences; this schedule keeps its own copy."
 msgstr "Amati, vietas un uzņēmumi. Sākas no jūsu vēlmēm; šim grafikam ir sava kopija."
@@ -17332,6 +17621,10 @@ msgstr "Saglabājiet labotos nosacījumus kā jaunu versiju. Iepriekšējā vers
 msgid "Save correction"
 msgstr "Saglabāt labojumu"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 msgid "Save for other applications"
@@ -17362,6 +17655,10 @@ msgstr "Saglabāt darbu, izveidot un atvērt"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Save link"
 msgstr "Saglabāt saiti"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save message without AI"
@@ -17571,6 +17868,10 @@ msgstr "Saglabātā kopija"
 msgid "Saved description"
 msgstr "Saglabāts apraksts"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
+
 #: src/features/assistant/remember-message.tsx
 msgid "Saved from your message as you wrote it. Nothing is sent to the AI."
 msgstr "Saglabāts no jūsu ziņojuma tā, kā to uzrakstījāt. MI nekas netiek nosūtīts."
@@ -17743,6 +18044,7 @@ msgid "Screening call debriefed {0}"
 msgstr "Atlases zvans izvērtēts {0}"
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Search"
 msgstr "Meklēt"
 
@@ -17810,6 +18112,10 @@ msgstr "Meklēt fontus…"
 #: src/components/input/icon-picker-grid.tsx
 msgid "Search for an icon"
 msgstr "Meklēt ikonu"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/command-palette/index.tsx
 msgid "Search or jump to"
@@ -18146,6 +18452,11 @@ msgstr "Nosūta darba sludinājumu, saistīto CV un ieslēgtās Zināšanas uz {
 #: src/features/homepage/remember.tsx
 msgid "Sends this story and the facts switched on to your AI connection. Without one, nothing is sent."
 msgstr "Nosūta šo stāstu un ieslēgtos faktus uz jūsu AI savienojumu. Bez tā nekas netiek sūtīts."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -19073,6 +19384,11 @@ msgstr "Cits zem cita"
 msgid "Stacked headers"
 msgstr "Galvenes vairākās rindās"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19579,6 +19895,10 @@ msgstr "Pārslēdzieties uz vienu kolonnu"
 msgid "Switched to one column"
 msgstr "Pārslēgts uz vienu kolonnu"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Sync needs attention. Check mailbox credentials or reconnect."
+msgstr ""
+
 #: src/features/resume/builder/draft.ts
 msgid "Synced changes made elsewhere."
 msgstr "Sinhronizētas citur veiktās izmaiņas."
@@ -19645,6 +19965,10 @@ msgstr "Atzīmes…"
 #: src/features/homepage/tailor.tsx
 msgid "Tailor"
 msgstr "Pielāgojiet darba aprakstam"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/resume/editor/check/job-match.tsx
@@ -21343,6 +21667,10 @@ msgstr "Sekot ({0})"
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Sekojiet darbam, uz kuru piesakāties, un piesaistiet nosūtīto CV."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "Tracked using Reactive Resume"
 msgstr "Izsekots ar Reactive Resume"
@@ -21752,6 +22080,7 @@ msgstr "Atturīgs"
 #: src/features/career/workspace/prepare-review.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/resume/builder/undo-toast.ts
 #: src/features/resume/editor/proposals/proposals.ts
 #: src/features/resume/editor/write/picture-settings.tsx
@@ -21792,6 +22121,10 @@ msgstr "Nezināms"
 #: src/features/settings/account/sessions.tsx
 msgid "Unknown device"
 msgstr "Nezināma ierīce"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Unlink"
@@ -22213,6 +22546,7 @@ msgstr "Lietotāju izpēte"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/settings/account/profile.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Username"
 msgstr "Lietotājvārds"
 

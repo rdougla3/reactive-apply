@@ -1,4 +1,5 @@
 import z from "zod";
+import { evaluateGmailConnectGate } from "@reactive-resume/auth/gmail-gate";
 import { env } from "@reactive-resume/env/server";
 import { protectedProcedure } from "../../context";
 import { mailSyncService } from "./service";
@@ -6,6 +7,56 @@ import { mailSyncService } from "./service";
 const lookbackDaysSchema = z.union([z.literal(7), z.literal(30), z.literal(90)]);
 
 export const mailSyncRouter = {
+	pushStatus: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/mail-sync/push/status",
+			tags: ["Mail Sync"],
+			operationId: "browserPushStatus",
+			summary: "Check this account's browser push subscription",
+		})
+		.input(z.object({ endpoint: z.url({ protocol: /^https$/ }).max(2048) }))
+		.output(z.object({ registered: z.boolean() }))
+		.handler(({ context, input }) => mailSyncService.pushStatus(context.user.id, input.endpoint)),
+	integrationStatus: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/mail-sync/integration-status",
+			tags: ["Mail Sync"],
+			operationId: "mailIntegrationStatus",
+			summary: "Check available mail integrations",
+		})
+		.input(z.object({}).optional())
+		.output(z.object({ gmailConnectAllowed: z.boolean(), imapAllowed: z.boolean() }))
+		.handler(({ context }) => ({
+			gmailConnectAllowed:
+				Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.ENCRYPTION_SECRET) &&
+				evaluateGmailConnectGate({ email: context.user.email, role: (context.user as { role?: string }).role ?? null })
+					.allowed,
+			imapAllowed: Boolean(env.ENCRYPTION_SECRET),
+		})),
+	recentInquiries: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/mail-sync/inquiries",
+			tags: ["Mail Sync"],
+			operationId: "recentMailInquiries",
+			summary: "List recent recruitment inquiries",
+		})
+		.input(z.object({}).optional())
+		.output(
+			z.array(
+				z.object({
+					id: z.string(),
+					applicationId: z.string().nullable(),
+					classification: z.string(),
+					detectedCompany: z.string().nullable(),
+					detectedRole: z.string().nullable(),
+					emailReceivedAt: z.string(),
+				}),
+			),
+		)
+		.handler(({ context }) => mailSyncService.recentInquiries(context.user.id)),
 	listConnections: protectedProcedure
 		.route({
 			method: "GET",
@@ -176,8 +227,9 @@ export const mailSyncRouter = {
 		})
 		.input(z.object({}).optional())
 		.output(z.object({ publicKey: z.string().nullable() }))
-		.handler(() => ({ publicKey: env.VAPID_PUBLIC_KEY ?? null })),
-
+		.handler(() => ({
+			publicKey: env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY && env.VAPID_SUBJECT ? env.VAPID_PUBLIC_KEY : null,
+		})),
 
 	registerPush: protectedProcedure
 		.route({

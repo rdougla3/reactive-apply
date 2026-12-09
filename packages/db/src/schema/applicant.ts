@@ -268,3 +268,29 @@ export const jobPosting = pg.pgTable(
 		),
 	],
 );
+
+export const jobPostingDismissal = pg.pgTable(
+	"job_posting_dismissal",
+	{
+		userId: pg
+			.text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		jobPostingId: pg
+			.text("job_posting_id")
+			.notNull()
+			.references(() => jobPosting.id, { onDelete: "cascade" }),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+	},
+	(t) => [pg.primaryKey({ columns: [t.userId, t.jobPostingId] }), pg.index().on(t.jobPostingId)],
+);
+
+/** Shared across Worker instances so a signed discovery request is consumed only once. */
+export const internalSyncNonce = pg.pgTable(
+	"internal_sync_nonce",
+	{
+		nonce: pg.text("nonce").primaryKey(),
+		expiresAt: pg.timestamp("expires_at", { withTimezone: true }).notNull(),
+	},
+	(t) => [pg.index().on(t.expiresAt)],
+);

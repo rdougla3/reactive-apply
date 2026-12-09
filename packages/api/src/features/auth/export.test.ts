@@ -13,6 +13,11 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@reactive-resume/db/client", () => ({ db: { select: mocks.select } }));
 vi.mock("@reactive-resume/db/schema", () => ({
 	user: { id: "user.id" },
+	jobPostingDismissal: {
+		userId: "jobPostingDismissal.userId",
+		jobPostingId: "jobPostingDismissal.jobPostingId",
+		createdAt: "jobPostingDismissal.createdAt",
+	},
 	resume: { userId: "resume.userId" },
 	coverLetter: { userId: "coverLetter.userId" },
 	application: { userId: "application.userId" },
@@ -93,6 +98,7 @@ describe("account backup", () => {
 				transcripts: [{ id: "transcript", original: "I lead the migration.", edited: "I led the migration." }],
 			};
 			mocks.exportCareer.mockResolvedValue(career);
+			const jobDismissals = [{ jobPostingId: "posting", createdAt: new Date("2026-01-01T00:00:00Z") }];
 			const aiRequests = [{ id: "request", operationId: "operation", action: "writing-review", model: "model" }];
 			const writingReviews = [{ resumeId: "resume", aiOperationId: "operation", inputText: "Owned wording" }];
 			const application = { id: "application", userId: "owner", company: "Lumen", role: "Designer" };
@@ -112,6 +118,7 @@ describe("account backup", () => {
 				],
 				[{ id: "approved-letter-version", userId: "owner", coverLetterId: "letter", kind: "named", data: letter }],
 				[{ id: "report", userId: "owner", content: "Reported output" }],
+				jobDismissals,
 				aiRequests,
 				writingReviews,
 			]) {
@@ -130,8 +137,9 @@ describe("account backup", () => {
 			expect(exported.applications).toEqual([{ id: "application", company: "Lumen", role: "Designer" }]);
 			expect(mocks.predicates).toContainEqual({ column: "coverLetter.userId", value: "owner" });
 			expect(mocks.exportCareer).toHaveBeenCalledExactlyOnceWith("owner");
-			expect(exported.career).toEqual({ ...career, aiRequests, writingReviews });
+			expect(exported.career).toEqual({ ...career, jobDismissals, aiRequests, writingReviews });
 			expect(mocks.predicates).toContainEqual({ column: "aiRequest.userId", value: "owner" });
+			expect(mocks.predicates).toContainEqual({ column: "jobPostingDismissal.userId", value: "owner" });
 			expect(mocks.predicates).toContainEqual({ column: "resumeWritingReview.userId", value: "owner" });
 			expect(mocks.getApplicationProfile).toHaveBeenCalledExactlyOnceWith("owner");
 			expect(exported.applicationProfile).toMatchObject({

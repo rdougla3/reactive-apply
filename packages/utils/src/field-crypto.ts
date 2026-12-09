@@ -215,3 +215,9 @@ export async function verifyInternalSyncRequest(options: {
 	const message = new TextEncoder().encode(`${timestampHeader}.${body}`);
 	return crypto.subtle.verify("HMAC", key, signatureBytes, message);
 }
+
+/** Version 2 binds discovery requests to method, path, nonce, and a hash of the exact UTF-8 body. */
+export async function discoverySyncMessage(method: string, path: string, nonce: string, body: string): Promise<string> {
+	const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body));
+	return `v2\n${method.toUpperCase()}\n${path}\n${nonce}\n${toHex(new Uint8Array(hash))}`;
+}

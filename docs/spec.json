@@ -54469,6 +54469,60 @@
 															},
 															"default": []
 														},
+														"excludedKeywords": {
+															"type": "array",
+															"maxItems": 30,
+															"items": {
+																"type": "string",
+																"minLength": 1,
+																"maxLength": 200,
+																"description": "Trimmed before validation. The 1 to 200 character limit applies after trimming; whitespace-only values are rejected."
+															},
+															"default": []
+														},
+														"experienceLevels": {
+															"type": "array",
+															"maxItems": 7,
+															"items": {
+																"enum": [
+																	"internship",
+																	"entry",
+																	"mid",
+																	"senior",
+																	"staff",
+																	"lead",
+																	"executive"
+																],
+																"type": "string"
+															},
+															"default": []
+														},
+														"trackedAtsBoards": {
+															"type": "array",
+															"maxItems": 30,
+															"items": {
+																"type": "object",
+																"properties": {
+																	"provider": {
+																		"enum": [
+																			"greenhouse",
+																			"lever",
+																			"ashby"
+																		],
+																		"type": "string"
+																	},
+																	"slug": {
+																		"type": "string",
+																		"pattern": "^[a-zA-Z0-9_-]{1,80}$"
+																	}
+																},
+																"required": [
+																	"provider",
+																	"slug"
+																]
+															},
+															"default": []
+														},
 														"locations": {
 															"type": "array",
 															"maxItems": 20,
@@ -54577,6 +54631,9 @@
 													},
 													"required": [
 														"targetRoles",
+														"excludedKeywords",
+														"experienceLevels",
+														"trackedAtsBoards",
 														"locations",
 														"priorities",
 														"minBase",
@@ -60628,6 +60685,60 @@
 											},
 											"default": []
 										},
+										"excludedKeywords": {
+											"type": "array",
+											"maxItems": 30,
+											"items": {
+												"type": "string",
+												"minLength": 1,
+												"maxLength": 200,
+												"description": "Trimmed before validation. The 1 to 200 character limit applies after trimming; whitespace-only values are rejected."
+											},
+											"default": []
+										},
+										"experienceLevels": {
+											"type": "array",
+											"maxItems": 7,
+											"items": {
+												"enum": [
+													"internship",
+													"entry",
+													"mid",
+													"senior",
+													"staff",
+													"lead",
+													"executive"
+												],
+												"type": "string"
+											},
+											"default": []
+										},
+										"trackedAtsBoards": {
+											"type": "array",
+											"maxItems": 30,
+											"items": {
+												"type": "object",
+												"properties": {
+													"provider": {
+														"enum": [
+															"greenhouse",
+															"lever",
+															"ashby"
+														],
+														"type": "string"
+													},
+													"slug": {
+														"type": "string",
+														"pattern": "^[a-zA-Z0-9_-]{1,80}$"
+													}
+												},
+												"required": [
+													"provider",
+													"slug"
+												]
+											},
+											"default": []
+										},
 										"locations": {
 											"type": "array",
 											"maxItems": 20,
@@ -60736,6 +60847,9 @@
 									},
 									"required": [
 										"targetRoles",
+										"excludedKeywords",
+										"experienceLevels",
+										"trackedAtsBoards",
 										"locations",
 										"priorities",
 										"minBase",
@@ -60821,6 +60935,56 @@
 											"description": "Trimmed before validation. The 1 to 200 character limit applies after trimming; whitespace-only values are rejected."
 										},
 										"default": []
+									},
+									"excludedKeywords": {
+										"type": "array",
+										"maxItems": 30,
+										"items": {
+											"type": "string",
+											"pattern": "\\S",
+											"description": "Trimmed before validation. The 1 to 200 character limit applies after trimming; whitespace-only values are rejected."
+										}
+									},
+									"experienceLevels": {
+										"type": "array",
+										"maxItems": 7,
+										"items": {
+											"enum": [
+												"internship",
+												"entry",
+												"mid",
+												"senior",
+												"staff",
+												"lead",
+												"executive"
+											],
+											"type": "string"
+										}
+									},
+									"trackedAtsBoards": {
+										"type": "array",
+										"maxItems": 30,
+										"items": {
+											"type": "object",
+											"properties": {
+												"provider": {
+													"enum": [
+														"greenhouse",
+														"lever",
+														"ashby"
+													],
+													"type": "string"
+												},
+												"slug": {
+													"type": "string",
+													"pattern": "^[a-zA-Z0-9_-]{1,80}$"
+												}
+											},
+											"required": [
+												"provider",
+												"slug"
+											]
+										}
 									},
 									"locations": {
 										"type": "array",
@@ -60949,6 +61113,60 @@
 											},
 											"default": []
 										},
+										"excludedKeywords": {
+											"type": "array",
+											"maxItems": 30,
+											"items": {
+												"type": "string",
+												"minLength": 1,
+												"maxLength": 200,
+												"description": "Trimmed before validation. The 1 to 200 character limit applies after trimming; whitespace-only values are rejected."
+											},
+											"default": []
+										},
+										"experienceLevels": {
+											"type": "array",
+											"maxItems": 7,
+											"items": {
+												"enum": [
+													"internship",
+													"entry",
+													"mid",
+													"senior",
+													"staff",
+													"lead",
+													"executive"
+												],
+												"type": "string"
+											},
+											"default": []
+										},
+										"trackedAtsBoards": {
+											"type": "array",
+											"maxItems": 30,
+											"items": {
+												"type": "object",
+												"properties": {
+													"provider": {
+														"enum": [
+															"greenhouse",
+															"lever",
+															"ashby"
+														],
+														"type": "string"
+													},
+													"slug": {
+														"type": "string",
+														"pattern": "^[a-zA-Z0-9_-]{1,80}$"
+													}
+												},
+												"required": [
+													"provider",
+													"slug"
+												]
+											},
+											"default": []
+										},
 										"locations": {
 											"type": "array",
 											"maxItems": 20,
@@ -61057,6 +61275,9 @@
 									},
 									"required": [
 										"targetRoles",
+										"excludedKeywords",
+										"experienceLevels",
+										"trackedAtsBoards",
 										"locations",
 										"priorities",
 										"minBase",
@@ -61140,6 +61361,56 @@
 											"type": "string",
 											"pattern": "\\S",
 											"description": "Trimmed before validation. The 1 to 200 character limit applies after trimming; whitespace-only values are rejected."
+										}
+									},
+									"excludedKeywords": {
+										"type": "array",
+										"maxItems": 30,
+										"items": {
+											"type": "string",
+											"pattern": "\\S",
+											"description": "Trimmed before validation. The 1 to 200 character limit applies after trimming; whitespace-only values are rejected."
+										}
+									},
+									"experienceLevels": {
+										"type": "array",
+										"maxItems": 7,
+										"items": {
+											"enum": [
+												"internship",
+												"entry",
+												"mid",
+												"senior",
+												"staff",
+												"lead",
+												"executive"
+											],
+											"type": "string"
+										}
+									},
+									"trackedAtsBoards": {
+										"type": "array",
+										"maxItems": 30,
+										"items": {
+											"type": "object",
+											"properties": {
+												"provider": {
+													"enum": [
+														"greenhouse",
+														"lever",
+														"ashby"
+													],
+													"type": "string"
+												},
+												"slug": {
+													"type": "string",
+													"pattern": "^[a-zA-Z0-9_-]{1,80}$"
+												}
+											},
+											"required": [
+												"provider",
+												"slug"
+											]
 										}
 									},
 									"locations": {
@@ -61260,6 +61531,60 @@
 											},
 											"default": []
 										},
+										"excludedKeywords": {
+											"type": "array",
+											"maxItems": 30,
+											"items": {
+												"type": "string",
+												"minLength": 1,
+												"maxLength": 200,
+												"description": "Trimmed before validation. The 1 to 200 character limit applies after trimming; whitespace-only values are rejected."
+											},
+											"default": []
+										},
+										"experienceLevels": {
+											"type": "array",
+											"maxItems": 7,
+											"items": {
+												"enum": [
+													"internship",
+													"entry",
+													"mid",
+													"senior",
+													"staff",
+													"lead",
+													"executive"
+												],
+												"type": "string"
+											},
+											"default": []
+										},
+										"trackedAtsBoards": {
+											"type": "array",
+											"maxItems": 30,
+											"items": {
+												"type": "object",
+												"properties": {
+													"provider": {
+														"enum": [
+															"greenhouse",
+															"lever",
+															"ashby"
+														],
+														"type": "string"
+													},
+													"slug": {
+														"type": "string",
+														"pattern": "^[a-zA-Z0-9_-]{1,80}$"
+													}
+												},
+												"required": [
+													"provider",
+													"slug"
+												]
+											},
+											"default": []
+										},
 										"locations": {
 											"type": "array",
 											"maxItems": 20,
@@ -61368,6 +61693,9 @@
 									},
 									"required": [
 										"targetRoles",
+										"excludedKeywords",
+										"experienceLevels",
+										"trackedAtsBoards",
 										"locations",
 										"priorities",
 										"minBase",
@@ -99115,6 +99443,310 @@
 				]
 			}
 		},
+		"/mail-sync/push/status": {
+			"post": {
+				"operationId": "browserPushStatus",
+				"summary": "Check this account's browser push subscription",
+				"tags": [
+					"Mail Sync"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"endpoint": {
+										"type": "string",
+										"maxLength": 2048,
+										"format": "uri"
+									}
+								},
+								"required": [
+									"endpoint"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"registered": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"registered"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/mail-sync/push/status\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"endpoint\": \"<string>\"\n}'"
+					}
+				]
+			}
+		},
+		"/mail-sync/integration-status": {
+			"get": {
+				"operationId": "mailIntegrationStatus",
+				"summary": "Check available mail integrations",
+				"tags": [
+					"Mail Sync"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"gmailConnectAllowed": {
+											"type": "boolean"
+										},
+										"imapAllowed": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"gmailConnectAllowed",
+										"imapAllowed"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"https://rxresu.me/api/openapi/mail-sync/integration-status\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/mail-sync/inquiries": {
+			"get": {
+				"operationId": "recentMailInquiries",
+				"summary": "List recent recruitment inquiries",
+				"tags": [
+					"Mail Sync"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"id": {
+												"type": "string"
+											},
+											"applicationId": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"classification": {
+												"type": "string"
+											},
+											"detectedCompany": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"detectedRole": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"emailReceivedAt": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"id",
+											"applicationId",
+											"classification",
+											"detectedCompany",
+											"detectedRole",
+											"emailReceivedAt"
+										]
+									}
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"https://rxresu.me/api/openapi/mail-sync/inquiries\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
 		"/mail-sync/connections": {
 			"get": {
 				"operationId": "listMailConnections",
@@ -100278,6 +100910,515 @@
 						"lang": "bash",
 						"label": "cURL",
 						"source": "curl --request DELETE \"https://rxresu.me/api/openapi/mail-sync/push/subscriptions\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"endpoint\": \"<string>\"\n}'"
+					}
+				]
+			}
+		},
+		"/job-feed/recommended": {
+			"get": {
+				"operationId": "recommendedJobs",
+				"summary": "Find jobs matching career preferences",
+				"tags": [
+					"Job Feed"
+				],
+				"parameters": [
+					{
+						"name": "query",
+						"in": "query",
+						"schema": {
+							"type": "string",
+							"maxLength": 300
+						},
+						"allowEmptyValue": true,
+						"allowReserved": true
+					},
+					{
+						"name": "remoteOnly",
+						"in": "query",
+						"schema": {
+							"type": "boolean"
+						},
+						"allowEmptyValue": true,
+						"allowReserved": true
+					},
+					{
+						"name": "experienceLevel",
+						"in": "query",
+						"schema": {
+							"enum": [
+								"internship",
+								"entry",
+								"mid",
+								"senior",
+								"staff",
+								"lead",
+								"executive"
+							],
+							"type": "string"
+						},
+						"allowEmptyValue": true,
+						"allowReserved": true
+					},
+					{
+						"name": "limit",
+						"in": "query",
+						"schema": {
+							"type": "integer",
+							"minimum": 1,
+							"maximum": 50,
+							"default": 20
+						},
+						"allowEmptyValue": true,
+						"allowReserved": true
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"id": {
+												"type": "string"
+											},
+											"externalKey": {
+												"type": "string"
+											},
+											"source": {
+												"type": "string"
+											},
+											"company": {
+												"type": "string"
+											},
+											"title": {
+												"type": "string"
+											},
+											"location": {
+												"type": "string"
+											},
+											"isRemote": {
+												"type": "boolean"
+											},
+											"experienceLevel": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"salaryMin": {
+												"anyOf": [
+													{
+														"type": "number"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"salaryMax": {
+												"anyOf": [
+													{
+														"type": "number"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"currency": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"applyUrl": {
+												"type": "string"
+											},
+											"description": {
+												"type": "string"
+											},
+											"postedAt": {
+												"type": "string"
+											},
+											"ingestedAt": {
+												"type": "string"
+											},
+											"expiresAt": {
+												"type": "string"
+											},
+											"matches": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											},
+											"unknowns": {
+												"type": "array",
+												"items": {
+													"enum": [
+														"salary",
+														"office"
+													],
+													"type": "string"
+												}
+											},
+											"keywordOverlap": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"id",
+											"externalKey",
+											"source",
+											"company",
+											"title",
+											"location",
+											"isRemote",
+											"experienceLevel",
+											"salaryMin",
+											"salaryMax",
+											"currency",
+											"applyUrl",
+											"description",
+											"postedAt",
+											"ingestedAt",
+											"expiresAt",
+											"matches",
+											"unknowns",
+											"keywordOverlap"
+										]
+									}
+								}
+							}
+						},
+						"headers": {
+							"X-Total-Count": {
+								"description": "Total matching results before pagination.",
+								"schema": {
+									"type": "integer"
+								}
+							},
+							"X-Limit": {
+								"description": "Page size, when pagination is requested.",
+								"schema": {
+									"type": "integer"
+								}
+							},
+							"X-Offset": {
+								"description": "Zero-based offset, when pagination is requested.",
+								"schema": {
+									"type": "integer"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"https://rxresu.me/api/openapi/job-feed/recommended\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/job-feed/{id}/tailor": {
+			"post": {
+				"operationId": "tailorJobPosting",
+				"summary": "Save a discovered job as an application draft",
+				"tags": [
+					"Job Feed"
+				],
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 100
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"applicationId": {
+											"type": "string"
+										},
+										"created": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"applicationId",
+										"created"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/job-feed/<id>/tailor\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/job-feed/{id}": {
+			"delete": {
+				"operationId": "dismissJobPosting",
+				"summary": "Dismiss a job for this account",
+				"tags": [
+					"Job Feed"
+				],
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 100
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK"
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request DELETE \"https://rxresu.me/api/openapi/job-feed/<id>\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/job-feed/{id}/restore": {
+			"post": {
+				"operationId": "restoreJobPosting",
+				"summary": "Restore a dismissed job for this account",
+				"tags": [
+					"Job Feed"
+				],
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 100
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK"
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/job-feed/<id>/restore\" --header \"x-api-key: <api-key>\""
 					}
 				]
 			}

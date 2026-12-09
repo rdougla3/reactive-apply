@@ -7,3 +7,5 @@ export {
 	matchEmailToApplication,
 	normalizeCompanySlug,
 } from "./internal-sync";
+
+export { sendInquiryPush } from "./push";

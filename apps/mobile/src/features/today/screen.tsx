@@ -20,6 +20,7 @@ import {
 	useTravelNotice,
 } from "@/data";
 import { STORYBOARD } from "@/dev/storyboard/harness";
+import { DiscoveryFeed, MailTriage } from "@/features/job-feed/feed";
 import {
 	Button,
 	SwipeRow,
@@ -194,6 +195,7 @@ export function TodayScreen() {
 				refreshing={today.applications.isRefetching && !today.applications.isPlaceholderData}
 				onRefresh={refresh}
 			>
+				{!fake && session.status === "signed-in" && <MailTriage timeZone={today.timeZone} />}
 				{today.connectivity.offline || preset === "offline" ? (
 					<View style={{ padding: 24 }}>
 						<Text variant="body">{t`Offline. Edits are saved on this device and sync when you reconnect.`}</Text>
@@ -544,6 +546,7 @@ export function TodayScreen() {
 							trailing={<TextLink label={t`Undo`} onPress={() => undo(notice.id)} />}
 						/>
 					))}
+				{!fake && session.status === "signed-in" && <DiscoveryFeed />}
 			</TabScreen>
 			{selectedRole ? (
 				<BottomSheet title={selectedRole.role} height={480} onClose={() => setRoleId(undefined)}>

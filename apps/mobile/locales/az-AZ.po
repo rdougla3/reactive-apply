@@ -170,6 +170,13 @@ msgstr "{0} (nüsxə)"
 msgid "{0} (mine)"
 msgstr "{0} (mənim)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -383,6 +390,10 @@ msgstr "{count, plural, one {Düzəldiləcək bir məsələ.} =2 {Düzəldiləc�
 #: src/features/builder/share/activity-model.ts
 msgid "{days, plural, one {expires in # day} other {expires in # days}}"
 msgstr "{days, plural, one {# günə vaxtı bitir} other {# günə vaxtı bitir}}"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "{days} days"
+msgstr ""
 
 #. placeholder {0}: document.application.company
 #: src/features/documents/display.ts
@@ -800,6 +811,10 @@ msgstr "Hazırlaşmaq üçün müsahibə əlavə edin"
 msgid "Add an interview to prepare for it."
 msgstr "Hazırlaşmaq üçün müsahibə əlavə edin."
 
+#: src/features/job-feed/feed.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Add award"
 msgstr "Mükafat əlavə edin"
@@ -852,6 +867,7 @@ msgstr "Dil əlavə edin"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Add link"
 msgstr "Keçid əlavə et"
 
@@ -1046,6 +1062,10 @@ msgstr "Bu əməliyyata icazə verin"
 msgid "Almost none of your bullets carry a number."
 msgstr "İfadələrinizin demək olar ki, heç birində rəqəm yoxdur."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Already covered"
 msgstr "Artıq əhatə olunub"
@@ -1101,6 +1121,10 @@ msgstr "API açarı"
 msgid "API keys"
 msgstr "API açarları"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Appearance"
 msgstr "Görünüş"
@@ -1112,6 +1136,11 @@ msgstr "Görünüş, dil, bildirişlər"
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Appears on the page once it has a {primaryLabel}."
 msgstr "{primaryLabel} olduqda səhifədə görünür."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Applicant integrations"
+msgstr ""
 
 #: src/features/letters/letter-screen.tsx
 msgid "Application"
@@ -1134,6 +1163,10 @@ msgstr "Müraciət qeydləri"
 #: src/features/settings/SettingsScreen.tsx
 msgid "Application profile"
 msgstr "Müraciət profili"
+
+#: src/features/job-feed/feed.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/career/coach.tsx
@@ -1462,6 +1495,10 @@ msgstr "CV-nizi idxal edin"
 msgid "Bring your resume"
 msgstr "CV-nizi gətirin"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "daxili oxuyucu"
@@ -1621,6 +1658,10 @@ msgstr "E-poçtunuzu yoxlayın"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "Daxil etdiyiniz məlumatları yoxlayıb yenidən cəhd edin."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -1823,6 +1864,10 @@ msgstr "Kouç"
 msgid "Code, 6 digits"
 msgstr "6 rəqəmli kod"
 
+#: src/features/job-feed/feed.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
 #: src/features/letters/design-screen.tsx
@@ -1911,6 +1956,22 @@ msgstr "Məsləhətçidən istifadə üçün süni intellekt provayderi qoşun"
 msgid "Connect an application"
 msgstr "Proqramı birləşdirin"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail in your browser while signed in to the same account."
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "Connect to make this format."
 msgstr "Bu formatı yaratmaq üçün qoşulun."
@@ -1920,6 +1981,7 @@ msgid "Connect to search everything."
 msgstr "Hər yerdə axtarmaq üçün qoşulun."
 
 #: src/features/settings/AIScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Connected"
 msgstr "Qoşuldu"
 
@@ -1935,6 +1997,10 @@ msgstr "Qoşulmuş proqramlar"
 #: src/features/settings/AccountScreen.tsx
 msgid "Connected apps"
 msgstr "Qoşulmuş tətbiqlər"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 #: src/features/public/ats-messages.ts
@@ -2106,6 +2172,10 @@ msgstr "Bütün elementləri silmək mümkün olmadı. Yenidən cəhd etməzdən
 msgid "Couldn't delete this provider. Try again."
 msgstr "Bu provayderi silmək mümkün olmadı. Yenidən cəhd edin."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "Bütün sənədləri endirmək mümkün olmadı. Tamamlanmış fayllar saxlanılır. Yenidən cəhd edin."
@@ -2154,6 +2224,18 @@ msgstr "Arxivi yükləmək mümkün olmadı. Yenidən cəhd edin."
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't load connected applications. Try again."
 msgstr "Qoşulmuş tətbiqləri yükləmək mümkün olmadı. Yenidən cəhd edin."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load jobs. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load mail. Try again."
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
@@ -2294,6 +2376,10 @@ msgstr "Sənədi bərpa etmək mümkün olmadı. Yenidən cəhd edin."
 msgid "Couldn't restore the item. Try again."
 msgstr "Elementi bərpa etmək mümkün olmadı. Yenidən cəhd edin."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/builder/preview/preview-screen.tsx
 msgid "Couldn't restore this version. Try again."
 msgstr "Bu versiyanı bərpa etmək mümkün olmadı. Yenidən cəhd edin."
@@ -2305,6 +2391,10 @@ msgstr "Bu əlaqəni ləğv etmək mümkün olmadı. Yenidən cəhd edin."
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't revoke this key. Try again."
 msgstr "Bu açarı ləğv etmək mümkün olmadı. Yenidən cəhd edin."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Couldn't save that change. Try again. Your words are kept on this device."
@@ -2327,6 +2417,10 @@ msgstr "Təklifi saxlamaq mümkün olmadı. Şərtləri yoxlayıb yenidən cəhd
 msgid "Couldn't save the timezone. Try again."
 msgstr "Saat qurşağını saxlamaq mümkün olmadı. Yenidən cəhd edin."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't save this provider. Test the connection and try again."
 msgstr "Bu provayderi saxlamaq mümkün olmadı. Bağlantını yoxlayıb yenidən cəhd edin."
@@ -2334,6 +2428,10 @@ msgstr "Bu provayderi saxlamaq mümkün olmadı. Bağlantını yoxlayıb yenidə
 #: src/features/career/schedules.tsx
 msgid "Couldn't save this schedule. Try again."
 msgstr "Bu cədvəli saxlamaq mümkün olmadı. Yenidən cəhd edin."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save your changes. Check the settings and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
@@ -2417,6 +2515,10 @@ msgstr "Müraciəti yeniləmək mümkün olmadı. Yenidən cəhd edin."
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Couldn't update this document. Try again."
 msgstr "Bu sənədi yeniləmək mümkün olmadı. Yenidən cəhd edin."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
@@ -2703,6 +2805,7 @@ msgid "Discard changes?"
 msgstr "Dəyişikliklər ləğv edilsin?"
 
 #: src/features/settings/AccessScreens.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Disconnect"
 msgstr "Ayır"
 
@@ -2729,6 +2832,10 @@ msgstr "İş kəşfi söndürülüb."
 msgid "Discovery is paused."
 msgstr "İş kəşfi dayandırılıb."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Discovery uses the web-search connection configured by your server administrator."
 msgstr "İş kəşfi server administratorunuzun qurduğu veb axtarış bağlantısından istifadə edir."
@@ -2737,8 +2844,13 @@ msgstr "İş kəşfi server administratorunuzun qurduğu veb axtarış bağlant�
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "Ləğv et"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
@@ -2974,6 +3086,7 @@ msgid "Email"
 msgstr "E‑poçt"
 
 #: src/features/auth/SignInScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Email address"
 msgstr "E‑poçt ünvanı"
 
@@ -3008,6 +3121,10 @@ msgstr "Boş qeyd silindi"
 #: src/features/documents/trash.tsx
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "Bütün müraciətlər yüklənənədək səbəti boşaltmaq mümkün deyil."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "End"
@@ -3078,6 +3195,11 @@ msgstr "Hesabınızı silməzdən əvvəl parolunuzu daxil edin və ya giriş a�
 msgid "Enter your password."
 msgstr "Parolunuzu daxil edin."
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Entry"
+msgstr ""
+
 #: src/features/builder/shared/entries.ts
 msgid "Entry deleted"
 msgstr "Giriş silindi"
@@ -3102,10 +3224,23 @@ msgstr "Pay"
 msgid "Every editing session is kept."
 msgstr "Hər redaktə sessiyası saxlanılır."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
 msgstr "Təcrübə"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
@@ -3461,6 +3596,10 @@ msgstr "Hər vəzifəyə \"Jan 2020 - Present\" kimi bir müddət verin ki, zama
 msgid "Give every role and qualification a date range."
 msgstr "Hər vəzifəyə və ixtisasa tarix aralığı verin."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "Reactive Resume səhifəsinə keçin"
@@ -3485,6 +3624,10 @@ msgstr "Qrafit"
 msgid "Guest account"
 msgstr "Qonaq hesabı"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Haptics"
 msgstr "Toxunma rəyi"
@@ -3499,6 +3642,7 @@ msgid "Heading changed"
 msgstr "Başlıq dəyişdirildi"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Headline"
 msgstr "Sloganınız"
 
@@ -3564,6 +3708,10 @@ msgstr "İşə götürmə komandası"
 #: src/features/career/offers.tsx
 msgid "Holidays"
 msgstr "Bayramlar"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/StageSheet.tsx
@@ -3650,6 +3798,10 @@ msgstr "Məhəl qoyma"
 msgid "Images cover most of the page."
 msgstr "Şəkillər səhifənin çox hissəsini əhatə edir."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Import"
 msgstr "İdxal et"
@@ -3679,6 +3831,10 @@ msgstr "CSV-dən idxal edin"
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "CV idxal edin və ya yaradın"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
@@ -3714,6 +3870,10 @@ msgstr "Təklif mərhələsində, şərtlər əlavə edilməyib"
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "İki sətrin birləşməməsi üçün sətirarası boşluğu artırın."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Ink blue"
 msgstr "Mürəkkəb mavi"
@@ -3728,6 +3888,11 @@ msgstr "Məlumatlar"
 msgid "Interests"
 msgstr "Maraqlar"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Internship"
+msgstr ""
+
 #: src/features/applications/model.ts
 msgid "interview"
 msgstr "müsahibə"
@@ -3735,6 +3900,10 @@ msgstr "müsahibə"
 #: src/features/applications/model.ts
 msgid "Interview"
 msgstr "Müsahibə"
+
+#: src/features/job-feed/feed.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/workspace/PrepScreen.tsx
@@ -3836,6 +4005,14 @@ msgstr "Saxlanmış açarı silinir."
 #: src/features/career/preferences.tsx
 msgid "Job boards and 12 company sites"
 msgstr "İş portalları və 12 şirkət saytı"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
@@ -4002,6 +4179,11 @@ msgstr "Son sessiya bu gün"
 msgid "Last session yesterday"
 msgstr "Son sessiya dünən"
 
+#. placeholder {0}: new Date(connection.lastSyncedAt).toLocaleString()
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #: src/ui/ChatFollow.tsx
 msgid "Latest"
 msgstr "Ən son"
@@ -4016,6 +4198,11 @@ msgstr "Mətni üfüqi şəkildə yerləşdirin. Döndərilmiş sətirlər tez-t
 #: src/features/public/ats-messages.ts
 msgid "Layout"
 msgstr "Maket"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Leave at least half an inch around the page."
@@ -4136,6 +4323,14 @@ msgstr "Keçid mübadilə buferinə köçürüldü"
 msgid "Link expires"
 msgstr "Keçidin bitmə vaxtı"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link Hub saved"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link label"
+msgstr "Keçid etiketi"
+
 #: src/features/documents/actions.tsx
 msgid "Link to an application…"
 msgstr "Müraciətə bağla…"
@@ -4143,6 +4338,10 @@ msgstr "Müraciətə bağla…"
 #: src/features/builder/check/issues.ts
 msgid "Link updated"
 msgstr "Link yeniləndi"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link URL"
+msgstr ""
 
 #. placeholder {0}: doc.name
 #: src/features/applications/detail-sheets.tsx
@@ -4168,6 +4367,10 @@ msgstr "İstifadə etdiyiniz alət və texnologiyaları sadalayın. İşə göt�
 #: src/features/auth/ConsentScreen.tsx
 msgid "Loading connection request…"
 msgstr "Bağlantı sorğusu yüklənir…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading jobs…"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
@@ -4220,6 +4423,18 @@ msgstr "Lumen müşayiət məktubu"
 msgid "Lumen posting"
 msgstr "Lumen elanı"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Mail to review"
+msgstr ""
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Main column"
 msgstr "Əsas sütun"
@@ -4251,6 +4466,10 @@ msgstr "Bu CV əsas CV-niz olsun?"
 #: src/features/documents/actions.tsx
 msgid "Makes a copy linked to an application"
 msgstr "Müraciətlə əlaqəli surət yaradır"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Manage browser push alerts in the browser where you want to receive them."
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Managed by your server"
@@ -4304,6 +4523,15 @@ msgstr "CV-mi uyğunlaşdır"
 msgid "Match the resume, write the letter, track it"
 msgstr "CV-ni uyğunlaşdır, məktub yaz, müraciəti izlə"
 
+#: src/features/job-feed/feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/feed.tsx
+msgid "Matches: {0}"
+msgstr ""
+
 #: src/features/workspace/shared.tsx
 msgid "Matching your facts"
 msgstr "Faktlarınız uyğunlaşdırılır"
@@ -4340,6 +4568,11 @@ msgstr "Mesaj qaralaması"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Messages"
 msgstr "Mesajlar"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
@@ -4821,6 +5054,10 @@ msgstr "“{debounced}” üçün nəticə yoxdur. Başqa sözlər sınayın."
 msgid "No matching documents"
 msgstr "Uyğun sənəd yoxdur"
 
+#: src/features/job-feed/feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/builder/share/activity-model.ts
 msgid "No new comments"
 msgstr "Yeni şərh yoxdur"
@@ -4945,6 +5182,7 @@ msgstr "Hələ yoxlanılmayıb"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "Müqayisə üçün hələ kifayət qədər müraciət yoxdur: bunun üçün hər birindən 3 lazımdır."
 
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "Mənlik deyil"
@@ -5419,6 +5657,7 @@ msgid "Pause"
 msgstr "Dayandır"
 
 #: src/features/career/schedules.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Paused"
 msgstr "Fasilə verildi"
 
@@ -5503,6 +5742,10 @@ msgstr "Adi mətn"
 msgid "Plum"
 msgstr "Gavalı bənövşəyi"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Port"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Vəzifə"
@@ -5574,6 +5817,10 @@ msgstr "Bu hekayəni məşq et"
 msgid "Practise likely questions aloud"
 msgstr "Ehtimal olunan sualları ucadan məşq edin"
 
+#: src/features/job-feed/feed.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "Tək sütunu üstün tutun, ya da yan sütunu qısa, müstəqil siyahılarla məhdudlaşdırın."
@@ -5617,6 +5864,10 @@ msgstr "Hazırlanır..."
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Present"
 msgstr "Hazırda"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Previous month"
@@ -5799,6 +6050,7 @@ msgid "Read only"
 msgstr "Yalnız oxumaq üçün giriş"
 
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Read posting"
 msgstr "İş elanını oxuyun"
 
@@ -5898,6 +6150,10 @@ msgstr "Son axtarışlar"
 msgid "Recipient"
 msgstr "Alıcı"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/workspace/Recorder.tsx
 msgid "Record again"
 msgstr "Yenidən yaz"
@@ -5917,6 +6173,10 @@ msgstr "Yazılır. Dayandırmaq üçün toxunun."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "səs yazıları"
+
+#: src/features/job-feed/feed.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -5942,6 +6202,10 @@ msgstr "Refleksiya"
 #: src/ui/PullToRefresh.tsx
 msgid "Refresh"
 msgstr "Yenilə"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Refresh integrations"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "Refresh the briefing 24 hours before"
@@ -5988,6 +6252,10 @@ msgstr "Bir gün əvvəl xatırlat"
 msgid "Reminder"
 msgstr "Xatırlatma"
 
+#: src/features/job-feed/feed.tsx
+msgid "Remote only"
+msgstr "Yalnız uzaqdan"
+
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
 msgstr "Silinmə tarixi: {date}"
@@ -5996,6 +6264,10 @@ msgstr "Silinmə tarixi: {date}"
 #: src/features/documents/search.tsx
 msgid "Remove"
 msgstr "Sil"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Remove link"
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Remove password"
@@ -6222,6 +6494,8 @@ msgstr "CV-lər"
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -6305,6 +6579,10 @@ msgstr "Vəzifə"
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "Vəzifələr"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6390,6 +6668,10 @@ msgstr "Parolsuz və icazə məhdudiyyəti olmayan qorunmamış nüsxə saxlayı
 msgid "Save and prepare resume"
 msgstr "CV-ni yadda saxlayın və hazırlayın"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "Müsahibəni saxla"
@@ -6398,6 +6680,10 @@ msgstr "Müsahibəni saxla"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save job"
 msgstr "İşə qənaət edin"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
@@ -6446,6 +6732,10 @@ msgstr "Saxlanılıb: {0}"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Saved briefings, fit results and drafts"
 msgstr "Saxlanmış icmallar, uyğunluq nəticələri və qaralamalar"
+
+#: src/features/job-feed/feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/settings/AccountScreen.tsx
@@ -6512,6 +6802,7 @@ msgid "Scrolls to the newest message"
 msgstr "Ən yeni mesaja sürüşdürür"
 
 #: src/features/documents/library.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Search"
@@ -6524,6 +6815,10 @@ msgstr "Hər yerdə axtar"
 #: src/features/career/facts.tsx
 msgid "Search facts"
 msgstr "Faktlarda axtar"
+
+#: src/features/job-feed/feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
@@ -6612,6 +6907,11 @@ msgstr "{label} xidmətinə göndərilsin?"
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "Elanı və CV-ni ödəniş tələb edə bilən {0} xidmətinə göndərir"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
@@ -6936,6 +7236,11 @@ msgstr "Ayı \"Mar 2022\" kimi hərflərlə yazın."
 msgid "spoken"
 msgstr "səsli"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Stage"
@@ -7151,6 +7456,10 @@ msgstr "Teqlər, vergüllə ayrılmış"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "Teqlər…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -7781,6 +8090,10 @@ msgstr "Müraciətlərdə izlə"
 msgid "Track your first job"
 msgstr "İlk işinizi izləyin"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Traditional"
 msgstr "Ənənəvi"
@@ -7909,9 +8222,14 @@ msgstr "“{0}” arxivdən çıxarıldı"
 #: src/features/career/facts.tsx
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "Geri al"
+
+#: src/features/job-feed/feed.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
@@ -8141,6 +8459,7 @@ msgstr "Yeni vəzifələr tapmaq və uyğunluğu qiymətləndirmək üçün isti
 #: src/features/auth/SignInScreen.tsx
 #: src/features/builder/shared/model.ts
 #: src/features/settings/AccountScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "İstifadəçi adı"
 

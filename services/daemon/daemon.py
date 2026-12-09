@@ -8,6 +8,7 @@ import os
 import pathlib
 import signal
 import sys
+import subprocess
 import time
 from typing import Any
 
@@ -15,6 +16,8 @@ from hmac_client import WorkerSyncClient
 from mail_sync import sync_gmail_mailbox, sync_imap_mailbox
 
 STATUS_PATH = pathlib.Path(os.environ.get("DAEMON_STATUS_FILE", "/run/applicant-daemon/status.json"))
+JOB_INGEST_INTERVAL_SECONDS = max(600, int(os.environ.get("JOB_INGEST_INTERVAL_SECONDS", "14400")))
+JOB_INGEST_TIMEOUT_SECONDS = 1800
 POLL_INTERVAL_SECONDS = max(60, int(os.environ.get("MAIL_SYNC_INTERVAL_SECONDS", "600")))
 
 
@@ -55,6 +58,53 @@ def run_mail_sync_tick(client: WorkerSyncClient) -> dict[str, int]:
     return {"mailboxes": synced, "events": events_sent}
 
 
+class JobIngestScheduler:
+    """Run discovery separately so ATS requests and optional pandas never block mail sync."""
+    def __init__(self, status_path: pathlib.Path) -> None:
+        self.status_path = status_path
+        self.process: subprocess.Popen | None = None
+        self.started = 0.0
+        self.next_run = 0.0
+        self.last_error: str | None = None
+
+    def tick(self) -> None:
+        now = time.monotonic()
+        if self.process is not None and self.process.poll() is not None:
+            if self.process.returncode:
+                self.last_error = "worker_failed"
+            self.process = None
+        if self.process is not None and now - self.started > JOB_INGEST_TIMEOUT_SECONDS:
+            self.process.kill()
+            self.process.wait()
+            self.process = None
+            self.last_error = "worker_timed_out"
+        if self.process is None and now >= self.next_run:
+            self.process = subprocess.Popen([sys.executable, str(pathlib.Path(__file__).with_name("job_ingest.py"))],
+                env={**os.environ, "JOB_INGEST_STATUS_FILE": str(self.status_path)})
+            self.started = now
+            self.next_run = now + JOB_INGEST_INTERVAL_SECONDS
+            self.last_error = None
+
+    def status(self) -> dict[str, Any]:
+        if self.last_error:
+            return {"state": "degraded", "error": self.last_error}
+        if self.process is not None:
+            return {"state": "running"}
+        try:
+            return json.loads(self.status_path.read_text())
+        except (OSError, ValueError):
+            return {"state": "pending"}
+
+    def close(self) -> None:
+        if self.process is not None and self.process.poll() is None:
+            self.process.terminate()
+            try:
+                self.process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                self.process.wait()
+
+
 def main() -> int:
     running = True
 
@@ -65,6 +115,7 @@ def main() -> int:
     signal.signal(signal.SIGTERM, _handle_stop)
     signal.signal(signal.SIGINT, _handle_stop)
 
+    discovery = JobIngestScheduler(STATUS_PATH.with_name("job-ingest.json"))
     while running:
         worker_url = os.environ.get("APPLICANT_WORKER_URL", "").strip()
         sync_secret = os.environ.get("INTERNAL_SYNC_SECRET", "").strip()
@@ -74,8 +125,11 @@ def main() -> int:
         else:
             try:
                 client = WorkerSyncClient(worker_url, sync_secret)
+                discovery.tick()
                 stats = run_mail_sync_tick(client)
-                write_health_status("ok", stats)
+                job_stats = discovery.status()
+                detail: dict[str, Any] = {**stats, "job_ingest": job_stats, "jobspy_available": job_stats.get("jobspy_available", False)}
+                write_health_status("ok", detail)
             except Exception as exc:
                 print(f"[applicant-daemon] sync tick failed: {type(exc).__name__}", file=sys.stderr, flush=True)
                 write_health_status("degraded", {"error": type(exc).__name__})
@@ -84,6 +138,7 @@ def main() -> int:
         while running and time.monotonic() < deadline:
             time.sleep(min(5.0, max(0.2, deadline - time.monotonic())))
 
+    discovery.close()
     return 0
 
 

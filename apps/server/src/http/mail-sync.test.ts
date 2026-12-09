@@ -22,6 +22,7 @@ vi.mock("@reactive-resume/env/server", () => ({
 vi.mock("@reactive-resume/api/features/mail-sync", () => ({
 	listDueMailboxesForDaemon: mocks.listDueMailboxes,
 	ingestDaemonMailEvents: mocks.ingestEvents,
+	sendInquiryPush: vi.fn().mockResolvedValue(undefined),
 	internalMailEventsBatchSchema: {
 		parse: (v: unknown) => v,
 	},
@@ -35,7 +36,7 @@ vi.mock("@reactive-resume/auth/config", () => ({
 	auth: { api: { getSession: mocks.getSession } },
 }));
 
-vi.mock("../cloudflare/index", () => ({
+vi.mock("../cloudflare/ai", () => ({
 	getCloudflareWorkersAi: () => mocks.workersAi,
 }));
 
@@ -52,6 +53,7 @@ describe("HMAC internal mail-sync & Workers AI tie-breaker HTTP routes", () => {
 		mocks.ingestEvents.mockReset().mockResolvedValue({ processed: 1, alerts: [] });
 		mocks.completeCallback.mockReset().mockResolvedValue({ userId: "u1", connectionId: "conn-1" });
 		mocks.workersAi = undefined;
+		mocks.getSession.mockReset().mockResolvedValue({ user: { id: "u1" } });
 	});
 
 	it("rejects unsigned or tampered daemon requests and permits valid HMAC-signed requests", async () => {
@@ -128,13 +130,24 @@ describe("HMAC internal mail-sync & Workers AI tie-breaker HTTP routes", () => {
 		expect(await batchRes.json()).toEqual({ processed: 1, alerts: [] });
 	});
 
+	it("requires a browser account before completing Gmail OAuth", async () => {
+		mocks.getSession.mockResolvedValueOnce(null);
+		mocks.completeCallback.mockClear();
+		const response = await handleGmailOAuthCallback(
+			new Request("https://example.test/api/mail/gmail/callback?code=code&state=state"),
+		);
+		expect(response.status).toBe(302);
+		expect(response.headers.get("Location")).toContain("/auth/login");
+		expect(mocks.completeCallback).not.toHaveBeenCalled();
+	});
+
 	it("completes Gmail OAuth callback and redirects back to job-search settings", async () => {
 		const res = await handleGmailOAuthCallback(
 			new Request("https://applicant.observalabs.link/api/mail/gmail/callback?code=auth-code&state=signed-state"),
 		);
 		expect(res.status).toBe(302);
 		expect(res.headers.get("Location")).toBe(
-			"https://applicant.observalabs.link/dashboard/settings/job-search?gmail=connected",
+			"https://applicant.observalabs.link/dashboard/settings/preferences?gmail=connected",
 		);
 	});
 });

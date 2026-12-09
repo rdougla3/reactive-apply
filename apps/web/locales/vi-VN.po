@@ -745,6 +745,13 @@ msgstr "{0} (bản sao)"
 msgid "{0} (mine)"
 msgstr "{0} (của tôi)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2105,6 +2112,7 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "3 có bằng chứng · 1 một phần · 1 còn thiếu"
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "30 days"
 msgstr "30 ngày"
 
@@ -2112,11 +2120,16 @@ msgstr "30 ngày"
 msgid "40% faster reviews"
 msgstr "Đánh giá nhanh hơn 40%"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "7 days"
+msgstr ""
+
 #: src/features/homepage/faq.tsx
 msgid "9 short answers to what people ask before they start. Anything else, ask on <0>Discord</0>."
 msgstr "9 câu trả lời ngắn cho những điều mọi người hay hỏi trước khi bắt đầu. Còn gì khác, hãy hỏi trên <0>Discord</0>."
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "90 days"
 msgstr "90 ngày"
 
@@ -2776,6 +2789,10 @@ msgstr "Thêm hồ sơ ứng tuyển"
 msgid "Add as a new stage"
 msgstr "Thêm làm giai đoạn mới"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Add contact"
@@ -2823,6 +2840,7 @@ msgid "Add keyword"
 msgstr "Thêm từ khóa"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Add link"
 msgstr "Thêm liên kết"
@@ -3233,6 +3251,10 @@ msgstr "Cho phép thao tác này"
 msgid "Almost none of your bullets carry a number."
 msgstr "Hầu như không có gạch đầu dòng nào của bạn chứa số liệu."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/career/workspace/fit-local.tsx
 msgid "Already covered"
 msgstr "Đã được đề cập"
@@ -3443,6 +3465,10 @@ msgstr "Phím API"
 msgid "API keys and MCP"
 msgstr "Khóa API và MCP"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
 msgstr "Vẻ bề ngoài"
@@ -3521,6 +3547,10 @@ msgstr "Hồ sơ ứng viên"
 #: src/features/feedback/review-page.tsx
 msgid "Application progress"
 msgstr "Tiến độ ứng tuyển"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
@@ -4379,6 +4409,10 @@ msgstr "Đưa tệp này vào một sơ yếu lý lịch miễn phí và mở Ki
 msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
 msgstr "Duyệt qua các mẫu CV miễn phí, so sánh bố cục một cột và hai cột cũng như tải xuống các tệp PDF mẫu. Tùy chỉnh CV của bạn và xuất sang PDF hoặc Microsoft Word."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/features/homepage/hero.tsx
 msgid "Build a professional resume, download it as PDF or Word, and manage your job search in one place. Free templates, no ads, no paywall."
 msgstr "Xây dựng một CV chuyên nghiệp, tải xuống dưới dạng PDF hoặc Microsoft Word và quản lý tìm kiếm việc làm của bạn ở một nơi. Mẫu miễn phí, không có quảng cáo, không có tường phí."
@@ -4867,6 +4901,10 @@ msgstr "Hãy kiểm tra kết nối của bạn và thử lại."
 msgid "Check your email"
 msgstr "Kiểm tra email của bạn"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/homepage/check.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Kiểm tra khả năng đọc ATS của CV của bạn"
@@ -5311,6 +5349,10 @@ msgstr "Cố vấn"
 msgid "Code"
 msgstr "Mã"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/components/calm/category-strip.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -5564,12 +5606,25 @@ msgstr "Kết nối nhà cung cấp AI trong Cài đặt để tự động làm
 msgid "Connect an application"
 msgstr "Kết nối một ứng dụng"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
 #: src/features/assistant/chat-chrome.tsx
 msgid "Connect another…"
 msgstr "Kết nối cái khác…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Connected"
 msgstr "Đã kết nối"
 
@@ -5606,6 +5661,10 @@ msgstr "Kết nối: {text}"
 #: src/features/settings/ai/providers.tsx
 msgid "Connections"
 msgstr "Kết nối"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5943,6 +6002,10 @@ msgstr "Không thể lưu trữ các tài liệu đã chọn. Hãy thử lại."
 msgid "Couldn't attach the file. Try again."
 msgstr "Không thể đính kèm tệp. Hãy thử lại."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't change push alerts. Check browser permissions and try again."
+msgstr ""
+
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "Couldn't change the design. Try again."
 msgstr "Không thể thay đổi thiết kế. Hãy thử lại."
@@ -5993,6 +6056,10 @@ msgstr "Không thể hoàn tất kết nối này. Hãy khởi động lại k�
 #: src/features/career/workspace/messages.tsx
 msgid "Couldn't confirm the application move. Reload this application before retrying."
 msgstr "Không thể xác nhận việc chuyển hồ sơ ứng tuyển. Hãy tải lại hồ sơ ứng tuyển này trước khi thử lại."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't connect this mailbox. Check the settings and try again."
+msgstr ""
 
 #. Fallback toast when linking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
@@ -6092,10 +6159,18 @@ msgstr "Không thể xóa lịch trình này. Hãy thử lại."
 msgid "Couldn't delete your account. Try again."
 msgstr "Không thể xóa tài khoản của bạn. Hãy thử lại."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't disconnect this mailbox. Try again."
+msgstr ""
+
 #. Fallback toast when unlinking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
 msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "Không thể ngắt kết nối tài khoản {providerName} của bạn. Hãy thử lại."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -6113,6 +6188,10 @@ msgstr "Không thể xuất dữ liệu của bạn. Hãy thử lại."
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Couldn't fill in the fields. Try again, or fill them in yourself."
 msgstr "Không thể điền các trường. Hãy thử lại hoặc tự điền."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't finish connecting Gmail. Verify your Google account and try again."
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't forget that fact. Try again."
@@ -6412,6 +6491,10 @@ msgstr "Không thể đổi tên khóa truy cập. Hãy thử lại."
 msgid "Couldn't rename this conversation. Try again."
 msgstr "Không thể đổi tên cuộc trò chuyện này. Hãy thử lại."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't request mail history. Try again."
+msgstr ""
+
 #: src/features/auth/pages/reset-password.tsx
 msgid "Couldn't reset your password. Try again."
 msgstr "Không thể đặt lại mật khẩu của bạn. Hãy thử lại."
@@ -6433,6 +6516,10 @@ msgstr "Không thể khôi phục các tài liệu đã chọn. Hãy thử lại
 msgid "Couldn't restore them. Try again."
 msgstr "Không thể khôi phục chúng. Hãy thử lại."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't revoke the key. Try again."
 msgstr "Không thể thu hồi khóa. Hãy thử lại."
@@ -6440,6 +6527,14 @@ msgstr "Không thể thu hồi khóa. Hãy thử lại."
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Couldn't revoke this connection. Try again."
 msgstr "Không thể thu hồi kết nối này. Hãy thử lại."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save discovery preferences. Try again."
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/hooks.ts
 #: src/features/career/workspace/apply.tsx
@@ -6525,6 +6620,10 @@ msgstr "Không thể lưu thẻ. Hãy thử lại."
 #: src/features/settings/use-save-timezone.ts
 msgid "Couldn't save the timezone. Try again."
 msgstr "Không thể lưu múi giờ. Hãy thử lại."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -6630,6 +6729,10 @@ msgstr "Không thể đăng xuất. Hãy thử lại."
 #: src/features/auth/pages/error.tsx
 msgid "Couldn't sign you in."
 msgstr "Không thể đăng nhập cho bạn."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't start Gmail connection. Try again."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't start recording. Choose an audio file, or type your answer."
@@ -6758,6 +6861,10 @@ msgstr "Không thể cập nhật dòng thời gian. Hãy thử lại."
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "Couldn't update this letter's versions. Try again."
 msgstr "Không thể cập nhật các phiên bản của thư này. Hãy thử lại."
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Couldn't upload the photo. Choose a readable PNG, JPEG, WebP or GIF photo up to 10 MB, then try again."
@@ -7587,6 +7694,7 @@ msgstr "Hủy các thay đổi chưa lưu?"
 
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/connected-apps.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Disconnect"
 msgstr "Ngắt kết nối"
 
@@ -7606,13 +7714,22 @@ msgstr "Đã ngắt kết nối “{name}”."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Đang ngắt kết nối tài khoản {providerName} của bạn…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
+#: src/features/mail-sync/triage-banner.tsx
 #: src/features/resume/editor/write/write-panel.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Dismiss"
 msgstr "Miễn nhiệm"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/settings/project-links.ts
 msgid "Docs"
@@ -8285,6 +8402,7 @@ msgstr "Email (tùy chọn)"
 #. Label for email input on registration form
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/register.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Email address"
 msgstr "Địa chỉ email"
 
@@ -8340,6 +8458,10 @@ msgstr "Dọn sạch Thùng rác?"
 #: src/features/trash/trash-page.tsx
 msgid "Empty Trash…"
 msgstr "Dọn sạch Thùng rác…"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "End"
@@ -8509,6 +8631,11 @@ msgstr "Doanh nghiệp lớn"
 msgid "Entries"
 msgstr "Mục"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Entry"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/entry-row.tsx
 msgid "Entry {0} of {count}"
@@ -8615,6 +8742,15 @@ msgstr "Đúng bằng mức tối thiểu"
 msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
 msgstr "Trao đổi góp ý về CV, đặt câu hỏi và cùng cộng đồng định hình Reactive Resume."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Executive"
@@ -8632,9 +8768,14 @@ msgstr "Dự kiến"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Kinh nghiệm"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Experience, Education and more"
@@ -9564,6 +9705,18 @@ msgstr "Hãy đặt tiêu đề cho câu chuyện trước khi lưu."
 msgid "Given name"
 msgstr "Tên"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connected"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection cancelled"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
 msgstr "Về nhà"
@@ -9637,6 +9790,10 @@ msgstr "Lưới"
 msgid "Guest and account Career preferences differ. Your guest work is unchanged. Match Career preferences and Knowledge memory settings in both accounts before trying again."
 msgstr "Tùy chọn nghề nghiệp của khách và tài khoản khác nhau. Công việc của khách vẫn nguyên vẹn. Hãy đồng bộ tùy chọn nghề nghiệp và cài đặt bộ nhớ Kiến thức của hai tài khoản trước khi thử lại."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/homepage/remember.tsx
 msgid "Happy to walk you through it on our call."
 msgstr "Rất sẵn lòng trình bày chi tiết trong cuộc gọi của chúng ta."
@@ -9706,6 +9863,7 @@ msgstr "Tiêu đề bằng {0}, {1} pt\n"
 "Nội dung bằng {2}, {3} pt"
 
 #: src/features/resume/editor/write/basics-card.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Headline"
 msgstr "Tiêu đề"
@@ -9887,6 +10045,10 @@ msgstr "Trang chủ"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
 msgstr "Đường kẻ ngang"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Hosting and development are paid for by people like you. Optional tip:"
@@ -10129,6 +10291,10 @@ msgstr "Các vấn đề bị bỏ qua đã quay trở lại"
 msgid "Images cover most of the page."
 msgstr "Hình ảnh chiếm phần lớn trang."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -10166,6 +10332,10 @@ msgstr "Nhập từ CSV"
 #: src/features/settings/ai/next-steps.tsx
 msgid "Import or create a resume"
 msgstr "Nhập hoặc tạo sơ yếu lý lịch"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Import progress"
@@ -10305,6 +10475,10 @@ msgstr "Tiếng Indonesia"
 msgid "Inferred"
 msgstr "Suy ra"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
 msgstr "Xanh mực"
@@ -10328,6 +10502,11 @@ msgstr "Sở thích"
 #: src/features/settings/preferences.tsx
 msgid "Interface language"
 msgstr "Ngôn ngữ giao diện"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Internship"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10370,6 +10549,10 @@ msgstr "Đã phỏng vấn xong"
 #: src/features/homepage/prepare.tsx
 msgid "Interview in {duration}"
 msgstr "Phỏng vấn sau {duration}"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview is in another timezone"
@@ -10613,6 +10796,14 @@ msgstr "Không gian làm việc của hồ sơ ứng tuyển"
 #: src/features/career/workspace/preparation.tsx
 msgid "Job description"
 msgstr "Mô tả công việc"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
@@ -11075,6 +11266,11 @@ msgstr "Tin nhắn cuối {0}"
 msgid "Last run failed · open to check it"
 msgstr "Lần chạy gần nhất thất bại · mở để kiểm tra"
 
+#. placeholder {0}: when(connection.lastSyncedAt)
+#: src/features/settings/applicant-integrations.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #. placeholder {0}: i18n.date(new Date(record.reviewedAt), { day: "numeric", month: "short" })
 #. placeholder {1}: i18n.date(new Date(record.reviewedAt), { timeStyle: "short" })
 #: src/features/settings/profile.tsx
@@ -11111,6 +11307,11 @@ msgstr "Trình bày văn bản theo chiều ngang. Các đoạn bị xoay thư�
 #: src/libs/resume/section.tsx
 msgid "Layout"
 msgstr "Bố cục"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Lead across functions"
@@ -11453,7 +11654,12 @@ msgstr "Liên kết đã hết hạn"
 msgid "Link expires"
 msgstr "Liên kết hết hạn"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link Hub saved"
+msgstr ""
+
 #: src/components/input/url-input.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Link label"
 msgstr "Nhãn liên kết"
 
@@ -11492,6 +11698,10 @@ msgstr "Liên kết đã tắt. Địa chỉ được giữ"
 #: src/features/resume/editor/check/issues.ts
 msgid "Link updated"
 msgstr "Đã cập nhật liên kết"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link URL"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Linked · not sent yet"
@@ -11634,6 +11844,10 @@ msgstr "Đang tải tài liệu…"
 msgid "Loading interviews…"
 msgstr "Đang tải các buổi phỏng vấn…"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading jobs…"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "Đang tải Kiến thức trước khi gửi…"
@@ -11692,6 +11906,7 @@ msgstr "Đang tải không gian làm việc…"
 #: src/features/resume/editor/check/job-match.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
 msgstr "Đang tải…"
@@ -11827,6 +12042,14 @@ msgstr "Tạp chí"
 msgctxt "Template style tag"
 msgid "Magenta accent"
 msgstr "Nhấn màu đỏ tía"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Mail to review"
+msgstr ""
 
 #. Layout editor column label for the primary content area
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/index.tsx
@@ -12047,6 +12270,10 @@ msgstr "Chủ đề hệ thống trận đấu"
 msgid "Match this posting"
 msgstr "Phù hợp với tin tuyển dụng này"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
 #. placeholder {0}: resume.data.name
 #. placeholder {1}: sent ? t` (sent ${sent})` : ""
 #: src/features/career/workspace/fit-local.tsx
@@ -12065,6 +12292,11 @@ msgstr "Phần khớp là những từ chung giữa tùy chọn của bạn và 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Phù hợp với sơ yếu lý lịch ({summary})."
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matches: {0}"
+msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
@@ -12160,6 +12392,11 @@ msgstr "Các tin nhắn phía trên không còn được gửi đến AI nữa, 
 #: src/features/career/workspace/practise.tsx
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "Micrô bị chặn. Hãy cho phép trong cài đặt trình duyệt hoặc nhập câu trả lời."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "min"
@@ -13095,6 +13332,10 @@ msgstr "Không còn được hỗ trợ bởi: {0}"
 msgid "No matching applications"
 msgstr "Không có hồ sơ ứng tuyển phù hợp"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "Không có câu trả lời đã lưu nào khớp. Hãy xóa tìm kiếm để xem tất cả câu trả lời."
@@ -13402,6 +13643,7 @@ msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Chưa đủ để so sánh: cần 3 mỗi loại."
 
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "Không phù hợp với tôi"
 
@@ -14107,6 +14349,7 @@ msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "Mở một lần thử để so sánh với lần này và xem điều gì đã cải thiện."
 
 #: src/features/career/offers.tsx
+#: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
 msgstr "Mở hồ sơ ứng tuyển"
 
@@ -14712,6 +14955,10 @@ msgstr "Việc dán sẽ tự động điền các trường."
 msgid "Pause the list of languages"
 msgstr "Tạm dừng danh sách ngôn ngữ"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Paused"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Paused · {line}"
@@ -14735,6 +14982,10 @@ msgstr "Tắt tải xuống PDF"
 #: src/features/resume/share/share-panel.tsx
 msgid "PDF download on"
 msgstr "Bật tải xuống PDF"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "PDF header links"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 msgid "PDF import"
@@ -14953,6 +15204,10 @@ msgctxt "Template style tag"
 msgid "Polished"
 msgstr "Trau chuốt"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Port"
+msgstr ""
+
 #. Preset button for setting picture aspect ratio to portrait orientation
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Portrait"
@@ -15145,6 +15400,10 @@ msgstr "Đang luyện tập câu chuyện “{0}”. Câu hỏi là mô phỏng,
 msgid "Practicing your story “{0}”. The question is simulated."
 msgstr "Đang luyện tập câu chuyện “{0}”. Câu hỏi là mô phỏng."
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "Ưu tiên bố cục một cột, hoặc chỉ dùng cột bên để chứa các danh sách ngắn, độc lập."
@@ -15258,6 +15517,10 @@ msgstr "Xem trước {0}"
 #: src/features/templates/gallery.tsx
 msgid "Preview {name} sample PDF"
 msgstr "Xem trước bản PDF mẫu của {name}"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/resume/share/web-page-preview.tsx
 msgid "Preview size"
@@ -15543,6 +15806,10 @@ msgstr "Lấy từ sơ yếu lý lịch của tôi"
 msgid "Purple"
 msgstr "Tím"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Push alerts are unavailable in this browser."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Đặt một địa chỉ email đơn giản gần đầu trang một. Đây là thông tin mà hầu hết hệ thống dùng để lưu hồ sơ của bạn."
@@ -15752,6 +16019,7 @@ msgstr "Chỉ đọc thì không thể thay đổi hay xóa bất cứ thứ gì
 
 #: src/features/ai/usage.tsx
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "Đọc tin tuyển dụng"
 
@@ -15958,6 +16226,10 @@ msgstr "Người nhận, ngày và lời chào đã được điền. Phần n�
 msgid "Recommended"
 msgstr "Đề xuất"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Record again"
 msgstr "Ghi âm lại"
@@ -16007,6 +16279,14 @@ msgstr "Đã khôi phục một bản nháp chưa lưu. Hãy xem lại trước 
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Recruiter"
 msgstr "Nhà tuyển dụng"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Recruiter inquiries on this browser."
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "Recruiter reply"
@@ -16239,6 +16519,7 @@ msgid "remote only"
 msgstr "chỉ từ xa"
 
 #: src/features/career/offers.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote only"
 msgstr "Chỉ từ xa"
 
@@ -16308,6 +16589,10 @@ msgstr "Xóa trường"
 #: src/features/applications/components/file-attachment-field.tsx
 msgid "Remove file"
 msgstr "Xóa tệp"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Remove link"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/settings/profile.tsx
@@ -17114,6 +17399,10 @@ msgstr "Vai trò, công ty hoặc vị trí"
 msgid "Roles"
 msgstr "Vị trí"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Roles, places and companies. Starts from your preferences; this schedule keeps its own copy."
 msgstr "Vị trí, địa điểm và công ty. Bắt đầu từ tùy chọn của bạn; lịch trình này giữ bản sao riêng."
@@ -17332,6 +17621,10 @@ msgstr "Lưu các điều khoản đã sửa thành phiên bản mới. Phiên b
 msgid "Save correction"
 msgstr "Lưu chỉnh sửa"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 msgid "Save for other applications"
@@ -17362,6 +17655,10 @@ msgstr "Lưu công việc, tạo và mở"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Save link"
 msgstr "Lưu liên kết"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save message without AI"
@@ -17571,6 +17868,10 @@ msgstr "Bản sao đã lưu"
 msgid "Saved description"
 msgstr "Mô tả đã lưu"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
+
 #: src/features/assistant/remember-message.tsx
 msgid "Saved from your message as you wrote it. Nothing is sent to the AI."
 msgstr "Được lưu từ tin nhắn đúng như bạn đã viết. Không gửi gì đến AI."
@@ -17743,6 +18044,7 @@ msgid "Screening call debriefed {0}"
 msgstr "Đã tổng kết cuộc gọi sàng lọc {0}"
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Search"
 msgstr "Tìm kiếm"
 
@@ -17810,6 +18112,10 @@ msgstr "Tìm phông chữ…"
 #: src/components/input/icon-picker-grid.tsx
 msgid "Search for an icon"
 msgstr "Tìm kiếm biểu tượng"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/command-palette/index.tsx
 msgid "Search or jump to"
@@ -18146,6 +18452,11 @@ msgstr "Gửi tin tuyển dụng, sơ yếu lý lịch đã liên kết và Ki�
 #: src/features/homepage/remember.tsx
 msgid "Sends this story and the facts switched on to your AI connection. Without one, nothing is sent."
 msgstr "Gửi câu chuyện này và các dữ kiện đang bật tới kết nối AI của bạn. Nếu không có kết nối, không có gì được gửi."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -19073,6 +19384,11 @@ msgstr "Xếp dọc"
 msgid "Stacked headers"
 msgstr "Tiêu đề xếp chồng"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19579,6 +19895,10 @@ msgstr "Chuyển sang một cột"
 msgid "Switched to one column"
 msgstr "Đã chuyển sang một cột"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Sync needs attention. Check mailbox credentials or reconnect."
+msgstr ""
+
 #: src/features/resume/builder/draft.ts
 msgid "Synced changes made elsewhere."
 msgstr "Các thay đổi được thực hiện ở nơi khác đã được đồng bộ hóa."
@@ -19645,6 +19965,10 @@ msgstr "Thẻ…"
 #: src/features/homepage/tailor.tsx
 msgid "Tailor"
 msgstr "Thích ứng với mô tả công việc"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/resume/editor/check/job-match.tsx
@@ -21343,6 +21667,10 @@ msgstr "Theo dõi {0}"
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Theo dõi công việc bạn đang ứng tuyển và liên kết sơ yếu lý lịch đã gửi."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "Tracked using Reactive Resume"
 msgstr "Theo dõi bằng Reactive Resume"
@@ -21752,6 +22080,7 @@ msgstr "Tinh tế"
 #: src/features/career/workspace/prepare-review.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/resume/builder/undo-toast.ts
 #: src/features/resume/editor/proposals/proposals.ts
 #: src/features/resume/editor/write/picture-settings.tsx
@@ -21792,6 +22121,10 @@ msgstr "Không rõ"
 #: src/features/settings/account/sessions.tsx
 msgid "Unknown device"
 msgstr "Thiết bị không xác định"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Unlink"
@@ -22213,6 +22546,7 @@ msgstr "Nghiên cứu người dùng"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/settings/account/profile.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Username"
 msgstr "Tên người dùng"
 

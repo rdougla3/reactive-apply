@@ -745,6 +745,13 @@ msgstr "{0} (प्रत)"
 msgid "{0} (mine)"
 msgstr "{0} (माझे)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2105,6 +2112,7 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "३ समर्थित · १ अंशतः · १ गहाळ"
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "30 days"
 msgstr "३० दिवस"
 
@@ -2112,11 +2120,16 @@ msgstr "३० दिवस"
 msgid "40% faster reviews"
 msgstr "४०% जलद पुनरावलोकने"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "7 days"
+msgstr ""
+
 #: src/features/homepage/faq.tsx
 msgid "9 short answers to what people ask before they start. Anything else, ask on <0>Discord</0>."
 msgstr "सुरुवात करण्यापूर्वी लोक विचारतात त्या प्रश्नांची ९ छोटी उत्तरे. आणखी काही असल्यास <0>Discord</0> वर विचारा."
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "90 days"
 msgstr "९० दिवस"
 
@@ -2776,6 +2789,10 @@ msgstr "अर्ज जोडा"
 msgid "Add as a new stage"
 msgstr "नवीन स्टेज म्हणून जोडा"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Add contact"
@@ -2823,6 +2840,7 @@ msgid "Add keyword"
 msgstr "कीवर्ड जोडा"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Add link"
 msgstr "दुवा जोडा"
@@ -3233,6 +3251,10 @@ msgstr "या क्रियेला परवानगी द्या"
 msgid "Almost none of your bullets carry a number."
 msgstr "तुमच्या जवळपास कोणत्याही बुलेटमध्ये आकडा नाही."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/career/workspace/fit-local.tsx
 msgid "Already covered"
 msgstr "आधीच समाविष्ट"
@@ -3443,6 +3465,10 @@ msgstr "API की"
 msgid "API keys and MCP"
 msgstr "API की आणि MCP"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
 msgstr "देखावा"
@@ -3521,6 +3547,10 @@ msgstr "अर्ज प्रोफाईल"
 #: src/features/feedback/review-page.tsx
 msgid "Application progress"
 msgstr "अर्जाची प्रगती"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
@@ -4379,6 +4409,10 @@ msgstr "ही फाइल मोफत रेझ्युमेमध्ये
 msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
 msgstr "विनामूल्य CV टेम्पलेट ब्राउझ करा, एक-स्तंभ आणि दोन-स्तंभ लेआउट्सची तुलना करा आणि नमुना PDF फाइल डाउनलोड करा. तुमचा CV सानुकूलित करा आणि PDF किंवा Microsoft Word वर निर्यात करा."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/features/homepage/hero.tsx
 msgid "Build a professional resume, download it as PDF or Word, and manage your job search in one place. Free templates, no ads, no paywall."
 msgstr "व्यावसायिक CV तयार करा, PDF किंवा Microsoft Word म्हणून डाउनलोड करा आणि तुमचा नोकरी शोध एकाच ठिकाणी व्यवस्थापित करा. विनामूल्य टेम्पलेट, जाहिराती नाहीत, पेवॉल नाही."
@@ -4867,6 +4901,10 @@ msgstr "तुमचे कनेक्शन तपासा आणि पु�
 msgid "Check your email"
 msgstr "तुमचा ईमेल तपासा"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/homepage/check.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "तुमच्या सीव्हीची ATS वाचनीयता तपासा"
@@ -5311,6 +5349,10 @@ msgstr "कोच"
 msgid "Code"
 msgstr "कोड"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/components/calm/category-strip.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -5564,12 +5606,25 @@ msgstr "ते आपोआप रिफ्रेश करण्यासाठ
 msgid "Connect an application"
 msgstr "अनुप्रयोग कनेक्ट करा"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
 #: src/features/assistant/chat-chrome.tsx
 msgid "Connect another…"
 msgstr "दुसरे कनेक्ट करा..."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Connected"
 msgstr "जोडलेले"
 
@@ -5606,6 +5661,10 @@ msgstr "कनेक्शन: {text}"
 #: src/features/settings/ai/providers.tsx
 msgid "Connections"
 msgstr "कनेक्शन"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5943,6 +6002,10 @@ msgstr "निवडलेली कागदपत्रे संग्रह�
 msgid "Couldn't attach the file. Try again."
 msgstr "फाइल संलग्न करता आली नाही. पुन्हा प्रयत्न करा."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't change push alerts. Check browser permissions and try again."
+msgstr ""
+
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "Couldn't change the design. Try again."
 msgstr "डिझाइन बदलू शकलो नाही. पुन्हा प्रयत्न करा."
@@ -5993,6 +6056,10 @@ msgstr "हे कनेक्शन पूर्ण करता आले न�
 #: src/features/career/workspace/messages.tsx
 msgid "Couldn't confirm the application move. Reload this application before retrying."
 msgstr "अर्ज हलवण्याची खात्री करता आली नाही. पुन्हा प्रयत्न करण्यापूर्वी हा अर्ज पुन्हा लोड करा."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't connect this mailbox. Check the settings and try again."
+msgstr ""
 
 #. Fallback toast when linking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
@@ -6092,10 +6159,18 @@ msgstr "हे वेळापत्रक हटवता आले नाह�
 msgid "Couldn't delete your account. Try again."
 msgstr "तुमचे खाते हटवता आले नाही. पुन्हा प्रयत्न करा."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't disconnect this mailbox. Try again."
+msgstr ""
+
 #. Fallback toast when unlinking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
 msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "तुमचे {providerName} खाते डिस्कनेक्ट करता आले नाही. पुन्हा प्रयत्न करा."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -6113,6 +6188,10 @@ msgstr "तुमचा डेटा निर्यात करता आल�
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Couldn't fill in the fields. Try again, or fill them in yourself."
 msgstr "फील्ड भरता आली नाहीत. पुन्हा प्रयत्न करा, किंवा ती स्वतः भरा."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't finish connecting Gmail. Verify your Google account and try again."
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't forget that fact. Try again."
@@ -6412,6 +6491,10 @@ msgstr "पासकीचे नाव बदलता आले नाही. 
 msgid "Couldn't rename this conversation. Try again."
 msgstr "या संभाषणाचे नाव बदलता आले नाही. पुन्हा प्रयत्न करा."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't request mail history. Try again."
+msgstr ""
+
 #: src/features/auth/pages/reset-password.tsx
 msgid "Couldn't reset your password. Try again."
 msgstr "तुमचा पासवर्ड रीसेट करता आला नाही. पुन्हा प्रयत्न करा."
@@ -6433,6 +6516,10 @@ msgstr "निवडलेले कागदपत्रे पुनर्स�
 msgid "Couldn't restore them. Try again."
 msgstr "ते पुनर्स्थित करता आले नाही. पुन्हा प्रयत्न करा."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't revoke the key. Try again."
 msgstr "की मागे घेता आली नाही. पुन्हा प्रयत्न करा."
@@ -6440,6 +6527,14 @@ msgstr "की मागे घेता आली नाही. पुन्ह
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Couldn't revoke this connection. Try again."
 msgstr "हे कनेक्शन मागे घेता आले नाही. पुन्हा प्रयत्न करा."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save discovery preferences. Try again."
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/hooks.ts
 #: src/features/career/workspace/apply.tsx
@@ -6525,6 +6620,10 @@ msgstr "टॅग जतन करता आले नाहीत. पुन्
 #: src/features/settings/use-save-timezone.ts
 msgid "Couldn't save the timezone. Try again."
 msgstr "टाइम झोन जतन करता आला नाही. पुन्हा प्रयत्न करा."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -6630,6 +6729,10 @@ msgstr "साइन आउट करता आले नाही. पुन्
 #: src/features/auth/pages/error.tsx
 msgid "Couldn't sign you in."
 msgstr "तुम्हाला साइन इन करता आले नाही."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't start Gmail connection. Try again."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't start recording. Choose an audio file, or type your answer."
@@ -6758,6 +6861,10 @@ msgstr "टाइमलाइन अपडेट करू शकलो ना�
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "Couldn't update this letter's versions. Try again."
 msgstr "या पत्राच्या आवृत्त्या अपडेट करता आल्या नाहीत. पुन्हा प्रयत्न करा."
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Couldn't upload the photo. Choose a readable PNG, JPEG, WebP or GIF photo up to 10 MB, then try again."
@@ -7587,6 +7694,7 @@ msgstr "जतन न केलेले बदल टाकून द्या�
 
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/connected-apps.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Disconnect"
 msgstr "डिस्कनेक्ट"
 
@@ -7606,13 +7714,22 @@ msgstr "“{name}” डिस्कनेक्ट केले."
 msgid "Disconnecting your {providerName} account…"
 msgstr "तुमचे {providerName} खाते डिस्कनेक्ट करत आहे…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
+#: src/features/mail-sync/triage-banner.tsx
 #: src/features/resume/editor/write/write-panel.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Dismiss"
 msgstr "बंद करा"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/settings/project-links.ts
 msgid "Docs"
@@ -8285,6 +8402,7 @@ msgstr "ईमेल (ऐच्छिक)"
 #. Label for email input on registration form
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/register.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Email address"
 msgstr "ईमेल पत्ता"
 
@@ -8340,6 +8458,10 @@ msgstr "कचरा रिकामा करायचा?"
 #: src/features/trash/trash-page.tsx
 msgid "Empty Trash…"
 msgstr "कचरा रिकामा करा…"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "End"
@@ -8509,6 +8631,11 @@ msgstr "मोठे उद्योग"
 msgid "Entries"
 msgstr "नोंदी"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Entry"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/entry-row.tsx
 msgid "Entry {0} of {count}"
@@ -8615,6 +8742,15 @@ msgstr "नेमके किमान"
 msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
 msgstr "रेझ्युमेवर अभिप्राय देवाणघेवाण करा, प्रश्न विचारा आणि समुदायासोबत Reactive Resume घडवण्यात मदत करा."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Executive"
@@ -8632,9 +8768,14 @@ msgstr "अपेक्षित"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "अनुभव"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Experience, Education and more"
@@ -9564,6 +9705,18 @@ msgstr "जतन करण्यापूर्वी कथेला शीर
 msgid "Given name"
 msgstr "पहिले नाव"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connected"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection cancelled"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
 msgstr "घरी जा"
@@ -9637,6 +9790,10 @@ msgstr "ग्रिड"
 msgid "Guest and account Career preferences differ. Your guest work is unchanged. Match Career preferences and Knowledge memory settings in both accounts before trying again."
 msgstr "पाहुणा व खात्याची करिअर प्राधान्ये भिन्न आहेत. पाहुण्याचे काम सुरक्षित आहे. पुन्हा प्रयत्नाआधी दोन्ही खात्यांची करिअर प्राधान्ये आणि ज्ञान स्मृती सेटिंग्ज जुळवा."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/homepage/remember.tsx
 msgid "Happy to walk you through it on our call."
 msgstr "आपल्या कॉलवर याबद्दल सविस्तर सांगायला आनंद होईल."
@@ -9706,6 +9863,7 @@ msgstr "शीर्षके {0} मध्ये, {1} pt\n"
 "मुख्य मजकूर {2} मध्ये, {3} pt"
 
 #: src/features/resume/editor/write/basics-card.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Headline"
 msgstr "मथळा"
@@ -9887,6 +10045,10 @@ msgstr "मुख्यपृष्ठ"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
 msgstr "आडवी रेषा"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Hosting and development are paid for by people like you. Optional tip:"
@@ -10129,6 +10291,10 @@ msgstr "दुर्लक्षित मुद्दे परत आले �
 msgid "Images cover most of the page."
 msgstr "प्रतिमा पानाचा बहुतांश भाग व्यापतात."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -10166,6 +10332,10 @@ msgstr "CSV वरून आयात करा"
 #: src/features/settings/ai/next-steps.tsx
 msgid "Import or create a resume"
 msgstr "रेझ्युमे आयात करा किंवा तयार करा"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Import progress"
@@ -10305,6 +10475,10 @@ msgstr "इंडोनेशियन"
 msgid "Inferred"
 msgstr "अनुमानित"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
 msgstr "शाई निळा"
@@ -10328,6 +10502,11 @@ msgstr "आवडी"
 #: src/features/settings/preferences.tsx
 msgid "Interface language"
 msgstr "इंटरफेस भाषा"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Internship"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10370,6 +10549,10 @@ msgstr "मुलाखत झाली"
 #: src/features/homepage/prepare.tsx
 msgid "Interview in {duration}"
 msgstr "{duration} मध्ये मुलाखत"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview is in another timezone"
@@ -10613,6 +10796,14 @@ msgstr "नोकरीच्या अर्जाचे कार्यक्�
 #: src/features/career/workspace/preparation.tsx
 msgid "Job description"
 msgstr "नोकरीचे वर्णन"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
@@ -11075,6 +11266,11 @@ msgstr "शेवटचा संदेश {0}"
 msgid "Last run failed · open to check it"
 msgstr "शेवटची रन अयशस्वी · तपासण्यासाठी उघडा"
 
+#. placeholder {0}: when(connection.lastSyncedAt)
+#: src/features/settings/applicant-integrations.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #. placeholder {0}: i18n.date(new Date(record.reviewedAt), { day: "numeric", month: "short" })
 #. placeholder {1}: i18n.date(new Date(record.reviewedAt), { timeStyle: "short" })
 #: src/features/settings/profile.tsx
@@ -11111,6 +11307,11 @@ msgstr "मजकूर आडवा मांडा. फिरवलेले �
 #: src/libs/resume/section.tsx
 msgid "Layout"
 msgstr "मांडणी"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Lead across functions"
@@ -11453,7 +11654,12 @@ msgstr "दुव्याची मुदत संपली"
 msgid "Link expires"
 msgstr "दुव्याची मुदत संपते"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link Hub saved"
+msgstr ""
+
 #: src/components/input/url-input.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Link label"
 msgstr "दुव्याचे लेबल"
 
@@ -11492,6 +11698,10 @@ msgstr "लिंक बंद केली. पत्ता ठेवला आ
 #: src/features/resume/editor/check/issues.ts
 msgid "Link updated"
 msgstr "लिंक अपडेट केली"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link URL"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Linked · not sent yet"
@@ -11634,6 +11844,10 @@ msgstr "कागदपत्रे लोड होत आहेत…"
 msgid "Loading interviews…"
 msgstr "मुलाखती लोड करत आहे…"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading jobs…"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "पाठवण्यापूर्वी ज्ञानसंग्रह लोड करत आहे…"
@@ -11692,6 +11906,7 @@ msgstr "वर्कस्पेस लोड करत आहे…"
 #: src/features/resume/editor/check/job-match.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
 msgstr "लोड करत आहे…"
@@ -11827,6 +12042,14 @@ msgstr "मासिक"
 msgctxt "Template style tag"
 msgid "Magenta accent"
 msgstr "मॅजेंटा अॅक्सेंट"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Mail to review"
+msgstr ""
 
 #. Layout editor column label for the primary content area
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/index.tsx
@@ -12047,6 +12270,10 @@ msgstr "सिस्टम थीम जुळवा"
 msgid "Match this posting"
 msgstr "या जॉब पोस्टिंगशी जुळवा"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
 #. placeholder {0}: resume.data.name
 #. placeholder {1}: sent ? t` (sent ${sent})` : ""
 #: src/features/career/workspace/fit-local.tsx
@@ -12065,6 +12292,11 @@ msgstr "जुळण्या म्हणजे तुमची प्राध
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "रेझ्युमे ({summary}) शी जुळते."
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matches: {0}"
+msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
@@ -12160,6 +12392,11 @@ msgstr "वरील संदेश आता AI कडे पाठवले �
 #: src/features/career/workspace/practise.tsx
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "मायक्रोफोन अवरोधित आहे. तुमच्या ब्राउझर सेटिंग्जमध्ये परवानगी द्या, किंवा तुमचे उत्तर टाइप करा."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "min"
@@ -13095,6 +13332,10 @@ msgstr "यांचा पाठिंबा आता नाही: {0}"
 msgid "No matching applications"
 msgstr "जुळणारे अर्ज नाहीत"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "जुळणारी जतन केलेली उत्तरे नाहीत. सर्व उत्तरे पाहण्यासाठी शोध पुसा."
@@ -13402,6 +13643,7 @@ msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "तुलना करण्यासाठी अद्याप पुरेसे नाही: प्रत्येकी 3 आवश्यक आहेत."
 
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "माझ्यासाठी नाही"
 
@@ -14107,6 +14349,7 @@ msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "याच्याशी तुलना करण्यासाठी आणि काय सुधारले ते पाहण्यासाठी एखादा प्रयत्न उघडा."
 
 #: src/features/career/offers.tsx
+#: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
 msgstr "अर्ज उघडा"
 
@@ -14712,6 +14955,10 @@ msgstr "पेस्ट केल्यावर फील्ड आपोआप
 msgid "Pause the list of languages"
 msgstr "भाषांची यादी थांबवा"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Paused"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Paused · {line}"
@@ -14735,6 +14982,10 @@ msgstr "PDF डाउनलोड बंद"
 #: src/features/resume/share/share-panel.tsx
 msgid "PDF download on"
 msgstr "PDF डाउनलोड चालू"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "PDF header links"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 msgid "PDF import"
@@ -14953,6 +15204,10 @@ msgctxt "Template style tag"
 msgid "Polished"
 msgstr "परिष्कृत"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Port"
+msgstr ""
+
 #. Preset button for setting picture aspect ratio to portrait orientation
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Portrait"
@@ -15145,6 +15400,10 @@ msgstr "तुमच्या “{0}” कथेचा सराव. प्र�
 msgid "Practicing your story “{0}”. The question is simulated."
 msgstr "तुमच्या “{0}” कथेचा सराव. प्रश्न अनुकरण केलेला आहे."
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "एकच स्तंभ पसंत करा, किंवा साइड स्तंभ लहान, स्वयंपूर्ण याद्यांपुरता ठेवा."
@@ -15258,6 +15517,10 @@ msgstr "{0} चे पूर्वावलोकन"
 #: src/features/templates/gallery.tsx
 msgid "Preview {name} sample PDF"
 msgstr "{name} नमुना PDF चे पूर्वावलोकन करा"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/resume/share/web-page-preview.tsx
 msgid "Preview size"
@@ -15543,6 +15806,10 @@ msgstr "माझ्या रेझ्युमेमधून घ्या"
 msgid "Purple"
 msgstr "जांभळा"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Push alerts are unavailable in this browser."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "पहिल्या पानाच्या वरच्या भागाजवळ साधा ईमेल पत्ता ठेवा. बहुतांश प्रणाली याखालीच तुम्हाला फाइल करतात."
@@ -15752,6 +16019,7 @@ msgstr "फक्त-वाचन प्रवेशात काहीही �
 
 #: src/features/ai/usage.tsx
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "जॉब पोस्टिंग वाचा"
 
@@ -15958,6 +16226,10 @@ msgstr "प्राप्तकर्ता, तारीख आणि अभ�
 msgid "Recommended"
 msgstr "शिफारस केलेली"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Record again"
 msgstr "पुन्हा रेकॉर्ड करा"
@@ -16007,6 +16279,14 @@ msgstr "जतन न केलेला मसुदा परत मिळा�
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Recruiter"
 msgstr "भर्ती करणारा"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Recruiter inquiries on this browser."
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "Recruiter reply"
@@ -16239,6 +16519,7 @@ msgid "remote only"
 msgstr "फक्त रिमोट"
 
 #: src/features/career/offers.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote only"
 msgstr "फक्त रिमोट"
 
@@ -16308,6 +16589,10 @@ msgstr "फील्ड काढा"
 #: src/features/applications/components/file-attachment-field.tsx
 msgid "Remove file"
 msgstr "फाइल काढा"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Remove link"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/settings/profile.tsx
@@ -17114,6 +17399,10 @@ msgstr "भूमिका, कंपनी किंवा स्थान"
 msgid "Roles"
 msgstr "भूमिका"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Roles, places and companies. Starts from your preferences; this schedule keeps its own copy."
 msgstr "पदे, ठिकाणे आणि कंपन्या. तुमच्या प्राधान्यांपासून सुरू होते; हे वेळापत्रक स्वतःची प्रत ठेवते."
@@ -17332,6 +17621,10 @@ msgstr "सुधारित अटी नवीन आवृत्ती म�
 msgid "Save correction"
 msgstr "दुरुस्ती जतन करा"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 msgid "Save for other applications"
@@ -17362,6 +17655,10 @@ msgstr "नोकरी जतन करा, तयार करून उघड
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Save link"
 msgstr "दुवा जतन करा"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save message without AI"
@@ -17571,6 +17868,10 @@ msgstr "जतन केलेली प्रत"
 msgid "Saved description"
 msgstr "जतन केलेले वर्णन"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
+
 #: src/features/assistant/remember-message.tsx
 msgid "Saved from your message as you wrote it. Nothing is sent to the AI."
 msgstr "तुमच्या संदेशातून तुम्ही लिहिल्याप्रमाणे जतन केले. AI कडे काहीही पाठवले जात नाही."
@@ -17743,6 +18044,7 @@ msgid "Screening call debriefed {0}"
 msgstr "स्क्रीनिंग कॉलचा आढावा {0} रोजी घेतला"
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Search"
 msgstr "शोध"
 
@@ -17810,6 +18112,10 @@ msgstr "फॉन्ट शोधा…"
 #: src/components/input/icon-picker-grid.tsx
 msgid "Search for an icon"
 msgstr "आयकन शोधा"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/command-palette/index.tsx
 msgid "Search or jump to"
@@ -18146,6 +18452,11 @@ msgstr "जॉब पोस्टिंग, तुमचा लिंक के�
 #: src/features/homepage/remember.tsx
 msgid "Sends this story and the facts switched on to your AI connection. Without one, nothing is sent."
 msgstr "ही कथा आणि चालू असलेली तथ्ये तुमच्या AI कनेक्शनला पाठवते. कनेक्शन नसल्यास, काहीही पाठवले जात नाही."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -19073,6 +19384,11 @@ msgstr "एकाखाली एक"
 msgid "Stacked headers"
 msgstr "स्तरित शीर्षके"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19579,6 +19895,10 @@ msgstr "एका स्तंभावर स्विच करा"
 msgid "Switched to one column"
 msgstr "एका स्तंभावर स्विच केले"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Sync needs attention. Check mailbox credentials or reconnect."
+msgstr ""
+
 #: src/features/resume/builder/draft.ts
 msgid "Synced changes made elsewhere."
 msgstr "इतरत्र केलेले बदल सिंक केले."
@@ -19645,6 +19965,10 @@ msgstr "टॅग्ज…"
 #: src/features/homepage/tailor.tsx
 msgid "Tailor"
 msgstr "नोकरीच्या वर्णनाशी जुळवून घ्या"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/resume/editor/check/job-match.tsx
@@ -21343,6 +21667,10 @@ msgstr "{0} चा मागोवा घ्या"
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "तुम्ही अर्ज करत असलेल्या नोकरीचा मागोवा घ्या आणि तुम्ही पाठवलेल्या रेझ्युमेशी लिंक करा."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "Tracked using Reactive Resume"
 msgstr "Reactive Resume वापरून मागोवा घेतला"
@@ -21752,6 +22080,7 @@ msgstr "संयत"
 #: src/features/career/workspace/prepare-review.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/resume/builder/undo-toast.ts
 #: src/features/resume/editor/proposals/proposals.ts
 #: src/features/resume/editor/write/picture-settings.tsx
@@ -21792,6 +22121,10 @@ msgstr "अज्ञात"
 #: src/features/settings/account/sessions.tsx
 msgid "Unknown device"
 msgstr "अज्ञात डिव्हाइस"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Unlink"
@@ -22213,6 +22546,7 @@ msgstr "वापरकर्ता संशोधन"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/settings/account/profile.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Username"
 msgstr "वापरकर्तानाव"
 

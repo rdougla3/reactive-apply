@@ -10,6 +10,7 @@ import { customDomainRouter } from "../features/custom-domain/router";
 import { documentsRouter } from "../features/documents/router";
 import { feedbackRouter } from "../features/feedback/router";
 import { flagsRouter } from "../features/flags/router";
+import { jobFeedRouter } from "../features/job-feed/router";
 import { linkHubRouter } from "../features/link-hub/router";
 import { mailSyncRouter } from "../features/mail-sync/router";
 import { resumeRouter } from "../features/resume/router";
@@ -32,6 +33,7 @@ export default {
 	flags: flagsRouter,
 	linkHub: linkHubRouter,
 	mailSync: mailSyncRouter,
+	jobFeed: jobFeedRouter,
 	resume: resumeRouter,
 	statistics: statisticsRouter,
 	storage: storageRouter,

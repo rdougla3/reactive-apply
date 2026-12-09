@@ -745,6 +745,13 @@ msgstr "{0} (사본)"
 msgid "{0} (mine)"
 msgstr "{0} (내 것)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2105,6 +2112,7 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "3개 뒷받침됨 · 1개 일부 · 1개 없음"
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "30 days"
 msgstr "30일"
 
@@ -2112,11 +2120,16 @@ msgstr "30일"
 msgid "40% faster reviews"
 msgstr "40% 더 빠른 검토 속도"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "7 days"
+msgstr ""
+
 #: src/features/homepage/faq.tsx
 msgid "9 short answers to what people ask before they start. Anything else, ask on <0>Discord</0>."
 msgstr "시작하기 전에 많이 묻는 질문에 대한 9가지 짧은 답변입니다. 그 밖의 질문은 <0>Discord</0>에서 물어보세요."
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "90 days"
 msgstr "90일"
 
@@ -2776,6 +2789,10 @@ msgstr "지원 추가"
 msgid "Add as a new stage"
 msgstr "새 단계로 추가"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Add contact"
@@ -2823,6 +2840,7 @@ msgid "Add keyword"
 msgstr "키워드 추가"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Add link"
 msgstr "링크 추가"
@@ -3233,6 +3251,10 @@ msgstr "이 작업 허용"
 msgid "Almost none of your bullets carry a number."
 msgstr "숫자가 포함된 항목이 거의 없습니다."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/career/workspace/fit-local.tsx
 msgid "Already covered"
 msgstr "이미 포함됨"
@@ -3443,6 +3465,10 @@ msgstr "API 키"
 msgid "API keys and MCP"
 msgstr "API 키 및 MCP"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
 msgstr "모습"
@@ -3521,6 +3547,10 @@ msgstr "지원 프로필"
 #: src/features/feedback/review-page.tsx
 msgid "Application progress"
 msgstr "지원 진행 상황"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
@@ -4379,6 +4409,10 @@ msgstr "이 파일을 무료 이력서로 가져와 검토를 엽니다."
 msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
 msgstr "무료 CV 템플릿을 찾아보고, 1열과 2열 레이아웃을 비교하고, 샘플 PDF 파일을 다운로드하세요. 이력서를 맞춤화하고 PDF 또는 Microsoft Word로 내보낼 수 있습니다."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/features/homepage/hero.tsx
 msgid "Build a professional resume, download it as PDF or Word, and manage your job search in one place. Free templates, no ads, no paywall."
 msgstr "전문적인 이력서를 작성하고 PDF 또는 Microsoft Word로 다운로드하고 한 곳에서 구직 활동을 관리하세요. 무료 템플릿, 광고 없음, 페이월 없음."
@@ -4867,6 +4901,10 @@ msgstr "연결을 확인하고 다시 시도하세요."
 msgid "Check your email"
 msgstr "이메일을 확인하세요"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/homepage/check.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "이력서의 ATS 가독성을 확인하세요"
@@ -5311,6 +5349,10 @@ msgstr "코치"
 msgid "Code"
 msgstr "코드"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/components/calm/category-strip.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -5564,12 +5606,25 @@ msgstr "자동으로 새로 고치려면 설정에서 AI 제공업체를 연결�
 msgid "Connect an application"
 msgstr "애플리케이션 연결"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
 #: src/features/assistant/chat-chrome.tsx
 msgid "Connect another…"
 msgstr "다른 것을 연결하세요…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Connected"
 msgstr "연결됨"
 
@@ -5606,6 +5661,10 @@ msgstr "연결: {text}"
 #: src/features/settings/ai/providers.tsx
 msgid "Connections"
 msgstr "연결"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5943,6 +6002,10 @@ msgstr "선택한 서류를 보관할 수 없습니다. 다시 시도해 주세�
 msgid "Couldn't attach the file. Try again."
 msgstr "파일을 첨부할 수 없습니다. 다시 시도해 보세요."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't change push alerts. Check browser permissions and try again."
+msgstr ""
+
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "Couldn't change the design. Try again."
 msgstr "디자인을 변경할 수 없었습니다. 다시 시도해 보세요."
@@ -5993,6 +6056,10 @@ msgstr "이 연결을 완료할 수 없습니다. 클라이언트에서 연결�
 #: src/features/career/workspace/messages.tsx
 msgid "Couldn't confirm the application move. Reload this application before retrying."
 msgstr "지원 이동을 확인할 수 없습니다. 다시 시도하기 전에 이 지원을 다시 불러오세요."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't connect this mailbox. Check the settings and try again."
+msgstr ""
 
 #. Fallback toast when linking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
@@ -6092,10 +6159,18 @@ msgstr "이 일정을 삭제할 수 없습니다. 다시 시도해 보세요."
 msgid "Couldn't delete your account. Try again."
 msgstr "계정을 삭제할 수 없습니다. 다시 시도해 보세요."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't disconnect this mailbox. Try again."
+msgstr ""
+
 #. Fallback toast when unlinking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
 msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "{providerName} 계정 연결을 해제할 수 없습니다. 다시 시도해 보세요."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -6113,6 +6188,10 @@ msgstr "데이터를 내보낼 수 없습니다. 다시 시도해 보세요."
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Couldn't fill in the fields. Try again, or fill them in yourself."
 msgstr "필드를 채울 수 없습니다. 다시 시도하거나 직접 입력하세요."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't finish connecting Gmail. Verify your Google account and try again."
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't forget that fact. Try again."
@@ -6412,6 +6491,10 @@ msgstr "패스키 이름을 변경할 수 없습니다. 다시 시도해 보세�
 msgid "Couldn't rename this conversation. Try again."
 msgstr "이 대화의 이름을 변경할 수 없습니다. 다시 시도해 보세요."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't request mail history. Try again."
+msgstr ""
+
 #: src/features/auth/pages/reset-password.tsx
 msgid "Couldn't reset your password. Try again."
 msgstr "비밀번호를 재설정할 수 없습니다. 다시 시도해 보세요."
@@ -6433,6 +6516,10 @@ msgstr "선택한 서류를 복원할 수 없습니다. 다시 시도하세요."
 msgid "Couldn't restore them. Try again."
 msgstr "복원할 수 없습니다. 다시 시도하세요."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't revoke the key. Try again."
 msgstr "키를 취소할 수 없습니다. 다시 시도해 보세요."
@@ -6440,6 +6527,14 @@ msgstr "키를 취소할 수 없습니다. 다시 시도해 보세요."
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Couldn't revoke this connection. Try again."
 msgstr "이 연결을 취소할 수 없습니다. 다시 시도해 보세요."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save discovery preferences. Try again."
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/hooks.ts
 #: src/features/career/workspace/apply.tsx
@@ -6525,6 +6620,10 @@ msgstr "태그를 저장할 수 없습니다. 다시 시도해 보세요."
 #: src/features/settings/use-save-timezone.ts
 msgid "Couldn't save the timezone. Try again."
 msgstr "시간대를 저장할 수 없습니다. 다시 시도해 보세요."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -6630,6 +6729,10 @@ msgstr "로그아웃할 수 없습니다. 다시 시도해 보세요."
 #: src/features/auth/pages/error.tsx
 msgid "Couldn't sign you in."
 msgstr "로그인할 수 없습니다."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't start Gmail connection. Try again."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't start recording. Choose an audio file, or type your answer."
@@ -6758,6 +6861,10 @@ msgstr "타임라인을 업데이트할 수 없습니다. 다시 시도해 보�
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "Couldn't update this letter's versions. Try again."
 msgstr "이 레터의 버전을 업데이트할 수 없습니다. 다시 시도해 보세요."
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Couldn't upload the photo. Choose a readable PNG, JPEG, WebP or GIF photo up to 10 MB, then try again."
@@ -7587,6 +7694,7 @@ msgstr "저장하지 않은 변경 사항을 버릴까요?"
 
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/connected-apps.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Disconnect"
 msgstr "연결 해제"
 
@@ -7606,13 +7714,22 @@ msgstr "“{name}” 연결을 해제했습니다."
 msgid "Disconnecting your {providerName} account…"
 msgstr "{providerName} 계정 연결을 해제하는 중…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
+#: src/features/mail-sync/triage-banner.tsx
 #: src/features/resume/editor/write/write-panel.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Dismiss"
 msgstr "닫기"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/settings/project-links.ts
 msgid "Docs"
@@ -8285,6 +8402,7 @@ msgstr "이메일(선택)"
 #. Label for email input on registration form
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/register.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Email address"
 msgstr "이메일 주소"
 
@@ -8340,6 +8458,10 @@ msgstr "휴지통을 비울까요?"
 #: src/features/trash/trash-page.tsx
 msgid "Empty Trash…"
 msgstr "휴지통 비우기…"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "End"
@@ -8509,6 +8631,11 @@ msgstr "대기업"
 msgid "Entries"
 msgstr "항목"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Entry"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/entry-row.tsx
 msgid "Entry {0} of {count}"
@@ -8615,6 +8742,15 @@ msgstr "정확히 최저 기준"
 msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
 msgstr "이력서 피드백을 주고받고, 질문하고, 커뮤니티와 함께 Reactive Resume를 만들어 가세요."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Executive"
@@ -8632,9 +8768,14 @@ msgstr "예정"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "경력"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Experience, Education and more"
@@ -9564,6 +9705,18 @@ msgstr "저장하려면 스토리 제목을 입력하세요."
 msgid "Given name"
 msgstr "이름"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connected"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection cancelled"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
 msgstr "집에 가세요"
@@ -9637,6 +9790,10 @@ msgstr "그리드"
 msgid "Guest and account Career preferences differ. Your guest work is unchanged. Match Career preferences and Knowledge memory settings in both accounts before trying again."
 msgstr "게스트와 계정의 경력 환경설정이 다릅니다. 게스트 작업은 그대로 유지됩니다. 두 계정의 경력 환경설정과 지식 기억 설정을 맞춘 후 다시 시도하세요."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/homepage/remember.tsx
 msgid "Happy to walk you through it on our call."
 msgstr "통화에서 자세히 설명해 드리겠습니다."
@@ -9706,6 +9863,7 @@ msgstr "제목 {0}, {1}pt\n"
 "본문 {2}, {3}pt"
 
 #: src/features/resume/editor/write/basics-card.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Headline"
 msgstr "헤드라인"
@@ -9887,6 +10045,10 @@ msgstr "홈페이지"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
 msgstr "가로줄"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Hosting and development are paid for by people like you. Optional tip:"
@@ -10129,6 +10291,10 @@ msgstr "무시된 문제가 다시 발생함"
 msgid "Images cover most of the page."
 msgstr "이미지가 페이지의 대부분을 차지하고 있습니다."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -10166,6 +10332,10 @@ msgstr "CSV에서 가져오기"
 #: src/features/settings/ai/next-steps.tsx
 msgid "Import or create a resume"
 msgstr "이력서 가져오기 또는 만들기"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Import progress"
@@ -10305,6 +10475,10 @@ msgstr "인도네시아어"
 msgid "Inferred"
 msgstr "추론됨"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
 msgstr "잉크 블루"
@@ -10328,6 +10502,11 @@ msgstr "관심사"
 #: src/features/settings/preferences.tsx
 msgid "Interface language"
 msgstr "인터페이스 언어"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Internship"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10370,6 +10549,10 @@ msgstr "면접 완료"
 #: src/features/homepage/prepare.tsx
 msgid "Interview in {duration}"
 msgstr "{duration} 후 면접"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview is in another timezone"
@@ -10613,6 +10796,14 @@ msgstr "지원 작업 공간"
 #: src/features/career/workspace/preparation.tsx
 msgid "Job description"
 msgstr "직무 설명"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
@@ -11075,6 +11266,11 @@ msgstr "마지막 메시지 {0}"
 msgid "Last run failed · open to check it"
 msgstr "마지막 실행 실패 · 열어서 확인하세요"
 
+#. placeholder {0}: when(connection.lastSyncedAt)
+#: src/features/settings/applicant-integrations.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #. placeholder {0}: i18n.date(new Date(record.reviewedAt), { day: "numeric", month: "short" })
 #. placeholder {1}: i18n.date(new Date(record.reviewedAt), { timeStyle: "short" })
 #: src/features/settings/profile.tsx
@@ -11111,6 +11307,11 @@ msgstr "텍스트를 가로로 배치하세요. 회전된 텍스트는 누락되
 #: src/libs/resume/section.tsx
 msgid "Layout"
 msgstr "레이아웃"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Lead across functions"
@@ -11453,7 +11654,12 @@ msgstr "링크 만료됨"
 msgid "Link expires"
 msgstr "링크 만료"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link Hub saved"
+msgstr ""
+
 #: src/components/input/url-input.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Link label"
 msgstr "링크 레이블"
 
@@ -11492,6 +11698,10 @@ msgstr "링크가 사용 중지되었습니다. 주소는 유지됩니다"
 #: src/features/resume/editor/check/issues.ts
 msgid "Link updated"
 msgstr "링크가 업데이트되었습니다."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link URL"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Linked · not sent yet"
@@ -11634,6 +11844,10 @@ msgstr "서류를 불러오는 중…"
 msgid "Loading interviews…"
 msgstr "면접 불러오는 중…"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading jobs…"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "보내기 전에 지식 불러오는 중…"
@@ -11692,6 +11906,7 @@ msgstr "워크스페이스 불러오는 중…"
 #: src/features/resume/editor/check/job-match.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
 msgstr "로드 중…"
@@ -11827,6 +12042,14 @@ msgstr "매거진"
 msgctxt "Template style tag"
 msgid "Magenta accent"
 msgstr "마젠타 강조"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Mail to review"
+msgstr ""
 
 #. Layout editor column label for the primary content area
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/index.tsx
@@ -12047,6 +12270,10 @@ msgstr "매치 시스템 테마"
 msgid "Match this posting"
 msgstr "이 채용 공고와 일치"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
 #. placeholder {0}: resume.data.name
 #. placeholder {1}: sent ? t` (sent ${sent})` : ""
 #: src/features/career/workspace/fit-local.tsx
@@ -12065,6 +12292,11 @@ msgstr "일치 항목은 선호 사항과 채용 공고에 공통으로 있는 �
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "이력서({summary})와 일치합니다."
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matches: {0}"
+msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
@@ -12160,6 +12392,11 @@ msgstr "위의 메시지는 더 이상 AI에 전송되지 않으므로 AI가 기
 #: src/features/career/workspace/practise.tsx
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "마이크가 차단되었습니다. 브라우저 설정에서 허용하거나 답변을 입력하세요."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "min"
@@ -13095,6 +13332,10 @@ msgstr "더 이상 근거가 되지 않음: {0}"
 msgid "No matching applications"
 msgstr "일치하는 지원 내역가 없습니다."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "일치하는 저장된 답변이 없습니다. 모든 답변을 보려면 검색어를 지우세요."
@@ -13402,6 +13643,7 @@ msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "아직 비교하기에 부족합니다: 각각 3건이 필요합니다."
 
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "나와 맞지 않음"
 
@@ -14107,6 +14349,7 @@ msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "시도를 열어 이번 답변과 비교하고 무엇이 나아졌는지 확인하세요."
 
 #: src/features/career/offers.tsx
+#: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
 msgstr "지원 내역 열기"
 
@@ -14712,6 +14955,10 @@ msgstr "붙여넣으면 항목이 자동으로 채워집니다."
 msgid "Pause the list of languages"
 msgstr "언어 목록 일시중지"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Paused"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Paused · {line}"
@@ -14735,6 +14982,10 @@ msgstr "PDF 다운로드 꺼짐"
 #: src/features/resume/share/share-panel.tsx
 msgid "PDF download on"
 msgstr "PDF 다운로드 켜짐"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "PDF header links"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 msgid "PDF import"
@@ -14953,6 +15204,10 @@ msgctxt "Template style tag"
 msgid "Polished"
 msgstr "세련됨"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Port"
+msgstr ""
+
 #. Preset button for setting picture aspect ratio to portrait orientation
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Portrait"
@@ -15145,6 +15400,10 @@ msgstr "스토리 “{0}”을(를) 연습하는 중입니다. 질문은 {1}에�
 msgid "Practicing your story “{0}”. The question is simulated."
 msgstr "스토리 “{0}”을(를) 연습하는 중입니다. 질문은 모의 질문입니다."
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "단일 열을 사용하거나, 사이드 열은 짧고 독립적인 목록으로만 유지하세요."
@@ -15258,6 +15517,10 @@ msgstr "{0} 미리보기"
 #: src/features/templates/gallery.tsx
 msgid "Preview {name} sample PDF"
 msgstr "{name} 샘플 PDF 미리보기"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/resume/share/web-page-preview.tsx
 msgid "Preview size"
@@ -15543,6 +15806,10 @@ msgstr "내 이력서에서 가져오기"
 msgid "Purple"
 msgstr "보라색"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Push alerts are unavailable in this browser."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "첫 페이지 상단 근처에 일반 텍스트 이메일 주소를 넣으세요. 대부분의 시스템이 이를 기준으로 분류합니다."
@@ -15752,6 +16019,7 @@ msgstr "읽기 전용은 아무것도 변경하거나 삭제할 수 없습니다
 
 #: src/features/ai/usage.tsx
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "채용 공고 읽기"
 
@@ -15958,6 +16226,10 @@ msgstr "받는 사람, 날짜, 인사말이 채워집니다. 본문은 직접 �
 msgid "Recommended"
 msgstr "추천"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Record again"
 msgstr "다시 녹음"
@@ -16007,6 +16279,14 @@ msgstr "저장되지 않은 초안을 복구했습니다. 현재 버전에 덮�
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Recruiter"
 msgstr "모집자"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Recruiter inquiries on this browser."
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "Recruiter reply"
@@ -16239,6 +16519,7 @@ msgid "remote only"
 msgstr "원격만"
 
 #: src/features/career/offers.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote only"
 msgstr "원격만"
 
@@ -16308,6 +16589,10 @@ msgstr "필드 삭제"
 #: src/features/applications/components/file-attachment-field.tsx
 msgid "Remove file"
 msgstr "파일 제거"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Remove link"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/settings/profile.tsx
@@ -17114,6 +17399,10 @@ msgstr "역할, 회사 또는 위치"
 msgid "Roles"
 msgstr "직무"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Roles, places and companies. Starts from your preferences; this schedule keeps its own copy."
 msgstr "직무, 지역, 회사. 선호 사항에서 시작하며 이 스케줄은 별도 사본을 유지합니다."
@@ -17332,6 +17621,10 @@ msgstr "수정한 조건을 새 버전으로 저장합니다. 이전 버전도 �
 msgid "Save correction"
 msgstr "수정 저장"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 msgid "Save for other applications"
@@ -17362,6 +17655,10 @@ msgstr "채용 저장 후 만들고 열기"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Save link"
 msgstr "링크 저장"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save message without AI"
@@ -17571,6 +17868,10 @@ msgstr "저장된 사본"
 msgid "Saved description"
 msgstr "저장된 설명"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
+
 #: src/features/assistant/remember-message.tsx
 msgid "Saved from your message as you wrote it. Nothing is sent to the AI."
 msgstr "메시지에 작성한 그대로 저장됩니다. AI에는 아무것도 전송되지 않습니다."
@@ -17743,6 +18044,7 @@ msgid "Screening call debriefed {0}"
 msgstr "스크리닝 통화 회고 {0}"
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Search"
 msgstr "찾다"
 
@@ -17810,6 +18112,10 @@ msgstr "글꼴 검색…"
 #: src/components/input/icon-picker-grid.tsx
 msgid "Search for an icon"
 msgstr "아이콘 검색"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/command-palette/index.tsx
 msgid "Search or jump to"
@@ -18146,6 +18452,11 @@ msgstr "채용 공고, 연결된 이력서, 켜져 있는 지식을 {0}(으)로 
 #: src/features/homepage/remember.tsx
 msgid "Sends this story and the facts switched on to your AI connection. Without one, nothing is sent."
 msgstr "이 스토리와 켜 둔 사실을 AI 연결로 전송합니다. 연결이 없으면 아무것도 전송되지 않습니다."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -19073,6 +19384,11 @@ msgstr "세로 배열"
 msgid "Stacked headers"
 msgstr "쌓인 머리글"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19579,6 +19895,10 @@ msgstr "하나의 열로 전환"
 msgid "Switched to one column"
 msgstr "1개 열로 전환됨"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Sync needs attention. Check mailbox credentials or reconnect."
+msgstr ""
+
 #: src/features/resume/builder/draft.ts
 msgid "Synced changes made elsewhere."
 msgstr "다른 곳에서 변경된 내용이 동기화되었습니다."
@@ -19645,6 +19965,10 @@ msgstr "태그…"
 #: src/features/homepage/tailor.tsx
 msgid "Tailor"
 msgstr "직업 설명에 적응"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/resume/editor/check/job-match.tsx
@@ -21343,6 +21667,10 @@ msgstr "{0}개 추적"
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "지원 중인 공고를 추적하고 보낸 이력서를 연결하세요."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "Tracked using Reactive Resume"
 msgstr "Reactive Resume로 추적"
@@ -21752,6 +22080,7 @@ msgstr "절제됨"
 #: src/features/career/workspace/prepare-review.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/resume/builder/undo-toast.ts
 #: src/features/resume/editor/proposals/proposals.ts
 #: src/features/resume/editor/write/picture-settings.tsx
@@ -21792,6 +22121,10 @@ msgstr "알 수 없음"
 #: src/features/settings/account/sessions.tsx
 msgid "Unknown device"
 msgstr "알 수 없는 기기"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Unlink"
@@ -22213,6 +22546,7 @@ msgstr "사용자 리서치"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/settings/account/profile.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Username"
 msgstr "사용자 이름"
 

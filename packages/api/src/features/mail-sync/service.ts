@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { isIP } from "node:net";
 import { ORPCError } from "@orpc/server";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, isNull } from "drizzle-orm";
 import { evaluateGmailConnectGate } from "@reactive-resume/auth/gmail-gate";
 import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
@@ -15,6 +15,7 @@ import {
 	signInternalSyncRequest,
 	verifyInternalSyncRequest,
 } from "@reactive-resume/utils/field-crypto";
+import { lockUser } from "../documents/ownership";
 
 const GMAIL_READONLY_SCOPE = "openid email https://www.googleapis.com/auth/gmail.readonly";
 const OAUTH_STATE_TTL_MS = 10 * 60 * 1000;
@@ -147,6 +148,7 @@ export const mailSyncService = {
 	},
 
 	async completeGmailOAuthCallback(options: {
+		expectedUserId: string;
 		code: string;
 		state: string;
 		fetchImpl?: typeof fetch;
@@ -156,6 +158,10 @@ export const mailSyncService = {
 			throw new ORPCError("PRECONDITION_FAILED", { message: "Google OAuth is not configured." });
 		}
 		const statePayload = await decodeGmailOAuthState(options.state);
+		if (statePayload.userId !== options.expectedUserId)
+			throw new ORPCError("FORBIDDEN", {
+				message: "Account changed. Sign in to the original account and reconnect Gmail.",
+			});
 		const fetcher = options.fetchImpl ?? fetch;
 
 		const tokenResponse = await fetcher("https://oauth2.googleapis.com/token", {
@@ -385,6 +391,15 @@ export const mailSyncService = {
 			.where(and(eq(tables.mailConnection.id, options.connectionId), eq(tables.mailConnection.userId, options.userId)));
 	},
 
+	async pushStatus(userId: string, endpoint: string) {
+		const hash = createHash("sha256").update(endpoint).digest("hex");
+		const [row] = await db
+			.select({ id: tables.webPushSubscription.id })
+			.from(tables.webPushSubscription)
+			.where(and(eq(tables.webPushSubscription.userId, userId), eq(tables.webPushSubscription.endpointHash, hash)));
+		return { registered: Boolean(row) };
+	},
+
 	async registerPushSubscription(options: { userId: string; endpoint: string; p256dh: string; auth: string }) {
 		const secret = requireEncryptionSecret();
 		const endpointHash = createHash("sha256").update(options.endpoint).digest("hex");
@@ -427,6 +442,29 @@ export const mailSyncService = {
 		return { removed: true };
 	},
 
+	async recentInquiries(userId: string) {
+		const rows = await db
+			.select({
+				id: tables.mailSyncEvent.id,
+				applicationId: tables.mailSyncEvent.applicationId,
+				classification: tables.mailSyncEvent.classification,
+				detectedCompany: tables.mailSyncEvent.detectedCompany,
+				detectedRole: tables.mailSyncEvent.detectedRole,
+				emailReceivedAt: tables.mailSyncEvent.emailReceivedAt,
+			})
+			.from(tables.mailSyncEvent)
+			.where(
+				and(
+					eq(tables.mailSyncEvent.userId, userId),
+					inArray(tables.mailSyncEvent.classification, ["pre_screen", "coding_challenge", "interview_invite"]),
+					gt(tables.mailSyncEvent.emailReceivedAt, new Date(Date.now() - 7 * 86_400_000)),
+				),
+			)
+			.orderBy(desc(tables.mailSyncEvent.emailReceivedAt))
+			.limit(10);
+		return rows.map((row) => ({ ...row, emailReceivedAt: row.emailReceivedAt.toISOString() }));
+	},
+
 	async listPendingConfirmations(userId: string) {
 		const secret = env.ENCRYPTION_SECRET?.trim();
 		const rows = await db
@@ -436,6 +474,8 @@ export const mailSyncService = {
 				and(
 					eq(tables.mailSyncEvent.userId, userId),
 					eq(tables.mailSyncEvent.requiresConfirmation, true),
+					isNull(tables.mailSyncEvent.confirmedAt),
+					isNull(tables.mailSyncEvent.dismissedAt),
 				),
 			)
 			.orderBy(desc(tables.mailSyncEvent.emailReceivedAt))
@@ -465,18 +505,23 @@ export const mailSyncService = {
 	},
 
 	async resolvePendingConfirmation(options: { userId: string; eventId: string; action: "track" | "dismiss" }) {
-		const [event] = await db
-			.select()
-			.from(tables.mailSyncEvent)
-			.where(and(eq(tables.mailSyncEvent.id, options.eventId), eq(tables.mailSyncEvent.userId, options.userId)))
-			.limit(1);
-		if (!event) throw new ORPCError("NOT_FOUND", { message: "Mail event not found." });
-		const now = new Date();
-		if (options.action === "dismiss") {
-			await db.update(tables.mailSyncEvent).set({ dismissedAt: now }).where(eq(tables.mailSyncEvent.id, event.id));
-			return { action: "dismissed" as const, applicationId: null };
-		}
 		return await db.transaction(async (tx) => {
+			await lockUser(tx, options.userId);
+			const [event] = await tx
+				.select()
+				.from(tables.mailSyncEvent)
+				.where(and(eq(tables.mailSyncEvent.id, options.eventId), eq(tables.mailSyncEvent.userId, options.userId)))
+				.for("update");
+			if (!event || !event.requiresConfirmation)
+				throw new ORPCError("NOT_FOUND", { message: "Mail event unavailable. Refresh the mail list." });
+			if (event.confirmedAt) return { action: "tracked" as const, applicationId: event.applicationId };
+			if (event.dismissedAt) return { action: "dismissed" as const, applicationId: null };
+			const now = new Date();
+			if (options.action === "dismiss") {
+				await tx.update(tables.mailSyncEvent).set({ dismissedAt: now }).where(eq(tables.mailSyncEvent.id, event.id));
+				return { action: "dismissed" as const, applicationId: null };
+			}
+
 			const [created] = await tx
 				.insert(tables.application)
 				.values({
@@ -490,10 +535,12 @@ export const mailSyncService = {
 				})
 				.returning({ id: tables.application.id });
 			if (!created) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Failed to create application." });
+
 			await tx
 				.update(tables.mailSyncEvent)
 				.set({ confirmedAt: now, applicationId: created.id })
 				.where(eq(tables.mailSyncEvent.id, event.id));
+
 			return { action: "tracked" as const, applicationId: created.id };
 		});
 	},

@@ -25,7 +25,10 @@ import { env } from "@reactive-resume/env/server";
 import { configureOwnPictureReader } from "@reactive-resume/pdf/server";
 import { TRUSTED_IP_HEADERS } from "@reactive-resume/utils/rate-limit";
 import { createApp } from "../http/app";
+import { configureCloudflareWorkersAi } from "./ai";
 import { R2StorageService } from "./r2";
+
+export { getCloudflareWorkersAi } from "./ai";
 
 export { Coordination } from "./coordination";
 
@@ -41,11 +44,7 @@ export type CloudflareBindings = {
 type RequestStore = { bindings: CloudflareBindings; ctx: ExecutionContext; background: Promise<unknown>[] };
 const requests = new AsyncLocalStorage<RequestStore>();
 
-/** Access the optional Cloudflare Workers AI binding (`env.AI`) for zero-RAM email classification tie-breaking. */
-export function getCloudflareWorkersAi(): Ai | undefined {
-	return requests.getStore()?.bindings.AI;
-}
-
+configureCloudflareWorkersAi(() => requests.getStore()?.bindings.AI);
 configureAgentStreamLifetime((promise) => {
 	const store = requests.getStore();
 	store?.background.push(promise);

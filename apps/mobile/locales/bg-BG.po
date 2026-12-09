@@ -170,6 +170,13 @@ msgstr "{0} (копие)"
 msgid "{0} (mine)"
 msgstr "{0} (моя)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -383,6 +390,10 @@ msgstr "{count, plural, one {Едно нещо за поправяне.} =2 {Д�
 #: src/features/builder/share/activity-model.ts
 msgid "{days, plural, one {expires in # day} other {expires in # days}}"
 msgstr "{days, plural, one {изтича след # ден} other {изтича след # дни}}"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "{days} days"
+msgstr ""
 
 #. placeholder {0}: document.application.company
 #: src/features/documents/display.ts
@@ -800,6 +811,10 @@ msgstr "Добавете интервю, за да се подготвите"
 msgid "Add an interview to prepare for it."
 msgstr "Добавете интервю, за да се подготвите за него."
 
+#: src/features/job-feed/feed.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Add award"
 msgstr "Добавете награда"
@@ -852,6 +867,7 @@ msgstr "Добавете език"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Add link"
 msgstr "Добавете връзка"
 
@@ -1046,6 +1062,10 @@ msgstr "Разрешете тази операция"
 msgid "Almost none of your bullets carry a number."
 msgstr "Почти нито една от точките ви не съдържа число."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Already covered"
 msgstr "Вече покрито"
@@ -1101,6 +1121,10 @@ msgstr "API ключ"
 msgid "API keys"
 msgstr "API ключове"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Appearance"
 msgstr "Външен вид"
@@ -1112,6 +1136,11 @@ msgstr "Изглед, език, известия"
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Appears on the page once it has a {primaryLabel}."
 msgstr "Показва се на страницата, след като има {primaryLabel}."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Applicant integrations"
+msgstr ""
 
 #: src/features/letters/letter-screen.tsx
 msgid "Application"
@@ -1134,6 +1163,10 @@ msgstr "Бележки за кандидатурата"
 #: src/features/settings/SettingsScreen.tsx
 msgid "Application profile"
 msgstr "Профил за кандидатстване"
+
+#: src/features/job-feed/feed.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/career/coach.tsx
@@ -1462,6 +1495,10 @@ msgstr "Импортирайте автобиографията си"
 msgid "Bring your resume"
 msgstr "Донесете автобиографията си"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "вграден четец"
@@ -1621,6 +1658,10 @@ msgstr "Проверете имейла си"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "Проверете въведеното и опитайте отново."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -1823,6 +1864,10 @@ msgstr "Коуч"
 msgid "Code, 6 digits"
 msgstr "Код, 6 цифри"
 
+#: src/features/job-feed/feed.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
 #: src/features/letters/design-screen.tsx
@@ -1911,6 +1956,22 @@ msgstr "Свържете доставчик на ИИ, за да използв�
 msgid "Connect an application"
 msgstr "Свържете приложение"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail in your browser while signed in to the same account."
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "Connect to make this format."
 msgstr "Свържете се, за да създадете този формат."
@@ -1920,6 +1981,7 @@ msgid "Connect to search everything."
 msgstr "Свържете се, за да търсите навсякъде."
 
 #: src/features/settings/AIScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Connected"
 msgstr "Свързан"
 
@@ -1935,6 +1997,10 @@ msgstr "Свързани приложения"
 #: src/features/settings/AccountScreen.tsx
 msgid "Connected apps"
 msgstr "Свързани приложения"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 #: src/features/public/ats-messages.ts
@@ -2106,6 +2172,10 @@ msgstr "Не всички елементи можаха да се изтрият
 msgid "Couldn't delete this provider. Try again."
 msgstr "Този доставчик не можа да се изтрие. Опитайте отново."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "Не всички документи можаха да се изтеглят. Завършените файлове се запазват. Опитайте отново."
@@ -2154,6 +2224,18 @@ msgstr "Архивът не можа да бъде зареден. Опитай�
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't load connected applications. Try again."
 msgstr "Свързаните приложения не можаха да бъдат заредени. Опитайте отново."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load jobs. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load mail. Try again."
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
@@ -2294,6 +2376,10 @@ msgstr "Документът не можа да бъде възстановен.
 msgid "Couldn't restore the item. Try again."
 msgstr "Елементът не можа да се възстанови. Опитайте отново."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/builder/preview/preview-screen.tsx
 msgid "Couldn't restore this version. Try again."
 msgstr "Тази версия не можа да бъде възстановена. Опитайте отново."
@@ -2305,6 +2391,10 @@ msgstr "Тази връзка не можа да бъде отменена. Оп
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't revoke this key. Try again."
 msgstr "Този ключ не можа да бъде оттеглен. Опитайте отново."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Couldn't save that change. Try again. Your words are kept on this device."
@@ -2327,6 +2417,10 @@ msgstr "Офертата не можа да се запази. Проверет�
 msgid "Couldn't save the timezone. Try again."
 msgstr "Часовата зона не можа да бъде запазена. Опитайте отново."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't save this provider. Test the connection and try again."
 msgstr "Този доставчик не можа да се запази. Тествайте връзката и опитайте отново."
@@ -2334,6 +2428,10 @@ msgstr "Този доставчик не можа да се запази. Тес
 #: src/features/career/schedules.tsx
 msgid "Couldn't save this schedule. Try again."
 msgstr "Този график не можа да бъде запазен. Опитайте отново."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save your changes. Check the settings and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
@@ -2417,6 +2515,10 @@ msgstr "Кандидатурата не можа да бъде обновена.
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Couldn't update this document. Try again."
 msgstr "Този документ не можа да се обнови. Опитайте отново."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
@@ -2703,6 +2805,7 @@ msgid "Discard changes?"
 msgstr "Отхвърляне на промените?"
 
 #: src/features/settings/AccessScreens.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Disconnect"
 msgstr "Прекъсване на връзката"
 
@@ -2729,6 +2832,10 @@ msgstr "Откриването на позиции е изключено."
 msgid "Discovery is paused."
 msgstr "Откриването на позиции е на пауза."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Discovery uses the web-search connection configured by your server administrator."
 msgstr "Откриването на позиции използва връзката за търсене в уеб, настроена от администратора на сървъра."
@@ -2737,8 +2844,13 @@ msgstr "Откриването на позиции използва връзка
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "Отхвърляне"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
@@ -2974,6 +3086,7 @@ msgid "Email"
 msgstr "Имейл"
 
 #: src/features/auth/SignInScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Email address"
 msgstr "Имейл адрес"
 
@@ -3008,6 +3121,10 @@ msgstr "Празният запис е премахнат"
 #: src/features/documents/trash.tsx
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "Кошчето може да се изпразни едва след зареждането на всички кандидатури."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "End"
@@ -3078,6 +3195,11 @@ msgstr "Въведете паролата си или използвайте к�
 msgid "Enter your password."
 msgstr "Въведете паролата си."
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Entry"
+msgstr ""
+
 #: src/features/builder/shared/entries.ts
 msgid "Entry deleted"
 msgstr "Записът е изтрит"
@@ -3102,10 +3224,23 @@ msgstr "Дялово участие"
 msgid "Every editing session is kept."
 msgstr "Всяка сесия на редактиране се запазва."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
 msgstr "Професионален опит"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
@@ -3461,6 +3596,10 @@ msgstr "Задайте период за всяка роля, например �
 msgid "Give every role and qualification a date range."
 msgstr "Задайте период от дати на всяка роля и квалификация."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "Към Reactive Resume"
@@ -3485,6 +3624,10 @@ msgstr "Графит"
 msgid "Guest account"
 msgstr "Акаунт за гост"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Haptics"
 msgstr "Тактилна обратна връзка"
@@ -3499,6 +3642,7 @@ msgid "Heading changed"
 msgstr "Заглавието е променено"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Headline"
 msgstr "Подзаглавие"
 
@@ -3564,6 +3708,10 @@ msgstr "Екип за наемане"
 #: src/features/career/offers.tsx
 msgid "Holidays"
 msgstr "Празници"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/StageSheet.tsx
@@ -3650,6 +3798,10 @@ msgstr "Игнорирайте"
 msgid "Images cover most of the page."
 msgstr "Изображения покриват по-голямата част от страницата."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Import"
 msgstr "Импорт"
@@ -3679,6 +3831,10 @@ msgstr "Импортиране от CSV файл"
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "Импортирайте или създайте автобиография"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
@@ -3714,6 +3870,10 @@ msgstr "В етап Оферта, условията не са добавени"
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "Увеличете разстоянието между редовете, така че два реда да не се сливат в един."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Ink blue"
 msgstr "Мастило синьо"
@@ -3728,6 +3888,11 @@ msgstr "Прозрения"
 msgid "Interests"
 msgstr "Интереси"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Internship"
+msgstr ""
+
 #: src/features/applications/model.ts
 msgid "interview"
 msgstr "интервю"
@@ -3735,6 +3900,10 @@ msgstr "интервю"
 #: src/features/applications/model.ts
 msgid "Interview"
 msgstr "Интервю"
+
+#: src/features/job-feed/feed.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/workspace/PrepScreen.tsx
@@ -3836,6 +4005,14 @@ msgstr "Запазеният ключ се изтрива."
 #: src/features/career/preferences.tsx
 msgid "Job boards and 12 company sites"
 msgstr "Портали за работа и 12 фирмени сайта"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
@@ -4002,6 +4179,11 @@ msgstr "Последна сесия днес"
 msgid "Last session yesterday"
 msgstr "Последна сесия вчера"
 
+#. placeholder {0}: new Date(connection.lastSyncedAt).toLocaleString()
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #: src/ui/ChatFollow.tsx
 msgid "Latest"
 msgstr "Най-новото"
@@ -4016,6 +4198,11 @@ msgstr "Подредете текста хоризонтално. Завърте
 #: src/features/public/ats-messages.ts
 msgid "Layout"
 msgstr "Оформление"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Leave at least half an inch around the page."
@@ -4136,6 +4323,14 @@ msgstr "Връзката е копирана в клипборда"
 msgid "Link expires"
 msgstr "Връзката изтича"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link Hub saved"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link label"
+msgstr "Етикет на връзката"
+
 #: src/features/documents/actions.tsx
 msgid "Link to an application…"
 msgstr "Свързване с кандидатура…"
@@ -4143,6 +4338,10 @@ msgstr "Свързване с кандидатура…"
 #: src/features/builder/check/issues.ts
 msgid "Link updated"
 msgstr "Връзката е актуализирана"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link URL"
+msgstr ""
 
 #. placeholder {0}: doc.name
 #: src/features/applications/detail-sheets.tsx
@@ -4168,6 +4367,10 @@ msgstr "Изброявайте инструментите и технологи�
 #: src/features/auth/ConsentScreen.tsx
 msgid "Loading connection request…"
 msgstr "Заявката за връзка се зарежда…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading jobs…"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
@@ -4220,6 +4423,18 @@ msgstr "Мотивационно писмо за Lumen"
 msgid "Lumen posting"
 msgstr "Обява на Lumen"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Mail to review"
+msgstr ""
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Main column"
 msgstr "Основна колона"
@@ -4251,6 +4466,10 @@ msgstr "Да стане ли това основната ви автобиогр
 #: src/features/documents/actions.tsx
 msgid "Makes a copy linked to an application"
 msgstr "Създава копие, свързано с кандидатура"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Manage browser push alerts in the browser where you want to receive them."
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Managed by your server"
@@ -4304,6 +4523,15 @@ msgstr "Адаптиране на автобиографията ми"
 msgid "Match the resume, write the letter, track it"
 msgstr "Адаптирайте автобиографията, напишете писмото и следете кандидатурата"
 
+#: src/features/job-feed/feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/feed.tsx
+msgid "Matches: {0}"
+msgstr ""
+
 #: src/features/workspace/shared.tsx
 msgid "Matching your facts"
 msgstr "Съпоставяне с фактите ви"
@@ -4340,6 +4568,11 @@ msgstr "Чернова на съобщение"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Messages"
 msgstr "Съобщения"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
@@ -4821,6 +5054,10 @@ msgstr "Няма съвпадения за „{debounced}“. Опитайте �
 msgid "No matching documents"
 msgstr "Няма съответстващи документи"
 
+#: src/features/job-feed/feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/builder/share/activity-model.ts
 msgid "No new comments"
 msgstr "Няма нови коментари"
@@ -4945,6 +5182,7 @@ msgstr "Все още не е проверено"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "Няма достатъчно кандидатури за сравнение: необходими са по 3 от всеки вид."
 
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "Не е за мен"
@@ -5419,6 +5657,7 @@ msgid "Pause"
 msgstr "Пауза"
 
 #: src/features/career/schedules.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Paused"
 msgstr "На пауза"
 
@@ -5503,6 +5742,10 @@ msgstr "Обикновен текст"
 msgid "Plum"
 msgstr "Сливов"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Port"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Позиция"
@@ -5574,6 +5817,10 @@ msgstr "Упражняване на тази история"
 msgid "Practise likely questions aloud"
 msgstr "Упражнете вероятните въпроси на глас"
 
+#: src/features/job-feed/feed.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "Предпочитайте единична колона или ограничете страничната колона до кратки самостоятелни списъци."
@@ -5617,6 +5864,10 @@ msgstr "Подготвя се..."
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Present"
 msgstr "До момента"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Previous month"
@@ -5799,6 +6050,7 @@ msgid "Read only"
 msgstr "Достъп само за четене"
 
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Read posting"
 msgstr "Прочетете обява за работа"
 
@@ -5898,6 +6150,10 @@ msgstr "Скорошни търсения"
 msgid "Recipient"
 msgstr "Получател"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/workspace/Recorder.tsx
 msgid "Record again"
 msgstr "Нов запис"
@@ -5917,6 +6173,10 @@ msgstr "Записва се. Докоснете за спиране."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "записи"
+
+#: src/features/job-feed/feed.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -5942,6 +6202,10 @@ msgstr "Размисъл"
 #: src/ui/PullToRefresh.tsx
 msgid "Refresh"
 msgstr "Обновяване"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Refresh integrations"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "Refresh the briefing 24 hours before"
@@ -5988,6 +6252,10 @@ msgstr "Напомняне ден по-рано"
 msgid "Reminder"
 msgstr "Напомняне"
 
+#: src/features/job-feed/feed.tsx
+msgid "Remote only"
+msgstr "Само дистанционно"
+
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
 msgstr "Дата на премахване: {date}"
@@ -5996,6 +6264,10 @@ msgstr "Дата на премахване: {date}"
 #: src/features/documents/search.tsx
 msgid "Remove"
 msgstr "Премахнете"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Remove link"
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Remove password"
@@ -6222,6 +6494,8 @@ msgstr "Автобиографии"
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -6305,6 +6579,10 @@ msgstr "Длъжност"
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "Позиции"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6390,6 +6668,10 @@ msgstr "Запазете незащитено копие, без парола и
 msgid "Save and prepare resume"
 msgstr "Запазете и подгответе автобиография"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "Запазване на интервюто"
@@ -6398,6 +6680,10 @@ msgstr "Запазване на интервюто"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save job"
 msgstr "Запазване на работата"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
@@ -6446,6 +6732,10 @@ msgstr "Запазено {0}"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Saved briefings, fit results and drafts"
 msgstr "Запазени подготовки, резултати за пригодност и чернови"
+
+#: src/features/job-feed/feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/settings/AccountScreen.tsx
@@ -6512,6 +6802,7 @@ msgid "Scrolls to the newest message"
 msgstr "Превърта до най-новото съобщение"
 
 #: src/features/documents/library.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Search"
@@ -6524,6 +6815,10 @@ msgstr "Търсене навсякъде"
 #: src/features/career/facts.tsx
 msgid "Search facts"
 msgstr "Търсене във фактите"
+
+#: src/features/job-feed/feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
@@ -6612,6 +6907,11 @@ msgstr "Да се изпрати ли на {label}?"
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "Изпраща обявата и автобиографията на {0}, който може да начисли такса"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
@@ -6936,6 +7236,11 @@ msgstr "Изпишете месеца с думи, например „Mar 2022�
 msgid "spoken"
 msgstr "изговорено"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Stage"
@@ -7151,6 +7456,10 @@ msgstr "Етикети, разделени със запетаи"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "етикети..."
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -7781,6 +8090,10 @@ msgstr "Проследяване в Кандидатури"
 msgid "Track your first job"
 msgstr "Проследете първата си работа"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Traditional"
 msgstr "Традиционен"
@@ -7909,9 +8222,14 @@ msgstr "„{0}“ е възстановен от архива"
 #: src/features/career/facts.tsx
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "Отмяна"
+
+#: src/features/job-feed/feed.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
@@ -8141,6 +8459,7 @@ msgstr "Използва се за намиране на нови позиции
 #: src/features/auth/SignInScreen.tsx
 #: src/features/builder/shared/model.ts
 #: src/features/settings/AccountScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "Потребителско име"
 

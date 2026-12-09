@@ -745,6 +745,13 @@ msgstr "{0} (kopija)"
 msgid "{0} (mine)"
 msgstr "{0} (moje)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2105,6 +2112,7 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "Podprto: 3 · delno: 1 · manjka: 1"
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "30 days"
 msgstr "30 dni"
 
@@ -2112,11 +2120,16 @@ msgstr "30 dni"
 msgid "40% faster reviews"
 msgstr "40 % hitrejši pregledi"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "7 days"
+msgstr ""
+
 #: src/features/homepage/faq.tsx
 msgid "9 short answers to what people ask before they start. Anything else, ask on <0>Discord</0>."
 msgstr "9 kratkih odgovorov na vprašanja, ki jih ljudje zastavijo pred začetkom. Za vse drugo vprašajte na <0>Discordu</0>."
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "90 days"
 msgstr "90 dni"
 
@@ -2776,6 +2789,10 @@ msgstr "Dodaj prijavo"
 msgid "Add as a new stage"
 msgstr "Dodaj kot novo stopnjo"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Add contact"
@@ -2823,6 +2840,7 @@ msgid "Add keyword"
 msgstr "Dodajte ključno besedo"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Add link"
 msgstr "Dodaj povezavo"
@@ -3233,6 +3251,10 @@ msgstr "Dovoli to operacijo"
 msgid "Almost none of your bullets carry a number."
 msgstr "Skoraj nobena od vaših alinej ne vsebuje številke."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/career/workspace/fit-local.tsx
 msgid "Already covered"
 msgstr "Že vključeno"
@@ -3443,6 +3465,10 @@ msgstr "Ključi API"
 msgid "API keys and MCP"
 msgstr "Ključi API in MCP"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
 msgstr "Videz"
@@ -3521,6 +3547,10 @@ msgstr "Profil za prijave"
 #: src/features/feedback/review-page.tsx
 msgid "Application progress"
 msgstr "Napredek prijave"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
@@ -4379,6 +4409,10 @@ msgstr "Prenese to datoteko v brezplačen življenjepis in odpre Preverjanje."
 msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
 msgstr "Brskajte po brezplačnih predlogah življenjepisa, primerjajte postavitve v enem in dveh stolpcih ter prenesite vzorčne datoteke PDF. Prilagodite svoj življenjepis in ga izvozite v PDF ali Microsoft Word."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/features/homepage/hero.tsx
 msgid "Build a professional resume, download it as PDF or Word, and manage your job search in one place. Free templates, no ads, no paywall."
 msgstr "Sestavite profesionalni življenjepis, ga prenesite kot PDF ali Microsoft Word in upravljajte iskanje zaposlitve na enem mestu. Brezplačne predloge, brez oglasov, brez plačljivega zidu."
@@ -4867,6 +4901,10 @@ msgstr "Preverite povezavo in poskusite znova."
 msgid "Check your email"
 msgstr "Preverite e-pošto"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/homepage/check.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Preverite ATS berljivost svojega življenjepisa"
@@ -5311,6 +5349,10 @@ msgstr "Svetovalec"
 msgid "Code"
 msgstr "Koda"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/components/calm/category-strip.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -5564,12 +5606,25 @@ msgstr "Povežite ponudnika AI v Nastavitvah, da se samodejno osvežuje."
 msgid "Connect an application"
 msgstr "Povežite aplikacijo"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
 #: src/features/assistant/chat-chrome.tsx
 msgid "Connect another…"
 msgstr "Priključite drugo ..."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Connected"
 msgstr "Povezan"
 
@@ -5606,6 +5661,10 @@ msgstr "Povezava: {text}"
 #: src/features/settings/ai/providers.tsx
 msgid "Connections"
 msgstr "Povezave"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5943,6 +6002,10 @@ msgstr "Izbranih dokumentov ni bilo mogoče arhivirati. Poskusi znova."
 msgid "Couldn't attach the file. Try again."
 msgstr "Datoteke ni bilo mogoče priložiti. Poskusite znova."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't change push alerts. Check browser permissions and try again."
+msgstr ""
+
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "Couldn't change the design. Try again."
 msgstr "Dizajna ni bilo mogoče spremeniti. poskusi ponovno"
@@ -5993,6 +6056,10 @@ msgstr "Te povezave ni bilo mogoče dokončati. Znova zaženite povezavo iz odje
 #: src/features/career/workspace/messages.tsx
 msgid "Couldn't confirm the application move. Reload this application before retrying."
 msgstr "Premika prijave ni bilo mogoče potrditi. Pred ponovnim poskusom znova naložite to prijavo."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't connect this mailbox. Check the settings and try again."
+msgstr ""
 
 #. Fallback toast when linking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
@@ -6092,10 +6159,18 @@ msgstr "Tega urnika ni bilo mogoče izbrisati. Poskusite znova."
 msgid "Couldn't delete your account. Try again."
 msgstr "Vašega računa ni bilo mogoče izbrisati. Poskusite znova."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't disconnect this mailbox. Try again."
+msgstr ""
+
 #. Fallback toast when unlinking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
 msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "Računa {providerName} ni bilo mogoče odklopiti. Poskusite znova."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -6113,6 +6188,10 @@ msgstr "Vaših podatkov ni bilo mogoče izvoziti. Poskusite znova."
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Couldn't fill in the fields. Try again, or fill them in yourself."
 msgstr "Polj ni bilo mogoče izpolniti. Poskusite znova ali jih izpolnite sami."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't finish connecting Gmail. Verify your Google account and try again."
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't forget that fact. Try again."
@@ -6412,6 +6491,10 @@ msgstr "Ključa passkey ni bilo mogoče preimenovati. Poskusite znova."
 msgid "Couldn't rename this conversation. Try again."
 msgstr "Tega pogovora ni bilo mogoče preimenovati. Poskusite znova."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't request mail history. Try again."
+msgstr ""
+
 #: src/features/auth/pages/reset-password.tsx
 msgid "Couldn't reset your password. Try again."
 msgstr "Gesla ni bilo mogoče ponastaviti. Poskusite znova."
@@ -6433,6 +6516,10 @@ msgstr "Izbranih dokumentov ni bilo mogoče obnoviti. Poskusite znova."
 msgid "Couldn't restore them. Try again."
 msgstr "Obnovitev ni uspela. Poskusite znova."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't revoke the key. Try again."
 msgstr "Ključa ni bilo mogoče preklicati. Poskusite znova."
@@ -6440,6 +6527,14 @@ msgstr "Ključa ni bilo mogoče preklicati. Poskusite znova."
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Couldn't revoke this connection. Try again."
 msgstr "Te povezave ni bilo mogoče preklicati. Poskusite znova."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save discovery preferences. Try again."
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/hooks.ts
 #: src/features/career/workspace/apply.tsx
@@ -6525,6 +6620,10 @@ msgstr "Oznak ni bilo mogoče shraniti. Poskusite znova."
 #: src/features/settings/use-save-timezone.ts
 msgid "Couldn't save the timezone. Try again."
 msgstr "Časovnega pasu ni bilo mogoče shraniti. Poskusite znova."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -6630,6 +6729,10 @@ msgstr "Odjava ni uspela. Poskusite znova."
 #: src/features/auth/pages/error.tsx
 msgid "Couldn't sign you in."
 msgstr "Prijava ni uspela."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't start Gmail connection. Try again."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't start recording. Choose an audio file, or type your answer."
@@ -6758,6 +6861,10 @@ msgstr "Časovnice ni bilo mogoče posodobiti. poskusi ponovno"
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "Couldn't update this letter's versions. Try again."
 msgstr "Različic tega pisma ni bilo mogoče posodobiti. Poskusite znova."
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Couldn't upload the photo. Choose a readable PNG, JPEG, WebP or GIF photo up to 10 MB, then try again."
@@ -7587,6 +7694,7 @@ msgstr "Zavržem neshranjene spremembe?"
 
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/connected-apps.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Disconnect"
 msgstr "Prekini povezavo"
 
@@ -7606,13 +7714,22 @@ msgstr "Povezava z »{name}« je prekinjena."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Odklapljanje vašega računa {providerName}…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
+#: src/features/mail-sync/triage-banner.tsx
 #: src/features/resume/editor/write/write-panel.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Dismiss"
 msgstr "Zavrzi"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/settings/project-links.ts
 msgid "Docs"
@@ -8285,6 +8402,7 @@ msgstr "E-pošta (neobvezno)"
 #. Label for email input on registration form
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/register.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Email address"
 msgstr "E-poštni naslov"
 
@@ -8340,6 +8458,10 @@ msgstr "Želite izprazniti smetnjak?"
 #: src/features/trash/trash-page.tsx
 msgid "Empty Trash…"
 msgstr "Izprazni smetnjak …"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "End"
@@ -8509,6 +8631,11 @@ msgstr "Velika podjetja"
 msgid "Entries"
 msgstr "Vnosi"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Entry"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/entry-row.tsx
 msgid "Entry {0} of {count}"
@@ -8615,6 +8742,15 @@ msgstr "Natanko najmanj"
 msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
 msgstr "Izmenjujte mnenja o življenjepisih, postavljajte vprašanja in skupaj s skupnostjo oblikujte Reactive Resume."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Executive"
@@ -8632,9 +8768,14 @@ msgstr "Pričakovano"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Izkušnje"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Experience, Education and more"
@@ -9564,6 +9705,18 @@ msgstr "Preden lahko shranite, zgodbi dajte naslov."
 msgid "Given name"
 msgstr "Ime"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connected"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection cancelled"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
 msgstr "Pojdi domov"
@@ -9637,6 +9790,10 @@ msgstr "Mreža"
 msgid "Guest and account Career preferences differ. Your guest work is unchanged. Match Career preferences and Knowledge memory settings in both accounts before trying again."
 msgstr "Karierne nastavitve gosta in računa se razlikujejo. Gostovo delo ostaja ohranjeno. Uskladite karierne nastavitve in nastavitve pomnilnika Znanja v obeh računih ter poskusite znova."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/homepage/remember.tsx
 msgid "Happy to walk you through it on our call."
 msgstr "Z veseljem vam ga podrobneje predstavim med pogovorom."
@@ -9706,6 +9863,7 @@ msgstr "Naslovi v pisavi {0}, {1} pt\n"
 "Besedilo v pisavi {2}, {3} pt"
 
 #: src/features/resume/editor/write/basics-card.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Headline"
 msgstr "Glava"
@@ -9887,6 +10045,10 @@ msgstr "Domača stran"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
 msgstr "Vodoravna črta"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Hosting and development are paid for by people like you. Optional tip:"
@@ -10129,6 +10291,10 @@ msgstr "Prezrte težave so se vrnile"
 msgid "Images cover most of the page."
 msgstr "Slike prekrivajo večino strani."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -10166,6 +10332,10 @@ msgstr "Uvoz iz CSV"
 #: src/features/settings/ai/next-steps.tsx
 msgid "Import or create a resume"
 msgstr "Uvozite ali ustvarite življenjepis"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Import progress"
@@ -10305,6 +10475,10 @@ msgstr "Indonezijščina"
 msgid "Inferred"
 msgstr "Sklepano"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
 msgstr "Črnilo modro"
@@ -10328,6 +10502,11 @@ msgstr "Interesi"
 #: src/features/settings/preferences.tsx
 msgid "Interface language"
 msgstr "Jezik vmesnika"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Internship"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10370,6 +10549,10 @@ msgstr "Intervju opravljen"
 #: src/features/homepage/prepare.tsx
 msgid "Interview in {duration}"
 msgstr "Intervju čez {duration}"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview is in another timezone"
@@ -10613,6 +10796,14 @@ msgstr "Delovni prostor prijave za zaposlitev"
 #: src/features/career/workspace/preparation.tsx
 msgid "Job description"
 msgstr "Opis delovnega mesta"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
@@ -11075,6 +11266,11 @@ msgstr "Zadnje sporočilo {0}"
 msgid "Last run failed · open to check it"
 msgstr "Zadnji zagon ni uspel · odprite za preverjanje"
 
+#. placeholder {0}: when(connection.lastSyncedAt)
+#: src/features/settings/applicant-integrations.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #. placeholder {0}: i18n.date(new Date(record.reviewedAt), { day: "numeric", month: "short" })
 #. placeholder {1}: i18n.date(new Date(record.reviewedAt), { timeStyle: "short" })
 #: src/features/settings/profile.tsx
@@ -11111,6 +11307,11 @@ msgstr "Besedilo razporedite vodoravno. Zasukani odseki se pogosto izgubijo ali 
 #: src/libs/resume/section.tsx
 msgid "Layout"
 msgstr "Postavitev"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Lead across functions"
@@ -11453,7 +11654,12 @@ msgstr "Povezava je potekla"
 msgid "Link expires"
 msgstr "Povezava poteče"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link Hub saved"
+msgstr ""
+
 #: src/components/input/url-input.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Link label"
 msgstr "Oznaka povezave"
 
@@ -11492,6 +11698,10 @@ msgstr "Povezava je izklopljena. Naslov se hrani"
 #: src/features/resume/editor/check/issues.ts
 msgid "Link updated"
 msgstr "Povezava posodobljena"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link URL"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Linked · not sent yet"
@@ -11634,6 +11844,10 @@ msgstr "Nalaganje dokumentov …"
 msgid "Loading interviews…"
 msgstr "Nalaganje intervjujev…"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading jobs…"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "Nalaganje Znanja pred pošiljanjem…"
@@ -11692,6 +11906,7 @@ msgstr "Nalaganje delovnega prostora…"
 #: src/features/resume/editor/check/job-match.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
 msgstr "Nalaganje …"
@@ -11827,6 +12042,14 @@ msgstr "Revija"
 msgctxt "Template style tag"
 msgid "Magenta accent"
 msgstr "Magenta poudarek"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Mail to review"
+msgstr ""
 
 #. Layout editor column label for the primary content area
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/index.tsx
@@ -12047,6 +12270,10 @@ msgstr "Ujemanje s temo sistema"
 msgid "Match this posting"
 msgstr "Ujemanje s to objavo delovnega mesta"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
 #. placeholder {0}: resume.data.name
 #. placeholder {1}: sent ? t` (sent ${sent})` : ""
 #: src/features/career/workspace/fit-local.tsx
@@ -12065,6 +12292,11 @@ msgstr "Ujemanja so besede, ki so skupne vašim željam in oglasu, ne preverjena
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Ujema se z življenjepisom ({summary})."
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matches: {0}"
+msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
@@ -12160,6 +12392,11 @@ msgstr "Zgornja sporočila se ne pošiljajo več AI, zato si jih ne bo zapomnil.
 #: src/features/career/workspace/practise.tsx
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "Mikrofon je blokiran. Dovolite ga v nastavitvah brskalnika ali vtipkajte odgovor."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "min"
@@ -13095,6 +13332,10 @@ msgstr "Ni več podprto z: {0}"
 msgid "No matching applications"
 msgstr "Ni ustreznih prijav"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "Ni ujemajočih se shranjenih odgovorov. Počistite iskanje, da vidite vse odgovore."
@@ -13402,6 +13643,7 @@ msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Za primerjavo še ni dovolj podatkov: potrebne so 3 od vsakega."
 
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "Ni zame"
 
@@ -14107,6 +14349,7 @@ msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "Odprite poskus, da ga primerjate s tem in vidite, kaj se je izboljšalo."
 
 #: src/features/career/offers.tsx
+#: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
 msgstr "Odpri prijavo"
 
@@ -14712,6 +14955,10 @@ msgstr "Lepljenje samodejno izpolni polja."
 msgid "Pause the list of languages"
 msgstr "Zaustavite seznam jezikov"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Paused"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Paused · {line}"
@@ -14735,6 +14982,10 @@ msgstr "Prenos PDF izklopljen"
 #: src/features/resume/share/share-panel.tsx
 msgid "PDF download on"
 msgstr "Prenos PDF vklopljen"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "PDF header links"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 msgid "PDF import"
@@ -14953,6 +15204,10 @@ msgctxt "Template style tag"
 msgid "Polished"
 msgstr "Izpiljeno"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Port"
+msgstr ""
+
 #. Preset button for setting picture aspect ratio to portrait orientation
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Portrait"
@@ -15145,6 +15400,10 @@ msgstr "Vadite zgodbo »{0}«. Vprašanje je simulirano, ne od podjetja {1}."
 msgid "Practicing your story “{0}”. The question is simulated."
 msgstr "Vadite zgodbo »{0}«. Vprašanje je simulirano."
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "Raje uporabite en stolpec ali pa stranski stolpec omejite na kratke samostojne sezname."
@@ -15258,6 +15517,10 @@ msgstr "Predogled {0}"
 #: src/features/templates/gallery.tsx
 msgid "Preview {name} sample PDF"
 msgstr "Predogled {name} vzorca PDF"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/resume/share/web-page-preview.tsx
 msgid "Preview size"
@@ -15543,6 +15806,10 @@ msgstr "Pridobi iz mojega življenjepisa"
 msgid "Purple"
 msgstr "Vijolična"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Push alerts are unavailable in this browser."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Preprost e-poštni naslov postavite blizu vrha prve strani. Prav po njem vas večina sistemov razvršča."
@@ -15752,6 +16019,7 @@ msgstr "Samo za branje ne more ničesar spremeniti ali izbrisati."
 
 #: src/features/ai/usage.tsx
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "Preberite objavo za delo"
 
@@ -15958,6 +16226,10 @@ msgstr "Prejemnik, datum in pozdrav so izpolnjeni. Vsebina je vaša."
 msgid "Recommended"
 msgstr "Priporočeni"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Record again"
 msgstr "Posnemi znova"
@@ -16007,6 +16279,14 @@ msgstr "Obnovljen je neshranjen osnutek. Preglejte ga, preden z njim prepišete 
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Recruiter"
 msgstr "Zaposlovalec"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Recruiter inquiries on this browser."
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "Recruiter reply"
@@ -16239,6 +16519,7 @@ msgid "remote only"
 msgstr "samo na daljavo"
 
 #: src/features/career/offers.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote only"
 msgstr "Samo na daljavo"
 
@@ -16308,6 +16589,10 @@ msgstr "Odstrani polje"
 #: src/features/applications/components/file-attachment-field.tsx
 msgid "Remove file"
 msgstr "Odstrani datoteko"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Remove link"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/settings/profile.tsx
@@ -17114,6 +17399,10 @@ msgstr "Vloga, podjetje ali lokacija"
 msgid "Roles"
 msgstr "Vloge"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Roles, places and companies. Starts from your preferences; this schedule keeps its own copy."
 msgstr "Delovna mesta, kraji in podjetja. Začne se iz vaših želja; ta urnik hrani svojo kopijo."
@@ -17332,6 +17621,10 @@ msgstr "Popravljene pogoje shranite kot novo različico. Prejšnja različica os
 msgid "Save correction"
 msgstr "Shrani popravek"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 msgid "Save for other applications"
@@ -17362,6 +17655,10 @@ msgstr "Shrani zaposlitev, ustvari in odpri"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Save link"
 msgstr "Shrani povezavo"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save message without AI"
@@ -17571,6 +17868,10 @@ msgstr "Shranjena kopija"
 msgid "Saved description"
 msgstr "Shranjen opis"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
+
 #: src/features/assistant/remember-message.tsx
 msgid "Saved from your message as you wrote it. Nothing is sent to the AI."
 msgstr "Shranjeno iz vašega sporočila, kot ste ga napisali. Umetni inteligenci se nič ne pošilja."
@@ -17743,6 +18044,7 @@ msgid "Screening call debriefed {0}"
 msgstr "Analiza uvodnega klica {0}"
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Search"
 msgstr "Iskanje"
 
@@ -17810,6 +18112,10 @@ msgstr "Išči pisave …"
 #: src/components/input/icon-picker-grid.tsx
 msgid "Search for an icon"
 msgstr "Poišči ikono"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/command-palette/index.tsx
 msgid "Search or jump to"
@@ -18146,6 +18452,11 @@ msgstr "Pošlje oglas za delo, vaš povezani življenjepis in vklopljeno znanje 
 #: src/features/homepage/remember.tsx
 msgid "Sends this story and the facts switched on to your AI connection. Without one, nothing is sent."
 msgstr "Pošlje to zgodbo in vklopljena dejstva vaši povezavi AI. Brez nje se nič ne pošlje."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -19073,6 +19384,11 @@ msgstr "Eno pod drugim"
 msgid "Stacked headers"
 msgstr "Zložene glave"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19579,6 +19895,10 @@ msgstr "Preklopite na en stolpec"
 msgid "Switched to one column"
 msgstr "Preklop na en stolpec"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Sync needs attention. Check mailbox credentials or reconnect."
+msgstr ""
+
 #: src/features/resume/builder/draft.ts
 msgid "Synced changes made elsewhere."
 msgstr "Sinhronizirane spremembe, narejene drugje."
@@ -19645,6 +19965,10 @@ msgstr "Oznake ..."
 #: src/features/homepage/tailor.tsx
 msgid "Tailor"
 msgstr "Prilagodite se opisu delovnega mesta"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/resume/editor/check/job-match.tsx
@@ -21343,6 +21667,10 @@ msgstr "Spremljaj {0}"
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Sledite delovnemu mestu, na katerega se prijavljate, in povežite življenjepis, ki ste ga poslali."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "Tracked using Reactive Resume"
 msgstr "Spremljano z Reactive Resume"
@@ -21752,6 +22080,7 @@ msgstr "Zadržano"
 #: src/features/career/workspace/prepare-review.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/resume/builder/undo-toast.ts
 #: src/features/resume/editor/proposals/proposals.ts
 #: src/features/resume/editor/write/picture-settings.tsx
@@ -21792,6 +22121,10 @@ msgstr "Neznano"
 #: src/features/settings/account/sessions.tsx
 msgid "Unknown device"
 msgstr "Neznana naprava"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Unlink"
@@ -22213,6 +22546,7 @@ msgstr "Uporabniške raziskave"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/settings/account/profile.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Username"
 msgstr "Uporabniško ime"
 

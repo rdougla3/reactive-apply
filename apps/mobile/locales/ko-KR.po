@@ -170,6 +170,13 @@ msgstr "{0}(복사본)"
 msgid "{0} (mine)"
 msgstr "{0} (광산)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -383,6 +390,10 @@ msgstr "{count, plural, =2 {수정할 항목 2개.} =3 {수정할 항목 3개.} 
 #: src/features/builder/share/activity-model.ts
 msgid "{days, plural, one {expires in # day} other {expires in # days}}"
 msgstr "{days, plural, other {#일 후 만료}}"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "{days} days"
+msgstr ""
 
 #. placeholder {0}: document.application.company
 #: src/features/documents/display.ts
@@ -800,6 +811,10 @@ msgstr "면접을 추가해 준비하세요"
 msgid "Add an interview to prepare for it."
 msgstr "면접을 추가하면 준비할 수 있습니다."
 
+#: src/features/job-feed/feed.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Add award"
 msgstr "수상 추가"
@@ -852,6 +867,7 @@ msgstr "언어 추가"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Add link"
 msgstr "링크 추가"
 
@@ -1046,6 +1062,10 @@ msgstr "이 작업을 허용합니다"
 msgid "Almost none of your bullets carry a number."
 msgstr "숫자가 포함된 항목이 거의 없습니다."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Already covered"
 msgstr "이미 포함됨"
@@ -1101,6 +1121,10 @@ msgstr "API 키"
 msgid "API keys"
 msgstr "API 키"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Appearance"
 msgstr "모습"
@@ -1112,6 +1136,11 @@ msgstr "화면, 언어, 알림"
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Appears on the page once it has a {primaryLabel}."
 msgstr "{primaryLabel}이(가) 있으면 페이지에 표시됩니다."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Applicant integrations"
+msgstr ""
 
 #: src/features/letters/letter-screen.tsx
 msgid "Application"
@@ -1134,6 +1163,10 @@ msgstr "지원 메모"
 #: src/features/settings/SettingsScreen.tsx
 msgid "Application profile"
 msgstr "지원용 프로필"
+
+#: src/features/job-feed/feed.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/career/coach.tsx
@@ -1462,6 +1495,10 @@ msgstr "이력서 가져오기"
 msgid "Bring your resume"
 msgstr "이력서를 가져오세요"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "내장 리더"
@@ -1621,6 +1658,10 @@ msgstr "이메일을 확인하세요"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "입력 내용을 확인하고 다시 시도하세요."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -1823,6 +1864,10 @@ msgstr "코치"
 msgid "Code, 6 digits"
 msgstr "6자리 코드"
 
+#: src/features/job-feed/feed.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
 #: src/features/letters/design-screen.tsx
@@ -1911,6 +1956,22 @@ msgstr "코치를 사용하려면 AI 제공업체를 연결하세요"
 msgid "Connect an application"
 msgstr "애플리케이션 연결"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail in your browser while signed in to the same account."
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "Connect to make this format."
 msgstr "이 형식을 만들려면 연결하세요."
@@ -1920,6 +1981,7 @@ msgid "Connect to search everything."
 msgstr "모든 항목을 검색하려면 연결하세요."
 
 #: src/features/settings/AIScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Connected"
 msgstr "연결됨"
 
@@ -1935,6 +1997,10 @@ msgstr "연결된 애플리케이션"
 #: src/features/settings/AccountScreen.tsx
 msgid "Connected apps"
 msgstr "연결된 앱"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 #: src/features/public/ats-messages.ts
@@ -2106,6 +2172,10 @@ msgstr "일부 항목을 삭제할 수 없습니다. 휴지통을 새로고침�
 msgid "Couldn't delete this provider. Try again."
 msgstr "이 제공업체를 삭제할 수 없습니다. 다시 시도하세요."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "일부 문서를 다운로드할 수 없습니다. 완료된 파일은 보관됩니다. 다시 시도하세요."
@@ -2154,6 +2224,18 @@ msgstr "보관함을 불러올 수 없습니다. 다시 시도해 주세요."
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't load connected applications. Try again."
 msgstr "연결된 앱을 불러오지 못했습니다. 다시 시도하세요."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load jobs. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load mail. Try again."
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
@@ -2294,6 +2376,10 @@ msgstr "서류를 복원할 수 없습니다. 다시 시도해 보세요."
 msgid "Couldn't restore the item. Try again."
 msgstr "항목을 복원할 수 없습니다. 다시 시도하세요."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/builder/preview/preview-screen.tsx
 msgid "Couldn't restore this version. Try again."
 msgstr "이 버전을 복원하지 못했습니다. 다시 시도하세요."
@@ -2305,6 +2391,10 @@ msgstr "이 연결을 취소할 수 없습니다. 다시 시도해 보세요."
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't revoke this key. Try again."
 msgstr "이 키를 폐기하지 못했습니다. 다시 시도하세요."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Couldn't save that change. Try again. Your words are kept on this device."
@@ -2327,6 +2417,10 @@ msgstr "제안을 저장할 수 없습니다. 조건을 확인하고 다시 시�
 msgid "Couldn't save the timezone. Try again."
 msgstr "시간대를 저장할 수 없습니다. 다시 시도해 보세요."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't save this provider. Test the connection and try again."
 msgstr "이 제공업체를 저장할 수 없습니다. 연결을 테스트하고 다시 시도하세요."
@@ -2334,6 +2428,10 @@ msgstr "이 제공업체를 저장할 수 없습니다. 연결을 테스트하�
 #: src/features/career/schedules.tsx
 msgid "Couldn't save this schedule. Try again."
 msgstr "이 일정을 저장할 수 없습니다. 다시 시도해 보세요."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save your changes. Check the settings and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
@@ -2417,6 +2515,10 @@ msgstr "지원을 업데이트할 수 없습니다. 다시 시도해 보세요."
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Couldn't update this document. Try again."
 msgstr "이 문서를 업데이트할 수 없습니다. 다시 시도하세요."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
@@ -2703,6 +2805,7 @@ msgid "Discard changes?"
 msgstr "변경 사항을 버릴까요?"
 
 #: src/features/settings/AccessScreens.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Disconnect"
 msgstr "연결 해제"
 
@@ -2729,6 +2832,10 @@ msgstr "채용 탐색 꺼짐."
 msgid "Discovery is paused."
 msgstr "채용 탐색 일시 중지됨."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Discovery uses the web-search connection configured by your server administrator."
 msgstr "채용 탐색은 서버 관리자가 설정한 웹 검색 연결을 사용합니다."
@@ -2737,8 +2844,13 @@ msgstr "채용 탐색은 서버 관리자가 설정한 웹 검색 연결을 사�
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "닫기"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
@@ -2974,6 +3086,7 @@ msgid "Email"
 msgstr "이메일"
 
 #: src/features/auth/SignInScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Email address"
 msgstr "이메일 주소"
 
@@ -3008,6 +3121,10 @@ msgstr "빈 항목 삭제됨"
 #: src/features/documents/trash.tsx
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "모든 지원 내역이 로드될 때까지 휴지통을 비울 수 없습니다."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "End"
@@ -3078,6 +3195,11 @@ msgstr "계정을 삭제하기 전에 비밀번호를 입력하거나 패스키�
 msgid "Enter your password."
 msgstr "비밀번호를 입력하세요."
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Entry"
+msgstr ""
+
 #: src/features/builder/shared/entries.ts
 msgid "Entry deleted"
 msgstr "항목이 삭제되었습니다."
@@ -3102,10 +3224,23 @@ msgstr "지분"
 msgid "Every editing session is kept."
 msgstr "모든 편집 세션이 보관됩니다."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
 msgstr "경력"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
@@ -3461,6 +3596,10 @@ msgstr "타임라인을 재구성할 수 있도록 각 직무에 \"2020년 1월 
 msgid "Give every role and qualification a date range."
 msgstr "모든 직무와 자격 사항에 날짜 범위를 추가하세요."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "Reactive Resume로 이동"
@@ -3485,6 +3624,10 @@ msgstr "흑연"
 msgid "Guest account"
 msgstr "게스트 계정"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Haptics"
 msgstr "햅틱"
@@ -3499,6 +3642,7 @@ msgid "Heading changed"
 msgstr "제목이 변경됨"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Headline"
 msgstr "헤드라인"
 
@@ -3564,6 +3708,10 @@ msgstr "채용팀"
 #: src/features/career/offers.tsx
 msgid "Holidays"
 msgstr "휴일"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/StageSheet.tsx
@@ -3650,6 +3798,10 @@ msgstr "무시하다"
 msgid "Images cover most of the page."
 msgstr "이미지가 페이지의 대부분을 차지하고 있습니다."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Import"
 msgstr "가져오기"
@@ -3679,6 +3831,10 @@ msgstr "CSV에서 가져오기"
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "이력서 가져오기 또는 만들기"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
@@ -3714,6 +3870,10 @@ msgstr "오퍼 단계, 조건 미입력"
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "두 줄이 하나로 합쳐지지 않도록 줄 간격을 늘리세요."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Ink blue"
 msgstr "잉크 블루"
@@ -3728,6 +3888,11 @@ msgstr "인사이트"
 msgid "Interests"
 msgstr "관심사"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Internship"
+msgstr ""
+
 #: src/features/applications/model.ts
 msgid "interview"
 msgstr "면접"
@@ -3735,6 +3900,10 @@ msgstr "면접"
 #: src/features/applications/model.ts
 msgid "Interview"
 msgstr "면접"
+
+#: src/features/job-feed/feed.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/workspace/PrepScreen.tsx
@@ -3836,6 +4005,14 @@ msgstr "저장된 키가 삭제됩니다."
 #: src/features/career/preferences.tsx
 msgid "Job boards and 12 company sites"
 msgstr "채용 사이트 및 회사 사이트 12개"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
@@ -4002,6 +4179,11 @@ msgstr "마지막 세션 오늘"
 msgid "Last session yesterday"
 msgstr "마지막 세션 어제"
 
+#. placeholder {0}: new Date(connection.lastSyncedAt).toLocaleString()
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #: src/ui/ChatFollow.tsx
 msgid "Latest"
 msgstr "최신"
@@ -4016,6 +4198,11 @@ msgstr "텍스트를 가로로 배치하세요. 회전된 텍스트는 누락되
 #: src/features/public/ats-messages.ts
 msgid "Layout"
 msgstr "레이아웃"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Leave at least half an inch around the page."
@@ -4136,6 +4323,14 @@ msgstr "링크가 클립보드에 복사됨"
 msgid "Link expires"
 msgstr "링크 만료"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link Hub saved"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link label"
+msgstr "링크 레이블"
+
 #: src/features/documents/actions.tsx
 msgid "Link to an application…"
 msgstr "지원 내역에 연결…"
@@ -4143,6 +4338,10 @@ msgstr "지원 내역에 연결…"
 #: src/features/builder/check/issues.ts
 msgid "Link updated"
 msgstr "링크가 업데이트되었습니다."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link URL"
+msgstr ""
 
 #. placeholder {0}: doc.name
 #: src/features/applications/detail-sheets.tsx
@@ -4168,6 +4367,10 @@ msgstr "사용하는 도구와 기술을 나열하세요. 채용 담당자는 �
 #: src/features/auth/ConsentScreen.tsx
 msgid "Loading connection request…"
 msgstr "연결 요청을 불러오는 중…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading jobs…"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
@@ -4220,6 +4423,18 @@ msgstr "Lumen 자기소개서"
 msgid "Lumen posting"
 msgstr "Lumen 공고"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Mail to review"
+msgstr ""
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Main column"
 msgstr "주 열"
@@ -4251,6 +4466,10 @@ msgstr "이 이력서를 대표 이력서로 설정할까요?"
 #: src/features/documents/actions.tsx
 msgid "Makes a copy linked to an application"
 msgstr "지원 내역에 연결된 사본 생성"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Manage browser push alerts in the browser where you want to receive them."
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Managed by your server"
@@ -4304,6 +4523,15 @@ msgstr "이력서 맞추기"
 msgid "Match the resume, write the letter, track it"
 msgstr "이력서 맞추기, 자기소개서 작성, 지원 추적"
 
+#: src/features/job-feed/feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/feed.tsx
+msgid "Matches: {0}"
+msgstr ""
+
 #: src/features/workspace/shared.tsx
 msgid "Matching your facts"
 msgstr "사실과 맞춰 보는 중"
@@ -4340,6 +4568,11 @@ msgstr "메시지 초안"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Messages"
 msgstr "메시지"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
@@ -4821,6 +5054,10 @@ msgstr "“{debounced}” 검색 결과가 없습니다. 다른 단어를 사용
 msgid "No matching documents"
 msgstr "일치하는 문서 없음"
 
+#: src/features/job-feed/feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/builder/share/activity-model.ts
 msgid "No new comments"
 msgstr "새 댓글 없음"
@@ -4945,6 +5182,7 @@ msgstr "아직 검사 안 됨"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "비교할 지원이 아직 충분하지 않습니다. 각각 3건이 필요합니다."
 
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "나와 맞지 않음"
@@ -5419,6 +5657,7 @@ msgid "Pause"
 msgstr "일시 중지"
 
 #: src/features/career/schedules.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Paused"
 msgstr "일시중지됨"
 
@@ -5503,6 +5742,10 @@ msgstr "일반 텍스트"
 msgid "Plum"
 msgstr "자두색"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Port"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "직책"
@@ -5574,6 +5817,10 @@ msgstr "이 스토리 연습하기"
 msgid "Practise likely questions aloud"
 msgstr "예상 질문을 소리 내어 연습하세요"
 
+#: src/features/job-feed/feed.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "단일 열을 사용하거나, 사이드 열은 짧고 독립적인 목록으로만 유지하세요."
@@ -5617,6 +5864,10 @@ msgstr "준비 중…"
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Present"
 msgstr "현재"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Previous month"
@@ -5799,6 +6050,7 @@ msgid "Read only"
 msgstr "읽기 전용 액세스"
 
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Read posting"
 msgstr "채용 공고 읽기"
 
@@ -5898,6 +6150,10 @@ msgstr "최근 검색"
 msgid "Recipient"
 msgstr "수신인"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/workspace/Recorder.tsx
 msgid "Record again"
 msgstr "다시 녹음"
@@ -5917,6 +6173,10 @@ msgstr "녹음 중. 탭하여 중지하세요."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "녹음"
+
+#: src/features/job-feed/feed.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -5942,6 +6202,10 @@ msgstr "성찰"
 #: src/ui/PullToRefresh.tsx
 msgid "Refresh"
 msgstr "새로고침"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Refresh integrations"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "Refresh the briefing 24 hours before"
@@ -5988,6 +6252,10 @@ msgstr "하루 전에 알림"
 msgid "Reminder"
 msgstr "알림"
 
+#: src/features/job-feed/feed.tsx
+msgid "Remote only"
+msgstr "원격만"
+
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
 msgstr "삭제 예정일: {date}"
@@ -5996,6 +6264,10 @@ msgstr "삭제 예정일: {date}"
 #: src/features/documents/search.tsx
 msgid "Remove"
 msgstr "제거하다"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Remove link"
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Remove password"
@@ -6222,6 +6494,8 @@ msgstr "이력서"
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -6305,6 +6579,10 @@ msgstr "직무"
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "직무"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6390,6 +6668,10 @@ msgstr "비밀번호와 권한 제한이 없는 보호되지 않은 사본으로
 msgid "Save and prepare resume"
 msgstr "이력서 저장 및 준비"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "면접 저장"
@@ -6398,6 +6680,10 @@ msgstr "면접 저장"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save job"
 msgstr "직업 저장"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
@@ -6446,6 +6732,10 @@ msgstr "{0} 저장됨"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Saved briefings, fit results and drafts"
 msgstr "저장된 면접 자료, 적합도 결과, 초안"
+
+#: src/features/job-feed/feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/settings/AccountScreen.tsx
@@ -6512,6 +6802,7 @@ msgid "Scrolls to the newest message"
 msgstr "최신 메시지로 스크롤합니다"
 
 #: src/features/documents/library.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Search"
@@ -6524,6 +6815,10 @@ msgstr "전체 검색"
 #: src/features/career/facts.tsx
 msgid "Search facts"
 msgstr "사실 검색"
+
+#: src/features/job-feed/feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
@@ -6612,6 +6907,11 @@ msgstr "{label}에 보낼까요?"
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "공고와 이력서를 {0}에 전송하며 요금이 발생할 수 있음"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
@@ -6936,6 +7236,11 @@ msgstr "\"2022년 3월\"처럼 월을 정확히 표기하세요."
 msgid "spoken"
 msgstr "음성"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Stage"
@@ -7151,6 +7456,10 @@ msgstr "태그(쉼표로 구분)"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "태그…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -7781,6 +8090,10 @@ msgstr "지원 목록에서 추적"
 msgid "Track your first job"
 msgstr "첫 번째 직업 추적"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Traditional"
 msgstr "전통적인"
@@ -7909,9 +8222,14 @@ msgstr "“{0}” 항목의 보관을 해제했습니다"
 #: src/features/career/facts.tsx
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "끄르다"
+
+#: src/features/job-feed/feed.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
@@ -8141,6 +8459,7 @@ msgstr "새 직무 탐색과 적합도 판단에 사용됩니다."
 #: src/features/auth/SignInScreen.tsx
 #: src/features/builder/shared/model.ts
 #: src/features/settings/AccountScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "사용자 이름"
 

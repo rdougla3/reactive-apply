@@ -132,6 +132,13 @@ export const authService = {
 			// This existing backup section carries AI conversations; older archive clients preserve new fields here.
 			career: {
 				...(await careerService.exportData(input.userId)),
+				jobDismissals: await db
+					.select({
+						jobPostingId: schema.jobPostingDismissal.jobPostingId,
+						createdAt: schema.jobPostingDismissal.createdAt,
+					})
+					.from(schema.jobPostingDismissal)
+					.where(eq(schema.jobPostingDismissal.userId, input.userId)),
 				aiRequests: await db
 					.select({
 						id: schema.aiRequest.id,

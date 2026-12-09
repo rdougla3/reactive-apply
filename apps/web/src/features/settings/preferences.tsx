@@ -12,6 +12,7 @@ import { Kbd } from "@reactive-resume/ui/components/kbd";
 import { RadioGroup, RadioGroupItem } from "@reactive-resume/ui/components/radio-group";
 import { Switch } from "@reactive-resume/ui/components/switch";
 import { cn } from "@reactive-resume/utils/style";
+import { ApplicantIntegrations } from "./applicant-integrations";
 import { SettingsRow, SettingsSection } from "./section";
 import { deviceTimeZone, useSaveTimezone } from "./use-save-timezone";
 import { List, ListRow } from "@/components/calm/list-row";
@@ -80,6 +81,7 @@ export function PreferencesSettings() {
 					/>
 				</List>
 			</SettingsSection>
+			<ApplicantIntegrations />
 		</>
 	);
 }

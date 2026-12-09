@@ -41,6 +41,15 @@ describe("mailSyncService & Draft->Applied transition engine", () => {
 		);
 	});
 
+	it("rejects OAuth state created for a different browser account before exchanging credentials", async () => {
+		const state = await encodeGmailOAuthState({ userId: "alice", lookbackDays: 7, nonce: "synthetic" });
+		const fetchImpl = vi.fn<typeof fetch>();
+		await expect(
+			mailSyncService.completeGmailOAuthCallback({ code: "synthetic", state, expectedUserId: "bob", fetchImpl }),
+		).rejects.toThrow(/Account changed/);
+		expect(fetchImpl).not.toHaveBeenCalled();
+	});
+
 	it("promotes Studio Draft ('saved') to 'applied' on receipt email and surfaces unmatched quick-applies", () => {
 		expect(normalizeCompanySlug("Cloudflare, Inc.")).toBe("cloudflare");
 

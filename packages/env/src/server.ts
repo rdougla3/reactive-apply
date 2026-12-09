@@ -211,6 +211,7 @@ export const env = createEnv({
 		ENCRYPTION_SECRET: z.string().min(32, "ENCRYPTION_SECRET must be at least 32 characters").optional(),
 		CRON_SECRET: z.string().min(16, "CRON_SECRET must be at least 16 characters").optional(),
 		INTERNAL_SYNC_SECRET: z.string().min(32, "INTERNAL_SYNC_SECRET must be at least 32 characters").optional(),
+		VAPID_SUBJECT: z.url({ protocol: /^(https|mailto)$/ }).optional(),
 		VAPID_PUBLIC_KEY: z.string().trim().min(1).optional(),
 		VAPID_PRIVATE_KEY: z.string().trim().min(1).optional(),
 

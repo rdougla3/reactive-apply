@@ -745,6 +745,13 @@ msgstr "{0} (نسخة)"
 msgid "{0} (mine)"
 msgstr "{0} (نسختي)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2105,6 +2112,7 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "٣ مدعومة · ١ جزئيًا · ١ مفقودة"
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "30 days"
 msgstr "٣٠ يوما"
 
@@ -2112,11 +2120,16 @@ msgstr "٣٠ يوما"
 msgid "40% faster reviews"
 msgstr "مراجعات أسرع بنسبة ٤٠%"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "7 days"
+msgstr ""
+
 #: src/features/homepage/faq.tsx
 msgid "9 short answers to what people ask before they start. Anything else, ask on <0>Discord</0>."
 msgstr "٩ إجابات قصيرة عمّا يسأل عنه الناس قبل أن يبدؤوا. لأي سؤال آخر، اسأل على <0>Discord</0>."
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "90 days"
 msgstr "٩٠ يوما"
 
@@ -2776,6 +2789,10 @@ msgstr "إضافة طلب"
 msgid "Add as a new stage"
 msgstr "إضافة كمرحلة جديدة"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Add contact"
@@ -2823,6 +2840,7 @@ msgid "Add keyword"
 msgstr "إضافة كلمة رئيسية"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Add link"
 msgstr "إضافة رابط"
@@ -3233,6 +3251,10 @@ msgstr "السماح بهذه العملية"
 msgid "Almost none of your bullets carry a number."
 msgstr "لا تكاد أي من نقاطك تحتوي على رقم."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/career/workspace/fit-local.tsx
 msgid "Already covered"
 msgstr "مُغطّى بالفعل"
@@ -3443,6 +3465,10 @@ msgstr "مفاتيح API"
 msgid "API keys and MCP"
 msgstr "مفاتيح API و MCP"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
 msgstr "مظهر"
@@ -3521,6 +3547,10 @@ msgstr "ملف الطلب"
 #: src/features/feedback/review-page.tsx
 msgid "Application progress"
 msgstr "تقدّم الطلب"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
@@ -4379,6 +4409,10 @@ msgstr "يُدخل هذا الملف في سيرة ذاتية مجانية وي�
 msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
 msgstr "تصفح قوالب السيرة الذاتية المجانية، وقارن بين التخطيطات المكونة من عمود واحد وعمودين، وقم بتنزيل نماذج ملفات PDF. قم بتخصيص سيرتك الذاتية وتصديرها إلى PDF أو Microsoft Word."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/features/homepage/hero.tsx
 msgid "Build a professional resume, download it as PDF or Word, and manage your job search in one place. Free templates, no ads, no paywall."
 msgstr "أنشئ سيرة ذاتية احترافية، ونزّلها بصيغة PDF أو Microsoft Word، وأدِر بحثك عن وظيفة في مكان واحد. قوالب مجانية، بلا إعلانات، بلا جدار دفع."
@@ -4867,6 +4901,10 @@ msgstr "تحقق من اتصالك وحاول مرة أخرى."
 msgid "Check your email"
 msgstr "تحقق من بريدك الإلكتروني"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/homepage/check.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "تحقق من إمكانية قراءة ATS لسيرتك الذاتية"
@@ -5311,6 +5349,10 @@ msgstr "المدرّب"
 msgid "Code"
 msgstr "رمز برمجي"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/components/calm/category-strip.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -5564,12 +5606,25 @@ msgstr "اربط مزوّد ذكاء اصطناعي في الإعدادات لت
 msgid "Connect an application"
 msgstr "قم بتوصيل التطبيق"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
 #: src/features/assistant/chat-chrome.tsx
 msgid "Connect another…"
 msgstr "ربط آخر…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Connected"
 msgstr "متصل"
 
@@ -5606,6 +5661,10 @@ msgstr "الاتصال: {text}"
 #: src/features/settings/ai/providers.tsx
 msgid "Connections"
 msgstr "الاتصالات"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5943,6 +6002,10 @@ msgstr "تعذّرت أرشفة المستندات المحددة. حاول مر
 msgid "Couldn't attach the file. Try again."
 msgstr "تعذر إرفاق الملف. حاول مرة أخرى."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't change push alerts. Check browser permissions and try again."
+msgstr ""
+
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "Couldn't change the design. Try again."
 msgstr "لم أستطع تغيير التصميم. حاول ثانية."
@@ -5993,6 +6056,10 @@ msgstr "تعذّر إكمال هذا الاتصال. أعد بدء الاتصا�
 #: src/features/career/workspace/messages.tsx
 msgid "Couldn't confirm the application move. Reload this application before retrying."
 msgstr "تعذّر تأكيد نقل الطلب. أعد تحميل هذا الطلب قبل إعادة المحاولة."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't connect this mailbox. Check the settings and try again."
+msgstr ""
 
 #. Fallback toast when linking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
@@ -6092,10 +6159,18 @@ msgstr "تعذّر حذف هذا الجدول. حاول مرة أخرى."
 msgid "Couldn't delete your account. Try again."
 msgstr "تعذّر حذف حسابك. حاول مرة أخرى."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't disconnect this mailbox. Try again."
+msgstr ""
+
 #. Fallback toast when unlinking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
 msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "تعذّر إلغاء ربط حسابك على {providerName}. حاول مرة أخرى."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -6113,6 +6188,10 @@ msgstr "تعذّر تصدير بياناتك. حاول مرة أخرى."
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Couldn't fill in the fields. Try again, or fill them in yourself."
 msgstr "تعذّر ملء الحقول. حاول مرة أخرى، أو املأها بنفسك."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't finish connecting Gmail. Verify your Google account and try again."
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't forget that fact. Try again."
@@ -6412,6 +6491,10 @@ msgstr "تعذرت إعادة تسمية مفتاح المرور. حاول مر�
 msgid "Couldn't rename this conversation. Try again."
 msgstr "تعذّرت إعادة تسمية هذه المحادثة. حاول مرة أخرى."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't request mail history. Try again."
+msgstr ""
+
 #: src/features/auth/pages/reset-password.tsx
 msgid "Couldn't reset your password. Try again."
 msgstr "تعذّرت إعادة تعيين كلمة المرور. حاول مرة أخرى."
@@ -6433,6 +6516,10 @@ msgstr "تعذّرت استعادة المستندات المحددة. حاول 
 msgid "Couldn't restore them. Try again."
 msgstr "تعذّرت استعادتها. حاول مرة أخرى."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't revoke the key. Try again."
 msgstr "تعذّر إلغاء المفتاح. حاول مرة أخرى."
@@ -6440,6 +6527,14 @@ msgstr "تعذّر إلغاء المفتاح. حاول مرة أخرى."
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Couldn't revoke this connection. Try again."
 msgstr "تعذّر إلغاء هذا الاتصال. حاول مرة أخرى."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save discovery preferences. Try again."
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/hooks.ts
 #: src/features/career/workspace/apply.tsx
@@ -6525,6 +6620,10 @@ msgstr "تعذّر حفظ الوسوم. حاول مرة أخرى."
 #: src/features/settings/use-save-timezone.ts
 msgid "Couldn't save the timezone. Try again."
 msgstr "تعذّر حفظ المنطقة الزمنية. حاول مرة أخرى."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -6630,6 +6729,10 @@ msgstr "تعذّر تسجيل الخروج. حاول مرة أخرى."
 #: src/features/auth/pages/error.tsx
 msgid "Couldn't sign you in."
 msgstr "تعذّر تسجيل دخولك."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't start Gmail connection. Try again."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't start recording. Choose an audio file, or type your answer."
@@ -6758,6 +6861,10 @@ msgstr "تعذر تحديث المخطط الزمني. حاول ثانية."
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "Couldn't update this letter's versions. Try again."
 msgstr "تعذّر تحديث إصدارات هذه الرسالة. حاول مرة أخرى."
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Couldn't upload the photo. Choose a readable PNG, JPEG, WebP or GIF photo up to 10 MB, then try again."
@@ -7587,6 +7694,7 @@ msgstr "تجاهل التغييرات غير المحفوظة؟"
 
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/connected-apps.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Disconnect"
 msgstr "قطع الاتصال"
 
@@ -7606,13 +7714,22 @@ msgstr "قُطع الاتصال بـ “{name}”."
 msgid "Disconnecting your {providerName} account…"
 msgstr "جارٍ إلغاء ربط حسابك على {providerName}…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
+#: src/features/mail-sync/triage-banner.tsx
 #: src/features/resume/editor/write/write-panel.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Dismiss"
 msgstr "رفض"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/settings/project-links.ts
 msgid "Docs"
@@ -8285,6 +8402,7 @@ msgstr "البريد الإلكتروني (اختياري)"
 #. Label for email input on registration form
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/register.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Email address"
 msgstr "عنوان البريد الإلكتروني"
 
@@ -8340,6 +8458,10 @@ msgstr "إفراغ سلة المهملات؟"
 #: src/features/trash/trash-page.tsx
 msgid "Empty Trash…"
 msgstr "إفراغ سلة المهملات…"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "End"
@@ -8509,6 +8631,11 @@ msgstr "المؤسسات الكبرى"
 msgid "Entries"
 msgstr "الإدخالات"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Entry"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/entry-row.tsx
 msgid "Entry {0} of {count}"
@@ -8615,6 +8742,15 @@ msgstr "الحد الأدنى بالضبط"
 msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
 msgstr "تبادل الملاحظات حول السير الذاتية، واطرح الأسئلة، وساعد في تشكيل Reactive Resume مع المجتمع."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Executive"
@@ -8632,9 +8768,14 @@ msgstr "متوقع"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "الخبرة"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Experience, Education and more"
@@ -9564,6 +9705,18 @@ msgstr "أعطِ القصة عنوانًا قبل أن تتمكن من الحف�
 msgid "Given name"
 msgstr "الاسم الأول"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connected"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection cancelled"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
 msgstr "اذهب إلى المنزل"
@@ -9637,6 +9790,10 @@ msgstr "الشبكة"
 msgid "Guest and account Career preferences differ. Your guest work is unchanged. Match Career preferences and Knowledge memory settings in both accounts before trying again."
 msgstr "تختلف تفضيلات المسار المهني بين حساب الضيف والحساب. عملك كضيف محفوظ. طابق تفضيلات المسار المهني وإعدادات ذاكرة المعرفة في الحسابين قبل المحاولة مجددًا."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/homepage/remember.tsx
 msgid "Happy to walk you through it on our call."
 msgstr "يسعدني أن أشرحه لك بالتفصيل خلال مكالمتنا."
@@ -9706,6 +9863,7 @@ msgstr "العناوين بخط {0}، {1} نقطة\n"
 "النص الأساسي بخط {2}، {3} نقطة"
 
 #: src/features/resume/editor/write/basics-card.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Headline"
 msgstr "المسمّى الوظيفي"
@@ -9887,6 +10045,10 @@ msgstr "الصفحة الرئيسية"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
 msgstr "خط أفقي"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Hosting and development are paid for by people like you. Optional tip:"
@@ -10129,6 +10291,10 @@ msgstr "القضايا التي تم تجاهلها عادت"
 msgid "Images cover most of the page."
 msgstr "تغطي الصور معظم الصفحة."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -10166,6 +10332,10 @@ msgstr "الاستيراد من ملف CSV"
 #: src/features/settings/ai/next-steps.tsx
 msgid "Import or create a resume"
 msgstr "استيراد أو إنشاء السيرة الذاتية"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Import progress"
@@ -10305,6 +10475,10 @@ msgstr "الإندونيسية"
 msgid "Inferred"
 msgstr "مُستنتَج"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
 msgstr "أزرق حبري"
@@ -10328,6 +10502,11 @@ msgstr "الاهتمامات"
 #: src/features/settings/preferences.tsx
 msgid "Interface language"
 msgstr "لغة الواجهة"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Internship"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10370,6 +10549,10 @@ msgstr "انتهت المقابلة"
 #: src/features/homepage/prepare.tsx
 msgid "Interview in {duration}"
 msgstr "المقابلة بعد {duration}"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview is in another timezone"
@@ -10613,6 +10796,14 @@ msgstr "مساحة عمل طلب التوظيف"
 #: src/features/career/workspace/preparation.tsx
 msgid "Job description"
 msgstr "وصف الوظيفة"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
@@ -11075,6 +11266,11 @@ msgstr "آخر رسالة {0}"
 msgid "Last run failed · open to check it"
 msgstr "فشل آخر تشغيل · افتحه للتحقق منه"
 
+#. placeholder {0}: when(connection.lastSyncedAt)
+#: src/features/settings/applicant-integrations.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #. placeholder {0}: i18n.date(new Date(record.reviewedAt), { day: "numeric", month: "short" })
 #. placeholder {1}: i18n.date(new Date(record.reviewedAt), { timeStyle: "short" })
 #: src/features/settings/profile.tsx
@@ -11111,6 +11307,11 @@ msgstr "رتّب النص أفقيًا. غالبًا ما يتم إسقاط ال
 #: src/libs/resume/section.tsx
 msgid "Layout"
 msgstr "التخطيط"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Lead across functions"
@@ -11453,7 +11654,12 @@ msgstr "انتهت صلاحية الرابط"
 msgid "Link expires"
 msgstr "انتهاء صلاحية الرابط"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link Hub saved"
+msgstr ""
+
 #: src/components/input/url-input.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Link label"
 msgstr "تسمية الرابط"
 
@@ -11492,6 +11698,10 @@ msgstr "تم إيقاف الارتباط. يتم الاحتفاظ بالعنوا
 #: src/features/resume/editor/check/issues.ts
 msgid "Link updated"
 msgstr "تم تحديث الرابط"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link URL"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Linked · not sent yet"
@@ -11634,6 +11844,10 @@ msgstr "جارٍ تحميل المستندات…"
 msgid "Loading interviews…"
 msgstr "جارٍ تحميل المقابلات…"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading jobs…"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "جارٍ تحميل المعرفة قبل الإرسال…"
@@ -11692,6 +11906,7 @@ msgstr "جارٍ تحميل مساحة العمل…"
 #: src/features/resume/editor/check/job-match.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
 msgstr "جارٍ التحميل …"
@@ -11827,6 +12042,14 @@ msgstr "مجلة"
 msgctxt "Template style tag"
 msgid "Magenta accent"
 msgstr "لمسة أرجوانية"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Mail to review"
+msgstr ""
 
 #. Layout editor column label for the primary content area
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/index.tsx
@@ -12047,6 +12270,10 @@ msgstr "مطابقة موضوع النظام"
 msgid "Match this posting"
 msgstr "قارن بهذا الإعلان"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
 #. placeholder {0}: resume.data.name
 #. placeholder {1}: sent ? t` (sent ${sent})` : ""
 #: src/features/career/workspace/fit-local.tsx
@@ -12065,6 +12292,11 @@ msgstr "المطابقات هي كلمات تشترك فيها تفضيلاتك 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "يطابق السيرة الذاتية ({summary})."
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matches: {0}"
+msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
@@ -12160,6 +12392,11 @@ msgstr "لم تعد الرسائل أعلاه تُرسل إلى الذكاء ا�
 #: src/features/career/workspace/practise.tsx
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "الميكروفون محظور. اسمح به في إعدادات متصفحك، أو اكتب إجابتك."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "min"
@@ -13095,6 +13332,10 @@ msgstr "لم يعد مدعومًا بـ: {0}"
 msgid "No matching applications"
 msgstr "لا توجد طلبات عمل مطابقة"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "لا توجد إجابات محفوظة مطابقة. امسح البحث لرؤية جميع الإجابات."
@@ -13402,6 +13643,7 @@ msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "لا يكفي للمقارنة بعد: يتطلب 3 من كل منها."
 
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "ليست لي"
 
@@ -14107,6 +14349,7 @@ msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "افتح محاولة لمقارنتها بهذه ومعرفة ما تحسّن."
 
 #: src/features/career/offers.tsx
+#: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
 msgstr "فتح الطلب"
 
@@ -14712,6 +14955,10 @@ msgstr "اللصق يملأ الحقول تلقائياً."
 msgid "Pause the list of languages"
 msgstr "قم بإيقاف قائمة اللغات مؤقتًا"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Paused"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Paused · {line}"
@@ -14735,6 +14982,10 @@ msgstr "تنزيل PDF متوقف"
 #: src/features/resume/share/share-panel.tsx
 msgid "PDF download on"
 msgstr "تنزيل PDF مفعّل"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "PDF header links"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 msgid "PDF import"
@@ -14953,6 +15204,10 @@ msgctxt "Template style tag"
 msgid "Polished"
 msgstr "مصقول"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Port"
+msgstr ""
+
 #. Preset button for setting picture aspect ratio to portrait orientation
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Portrait"
@@ -15145,6 +15400,10 @@ msgstr "تتدرّب على قصتك “{0}”. السؤال محاكاة، ول
 msgid "Practicing your story “{0}”. The question is simulated."
 msgstr "تتدرّب على قصتك “{0}”. السؤال محاكاة."
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "يُفضَّل عمود واحد، أو إبقاء العمود الجانبي لقوائم قصيرة ومكتفية بذاتها."
@@ -15258,6 +15517,10 @@ msgstr "معاينة {0}"
 #: src/features/templates/gallery.tsx
 msgid "Preview {name} sample PDF"
 msgstr "معاينة {name} نموذج PDF"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/resume/share/web-page-preview.tsx
 msgid "Preview size"
@@ -15543,6 +15806,10 @@ msgstr "السحب من سيرتي الذاتية"
 msgid "Purple"
 msgstr "بنفسجي"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Push alerts are unavailable in this browser."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "ضع عنوان بريد إلكتروني بسيط بالقرب من أعلى الصفحة الأولى. فهو ما تصنّفك بموجبه معظم الأنظمة."
@@ -15752,6 +16019,7 @@ msgstr "صلاحية القراءة فقط لا يمكنها تغيير أي ش�
 
 #: src/features/ai/usage.tsx
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "قراءة إعلان الوظيفة"
 
@@ -15958,6 +16226,10 @@ msgstr "تمت تعبئة المستلم والتاريخ والتحية. الن
 msgid "Recommended"
 msgstr "موصى بها"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Record again"
 msgstr "سجّل مجددًا"
@@ -16007,6 +16279,14 @@ msgstr "تمت استعادة مسودة غير محفوظة. راجعها قب�
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Recruiter"
 msgstr "المجند"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Recruiter inquiries on this browser."
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "Recruiter reply"
@@ -16239,6 +16519,7 @@ msgid "remote only"
 msgstr "عن بُعد فقط"
 
 #: src/features/career/offers.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote only"
 msgstr "عن بُعد فقط"
 
@@ -16308,6 +16589,10 @@ msgstr "إزالة الحقل"
 #: src/features/applications/components/file-attachment-field.tsx
 msgid "Remove file"
 msgstr "إزالة الملف"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Remove link"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/settings/profile.tsx
@@ -17114,6 +17399,10 @@ msgstr "الدور أو الشركة أو الموقع"
 msgid "Roles"
 msgstr "الوظائف"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Roles, places and companies. Starts from your preferences; this schedule keeps its own copy."
 msgstr "الوظائف والأماكن والشركات. يبدأ من تفضيلاتك؛ ويحتفظ هذا الجدول بنسخته الخاصة."
@@ -17332,6 +17621,10 @@ msgstr "احفظ الشروط المصححة كنسخة جديدة. تظل ال�
 msgid "Save correction"
 msgstr "احفظ التصحيح"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 msgid "Save for other applications"
@@ -17362,6 +17655,10 @@ msgstr "حفظ الوظيفة وإنشاء النسخة وفتحها"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Save link"
 msgstr "حفظ الرابط"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save message without AI"
@@ -17571,6 +17868,10 @@ msgstr "النسخة المحفوظة"
 msgid "Saved description"
 msgstr "الوصف المحفوظ"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
+
 #: src/features/assistant/remember-message.tsx
 msgid "Saved from your message as you wrote it. Nothing is sent to the AI."
 msgstr "حُفظ من رسالتك كما كتبتها. لا يُرسل شيء إلى الذكاء الاصطناعي."
@@ -17743,6 +18044,7 @@ msgid "Screening call debriefed {0}"
 msgstr "تم تقييم المكالمة الأولية {0}"
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Search"
 msgstr "بحث"
 
@@ -17810,6 +18112,10 @@ msgstr "البحث عن الخطوط…"
 #: src/components/input/icon-picker-grid.tsx
 msgid "Search for an icon"
 msgstr "ابحث عن أيقونة"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/command-palette/index.tsx
 msgid "Search or jump to"
@@ -18146,6 +18452,11 @@ msgstr "يرسل إعلان الوظيفة وسيرتك الذاتية المر�
 #: src/features/homepage/remember.tsx
 msgid "Sends this story and the facts switched on to your AI connection. Without one, nothing is sent."
 msgstr "يرسل هذه القصة والحقائق المفعّلة إلى اتصال الذكاء الاصطناعي لديك. بدون اتصال، لا يُرسل شيء."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -19073,6 +19384,11 @@ msgstr "صفوف متراصة"
 msgid "Stacked headers"
 msgstr "عناوين متراكبة"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19579,6 +19895,10 @@ msgstr "التبديل إلى عمود واحد"
 msgid "Switched to one column"
 msgstr "تحولت إلى عمود واحد"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Sync needs attention. Check mailbox credentials or reconnect."
+msgstr ""
+
 #: src/features/resume/builder/draft.ts
 msgid "Synced changes made elsewhere."
 msgstr "تمت مزامنة التغييرات التي أُجريت في مكان آخر."
@@ -19645,6 +19965,10 @@ msgstr "العلامات…"
 #: src/features/homepage/tailor.tsx
 msgid "Tailor"
 msgstr "التكيف مع الوصف الوظيفي"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/resume/editor/check/job-match.tsx
@@ -21343,6 +21667,10 @@ msgstr "متابعة {0}"
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "تتبع الوظيفة التي تتقدم لها وقم بربط السيرة الذاتية التي أرسلتها."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "Tracked using Reactive Resume"
 msgstr "تمت المتابعة باستخدام Reactive Resume"
@@ -21752,6 +22080,7 @@ msgstr "رصين"
 #: src/features/career/workspace/prepare-review.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/resume/builder/undo-toast.ts
 #: src/features/resume/editor/proposals/proposals.ts
 #: src/features/resume/editor/write/picture-settings.tsx
@@ -21792,6 +22121,10 @@ msgstr "غير معروف"
 #: src/features/settings/account/sessions.tsx
 msgid "Unknown device"
 msgstr "جهاز غير معروف"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Unlink"
@@ -22213,6 +22546,7 @@ msgstr "بحث المستخدمين"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/settings/account/profile.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Username"
 msgstr "اسم المستخدم"
 

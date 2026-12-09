@@ -170,6 +170,13 @@ msgstr "{0} (ចម្លង)"
 msgid "{0} (mine)"
 msgstr "{0} (របស់ខ្ញុំ)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -383,6 +390,10 @@ msgstr "{count, plural, =2 {មានពីរចំណុចត្រូវក�
 #: src/features/builder/share/activity-model.ts
 msgid "{days, plural, one {expires in # day} other {expires in # days}}"
 msgstr "{days, plural, other {ផុតកំណត់ក្នុង # ថ្ងៃ}}"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "{days} days"
+msgstr ""
 
 #. placeholder {0}: document.application.company
 #: src/features/documents/display.ts
@@ -800,6 +811,10 @@ msgstr "បន្ថែមសម្ភាសន៍ដើម្បីត្រៀ
 msgid "Add an interview to prepare for it."
 msgstr "បន្ថែមសម្ភាសន៍ដើម្បីត្រៀមសម្រាប់វា។"
 
+#: src/features/job-feed/feed.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Add award"
 msgstr "បន្ថែមរង្វាន់"
@@ -852,6 +867,7 @@ msgstr "បន្ថែមភាសា"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Add link"
 msgstr "បន្ថែមតំណ"
 
@@ -1046,6 +1062,10 @@ msgstr "អនុញ្ញាតឱ្យប្រតិបត្តិការ
 msgid "Almost none of your bullets carry a number."
 msgstr "ស្ទើរតែគ្មានចំណុចគ្រាប់ណាមួយរបស់អ្នកមានលេខទេ។"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Already covered"
 msgstr "បានគ្របដណ្តប់រួចហើយ"
@@ -1101,6 +1121,10 @@ msgstr "គ្រាប់ចុច API"
 msgid "API keys"
 msgstr "គ្រាប់ចុច API"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Appearance"
 msgstr "រូបរាង"
@@ -1112,6 +1136,11 @@ msgstr "រូបរាង ភាសា ការជូនដំណឹង"
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Appears on the page once it has a {primaryLabel}."
 msgstr "បង្ហាញលើទំព័រពេលមាន {primaryLabel}។"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Applicant integrations"
+msgstr ""
 
 #: src/features/letters/letter-screen.tsx
 msgid "Application"
@@ -1134,6 +1163,10 @@ msgstr "កំណត់ត្រាពាក្យសុំ"
 #: src/features/settings/SettingsScreen.tsx
 msgid "Application profile"
 msgstr "ប្រវត្តិរូបដាក់ពាក្យ"
+
+#: src/features/job-feed/feed.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/career/coach.tsx
@@ -1462,6 +1495,10 @@ msgstr "នាំចូលប្រវត្តិរូបអ្នក"
 msgid "Bring your resume"
 msgstr "យកប្រវត្តិរូបអ្នកមក"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "កម្មវិធីអានដែលភ្ជាប់មកស្រាប់"
@@ -1621,6 +1658,10 @@ msgstr "ពិនិត្យអ៊ីមែលរបស់អ្នក"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "ពិនិត្យធាតុបញ្ចូល ហើយព្យាយាមម្តងទៀត។"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -1823,6 +1864,10 @@ msgstr "គ្រូបង្វឹក"
 msgid "Code, 6 digits"
 msgstr "កូដ 6 ខ្ទង់"
 
+#: src/features/job-feed/feed.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
 #: src/features/letters/design-screen.tsx
@@ -1911,6 +1956,22 @@ msgstr "ភ្ជាប់អ្នកផ្តល់ AI ដើម្បីប�
 msgid "Connect an application"
 msgstr "ភ្ជាប់កម្មវិធី"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail in your browser while signed in to the same account."
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "Connect to make this format."
 msgstr "ភ្ជាប់ដើម្បីបង្កើតទម្រង់នេះ។"
@@ -1920,6 +1981,7 @@ msgid "Connect to search everything."
 msgstr "ភ្ជាប់ដើម្បីស្វែងរកគ្រប់យ៉ាង។"
 
 #: src/features/settings/AIScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Connected"
 msgstr "បានភ្ជាប់"
 
@@ -1935,6 +1997,10 @@ msgstr "កម្មវិធីដែលបានភ្ជាប់"
 #: src/features/settings/AccountScreen.tsx
 msgid "Connected apps"
 msgstr "កម្មវិធីដែលបានភ្ជាប់"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 #: src/features/public/ats-messages.ts
@@ -2106,6 +2172,10 @@ msgstr "មិនអាចលុបគ្រប់ធាតុបាន។ ផ�
 msgid "Couldn't delete this provider. Try again."
 msgstr "មិនអាចលុបអ្នកផ្តល់នេះបាន។ ព្យាយាមម្តងទៀត។"
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "មិនអាចទាញយកគ្រប់ឯកសារបាន។ ឯកសារដែលរួចនៅរក្សាទុក។ ព្យាយាមម្តងទៀត។"
@@ -2154,6 +2224,18 @@ msgstr "មិនអាចផ្ទុកបណ្ណសារបានទេ។
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't load connected applications. Try again."
 msgstr "មិនអាចផ្ទុកកម្មវិធីដែលបានភ្ជាប់បានទេ។ សូមព្យាយាមម្ដងទៀត។"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load jobs. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load mail. Try again."
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
@@ -2294,6 +2376,10 @@ msgstr "មិនអាចស្ដារឯកសារឡើងវិញបា
 msgid "Couldn't restore the item. Try again."
 msgstr "មិនអាចស្តារធាតុបាន។ ព្យាយាមម្តងទៀត។"
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/builder/preview/preview-screen.tsx
 msgid "Couldn't restore this version. Try again."
 msgstr "មិនអាចស្ដារកំណែនេះបានទេ។ សូមព្យាយាមម្ដងទៀត។"
@@ -2305,6 +2391,10 @@ msgstr "មិនអាចដកហូតការតភ្ជាប់នេះ
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't revoke this key. Try again."
 msgstr "មិនអាចដកហូតសោនេះបានទេ។ សូមព្យាយាមម្ដងទៀត។"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Couldn't save that change. Try again. Your words are kept on this device."
@@ -2327,6 +2417,10 @@ msgstr "មិនអាចរក្សាទុកសំណើបាន។ ព�
 msgid "Couldn't save the timezone. Try again."
 msgstr "មិនអាចរក្សាទុកតំបន់ពេលវេលាបានទេ។ ព្យាយាមម្តងទៀត។"
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't save this provider. Test the connection and try again."
 msgstr "មិនអាចរក្សាទុកអ្នកផ្តល់នេះបាន។ សាកល្បងការតភ្ជាប់ហើយព្យាយាមម្តងទៀត។"
@@ -2334,6 +2428,10 @@ msgstr "មិនអាចរក្សាទុកអ្នកផ្តល់ន
 #: src/features/career/schedules.tsx
 msgid "Couldn't save this schedule. Try again."
 msgstr "មិនអាចរក្សាទុកកាលវិភាគនេះបានទេ។ ព្យាយាមម្តងទៀត។"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save your changes. Check the settings and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
@@ -2417,6 +2515,10 @@ msgstr "មិនអាចធ្វើបច្ចុប្បន្នភាព
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Couldn't update this document. Try again."
 msgstr "មិនអាចធ្វើបច្ចុប្បន្នភាពឯកសារនេះបាន។ ព្យាយាមម្តងទៀត។"
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
@@ -2703,6 +2805,7 @@ msgid "Discard changes?"
 msgstr "បោះបង់ការផ្លាស់ប្តូរ?"
 
 #: src/features/settings/AccessScreens.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Disconnect"
 msgstr "ផ្ដាច់"
 
@@ -2729,6 +2832,10 @@ msgstr "ការរកការងារស្វ័យប្រវត្តិ
 msgid "Discovery is paused."
 msgstr "ការរកការងារស្វ័យប្រវត្តិផ្អាក។"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Discovery uses the web-search connection configured by your server administrator."
 msgstr "ការរកការងារប្រើការតភ្ជាប់ស្វែងរកវេប ដែលអ្នកគ្រប់គ្រងម៉ាស៊ីនមេបានកំណត់។"
@@ -2737,8 +2844,13 @@ msgstr "ការរកការងារប្រើការតភ្ជាប
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "បដិសេធ"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
@@ -2974,6 +3086,7 @@ msgid "Email"
 msgstr "អ៊ីមែល"
 
 #: src/features/auth/SignInScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Email address"
 msgstr "អាសយដ្ឋានអ៊ីមែល"
 
@@ -3008,6 +3121,10 @@ msgstr "បានលុបធាតុទទេ"
 #: src/features/documents/trash.tsx
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "មិនអាចសម្អាតធុងសំរាម រហូតដល់ពាក្យសុំទាំងអស់ផ្ទុករួច។"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "End"
@@ -3078,6 +3195,11 @@ msgstr "បញ្ចូលពាក្យសម្ងាត់ ឬប្រើ p
 msgid "Enter your password."
 msgstr "បញ្ចូលពាក្យសម្ងាត់របស់អ្នក។"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Entry"
+msgstr ""
+
 #: src/features/builder/shared/entries.ts
 msgid "Entry deleted"
 msgstr "ធាតុត្រូវបានលុប"
@@ -3102,10 +3224,23 @@ msgstr "ភាគហ៊ុន"
 msgid "Every editing session is kept."
 msgstr "រាល់វគ្គកែសម្រួលត្រូវបានរក្សាទុក។"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
 msgstr "បទពិសោធន៍"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
@@ -3461,6 +3596,10 @@ msgstr "ផ្តល់ចន្លោះពេលដល់តួនាទីន
 msgid "Give every role and qualification a date range."
 msgstr "ផ្តល់ចន្លោះកាលបរិច្ឆេទដល់តួនាទី និងគុណវុឌ្ឍិនីមួយៗ។"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "ចូលទៅកាន់ Reactive Resume"
@@ -3485,6 +3624,10 @@ msgstr "ក្រាហ្វិច"
 msgid "Guest account"
 msgstr "គណនីភ្ញៀវ"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Haptics"
 msgstr "រំញ័រឆ្លើយតប"
@@ -3499,6 +3642,7 @@ msgid "Heading changed"
 msgstr "ក្បាលបានផ្លាស់ប្តូរ"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Headline"
 msgstr "ក្បាលសារពណ៌នាខ្លី"
 
@@ -3564,6 +3708,10 @@ msgstr "ក្រុមជួល"
 #: src/features/career/offers.tsx
 msgid "Holidays"
 msgstr "ថ្ងៃឈប់សម្រាក"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/StageSheet.tsx
@@ -3650,6 +3798,10 @@ msgstr "មិនអើពើ"
 msgid "Images cover most of the page."
 msgstr "រូបភាពគ្របដណ្តប់ភាគច្រើននៃទំព័រ។"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Import"
 msgstr "នាំចូល"
@@ -3679,6 +3831,10 @@ msgstr "នាំចូលពី CSV"
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "នាំចូល ឬបង្កើតប្រវត្តិរូបសង្ខេប"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
@@ -3714,6 +3870,10 @@ msgstr "នៅដំណាក់កាលផ្តល់ការងារ ម�
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "បង្កើនចន្លោះបន្ទាត់ ដើម្បីកុំឱ្យបន្ទាត់ពីរបញ្ចូលគ្នាទៅជាមួយ។"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Ink blue"
 msgstr "ទឹកថ្នាំពណ៌ខៀវ"
@@ -3728,6 +3888,11 @@ msgstr "ការយល់ដឹង"
 msgid "Interests"
 msgstr "ចំណាប់អារម្មណ៍"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Internship"
+msgstr ""
+
 #: src/features/applications/model.ts
 msgid "interview"
 msgstr "សម្ភាសន៍"
@@ -3735,6 +3900,10 @@ msgstr "សម្ភាសន៍"
 #: src/features/applications/model.ts
 msgid "Interview"
 msgstr "សម្ភាសន៍"
+
+#: src/features/job-feed/feed.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/workspace/PrepScreen.tsx
@@ -3836,6 +4005,14 @@ msgstr "សោដែលបានរក្សាទុកនឹងត្រូវ
 #: src/features/career/preferences.tsx
 msgid "Job boards and 12 company sites"
 msgstr "គេហទំព័រការងារ និងគេហទំព័រក្រុមហ៊ុន 12"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
@@ -4002,6 +4179,11 @@ msgstr "វគ្គចុងក្រោយថ្ងៃនេះ"
 msgid "Last session yesterday"
 msgstr "វគ្គចុងក្រោយម្សិលមិញ"
 
+#. placeholder {0}: new Date(connection.lastSyncedAt).toLocaleString()
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #: src/ui/ChatFollow.tsx
 msgid "Latest"
 msgstr "ថ្មីបំផុត"
@@ -4016,6 +4198,11 @@ msgstr "រៀបចំអត្ថបទតាមផ្ដេក។ អត្�
 #: src/features/public/ats-messages.ts
 msgid "Layout"
 msgstr "ប្លង់"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Leave at least half an inch around the page."
@@ -4136,6 +4323,14 @@ msgstr "បានចម្លងតំណទៅក្ដារតម្បៀត
 msgid "Link expires"
 msgstr "តំណផុតកំណត់"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link Hub saved"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link label"
+msgstr "ស្លាកតំណ"
+
 #: src/features/documents/actions.tsx
 msgid "Link to an application…"
 msgstr "ភ្ជាប់ទៅពាក្យសុំ…"
@@ -4143,6 +4338,10 @@ msgstr "ភ្ជាប់ទៅពាក្យសុំ…"
 #: src/features/builder/check/issues.ts
 msgid "Link updated"
 msgstr "បានធ្វើបច្ចុប្បន្នភាពតំណភ្ជាប់"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link URL"
+msgstr ""
 
 #. placeholder {0}: doc.name
 #: src/features/applications/detail-sheets.tsx
@@ -4168,6 +4367,10 @@ msgstr "រាយបញ្ជីឧបករណ៍ និងបច្ចេក�
 #: src/features/auth/ConsentScreen.tsx
 msgid "Loading connection request…"
 msgstr "កំពុងផ្ទុកសំណើការតភ្ជាប់…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading jobs…"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
@@ -4220,6 +4423,18 @@ msgstr "លិខិតអម Lumen"
 msgid "Lumen posting"
 msgstr "ប្រកាស Lumen"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Mail to review"
+msgstr ""
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Main column"
 msgstr "ជួរឈរចម្បង"
@@ -4251,6 +4466,10 @@ msgstr "កំណត់ប្រវត្តិរូបសង្ខេបនេ
 #: src/features/documents/actions.tsx
 msgid "Makes a copy linked to an application"
 msgstr "បង្កើតច្បាប់ចម្លងភ្ជាប់នឹងពាក្យសុំ"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Manage browser push alerts in the browser where you want to receive them."
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Managed by your server"
@@ -4304,6 +4523,15 @@ msgstr "កែប្រវត្តិរូបខ្ញុំឱ្យត្រ
 msgid "Match the resume, write the letter, track it"
 msgstr "កែប្រវត្តិរូប សរសេរលិខិត តាមដានពាក្យសុំ"
 
+#: src/features/job-feed/feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/feed.tsx
+msgid "Matches: {0}"
+msgstr ""
+
 #: src/features/workspace/shared.tsx
 msgid "Matching your facts"
 msgstr "កំពុងផ្គូផ្គងការពិតរបស់អ្នក"
@@ -4340,6 +4568,11 @@ msgstr "សេចក្តីព្រាងសារ"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Messages"
 msgstr "សារ"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
@@ -4821,6 +5054,10 @@ msgstr "គ្មានលទ្ធផលសម្រាប់ “{debounced}”
 msgid "No matching documents"
 msgstr "គ្មានឯកសារត្រូវគ្នា"
 
+#: src/features/job-feed/feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/builder/share/activity-model.ts
 msgid "No new comments"
 msgstr "គ្មានមតិថ្មី"
@@ -4945,6 +5182,7 @@ msgstr "មិនទាន់ពិនិត្យ"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "មិនទាន់មានពាក្យសុំការងារគ្រប់គ្រាន់ដើម្បីប្រៀបធៀបទេ៖ ត្រូវការ 3 នៃប្រភេទនីមួយៗ។"
 
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "មិនមែនសម្រាប់ខ្ញុំ"
@@ -5419,6 +5657,7 @@ msgid "Pause"
 msgstr "ផ្អាក"
 
 #: src/features/career/schedules.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Paused"
 msgstr "ផ្អាក"
 
@@ -5503,6 +5742,10 @@ msgstr "អត្ថបទធម្មតា"
 msgid "Plum"
 msgstr "ពណ៌ផ្លែព្រូន"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Port"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "តួនាទី"
@@ -5574,6 +5817,10 @@ msgstr "ហាត់រឿងនេះ"
 msgid "Practise likely questions aloud"
 msgstr "ហាត់ឆ្លើយសំណួរដែលអាចសួរដោយបញ្ចេញសំឡេង"
 
+#: src/features/job-feed/feed.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "ចូលចិត្តជួរឈរតែមួយ ឬរក្សាជួរឈរចំហៀងឱ្យមានតែបញ្ជីខ្លីៗ ពេញលេញដោយខ្លួនឯង។"
@@ -5617,6 +5864,10 @@ msgstr "កំពុងរៀបចំ…"
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Present"
 msgstr "បច្ចុប្បន្ន"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Previous month"
@@ -5799,6 +6050,7 @@ msgid "Read only"
 msgstr "ការចូលប្រើបានតែអាន"
 
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Read posting"
 msgstr "អានប្រកាសការងារ"
 
@@ -5898,6 +6150,10 @@ msgstr "ការស្វែងរកថ្មីៗ"
 msgid "Recipient"
 msgstr "អ្នកទទួល"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/workspace/Recorder.tsx
 msgid "Record again"
 msgstr "ថតម្តងទៀត"
@@ -5917,6 +6173,10 @@ msgstr "កំពុងថត។ ប៉ះដើម្បីបញ្ឈប់�
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "សំឡេងថត"
+
+#: src/features/job-feed/feed.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -5942,6 +6202,10 @@ msgstr "ការឆ្លុះបញ្ចាំង"
 #: src/ui/PullToRefresh.tsx
 msgid "Refresh"
 msgstr "ផ្ទុកឡើងវិញ"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Refresh integrations"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "Refresh the briefing 24 hours before"
@@ -5988,6 +6252,10 @@ msgstr "រំឭកខ្ញុំមួយថ្ងៃមុន"
 msgid "Reminder"
 msgstr "រំលឹក"
 
+#: src/features/job-feed/feed.tsx
+msgid "Remote only"
+msgstr "ពីចម្ងាយតែប៉ុណ្ណោះ"
+
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
 msgstr "កាលបរិច្ឆេទលុប៖ {date}"
@@ -5996,6 +6264,10 @@ msgstr "កាលបរិច្ឆេទលុប៖ {date}"
 #: src/features/documents/search.tsx
 msgid "Remove"
 msgstr "ដកចេញ"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Remove link"
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Remove password"
@@ -6222,6 +6494,8 @@ msgstr "ប្រវត្តិរូបសង្ខេប"
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -6305,6 +6579,10 @@ msgstr "មុខតំណែង"
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "តួនាទី"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6390,6 +6668,10 @@ msgstr "រក្សាទុកច្បាប់ចម្លងដែលមិ
 msgid "Save and prepare resume"
 msgstr "រក្សាទុក និងរៀបចំប្រវត្តិរូបសង្ខេប"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "រក្សាទុកការសម្ភាសន៍"
@@ -6398,6 +6680,10 @@ msgstr "រក្សាទុកការសម្ភាសន៍"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save job"
 msgstr "រក្សាទុកការងារ"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
@@ -6446,6 +6732,10 @@ msgstr "បានរក្សាទុក {0}"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Saved briefings, fit results and drafts"
 msgstr "ព័ត៌មានត្រៀម លទ្ធផលភាពសមរម្យ និងសេចក្តីព្រាងដែលរក្សាទុក"
+
+#: src/features/job-feed/feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/settings/AccountScreen.tsx
@@ -6512,6 +6802,7 @@ msgid "Scrolls to the newest message"
 msgstr "រំកិលទៅសារថ្មីបំផុត"
 
 #: src/features/documents/library.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Search"
@@ -6524,6 +6815,10 @@ msgstr "ស្វែងរកគ្រប់យ៉ាង"
 #: src/features/career/facts.tsx
 msgid "Search facts"
 msgstr "ស្វែងរកការពិត"
+
+#: src/features/job-feed/feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
@@ -6612,6 +6907,11 @@ msgstr "ផ្ញើទៅ {label}?"
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "ផ្ញើប្រកាសនិងប្រវត្តិរូបទៅ {0} ដែលអាចគិតថ្លៃ"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
@@ -6936,6 +7236,11 @@ msgstr "សរសេរឈ្មោះខែ ដូចជា \"មីនា 2022
 msgid "spoken"
 msgstr "និយាយ"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Stage"
@@ -7151,6 +7456,10 @@ msgstr "ស្លាក បំបែកដោយសញ្ញាក្បៀស"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "ស្លាក…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -7781,6 +8090,10 @@ msgstr "តាមដានក្នុងពាក្យសុំ"
 msgid "Track your first job"
 msgstr "តាមដានការងារដំបូងរបស់អ្នក។"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Traditional"
 msgstr "ប្រពៃណី"
@@ -7909,9 +8222,14 @@ msgstr "បានយក «{0}» ចេញពីបណ្ណសារ"
 #: src/features/career/facts.tsx
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "មិនធ្វើវិញ"
+
+#: src/features/job-feed/feed.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
@@ -8141,6 +8459,7 @@ msgstr "ប្រើរកតួនាទីថ្មី និងវាយត�
 #: src/features/auth/SignInScreen.tsx
 #: src/features/builder/shared/model.ts
 #: src/features/settings/AccountScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "ឈ្មោះ​អ្នក​ប្រើ"
 

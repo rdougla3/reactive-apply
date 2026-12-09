@@ -27,6 +27,34 @@ Saving waits while the automatic note is loading. If loading fails without any s
   />
 </Frame>
 
+## Review the server discovery feed
+
+On Applicant installations with the home daemon enabled, **Today → Matched jobs** is an additional feed from employer ATS boards and Remotive, plus optional JobSpy sources. It works without an AI or web-search connection. A scan runs on startup and every four hours; source failures can delay results.
+
+Use **Search**, **Remote only**, or **Experience** to narrow results. Empty search and **Saved experience preferences** use your saved career preferences. Remote starts from your saved office-days preference. Locations affect ranking; read the posting's geographic restrictions even for remote jobs. Unknown experience and pay remain visible. Known pay is annualized; different currencies are shown without conversion.
+
+Choose **Tailor & draft** to save an application and open **Apply**. Generate or edit documents there before submitting them yourself. Repeated presses return the same application. **Read posting** opens the source; **Not for me** hides the job for your account, with **Undo** in the confirmation toast.
+
+In web **Settings → Preferences**, or native **Settings → Preferences → Applicant integrations**, edit **Job discovery filters**. Enter excluded phrases and select experience levels. Track employer boards with one `greenhouse:company`, `lever:company`, or `ashby:company` per line. Base target roles, locations, office days, and minimum pay stay in Career preferences. Filters can be saved independently.
+
+The same settings screen manages Gmail or TLS IMAP, disconnects, and a 30-day backfill. Initial history can be 7, 30, or 90 days. Gmail availability depends on the server's credentials and access gate. Browser push requires browser permission and the server's VAPID configuration; native settings open browser preferences to manage that browser's subscription.
+
+**Today → Mail to review** shows unmatched application receipts and recent recruiter inquiries. **Add as applied** confirms a receipt once; **Dismiss** removes its prompt. Inquiry rows name the type and open the matching application's **Messages** when available. Mail bodies are not stored.
+
+<Frame caption="A fictional new account can review an unmatched receipt and save a discovered job alongside its first-run setup.">
+  <img
+    src="/images/guides/career/applicant-discovery.png"
+    alt="Today shows Fictional Pine Labs mail receipt with Add as applied and Dismiss, first-run resume setup, and a Fictional Cedar Labs Platform engineer posting with Tailor and draft, Read posting, and Not for me"
+  />
+</Frame>
+
+<Frame caption="Discovery filters save independently of base career preferences. This example tracks a fictional employer board.">
+  <img
+    src="/images/guides/career/applicant-discovery-settings.png"
+    alt="Job discovery filters with Travel required excluded, Senior experience selected, ashby:sample tracked board, and Save discovery filters"
+  />
+</Frame>
+
 ## Set what you are looking for
 
 In **Career → Knowledge → Preferences**, record target roles, places, minimum base salary, maximum office days and what matters to you. These help explain matches and unknown details.

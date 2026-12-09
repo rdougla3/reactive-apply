@@ -172,3 +172,12 @@ The smoke test creates, migrates, and deletes a new disposable database. It cove
 ## Backups and upgrades
 
 Back up PostgreSQL and R2, and preserve both secrets separately. Redeploy the same Worker and bindings after applying migrations. Keep the Durable Object migration history in `wrangler.jsonc`; do not remove an applied tag. Rolling back code does not roll back PostgreSQL schema or file changes. Moving from Docker/Vercel does not copy data or uploads automatically.
+
+## Applicant fork discovery and mail
+
+The Applicant fork's additional deployment procedure is in
+the repository runbook `.agents/docs/runbooks/applicant-deployment.md`.
+Use `AUTH_SECRET`, `ENCRYPTION_SECRET`, and `INTERNAL_SYNC_SECRET`; mail credentials also need the encryption secret.
+Browser delivery requires `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, and `VAPID_SUBJECT` (a contact mailto or HTTPS URL).
+The separate daemon uses the matching internal sync secret and makes outbound HTTPS requests only. The shared
+container needs no extra Python packages unless optional JobSpy is enabled through its host venv.

@@ -13,6 +13,8 @@ const rootPackageJson = JSON.parse(readFileSync(new URL("../../package.json", im
 // also loads external CommonJS packages through pnpm links it leaves out of the Function, so CommonJS dependencies
 // (ioredis, react-reconciler) are bundled together with their own dependencies.
 const bundledInteropPackages = new Set([
+	"@block65/webcrypto-web-push",
+	"uint8array-extras",
 	"ioredis",
 	"@ioredis/commands",
 	"cluster-key-slot",

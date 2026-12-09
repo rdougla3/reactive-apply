@@ -170,6 +170,13 @@ msgstr "{0} (ቅጂ)"
 msgid "{0} (mine)"
 msgstr "{0} (የእኔ)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -383,6 +390,10 @@ msgstr "{count, plural, one {አንድ የሚስተካከል ነገር።} =2 {�
 #: src/features/builder/share/activity-model.ts
 msgid "{days, plural, one {expires in # day} other {expires in # days}}"
 msgstr "{days, plural, one {በ# ቀን ያበቃል} other {በ# ቀናት ያበቃል}}"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "{days} days"
+msgstr ""
 
 #. placeholder {0}: document.application.company
 #: src/features/documents/display.ts
@@ -800,6 +811,10 @@ msgstr "ለመዘጋጀት ቃለ መጠይቅ ያክሉ"
 msgid "Add an interview to prepare for it."
 msgstr "ለመዘጋጀት ቃለ መጠይቅ ያክሉ።"
 
+#: src/features/job-feed/feed.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Add award"
 msgstr "ሽልማት ጨምር"
@@ -852,6 +867,7 @@ msgstr "ቋንቋ ጨምር"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Add link"
 msgstr "አገናኝ አክል"
 
@@ -1046,6 +1062,10 @@ msgstr "ይህን ክዋኔ ፍቀድ"
 msgid "Almost none of your bullets carry a number."
 msgstr "ከነጥቦችዎ ውስጥ ሞላ ጎደል አንዳቸውም ቁጥር አይዙም።"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Already covered"
 msgstr "አስቀድሞ ተሸፍኗል"
@@ -1101,6 +1121,10 @@ msgstr "API ቁልፍ"
 msgid "API keys"
 msgstr "API ቁልፎች"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Appearance"
 msgstr "መልክ"
@@ -1112,6 +1136,11 @@ msgstr "ገጽታ፣ ቋንቋ፣ ማሳወቂያዎች"
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Appears on the page once it has a {primaryLabel}."
 msgstr "{primaryLabel} ሲኖረው በገጹ ላይ ይታያል።"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Applicant integrations"
+msgstr ""
 
 #: src/features/letters/letter-screen.tsx
 msgid "Application"
@@ -1134,6 +1163,10 @@ msgstr "የማመልከቻ ማስታወሻዎች"
 #: src/features/settings/SettingsScreen.tsx
 msgid "Application profile"
 msgstr "የማመልከቻ መገለጫ"
+
+#: src/features/job-feed/feed.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/career/coach.tsx
@@ -1462,6 +1495,10 @@ msgstr "የሙያ ማስታወሻዎን ያስገቡ"
 msgid "Bring your resume"
 msgstr "የሙያ ማስታወሻዎን ይዘው ይምጡ"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "አብሮ የተሰራ አንባቢ"
@@ -1621,6 +1658,10 @@ msgstr "ኢሜልዎን ይመልከቱ"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "ግቤቶችዎን ይፈትሹና እንደገና ይሞክሩ።"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -1823,6 +1864,10 @@ msgstr "አሰልጣኝ"
 msgid "Code, 6 digits"
 msgstr "ባለ6 አሃዝ ኮድ"
 
+#: src/features/job-feed/feed.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
 #: src/features/letters/design-screen.tsx
@@ -1911,6 +1956,22 @@ msgstr "አማካሪውን ለመጠቀም የAI አቅራቢ ያገናኙ"
 msgid "Connect an application"
 msgstr "መተግበሪያ ያገናኙ"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail in your browser while signed in to the same account."
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "Connect to make this format."
 msgstr "ይህን ቅርጸት ለመፍጠር ይገናኙ።"
@@ -1920,6 +1981,7 @@ msgid "Connect to search everything."
 msgstr "ሁሉንም ለመፈለግ ይገናኙ።"
 
 #: src/features/settings/AIScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Connected"
 msgstr "ተገናኝቷል"
 
@@ -1935,6 +1997,10 @@ msgstr "የተገናኙ መተግበሪያዎች"
 #: src/features/settings/AccountScreen.tsx
 msgid "Connected apps"
 msgstr "የተገናኙ መተግበሪያዎች"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 #: src/features/public/ats-messages.ts
@@ -2106,6 +2172,10 @@ msgstr "ሁሉም ንጥሎች ሊሰረዙ አልቻሉም። ከመሞከር�
 msgid "Couldn't delete this provider. Try again."
 msgstr "ይህ አቅራቢ ሊሰረዝ አልቻለም። እንደገና ይሞክሩ።"
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "ሁሉም ሰነዶች ሊወርዱ አልቻሉም። የተጠናቀቁ ፋይሎች ተቀምጠዋል። እንደገና ይሞክሩ።"
@@ -2154,6 +2224,18 @@ msgstr "ማህደሩን መጫን አልተቻለም። እንደገና ይሞ�
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't load connected applications. Try again."
 msgstr "የተገናኙ መተግበሪያዎችን መጫን አልተቻለም። እንደገና ይሞክሩ።"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load jobs. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load mail. Try again."
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
@@ -2294,6 +2376,10 @@ msgstr "ሰነዱን ወደነበረበት መመለስ አልተቻለም። �
 msgid "Couldn't restore the item. Try again."
 msgstr "ንጥሉ ሊመለስ አልቻለም። እንደገና ይሞክሩ።"
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/builder/preview/preview-screen.tsx
 msgid "Couldn't restore this version. Try again."
 msgstr "ይህን ስሪት ወደነበረበት መመለስ አልተቻለም። እንደገና ይሞክሩ።"
@@ -2305,6 +2391,10 @@ msgstr "ይህን ግንኙነት መሻር አልተቻለም። እንደገ�
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't revoke this key. Try again."
 msgstr "ይህን ቁልፍ መሻር አልተቻለም። እንደገና ይሞክሩ።"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Couldn't save that change. Try again. Your words are kept on this device."
@@ -2327,6 +2417,10 @@ msgstr "የሥራ ቅናሹ ሊቀመጥ አልቻለም። ውሎቹን ይፈ�
 msgid "Couldn't save the timezone. Try again."
 msgstr "የሰዓት ሰቁን ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።"
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't save this provider. Test the connection and try again."
 msgstr "አቅራቢው ሊቀመጥ አልቻለም። ግንኙነቱን ይፈትሹና እንደገና ይሞክሩ።"
@@ -2334,6 +2428,10 @@ msgstr "አቅራቢው ሊቀመጥ አልቻለም። ግንኙነቱን ይ�
 #: src/features/career/schedules.tsx
 msgid "Couldn't save this schedule. Try again."
 msgstr "ይህን መርሐ ግብር ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save your changes. Check the settings and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
@@ -2417,6 +2515,10 @@ msgstr "ማመልከቻውን ማዘመን አልተቻለም። እንደገና
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Couldn't update this document. Try again."
 msgstr "ሰነዱ ሊዘምን አልቻለም። እንደገና ይሞክሩ።"
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
@@ -2703,6 +2805,7 @@ msgid "Discard changes?"
 msgstr "ለውጦቹ ይጣሉ?"
 
 #: src/features/settings/AccessScreens.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Disconnect"
 msgstr "ግንኙነትን ቁርጥ"
 
@@ -2729,6 +2832,10 @@ msgstr "የሥራ ፍለጋ ጠፍቷል።"
 msgid "Discovery is paused."
 msgstr "የሥራ ፍለጋ ቆሟል።"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Discovery uses the web-search connection configured by your server administrator."
 msgstr "የሥራ ፍለጋ በአገልጋይ አስተዳዳሪዎ የተዋቀረውን የድር ፍለጋ ግንኙነት ይጠቀማል።"
@@ -2737,8 +2844,13 @@ msgstr "የሥራ ፍለጋ በአገልጋይ አስተዳዳሪዎ የተዋ�
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "አሰናብት"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
@@ -2974,6 +3086,7 @@ msgid "Email"
 msgstr "ኢሜል"
 
 #: src/features/auth/SignInScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Email address"
 msgstr "የኢሜል አድራሻ"
 
@@ -3008,6 +3121,10 @@ msgstr "ባዶ ግቤት ተወግዷል"
 #: src/features/documents/trash.tsx
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "ሁሉም ማመልከቻዎች እስኪጫኑ መጣያውን ማጽዳት አይቻልም።"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "End"
@@ -3078,6 +3195,11 @@ msgstr "መለያዎን ከመሰረዝዎ በፊት የይለፍ ቃልዎን �
 msgid "Enter your password."
 msgstr "የይለፍ ቃልዎን ያስገቡ።"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Entry"
+msgstr ""
+
 #: src/features/builder/shared/entries.ts
 msgid "Entry deleted"
 msgstr "መግባት ተሰርዟል።"
@@ -3102,10 +3224,23 @@ msgstr "የአክሲዮን ድርሻ"
 msgid "Every editing session is kept."
 msgstr "እያንዳንዱ የአርትዖት ክፍለ ጊዜ ይቀመጣል።"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
 msgstr "ልምድ"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
@@ -3461,6 +3596,10 @@ msgstr "የጊዜ መስመርዎ መልሶ እንዲገነባ እንዲቻል�
 msgid "Give every role and qualification a date range."
 msgstr "ለእያንዳንዱ ሚና እና ብቃት የቀን ክልል ይስጡ።"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "ወደ Reactive Resume ይሂዱ"
@@ -3485,6 +3624,10 @@ msgstr "ግራፋይት"
 msgid "Guest account"
 msgstr "የእንግዳ መለያ"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Haptics"
 msgstr "የንክኪ ምላሽ"
@@ -3499,6 +3642,7 @@ msgid "Heading changed"
 msgstr "ርዕስ ተቀይሯል።"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Headline"
 msgstr "ርዕሰ ነጥብ"
 
@@ -3564,6 +3708,10 @@ msgstr "የቅጥር ቡድን"
 #: src/features/career/offers.tsx
 msgid "Holidays"
 msgstr "በዓላት"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/StageSheet.tsx
@@ -3650,6 +3798,10 @@ msgstr "ችላ በል"
 msgid "Images cover most of the page."
 msgstr "ምስሎች አብዛኛውን ገጽ ይሸፍናሉ።"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Import"
 msgstr "አስመጣ"
@@ -3679,6 +3831,10 @@ msgstr "ከCSV አስመጣ"
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "ማስመጣት ወይም መመዘኛ ፍጠር"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
@@ -3714,6 +3870,10 @@ msgstr "በቅናሽ ደረጃ ላይ፣ ውሎች አልታከሉም"
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "ሁለት መስመሮች ወደ አንድ እንዳይዋሃዱ የመስመር ክፍተትን ይጨምሩ።"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Ink blue"
 msgstr "ሰማያዊ ቀለም"
@@ -3728,6 +3888,11 @@ msgstr "ግንዛቤዎች"
 msgid "Interests"
 msgstr "ፍላጎቶች"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Internship"
+msgstr ""
+
 #: src/features/applications/model.ts
 msgid "interview"
 msgstr "ቃለ መጠይቅ"
@@ -3735,6 +3900,10 @@ msgstr "ቃለ መጠይቅ"
 #: src/features/applications/model.ts
 msgid "Interview"
 msgstr "ቃለ መጠይቅ"
+
+#: src/features/job-feed/feed.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/workspace/PrepScreen.tsx
@@ -3836,6 +4005,14 @@ msgstr "የተቀመጠው ቁልፍ ይሰረዛል።"
 #: src/features/career/preferences.tsx
 msgid "Job boards and 12 company sites"
 msgstr "የሥራ ድረ ገጾችና 12 የኩባንያ ጣቢያዎች"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
@@ -4002,6 +4179,11 @@ msgstr "የመጨረሻ ክፍለ ጊዜ ዛሬ"
 msgid "Last session yesterday"
 msgstr "የመጨረሻ ክፍለ ጊዜ ትናንት"
 
+#. placeholder {0}: new Date(connection.lastSyncedAt).toLocaleString()
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #: src/ui/ChatFollow.tsx
 msgid "Latest"
 msgstr "የቅርብ ጊዜ"
@@ -4016,6 +4198,11 @@ msgstr "ጽሁፉን በአግድም ያስቀምጡ። የተሽከረከሩ �
 #: src/features/public/ats-messages.ts
 msgid "Layout"
 msgstr "አቀማመጥ"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Leave at least half an inch around the page."
@@ -4136,6 +4323,14 @@ msgstr "አገናኙ ወደ ቅንጥብ ሰሌዳ ተቀድቷል"
 msgid "Link expires"
 msgstr "የአገናኝ ጊዜ ማብቂያ"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link Hub saved"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link label"
+msgstr "የአገናኝ መለያ ስም"
+
 #: src/features/documents/actions.tsx
 msgid "Link to an application…"
 msgstr "ከማመልከቻ ጋር ያገናኙ…"
@@ -4143,6 +4338,10 @@ msgstr "ከማመልከቻ ጋር ያገናኙ…"
 #: src/features/builder/check/issues.ts
 msgid "Link updated"
 msgstr "ማገናኛ ተዘምኗል"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link URL"
+msgstr ""
 
 #. placeholder {0}: doc.name
 #: src/features/applications/detail-sheets.tsx
@@ -4168,6 +4367,10 @@ msgstr "የሚጠቀሙባቸውን መሳሪያዎችና ቴክኖሎጂዎች 
 #: src/features/auth/ConsentScreen.tsx
 msgid "Loading connection request…"
 msgstr "የግንኙነት ጥያቄን በመጫን ላይ…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading jobs…"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
@@ -4220,6 +4423,18 @@ msgstr "የLumen የሽፋን ደብዳቤ"
 msgid "Lumen posting"
 msgstr "የLumen የሥራ ማስታወቂያ"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Mail to review"
+msgstr ""
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Main column"
 msgstr "ዋና ዓምድ"
@@ -4251,6 +4466,10 @@ msgstr "ይህን ዋና የስራ ልምድ ማስረጃዎ ያድርጉት?"
 #: src/features/documents/actions.tsx
 msgid "Makes a copy linked to an application"
 msgstr "ከማመልከቻ ጋር የተገናኘ ቅጂ ይፈጥራል"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Manage browser push alerts in the browser where you want to receive them."
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Managed by your server"
@@ -4304,6 +4523,15 @@ msgstr "የሙያ ማስታወሻዬን አዛምድ"
 msgid "Match the resume, write the letter, track it"
 msgstr "የሙያ ማስታወሻውን ያዛምዱ፣ ደብዳቤውን ይጻፉ፣ ይከታተሉት"
 
+#: src/features/job-feed/feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/feed.tsx
+msgid "Matches: {0}"
+msgstr ""
+
 #: src/features/workspace/shared.tsx
 msgid "Matching your facts"
 msgstr "እውነታዎችዎን በማዛመድ ላይ"
@@ -4340,6 +4568,11 @@ msgstr "የመልእክት ረቂቅ"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Messages"
 msgstr "መልዕክቶች"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
@@ -4821,6 +5054,10 @@ msgstr "ለ“{debounced}” ውጤት የለም። ሌሎች ቃላት ይሞ�
 msgid "No matching documents"
 msgstr "የሚዛመዱ ሰነዶች የሉም"
 
+#: src/features/job-feed/feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/builder/share/activity-model.ts
 msgid "No new comments"
 msgstr "አዲስ አስተያየቶች የሉም"
@@ -4945,6 +5182,7 @@ msgstr "ገና አልተፈተሸም"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "ለማነጻጸር እስካሁን በቂ ማመልከቻዎች የሉም፦ ከእያንዳንዱ 3 ያስፈልጋል።"
 
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "ለእኔ አይደለም"
@@ -5419,6 +5657,7 @@ msgid "Pause"
 msgstr "ለአፍታ አቁም"
 
 #: src/features/career/schedules.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Paused"
 msgstr "ባለበት ቆሟል"
 
@@ -5503,6 +5742,10 @@ msgstr "ቀላል ጽሑፍ"
 msgid "Plum"
 msgstr "ፕለም ሐምራዊ"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Port"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "አቀማመጥ"
@@ -5574,6 +5817,10 @@ msgstr "ይህን ታሪክ ይለማመዱ"
 msgid "Practise likely questions aloud"
 msgstr "ሊጠየቁ የሚችሉ ጥያቄዎችን ጮክ ብለው ይለማመዱ"
 
+#: src/features/job-feed/feed.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "ነጠላ አምድን ይምረጡ፣ ወይም የጎን አምዱን ለአጫጭር፣ ራሳቸውን ለቻሉ ዝርዝሮች ብቻ ያድርጉት።"
@@ -5617,6 +5864,10 @@ msgstr "በማዘጋጀት ላይ…"
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Present"
 msgstr "እስከ አሁን"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Previous month"
@@ -5799,6 +6050,7 @@ msgid "Read only"
 msgstr "ተነባቢ-ብቻ መዳረሻ"
 
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Read posting"
 msgstr "የሥራ ማስታወቂያውን ያንብቡ"
 
@@ -5898,6 +6150,10 @@ msgstr "የቅርብ ፍለጋዎች"
 msgid "Recipient"
 msgstr "ተቀባይ"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/workspace/Recorder.tsx
 msgid "Record again"
 msgstr "እንደገና ቅዳ"
@@ -5917,6 +6173,10 @@ msgstr "በመቅዳት ላይ። ለማቆም ይንኩ።"
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "የድምፅ ቅጂዎች"
+
+#: src/features/job-feed/feed.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -5942,6 +6202,10 @@ msgstr "ትምህርት"
 #: src/ui/PullToRefresh.tsx
 msgid "Refresh"
 msgstr "አድስ"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Refresh integrations"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "Refresh the briefing 24 hours before"
@@ -5988,6 +6252,10 @@ msgstr "ከአንድ ቀን በፊት አስታውሰኝ"
 msgid "Reminder"
 msgstr "አስታዋሽ"
 
+#: src/features/job-feed/feed.tsx
+msgid "Remote only"
+msgstr "ከርቀት ብቻ"
+
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
 msgstr "የመወገጃ ቀን፦ {date}"
@@ -5996,6 +6264,10 @@ msgstr "የመወገጃ ቀን፦ {date}"
 #: src/features/documents/search.tsx
 msgid "Remove"
 msgstr "አስወግድ"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Remove link"
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Remove password"
@@ -6222,6 +6494,8 @@ msgstr "የስራ ልምድ ማስረጃዎች"
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -6305,6 +6579,10 @@ msgstr "የሥራ መደብ"
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "የሥራ መደቦች"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6390,6 +6668,10 @@ msgstr "ያለ የይለፍ ቃል እና ያለ ፈቃድ ገደቦች ያል�
 msgid "Save and prepare resume"
 msgstr "የትምህርት ማስረጃዎችን ያስቀምጡ እና ያዘጋጁ"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "ቃለ መጠይቁን አስቀምጥ"
@@ -6398,6 +6680,10 @@ msgstr "ቃለ መጠይቁን አስቀምጥ"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save job"
 msgstr "ሥራ አስቀምጥ"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
@@ -6446,6 +6732,10 @@ msgstr "ተቀምጧል {0}"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Saved briefings, fit results and drafts"
 msgstr "የተቀመጡ መረጃዎች፣ የተስማሚነት ውጤቶችና ረቂቆች"
+
+#: src/features/job-feed/feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/settings/AccountScreen.tsx
@@ -6512,6 +6802,7 @@ msgid "Scrolls to the newest message"
 msgstr "ወደ አዲሱ መልእክት ያሸብልላል"
 
 #: src/features/documents/library.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Search"
@@ -6524,6 +6815,10 @@ msgstr "ሁሉንም ፈልግ"
 #: src/features/career/facts.tsx
 msgid "Search facts"
 msgstr "እውነታዎችን ፈልግ"
+
+#: src/features/job-feed/feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
@@ -6612,6 +6907,11 @@ msgstr "ወደ {label} ይላክ?"
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "ማስታወቂያውንና የሙያ ማስታወሻውን ወደ {0} ይልካል፤ ክፍያ ሊያስከፍል ይችላል"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
@@ -6936,6 +7236,11 @@ msgstr "ወሩን በፊደል ይጻፉ፣ እንደ \"Mar 2022\" ያለ።"
 msgid "spoken"
 msgstr "በንግግር"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Stage"
@@ -7151,6 +7456,10 @@ msgstr "መለያዎች፣ በኮማ የተለዩ"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "መለያዎች…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -7781,6 +8090,10 @@ msgstr "በማመልከቻዎች ውስጥ ተከታተል"
 msgid "Track your first job"
 msgstr "የመጀመሪያ ስራዎን ይከታተሉ"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Traditional"
 msgstr "ባህላዊ ዘይቤ"
@@ -7909,9 +8222,14 @@ msgstr "“{0}” ከማህደር ወጥቷል"
 #: src/features/career/facts.tsx
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "ቀልብስ"
+
+#: src/features/job-feed/feed.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
@@ -8141,6 +8459,7 @@ msgstr "አዲስ ሥራዎችን ለማግኘትና ተስማሚነት ለመ�
 #: src/features/auth/SignInScreen.tsx
 #: src/features/builder/shared/model.ts
 #: src/features/settings/AccountScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "የተጠቃሚ ስም"
 

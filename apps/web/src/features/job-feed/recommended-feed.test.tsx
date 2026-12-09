@@ -1,0 +1,109 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+const mocks = vi.hoisted(() => ({
+	jobs: vi.fn(),
+	tailor: vi.fn(),
+	dismiss: vi.fn(),
+	restore: vi.fn(),
+	navigate: vi.fn(),
+	toast: vi.fn(),
+}));
+vi.mock("@tanstack/react-router", () => ({ useNavigate: () => mocks.navigate }));
+vi.mock("@reactive-resume/ui/components/toast", () => ({ toast: { add: mocks.toast } }));
+vi.mock("@/libs/orpc/client", () => ({
+	orpc: {
+		career: {
+			profile: { queryOptions: () => ({ queryKey: ["profile"], queryFn: async () => ({ maxOfficeDays: 0 }) }) },
+		},
+		applications: { key: () => ["applications"] },
+		jobFeed: {
+			key: () => ["jobs"],
+			recommended: {
+				queryOptions: ({ input }: { input: unknown }) => ({
+					queryKey: ["jobs", input],
+					queryFn: () => mocks.jobs(input),
+				}),
+			},
+			tailor: { mutationOptions: () => ({ mutationFn: mocks.tailor }) },
+			dismiss: { mutationOptions: () => ({ mutationFn: mocks.dismiss }) },
+			undismiss: { mutationOptions: () => ({ mutationFn: mocks.restore }) },
+		},
+	},
+}));
+import { RecommendedFeed } from "./recommended-feed";
+
+beforeEach(() => {
+	i18n.loadAndActivate({ locale: "en-US", messages: {} });
+	mocks.jobs.mockReset().mockResolvedValue([
+		{
+			id: "job",
+			company: "Sample Labs",
+			title: "Software engineer",
+			location: "Chicago",
+			source: "lever",
+			currency: null,
+			salaryMin: null,
+			salaryMax: null,
+			matches: ["Software engineer"],
+			applyUrl: "https://example.test/job",
+		},
+	]);
+	mocks.tailor.mockReset().mockResolvedValue({ applicationId: "application", created: true });
+	mocks.dismiss.mockReset().mockResolvedValue(undefined);
+	mocks.restore.mockReset().mockResolvedValue(undefined);
+	mocks.navigate.mockReset();
+	mocks.toast.mockReset();
+});
+afterEach(cleanup);
+function mount() {
+	const cache = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+	render(
+		<I18nProvider i18n={i18n}>
+			<QueryClientProvider client={cache}>
+				<RecommendedFeed />
+			</QueryClientProvider>
+		</I18nProvider>,
+	);
+	return cache;
+}
+
+it("saves a Draft and navigates directly to its Apply workspace", async () => {
+	const cache = mount();
+	const invalidate = vi.spyOn(cache, "invalidateQueries");
+	fireEvent.click(await screen.findByRole("button", { name: "Tailor & draft" }));
+	await waitFor(() => expect(mocks.tailor).toHaveBeenCalledWith({ id: "job" }, expect.anything()));
+	await waitFor(() =>
+		expect(mocks.navigate).toHaveBeenCalledWith({
+			to: "/dashboard/applications/$applicationId/{-$tab}",
+			params: { applicationId: "application", tab: "apply" },
+		}),
+	);
+	expect(invalidate).toHaveBeenCalledWith({ queryKey: ["applications"] });
+});
+it("dismisses a job and offers an undo action that restores it", async () => {
+	mount();
+	fireEvent.click(await screen.findByRole("button", { name: "Not for me" }));
+	await waitFor(() => expect(mocks.toast).toHaveBeenCalled());
+	const call = mocks.toast.mock.calls[0];
+	if (!call) throw new Error("Undo toast missing");
+	call[0].actionProps.onClick();
+	await waitFor(() => expect(mocks.restore).toHaveBeenCalledWith({ id: "job" }, expect.anything()));
+});
+it("submits search and displays the saved remote preference", async () => {
+	mount();
+	await screen.findByText("Software engineer", { selector: "h3" });
+	await waitFor(() => expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true"));
+	fireEvent.change(screen.getByRole("textbox", { name: "Search jobs" }), { target: { value: "systems" } });
+	fireEvent.click(screen.getByRole("button", { name: "Search" }));
+	await waitFor(() => expect(mocks.jobs).toHaveBeenCalledWith(expect.objectContaining({ query: "systems" })));
+});
+it("shows a retry action when the job feed cannot load", async () => {
+	mocks.jobs.mockRejectedValue(new Error("Offline"));
+	mount();
+	expect(await screen.findByRole("button", { name: "Try again" })).toBeTruthy();
+});

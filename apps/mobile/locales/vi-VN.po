@@ -170,6 +170,13 @@ msgstr "{0} (bản sao)"
 msgid "{0} (mine)"
 msgstr "{0} (của tôi)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -383,6 +390,10 @@ msgstr "{count, plural, =2 {Hai điểm cần sửa.} =3 {Ba điểm cần sửa
 #: src/features/builder/share/activity-model.ts
 msgid "{days, plural, one {expires in # day} other {expires in # days}}"
 msgstr "{days, plural, other {hết hạn sau # ngày}}"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "{days} days"
+msgstr ""
 
 #. placeholder {0}: document.application.company
 #: src/features/documents/display.ts
@@ -800,6 +811,10 @@ msgstr "Thêm buổi phỏng vấn để chuẩn bị"
 msgid "Add an interview to prepare for it."
 msgstr "Thêm buổi phỏng vấn để chuẩn bị cho buổi đó."
 
+#: src/features/job-feed/feed.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Add award"
 msgstr "Thêm giải thưởng"
@@ -852,6 +867,7 @@ msgstr "Thêm ngôn ngữ"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Add link"
 msgstr "Thêm liên kết"
 
@@ -1046,6 +1062,10 @@ msgstr "Cho phép thao tác này"
 msgid "Almost none of your bullets carry a number."
 msgstr "Hầu như không có gạch đầu dòng nào của bạn chứa số liệu."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Already covered"
 msgstr "Đã được đề cập"
@@ -1101,6 +1121,10 @@ msgstr "Phím API"
 msgid "API keys"
 msgstr "Phím API"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Appearance"
 msgstr "Vẻ bề ngoài"
@@ -1112,6 +1136,11 @@ msgstr "Giao diện, ngôn ngữ, thông báo"
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Appears on the page once it has a {primaryLabel}."
 msgstr "Hiện trên trang khi có {primaryLabel}."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Applicant integrations"
+msgstr ""
 
 #: src/features/letters/letter-screen.tsx
 msgid "Application"
@@ -1134,6 +1163,10 @@ msgstr "Ghi chú ứng tuyển"
 #: src/features/settings/SettingsScreen.tsx
 msgid "Application profile"
 msgstr "Hồ sơ ứng tuyển"
+
+#: src/features/job-feed/feed.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/career/coach.tsx
@@ -1462,6 +1495,10 @@ msgstr "Nhập CV của bạn"
 msgid "Bring your resume"
 msgstr "Đưa CV của bạn vào"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "trình đọc tích hợp"
@@ -1621,6 +1658,10 @@ msgstr "Kiểm tra email của bạn"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "Kiểm tra dữ liệu và thử lại."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -1823,6 +1864,10 @@ msgstr "Cố vấn"
 msgid "Code, 6 digits"
 msgstr "Mã, 6 chữ số"
 
+#: src/features/job-feed/feed.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
 #: src/features/letters/design-screen.tsx
@@ -1911,6 +1956,22 @@ msgstr "Kết nối nhà cung cấp AI để dùng cố vấn"
 msgid "Connect an application"
 msgstr "Kết nối một ứng dụng"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail in your browser while signed in to the same account."
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "Connect to make this format."
 msgstr "Kết nối mạng để tạo định dạng này."
@@ -1920,6 +1981,7 @@ msgid "Connect to search everything."
 msgstr "Kết nối để tìm mọi thứ."
 
 #: src/features/settings/AIScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Connected"
 msgstr "Đã kết nối"
 
@@ -1935,6 +1997,10 @@ msgstr "Ứng dụng được kết nối"
 #: src/features/settings/AccountScreen.tsx
 msgid "Connected apps"
 msgstr "Ứng dụng đã kết nối"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 #: src/features/public/ats-messages.ts
@@ -2106,6 +2172,10 @@ msgstr "Không xóa được tất cả mục. Làm mới Thùng rác trước k
 msgid "Couldn't delete this provider. Try again."
 msgstr "Không xóa được nhà cung cấp. Hãy thử lại."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "Không tải được tất cả tài liệu. Các tệp hoàn tất được giữ lại. Hãy thử lại."
@@ -2154,6 +2224,18 @@ msgstr "Không tải được Kho lưu trữ. Hãy thử lại."
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't load connected applications. Try again."
 msgstr "Không thể tải các ứng dụng đã kết nối. Hãy thử lại."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load jobs. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load mail. Try again."
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
@@ -2294,6 +2376,10 @@ msgstr "Không thể khôi phục tài liệu. Hãy thử lại."
 msgid "Couldn't restore the item. Try again."
 msgstr "Không khôi phục được mục. Hãy thử lại."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/builder/preview/preview-screen.tsx
 msgid "Couldn't restore this version. Try again."
 msgstr "Không thể khôi phục phiên bản này. Hãy thử lại."
@@ -2305,6 +2391,10 @@ msgstr "Không thể thu hồi kết nối này. Hãy thử lại."
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't revoke this key. Try again."
 msgstr "Không thể thu hồi khóa này. Hãy thử lại."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Couldn't save that change. Try again. Your words are kept on this device."
@@ -2327,6 +2417,10 @@ msgstr "Không lưu được đề nghị. Kiểm tra điều khoản và thử 
 msgid "Couldn't save the timezone. Try again."
 msgstr "Không thể lưu múi giờ. Hãy thử lại."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't save this provider. Test the connection and try again."
 msgstr "Không lưu được nhà cung cấp. Kiểm tra kết nối và thử lại."
@@ -2334,6 +2428,10 @@ msgstr "Không lưu được nhà cung cấp. Kiểm tra kết nối và thử l
 #: src/features/career/schedules.tsx
 msgid "Couldn't save this schedule. Try again."
 msgstr "Không thể lưu lịch trình này. Hãy thử lại."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save your changes. Check the settings and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
@@ -2417,6 +2515,10 @@ msgstr "Không thể cập nhật hồ sơ ứng tuyển. Hãy thử lại."
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Couldn't update this document. Try again."
 msgstr "Không cập nhật được tài liệu. Hãy thử lại."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
@@ -2703,6 +2805,7 @@ msgid "Discard changes?"
 msgstr "Hủy các thay đổi?"
 
 #: src/features/settings/AccessScreens.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Disconnect"
 msgstr "Ngắt kết nối"
 
@@ -2729,6 +2832,10 @@ msgstr "Khám phá đã tắt."
 msgid "Discovery is paused."
 msgstr "Khám phá đang tạm dừng."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Discovery uses the web-search connection configured by your server administrator."
 msgstr "Khám phá dùng kết nối tìm web do quản trị viên máy chủ cấu hình."
@@ -2737,8 +2844,13 @@ msgstr "Khám phá dùng kết nối tìm web do quản trị viên máy chủ c
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "Miễn nhiệm"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
@@ -2974,6 +3086,7 @@ msgid "Email"
 msgstr "Email"
 
 #: src/features/auth/SignInScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Email address"
 msgstr "Địa chỉ email"
 
@@ -3008,6 +3121,10 @@ msgstr "Đã bỏ mục trống"
 #: src/features/documents/trash.tsx
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "Chưa thể dọn Thùng rác cho đến khi tải hết đơn ứng tuyển."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "End"
@@ -3078,6 +3195,11 @@ msgstr "Nhập mật khẩu hoặc dùng khóa truy cập trước khi xóa tài
 msgid "Enter your password."
 msgstr "Hãy nhập mật khẩu của bạn."
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Entry"
+msgstr ""
+
 #: src/features/builder/shared/entries.ts
 msgid "Entry deleted"
 msgstr "Đã xóa mục nhập"
@@ -3102,10 +3224,23 @@ msgstr "Cổ phần"
 msgid "Every editing session is kept."
 msgstr "Mọi phiên chỉnh sửa được giữ lại."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
 msgstr "Kinh nghiệm"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
@@ -3461,6 +3596,10 @@ msgstr "Ghi khoảng thời gian cho mỗi vai trò, chẳng hạn \"Tháng 1 n�
 msgid "Give every role and qualification a date range."
 msgstr "Ghi khoảng thời gian cho mỗi vai trò và bằng cấp."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "Đến Reactive Resume"
@@ -3485,6 +3624,10 @@ msgstr "Than chì"
 msgid "Guest account"
 msgstr "Tài khoản khách"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Haptics"
 msgstr "Phản hồi rung"
@@ -3499,6 +3642,7 @@ msgid "Heading changed"
 msgstr "Tiêu đề đã thay đổi"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Headline"
 msgstr "Tiêu đề"
 
@@ -3564,6 +3708,10 @@ msgstr "Đội ngũ tuyển dụng"
 #: src/features/career/offers.tsx
 msgid "Holidays"
 msgstr "Ngày lễ"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/StageSheet.tsx
@@ -3650,6 +3798,10 @@ msgstr "Phớt lờ"
 msgid "Images cover most of the page."
 msgstr "Hình ảnh chiếm phần lớn trang."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Import"
 msgstr "Nhập"
@@ -3679,6 +3831,10 @@ msgstr "Nhập từ CSV"
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "Nhập hoặc tạo sơ yếu lý lịch"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
@@ -3714,6 +3870,10 @@ msgstr "Ở giai đoạn Lời đề nghị, chưa thêm điều khoản"
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "Tăng khoảng cách dòng để hai dòng không bị hợp nhất thành một."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Ink blue"
 msgstr "Xanh mực"
@@ -3728,6 +3888,11 @@ msgstr "Thông tin chi tiết"
 msgid "Interests"
 msgstr "Sở thích"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Internship"
+msgstr ""
+
 #: src/features/applications/model.ts
 msgid "interview"
 msgstr "phỏng vấn"
@@ -3735,6 +3900,10 @@ msgstr "phỏng vấn"
 #: src/features/applications/model.ts
 msgid "Interview"
 msgstr "Phỏng vấn"
+
+#: src/features/job-feed/feed.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/workspace/PrepScreen.tsx
@@ -3836,6 +4005,14 @@ msgstr "Khóa đã lưu sẽ bị xóa."
 #: src/features/career/preferences.tsx
 msgid "Job boards and 12 company sites"
 msgstr "Trang tìm việc và 12 trang công ty"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
@@ -4002,6 +4179,11 @@ msgstr "Phiên cuối hôm nay"
 msgid "Last session yesterday"
 msgstr "Phiên cuối hôm qua"
 
+#. placeholder {0}: new Date(connection.lastSyncedAt).toLocaleString()
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #: src/ui/ChatFollow.tsx
 msgid "Latest"
 msgstr "Mới nhất"
@@ -4016,6 +4198,11 @@ msgstr "Trình bày văn bản theo chiều ngang. Các đoạn bị xoay thư�
 #: src/features/public/ats-messages.ts
 msgid "Layout"
 msgstr "Bố cục"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Leave at least half an inch around the page."
@@ -4136,6 +4323,14 @@ msgstr "Đã sao chép liên kết vào bộ nhớ tạm"
 msgid "Link expires"
 msgstr "Liên kết hết hạn"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link Hub saved"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link label"
+msgstr "Nhãn liên kết"
+
 #: src/features/documents/actions.tsx
 msgid "Link to an application…"
 msgstr "Liên kết với đơn ứng tuyển…"
@@ -4143,6 +4338,10 @@ msgstr "Liên kết với đơn ứng tuyển…"
 #: src/features/builder/check/issues.ts
 msgid "Link updated"
 msgstr "Đã cập nhật liên kết"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link URL"
+msgstr ""
 
 #. placeholder {0}: doc.name
 #: src/features/applications/detail-sheets.tsx
@@ -4168,6 +4367,10 @@ msgstr "Liệt kê các công cụ và công nghệ bạn sử dụng. Nhà tuy�
 #: src/features/auth/ConsentScreen.tsx
 msgid "Loading connection request…"
 msgstr "Đang tải yêu cầu kết nối…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading jobs…"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
@@ -4220,6 +4423,18 @@ msgstr "Thư ứng tuyển Lumen"
 msgid "Lumen posting"
 msgstr "Tin tuyển dụng Lumen"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Mail to review"
+msgstr ""
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Main column"
 msgstr "Cột chính"
@@ -4251,6 +4466,10 @@ msgstr "Đặt đây làm sơ yếu lý lịch chính của bạn?"
 #: src/features/documents/actions.tsx
 msgid "Makes a copy linked to an application"
 msgstr "Tạo bản sao liên kết với đơn ứng tuyển"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Manage browser push alerts in the browser where you want to receive them."
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Managed by your server"
@@ -4304,6 +4523,15 @@ msgstr "Đối chiếu CV của tôi"
 msgid "Match the resume, write the letter, track it"
 msgstr "Đối chiếu CV, viết thư, theo dõi đơn"
 
+#: src/features/job-feed/feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/feed.tsx
+msgid "Matches: {0}"
+msgstr ""
+
 #: src/features/workspace/shared.tsx
 msgid "Matching your facts"
 msgstr "Đang đối chiếu dữ kiện của bạn"
@@ -4340,6 +4568,11 @@ msgstr "Bản nháp tin nhắn"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Messages"
 msgstr "Tin nhắn"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
@@ -4821,6 +5054,10 @@ msgstr "Không khớp “{debounced}”. Thử từ khác."
 msgid "No matching documents"
 msgstr "Không có tài liệu phù hợp"
 
+#: src/features/job-feed/feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/builder/share/activity-model.ts
 msgid "No new comments"
 msgstr "Không có bình luận mới"
@@ -4945,6 +5182,7 @@ msgstr "Chưa kiểm tra"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "Chưa đủ hồ sơ ứng tuyển để so sánh: cần mỗi loại 3 hồ sơ."
 
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "Không phù hợp với tôi"
@@ -5419,6 +5657,7 @@ msgid "Pause"
 msgstr "Tạm dừng"
 
 #: src/features/career/schedules.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Paused"
 msgstr "Đã tạm dừng"
 
@@ -5503,6 +5742,10 @@ msgstr "Văn bản thuần"
 msgid "Plum"
 msgstr "mận"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Port"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Vị trí"
@@ -5574,6 +5817,10 @@ msgstr "Luyện tập câu chuyện này"
 msgid "Practise likely questions aloud"
 msgstr "Tập trả lời thành tiếng các câu có thể gặp"
 
+#: src/features/job-feed/feed.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "Ưu tiên bố cục một cột, hoặc chỉ dùng cột bên để chứa các danh sách ngắn, độc lập."
@@ -5617,6 +5864,10 @@ msgstr "Chuẩn bị…"
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Present"
 msgstr "Hiện tại"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Previous month"
@@ -5799,6 +6050,7 @@ msgid "Read only"
 msgstr "Quyền truy cập chỉ đọc"
 
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Read posting"
 msgstr "Đọc tin tuyển dụng"
 
@@ -5898,6 +6150,10 @@ msgstr "Tìm kiếm gần đây"
 msgid "Recipient"
 msgstr "Người nhận"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/workspace/Recorder.tsx
 msgid "Record again"
 msgstr "Ghi âm lại"
@@ -5917,6 +6173,10 @@ msgstr "Đang ghi âm. Chạm để dừng."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "bản ghi"
+
+#: src/features/job-feed/feed.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -5942,6 +6202,10 @@ msgstr "Suy ngẫm"
 #: src/ui/PullToRefresh.tsx
 msgid "Refresh"
 msgstr "Làm mới"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Refresh integrations"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "Refresh the briefing 24 hours before"
@@ -5988,6 +6252,10 @@ msgstr "Nhắc trước một ngày"
 msgid "Reminder"
 msgstr "Nhắc nhở"
 
+#: src/features/job-feed/feed.tsx
+msgid "Remote only"
+msgstr "Chỉ từ xa"
+
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
 msgstr "Ngày xóa: {date}"
@@ -5996,6 +6264,10 @@ msgstr "Ngày xóa: {date}"
 #: src/features/documents/search.tsx
 msgid "Remove"
 msgstr "Di dời"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Remove link"
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Remove password"
@@ -6222,6 +6494,8 @@ msgstr "Sơ yếu lý lịch"
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -6305,6 +6579,10 @@ msgstr "Vị trí"
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "Vị trí"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6390,6 +6668,10 @@ msgstr "Lưu một bản không bảo vệ, không mật khẩu và không hạn
 msgid "Save and prepare resume"
 msgstr "Lưu và chuẩn bị sơ yếu lý lịch"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "Lưu buổi phỏng vấn"
@@ -6398,6 +6680,10 @@ msgstr "Lưu buổi phỏng vấn"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save job"
 msgstr "Lưu công việc"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
@@ -6446,6 +6732,10 @@ msgstr "Đã lưu {0}"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Saved briefings, fit results and drafts"
 msgstr "Bản chuẩn bị, kết quả phù hợp và bản nháp đã lưu"
+
+#: src/features/job-feed/feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/settings/AccountScreen.tsx
@@ -6512,6 +6802,7 @@ msgid "Scrolls to the newest message"
 msgstr "Cuộn đến tin nhắn mới nhất"
 
 #: src/features/documents/library.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Search"
@@ -6524,6 +6815,10 @@ msgstr "Tìm mọi thứ"
 #: src/features/career/facts.tsx
 msgid "Search facts"
 msgstr "Tìm dữ kiện"
+
+#: src/features/job-feed/feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
@@ -6612,6 +6907,11 @@ msgstr "Gửi đến {label}?"
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "Gửi tin và CV đến {0}, nơi có thể tính phí"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
@@ -6936,6 +7236,11 @@ msgstr "Viết đầy đủ tên tháng, chẳng hạn \"Tháng 3 năm 2022\"."
 msgid "spoken"
 msgstr "đã nói"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Stage"
@@ -7151,6 +7456,10 @@ msgstr "Thẻ, phân tách bằng dấu phẩy"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "Thẻ…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -7781,6 +8090,10 @@ msgstr "Theo dõi trong Hồ sơ ứng tuyển"
 msgid "Track your first job"
 msgstr "Theo dõi công việc đầu tiên của bạn"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Traditional"
 msgstr "Truyền thống"
@@ -7909,9 +8222,14 @@ msgstr "Đã bỏ lưu trữ “{0}”"
 #: src/features/career/facts.tsx
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "Hoàn tác"
+
+#: src/features/job-feed/feed.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
@@ -8141,6 +8459,7 @@ msgstr "Dùng tìm vị trí mới và đánh giá độ phù hợp."
 #: src/features/auth/SignInScreen.tsx
 #: src/features/builder/shared/model.ts
 #: src/features/settings/AccountScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "Tên người dùng"
 

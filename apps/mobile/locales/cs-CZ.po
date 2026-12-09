@@ -170,6 +170,13 @@ msgstr "{0} (kopie)"
 msgid "{0} (mine)"
 msgstr "{0} (moje)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -383,6 +390,10 @@ msgstr "{count, plural, one {Jedna věc k opravě.} =2 {Dvě věci k opravě.} =
 #: src/features/builder/share/activity-model.ts
 msgid "{days, plural, one {expires in # day} other {expires in # days}}"
 msgstr "{days, plural, one {vyprší za # den} few {vyprší za # dny} other {vyprší za # dní}}"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "{days} days"
+msgstr ""
 
 #. placeholder {0}: document.application.company
 #: src/features/documents/display.ts
@@ -800,6 +811,10 @@ msgstr "Přidejte pohovor a připravte se"
 msgid "Add an interview to prepare for it."
 msgstr "Přidejte pohovor, abyste se na něj mohli připravit."
 
+#: src/features/job-feed/feed.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Add award"
 msgstr "Přidat ocenění"
@@ -852,6 +867,7 @@ msgstr "Přidat jazyk"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Add link"
 msgstr "Přidat odkaz"
 
@@ -1046,6 +1062,10 @@ msgstr "Povolit tuto operaci"
 msgid "Almost none of your bullets carry a number."
 msgstr "Téměř žádná z vašich odrážek neobsahuje číslo."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Already covered"
 msgstr "Již pokryto"
@@ -1101,6 +1121,10 @@ msgstr "Klíč API"
 msgid "API keys"
 msgstr "Klíče API"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Appearance"
 msgstr "Vzhled"
@@ -1112,6 +1136,11 @@ msgstr "Vzhled, jazyk, oznámení"
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "Appears on the page once it has a {primaryLabel}."
 msgstr "Zobrazí se na stránce, jakmile má {primaryLabel}."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Applicant integrations"
+msgstr ""
 
 #: src/features/letters/letter-screen.tsx
 msgid "Application"
@@ -1134,6 +1163,10 @@ msgstr "Poznámky k přihlášce"
 #: src/features/settings/SettingsScreen.tsx
 msgid "Application profile"
 msgstr "Profil pro přihlášky"
+
+#: src/features/job-feed/feed.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/career/coach.tsx
@@ -1462,6 +1495,10 @@ msgstr "Importujte svůj životopis"
 msgid "Bring your resume"
 msgstr "Přineste svůj životopis"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "built-in reader"
 msgstr "vestavěná čtečka"
@@ -1621,6 +1658,10 @@ msgstr "Zkontrolujte svůj e-mail"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "Zkontrolujte zadané údaje a zkuste to znovu."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -1823,6 +1864,10 @@ msgstr "Kouč"
 msgid "Code, 6 digits"
 msgstr "Kód, 6 číslic"
 
+#: src/features/job-feed/feed.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
 #: src/features/letters/design-screen.tsx
@@ -1911,6 +1956,22 @@ msgstr "Pro použití poradce připojte poskytovatele AI"
 msgid "Connect an application"
 msgstr "Připojte aplikaci"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect Gmail in your browser while signed in to the same account."
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "Connect to make this format."
 msgstr "Pro vytvoření tohoto formátu se připojte."
@@ -1920,6 +1981,7 @@ msgid "Connect to search everything."
 msgstr "Připojte se pro hledání ve všem."
 
 #: src/features/settings/AIScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Connected"
 msgstr "Připojeno"
 
@@ -1935,6 +1997,10 @@ msgstr "Připojené aplikace"
 #: src/features/settings/AccountScreen.tsx
 msgid "Connected apps"
 msgstr "Připojené aplikace"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 #: src/features/public/ats-messages.ts
@@ -2106,6 +2172,10 @@ msgstr "Nepodařilo se trvale smazat všechny položky. Před dalším pokusem o
 msgid "Couldn't delete this provider. Try again."
 msgstr "Tohoto poskytovatele se nepodařilo smazat. Zkuste to znovu."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "Nepodařilo se stáhnout všechny dokumenty. Dokončené soubory zůstanou zachovány. Zkuste to znovu."
@@ -2154,6 +2224,18 @@ msgstr "Archiv se nepodařilo načíst. Zkuste to znovu."
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't load connected applications. Try again."
 msgstr "Připojené aplikace se nepodařilo načíst. Zkuste to znovu."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load jobs. Try again."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load mail. Try again."
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
@@ -2294,6 +2376,10 @@ msgstr "Dokument se nepodařilo obnovit. Zkuste to znovu."
 msgid "Couldn't restore the item. Try again."
 msgstr "Položku se nepodařilo obnovit. Zkuste to znovu."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/builder/preview/preview-screen.tsx
 msgid "Couldn't restore this version. Try again."
 msgstr "Tuto verzi se nepodařilo obnovit. Zkuste to znovu."
@@ -2305,6 +2391,10 @@ msgstr "Toto připojení se nepodařilo zrušit. Zkuste to znovu."
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't revoke this key. Try again."
 msgstr "Tento klíč se nepodařilo zneplatnit. Zkuste to znovu."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Couldn't save that change. Try again. Your words are kept on this device."
@@ -2327,6 +2417,10 @@ msgstr "Nabídku se nepodařilo uložit. Zkontrolujte její podmínky a zkuste t
 msgid "Couldn't save the timezone. Try again."
 msgstr "Časové pásmo se nepodařilo uložit. Zkuste to znovu."
 
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
+
 #: src/features/settings/ProviderScreen.tsx
 msgid "Couldn't save this provider. Test the connection and try again."
 msgstr "Tohoto poskytovatele se nepodařilo uložit. Otestujte připojení a zkuste to znovu."
@@ -2334,6 +2428,10 @@ msgstr "Tohoto poskytovatele se nepodařilo uložit. Otestujte připojení a zku
 #: src/features/career/schedules.tsx
 msgid "Couldn't save this schedule. Try again."
 msgstr "Tento plán se nepodařilo uložit. Zkuste to znovu."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Couldn't save your changes. Check the settings and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/library.tsx
@@ -2417,6 +2515,10 @@ msgstr "Žádost se nepodařilo aktualizovat. Zkuste to znovu."
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Couldn't update this document. Try again."
 msgstr "Tento dokument se nepodařilo aktualizovat. Zkuste to znovu."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
@@ -2703,6 +2805,7 @@ msgid "Discard changes?"
 msgstr "Zahodit změny?"
 
 #: src/features/settings/AccessScreens.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Disconnect"
 msgstr "Odpojit"
 
@@ -2729,6 +2832,10 @@ msgstr "Objevování pozic je vypnuté."
 msgid "Discovery is paused."
 msgstr "Objevování pozic je pozastavené."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Discovery uses the web-search connection configured by your server administrator."
 msgstr "Objevování pozic používá připojení k vyhledávání na webu nastavené správcem serveru."
@@ -2737,8 +2844,13 @@ msgstr "Objevování pozic používá připojení k vyhledávání na webu nasta
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "Propustit"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 msgid "Document"
@@ -2974,6 +3086,7 @@ msgid "Email"
 msgstr "E-mail"
 
 #: src/features/auth/SignInScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Email address"
 msgstr "E-mailová adresa"
 
@@ -3008,6 +3121,10 @@ msgstr "Prázdná položka odstraněna"
 #: src/features/documents/trash.tsx
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "Koš lze vysypat až po načtení všech přihlášek."
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/builder/entry/EntryScreen.tsx
 msgid "End"
@@ -3078,6 +3195,11 @@ msgstr "Před smazáním účtu zadejte heslo nebo použijte přístupový klí�
 msgid "Enter your password."
 msgstr "Zadejte heslo."
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Entry"
+msgstr ""
+
 #: src/features/builder/shared/entries.ts
 msgid "Entry deleted"
 msgstr "Záznam smazán"
@@ -3102,10 +3224,23 @@ msgstr "Akcie"
 msgid "Every editing session is kept."
 msgstr "Každá relace úprav se uchovává."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
 msgstr "Zkušenosti"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/public/ats.tsx
 msgid "Experience, education, skills"
@@ -3461,6 +3596,10 @@ msgstr "Uveďte u každé role období, například „led 2020 – současnost�
 msgid "Give every role and qualification a date range."
 msgstr "Uveďte u každé role a kvalifikace časové rozmezí."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Go to Reactive Resume"
 msgstr "Přejít na Reactive Resume"
@@ -3485,6 +3624,10 @@ msgstr "Grafit"
 msgid "Guest account"
 msgstr "Účet hosta"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Haptics"
 msgstr "Haptická odezva"
@@ -3499,6 +3642,7 @@ msgid "Heading changed"
 msgstr "Nadpis se změnil"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Headline"
 msgstr "Titulek"
 
@@ -3564,6 +3708,10 @@ msgstr "Najímání týmu"
 #: src/features/career/offers.tsx
 msgid "Holidays"
 msgstr "Svátky"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/StageSheet.tsx
@@ -3650,6 +3798,10 @@ msgstr "Ignorovat"
 msgid "Images cover most of the page."
 msgstr "Obrázky pokrývají většinu stránky."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Import"
 msgstr "Importovat"
@@ -3679,6 +3831,10 @@ msgstr "Importovat z CSV"
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "Importujte nebo vytvořte životopis"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
@@ -3714,6 +3870,10 @@ msgstr "Ve fázi Nabídka nejsou zadány podmínky"
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "Zvětšete řádkování, aby se dva řádky nespojily v jeden."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Ink blue"
 msgstr "Inkoustově modrá"
@@ -3728,6 +3888,11 @@ msgstr "Přehledy"
 msgid "Interests"
 msgstr "Zájmy"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Internship"
+msgstr ""
+
 #: src/features/applications/model.ts
 msgid "interview"
 msgstr "pohovor"
@@ -3735,6 +3900,10 @@ msgstr "pohovor"
 #: src/features/applications/model.ts
 msgid "Interview"
 msgstr "Pohovor"
+
+#: src/features/job-feed/feed.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/workspace/PrepScreen.tsx
@@ -3836,6 +4005,14 @@ msgstr "Uložený klíč se smaže."
 #: src/features/career/preferences.tsx
 msgid "Job boards and 12 company sites"
 msgstr "Pracovní portály a 12 firemních webů"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
@@ -4002,6 +4179,11 @@ msgstr "Poslední relace dnes"
 msgid "Last session yesterday"
 msgstr "Poslední relace včera"
 
+#. placeholder {0}: new Date(connection.lastSyncedAt).toLocaleString()
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #: src/ui/ChatFollow.tsx
 msgid "Latest"
 msgstr "Nejnovější"
@@ -4016,6 +4198,11 @@ msgstr "Uspořádejte text vodorovně. Otočené úseky bývají často vynechá
 #: src/features/public/ats-messages.ts
 msgid "Layout"
 msgstr "Rozvržení"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Leave at least half an inch around the page."
@@ -4136,6 +4323,14 @@ msgstr "Odkaz zkopírován do schránky"
 msgid "Link expires"
 msgstr "Vypršení odkazu"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link Hub saved"
+msgstr ""
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link label"
+msgstr "Popisek odkazu"
+
 #: src/features/documents/actions.tsx
 msgid "Link to an application…"
 msgstr "Propojit s přihláškou…"
@@ -4143,6 +4338,10 @@ msgstr "Propojit s přihláškou…"
 #: src/features/builder/check/issues.ts
 msgid "Link updated"
 msgstr "Odkaz aktualizován"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Link URL"
+msgstr ""
 
 #. placeholder {0}: doc.name
 #: src/features/applications/detail-sheets.tsx
@@ -4168,6 +4367,10 @@ msgstr "Vypište nástroje a technologie, které používáte. Náboráři vyhle
 #: src/features/auth/ConsentScreen.tsx
 msgid "Loading connection request…"
 msgstr "Načítání požadavku na připojení…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading jobs…"
+msgstr ""
 
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
@@ -4220,6 +4423,18 @@ msgstr "Motivační dopis pro Lumen"
 msgid "Lumen posting"
 msgstr "Inzerát Lumen"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Mail to review"
+msgstr ""
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Main column"
 msgstr "Hlavní sloupec"
@@ -4251,6 +4466,10 @@ msgstr "Nastavit tento životopis jako primární?"
 #: src/features/documents/actions.tsx
 msgid "Makes a copy linked to an application"
 msgstr "Vytvoří kopii propojenou s přihláškou"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Manage browser push alerts in the browser where you want to receive them."
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Managed by your server"
@@ -4304,6 +4523,15 @@ msgstr "Přizpůsobit můj životopis"
 msgid "Match the resume, write the letter, track it"
 msgstr "Přizpůsobit životopis, napsat dopis a sledovat přihlášku"
 
+#: src/features/job-feed/feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/feed.tsx
+msgid "Matches: {0}"
+msgstr ""
+
 #: src/features/workspace/shared.tsx
 msgid "Matching your facts"
 msgstr "Porovnávání s vašimi fakty"
@@ -4340,6 +4568,11 @@ msgstr "Koncept zprávy"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Messages"
 msgstr "Zprávy"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
@@ -4821,6 +5054,10 @@ msgstr "Žádné výsledky pro „{debounced}“. Zkuste jiná slova."
 msgid "No matching documents"
 msgstr "Žádné odpovídající dokumenty"
 
+#: src/features/job-feed/feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/builder/share/activity-model.ts
 msgid "No new comments"
 msgstr "Žádné nové komentáře"
@@ -4945,6 +5182,7 @@ msgstr "Zatím nezkontrolováno"
 msgid "Not enough applications to compare yet: this needs 3 of each."
 msgstr "Žádostí je pro porovnání ještě málo: v každé skupině jsou potřeba 3."
 
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "Není pro mě"
@@ -5419,6 +5657,7 @@ msgid "Pause"
 msgstr "Pozastavit"
 
 #: src/features/career/schedules.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Paused"
 msgstr "Pozastaveno"
 
@@ -5503,6 +5742,10 @@ msgstr "Prostý text"
 msgid "Plum"
 msgstr "Švestková"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Port"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Position"
 msgstr "Pozice"
@@ -5574,6 +5817,10 @@ msgstr "Procvičit tento příběh"
 msgid "Practise likely questions aloud"
 msgstr "Procvičte si pravděpodobné otázky nahlas"
 
+#: src/features/job-feed/feed.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "Preferujte jeden sloupec, nebo ponechte boční sloupec pouze pro krátké samostatné seznamy."
@@ -5617,6 +5864,10 @@ msgstr "Příprava…"
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Present"
 msgstr "Dosud"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Previous month"
@@ -5799,6 +6050,7 @@ msgid "Read only"
 msgstr "Přístup pouze pro čtení"
 
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Read posting"
 msgstr "Přečtěte si nabídku práce"
 
@@ -5898,6 +6150,10 @@ msgstr "Nedávná hledání"
 msgid "Recipient"
 msgstr "Příjemce"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/workspace/Recorder.tsx
 msgid "Record again"
 msgstr "Nahrát znovu"
@@ -5917,6 +6173,10 @@ msgstr "Nahrávání. Klepnutím zastavíte."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "nahrávky"
+
+#: src/features/job-feed/feed.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -5942,6 +6202,10 @@ msgstr "Reflexe"
 #: src/ui/PullToRefresh.tsx
 msgid "Refresh"
 msgstr "Obnovit"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Refresh integrations"
+msgstr ""
 
 #: src/features/workspace/PrepScreen.tsx
 msgid "Refresh the briefing 24 hours before"
@@ -5988,6 +6252,10 @@ msgstr "Připomenout den předem"
 msgid "Reminder"
 msgstr "Připomenutí"
 
+#: src/features/job-feed/feed.tsx
+msgid "Remote only"
+msgstr "Jen na dálku"
+
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
 msgstr "Datum odstranění: {date}"
@@ -5996,6 +6264,10 @@ msgstr "Datum odstranění: {date}"
 #: src/features/documents/search.tsx
 msgid "Remove"
 msgstr "Odstranit"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Remove link"
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Remove password"
@@ -6222,6 +6494,8 @@ msgstr "Životopisy"
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -6305,6 +6579,10 @@ msgstr "Pozice"
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "Pozice"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6390,6 +6668,10 @@ msgstr "Uložte nechráněnou kopii, bez hesla a bez omezení oprávnění."
 msgid "Save and prepare resume"
 msgstr "Uložte a připravte si resumé"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "Save interview"
 msgstr "Uložit pohovor"
@@ -6398,6 +6680,10 @@ msgstr "Uložit pohovor"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save job"
 msgstr "Uložit práci"
+
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
@@ -6446,6 +6732,10 @@ msgstr "Uloženo {0}"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Saved briefings, fit results and drafts"
 msgstr "Uložené přípravy, výsledky vhodnosti a koncepty"
+
+#: src/features/job-feed/feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/settings/AccountScreen.tsx
@@ -6512,6 +6802,7 @@ msgid "Scrolls to the newest message"
 msgstr "Posune na nejnovější zprávu"
 
 #: src/features/documents/library.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Search"
@@ -6524,6 +6815,10 @@ msgstr "Hledat ve všem"
 #: src/features/career/facts.tsx
 msgid "Search facts"
 msgstr "Hledat fakta"
+
+#: src/features/job-feed/feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
@@ -6612,6 +6907,11 @@ msgstr "Odeslat do {label}?"
 #: src/features/applications/InterviewSheet.tsx
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "Odešle inzerát a životopis poskytovateli {0}, který může účtovat poplatek"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/features/settings/AIScreen.tsx
 msgid "Sent before"
@@ -6936,6 +7236,11 @@ msgstr "Vypište měsíc slovy, například „bře 2022“."
 msgid "spoken"
 msgstr "mluveno"
 
+#: src/features/job-feed/feed.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Stage"
@@ -7151,6 +7456,10 @@ msgstr "Tagy oddělené čárkami"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "Značky…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -7781,6 +8090,10 @@ msgstr "Sledovat v Žádostech"
 msgid "Track your first job"
 msgstr "Sledujte svou první práci"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Traditional"
 msgstr "Tradiční styl"
@@ -7909,9 +8222,14 @@ msgstr "„{0}“ bylo obnoveno z archivu"
 #: src/features/career/facts.tsx
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
+#: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "Zpět"
+
+#: src/features/job-feed/feed.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/builder/menu/menu-screen.tsx
 #: src/features/documents/actions.tsx
@@ -8141,6 +8459,7 @@ msgstr "Používá se k hledání nových pozic a posouzení vhodnosti."
 #: src/features/auth/SignInScreen.tsx
 #: src/features/builder/shared/model.ts
 #: src/features/settings/AccountScreen.tsx
+#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "Uživatelské jméno"
 

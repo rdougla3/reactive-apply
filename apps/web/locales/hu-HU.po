@@ -745,6 +745,13 @@ msgstr "{0} (másolat)"
 msgid "{0} (mine)"
 msgstr "{0} (saját)"
 
+#. placeholder {0}: job.currency
+#. placeholder {1}: job.salaryMin ?? "?"
+#. placeholder {2}: job.salaryMax ?? "?"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "{0} {1}–{2} / year"
+msgstr ""
+
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2105,6 +2112,7 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "3 alátámasztva · 1 részben · 1 hiányzik"
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "30 days"
 msgstr "30 nap"
 
@@ -2112,11 +2120,16 @@ msgstr "30 nap"
 msgid "40% faster reviews"
 msgstr "40%-kal gyorsabb értékelés"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "7 days"
+msgstr ""
+
 #: src/features/homepage/faq.tsx
 msgid "9 short answers to what people ask before they start. Anything else, ask on <0>Discord</0>."
 msgstr "9 rövid válasz arra, amit az emberek kérdezni szoktak, mielőtt belevágnak. Minden másról kérdezz a <0>Discordon</0>."
 
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "90 days"
 msgstr "90 nap"
 
@@ -2776,6 +2789,10 @@ msgstr "Jelentkezés hozzáadása"
 msgid "Add as a new stage"
 msgstr "Hozzáadás új szakaszként"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Add as applied"
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Add contact"
@@ -2823,6 +2840,7 @@ msgid "Add keyword"
 msgstr "Kulcsszó hozzáadása"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Add link"
 msgstr "Link hozzáadása"
@@ -3233,6 +3251,10 @@ msgstr "Művelet engedélyezése"
 msgid "Almost none of your bullets carry a number."
 msgstr "Szinte egyik felsoroláspontod sem tartalmaz számadatot."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Alongside existing links"
+msgstr ""
+
 #: src/features/career/workspace/fit-local.tsx
 msgid "Already covered"
 msgstr "Már szerepel"
@@ -3443,6 +3465,10 @@ msgstr "API kulcsok"
 msgid "API keys and MCP"
 msgstr "API-kulcsok és MCP"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "App password"
+msgstr ""
+
 #: src/features/settings/preferences.tsx
 msgid "Appearance"
 msgstr "Megjelenés"
@@ -3521,6 +3547,10 @@ msgstr "Jelentkezési profil"
 #: src/features/feedback/review-page.tsx
 msgid "Application progress"
 msgstr "A jelentkezés állása"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Application receipt"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
@@ -4379,6 +4409,10 @@ msgstr "Ezt a fájlt egy ingyenes önéletrajzba hozza, és megnyitja az Ellenő
 msgid "Browse free resume templates, compare one-column and two-column layouts, and download sample PDFs. Customize your resume and export to PDF or Word."
 msgstr "Böngésszen az ingyenes önéletrajz-sablonok között, hasonlítsa össze az egy- és kétoszlopos elrendezéseket, és töltse le a minta PDF-fájlokat. Szabja személyre önéletrajzát, és exportálja PDF vagy Microsoft Word formátumba."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Browser push alerts"
+msgstr ""
+
 #: src/features/homepage/hero.tsx
 msgid "Build a professional resume, download it as PDF or Word, and manage your job search in one place. Free templates, no ads, no paywall."
 msgstr "Készítsen professzionális önéletrajzot, töltse le PDF vagy Microsoft Word formátumban, és egy helyen kezelje álláskeresését. Ingyenes sablonok, nincsenek hirdetések, nincs fizetőfal."
@@ -4867,6 +4901,10 @@ msgstr "Ellenőrizze a kapcsolatot, és próbálja újra."
 msgid "Check your email"
 msgstr "Nézd meg az e-mailjeidet"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/homepage/check.tsx
 msgid "Check your resume’s ATS readability"
 msgstr "Ellenőrizze az önéletrajz ATS olvashatóságát"
@@ -5311,6 +5349,10 @@ msgstr "Coach"
 msgid "Code"
 msgstr "Kód"
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Coding challenge"
+msgstr ""
+
 #: src/components/calm/category-strip.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -5564,12 +5606,25 @@ msgstr "Csatlakoztass egy AI-szolgáltatót a Beállításokban az automatikus f
 msgid "Connect an application"
 msgstr "Csatlakoztasson egy alkalmazást"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect an IMAP mailbox"
+msgstr ""
+
 #: src/features/assistant/chat-chrome.tsx
 msgid "Connect another…"
 msgstr "Csatlakoztasson egy másikat…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect Gmail"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Connect IMAP"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/providers.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Connected"
 msgstr "Csatlakoztatva"
 
@@ -5606,6 +5661,10 @@ msgstr "Kapcsolat: {text}"
 #: src/features/settings/ai/providers.tsx
 msgid "Connections"
 msgstr "Kapcsolatok"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Consolidate links"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5943,6 +6002,10 @@ msgstr "Nem sikerült archiválni a kijelölt dokumentumokat. Próbáld újra."
 msgid "Couldn't attach the file. Try again."
 msgstr "Nem sikerült csatolni a fájlt. Próbáld újra."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't change push alerts. Check browser permissions and try again."
+msgstr ""
+
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "Couldn't change the design. Try again."
 msgstr "A dizájnt nem lehetett módosítani. Próbáld újra."
@@ -5993,6 +6056,10 @@ msgstr "Nem sikerült befejezni ezt a kapcsolatot. Indítsd újra a kapcsolódá
 #: src/features/career/workspace/messages.tsx
 msgid "Couldn't confirm the application move. Reload this application before retrying."
 msgstr "A jelentkezés áthelyezését nem sikerült megerősíteni. Újrapróbálás előtt töltsd újra a jelentkezést."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't connect this mailbox. Check the settings and try again."
+msgstr ""
 
 #. Fallback toast when linking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
@@ -6092,10 +6159,18 @@ msgstr "Nem sikerült törölni ezt az ütemezést. Próbáld újra."
 msgid "Couldn't delete your account. Try again."
 msgstr "Nem sikerült törölni a fiókodat. Próbáld újra."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't disconnect this mailbox. Try again."
+msgstr ""
+
 #. Fallback toast when unlinking a social authentication provider fails
 #: src/features/settings/account/auth-hooks.ts
 msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "Nem sikerült leválasztani a(z) {providerName}-fiókodat. Próbáld újra."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't dismiss this job. Try again."
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -6113,6 +6188,10 @@ msgstr "Nem sikerült exportálni az adataidat. Próbáld újra."
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Couldn't fill in the fields. Try again, or fill them in yourself."
 msgstr "Nem sikerült kitölteni a mezőket. Próbáld újra, vagy töltsd ki őket magad."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't finish connecting Gmail. Verify your Google account and try again."
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't forget that fact. Try again."
@@ -6412,6 +6491,10 @@ msgstr "Nem sikerült átnevezni a passkeyt. Próbáld újra."
 msgid "Couldn't rename this conversation. Try again."
 msgstr "Nem sikerült átnevezni ezt a beszélgetést. Próbáld újra."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't request mail history. Try again."
+msgstr ""
+
 #: src/features/auth/pages/reset-password.tsx
 msgid "Couldn't reset your password. Try again."
 msgstr "Nem sikerült visszaállítani a jelszavadat. Próbáld újra."
@@ -6433,6 +6516,10 @@ msgstr "A kijelölt dokumentumok helyreállítása nem sikerült. Próbáld újr
 msgid "Couldn't restore them. Try again."
 msgstr "A helyreállítás nem sikerült. Próbáld újra."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't restore this job. Try again."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't revoke the key. Try again."
 msgstr "Nem sikerült visszavonni a kulcsot. Próbáld újra."
@@ -6440,6 +6527,14 @@ msgstr "Nem sikerült visszavonni a kulcsot. Próbáld újra."
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Couldn't revoke this connection. Try again."
 msgstr "Nem sikerült visszavonni ezt a kapcsolatot. Próbáld újra."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save discovery preferences. Try again."
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
 
 #: src/features/career/hooks.ts
 #: src/features/career/workspace/apply.tsx
@@ -6525,6 +6620,10 @@ msgstr "Nem sikerült menteni a címkéket. Próbáld újra."
 #: src/features/settings/use-save-timezone.ts
 msgid "Couldn't save the timezone. Try again."
 msgstr "Nem sikerült menteni az időzónát. Próbáld újra."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't save this job. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "Couldn't save this role to Applications. Try again."
@@ -6630,6 +6729,10 @@ msgstr "Nem sikerült kijelentkezni. Próbáld újra."
 #: src/features/auth/pages/error.tsx
 msgid "Couldn't sign you in."
 msgstr "Nem sikerült bejelentkeztetni."
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Couldn't start Gmail connection. Try again."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Couldn't start recording. Choose an audio file, or type your answer."
@@ -6758,6 +6861,10 @@ msgstr "Nem sikerült frissíteni az idővonalat. Próbáld újra."
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "Couldn't update this letter's versions. Try again."
 msgstr "Nem sikerült frissíteni a levél verzióit. Próbáld újra."
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Couldn't update this receipt. Refresh the mail list and try again."
+msgstr ""
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Couldn't upload the photo. Choose a readable PNG, JPEG, WebP or GIF photo up to 10 MB, then try again."
@@ -7587,6 +7694,7 @@ msgstr "Elveted a nem mentett módosításokat?"
 
 #: src/features/settings/account/security.tsx
 #: src/features/settings/ai/connected-apps.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Disconnect"
 msgstr "Leválasztás"
 
@@ -7606,13 +7714,22 @@ msgstr "„{name}” leválasztva."
 msgid "Disconnecting your {providerName} account…"
 msgstr "{providerName}-fiókod leválasztása…"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Discovery preferences saved"
+msgstr ""
+
 #: src/features/career/shared.tsx
 #: src/features/career/workspace/messages.tsx
+#: src/features/mail-sync/triage-banner.tsx
 #: src/features/resume/editor/write/write-panel.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Dismiss"
 msgstr "Elvetés"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Display name"
+msgstr ""
 
 #: src/features/settings/project-links.ts
 msgid "Docs"
@@ -8285,6 +8402,7 @@ msgstr "E-mail (nem kötelező)"
 #. Label for email input on registration form
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/register.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Email address"
 msgstr "E-mail-cím"
 
@@ -8340,6 +8458,10 @@ msgstr "Kiüríted a Kukát?"
 #: src/features/trash/trash-page.tsx
 msgid "Empty Trash…"
 msgstr "Kuka kiürítése…"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Enable public Link Hub"
+msgstr ""
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "End"
@@ -8509,6 +8631,11 @@ msgstr "Nagyvállalati"
 msgid "Entries"
 msgstr "Bejegyzések"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Entry"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/entry-row.tsx
 msgid "Entry {0} of {count}"
@@ -8615,6 +8742,15 @@ msgstr "Pontosan a minimum"
 msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
 msgstr "Cserélj visszajelzést önéletrajzokról, tegyél fel kérdéseket, és formáld a Reactive Resume-ot a közösséggel együtt."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Excluded keywords, one per line"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Executive"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Executive"
@@ -8632,9 +8768,14 @@ msgstr "Várható"
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
 msgstr "Tapasztalat"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Experience levels"
+msgstr ""
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Experience, Education and more"
@@ -9564,6 +9705,18 @@ msgstr "A mentéshez adj címet a történetnek."
 msgid "Given name"
 msgstr "Keresztnév"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connected"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection cancelled"
+msgstr ""
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Gmail connection is unavailable for this account. Use IMAP or contact the administrator."
+msgstr ""
+
 #: src/components/layout/not-found-screen.tsx
 msgid "Go home"
 msgstr "Menj haza"
@@ -9637,6 +9790,10 @@ msgstr "Rács"
 msgid "Guest and account Career preferences differ. Your guest work is unchanged. Match Career preferences and Knowledge memory settings in both accounts before trying again."
 msgstr "A vendég és a fiók karrierbeállításai eltérnek. A vendégként végzett munkád megmarad. Egyeztesd mindkét fiók karrier- és Tudás-memóriabeállításait, majd próbáld újra."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Handle"
+msgstr ""
+
 #: src/features/homepage/remember.tsx
 msgid "Happy to walk you through it on our call."
 msgstr "A hívásunkon szívesen végigvezetlek rajta."
@@ -9706,6 +9863,7 @@ msgstr "Címsorok: {0}, {1} pt\n"
 "Törzsszöveg: {2}, {3} pt"
 
 #: src/features/resume/editor/write/basics-card.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Headline"
 msgstr "Főcím"
@@ -9887,6 +10045,10 @@ msgstr "Kezdőlap"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Horizontal line"
 msgstr "Vízszintes vonal"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Hosted Link Hub"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Hosting and development are paid for by people like you. Optional tip:"
@@ -10129,6 +10291,10 @@ msgstr "A figyelmen kívül hagyott problémák visszatértek"
 msgid "Images cover most of the page."
 msgstr "A képek az oldal nagy részét lefedik."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "IMAP server"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -10166,6 +10332,10 @@ msgstr "Importálás CSV-ből"
 #: src/features/settings/ai/next-steps.tsx
 msgid "Import or create a resume"
 msgstr "Importáljon vagy hozzon létre önéletrajzot"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Import past 30 days"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Import progress"
@@ -10305,6 +10475,10 @@ msgstr "indonéz"
 msgid "Inferred"
 msgstr "Kikövetkeztetett"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Initial history"
+msgstr ""
+
 #: src/features/resume/editor/design/presets.ts
 msgid "Ink blue"
 msgstr "Tinta kék"
@@ -10328,6 +10502,11 @@ msgstr "Érdeklődési körök"
 #: src/features/settings/preferences.tsx
 msgid "Interface language"
 msgstr "Interfész nyelve"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Internship"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -10370,6 +10549,10 @@ msgstr "Interjú megvolt"
 #: src/features/homepage/prepare.tsx
 msgid "Interview in {duration}"
 msgstr "Interjú {duration} múlva"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Interview invite"
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview is in another timezone"
@@ -10613,6 +10796,14 @@ msgstr "Álláspályázat munkaterülete"
 #: src/features/career/workspace/preparation.tsx
 msgid "Job description"
 msgstr "Állásleírás"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Job discovery filters"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Job dismissed"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
@@ -11075,6 +11266,11 @@ msgstr "Utolsó üzenet: {0}"
 msgid "Last run failed · open to check it"
 msgstr "Az utolsó futás sikertelen · nyisd meg az ellenőrzéshez"
 
+#. placeholder {0}: when(connection.lastSyncedAt)
+#: src/features/settings/applicant-integrations.tsx
+msgid "Last synced {0}"
+msgstr ""
+
 #. placeholder {0}: i18n.date(new Date(record.reviewedAt), { day: "numeric", month: "short" })
 #. placeholder {1}: i18n.date(new Date(record.reviewedAt), { timeStyle: "short" })
 #: src/features/settings/profile.tsx
@@ -11111,6 +11307,11 @@ msgstr "Rendezd a szöveget vízszintesen. Az elforgatott szövegrészek gyakran
 #: src/libs/resume/section.tsx
 msgid "Layout"
 msgstr "Elrendezés"
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Lead"
+msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Lead across functions"
@@ -11453,7 +11654,12 @@ msgstr "A link lejárt"
 msgid "Link expires"
 msgstr "A link lejár"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link Hub saved"
+msgstr ""
+
 #: src/components/input/url-input.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Link label"
 msgstr "Link felirata"
 
@@ -11492,6 +11698,10 @@ msgstr "Link ki van kapcsolva. A cím megmarad"
 #: src/features/resume/editor/check/issues.ts
 msgid "Link updated"
 msgstr "Link frissítve"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Link URL"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Linked · not sent yet"
@@ -11634,6 +11844,10 @@ msgstr "Dokumentumok betöltése…"
 msgid "Loading interviews…"
 msgstr "Interjúk betöltése…"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading jobs…"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "Tudástár betöltése küldés előtt…"
@@ -11692,6 +11906,7 @@ msgstr "Munkatér betöltése…"
 #: src/features/resume/editor/check/job-match.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
+#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
 msgstr "Betöltés…"
@@ -11827,6 +12042,14 @@ msgstr "Magazin"
 msgctxt "Template style tag"
 msgid "Magenta accent"
 msgstr "Magenta kiemelés"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Mail to review"
+msgstr ""
 
 #. Layout editor column label for the primary content area
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/index.tsx
@@ -12047,6 +12270,10 @@ msgstr "Illessze a rendszertémát"
 msgid "Match this posting"
 msgstr "Párosítsa ezt az álláshirdetést"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched jobs"
+msgstr ""
+
 #. placeholder {0}: resume.data.name
 #. placeholder {1}: sent ? t` (sent ${sent})` : ""
 #: src/features/career/workspace/fit-local.tsx
@@ -12065,6 +12292,11 @@ msgstr "Az egyezések a preferenciáid és az álláshirdetés közös szavai, n
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Megfelel az önéletrajznak ({summary})."
+
+#. placeholder {0}: job.matches.join(" · ")
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matches: {0}"
+msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
@@ -12160,6 +12392,11 @@ msgstr "A fenti üzenetek többé nem kerülnek az AI-hoz, így nem fog emlékez
 #: src/features/career/workspace/practise.tsx
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "A mikrofon le van tiltva. Engedélyezd a böngésző beállításaiban, vagy írd be a válaszod."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Mid-level"
+msgstr ""
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "min"
@@ -13095,6 +13332,10 @@ msgstr "Ezt már nem támasztja alá: {0}"
 msgid "No matching applications"
 msgstr "Nincsenek megfelelő jelentkezések"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
 msgstr "Nincs egyező mentett válasz. A keresés törlésével látod az összes választ."
@@ -13402,6 +13643,7 @@ msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Még nincs elég adat az összehasonlításhoz: mindegyikből 3 kell."
 
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "Nem nekem való"
 
@@ -14107,6 +14349,7 @@ msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "Nyiss meg egy próbálkozást, hogy összevesd ezzel, és lásd, mi javult."
 
 #: src/features/career/offers.tsx
+#: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
 msgstr "Nyissa meg az jelentkezést"
 
@@ -14712,6 +14955,10 @@ msgstr "A beillesztés automatikusan kitölti a mezőket."
 msgid "Pause the list of languages"
 msgstr "A nyelvek listájának szüneteltetése"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Paused"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
 msgid "Paused · {line}"
@@ -14735,6 +14982,10 @@ msgstr "PDF letöltés kikapcsolva"
 #: src/features/resume/share/share-panel.tsx
 msgid "PDF download on"
 msgstr "PDF letöltés bekapcsolva"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "PDF header links"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 msgid "PDF import"
@@ -14953,6 +15204,10 @@ msgctxt "Template style tag"
 msgid "Polished"
 msgstr "Kifinomult"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Port"
+msgstr ""
+
 #. Preset button for setting picture aspect ratio to portrait orientation
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Portrait"
@@ -15145,6 +15400,10 @@ msgstr "A(z) „{0}” történeted gyakorlása. A kérdés szimulált, nem inne
 msgid "Practicing your story “{0}”. The question is simulated."
 msgstr "A(z) „{0}” történeted gyakorlása. A kérdés szimulált."
 
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Pre-screen"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Prefer a single column, or keep the side column to short, self-contained lists."
 msgstr "Részesítsd előnyben az egyoszlopos elrendezést, vagy tartsd meg az oldalsó oszlopot rövid, önálló listáknak."
@@ -15258,6 +15517,10 @@ msgstr "{0} előnézete"
 #: src/features/templates/gallery.tsx
 msgid "Preview {name} sample PDF"
 msgstr "Tekintse meg a(z) {name} PDF-minta előnézetét"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Preview Link Hub"
+msgstr ""
 
 #: src/features/resume/share/web-page-preview.tsx
 msgid "Preview size"
@@ -15543,6 +15806,10 @@ msgstr "Átvétel az önéletrajzomból"
 msgid "Purple"
 msgstr "Lila"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Push alerts are unavailable in this browser."
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Helyezz el egy egyszerű e-mail címet az első oldal teteje közelében. A legtöbb rendszer ez alapján azonosít."
@@ -15752,6 +16019,7 @@ msgstr "A csak olvasási mód nem tud semmit módosítani vagy törölni."
 
 #: src/features/ai/usage.tsx
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "Olvassa el az álláshirdetést"
 
@@ -15958,6 +16226,10 @@ msgstr "A címzett, a dátum és a megszólítás ki van töltve. A törzsszöve
 msgid "Recommended"
 msgstr "Ajánlott"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Reconnect required"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Record again"
 msgstr "Újrafelvétel"
@@ -16007,6 +16279,14 @@ msgstr "Egy nem mentett piszkozat helyreállt. Nézd át, mielőtt rámentsz a j
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Recruiter"
 msgstr "Toborzó"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Recruiter inquiries on this browser."
+msgstr ""
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Recruiter inquiry"
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "Recruiter reply"
@@ -16239,6 +16519,7 @@ msgid "remote only"
 msgstr "csak távmunka"
 
 #: src/features/career/offers.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote only"
 msgstr "Csak távmunka"
 
@@ -16308,6 +16589,10 @@ msgstr "Távolítsa el a mezőt"
 #: src/features/applications/components/file-attachment-field.tsx
 msgid "Remove file"
 msgstr "Fájl eltávolítása"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Remove link"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/settings/profile.tsx
@@ -17114,6 +17399,10 @@ msgstr "Szerep, cég vagy hely"
 msgid "Roles"
 msgstr "Pozíciók"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Roles, places and companies. Starts from your preferences; this schedule keeps its own copy."
 msgstr "Pozíciók, helyek és cégek. A preferenciáidból indul; ez az ütemezés saját másolatot tart."
@@ -17332,6 +17621,10 @@ msgstr "Mentse a javított feltételeket új verzióként. Az előző verzió el
 msgid "Save correction"
 msgstr "Javítás mentése"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save discovery filters"
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 msgid "Save for other applications"
@@ -17362,6 +17655,10 @@ msgstr "Állás mentése, létrehozás és megnyitás"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Save link"
 msgstr "Link mentése"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Save Link Hub"
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save message without AI"
@@ -17571,6 +17868,10 @@ msgstr "Mentett példány"
 msgid "Saved description"
 msgstr "Leírás mentve"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Saved experience preferences"
+msgstr ""
+
 #: src/features/assistant/remember-message.tsx
 msgid "Saved from your message as you wrote it. Nothing is sent to the AI."
 msgstr "Az üzenetedből mentve, ahogyan írtad. Semmit sem küldünk az MI-nek."
@@ -17743,6 +18044,7 @@ msgid "Screening call debriefed {0}"
 msgstr "Szűrőbeszélgetés kiértékelve: {0}"
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Search"
 msgstr "Keresés"
 
@@ -17810,6 +18112,10 @@ msgstr "Betűtípusok keresése…"
 #: src/components/input/icon-picker-grid.tsx
 msgid "Search for an icon"
 msgstr "Ikon keresése"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search jobs"
+msgstr ""
 
 #: src/features/command-palette/index.tsx
 msgid "Search or jump to"
@@ -18146,6 +18452,11 @@ msgstr "Elküldi az álláshirdetést, a linkelt önéletrajzodat és a bekapcso
 #: src/features/homepage/remember.tsx
 msgid "Sends this story and the facts switched on to your AI connection. Without one, nothing is sent."
 msgstr "Elküldi ezt a történetet és a bekapcsolt tényeket az AI-kapcsolatodnak. Kapcsolat nélkül semmit sem küld el."
+
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Senior"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -19073,6 +19384,11 @@ msgstr "Egymás alatt"
 msgid "Stacked headers"
 msgstr "Egymás alatti fejlécek"
 
+#: src/features/job-feed/recommended-feed.tsx
+#: src/features/settings/applicant-integrations.tsx
+msgid "Staff"
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -19579,6 +19895,10 @@ msgstr "Váltás egy oszlopra"
 msgid "Switched to one column"
 msgstr "Egy oszlopra váltott"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Sync needs attention. Check mailbox credentials or reconnect."
+msgstr ""
+
 #: src/features/resume/builder/draft.ts
 msgid "Synced changes made elsewhere."
 msgstr "Máshol végrehajtott módosítások szinkronizálva."
@@ -19645,6 +19965,10 @@ msgstr "Címkék…"
 #: src/features/homepage/tailor.tsx
 msgid "Tailor"
 msgstr "Alkalmazkodjon a munkaköri leíráshoz"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/resume/editor/check/job-match.tsx
@@ -21343,6 +21667,10 @@ msgstr "Követés ({0})"
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Kövesd nyomon az állást, amelyre jelentkezel, és kapcsold hozzá az elküldött önéletrajzot."
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "Tracked using Reactive Resume"
 msgstr "Követve a Reactive Resume-mal"
@@ -21752,6 +22080,7 @@ msgstr "Diszkrét"
 #: src/features/career/workspace/prepare-review.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/homepage/write.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/resume/builder/undo-toast.ts
 #: src/features/resume/editor/proposals/proposals.ts
 #: src/features/resume/editor/write/picture-settings.tsx
@@ -21792,6 +22121,10 @@ msgstr "Ismeretlen"
 #: src/features/settings/account/sessions.tsx
 msgid "Unknown device"
 msgstr "Ismeretlen eszköz"
+
+#: src/features/mail-sync/triage-banner.tsx
+msgid "Unknown employer"
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Unlink"
@@ -22213,6 +22546,7 @@ msgstr "Felhasználói kutatás"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/settings/account/profile.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "Username"
 msgstr "Felhasználónév"
 

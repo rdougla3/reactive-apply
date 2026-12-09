@@ -43,7 +43,9 @@ import { DocumentStatusBadge } from "@/features/documents/document-status";
 import { DropToImport } from "@/features/documents/documents-page";
 import { formatEdited } from "@/features/documents/filter";
 import { useStartDocument } from "@/features/documents/use-start-document";
+import { RecommendedFeed } from "@/features/job-feed/recommended-feed";
 import { useShortcutsPage } from "@/features/keyboard-shortcuts/store";
+import { MailTriageBanner } from "@/features/mail-sync/triage-banner";
 import { useSaveTimezone } from "@/features/settings/use-save-timezone";
 import { getAccountGeneration } from "@/libs/auth/account-scope";
 import { toastError } from "@/libs/error-message";
@@ -145,7 +147,9 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 	if (documents.data.length === 0 && applications.data.length === 0 && notifications.data.length === 0)
 		return (
 			<>
+				<MailTriageBanner />
 				<FirstRun />
+				<RecommendedFeed />
 				{sheet}
 			</>
 		);
@@ -154,6 +158,7 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 
 	return (
 		<>
+			<MailTriageBanner />
 			{!resultsLead && <InterviewHero now={now} />}
 			{resultsLead ? (
 				<Columns
@@ -192,6 +197,7 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 					</div>
 				</div>
 			)}
+			<RecommendedFeed />
 			{sheet}
 		</>
 	);
