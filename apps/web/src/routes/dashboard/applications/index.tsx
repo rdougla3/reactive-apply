@@ -41,6 +41,7 @@ import {
 	offerHintFor,
 	useOfferHints,
 } from "@/features/applications/queries";
+import { filterDefaultConsiderationApplications, getStageLabel } from "@/features/applications/stages";
 import { applicationLanesQueryOptions, useApplicationLanes } from "@/features/applications/use-application-lanes";
 import { useCareerTime, useNow } from "@/features/career/shared";
 import { useShortcutSettings } from "@/features/keyboard-shortcuts/settings";
@@ -55,6 +56,7 @@ const searchSchema = z.object({
 	q: z.string().default("").catch(""),
 	view: z.enum(VIEWS).default("list").catch("list"),
 	closed: z.boolean().default(false).catch(false),
+	drafts: z.boolean().default(false).catch(false),
 	// Only applications that owe a follow-up (the banner's Show).
 	followUp: z.boolean().default(false).catch(false),
 	needsYou: z.boolean().default(false).catch(false),
@@ -63,7 +65,15 @@ const searchSchema = z.object({
 	applicationId: z.string().optional().catch(undefined),
 });
 type Search = z.output<typeof searchSchema>;
-const defaultSearch: Search = { q: "", view: "list", closed: false, followUp: false, needsYou: false, create: false };
+const defaultSearch: Search = {
+	q: "",
+	view: "list",
+	closed: false,
+	drafts: false,
+	followUp: false,
+	needsYou: false,
+	create: false,
+};
 
 // How long the page waits for the list and lanes before drawing anyway (a skeleton, or rows in the default order).
 const LOADER_WAIT_MS = 1000;
@@ -121,7 +131,7 @@ function matches(application: ApplicationSummary, query: string) {
 function RouteComponent() {
 	const { t } = useLingui();
 	useShortcutsPage(t`Applications`);
-	const { q, view, closed, followUp, needsYou, create } = Route.useSearch();
+	const { q, view, closed, drafts, followUp, needsYou, create } = Route.useSearch();
 	const navigate = useNavigate({ from: Route.fullPath });
 	const phone = useBreakpoint() === "mobile";
 	// Typing filters at once; the URL only seeds the search.
@@ -223,7 +233,7 @@ function RouteComponent() {
 	const filterByTag = useCallback((tag: string) => setQuery(tag), []);
 	const clearFilters = () => {
 		setQuery("");
-		setSearch({ q: "", needsYou: false, followUp: false, closed: false });
+		setSearch({ q: "", needsYou: false, followUp: false, closed: false, drafts: false });
 	};
 
 	useEffect(() => {
@@ -246,7 +256,9 @@ function RouteComponent() {
 			matches(application, text) && (!followUp || needsFollowUp(getNextStep(application, now, timeZone), now)),
 	);
 	const owedCount = matching.filter(owed).length;
-	const filtered = needsYou ? matching.filter(owed) : matching;
+	const draftCount = matching.filter((application) => application.status === "saved").length;
+	const attentionFiltered = needsYou ? matching.filter(owed) : matching;
+	const filtered = filterDefaultConsiderationApplications(attentionFiltered, { showDrafts: drafts || Boolean(text) });
 	const closedCount = filtered.filter((application) => application.status === "closed").length;
 	// Columns wrap at narrow widths, so every view stays available on phones.
 	const shown: View = view;
@@ -393,6 +405,12 @@ function RouteComponent() {
 									<Trans>Needs you</Trans>
 									{owedCount > 0 && <span className="font-mono text-xs font-medium text-ink-3">{owedCount}</span>}
 								</Chip>
+								{draftCount > 0 && (
+									<Chip pressed={drafts} onClick={() => setSearch({ drafts: !drafts })}>
+										{getStageLabel("saved")}
+										<span className="font-mono text-xs font-medium text-ink-3">{draftCount}</span>
+									</Chip>
+								)}
 							</>
 						)}
 					</FilterBar>

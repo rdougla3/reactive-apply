@@ -1,11 +1,24 @@
 {
 	"manifest_version": 3,
-	"name": "Reactive Resume \u2014 Save job",
-	"version": "1.1.0",
-	"description": "Capture one posting for review, or explicitly fill a reviewed application packet (prototype). Never submits.",
-	"permissions": ["activeTab", "scripting", "storage"],
+	"name": "Applicant Dashboard — Capture & Autofill",
+	"version": "1.2.0",
+	"description": "Clip job postings in one click (JSON-LD or LinkedIn/Indeed/Workday/ATS DOM), dock in Side Panel, or fill reviewed application packets. Never submits.",
+	"permissions": ["activeTab", "scripting", "storage", "sidePanel"],
+	"optional_host_permissions": [
+		"https://*.myworkdayjobs.com/*",
+		"https://*.greenhouse.io/*",
+		"https://*.lever.co/*",
+		"https://*.ashbyhq.com/*"
+	],
 	"action": {
-		"default_title": "Save job to Reactive Resume",
+		"default_title": "Save job to Applicant Dashboard",
 		"default_popup": "popup.html"
+	},
+	"side_panel": {
+		"default_path": "popup.html"
+	},
+	"sidebar_action": {
+		"default_title": "Applicant Dashboard",
+		"default_panel": "popup.html"
 	}
 }

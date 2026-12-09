@@ -10,6 +10,8 @@ import { customDomainRouter } from "../features/custom-domain/router";
 import { documentsRouter } from "../features/documents/router";
 import { feedbackRouter } from "../features/feedback/router";
 import { flagsRouter } from "../features/flags/router";
+import { linkHubRouter } from "../features/link-hub/router";
+import { mailSyncRouter } from "../features/mail-sync/router";
 import { resumeRouter } from "../features/resume/router";
 import { statisticsRouter } from "../features/statistics/router";
 import { storageRouter } from "../features/storage/router";
@@ -28,6 +30,8 @@ export default {
 	documents: documentsRouter,
 	feedback: feedbackRouter,
 	flags: flagsRouter,
+	linkHub: linkHubRouter,
+	mailSync: mailSyncRouter,
 	resume: resumeRouter,
 	statistics: statisticsRouter,
 	storage: storageRouter,

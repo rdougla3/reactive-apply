@@ -210,6 +210,9 @@ export const env = createEnv({
 			.optional(),
 		ENCRYPTION_SECRET: z.string().min(32, "ENCRYPTION_SECRET must be at least 32 characters").optional(),
 		CRON_SECRET: z.string().min(16, "CRON_SECRET must be at least 16 characters").optional(),
+		INTERNAL_SYNC_SECRET: z.string().min(32, "INTERNAL_SYNC_SECRET must be at least 32 characters").optional(),
+		VAPID_PUBLIC_KEY: z.string().trim().min(1).optional(),
+		VAPID_PRIVATE_KEY: z.string().trim().min(1).optional(),
 
 		// Optional search and enhanced reading; custom URLs are operator-controlled Firecrawl services.
 		WEB_ACCESS_PROVIDER: z.enum(["firecrawl", "tavily", "exa"]).optional(),
@@ -231,6 +234,8 @@ export const env = createEnv({
 
 		// Feature Flags
 		FLAG_DISABLE_SIGNUPS: z.stringbool().default(false),
+		FLAG_DISABLE_GMAIL_CONNECT: z.stringbool().default(false),
+		GMAIL_ALLOWED_EMAILS: commaList(z.email().transform((value) => value.toLowerCase())),
 		FLAG_DISABLE_EMAIL_AUTH: z.stringbool().default(false),
 		FLAG_ENABLE_GUEST_LOGIN: z.stringbool().default(false),
 		FLAG_DISABLE_IMAGE_PROCESSING: z.stringbool().default(false),
@@ -269,6 +274,7 @@ if (process.env.NODE_ENV === "production") {
 	for (const [name, value] of [
 		["AUTH_SECRET", env.AUTH_SECRET],
 		["ENCRYPTION_SECRET", env.ENCRYPTION_SECRET],
+		["INTERNAL_SYNC_SECRET", env.INTERNAL_SYNC_SECRET],
 	] as const) {
 		if (value?.startsWith("change-me-to-a-secure-"))
 			throw new Error(`${name} still has the example value from .env.example. Set a random one: openssl rand -hex 32`);

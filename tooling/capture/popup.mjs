@@ -25,6 +25,7 @@ function show(origin) {
 		: "Connect your installation. No credentials are stored by this helper.";
 	$("connect").hidden = !!origin;
 	$("capture").hidden = !origin;
+	if ($("open-sidepanel")) $("open-sidepanel").hidden = !origin || !chrome.sidePanel?.open;
 	$("disconnect").hidden = !origin;
 	$("fallback").hidden = !origin;
 	$("packet-section").hidden = !origin;
@@ -46,6 +47,17 @@ $("connect").addEventListener("submit", async (event) => {
 	} catch {
 		status.textContent =
 			"Use your installation's HTTPS origin (or HTTP localhost for development), without a path or credentials.";
+	}
+});
+$("open-sidepanel")?.addEventListener("click", async () => {
+	try {
+		const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+		if (tab?.windowId !== undefined && chrome.sidePanel?.open) {
+			await chrome.sidePanel.open({ windowId: tab.windowId });
+			window.close();
+		}
+	} catch {
+		status.textContent = "Side Panel is unavailable in this browser window.";
 	}
 });
 $("disconnect").addEventListener("click", async () => {

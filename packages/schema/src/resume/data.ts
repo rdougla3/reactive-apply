@@ -149,6 +149,15 @@ const summarySchema = z.object({
 const baseItemSchema = z.object({
 	id: z.string().describe("The unique identifier for the item. Usually generated as a UUID."),
 	hidden: z.boolean().describe("Whether to hide the item from the resume."),
+	isRequired: z
+		.boolean()
+		.optional()
+		.describe("When tailoring modular excerpts, required items stay included and are never auto-hidden."),
+	skillTags: z
+		.array(z.string().trim().min(1).max(64))
+		.max(25)
+		.optional()
+		.describe("Skill or domain tags matched against a target job description during modular excerpt selection."),
 });
 
 export const summaryItemSchema = baseItemSchema.extend({
@@ -852,6 +861,12 @@ export const metadataSchema = z.object({
 		.optional()
 		.catch(undefined)
 		.describe("The author's Check choices for this resume. Not printed; missing until a choice is made."),
+	tailoringMode: z
+		.enum(["modular_excerpts", "whole_resume_header_only"])
+		.optional()
+		.describe(
+			"How per-application tailoring adjusts this resume: modular_excerpts selects tagged items up to a 1-page budget, while whole_resume_header_only updates only header metadata.",
+		),
 });
 
 export const resumeDataSchema = z.looseObject({

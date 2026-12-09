@@ -36,8 +36,18 @@ import { handleAuth, handleOAuth } from "./auth";
 import { handleCareerJobs } from "./career-jobs";
 import { handleCustomDomain, handleTraefikProvider } from "./custom-domain";
 import { handleHealth } from "./health";
+import { handlePrivacyPolicy, handleTermsOfService } from "./legal";
+import { handleLinkHubBeaconScript, handleLinkHubEventBeacon, handlePublicLinkHubPage } from "./link-hub";
+import {
+	handleGmailConnectRedirect,
+	handleGmailOAuthCallback,
+	handleInternalClassifyTieBreak,
+	handleInternalIngestMailEvents,
+	handleInternalListMailboxes,
+} from "./mail-sync";
 import { handlePublicResumeDownload } from "./public-resume-download";
 import { handleResumePdfDownload } from "./resume-pdf";
+import { handlePwaShareIntake } from "./share-intake";
 
 type ServerEnvironment = { Bindings: HttpBindings | Http2Bindings };
 
@@ -121,6 +131,8 @@ export function createApp(options: AppOptions = {}) {
 	// Hono's `/x/*` also matches `/x`, so each wildcard below covers its base path too.
 	app.use("/api/rpc/*", limitBody(160 * 1024 * 1024));
 	app.use("/api/auth/*", limitBody(1024 * 1024));
+	app.use("/api/hub/events", limitBody(16 * 1024));
+	app.use("/api/internal/sync/*", limitBody(2 * 1024 * 1024));
 	app.use("/api/storage/stage", limitBody(64 * 1024));
 
 	app.post("/api/storage/stage", (c) => prepareStagedBody(c.req.raw));
@@ -129,6 +141,18 @@ export function createApp(options: AppOptions = {}) {
 	app.get("/api/auth/oauth", (c) => handleOAuth(c.req.raw));
 	app.all("/api/auth/*", (c) => handleAuth(c.req.raw, client(c)));
 	app.get("/api/health", () => handleHealth());
+	app.get("/api/mail/gmail/connect", (c) => handleGmailConnectRedirect(c.req.raw));
+	app.get("/api/mail/gmail/callback", (c) => handleGmailOAuthCallback(c.req.raw));
+	app.get("/api/internal/sync/mailboxes", (c) => handleInternalListMailboxes(c.req.raw));
+	app.post("/api/internal/sync/classify-tiebreak", (c) => handleInternalClassifyTieBreak(c.req.raw));
+	app.post("/api/internal/sync/mail-events", (c) => handleInternalIngestMailEvents(c.req.raw));
+	app.get("/privacy", () => handlePrivacyPolicy());
+	app.get("/terms", () => handleTermsOfService());
+	app.get("/api/intake/share", (c) => handlePwaShareIntake(c.req.raw));
+	app.post("/api/hub/events", (c) => handleLinkHubEventBeacon(c.req.raw));
+	app.get("/u/_beacon.js", () => handleLinkHubBeaconScript());
+	app.get("/u/:handle", (c) => handlePublicLinkHubPage(c.req.raw, c.req.param("handle")));
+	app.get("/u/:handle/:token", (c) => handlePublicLinkHubPage(c.req.raw, c.req.param("handle"), c.req.param("token")));
 	app.get("/api/internal/traefik", (c) => handleTraefikProvider(c.req.raw));
 	app.on(["GET", "POST"], "/api/career/run", (c) => handleCareerJobs(c.req.raw));
 	app.get("/api/resumes/:username/:slug/pdf", (c) =>

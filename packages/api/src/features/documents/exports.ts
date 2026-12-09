@@ -14,6 +14,7 @@ import { protectedProcedure } from "../../context";
 import { pdfExportRateLimit, pdfRenderRateLimit } from "../../middleware/rate-limit";
 import { coverLetterService } from "../cover-letters/service";
 import { resumeService } from "../resume/service";
+import { exportApplicationSubmissionPdf, submissionPdfInputSchema } from "./submission-pdf";
 
 const exportInput = z.object({
 	id: z.string().min(1),
@@ -21,7 +22,11 @@ const exportInput = z.object({
 });
 const exportOutput = z.object({ headers: z.object({ "content-disposition": z.string() }), body: z.file() });
 const pdfOutput = z.object({
-	headers: z.object({ "content-disposition": z.string() }),
+	headers: z.object({
+		"content-disposition": z.string(),
+		"x-link-hub-url": z.string().optional(),
+		"x-page-count": z.string().optional(),
+	}),
 	body: z.file().mime("application/pdf"),
 });
 const letterWordsSchema = z.object({
@@ -136,6 +141,21 @@ export const documentExports = {
 				input.format === "json" ? await coverLetterService.export({ id: input.id, userId: context.user.id }) : null;
 			return fileResponse(letterExportData(letter, words), letter.name, input.format, json, true, "cover-letter");
 		}),
+	submission: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/applications/{id}/submission-pdf",
+			tags: ["Applications", "Documents"],
+			operationId: "exportApplicationSubmissionPdf",
+			summary: "Export a 2-page combined (Cover Letter + Resume) or 1-page standalone submission PDF",
+			description:
+				"Tailors modular resume excerpts to a 1-page Forme budget, injects the application's tracked Link Hub referral URL into both headers when enabled, and outputs either a 2-page combined PDF or a 1-page Cover Letter / Resume PDF.",
+			outputStructure: "detailed",
+		})
+		.input(submissionPdfInputSchema)
+		.output(pdfOutput)
+		.use(pdfExportRateLimit)
+		.handler(({ context, input }) => exportApplicationSubmissionPdf(context.user.id, input)),
 };
 
 /** Renders document data as sent (an unsaved draft included): nothing is read from or written to the account. */

@@ -1,0 +1,215 @@
+import z from "zod";
+import { env } from "@reactive-resume/env/server";
+import { protectedProcedure } from "../../context";
+import { mailSyncService } from "./service";
+
+const lookbackDaysSchema = z.union([z.literal(7), z.literal(30), z.literal(90)]);
+
+export const mailSyncRouter = {
+	listConnections: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/mail-sync/connections",
+			tags: ["Mail Sync"],
+			operationId: "listMailConnections",
+			summary: "List connected Gmail and IMAP mailboxes",
+			description: "Returns connected recruitment-tracking mailboxes and their sync status.",
+		})
+		.input(z.object({}).optional())
+		.output(
+			z.array(
+				z.object({
+					id: z.string(),
+					provider: z.enum(["gmail", "imap"]),
+					email: z.string(),
+					status: z.enum(["active", "reauth_required", "paused"]),
+					lookbackDays: z.number(),
+					backfillRequestedDays: z.number().nullable(),
+					lastSyncedAt: z.string().nullable(),
+					lastError: z.string().nullable(),
+				}),
+			),
+		)
+		.handler(({ context }) => mailSyncService.listConnections(context.user.id)),
+
+	createGmailConnectUrl: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/mail-sync/gmail/connect-url",
+			tags: ["Mail Sync"],
+			operationId: "createGmailConnectUrl",
+			summary: "Start incremental Gmail read-only OAuth connection",
+			description:
+				"Evaluates the Gmail 100-user quota gate and returns a signed Google OAuth authorization URL requesting `gmail.readonly`.",
+		})
+		.input(z.object({ lookbackDays: lookbackDaysSchema.optional() }))
+		.output(z.object({ url: z.string() }))
+		.handler(({ context, input }) =>
+			mailSyncService.createGmailConnectUrl({
+				userId: context.user.id,
+				userEmail: context.user.email,
+				userRole: (context.user as { role?: string | null }).role ?? null,
+				lookbackDays: input.lookbackDays,
+			}),
+		),
+
+	connectImap: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/mail-sync/imap/connections",
+			tags: ["Mail Sync"],
+			operationId: "connectImapMailbox",
+			summary: "Connect an IMAP mailbox for automatic status tracking",
+			description:
+				"Encrypts IMAP host and app-password credentials using AES-256-GCM and registers the mailbox for sync.",
+		})
+		.input(
+			z.object({
+				email: z.email(),
+				host: z.string().trim().min(3).max(253),
+				port: z.number().int().min(1).max(65535).optional(),
+				username: z.string().trim().min(1).max(256),
+				password: z.string().min(1).max(512),
+				tls: z.boolean().optional(),
+				lookbackDays: lookbackDaysSchema.optional(),
+			}),
+		)
+		.output(
+			z.object({
+				id: z.string(),
+				provider: z.enum(["gmail", "imap"]),
+				email: z.string(),
+				status: z.enum(["active", "reauth_required", "paused"]),
+				lookbackDays: z.number(),
+				lastSyncedAt: z.string().nullable(),
+				lastError: z.string().nullable(),
+			}),
+		)
+		.handler(({ context, input }) => mailSyncService.connectImap({ ...input, userId: context.user.id })),
+
+	requestBackfill: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/mail-sync/connections/{connectionId}/backfill",
+			tags: ["Mail Sync"],
+			operationId: "requestMailBackfill",
+			summary: "Request a 30- or 90-day historical email backfill",
+			description: "Queues a one-time 30-day or 90-day recruitment email backfill on the next daemon tick.",
+		})
+		.input(z.object({ connectionId: z.string().min(1), days: z.union([z.literal(30), z.literal(90)]) }))
+		.output(z.object({ id: z.string(), backfillRequestedDays: z.number() }))
+		.handler(({ context, input }) =>
+			mailSyncService.requestBackfill({
+				userId: context.user.id,
+				connectionId: input.connectionId,
+				days: input.days,
+			}),
+		),
+
+	disconnect: protectedProcedure
+		.route({
+			method: "DELETE",
+			path: "/mail-sync/connections/{connectionId}",
+			tags: ["Mail Sync"],
+			operationId: "disconnectMailbox",
+			summary: "Disconnect a mailbox and revoke stored tokens",
+			description:
+				"Revokes Google OAuth refresh tokens where applicable and permanently deletes encrypted credentials.",
+		})
+		.input(z.object({ connectionId: z.string().min(1) }))
+		.output(z.void())
+		.handler(async ({ context, input }) => {
+			await mailSyncService.disconnect({ userId: context.user.id, connectionId: input.connectionId });
+		}),
+
+	pendingConfirmations: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/mail-sync/pending-confirmations",
+			tags: ["Mail Sync"],
+			operationId: "listPendingMailConfirmations",
+			summary: "List unmatched quick-apply receipt emails awaiting 1-click confirmation",
+			description: "Returns detected 'Thank you for applying' emails that did not match an existing Studio Draft.",
+		})
+		.input(z.object({}).optional())
+		.output(
+			z.array(
+				z.object({
+					id: z.string(),
+					classification: z.string(),
+					detectedCompany: z.string().nullable(),
+					detectedRole: z.string().nullable(),
+					summary: z.string().nullable(),
+					emailReceivedAt: z.string(),
+				}),
+			),
+		)
+		.handler(({ context }) => mailSyncService.listPendingConfirmations(context.user.id)),
+
+	resolveConfirmation: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/mail-sync/pending-confirmations/{eventId}",
+			tags: ["Mail Sync"],
+			operationId: "resolvePendingMailConfirmation",
+			summary: "Confirm or dismiss a detected quick-apply receipt",
+			description: "Creates an Applied tracker entry from an unmatched receipt email or dismisses the prompt.",
+		})
+		.input(z.object({ eventId: z.string().min(1), action: z.enum(["track", "dismiss"]) }))
+		.output(z.object({ action: z.enum(["tracked", "dismissed"]), applicationId: z.string().nullable() }))
+		.handler(({ context, input }) =>
+			mailSyncService.resolvePendingConfirmation({
+				userId: context.user.id,
+				eventId: input.eventId,
+				action: input.action,
+			}),
+		),
+
+	vapidPublicKey: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/mail-sync/push/vapid-key",
+			tags: ["Mail Sync"],
+			operationId: "getVapidPublicKey",
+			summary: "Get VAPID public key for Browser Web Push alerts",
+			description: "Returns the server's VAPID public key for inquiry alerts, or null when Web Push is not configured.",
+		})
+		.input(z.object({}).optional())
+		.output(z.object({ publicKey: z.string().nullable() }))
+		.handler(() => ({ publicKey: env.VAPID_PUBLIC_KEY ?? null })),
+
+
+	registerPush: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/mail-sync/push/subscriptions",
+			tags: ["Mail Sync"],
+			operationId: "registerWebPushSubscription",
+			summary: "Register a Browser Web Push subscription for inquiry alerts",
+			description: "Encrypts and saves the browser PushSubscription endpoint and ECDH keys.",
+		})
+		.input(
+			z.object({
+				endpoint: z.url({ protocol: /^https$/ }),
+				p256dh: z.string().min(1).max(256),
+				auth: z.string().min(1).max(128),
+			}),
+		)
+		.output(z.object({ registered: z.boolean() }))
+		.handler(({ context, input }) => mailSyncService.registerPushSubscription({ ...input, userId: context.user.id })),
+
+	unregisterPush: protectedProcedure
+		.route({
+			method: "DELETE",
+			path: "/mail-sync/push/subscriptions",
+			tags: ["Mail Sync"],
+			operationId: "unregisterWebPushSubscription",
+			summary: "Remove a Browser Web Push subscription",
+			description: "Deletes an encrypted Browser Web Push subscription.",
+		})
+		.input(z.object({ endpoint: z.url({ protocol: /^https$/ }) }))
+		.output(z.object({ removed: z.boolean() }))
+		.handler(({ context, input }) =>
+			mailSyncService.removePushSubscription({ userId: context.user.id, endpoint: input.endpoint }),
+		),
+};

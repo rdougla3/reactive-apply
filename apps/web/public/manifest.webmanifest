@@ -1,12 +1,21 @@
 {
-	"name": "Reactive Resume",
-	"short_name": "Reactive Resume",
-	"description": "A free and open-source resume builder.",
+	"name": "Applicant Dashboard",
+	"short_name": "Applicant",
+	"description": "Privacy-first job application tracker, resume & cover letter studio.",
 	"id": "/?source=pwa",
 	"start_url": "/dashboard",
 	"scope": "/",
 	"lang": "en",
 	"display": "standalone",
+	"share_target": {
+		"action": "/api/intake/share",
+		"method": "GET",
+		"params": {
+			"title": "title",
+			"text": "text",
+			"url": "url"
+		}
+	},
 	"theme_color": "#F8F7F3",
 	"background_color": "#F8F7F3",
 	"icons": [

@@ -1,9 +1,9 @@
 import type { CloudflareBindings } from "./index";
-import type { ExecutionContext, ScheduledController } from "@cloudflare/workers-types";
+import type { Ai, ExecutionContext, ScheduledController } from "@cloudflare/workers-types";
 import type { CoordinationService } from "@reactive-resume/db/coordination";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { getPool } from "@reactive-resume/db/client";
-import worker from "./index";
+import worker, { getCloudflareWorkersAi } from "./index";
 
 const mocks = vi.hoisted(() => ({
 	run: vi.fn<() => Promise<{ processed: number }>>(),
@@ -226,5 +226,24 @@ describe("Cloudflare invocation lifetime", () => {
 		expect(await text).toBe("ok");
 		await Promise.all(fixture.pending);
 		expect(pool.end).toHaveBeenCalledOnce();
+	});
+
+	it("exposes request-scoped Workers AI binding only during an active Worker invocation", async () => {
+		const fixture = invocation();
+		const fakeAi = { run: vi.fn() };
+		fixture.bindings.AI = fakeAi as unknown as Ai;
+
+		let seenAi: unknown;
+		mocks.fetch.mockImplementation(async () => {
+			seenAi = getCloudflareWorkersAi();
+			return new Response("bound");
+		});
+
+		expect(getCloudflareWorkersAi()).toBeUndefined();
+		const response = await worker.fetch(new Request("https://resume.example/u/dougl"), fixture.bindings, fixture.ctx);
+		expect(await response.text()).toBe("bound");
+		expect(seenAi).toBe(fakeAi);
+		expect(getCloudflareWorkersAi()).toBeUndefined();
+		await Promise.all(fixture.pending);
 	});
 });

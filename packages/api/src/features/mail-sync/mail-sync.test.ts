@@ -1,0 +1,136 @@
+import type { CandidateApplicationForMatch } from "./internal-sync";
+import { describe, expect, it, vi } from "vite-plus/test";
+
+vi.mock("@reactive-resume/env/server", () => ({
+	env: {
+		APP_URL: "https://applicant.observalabs.link",
+		AUTH_SECRET: "0123456789abcdef0123456789abcdef-auth-secret",
+		ENCRYPTION_SECRET: "fedcba9876543210fedcba9876543210-enc-secret",
+		GOOGLE_CLIENT_ID: "173706437502-qmfqv95el0qduobpus4eclq5vfni9t2s.apps.googleusercontent.com",
+		GOOGLE_CLIENT_SECRET: "synthetic-google-secret",
+		FLAG_DISABLE_GMAIL_CONNECT: false,
+		GMAIL_ALLOWED_EMAILS: [],
+	},
+}));
+
+import { computeApplicationTransition, matchEmailToApplication, normalizeCompanySlug } from "./internal-sync";
+import { decodeGmailOAuthState, encodeGmailOAuthState, mailSyncService } from "./service";
+
+describe("mailSyncService & Draft->Applied transition engine", () => {
+	it("creates signed incremental gmail.readonly OAuth URLs and verifies anti-CSRF state round-trip", async () => {
+		const { url } = await mailSyncService.createGmailConnectUrl({
+			userId: "user-1",
+			userEmail: "doug@observalabs.link",
+			lookbackDays: 30,
+		});
+
+		const parsed = new URL(url);
+		expect(parsed.origin).toBe("https://accounts.google.com");
+		expect(parsed.searchParams.get("scope")).toContain("https://www.googleapis.com/auth/gmail.readonly");
+		expect(parsed.searchParams.get("access_type")).toBe("offline");
+		expect(parsed.searchParams.get("redirect_uri")).toBe("https://applicant.observalabs.link/api/mail/gmail/callback");
+
+		const state = parsed.searchParams.get("state") ?? "";
+		const decoded = await decodeGmailOAuthState(state);
+		expect(decoded.userId).toBe("user-1");
+		expect(decoded.lookbackDays).toBe(30);
+
+		const expiredState = await encodeGmailOAuthState({ userId: "user-1", lookbackDays: 7, nonce: "n1" }, 1_000_000);
+		await expect(decodeGmailOAuthState(expiredState, 1_000_000 + 20 * 60 * 1000)).rejects.toThrow(
+			/expired or invalid/i,
+		);
+	});
+
+	it("promotes Studio Draft ('saved') to 'applied' on receipt email and surfaces unmatched quick-applies", () => {
+		expect(normalizeCompanySlug("Cloudflare, Inc.")).toBe("cloudflare");
+
+		const candidates: CandidateApplicationForMatch[] = [
+			{
+				id: "draft-cf",
+				company: "Cloudflare, Inc.",
+				role: "Systems Engineer",
+				status: "saved",
+				sourceUrl: "https://boards.greenhouse.io/cloudflare/jobs/1",
+				updatedAt: new Date("2026-12-08T12:00:00Z"),
+			},
+			{
+				id: "applied-stripe",
+				company: "Stripe",
+				role: "Backend Engineer",
+				status: "applied",
+				sourceUrl: null,
+				updatedAt: new Date("2026-12-07T12:00:00Z"),
+			},
+		];
+
+		// 1. Receipt email matching a Draft -> promotes saved -> applied
+		const matchedDraft = matchEmailToApplication(candidates, {
+			classification: "application_received",
+			detectedCompany: "Cloudflare",
+			detectedRole: "Systems Engineer",
+			senderDomain: "greenhouse.io",
+		});
+		expect(matchedDraft?.id).toBe("draft-cf");
+		const draftPromotion = computeApplicationTransition(matchedDraft, {
+			classification: "application_received",
+			detectedCompany: "Cloudflare",
+			summary: "Thank you for applying to Cloudflare",
+		});
+		expect(draftPromotion).toMatchObject({
+			kind: "update_application",
+			nextStatus: "applied",
+			setSubmittedAt: true,
+			isInquiryAlert: false,
+		});
+
+		// 2. Unmatched receipt email (quick-apply with no Studio Draft) -> unmatched_receipt confirmation prompt
+		const unmatched = matchEmailToApplication(candidates, {
+			classification: "application_received",
+			detectedCompany: "Linear",
+			detectedRole: "Product Engineer",
+			senderDomain: "ashbyhq.com",
+		});
+		expect(unmatched).toBeNull();
+		expect(
+			computeApplicationTransition(unmatched, {
+				classification: "application_received",
+				detectedCompany: "Linear",
+				summary: "Application received",
+			}),
+		).toEqual({ kind: "unmatched_receipt" });
+
+		// 3. Coding challenge inquiry -> moves Stripe to screening and triggers inquiry alert
+		const matchedStripe = matchEmailToApplication(candidates, {
+			classification: "coding_challenge",
+			detectedCompany: "Stripe",
+			detectedRole: "Backend Engineer",
+			senderDomain: "hackerrank.com",
+		});
+		expect(matchedStripe?.id).toBe("applied-stripe");
+		expect(
+			computeApplicationTransition(matchedStripe, {
+				classification: "coding_challenge",
+				detectedCompany: "Stripe",
+				summary: "Complete HackerRank challenge within 5 days",
+			}),
+		).toMatchObject({
+			kind: "update_application",
+			nextStatus: "screening",
+			isInquiryAlert: true,
+		});
+
+		// 4. Rejection email -> closes as not-selected without inquiry alert
+		expect(
+			computeApplicationTransition(matchedStripe, {
+				classification: "rejection",
+				detectedCompany: "Stripe",
+				summary: "Decided not to move forward",
+			}),
+		).toMatchObject({
+			kind: "update_application",
+			nextStatus: "closed",
+			closedReason: "not-selected",
+			isInquiryAlert: false,
+		});
+	});
+});

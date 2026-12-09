@@ -1,0 +1,500 @@
+import { createHash } from "node:crypto";
+import { isIP } from "node:net";
+import { ORPCError } from "@orpc/server";
+import { and, desc, eq } from "drizzle-orm";
+import { evaluateGmailConnectGate } from "@reactive-resume/auth/gmail-gate";
+import { db } from "@reactive-resume/db/client";
+import * as tables from "@reactive-resume/db/schema";
+import { env } from "@reactive-resume/env/server";
+import {
+	computeEmailBlindIndex,
+	decryptField,
+	decryptJsonField,
+	encryptField,
+	encryptJsonField,
+	signInternalSyncRequest,
+	verifyInternalSyncRequest,
+} from "@reactive-resume/utils/field-crypto";
+
+const GMAIL_READONLY_SCOPE = "openid email https://www.googleapis.com/auth/gmail.readonly";
+const OAUTH_STATE_TTL_MS = 10 * 60 * 1000;
+
+export type GmailEncryptedCredentials = {
+	refreshToken: string;
+};
+
+export type ImapEncryptedCredentials = {
+	host: string;
+	port: number;
+	username: string;
+	password: string;
+	tls: boolean;
+};
+
+type GmailOAuthState = {
+	userId: string;
+	lookbackDays: 7 | 30 | 90;
+	nonce: string;
+};
+
+function requireEncryptionSecret(): string {
+	const secret = env.ENCRYPTION_SECRET?.trim();
+	if (!secret) {
+		throw new ORPCError("PRECONDITION_FAILED", {
+			message: "Mailbox credential encryption requires ENCRYPTION_SECRET to be configured on the server.",
+		});
+	}
+	return secret;
+}
+
+function getOAuthStateSigningSecret(): string {
+	const base = env.AUTH_SECRET.trim();
+	return base.length >= 32 ? base : createHash("sha256").update(base).digest("hex");
+}
+
+function assertPublicImapHost(rawHost: string): string {
+	const host = rawHost.trim().toLowerCase();
+	if (!host || host === "localhost" || host.endsWith(".local") || host.endsWith(".internal")) {
+		throw new ORPCError("BAD_REQUEST", { message: "IMAP host must be a public mail server hostname." });
+	}
+	if (isIP(host) !== 0) {
+		throw new ORPCError("BAD_REQUEST", { message: "IMAP host must be a DNS hostname rather than a raw IP address." });
+	}
+	if (!/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(host)) {
+		throw new ORPCError("BAD_REQUEST", { message: "Invalid IMAP server hostname." });
+	}
+	return host;
+}
+
+export function getGmailRedirectUri(): string {
+	return `${env.APP_URL.replace(/\/$/, "")}/api/mail/gmail/callback`;
+}
+
+export async function encodeGmailOAuthState(payload: GmailOAuthState, nowMs: number = Date.now()): Promise<string> {
+	const body = JSON.stringify(payload);
+	const { timestamp, signature } = await signInternalSyncRequest(body, getOAuthStateSigningSecret(), nowMs);
+	return Buffer.from(JSON.stringify({ body, timestamp, signature }), "utf8").toString("base64url");
+}
+
+export async function decodeGmailOAuthState(encoded: string, nowMs: number = Date.now()): Promise<GmailOAuthState> {
+	let envelope: { body?: unknown; timestamp?: unknown; signature?: unknown };
+	try {
+		envelope = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as typeof envelope;
+	} catch {
+		throw new ORPCError("BAD_REQUEST", { message: "Invalid OAuth state parameter." });
+	}
+	if (
+		typeof envelope.body !== "string" ||
+		typeof envelope.timestamp !== "string" ||
+		typeof envelope.signature !== "string"
+	) {
+		throw new ORPCError("BAD_REQUEST", { message: "Malformed OAuth state parameter." });
+	}
+	const valid = await verifyInternalSyncRequest({
+		body: envelope.body,
+		timestampHeader: envelope.timestamp,
+		signatureHeader: envelope.signature,
+		syncSecret: getOAuthStateSigningSecret(),
+		nowMs,
+		maxSkewMs: OAUTH_STATE_TTL_MS,
+	});
+	if (!valid) {
+		throw new ORPCError("BAD_REQUEST", { message: "OAuth state expired or invalid. Start Gmail connection again." });
+	}
+	const parsed = JSON.parse(envelope.body) as GmailOAuthState;
+	if (!parsed.userId || ![7, 30, 90].includes(parsed.lookbackDays)) {
+		throw new ORPCError("BAD_REQUEST", { message: "Invalid OAuth state payload." });
+	}
+	return parsed;
+}
+
+export const mailSyncService = {
+	async createGmailConnectUrl(options: {
+		userId: string;
+		userEmail: string;
+		userRole?: string | null | undefined;
+		lookbackDays?: 7 | 30 | 90 | undefined;
+	}): Promise<{ url: string }> {
+		requireEncryptionSecret();
+		if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+			throw new ORPCError("PRECONDITION_FAILED", {
+				message: "Google OAuth client credentials are not configured on this server.",
+			});
+		}
+		const gate = evaluateGmailConnectGate({ email: options.userEmail, role: options.userRole ?? null });
+		if (!gate.allowed) {
+			throw new ORPCError("FORBIDDEN", { message: gate.message });
+		}
+
+		const nonce = Buffer.from(crypto.getRandomValues(new Uint8Array(new ArrayBuffer(12)))).toString("base64url");
+		const state = await encodeGmailOAuthState({
+			userId: options.userId,
+			lookbackDays: options.lookbackDays ?? 7,
+			nonce,
+		});
+
+		const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+		authUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+		authUrl.searchParams.set("redirect_uri", getGmailRedirectUri());
+		authUrl.searchParams.set("response_type", "code");
+		authUrl.searchParams.set("scope", GMAIL_READONLY_SCOPE);
+		authUrl.searchParams.set("access_type", "offline");
+		authUrl.searchParams.set("prompt", "consent");
+		authUrl.searchParams.set("include_granted_scopes", "true");
+		authUrl.searchParams.set("state", state);
+
+		return { url: authUrl.toString() };
+	},
+
+	async completeGmailOAuthCallback(options: {
+		code: string;
+		state: string;
+		fetchImpl?: typeof fetch;
+	}): Promise<{ userId: string; connectionId: string }> {
+		const secret = requireEncryptionSecret();
+		if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+			throw new ORPCError("PRECONDITION_FAILED", { message: "Google OAuth is not configured." });
+		}
+		const statePayload = await decodeGmailOAuthState(options.state);
+		const fetcher = options.fetchImpl ?? fetch;
+
+		const tokenResponse = await fetcher("https://oauth2.googleapis.com/token", {
+			method: "POST",
+			headers: { "content-type": "application/x-www-form-urlencoded" },
+			body: new URLSearchParams({
+				code: options.code,
+				client_id: env.GOOGLE_CLIENT_ID,
+				client_secret: env.GOOGLE_CLIENT_SECRET,
+				redirect_uri: getGmailRedirectUri(),
+				grant_type: "authorization_code",
+			}),
+		});
+		if (!tokenResponse.ok) {
+			throw new ORPCError("BAD_GATEWAY", { message: "Failed to exchange Google OAuth authorization code." });
+		}
+		const tokenData = (await tokenResponse.json()) as {
+			access_token?: string;
+			refresh_token?: string;
+			scope?: string;
+		};
+		if (!tokenData.access_token || !tokenData.refresh_token) {
+			throw new ORPCError("BAD_REQUEST", {
+				message: "Google did not return an offline refresh token. Reconnect and approve offline Gmail read access.",
+			});
+		}
+
+		const profileRes = await fetcher("https://openidconnect.googleapis.com/v1/userinfo", {
+			headers: { authorization: `Bearer ${tokenData.access_token}` },
+		});
+		if (!profileRes.ok) {
+			throw new ORPCError("BAD_GATEWAY", { message: "Failed to verify connected Gmail address." });
+		}
+		const profile = (await profileRes.json()) as { email?: string };
+		const gmailAddress = profile.email?.trim().toLowerCase();
+		if (!gmailAddress) {
+			throw new ORPCError("BAD_GATEWAY", { message: "Google profile did not include an email address." });
+		}
+
+		const aad = `mail_connection:${statePayload.userId}`;
+		const emailBlindIndex = await computeEmailBlindIndex(gmailAddress, secret);
+		const encryptedEmail = await encryptField(gmailAddress, secret, aad);
+		const encryptedCredentials = await encryptJsonField<GmailEncryptedCredentials>(
+			{ refreshToken: tokenData.refresh_token },
+			secret,
+			aad,
+		);
+
+		const [saved] = await db
+			.insert(tables.mailConnection)
+			.values({
+				userId: statePayload.userId,
+				provider: "gmail",
+				emailBlindIndex,
+				encryptedEmail,
+				encryptedCredentials,
+				lookbackDays: statePayload.lookbackDays,
+				backfillRequestedDays: statePayload.lookbackDays > 7 ? statePayload.lookbackDays : null,
+				status: "active",
+				lastError: null,
+			})
+			.onConflictDoUpdate({
+				target: [tables.mailConnection.userId, tables.mailConnection.provider, tables.mailConnection.emailBlindIndex],
+				set: {
+					encryptedEmail,
+					encryptedCredentials,
+					lookbackDays: statePayload.lookbackDays,
+					backfillRequestedDays: statePayload.lookbackDays > 7 ? statePayload.lookbackDays : null,
+					status: "active",
+					lastError: null,
+					updatedAt: new Date(),
+				},
+			})
+			.returning({ id: tables.mailConnection.id });
+
+		if (!saved) {
+			throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Failed to persist Gmail connection." });
+		}
+		return { userId: statePayload.userId, connectionId: saved.id };
+	},
+
+	async connectImap(input: {
+		userId: string;
+		email: string;
+		host: string;
+		port?: number | undefined;
+		username: string;
+		password: string;
+		tls?: boolean | undefined;
+		lookbackDays?: 7 | 30 | 90 | undefined;
+	}) {
+		const secret = requireEncryptionSecret();
+		const host = assertPublicImapHost(input.host);
+		const normalizedEmail = input.email.trim().toLowerCase();
+		const aad = `mail_connection:${input.userId}`;
+		const emailBlindIndex = await computeEmailBlindIndex(normalizedEmail, secret);
+		const encryptedEmail = await encryptField(normalizedEmail, secret, aad);
+		const encryptedCredentials = await encryptJsonField<ImapEncryptedCredentials>(
+			{
+				host,
+				port: input.port ?? 993,
+				username: input.username.trim(),
+				password: input.password,
+				tls: input.tls ?? true,
+			},
+			secret,
+			aad,
+		);
+		const lookback = input.lookbackDays ?? 7;
+
+		const [row] = await db
+			.insert(tables.mailConnection)
+			.values({
+				userId: input.userId,
+				provider: "imap",
+				emailBlindIndex,
+				encryptedEmail,
+				encryptedCredentials,
+				lookbackDays: lookback,
+				backfillRequestedDays: lookback > 7 ? lookback : null,
+				status: "active",
+				lastError: null,
+			})
+			.onConflictDoUpdate({
+				target: [tables.mailConnection.userId, tables.mailConnection.provider, tables.mailConnection.emailBlindIndex],
+				set: {
+					encryptedEmail,
+					encryptedCredentials,
+					lookbackDays: lookback,
+					backfillRequestedDays: lookback > 7 ? lookback : null,
+					status: "active",
+					lastError: null,
+					updatedAt: new Date(),
+				},
+			})
+			.returning();
+
+		if (!row) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Failed to save IMAP connection." });
+		return {
+			id: row.id,
+			provider: row.provider,
+			email: normalizedEmail,
+			status: row.status,
+			lookbackDays: row.lookbackDays,
+			lastSyncedAt: row.lastSyncedAt?.toISOString() ?? null,
+			lastError: row.lastError,
+		};
+	},
+
+	async listConnections(userId: string) {
+		const secret = env.ENCRYPTION_SECRET?.trim();
+		const rows = await db
+			.select()
+			.from(tables.mailConnection)
+			.where(eq(tables.mailConnection.userId, userId))
+			.orderBy(desc(tables.mailConnection.createdAt));
+
+		const aad = `mail_connection:${userId}`;
+		return await Promise.all(
+			rows.map(async (row) => {
+				let email = "encrypted-mailbox";
+				if (secret) {
+					try {
+						email = await decryptField(row.encryptedEmail, secret, aad);
+					} catch {
+						email = "unreadable-mailbox";
+					}
+				}
+				return {
+					id: row.id,
+					provider: row.provider,
+					email,
+					status: row.status,
+					lookbackDays: row.lookbackDays,
+					backfillRequestedDays: row.backfillRequestedDays,
+					lastSyncedAt: row.lastSyncedAt?.toISOString() ?? null,
+					lastError: row.lastError,
+				};
+			}),
+		);
+	},
+
+	async requestBackfill(options: { userId: string; connectionId: string; days: 30 | 90 }) {
+		const [updated] = await db
+			.update(tables.mailConnection)
+			.set({
+				lookbackDays: options.days,
+				backfillRequestedDays: options.days,
+				updatedAt: new Date(),
+			})
+			.where(and(eq(tables.mailConnection.id, options.connectionId), eq(tables.mailConnection.userId, options.userId)))
+			.returning({ id: tables.mailConnection.id });
+
+		if (!updated) throw new ORPCError("NOT_FOUND", { message: "Mail connection not found." });
+		return { id: updated.id, backfillRequestedDays: options.days };
+	},
+
+	async disconnect(options: { userId: string; connectionId: string; fetchImpl?: typeof fetch }) {
+		const [existing] = await db
+			.select()
+			.from(tables.mailConnection)
+			.where(and(eq(tables.mailConnection.id, options.connectionId), eq(tables.mailConnection.userId, options.userId)))
+			.limit(1);
+		if (!existing) throw new ORPCError("NOT_FOUND", { message: "Mail connection not found." });
+
+		const secret = env.ENCRYPTION_SECRET?.trim();
+		if (existing.provider === "gmail" && secret) {
+			try {
+				const creds = await decryptJsonField<GmailEncryptedCredentials>(
+					existing.encryptedCredentials,
+					secret,
+					`mail_connection:${options.userId}`,
+				);
+				const fetcher = options.fetchImpl ?? fetch;
+				await fetcher("https://oauth2.googleapis.com/revoke", {
+					method: "POST",
+					headers: { "content-type": "application/x-www-form-urlencoded" },
+					body: new URLSearchParams({ token: creds.refreshToken }),
+				});
+			} catch {
+				// Best-effort remote revocation; local ciphertext deletion always proceeds.
+			}
+		}
+
+		await db
+			.delete(tables.mailConnection)
+			.where(and(eq(tables.mailConnection.id, options.connectionId), eq(tables.mailConnection.userId, options.userId)));
+	},
+
+	async registerPushSubscription(options: { userId: string; endpoint: string; p256dh: string; auth: string }) {
+		const secret = requireEncryptionSecret();
+		const endpointHash = createHash("sha256").update(options.endpoint).digest("hex");
+		const encryptedSubscription = await encryptJsonField(
+			{
+				endpoint: options.endpoint,
+				keys: { p256dh: options.p256dh, auth: options.auth },
+			},
+			secret,
+			`push_subscription:${options.userId}`,
+		);
+
+		await db
+			.insert(tables.webPushSubscription)
+			.values({
+				userId: options.userId,
+				endpointHash,
+				encryptedSubscription,
+			})
+			.onConflictDoUpdate({
+				target: tables.webPushSubscription.endpointHash,
+				set: {
+					userId: options.userId,
+					encryptedSubscription,
+				},
+			});
+		return { registered: true };
+	},
+
+	async removePushSubscription(options: { userId: string; endpoint: string }) {
+		const endpointHash = createHash("sha256").update(options.endpoint).digest("hex");
+		await db
+			.delete(tables.webPushSubscription)
+			.where(
+				and(
+					eq(tables.webPushSubscription.userId, options.userId),
+					eq(tables.webPushSubscription.endpointHash, endpointHash),
+				),
+			);
+		return { removed: true };
+	},
+
+	async listPendingConfirmations(userId: string) {
+		const secret = env.ENCRYPTION_SECRET?.trim();
+		const rows = await db
+			.select()
+			.from(tables.mailSyncEvent)
+			.where(
+				and(
+					eq(tables.mailSyncEvent.userId, userId),
+					eq(tables.mailSyncEvent.requiresConfirmation, true),
+				),
+			)
+			.orderBy(desc(tables.mailSyncEvent.emailReceivedAt))
+			.limit(50);
+
+		const active = rows.filter((row) => !row.confirmedAt && !row.dismissedAt);
+		return await Promise.all(
+			active.map(async (row) => {
+				let summary: string | null = null;
+				if (row.encryptedSummary && secret) {
+					try {
+						summary = await decryptField(row.encryptedSummary, secret, `mail_sync_event:${userId}`);
+					} catch {
+						summary = null;
+					}
+				}
+				return {
+					id: row.id,
+					classification: row.classification,
+					detectedCompany: row.detectedCompany,
+					detectedRole: row.detectedRole,
+					summary,
+					emailReceivedAt: row.emailReceivedAt.toISOString(),
+				};
+			}),
+		);
+	},
+
+	async resolvePendingConfirmation(options: { userId: string; eventId: string; action: "track" | "dismiss" }) {
+		const [event] = await db
+			.select()
+			.from(tables.mailSyncEvent)
+			.where(and(eq(tables.mailSyncEvent.id, options.eventId), eq(tables.mailSyncEvent.userId, options.userId)))
+			.limit(1);
+		if (!event) throw new ORPCError("NOT_FOUND", { message: "Mail event not found." });
+		const now = new Date();
+		if (options.action === "dismiss") {
+			await db.update(tables.mailSyncEvent).set({ dismissedAt: now }).where(eq(tables.mailSyncEvent.id, event.id));
+			return { action: "dismissed" as const, applicationId: null };
+		}
+		return await db.transaction(async (tx) => {
+			const [created] = await tx
+				.insert(tables.application)
+				.values({
+					userId: options.userId,
+					company: event.detectedCompany?.trim() || "Unknown Employer",
+					role: event.detectedRole?.trim() || "Applied Role",
+					status: "applied",
+					source: "Email receipt",
+					appliedAt: event.emailReceivedAt,
+					submittedAt: event.emailReceivedAt,
+				})
+				.returning({ id: tables.application.id });
+			if (!created) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Failed to create application." });
+			await tx
+				.update(tables.mailSyncEvent)
+				.set({ confirmedAt: now, applicationId: created.id })
+				.where(eq(tables.mailSyncEvent.id, event.id));
+			return { action: "tracked" as const, applicationId: created.id };
+		});
+	},
+};

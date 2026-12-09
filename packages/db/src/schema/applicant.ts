@@ -1,0 +1,270 @@
+import { sql } from "drizzle-orm";
+import * as pg from "drizzle-orm/pg-core";
+import { generateId } from "@reactive-resume/utils/string";
+import { application } from "./applications";
+import { user } from "./auth";
+
+export const MAIL_PROVIDERS = ["gmail", "imap"] as const;
+export type MailProvider = (typeof MAIL_PROVIDERS)[number];
+
+export const MAIL_CONNECTION_STATUSES = ["active", "reauth_required", "paused"] as const;
+export type MailConnectionStatus = (typeof MAIL_CONNECTION_STATUSES)[number];
+
+export const MAIL_CLASSIFICATIONS = [
+	"application_received",
+	"rejection",
+	"pre_screen",
+	"coding_challenge",
+	"interview_invite",
+	"unmatched_receipt",
+] as const;
+export type MailClassification = (typeof MAIL_CLASSIFICATIONS)[number];
+
+export const LINK_HUB_HEADER_MODES = ["consolidate", "alongside"] as const;
+export type LinkHubHeaderMode = (typeof LINK_HUB_HEADER_MODES)[number];
+
+export const LINK_HUB_EVENT_TYPES = ["open", "click"] as const;
+export type LinkHubEventType = (typeof LINK_HUB_EVENT_TYPES)[number];
+
+/**
+ * Connected Gmail (`gmail.readonly` incremental OAuth) or generic IMAP mailbox.
+ * Email display value and OAuth refresh token / IMAP credentials are stored as
+ * AES-256-GCM envelopes (`enc:v1:...`) bound to `mail_connection:<userId>` AAD.
+ */
+export const mailConnection = pg.pgTable(
+	"mail_connection",
+	{
+		id: pg
+			.text("id")
+			.notNull()
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		userId: pg
+			.text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		provider: pg.text("provider", { enum: MAIL_PROVIDERS }).notNull(),
+		emailBlindIndex: pg.text("email_blind_index").notNull(),
+		encryptedEmail: pg.text("encrypted_email").notNull(),
+		encryptedCredentials: pg.text("encrypted_credentials").notNull(),
+		syncCursor: pg.text("sync_cursor"),
+		lookbackDays: pg.integer("lookback_days").notNull().default(7),
+		backfillRequestedDays: pg.integer("backfill_requested_days"),
+		backfillCompletedAt: pg.timestamp("backfill_completed_at", { withTimezone: true }),
+		status: pg.text("status", { enum: MAIL_CONNECTION_STATUSES }).notNull().default("active"),
+		lastSyncedAt: pg.timestamp("last_synced_at", { withTimezone: true }),
+		lastError: pg.text("last_error"),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+		updatedAt: pg
+			.timestamp("updated_at", { withTimezone: true })
+			.notNull()
+			.defaultNow()
+			.$onUpdate(() => /* @__PURE__ */ new Date()),
+	},
+	(t) => [
+		pg.index().on(t.userId),
+		pg.unique("mail_connection_user_email_unique").on(t.userId, t.provider, t.emailBlindIndex),
+		pg.index().on(t.status, t.lastSyncedAt),
+	],
+);
+
+/**
+ * Idempotent record of classified recruitment emails. Raw email bodies and attachments
+ * are never stored; only a SHA-256 message hash, structured classification, and an
+ * optional AES-256-GCM encrypted short action summary are persisted.
+ */
+export const mailSyncEvent = pg.pgTable(
+	"mail_sync_event",
+	{
+		id: pg
+			.text("id")
+			.notNull()
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		userId: pg
+			.text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		mailConnectionId: pg
+			.text("mail_connection_id")
+			.notNull()
+			.references(() => mailConnection.id, { onDelete: "cascade" }),
+		applicationId: pg.text("application_id").references(() => application.id, { onDelete: "set null" }),
+		providerMessageHash: pg.text("provider_message_hash").notNull().unique(),
+		classification: pg.text("classification", { enum: MAIL_CLASSIFICATIONS }).notNull(),
+		detectedCompany: pg.text("detected_company"),
+		detectedRole: pg.text("detected_role"),
+		encryptedSummary: pg.text("encrypted_summary"),
+		confidence: pg.integer("confidence").notNull().default(100),
+		requiresConfirmation: pg.boolean("requires_confirmation").notNull().default(false),
+		confirmedAt: pg.timestamp("confirmed_at", { withTimezone: true }),
+		dismissedAt: pg.timestamp("dismissed_at", { withTimezone: true }),
+		emailReceivedAt: pg.timestamp("email_received_at", { withTimezone: true }).notNull(),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+	},
+	(t) => [
+		pg.index().on(t.userId, t.createdAt.desc()),
+		pg.index().on(t.mailConnectionId),
+		pg.index().on(t.applicationId),
+	],
+);
+
+/**
+ * Encrypted Browser Web Push (VAPID) subscriptions for high-priority inquiry alerts.
+ */
+export const webPushSubscription = pg.pgTable(
+	"web_push_subscription",
+	{
+		id: pg
+			.text("id")
+			.notNull()
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		userId: pg
+			.text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		endpointHash: pg.text("endpoint_hash").notNull().unique(),
+		encryptedSubscription: pg.text("encrypted_subscription").notNull(),
+		lastDeliveredAt: pg.timestamp("last_delivered_at", { withTimezone: true }),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+	},
+	(t) => [pg.index().on(t.userId)],
+);
+
+/**
+ * Optional Hosted Link Hub (`/u/:handle` & `/u/:handle/:token`) owned by a user,
+ * consolidated directly into PostgreSQL so `user` and `application` cascades are atomic.
+ */
+export const linkHub = pg.pgTable(
+	"link_hub",
+	{
+		userId: pg
+			.text("user_id")
+			.notNull()
+			.primaryKey()
+			.references(() => user.id, { onDelete: "cascade" }),
+		handle: pg.text("handle").notNull().unique(),
+		displayName: pg.text("display_name").notNull(),
+		headline: pg.text("headline"),
+		headerMode: pg.text("header_mode", { enum: LINK_HUB_HEADER_MODES }).notNull().default("alongside"),
+		enabled: pg.boolean("enabled").notNull().default(true),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+		updatedAt: pg
+			.timestamp("updated_at", { withTimezone: true })
+			.notNull()
+			.defaultNow()
+			.$onUpdate(() => /* @__PURE__ */ new Date()),
+	},
+	(t) => [pg.uniqueIndex("link_hub_handle_lower_unique_idx").on(sql`lower(${t.handle})`)],
+);
+
+export const linkHubItem = pg.pgTable(
+	"link_hub_item",
+	{
+		id: pg
+			.text("id")
+			.notNull()
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		userId: pg
+			.text("user_id")
+			.notNull()
+			.references(() => linkHub.userId, { onDelete: "cascade" }),
+		label: pg.text("label").notNull(),
+		url: pg.text("url").notNull(),
+		icon: pg.text("icon"),
+		skillTags: pg.text("skill_tags").array().notNull().default([]),
+		sortOrder: pg.integer("sort_order").notNull().default(0),
+	},
+	(t) => [pg.index().on(t.userId, t.sortOrder)],
+);
+
+/**
+ * Opaque per-application referral token (`/u/:handle/:token`) embedded in tailored
+ * Cover Letters & Resumes to detect when an employer views links for a specific application.
+ */
+export const applicationRef = pg.pgTable(
+	"application_ref",
+	{
+		token: pg.text("token").notNull().primaryKey(),
+		userId: pg
+			.text("user_id")
+			.notNull()
+			.references(() => linkHub.userId, { onDelete: "cascade" }),
+		applicationId: pg
+			.text("application_id")
+			.notNull()
+			.references(() => application.id, { onDelete: "cascade" }),
+		pinnedItemIds: pg.text("pinned_item_ids").array().notNull().default([]),
+		openCount: pg.integer("open_count").notNull().default(0),
+		clickCount: pg.integer("click_count").notNull().default(0),
+		firstOpenedAt: pg.timestamp("first_opened_at", { withTimezone: true }),
+		lastOpenedAt: pg.timestamp("last_opened_at", { withTimezone: true }),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+	},
+	(t) => [pg.unique("application_ref_user_app_unique").on(t.userId, t.applicationId), pg.index().on(t.applicationId)],
+);
+
+export const linkHubEvent = pg.pgTable(
+	"link_hub_event",
+	{
+		id: pg
+			.text("id")
+			.notNull()
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		token: pg
+			.text("token")
+			.notNull()
+			.references(() => applicationRef.token, { onDelete: "cascade" }),
+		itemId: pg.text("item_id").references(() => linkHubItem.id, { onDelete: "set null" }),
+		eventType: pg.text("event_type", { enum: LINK_HUB_EVENT_TYPES }).notNull(),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+	},
+	(t) => [pg.index().on(t.token, t.createdAt.desc()), pg.index().on(t.itemId)],
+);
+
+/**
+ * Shared job discovery pool populated by `python-jobspy` + direct ATS board fetchers
+ * (Greenhouse, Lever, Ashby, Remotive), indexed with a PostgreSQL GIN `tsvector` expression
+ * for fast ranked keyword + preference matching on the Home Page.
+ */
+export const jobPosting = pg.pgTable(
+	"job_posting",
+	{
+		id: pg
+			.text("id")
+			.notNull()
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		externalKey: pg.text("external_key").notNull().unique(),
+		source: pg.text("source").notNull(),
+		company: pg.text("company").notNull(),
+		title: pg.text("title").notNull(),
+		location: pg.text("location").notNull().default(""),
+		isRemote: pg.boolean("is_remote").notNull().default(false),
+		experienceLevel: pg.text("experience_level"),
+		salaryMin: pg.integer("salary_min"),
+		salaryMax: pg.integer("salary_max"),
+		currency: pg.text("currency").default("USD"),
+		applyUrl: pg.text("apply_url").notNull(),
+		description: pg.text("description").notNull(),
+		postedAt: pg.timestamp("posted_at", { withTimezone: true }).notNull(),
+		ingestedAt: pg.timestamp("ingested_at", { withTimezone: true }).notNull().defaultNow(),
+		expiresAt: pg.timestamp("expires_at", { withTimezone: true }).notNull(),
+	},
+	(t) => [
+		pg.index().on(t.postedAt.desc()),
+		pg.index().on(t.expiresAt),
+		pg.index("job_posting_search_gin_idx").using(
+			"gin",
+			sql`(
+				setweight(to_tsvector('english', coalesce(${t.title}, '')), 'A') ||
+				setweight(to_tsvector('english', coalesce(${t.company}, '')), 'B') ||
+				setweight(to_tsvector('english', coalesce(${t.location}, '')), 'C') ||
+				setweight(to_tsvector('english', coalesce(${t.description}, '')), 'D')
+			)`,
+		),
+	],
+);

@@ -1,4 +1,5 @@
 import type {
+	Ai,
 	DurableObjectNamespace,
 	ExecutionContext,
 	Fetcher,
@@ -33,11 +34,18 @@ export type CloudflareBindings = {
 	HYPERDRIVE: Hyperdrive;
 	BUCKET: R2Bucket;
 	COORDINATION: DurableObjectNamespace;
+	AI?: Ai;
 };
 
 /** `background` holds work that outlives the response, such as assistant runs, and still needs the pool. */
 type RequestStore = { bindings: CloudflareBindings; ctx: ExecutionContext; background: Promise<unknown>[] };
 const requests = new AsyncLocalStorage<RequestStore>();
+
+/** Access the optional Cloudflare Workers AI binding (`env.AI`) for zero-RAM email classification tie-breaking. */
+export function getCloudflareWorkersAi(): Ai | undefined {
+	return requests.getStore()?.bindings.AI;
+}
+
 configureAgentStreamLifetime((promise) => {
 	const store = requests.getStore();
 	store?.background.push(promise);

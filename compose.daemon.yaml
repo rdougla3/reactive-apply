@@ -1,0 +1,40 @@
+services:
+  applicant-daemon:
+    image: local/server-runtime:docker-migration
+    container_name: applicant-daemon
+    working_dir: /opt/applicant-daemon
+    command: ["python3", "-u", "/opt/applicant-daemon/daemon.py"]
+    restart: unless-stopped
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      DAEMON_STATUS_FILE: "/run/applicant-daemon/status.json"
+      MAIL_SYNC_INTERVAL_SECONDS: "${APPLICANT_MAIL_SYNC_INTERVAL_SECONDS:-600}"
+      APPLICANT_WORKER_URL: "${APPLICANT_WORKER_URL:-https://applicant.observalabs.link}"
+      INTERNAL_SYNC_SECRET: "${APPLICANT_INTERNAL_SYNC_SECRET:-}"
+    volumes:
+      - /home/dougl/applicant-dashboard/services/daemon:/opt/applicant-daemon:ro
+    tmpfs:
+      - /run/applicant-daemon:rw,noexec,nosuid,size=4m
+      - /tmp:rw,noexec,nosuid,size=32m
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    pids_limit: 32
+    logging:
+      driver: local
+      options:
+        max-size: 2m
+        max-file: "3"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import json,time; d=json.load(open('/run/applicant-daemon/status.json')); assert time.time()-d['checked_at']<900",
+        ]
+      interval: 60s
+      timeout: 5s
+      start_period: 30s
+      retries: 3

@@ -31,4 +31,24 @@ describe("interaction-scoped browser capture", () => {
 		document.getSelection()?.removeAllRanges();
 		expect(captureDocument(document, "https://jobs.example.test/role").description).toBe("");
 	});
+
+	it("extracts SPA job-posting containers on known boards (e.g. LinkedIn / Workday) without scraping forms or nav", () => {
+		document.body.innerHTML = `
+			<nav>MESSAGING INBOX</nav>
+			<div class="job-details-jobs-unified-top-card__job-title">Staff Systems Engineer</div>
+			<div class="job-details-jobs-unified-top-card__company-name">Cloudflare</div>
+			<div class="job-details-jobs-unified-top-card__primary-description-container">Austin, TX (Remote)</div>
+			<div id="job-details"><p>Build edge compute and zero-trust services.</p><form><input value="CSRF_SECRET" /></form></div>
+		`;
+		document.getSelection()?.removeAllRanges();
+		const capture = captureDocument(document, "https://www.linkedin.com/jobs/view/4123456789/?trk=secret");
+		expect(capture).toMatchObject({
+			role: "Staff Systems Engineer",
+			company: "Cloudflare",
+			location: "Austin, TX (Remote)",
+			description: "Build edge compute and zero-trust services.",
+			url: "https://www.linkedin.com/jobs/view/4123456789/",
+		});
+		expect(JSON.stringify(capture)).not.toMatch(/MESSAGING|CSRF_SECRET/);
+	});
 });
