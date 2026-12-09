@@ -80,7 +80,7 @@ const discoveries = new Map<string, Discovery>();
 const requestTimeout = 10_000;
 
 /**
- * Why a server cannot be used: `unreachable` (no Reactive Resume answered), `outdated` (no app sign-in yet) or
+ * Why a server cannot be used: `unreachable` (no Reactive Apply answered), `outdated` (no app sign-in yet) or
  * `mismatch` (its metadata names another origin as issuer or endpoint).
  */
 export class ServerError extends Error {
@@ -108,7 +108,7 @@ export async function discover(origin: string): Promise<Discovery> {
 	if (cached) return cached;
 
 	const metadata = (await getJson(`${origin}/.well-known/oauth-authorization-server`).catch(async () => {
-		// A Reactive Resume server that predates app sign-in still answers its flags.
+		// A Reactive Apply server that predates app sign-in still answers its flags.
 		const isReactiveResume = await getJson(`${origin}/api/openapi/flags`).then(
 			() => true,
 			() => false,
@@ -219,7 +219,7 @@ export async function registerClient(origin: string, discovery: Discovery): Prom
 		headers: { "content-type": "application/json", accept: "application/json" },
 		signal: AbortSignal.timeout(requestTimeout),
 		body: JSON.stringify({
-			client_name: Platform.OS === "ios" ? "Reactive Resume for iOS" : "Reactive Resume for Android",
+			client_name: Platform.OS === "ios" ? "Reactive Apply for iOS" : "Reactive Apply for Android",
 			redirect_uris: [redirectUri(origin)],
 			token_endpoint_auth_method: "none",
 			grant_types: ["authorization_code", "refresh_token"],

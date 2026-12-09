@@ -22,9 +22,9 @@ import { authEmailMessages, formatMessage } from "./auth-messages";
 // ponytail: server dev consumes this source through tsx, which emits React.createElement here.
 void React;
 
-const appName = "Reactive Resume";
+const appName = "Reactive Apply";
 // A PNG from this installation (mail clients block SVG, and a self-hosted server shouldn't lean on the public site).
-const appUrl = (process.env.APP_URL ?? "https://rxresu.me").replace(/\/+$/, "");
+const appUrl = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 const logoUrl = `${appUrl}/apple-touch-icon-180x180.png`;
 
 // The app's Desk & Paper values, with system fallbacks: a light ground survives clients that force dark mode.

@@ -15,7 +15,7 @@ describe("account emails", () => {
 		expect(email.subject).toBe("Verify your email");
 		expect(tag(html, "html")).toContain('lang="en-US"');
 		expect(tag(html, "html")).toContain('dir="ltr"');
-		expect(html).toContain("Confirm this is your email address for Reactive Resume. The link works for 1 hour.");
+		expect(html).toContain("Confirm this is your email address for Reactive Apply. The link works for 1 hour.");
 		expect(html).toContain(`href="${url.replaceAll("&", "&amp;")}"`);
 		// The plain-text part is written out: the link once, the heading as written.
 		expect(email.text.split(url)).toHaveLength(2);
@@ -26,7 +26,7 @@ describe("account emails", () => {
 	it("words a new address's link as finishing an email change, not a sign-up", () => {
 		const email = confirmNewEmail({ url, locale: "en-US" });
 		expect(email.subject).toBe("Confirm your new email");
-		expect(email.text).toContain("Confirm this address to finish changing your Reactive Resume email.");
+		expect(email.text).toContain("Confirm this address to finish changing your Reactive Apply email.");
 		expect(email.text).not.toMatch(/signing up|create this account/);
 	});
 

@@ -153,7 +153,7 @@ export function Recorder({ onFinish, onTypeInstead, recorded, notice, seeded }: 
 			<View style={{ paddingTop: 12, paddingHorizontal: layout.screenMargin, alignItems: "center" }}>
 				<Text variant="small" color="ink2" align="center" accessibilityLiveRegion="polite">
 					{status === "denied"
-						? t`The microphone is off for Reactive Resume. Type your answer, or turn it on in Settings.`
+						? t`The microphone is off for Reactive Apply. Type your answer, or turn it on in Settings.`
 						: limitHit
 							? t`Recording stopped at the 2-minute limit. Transcribing what you said.`
 							: (notice ?? label)}

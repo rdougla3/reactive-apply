@@ -1830,10 +1830,6 @@ msgstr "{stage} · писмото е изпратено {sentOn}"
 msgid "{stage} · not applied yet"
 msgstr "{stage} · все още без кандидатстване"
 
-#: src/features/homepage/header.tsx
-msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star Reactive Resume on GitHub, # stars}}"
-msgstr "{stars, plural, one {Отбележете Reactive Resume със звезда в GitHub, # звезда} other {Отбележете Reactive Resume със звезда в GitHub, # звезди}}"
-
 #: src/features/documents/page-navigation.tsx
 msgid "{start}–{end} of {total}"
 msgstr "{start}–{end} от {total}"
@@ -2142,8 +2138,8 @@ msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits.
 msgstr "A приема, а R отхвърля фокусираната редакция. ↑ и ↓ се придвижват между редакциите."
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
-msgid "A backup of this letter. Imports back into Reactive Resume as a letter."
-msgstr "Резервно копие на това писмо. Импортира обратно в Reactive Resume като писмо."
+msgid "A backup of this letter. Imports back into Reactive Apply as a letter."
+msgstr "Резервно копие на това писмо. Импортира обратно в Reactive Apply като писмо."
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "A bullet"
@@ -2158,8 +2154,8 @@ msgid "A comfortable length, and it fits on one page."
 msgstr "Удобна дължина и се побира на една страница."
 
 #: src/features/resume/share/download-tab.tsx
-msgid "A complete backup. Imports back into Reactive Resume."
-msgstr "Пълно резервно копие. Импортира се обратно в Reactive Resume."
+msgid "A complete backup. Imports back into Reactive Apply."
+msgstr "Пълно резервно копие. Импортира се обратно в Reactive Apply."
 
 #: src/features/career/workspace/practise.tsx
 msgid "A connection bills speech separately and may use tokens on your account. Your browser's speech is free, but its maker may process the audio. The server keeps transcripts, never recordings."
@@ -2280,6 +2276,10 @@ msgstr "Празнина във времето не е проблем. Доба�
 msgid "A high bar for accessibility"
 msgstr "Висока летва за достъпността"
 
+#: src/features/homepage/page.tsx
+msgid "A job search that keeps moving."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "A key acts as you, with the access you choose. Send it in the <0>x-api-key</0> header."
 msgstr "Ключът действа от ваше име, с достъпа, който изберете. Изпращайте го в заглавката <0>x-api-key</0>."
@@ -2325,6 +2325,10 @@ msgstr "Името ви помага да различавате ключове�
 msgid "A new fact is saved to Knowledge only after you agree"
 msgstr "Нов факт се запазва в Знания само след като се съгласите"
 
+#: src/features/career/today.tsx
+msgid "A new interview or assessment request appears in Today."
+msgstr ""
+
 #: src/features/assistant/assistant-panel.tsx
 msgid "A new version of the whole letter, as edits to accept"
 msgstr "Нова версия на цялото писмо, като редакции за приемане"
@@ -2349,6 +2353,10 @@ msgstr "Поставена обява за работа може да бъде �
 #: src/features/career/schedule-sheet.tsx
 msgid "A paused schedule keeps its settings."
 msgstr "Графикът на пауза запазва настройките си."
+
+#: src/features/career/today.tsx
+msgid "A recognized receipt matches your draft and moves it to Applied."
+msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/applications/components/detail/next-step-card.tsx
@@ -2411,6 +2419,10 @@ msgstr "История, която след това сте изтрили"
 msgid "A strong match, with one question to resolve"
 msgstr "Силно съответствие с един въпрос за изясняване"
 
+#: src/features/homepage/page.tsx
+msgid "A strong open-source foundation"
+msgstr ""
+
 #: src/features/assistant/assistant-panel.tsx
 msgid "A tailored copy, linked to the job"
 msgstr "Адаптирано копие, свързано с работата"
@@ -2430,6 +2442,10 @@ msgstr "План по минути, вашето встъпление, исто�
 #: src/components/typography/combobox.tsx
 msgid "A to Z"
 msgstr "От А до Я"
+
+#: src/features/homepage/page.tsx
+msgid "A tracker is useful when it reflects what happened. Reactive Apply looks for recruitment messages in your connected mailbox and turns recognized responses into updates you can review."
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "A video link, an office address or a phone number."
@@ -2452,10 +2468,6 @@ msgstr "година"
 msgid "A: {answer}"
 msgstr "A: {answer}"
 
-#: src/features/homepage/footer.tsx
-msgid "About"
-msgstr "Относно това приложение"
-
 #. placeholder {0}: isolate(application.company)
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "About {0}"
@@ -2471,8 +2483,8 @@ msgid "About 90 seconds when spoken"
 msgstr "Около 90 секунди на глас"
 
 #: src/features/settings/root.tsx
-msgid "About Reactive Resume"
-msgstr "За Reactive Resume"
+msgid "About Reactive Apply"
+msgstr "За Reactive Apply"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "About the job"
@@ -2818,10 +2830,6 @@ msgstr "Добавете опит"
 #: src/features/career/workspace/fit.tsx
 msgid "Add facts"
 msgstr "Добавете факти"
-
-#: src/features/career/today.tsx
-msgid "Add facts about your work"
-msgstr "Добавете факти за работата си"
 
 #: src/features/resume/editor/write/basics-card.tsx
 msgid "Add field"
@@ -3348,6 +3356,10 @@ msgstr "Горният ред на запис"
 msgid "an hour"
 msgstr "час"
 
+#: src/features/career/today.tsx
+msgid "An unmatched receipt waits for you to confirm it."
+msgstr ""
+
 #. Hero headline, line 3 of 4: A free, open-source / resume builder / and / career manager.
 #: src/features/homepage/hero.tsx
 msgctxt "hero headline"
@@ -3552,6 +3564,10 @@ msgstr "Напредък на кандидатурата"
 msgid "Application receipt"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Application receipts can move a matching draft to Applied."
+msgstr ""
+
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
 msgstr "Раздели на кандидатурата"
@@ -3596,6 +3612,7 @@ msgid "Applications to export"
 msgstr "Кандидатури за експортиране"
 
 #: src/features/applications/stages.ts
+#: src/features/homepage/email-preview.tsx
 #: src/features/homepage/prepare.tsx
 #: src/features/homepage/sections.tsx
 #: src/features/homepage/tailor.tsx
@@ -3683,7 +3700,7 @@ msgstr "Одобрете и създайте пакет"
 msgid "Approve change"
 msgstr "Одобрете промяната"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Approve changing your {appName} email address"
 msgstr "Одобрете промяната на вашия имейл адрес в {appName}"
@@ -3836,7 +3853,6 @@ msgid "Ask the assistant to work it in"
 msgstr "Помолете асистента да го обработи"
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
 #: src/features/career/workspace/shell.tsx
 #: src/features/settings/ai/next-steps.tsx
 msgid "Ask the coach"
@@ -4203,6 +4219,10 @@ msgstr "Базов URL адрес"
 msgid "Base URL (required)"
 msgstr "Базов URL (задължително)"
 
+#: src/features/settings/project-links.ts
+msgid "Based on Reactive Resume"
+msgstr ""
+
 #: src/features/documents/import/import-page.tsx
 #: src/features/resume/editor/page-overlay.tsx
 #: src/features/resume/editor/write/basics-card.tsx
@@ -4398,8 +4418,8 @@ msgid "Briefing refresh paused"
 msgstr "Обновяването на брифинга е на пауза"
 
 #: src/features/career/today.tsx
-msgid "Bring a question about your search. Needs an AI connection."
-msgstr "Задайте въпрос за търсенето си. Изисква AI връзка."
+msgid "Bring your experience"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "Brings this file into a free resume and opens Check."
@@ -4418,7 +4438,6 @@ msgid "Build a professional resume, download it as PDF or Word, and manage your 
 msgstr "Създайте професионална автобиография, изтеглете я като PDF или Microsoft Word и управлявайте търсенето на работа от едно място. Безплатни шаблони, без реклами, без платена стена."
 
 #: src/features/homepage/marketing-layout.tsx
-#: src/features/homepage/ui.tsx
 msgid "Build your resume"
 msgstr "Изградете вашето резюме"
 
@@ -4433,6 +4452,14 @@ msgstr "Изградих обща дизайн система, използва�
 #: src/features/homepage/prepare.tsx
 msgid "Built from the posting, Sam’s message and your two strongest stories."
 msgstr "Създаден от обявата, съобщението на Sam и двете ви най-силни истории."
+
+#: src/features/career/today.tsx
+msgid "Built on <0>Reactive Resume</0> by Amruth Pillai and its contributors. Reactive Apply adds email sync and job discovery to their resume and career tools."
+msgstr ""
+
+#: src/features/homepage/header.tsx
+msgid "Built on Reactive Resume"
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "built-in reader"
@@ -4501,7 +4528,6 @@ msgid "by feature."
 msgstr "по функция."
 
 #: src/features/auth/email-text.ts
-#: src/features/homepage/footer.tsx
 msgid "By the community, for the community."
 msgstr "От общността, за общността."
 
@@ -4750,10 +4776,6 @@ msgstr "Сменете паролата си"
 msgid "Changed the resume directly (an earlier conversation)"
 msgstr "Промени директно резюмето (предишен разговор)"
 
-#: src/features/homepage/footer.tsx
-msgid "Changelog"
-msgstr "Дневник на промените"
-
 #. placeholder {0}: versionLabel(base)
 #: src/features/career/offers.tsx
 msgid "Changes since {0}"
@@ -4786,8 +4808,6 @@ msgstr "Чат"
 #. Homepage scene title, one word followed by a full stop
 #. The resume builder mode that reviews the resume for problems. Not the Screening application stage.
 #: src/features/homepage/check.tsx
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
 #: src/routes/builder/$resumeId/-components/editor-shell.tsx
@@ -5002,7 +5022,6 @@ msgstr "Изберете дестинация, преди да продължи�
 msgid "Choose a document; review your question before sending"
 msgstr "Изберете документ; прегледайте въпроса си, преди да изпратите"
 
-#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/documents/import/import-page.tsx
 msgid "Choose a file"
@@ -5104,6 +5123,10 @@ msgstr "Изберете документи и подгответе отгово
 #: src/features/settings/ai/provider-model.tsx
 msgid "Choose model"
 msgstr "Избор на модел"
+
+#: src/features/homepage/page.tsx
+msgid "Choose Tailor & draft to prepare your resume and cover letter in the application workspace. Review them, then apply with the employer."
+msgstr ""
 
 #: src/features/applications/components/list-view.tsx
 msgid "Choose up to 200 applications per bulk action."
@@ -5425,10 +5448,6 @@ msgctxt "Template style tag"
 msgid "Communications"
 msgstr "Комуникации"
 
-#: src/features/homepage/footer.tsx
-msgid "Community"
-msgstr "Общност"
-
 #: src/features/resume/editor/design/fit.ts
 #: src/features/resume/editor/design/style-groups.tsx
 #: src/routes/builder/$resumeId/-sidebar/right/sections/page.tsx
@@ -5545,17 +5564,17 @@ msgstr "Потвърди паролата"
 msgid "Confirm the time, link and who you'll meet. Glance at the resume and letter you sent."
 msgstr "Потвърдете часа, връзката и с кого ще се срещнете. Погледнете автобиографията и писмото, които изпратихте."
 
-#. Email sent to a new address to finish an email change. appName: Reactive Resume
+#. Email sent to a new address to finish an email change. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Confirm this address to finish changing your {appName} email. The link works for 1 hour."
 msgstr "Потвърдете този адрес, за да завършите промяната на имейла си в {appName}. Връзката е активна 1 час."
 
-#. Verification email. appName: Reactive Resume
+#. Verification email. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Confirm this is your email address for {appName}. The link works for 1 hour."
 msgstr "Потвърдете, че това е имейл адресът ви за {appName}. Връзката е активна 1 час."
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Confirm your new {appName} email address"
 msgstr "Потвърдете новия си имейл адрес за {appName}"
@@ -5618,12 +5637,25 @@ msgstr "Свържете друг..."
 msgid "Connect Gmail"
 msgstr ""
 
+#: src/features/career/today.tsx
+msgid "Connect Gmail or IMAP in Preferences. Recognized receipts update matching applications; employer requests appear in Today."
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Connect IMAP"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Connect on your terms"
+msgstr ""
+
 #: src/features/career/today.tsx
+#: src/features/homepage/page.tsx
 msgid "Connect your email"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Connect your email. Discover roles. Let application receipts and employer responses help keep your job search up to date."
 msgstr ""
 
 #: src/features/settings/account/security.tsx
@@ -5674,10 +5706,6 @@ msgstr ""
 msgctxt "Template style tag"
 msgid "Consulting"
 msgstr "Консултантски услуги"
-
-#: src/features/homepage/footer.tsx
-msgid "Contact"
-msgstr "Контакт"
 
 #: src/features/ats-checker/messages.ts
 #: src/features/career/workspace/application-packet.tsx
@@ -6408,8 +6436,8 @@ msgid "Couldn't propose these edits: {0}"
 msgstr "Не можах да предложа тези редакции: {0}"
 
 #: src/libs/error-message.ts
-msgid "Couldn't reach Reactive Resume. Check your internet connection, then try again."
-msgstr "Няма връзка с Reactive Resume. Проверете интернет връзката си и опитайте отново."
+msgid "Couldn't reach Reactive Apply. Check your internet connection, then try again."
+msgstr "Няма връзка с Reactive Apply. Проверете интернет връзката си и опитайте отново."
 
 #: src/features/documents/import/use-resume-import.ts
 msgid "Couldn't reach the AI provider. Try again in a moment."
@@ -7083,6 +7111,10 @@ msgstr "Първо създайте или импортирайте автоби
 msgid "Create resume"
 msgstr "Създайте автобиография"
 
+#: src/features/homepage/page.tsx
+msgid "Create your account, connect your mailbox, and give your next application a place to land."
+msgstr ""
+
 #: src/features/documents/documents-page.tsx
 #: src/features/resume/share/format.ts
 #: src/routes/builder/$resumeId/-components/document-details.tsx
@@ -7575,7 +7607,6 @@ msgid "Deselect new facts"
 msgstr "Премахване на избора на новите факти"
 
 #: src/features/homepage/design.tsx
-#: src/features/homepage/header.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -7718,6 +7749,22 @@ msgstr "„{name}“ е разкачено."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Прекъсване на връзката с профила ви в {providerName}…"
 
+#: src/libs/seo.ts
+msgid "Discover jobs, prepare applications, and track employer responses with Gmail or IMAP. An open-source fork of Reactive Resume."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Discover opportunities, prepare your applications, and let recognized employer emails help keep your tracker up to date. Start by connecting your mailbox."
+msgstr ""
+
+#: src/features/auth/layout.tsx
+msgid "Discover roles, prepare your materials, and review employer responses in one place."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Discover your next role"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Discovery preferences saved"
 msgstr ""
@@ -7735,10 +7782,6 @@ msgstr "Отхвърляне"
 msgid "Display name"
 msgstr ""
 
-#: src/features/settings/project-links.ts
-msgid "Docs"
-msgstr "Документация"
-
 #: src/features/resume/editor/chrome.tsx
 msgid "Document menu: {name}"
 msgstr "Меню за документи: {name}"
@@ -7746,10 +7789,6 @@ msgstr "Меню за документи: {name}"
 #: src/features/documents/documents-page.tsx
 msgid "Document type"
 msgstr "Тип документ"
-
-#: src/features/homepage/footer.tsx
-msgid "Documentation"
-msgstr "Документация"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
@@ -7808,7 +7847,6 @@ msgstr "Не споделяйте"
 
 #: src/features/resume/share/download-menu.tsx
 #: src/features/resume/share/download-tab.tsx
-#: src/features/settings/project-links.ts
 msgid "Donate"
 msgstr "Дарете"
 
@@ -7954,6 +7992,7 @@ msgstr "чернова"
 
 #: src/features/career/workspace/apply.tsx
 #: src/features/documents/document-status.tsx
+#: src/features/homepage/email-preview.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/features/resume/editor/write/entry-row.tsx
 #: src/features/resume/editor/write/entry-view.tsx
@@ -8244,8 +8283,8 @@ msgid "Edit interview…"
 msgstr "Редактиране на интервю..."
 
 #: src/features/ats-checker/checker.tsx
-msgid "Edit it in Reactive Resume"
-msgstr "Редактирайте го в Reactive Resume"
+msgid "Edit it in Reactive Apply"
+msgstr "Редактирайте го в Reactive Apply"
 
 #: src/components/input/chip-input.tsx
 msgid "Edit keyword"
@@ -8418,9 +8457,21 @@ msgstr "Имейл адресът няма да бъде разпознат"
 msgid "email and phone saved"
 msgstr "имейлът и телефонът са запазени"
 
+#: src/features/homepage/page.tsx
+msgid "Email connection is optional. Disconnect in Settings whenever you want. You can still add and manage applications yourself."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Email copies are unavailable on this server. In-app notifications still appear in Today."
 msgstr "Копията по имейл не са налични на този сървър. Известията в приложението пак се показват в Днес."
+
+#: src/features/homepage/header.tsx
+msgid "Email integration"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Email is the missing connection"
+msgstr ""
 
 #. Label for login identifier input that accepts email or username
 #: src/features/auth/pages/login.tsx
@@ -8430,6 +8481,10 @@ msgstr "Имейл или потребителско име"
 #: src/features/settings/profile.tsx
 msgid "email saved"
 msgstr "имейлът е запазен"
+
+#: src/libs/seo.ts
+msgid "Email sync and automatic job tracking"
+msgstr ""
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Email the recruiter"
@@ -8742,9 +8797,13 @@ msgstr "Доказателствата са променени или према
 msgid "Exactly the minimum"
 msgstr "Точно минимумът"
 
+#: src/features/homepage/email-preview.tsx
+msgid "Example workflow"
+msgstr ""
+
 #: src/features/homepage/sections.tsx
-msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
-msgstr "Обменяйте мнения за автобиографии, задавайте въпроси и помогнете да оформим Reactive Resume заедно с общността."
+msgid "Exchange resume feedback, ask questions, and help shape Reactive Apply with the community."
+msgstr "Обменяйте мнения за автобиографии, задавайте въпроси и помогнете да оформим Reactive Apply заедно с общността."
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Excluded keywords, one per line"
@@ -8953,10 +9012,6 @@ msgstr "Бърз модел"
 msgid "Fast: {0} · Capable: {1}"
 msgstr "Бърз: {0} · Способен: {1}"
 
-#: src/features/homepage/footer.tsx
-msgid "Features"
-msgstr "Функции"
-
 #: src/features/career/workspace/practise.tsx
 msgid "Feedback"
 msgstr "Обратна връзка"
@@ -8990,6 +9045,14 @@ msgstr "По-малко колони"
 #: src/features/homepage/prepare.tsx
 msgid "Fewer support tickets isn’t backed by a number yet. Say it as something you noticed."
 msgstr "Намаляването на заявките за поддръжка още не е подкрепено с число. Представете го като нещо, което сте забелязали."
+
+#: src/features/homepage/email-preview.tsx
+msgid "Fictional Cedar Labs"
+msgstr ""
+
+#: src/features/homepage/email-preview.tsx
+msgid "Fictional Cedar Labs · Recruiting"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9100,6 +9163,10 @@ msgstr "Намерете ги на страницата"
 #: src/features/assistant/assistant-panel.tsx
 msgid "Find weak bullets"
 msgstr "Намерете слаби записи в списъка"
+
+#: src/features/homepage/page.tsx
+msgid "Finding a role does not submit an application. Reading a message does not send a reply. Your application materials and decisions stay yours."
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Finding roles needs a working web search service. Set it up first, or save jobs manually in Applications."
@@ -9358,8 +9425,8 @@ msgid "For portals and recruiters that ask for Word. Simpler layout."
 msgstr "За портали и рекрутъри, които искат Word. По-опростено оформление."
 
 #: src/features/auth/email-text.ts
-msgid "For security, only use links from emails sent by Reactive Resume."
-msgstr "От съображения за сигурност използвайте само връзки от имейли, изпратени от Reactive Resume."
+msgid "For security, only use links from emails sent by Reactive Apply."
+msgstr "От съображения за сигурност използвайте само връзки от имейли, изпратени от Reactive Apply."
 
 #: src/features/career/workspace/debrief.tsx
 msgid "For the next round:"
@@ -9436,28 +9503,20 @@ msgid "Found for “{0}” · posting checked {1}"
 msgstr "Намерено за „{0}“ · обявата е проверена {1}"
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and the sites being read."
-msgstr "Откритите връзки към обяви се прочитат от Reactive Resume и от сайтовете, които се четат."
+msgid "Found posting links are read by Reactive Apply and the sites being read."
+msgstr "Откритите връзки към обяви се прочитат от Reactive Apply и от сайтовете, които се четат."
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and, when needed, {reader} and the sites being read. The reader may charge."
-msgstr "Откритите връзки към обяви се прочитат от Reactive Resume и, когато е необходимо, от {reader} и сайтовете, които се четат. Четецът може да начисли такса."
+msgid "Found posting links are read by Reactive Apply and, when needed, {reader} and the sites being read. The reader may charge."
+msgstr "Откритите връзки към обяви се прочитат от Reactive Apply и, когато е необходимо, от {reader} и сайтовете, които се четат. Четецът може да начисли такса."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "Длъжността и компанията са открити на страницата. Прегледайте подробностите, преди да запазите."
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "Безплатно и с отворен код. Данните ви остават ваши."
-
 #: src/libs/seo.ts
 msgid "Free ATS resume checker"
 msgstr "Безплатна програма за проверка на автобиография ATS"
-
-#: src/libs/seo.ts
-msgid "Free resume builder with PDF & Word downloads"
-msgstr "Безплатен инструмент за CV с изтегляне в PDF и Microsoft Word"
 
 #: src/libs/seo.ts
 msgid "Free resume templates with PDF examples"
@@ -9475,10 +9534,6 @@ msgstr "Безплатни за персонализиране, с изтегл�
 #: src/routes/builder/letter/-components/letter-page.tsx
 msgid "Free-form"
 msgstr "Свободна форма"
-
-#: src/libs/seo.ts
-msgid "Free, open-source resume builder. Create, update, and share your resume, with PDF and Word downloads, no ads and no paywall."
-msgstr "Безплатен инструмент за създаване на автобиография с отворен код. Създавайте, актуализирайте и споделяйте автобиографията си с изтегляния на PDF и Word, без реклами и без платена стена."
 
 #: src/features/auth/pages/login.tsx
 msgid "Free, with no ads and no paywall"
@@ -9538,6 +9593,14 @@ msgstr "от разработчици, които го подкрепят"
 msgid "From Fit"
 msgstr "От Съответствие"
 
+#: src/features/career/today.tsx
+msgid "From receipt to next step"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "From setup to your next response"
+msgstr ""
+
 #: src/features/resume/share/format.ts
 msgid "from the assistant or API"
 msgstr "от асистента или API"
@@ -9561,6 +9624,10 @@ msgstr "От мотивационното ви писмо"
 #: src/features/assistant/assistant-panel.tsx
 msgid "From your experience entries"
 msgstr "От вашите записи за опит"
+
+#: src/features/homepage/email-preview.tsx
+msgid "From your inbox"
+msgstr ""
 
 #. placeholder {0}: plan.note
 #: src/features/career/knowledge/stories.tsx
@@ -9674,10 +9741,6 @@ msgstr "Подгответе се в работното пространство
 msgid "Get resume feedback on Discord"
 msgstr "Получете мнение за автобиографията си в Discord"
 
-#: src/features/homepage/footer.tsx
-msgid "Get started"
-msgstr "Започнете"
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Getting long. Try “Shorter”, or cut the least specific paragraph."
 msgstr "Става дълго. Опитайте с „По-кратък“ или изрежете най-малко конкретния абзац."
@@ -9732,8 +9795,8 @@ msgstr "Отидете към таблото"
 
 #: src/features/feedback/review-page.tsx
 #: src/features/resume/share/web-page-text.ts
-msgid "Go to Reactive Resume"
-msgstr "Към Reactive Resume"
+msgid "Go to Reactive Apply"
+msgstr "Към Reactive Apply"
 
 #: src/components/layout/error-screen.tsx
 #: src/components/layout/not-found-screen.tsx
@@ -9748,8 +9811,8 @@ msgstr "Става активна на {0}, когато публикувате.
 
 #: src/features/resume/share/download-menu.tsx
 #: src/features/resume/share/download-tab.tsx
-msgid "Good luck out there. Reactive Resume stays free because people chip in."
-msgstr "Успех там. Reactive Resume остава безплатен, защото хората правят чипове."
+msgid "Good luck out there. Reactive Apply stays free because people chip in."
+msgstr "Успех там. Reactive Apply остава безплатен, защото хората правят чипове."
 
 #. Authentication provider display name in account settings
 #. Brand name label for Google social sign-in button
@@ -10083,6 +10146,11 @@ msgstr "Докъде стигат кандидатурите за работа"
 msgid "How is the bonus decided, and how much of it was paid out last year?"
 msgstr "Как се определя бонусът и каква част от него е изплатена миналата година?"
 
+#: src/features/homepage/footer.tsx
+#: src/features/homepage/header.tsx
+msgid "How it works"
+msgstr ""
+
 #: src/features/career/knowledge/facts.tsx
 msgid "How it's used"
 msgstr "Как се използва"
@@ -10349,14 +10417,6 @@ msgstr "Импортиране на прогрес"
 msgid "Import steps"
 msgstr "Импортиране на стъпки"
 
-#: src/features/career/today.tsx
-msgid "Import the one you have and every section is laid out for you to refine, or start from a blank page."
-msgstr "Импортирайте тази, която имате, и всеки раздел ще бъде подреден, за да го доизпипате, или започнете от празна страница."
-
-#: src/features/career/today.tsx
-msgid "Import the one you have and every section is laid out for you to refine, or start from a blank page. You can also drop a PDF, Word or JSON file anywhere in this window."
-msgstr "Импортирайте тази, която имате, и всеки раздел ще бъде подреден, за да го доизпипате, или започнете от празна страница. Можете също да пуснете PDF, Word или JSON файл навсякъде в този прозорец."
-
 #: src/features/documents/documents-page.tsx
 msgid "Import the one you have, or start blank."
 msgstr "Импортирайте наличната или започнете от празно."
@@ -10368,6 +10428,14 @@ msgstr "Импортирайте автобиографията, която им
 #: src/features/documents/documents-page.tsx
 msgid "Import the resume you have and every section is laid out for you to refine, or start from a blank page. Drop a PDF, Word or JSON file anywhere here."
 msgstr "Импортирайте автобиографията, която имате, и всеки раздел ще бъде подреден, за да го доизпипате, или започнете от празна страница. Пуснете PDF, Word или JSON файл навсякъде тук."
+
+#: src/features/career/today.tsx
+msgid "Import your resume"
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Import your resume and add facts about your work. Prepare a resume and cover letter for each role, then apply with the employer."
+msgstr ""
 
 #: src/features/applications/components/detail/activity.tsx
 #: src/features/documents/import/import-page.tsx
@@ -10554,6 +10622,10 @@ msgstr "Интервюто приключи"
 msgid "Interview in {duration}"
 msgstr "Интервю след {duration}"
 
+#: src/features/homepage/page.tsx
+msgid "Interview invitations, screening requests, and coding assessments appear in Today."
+msgstr ""
+
 #: src/features/mail-sync/triage-banner.tsx
 msgid "Interview invite"
 msgstr ""
@@ -10625,8 +10697,8 @@ msgid "Is equity part of the offer?"
 msgstr "Включено ли е дялово участие в офертата?"
 
 #: src/features/homepage/faq.tsx
-msgid "Is Reactive Resume really free?"
-msgstr "Reactive Resume наистина ли е безплатен?"
+msgid "Is Reactive Apply really free?"
+msgstr "Reactive Apply наистина ли е безплатен?"
 
 #: src/features/career/offers.tsx
 msgid "Is there a bonus, and what does it depend on?"
@@ -10805,6 +10877,10 @@ msgstr "Описание на длъжността"
 msgid "Job discovery filters"
 msgstr ""
 
+#: src/features/homepage/footer.tsx
+msgid "Job discovery, email sync, and application tracking. Together."
+msgstr ""
+
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Job dismissed"
 msgstr ""
@@ -10863,10 +10939,6 @@ msgstr "Проследяване на кандидатури"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Jobs"
 msgstr "Работа"
-
-#: src/features/homepage/footer.tsx
-msgid "Join Discord"
-msgstr "Присъединете се към Discord"
 
 #: src/features/homepage/sections.tsx
 msgid "Join the Discord community"
@@ -11405,10 +11477,6 @@ msgstr "Оставено празно. Добавете го по-късно с�
 msgid "Legacy Word files aren't supported. Open the file in Word and save it as .docx first."
 msgstr "Наследените Word файлове не се поддържат. Отворете файла в Word и първо го запазете като .docx."
 
-#: src/features/homepage/footer.tsx
-msgid "Legal"
-msgstr "Правна информация"
-
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Legal"
@@ -11434,6 +11502,10 @@ msgstr "Дължината не е недостатък и не съществу
 #: src/features/assistant/conversation.tsx
 msgid "Let the assistant search facts and stories you share with all applications, read-only"
 msgstr "Позволете на асистента да претърсва факти и истории, които споделяте с всички кандидатури, само за четене"
+
+#: src/features/homepage/page.tsx
+msgid "Let the replies update you"
+msgstr ""
 
 #: src/features/settings/ai/mcp.tsx
 msgid "Lets an AI client work with your documents and applications. Sign in from the client, or use an API key."
@@ -11546,10 +11618,6 @@ msgctxt "Application workspace tab: earlier results kept for this job"
 msgid "Library"
 msgstr "Библиотека"
 
-#: src/features/homepage/footer.tsx
-msgid "Licensed under <0>MIT</0>"
-msgstr "Лиценз <0>MIT</0>"
-
 #: src/features/ats-checker/messages.ts
 msgid "Ligatures can drop letters out of words such as \"workflow\"."
 msgstr "Лигатурите могат да изпуснат букви от думи като „workflow“."
@@ -11619,12 +11687,12 @@ msgid "Link a fact to practice this story"
 msgstr "Свържете факт, за да упражните тази история"
 
 #: src/features/applications/components/application-form-sheet.tsx
-msgid "Link a Reactive Resume (recommended)"
-msgstr "Свържете Reactive Resume (препоръчително)"
+msgid "Link a Reactive Apply (recommended)"
+msgstr "Свържете Reactive Apply (препоръчително)"
 
 #: src/features/applications/components/application-form-sheet.tsx
-msgid "Link a Reactive Resume to use a fit check against each requirement and tailoring."
-msgstr "Свържете автобиография от Reactive Resume, за да проверите съответствие с всяко изискване и да я адаптирате."
+msgid "Link a Reactive Apply to use a fit check against each requirement and tailoring."
+msgstr "Свържете автобиография от Reactive Apply, за да проверите съответствие с всяко изискване и да я адаптирате."
 
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
@@ -12030,12 +12098,12 @@ msgid "Made {0} of {1} public. Letters have no public link, and locked documents
 msgstr "{0} от {1} са направени публични. Писмата нямат публична връзка, а заключените документи остават непроменени."
 
 #: src/features/resume/share/web-page-text.ts
-msgid "Made with Reactive Resume"
-msgstr "Създадено с Reactive Resume"
+msgid "Made with Reactive Apply"
+msgstr "Създадено с Reactive Apply"
 
 #: src/features/resume/share/web-page-text.ts
-msgid "Made with Reactive Resume, free and open source"
-msgstr "Направено с Reactive Resume, безплатно и с отворен код"
+msgid "Made with Reactive Apply, free and open source"
+msgstr "Направено с Reactive Apply, безплатно и с отворен код"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -12110,6 +12178,10 @@ msgstr "Направи лична"
 #: src/features/documents/documents-page.tsx
 msgid "Make public"
 msgstr "Направи публична"
+
+#: src/features/homepage/page.tsx
+msgid "Make the application yours"
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Make the opening stronger"
@@ -13530,7 +13602,7 @@ msgstr "Не бе открит раздел „Work Experience“."
 msgid "No. {number} · {name}"
 msgstr "№ {number} · {name}"
 
-#. Receipt line amount for something Reactive Resume doesn't have, e.g. ads.
+#. Receipt line amount for something Reactive Apply doesn't have, e.g. ads.
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/homepage/sections.tsx
 msgid "none"
@@ -14424,9 +14496,17 @@ msgstr "Отворете автобиографията"
 msgid "Open sent version"
 msgstr "Отворете изпратената версия"
 
+#: src/features/homepage/page.tsx
+msgid "Open Settings → Preferences → Email Sync. Connect Gmail when available, or use an IMAP mailbox with an app password."
+msgstr ""
+
 #: src/features/resume/share/web-page-text.ts
 msgid "Open Share"
 msgstr "Отворете Споделяне"
+
+#: src/features/homepage/page.tsx
+msgid "Open source. Built on Reactive Resume. You stay in control."
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Open stories"
@@ -14521,6 +14601,14 @@ msgstr "По избор"
 msgid "Optional · none selected"
 msgstr "По избор · нищо не е избрано"
 
+#: src/features/homepage/page.tsx
+msgid "Optional browser push alerts help you notice employer requests."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Optional. You can explore jobs and manage applications without connecting email."
+msgstr ""
+
 #: src/components/ui/combobox.tsx
 #: src/features/documents/documents-page.tsx
 msgid "Options"
@@ -14601,6 +14689,10 @@ msgstr "Оригинална обява за работа (PDF)"
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Original posting PDF"
 msgstr "PDF на оригиналната обява за работа"
+
+#: src/features/homepage/footer.tsx
+msgid "Original project"
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 #: src/features/resume/editor/write/rich-text-editor.tsx
@@ -14888,7 +14980,6 @@ msgstr "Паролата е зададена. Сега можете да вли�
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "Поставете връзка за работа или обява за работа, след което проверете ролята и компанията."
 
-#: src/features/career/today.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Paste a job link. The posting is kept, so Check, the assistant and your letter can use it."
 msgstr "Поставете връзка към работа. Обявата се запазва, за да могат Проверка, помощникът и писмото ви да я използват."
@@ -15000,8 +15091,8 @@ msgid "PDF, JSON and LinkedIn files import on this device without it."
 msgstr "PDF, JSON и LinkedIn файловете се импортират на това устройство и без него."
 
 #: src/features/homepage/faq.tsx
-msgid "PDF, Word (DOCX), Markdown and JSON. The JSON export imports back into any Reactive Resume, including one you host yourself, so your data is never locked in."
-msgstr "PDF, Word (DOCX), Markdown и JSON. Експортирането на JSON импортира обратно във всеки Reactive Resume, включително този, който хоствате сами, така че вашите данни никога не са заключени."
+msgid "PDF, Word (DOCX), Markdown and JSON. The JSON export imports back into any Reactive Apply, including one you host yourself, so your data is never locked in."
+msgstr "PDF, Word (DOCX), Markdown и JSON. Експортирането на JSON импортира обратно във всеки Reactive Apply, включително този, който хоствате сами, така че вашите данни никога не са заключени."
 
 #: src/features/documents/documents-page.tsx
 #: src/features/documents/import/import-page.tsx
@@ -15190,6 +15281,10 @@ msgstr "Планирай подготовката ми"
 #: src/features/career/shared.tsx
 msgid "Planning your week"
 msgstr "Планиране на седмицата ви"
+
+#: src/features/homepage/email-preview.tsx
+msgid "Platform Engineer"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Play the list of languages"
@@ -15440,8 +15535,6 @@ msgid "Preferences · what you are looking for"
 msgstr "Предпочитания · какво търсите"
 
 #: src/features/career/today.tsx
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/prepare.tsx
 msgid "Prepare"
 msgstr "Подготовка"
@@ -15629,10 +15722,6 @@ msgstr "Лично за тази кандидатура"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Private. Only you can see it."
 msgstr "Частно. Само вие можете да го видите."
-
-#: src/features/homepage/footer.tsx
-msgid "Product"
-msgstr "Продукт"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -15953,16 +16042,28 @@ msgstr "Re: Старши продуктов дизайнер"
 
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/route.tsx
-msgid "Reactive Resume {__APP_VERSION__} · MIT"
-msgstr "Reactive Resume {__APP_VERSION__} · MIT"
+msgid "Reactive Apply {__APP_VERSION__} · MIT"
+msgstr "Reactive Apply {__APP_VERSION__} · MIT"
+
+#: src/features/homepage/footer.tsx
+msgid "Reactive Apply is an independent fork of <0>Reactive Resume</0>, created by <1>Amruth Pillai</1> and developed with its open-source contributors."
+msgstr ""
+
+#: src/features/settings/preferences.tsx
+msgid "Reactive Apply is translated by volunteers."
+msgstr "Reactive Apply се превежда от доброволци."
+
+#: src/features/homepage/footer.tsx
+msgid "Reactive Apply source"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Reactive Resume is open source under the MIT License. Amruth Pillai and a community of contributors keep it running, and donations pay for hosting and development. There’s no paid tier."
 msgstr "Reactive Resume е с отворен код под лиценза MIT. Amruth Pillai и общност от сътрудници го поддържат, а даренията покриват хостинга и разработката. Няма платен план."
 
-#: src/features/settings/preferences.tsx
-msgid "Reactive Resume is translated by volunteers."
-msgstr "Reactive Resume се превежда от доброволци."
+#: src/features/homepage/page.tsx
+msgid "Reactive Resume provides the editor, templates, and career tools. Reactive Apply connects that foundation to your inbox and job discovery."
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -16226,6 +16327,14 @@ msgstr "Получател"
 msgid "Recipient, date and greeting are filled in. The body is yours."
 msgstr "Получателят, датата и обръщението са попълнени. Основният текст е ваш."
 
+#: src/features/homepage/email-preview.tsx
+msgid "Recognized receipt matched to your draft"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Recognized receipts update matching drafts. Interview invites and assessments surface in Today. Confirm unmatched receipts before adding them."
+msgstr ""
+
 #: src/features/settings/ai/provider-model.tsx
 msgid "Recommended"
 msgstr "Препоръчани"
@@ -16446,8 +16555,6 @@ msgstr "Преместване"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/shared.tsx
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/remember.tsx
 msgid "Remember"
 msgstr "Запомняне"
@@ -16851,7 +16958,6 @@ msgstr "Отговор на офертата · {late}"
 msgid "Reply to the offer by {0} · {deadlineRelative}. You send from your own email; nothing is sent from here."
 msgstr "Отговорете на офертата до {0} · {deadlineRelative}. Изпращате от собствения си имейл; оттук нищо не се изпраща."
 
-#: src/features/homepage/footer.tsx
 #: src/features/homepage/sections.tsx
 #: src/features/settings/project-links.ts
 msgid "Report a bug"
@@ -16909,7 +17015,7 @@ msgstr "Нулиране на паролата"
 msgid "Reset width"
 msgstr "Нулиране на ширината"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Reset your {appName} password"
 msgstr "Възстановете паролата си за {appName}"
@@ -16930,10 +17036,6 @@ msgstr "Нулиране на паролата ви…"
 #: src/features/resume/editor/chrome/shell.tsx
 msgid "Resize panel"
 msgstr "Преоразмеряване на панела"
-
-#: src/features/homepage/footer.tsx
-msgid "Resources"
-msgstr "Ресурси"
 
 #: src/features/career/offer-entry.tsx
 #: src/features/career/offers.tsx
@@ -17260,6 +17362,10 @@ msgstr "Нов преглед"
 msgid "Review and use"
 msgstr "Прегледайте и използвайте"
 
+#: src/features/homepage/page.tsx
+msgid "Review before you act"
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "Review before you reuse it"
 msgstr "Прегледайте, преди да го използвате отново"
@@ -17411,10 +17517,6 @@ msgstr ""
 msgid "Roles, places and companies. Starts from your preferences; this schedule keeps its own copy."
 msgstr "Позиции, места и компании. Започва от предпочитанията ви; този график пази собствено копие."
 
-#: src/features/career/today.tsx
-msgid "Roles, places and what matters to you. New roles are matched against them."
-msgstr "Позиции, места и това, което е важно за вас. Новите позиции се съпоставят с тях."
-
 #: src/features/career/career-page.tsx
 msgid "Roles, places, pay and ways of working"
 msgstr "Позиции, места, заплащане и начини на работа"
@@ -17565,7 +17667,6 @@ msgid "Save"
 msgstr "Запазете"
 
 #: src/features/applications/components/add-application-dialog.tsx
-#: src/features/career/today.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
@@ -17765,6 +17866,14 @@ msgstr "Запазете формулировката"
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Save your backup codes"
 msgstr "Запазете резервните си кодове"
+
+#: src/features/homepage/page.tsx
+msgid "Save your target roles, locations, and preferences. Matched jobs arrive in Today, ready for you to review."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Save your target roles, locations, and preferences. Review matched jobs below and choose Tailor & draft to start an application."
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "saved"
@@ -18363,10 +18472,6 @@ msgstr "Избрана автобиография:"
 msgid "Selected template"
 msgstr "Избран шаблон"
 
-#: src/features/homepage/footer.tsx
-msgid "Self-hosting"
-msgstr "Самостоятелно хостване"
-
 #: src/features/resume/stylesheet/editor.tsx
 msgid "Semantic CSS stylesheet"
 msgstr "Семантичен CSS стилов лист"
@@ -18570,6 +18675,10 @@ msgstr "Задайте парола, за да включите потвържд
 msgid "Set by you"
 msgstr "Зададено от вас"
 
+#: src/features/career/today.tsx
+msgid "Set job preferences"
+msgstr ""
+
 #. Primary action button to add a password to an account without one
 #: src/dialogs/auth/set-password.tsx
 #: src/features/resume/builder/password-dialog.tsx
@@ -18592,6 +18701,10 @@ msgstr "Настройване"
 msgid "Set up AI"
 msgstr "Настройване на ИИ"
 
+#: src/features/career/today.tsx
+msgid "Set up email sync"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 msgid "Set up two-step verification"
 msgstr "Настройване на проверката в две стъпки"
@@ -18609,7 +18722,6 @@ msgid "Set up your authenticator app"
 msgstr "Настройте приложението си за удостоверяване"
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
 msgid "Set your preferences"
 msgstr "Задайте предпочитанията си"
 
@@ -18660,8 +18772,6 @@ msgid "Shadow width"
 msgstr "Дебелина на сянката"
 
 #: src/features/documents/document-actions.tsx
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/share.tsx
 #: src/features/resume/share/share-panel.tsx
 #: src/features/resume/share/web-page-text.ts
@@ -18781,8 +18891,8 @@ msgid "Show"
 msgstr "Покажете"
 
 #: src/features/resume/share/share-panel.tsx
-msgid "Show “Made with Reactive Resume”"
-msgstr "Показване на „Създадено с Reactive Resume“"
+msgid "Show “Made with Reactive Apply”"
+msgstr "Показване на „Създадено с Reactive Apply“"
 
 #. placeholder {0}: i18n.number(Math.min(remaining, COLUMN_PAGE_SIZE))
 #: src/features/applications/components/board.tsx
@@ -18860,6 +18970,10 @@ msgstr "Покажете по-малко"
 #: src/features/resume/editor/write/fields.tsx
 msgid "Show link in title"
 msgstr "Показване на връзка в заглавието"
+
+#: src/features/homepage/page.tsx
+msgid "Show me how"
+msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 #: src/features/resume/editor/check/writing-tab.tsx
@@ -18960,7 +19074,6 @@ msgstr "Страничните ленти често се четат после�
 #: src/features/auth/components/guest-banner.tsx
 #: src/features/auth/pages/consent.tsx
 #: src/features/auth/pages/login.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/homepage/marketing-layout.tsx
 #: src/features/homepage/ui.tsx
 #: src/routes/auth/login.tsx
@@ -19119,6 +19232,7 @@ msgstr "Една колона; изпипан и сериозен за стар�
 msgid "Single-key shortcuts"
 msgstr "Клавишни комбинации с един клавиш"
 
+#: src/features/homepage/header.tsx
 #: src/features/homepage/marketing-layout.tsx
 msgid "Site"
 msgstr "Сайт"
@@ -19272,7 +19386,7 @@ msgstr "Част от текста е завъртяна."
 msgid "Some uploaded files were skipped. Check upload-manifest.json in the archive."
 msgstr "Някои качени файлове бяха пропуснати. Проверете upload-manifest.json в архива."
 
-#. Email change approval. appName: Reactive Resume; previousEmail and newEmail are email addresses
+#. Email change approval. appName: Reactive Apply; previousEmail and newEmail are email addresses
 #: src/features/auth/email-text.ts
 msgid "Someone asked to change your {appName} email from {previousEmail} to {newEmail}."
 msgstr "Някой поиска да смени имейла ви в {appName} от {previousEmail} на {newEmail}."
@@ -19301,10 +19415,6 @@ msgstr "Сортиране: {0}"
 #: src/features/settings/project-links.ts
 msgid "Source"
 msgstr "Източник"
-
-#: src/features/homepage/footer.tsx
-msgid "Source code"
-msgstr "Изходен код"
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "Source employer"
@@ -19351,6 +19461,10 @@ msgstr "Изпишете месеца с думи, например „Mar 2022�
 #: src/features/assistant/assistant-panel.tsx
 msgid "Spelling, length and what's missing"
 msgstr "Правопис, дължина и какво липсва"
+
+#: src/features/homepage/page.tsx
+msgid "Spend less time updating.<0/>More time moving forward."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 #: src/features/career/workspace/saved.tsx
@@ -19470,10 +19584,6 @@ msgstr "Стандартни отговори"
 msgid "Standard section headings"
 msgstr "Стандартни заглавия на секции"
 
-#: src/features/homepage/header.tsx
-msgid "Star Reactive Resume on GitHub"
-msgstr "Звезда Reactive Resume на GitHub"
-
 #: src/features/homepage/sections.tsx
 msgid "Stars on GitHub"
 msgstr "Звезди в GitHub"
@@ -19494,7 +19604,6 @@ msgstr "Започване на разбор"
 msgid "Start a resume or a cover letter: blank, from a copy, or from a file."
 msgstr "Започнете автобиография или мотивационно писмо: празно, от копие или от файл."
 
-#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/documents/import/import-page.tsx
 msgid "Start blank"
@@ -19566,9 +19675,13 @@ msgstr "Започнете да пишете. За да изготвите та�
 msgid "Start with the sections most resumes have."
 msgstr "Започнете с разделите, които повечето автобиографии имат."
 
-#: src/features/career/today.tsx
-msgid "Start with your resume"
-msgstr "Започнете с автобиографията си"
+#: src/features/homepage/page.tsx
+msgid "Start with your mailbox. Reactive Apply connects the jobs you find, the applications you prepare, and the replies that come back."
+msgstr ""
+
+#: src/features/homepage/ui.tsx
+msgid "Start your job search"
+msgstr ""
 
 #. Title on the registration page
 #: src/features/auth/pages/register.tsx
@@ -19710,10 +19823,6 @@ msgstr "Истории · напишете една част по част"
 msgid "Stories to bring"
 msgstr "Истории, които да разкажете"
 
-#: src/features/homepage/header.tsx
-msgid "Story"
-msgstr "История"
-
 #: src/features/homepage/remember.tsx
 msgid "Story · 5 of 5 parts"
 msgstr "История · 5 от 5 части"
@@ -19782,10 +19891,6 @@ msgstr "Изпратено приложено мотивационно писм�
 msgid "Submitted attached resume: {0}"
 msgstr "Изпратено прикачено резюме: {0}"
 
-#: src/features/homepage/footer.tsx
-msgid "Subreddit"
-msgstr "Subreddit"
-
 #: src/features/career/workspace/prepare.tsx
 msgid "Success at 90 days · next step"
 msgstr "Успех след 90 дни · следваща стъпка"
@@ -19845,6 +19950,11 @@ msgstr "Резюме"
 msgid "Support"
 msgstr "поддръжка"
 
+#: src/features/homepage/footer.tsx
+#: src/features/settings/project-links.ts
+msgid "Support Reactive Resume"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 #: src/features/career/workspace/fit.tsx
 #: src/features/homepage/prepare.tsx
@@ -19881,16 +19991,6 @@ msgstr "Изключете го"
 msgid "Switch model"
 msgstr "Превключете модел"
 
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
-msgid "Switch to dark mode"
-msgstr "Преминете към тъмен режим"
-
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
-msgid "Switch to light mode"
-msgstr "Преминете към светъл режим"
-
 #: src/features/resume/editor/check/issues.ts
 msgid "Switch to one column"
 msgstr "Преминете към една колона"
@@ -19899,8 +19999,16 @@ msgstr "Преминете към една колона"
 msgid "Switched to one column"
 msgstr "Премина към една колона"
 
+#: src/features/career/today.tsx
+msgid "Sync is periodic. Check your mailbox for urgent requests and review detected updates."
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Sync needs attention. Check mailbox credentials or reconnect."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Sync runs periodically while the background service is available. Classification can miss a message or need correction. Check your mailbox for urgent requests."
 msgstr ""
 
 #: src/features/resume/builder/draft.ts
@@ -19965,7 +20073,6 @@ msgstr "Етикетите бяха: {0}"
 msgid "Tags…"
 msgstr "етикети..."
 
-#: src/features/homepage/header.tsx
 #: src/features/homepage/tailor.tsx
 msgid "Tailor"
 msgstr "Адаптирайте се към длъжностната характеристика"
@@ -20083,6 +20190,10 @@ msgstr "Разкажете ми за продуктово подобрение, 
 msgid "Tell me about a time you disagreed with a colleague. How did you resolve it?"
 msgstr "Разкажете ми за случай, в който не сте били съгласни с колега. Как го разрешихте?"
 
+#: src/features/career/today.tsx
+msgid "Tell us what you're looking for"
+msgstr ""
+
 #: src/libs/locale.ts
 msgid "Telugu"
 msgstr "Телугу"
@@ -20125,6 +20236,10 @@ msgstr "Шаблони × {templates}"
 #: src/features/career/offers.tsx
 msgid "Terms"
 msgstr "Условия"
+
+#: src/features/homepage/footer.tsx
+msgid "Terms of Service"
+msgstr ""
 
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Terms the pasted posting stresses, looked for in your file's text."
@@ -20239,6 +20354,10 @@ msgstr "Тайландски"
 #: src/features/homepage/sections.tsx
 msgid "Thank you for keeping it free."
 msgstr "Благодарим ви, че го поддържате безплатно."
+
+#: src/features/homepage/email-preview.tsx
+msgid "Thanks for applying, Alex."
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sam. Here’s one: at Northwind Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
@@ -20778,6 +20897,10 @@ msgstr "Причината се запазва за Insights. Свързанит
 msgid "The records aren't visible yet. Check again later."
 msgstr "Записите все още не се виждат. Проверете отново по-късно."
 
+#: src/features/homepage/page.tsx
+msgid "The reply arrives.<0/>Your tracker catches up."
+msgstr ""
+
 #: src/routes/builder/letter/-components/design-panel.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "the resume"
@@ -20791,6 +20914,10 @@ msgstr "Автобиографията „{0}“"
 #: src/features/resume/share/history-tab.tsx
 msgid "The resume as it is"
 msgstr "Резюмето такова, каквото е"
+
+#: src/features/homepage/footer.tsx
+msgid "The resume editor, templates, exports, and career workspace come from their work. This fork adds email-driven tracking and integrated job discovery. Thank you to everyone who built the foundation."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 msgid "The resume editor."
@@ -21141,8 +21268,8 @@ msgid "This file isn't a readable image. Choose a PNG, JPEG, WebP or GIF photo."
 msgstr "Този файл не е четимо изображение. Изберете снимка PNG, JPEG, WebP или GIF."
 
 #: src/features/documents/import/use-resume-import.ts
-msgid "This file type can't be imported. Use a PDF, Word, Reactive Resume or JSON Resume file, or a LinkedIn export (.zip)."
-msgstr "Този тип файл не може да бъде импортиран. Използвайте PDF, Word, Reactive Resume или JSON Resume файл или LinkedIn експорт (.zip)."
+msgid "This file type can't be imported. Use a PDF, Word, Reactive Apply or JSON Resume file, or a LinkedIn export (.zip)."
+msgstr "Този тип файл не може да бъде импортиран. Използвайте PDF, Word, Reactive Apply или JSON Resume файл или LinkedIn експорт (.zip)."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file uses a lot of different fonts."
@@ -21173,8 +21300,8 @@ msgid "This is not a common resume page size."
 msgstr "Това не е обичаен размер на страница за автобиография."
 
 #: src/features/documents/import/use-resume-import.ts
-msgid "This JSON isn't a Reactive Resume or JSON Resume file."
-msgstr "Този JSON не е файл Reactive Resume или JSON Resume."
+msgid "This JSON isn't a Reactive Apply or JSON Resume file."
+msgstr "Този JSON не е файл Reactive Apply или JSON Resume."
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "This letter and “{resumeName}” as two PDFs, named to match."
@@ -21671,17 +21798,13 @@ msgstr "Проследяване на {0}"
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Проследете работата, за която кандидатствате, и добавете линк към автобиографията, която сте изпратили."
 
-#: src/features/career/today.tsx
-msgid "Track application updates and requests from employers in one place."
-msgstr ""
-
 #: src/features/settings/applicant-integrations.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
-msgid "Tracked using Reactive Resume"
-msgstr "Проследено с Reactive Resume"
+msgid "Tracked using Reactive Apply"
+msgstr "Проследено с Reactive Apply"
 
 #: src/features/homepage/sections.tsx
 msgid "Tracking"
@@ -21733,10 +21856,6 @@ msgstr "Преведи тази автобиография на {language}. За
 msgid "Translated into {languageCount} languages."
 msgstr "Преведено на {languageCount} езика."
 
-#: src/features/homepage/footer.tsx
-msgid "Translations"
-msgstr "Преводи"
-
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/settings/root.tsx
@@ -21767,7 +21886,6 @@ msgstr "Доверявай се на това устройство за 30 дн�
 msgid "Try {0}"
 msgstr "Опитайте {0}"
 
-#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 msgid "Try a sample"
 msgstr "Опитайте проба"
@@ -21946,10 +22064,6 @@ msgstr "Намерени са два формата за дата"
 #: src/features/career/offers.tsx
 msgid "Two offers, each in its own currency and pay period."
 msgstr "Две оферти, всяка в собствена валута и период на заплащане."
-
-#: src/features/auth/layout.tsx
-msgid "Two resumes made with Reactive Resume"
-msgstr "Две автобиографии, създадени с Reactive Resume"
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Two rows: company, then position"
@@ -22158,6 +22272,10 @@ msgstr "Отключване"
 msgid "Unlock editing"
 msgstr "Отключете редактирането"
 
+#: src/features/homepage/page.tsx
+msgid "Unmatched application receipts wait for your confirmation."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "unnamed key"
 msgstr "ключ без име"
@@ -22263,6 +22381,10 @@ msgstr "Качване на снимка…"
 msgctxt "Template style tag"
 msgid "Uppercase headings"
 msgstr "Заглавия с главни букви"
+
+#: src/features/settings/project-links.ts
+msgid "Upstream docs"
+msgstr ""
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "US Letter"
@@ -22665,7 +22787,7 @@ msgstr "Потвърдете го там, след което опитайте �
 msgid "Verify your email"
 msgstr "Потвърдете имейла си"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Verify your email for {appName}"
 msgstr "Потвърдете имейла си за {appName}"
@@ -22850,10 +22972,14 @@ msgstr "Начини без AI"
 msgid "WCAG 2.1 AA"
 msgstr "WCAG 2.1 AA"
 
-#. Password reset email. appName: Reactive Resume
+#. Password reset email. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "We received a request to reset your {appName} password."
 msgstr "Получихме заявка за възстановяване на паролата ви за {appName}."
+
+#: src/features/homepage/email-preview.tsx
+msgid "We received your application for Platform Engineer."
+msgstr ""
 
 #: src/features/settings/account/profile.tsx
 msgid "We sent a confirmation link to {email}. Open it to finish the change."
@@ -22956,6 +23082,10 @@ msgstr "Дебелини"
 #: src/features/auth/pages/login.tsx
 msgid "Welcome back"
 msgstr "Добре дошли отново"
+
+#: src/features/career/today.tsx
+msgid "Welcome to Reactive Apply"
+msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
 #: src/features/homepage/prepare.tsx
@@ -23245,10 +23375,6 @@ msgstr "Какво търсите"
 msgid "What you've done, in your words"
 msgstr "Какво сте направили, с ваши думи"
 
-#: src/features/career/today.tsx
-msgid "What you've done, with numbers when you have them. The coach draws on them."
-msgstr "Какво сте направили, с числа, когато ги имате. Коучът черпи от тях."
-
 #: src/features/settings/ai/api-keys.tsx
 msgid "What's it for?"
 msgstr "за какво е"
@@ -23284,10 +23410,6 @@ msgstr "Кога е началната дата и кога ви трябва о
 #: src/features/career/offers.tsx
 msgid "When would you start?"
 msgstr "Кога бихте започнали?"
-
-#: src/features/career/today.tsx
-msgid "When you're ready"
-msgstr "Когато сте готови"
 
 #: src/features/career/knowledge/preferences.tsx
 msgid "Where these are used"
@@ -23523,8 +23645,6 @@ msgid "Worth asking"
 msgstr "Струва си да попитате"
 
 #. Homepage scene title, one word followed by a full stop
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/write.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
 #: src/routes/builder/$resumeId/-components/editor-shell.tsx
@@ -23710,12 +23830,12 @@ msgid "Yes. Every job you track gets its own workspace: check your fit against t
 msgstr "Да. Всяка работа, която проследявате, получава собствено работно пространство: проверете съответствието си с обявата, създайте чернови на отговори от истории, написани веднъж, получете кратък план преди интервюто, упражнявайте се на глас с обратна връзка и направете разбор след това. Когато пристигнат оферти, сравнете ги една до друга. Коучингът използва вашия собствен AI ключ; сравнението не изисква такъв."
 
 #: src/features/homepage/faq.tsx
-msgid "Yes. Import a PDF, a LinkedIn data export, a JSON Resume file or a Reactive Resume export, then pick up where it left off. With an AI provider set up, Word documents work too."
-msgstr "да Импортирайте PDF, LinkedIn експортиране на данни, JSON Resume файл или Reactive Resume експортиране, след което продължете от мястото, където сте спрели. С настроен доставчик на AI документите Word също работят."
+msgid "Yes. Import a PDF, a LinkedIn data export, a JSON Resume file or a Reactive Apply export, then pick up where it left off. With an AI provider set up, Word documents work too."
+msgstr "да Импортирайте PDF, LinkedIn експортиране на данни, JSON Resume файл или Reactive Apply експортиране, след което продължете от мястото, където сте спрели. С настроен доставчик на AI документите Word също работят."
 
 #: src/features/homepage/faq.tsx
-msgid "Yes. Reactive Resume is open source under the MIT License and ships as a Docker image, so it runs on your own server with your own database and storage."
-msgstr "да Reactive Resume е с отворен код под MIT License и се доставя като Docker изображение, така че работи на вашия собствен сървър с ваша собствена база данни и хранилище."
+msgid "Yes. Reactive Apply is open source under the MIT License and ships as a Docker image, so it runs on your own server with your own database and storage."
+msgstr "да Reactive Apply е с отворен код под MIT License и се доставя като Docker изображение, така че работи на вашия собствен сървър с ваша собствена база данни и хранилище."
 
 #: src/features/career/coach-thread.tsx
 msgid "Yesterday"
@@ -23892,6 +24012,14 @@ msgstr "Вашите отговори"
 msgid "Your application profile and the checklist work without it."
 msgstr "Профилът ви за кандидатстване и списъкът за проверка работят и без него."
 
+#: src/features/homepage/email-preview.tsx
+msgid "Your application tracker"
+msgstr ""
+
+#: src/features/auth/layout.tsx
+msgid "Your applications, connected to your inbox."
+msgstr ""
+
 #: src/features/assistant/chat.ts
 msgid "Your assistant files can total up to 1 GB. Delete conversations you no longer need."
 msgstr "Файловете на асистента ви могат да достигнат общо 1 GB. Изтрийте разговорите, които не са ви нужни."
@@ -24020,6 +24148,10 @@ msgstr "Вашият опит, подреден на страница."
 msgid "Your file"
 msgstr "Вашият файл"
 
+#: src/features/career/today.tsx
+msgid "Your first three steps"
+msgstr ""
+
 #: src/features/career/workspace/prepare.tsx
 msgid "Your focus"
 msgstr "Вашият фокус"
@@ -24043,6 +24175,18 @@ msgstr "Заглавията ви изглеждат по същия начин 
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Your headline changed on the resume. The letter updated too."
 msgstr "Заглавието ви се промени в резюмето. Писмото също е актуализирано."
+
+#: src/features/career/today.tsx
+msgid "Your inbox is part of your job search now."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Your inbox.<0/><1>Your next opportunity.</1>"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Your job search, connected"
+msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
 msgid "your Knowledge"
@@ -24159,10 +24303,6 @@ msgstr "вашето резюме"
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "your resume and this letter"
 msgstr "вашата автобиография и това писмо"
-
-#: src/features/auth/layout.tsx
-msgid "Your resume and your job search, in one place."
-msgstr "Вашата автобиография и търсенето на работа, на едно място."
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Your resume as a web page"

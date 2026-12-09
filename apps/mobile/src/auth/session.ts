@@ -41,7 +41,7 @@ import {
 import { now } from "@/data/clock";
 import { isFake, subscribeFixture, fixtureSeedVersion } from "@/data/fixtures";
 
-export const DEFAULT_SERVER = "https://rxresu.me";
+export const DEFAULT_SERVER = process.env.EXPO_PUBLIC_SERVER_URL ?? "https://applicant.observalabs.link";
 
 /**
  * - `loading`: tokens are being read from SecureStore at launch.

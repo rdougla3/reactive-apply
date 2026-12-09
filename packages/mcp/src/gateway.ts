@@ -19,14 +19,14 @@ export function apiToolsMode() {
 
 export const isApiTool = (name: string) => name.startsWith("api_");
 
-const searchTitle = "Search the Reactive Resume API";
-const executeTitle = "Run a Reactive Resume API operation";
+const searchTitle = "Search the Reactive Apply API";
+const executeTitle = "Run a Reactive Apply API operation";
 
 export const API_GATEWAY_TOOL_META = {
 	api_search: {
 		title: searchTitle,
 		description:
-			"Find Reactive Resume API operations beyond the dedicated tools (resume versions, AI, career profile and facts, cover letter versions, documents, statistics, agent threads, AI providers…) by keywords. Returns each match's name, description and input JSON Schema; run one with api_execute.",
+			"Find Reactive Apply API operations beyond the dedicated tools (resume versions, AI, career profile and facts, cover letter versions, documents, statistics, agent threads, AI providers…) by keywords. Returns each match's name, description and input JSON Schema; run one with api_execute.",
 		inputSchema: z.object({
 			query: z.string().describe("Keywords, e.g. 'resume versions' or 'career facts'."),
 			limit: z.number().int().min(1).max(20).optional().describe("Most matches to return, default 8."),

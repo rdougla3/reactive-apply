@@ -27,8 +27,19 @@ test("new accounts can triage mail, undo a dismissal, and open a discovered Draf
 			VALUES ($1, $2, $3, $1, 'unmatched_receipt', 'Fictional Pine Labs', 'Systems engineer', true, now())`,
 			[randomUUID(), owner.id, mailboxId],
 		);
+		await page.goto("/");
+		await expect(page.getByRole("heading", { level: 1 })).toContainText("Your inbox.");
+		await expect(page.getByRole("link", { name: "Original project" })).toHaveAttribute(
+			"href",
+			"https://github.com/reactive-resume/reactive-resume",
+		);
+		await page.screenshot({ path: info.outputPath("reactive-apply-home.png"), fullPage: true, animations: "disabled" });
 		await page.goto("/dashboard/");
-		await expect(page.getByRole("heading", { name: "Start with your resume" })).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Your inbox is part of your job search now." })).toBeVisible();
+		await page.getByRole("link", { name: "Connect your email", exact: true }).click();
+		await page.waitForURL("**/dashboard/settings/preferences#mail-sync");
+		await expect(page.locator("#mail-sync").getByRole("heading", { name: "Mail sync and push alerts" })).toBeVisible();
+		await page.goto("/dashboard/");
 		const feed = page.getByRole("region", { name: "Matched jobs" });
 		await expect(feed.getByRole("heading", { name: "Platform engineer" })).toBeVisible();
 		await expect(page.getByRole("button", { name: "Add as applied" })).toBeVisible();

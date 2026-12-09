@@ -1830,10 +1830,6 @@ msgstr "{stage} · המכתב נשלח ב־{sentOn}"
 msgid "{stage} · not applied yet"
 msgstr "{stage} · עדיין לא הוגשה מועמדות"
 
-#: src/features/homepage/header.tsx
-msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star Reactive Resume on GitHub, # stars}}"
-msgstr "{stars, plural, one {תן כוכב ל-Reactive Resume ב-GitHub, כוכב #} other {תן כוכב ל-Reactive Resume ב-GitHub, # כוכבים}}"
-
 #: src/features/documents/page-navigation.tsx
 msgid "{start}–{end} of {total}"
 msgstr "{start}–{end} מתוך {total}"
@@ -2142,8 +2138,8 @@ msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits.
 msgstr "A מקבל ו-R דוחה את העריכה הממוקדת. ↑ ו-↓ מעבר בין עריכות."
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
-msgid "A backup of this letter. Imports back into Reactive Resume as a letter."
-msgstr "גיבוי למכתב זה. מייבא חזרה אל Reactive Resume כמכתב."
+msgid "A backup of this letter. Imports back into Reactive Apply as a letter."
+msgstr "גיבוי למכתב זה. מייבא חזרה אל Reactive Apply כמכתב."
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "A bullet"
@@ -2158,8 +2154,8 @@ msgid "A comfortable length, and it fits on one page."
 msgstr "אורך נוח, והוא מתאים לדף אחד."
 
 #: src/features/resume/share/download-tab.tsx
-msgid "A complete backup. Imports back into Reactive Resume."
-msgstr "גיבוי מלא. ניתן לייבא בחזרה ל־Reactive Resume."
+msgid "A complete backup. Imports back into Reactive Apply."
+msgstr "גיבוי מלא. ניתן לייבא בחזרה ל־Reactive Apply."
 
 #: src/features/career/workspace/practise.tsx
 msgid "A connection bills speech separately and may use tokens on your account. Your browser's speech is free, but its maker may process the audio. The server keeps transcripts, never recordings."
@@ -2280,6 +2276,10 @@ msgstr "פער אינו בעיה. אפשר להוסיף הסבר בשורה אח
 msgid "A high bar for accessibility"
 msgstr "רף גבוה לנגישות"
 
+#: src/features/homepage/page.tsx
+msgid "A job search that keeps moving."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "A key acts as you, with the access you choose. Send it in the <0>x-api-key</0> header."
 msgstr "מפתח פועל בשמכם, עם ההרשאות שתבחרו. שלחו אותו בכותרת <0>x-api-key</0>."
@@ -2325,6 +2325,10 @@ msgstr "שם עוזר לך להבדיל בין מפתחות גישה, כמו \"�
 msgid "A new fact is saved to Knowledge only after you agree"
 msgstr "עובדה חדשה נשמרת במאגר הידע רק אחרי שתסכימו"
 
+#: src/features/career/today.tsx
+msgid "A new interview or assessment request appears in Today."
+msgstr ""
+
 #: src/features/assistant/assistant-panel.tsx
 msgid "A new version of the whole letter, as edits to accept"
 msgstr "גרסה חדשה של המכתב כולו, כעריכות לאישור"
@@ -2349,6 +2353,10 @@ msgstr "ניתן לשמור מודעה מודבקת כבקשת עבודה לאח
 #: src/features/career/schedule-sheet.tsx
 msgid "A paused schedule keeps its settings."
 msgstr "תזמון מושהה שומר את ההגדרות שלו."
+
+#: src/features/career/today.tsx
+msgid "A recognized receipt matches your draft and moves it to Applied."
+msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/applications/components/detail/next-step-card.tsx
@@ -2411,6 +2419,10 @@ msgstr "סיפור שמחקת מאז"
 msgid "A strong match, with one question to resolve"
 msgstr "התאמה חזקה, עם שאלה אחת לבירור"
 
+#: src/features/homepage/page.tsx
+msgid "A strong open-source foundation"
+msgstr ""
+
 #: src/features/assistant/assistant-panel.tsx
 msgid "A tailored copy, linked to the job"
 msgstr "עותק מותאם, מקושר למשרה"
@@ -2430,6 +2442,10 @@ msgstr "תוכנית מתוזמנת, הפתיחה שלך, הסיפורים שכ�
 #: src/components/typography/combobox.tsx
 msgid "A to Z"
 msgstr "א–ת"
+
+#: src/features/homepage/page.tsx
+msgid "A tracker is useful when it reflects what happened. Reactive Apply looks for recruitment messages in your connected mailbox and turns recognized responses into updates you can review."
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "A video link, an office address or a phone number."
@@ -2452,10 +2468,6 @@ msgstr "לשנה"
 msgid "A: {answer}"
 msgstr "ת: {answer}"
 
-#: src/features/homepage/footer.tsx
-msgid "About"
-msgstr "על האפליקציה הזו"
-
 #. placeholder {0}: isolate(application.company)
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "About {0}"
@@ -2471,8 +2483,8 @@ msgid "About 90 seconds when spoken"
 msgstr "כ-90 שניות בדיבור"
 
 #: src/features/settings/root.tsx
-msgid "About Reactive Resume"
-msgstr "אודות Reactive Resume"
+msgid "About Reactive Apply"
+msgstr "אודות Reactive Apply"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "About the job"
@@ -2818,10 +2830,6 @@ msgstr "הוסף ניסיון"
 #: src/features/career/workspace/fit.tsx
 msgid "Add facts"
 msgstr "הוסף עובדות"
-
-#: src/features/career/today.tsx
-msgid "Add facts about your work"
-msgstr "להוסיף עובדות על העבודה שלכם"
 
 #: src/features/resume/editor/write/basics-card.tsx
 msgid "Add field"
@@ -3348,6 +3356,10 @@ msgstr "השורה העליונה של רשומה"
 msgid "an hour"
 msgstr "לשעה"
 
+#: src/features/career/today.tsx
+msgid "An unmatched receipt waits for you to confirm it."
+msgstr ""
+
 #. Hero headline, line 3 of 4: A free, open-source / resume builder / and / career manager.
 #: src/features/homepage/hero.tsx
 msgctxt "hero headline"
@@ -3552,6 +3564,10 @@ msgstr "התקדמות המועמדות"
 msgid "Application receipt"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Application receipts can move a matching draft to Applied."
+msgstr ""
+
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
 msgstr "לשוניות המועמדות"
@@ -3596,6 +3612,7 @@ msgid "Applications to export"
 msgstr "יישומים לייצוא"
 
 #: src/features/applications/stages.ts
+#: src/features/homepage/email-preview.tsx
 #: src/features/homepage/prepare.tsx
 #: src/features/homepage/sections.tsx
 #: src/features/homepage/tailor.tsx
@@ -3683,7 +3700,7 @@ msgstr "אשר וצור חבילה"
 msgid "Approve change"
 msgstr "אשר את השינוי"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Approve changing your {appName} email address"
 msgstr "אשר את שינוי כתובת הדוא״ל שלך ב-{appName}"
@@ -3836,7 +3853,6 @@ msgid "Ask the assistant to work it in"
 msgstr "בקש מהעוזר לעבוד בו"
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
 #: src/features/career/workspace/shell.tsx
 #: src/features/settings/ai/next-steps.tsx
 msgid "Ask the coach"
@@ -4203,6 +4219,10 @@ msgstr "כתובת אתר בסיסית"
 msgid "Base URL (required)"
 msgstr "כתובת URL בסיסית (חובה)"
 
+#: src/features/settings/project-links.ts
+msgid "Based on Reactive Resume"
+msgstr ""
+
 #: src/features/documents/import/import-page.tsx
 #: src/features/resume/editor/page-overlay.tsx
 #: src/features/resume/editor/write/basics-card.tsx
@@ -4398,8 +4418,8 @@ msgid "Briefing refresh paused"
 msgstr "רענון התדריך מושהה"
 
 #: src/features/career/today.tsx
-msgid "Bring a question about your search. Needs an AI connection."
-msgstr "הביאו שאלה על החיפוש שלכם. דורש חיבור AI."
+msgid "Bring your experience"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "Brings this file into a free resume and opens Check."
@@ -4418,7 +4438,6 @@ msgid "Build a professional resume, download it as PDF or Word, and manage your 
 msgstr "בנו קורות חיים מקצועיים, הורידו אותו כ-PDF או Microsoft Word, ונהל את חיפוש העבודה שלך במקום אחד. תבניות בחינם, ללא מודעות, ללא חומת תשלום."
 
 #: src/features/homepage/marketing-layout.tsx
-#: src/features/homepage/ui.tsx
 msgid "Build your resume"
 msgstr "בנה את קורות החיים שלך"
 
@@ -4433,6 +4452,14 @@ msgstr "בניתי מערכת עיצוב משותפת שבה משתמשים שי
 #: src/features/homepage/prepare.tsx
 msgid "Built from the posting, Sam’s message and your two strongest stories."
 msgstr "נבנה מהמודעה, מההודעה של Sam ומשני הסיפורים החזקים ביותר שלך."
+
+#: src/features/career/today.tsx
+msgid "Built on <0>Reactive Resume</0> by Amruth Pillai and its contributors. Reactive Apply adds email sync and job discovery to their resume and career tools."
+msgstr ""
+
+#: src/features/homepage/header.tsx
+msgid "Built on Reactive Resume"
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "built-in reader"
@@ -4501,7 +4528,6 @@ msgid "by feature."
 msgstr "לפי תכונה."
 
 #: src/features/auth/email-text.ts
-#: src/features/homepage/footer.tsx
 msgid "By the community, for the community."
 msgstr "מהקהילה, למען הקהילה."
 
@@ -4750,10 +4776,6 @@ msgstr "שינוי הסיסמה שלך"
 msgid "Changed the resume directly (an earlier conversation)"
 msgstr "שינה את קורות החיים ישירות (שיחה קודמת)"
 
-#: src/features/homepage/footer.tsx
-msgid "Changelog"
-msgstr "יומן שינויים"
-
 #. placeholder {0}: versionLabel(base)
 #: src/features/career/offers.tsx
 msgid "Changes since {0}"
@@ -4786,8 +4808,6 @@ msgstr "צ׳אט"
 #. Homepage scene title, one word followed by a full stop
 #. The resume builder mode that reviews the resume for problems. Not the Screening application stage.
 #: src/features/homepage/check.tsx
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
 #: src/routes/builder/$resumeId/-components/editor-shell.tsx
@@ -5002,7 +5022,6 @@ msgstr "בחר יעד לפני שתמשיך. הודעות קודמות עשוי�
 msgid "Choose a document; review your question before sending"
 msgstr "בחר מסמך; בדוק את השאלה שלך לפני השליחה"
 
-#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/documents/import/import-page.tsx
 msgid "Choose a file"
@@ -5104,6 +5123,10 @@ msgstr "בחרו מסמכים והכינו את התשובות לטופס"
 #: src/features/settings/ai/provider-model.tsx
 msgid "Choose model"
 msgstr "בחירת מודל"
+
+#: src/features/homepage/page.tsx
+msgid "Choose Tailor & draft to prepare your resume and cover letter in the application workspace. Review them, then apply with the employer."
+msgstr ""
 
 #: src/features/applications/components/list-view.tsx
 msgid "Choose up to 200 applications per bulk action."
@@ -5425,10 +5448,6 @@ msgctxt "Template style tag"
 msgid "Communications"
 msgstr "תקשורת"
 
-#: src/features/homepage/footer.tsx
-msgid "Community"
-msgstr "קהילה"
-
 #: src/features/resume/editor/design/fit.ts
 #: src/features/resume/editor/design/style-groups.tsx
 #: src/routes/builder/$resumeId/-sidebar/right/sections/page.tsx
@@ -5545,17 +5564,17 @@ msgstr "אשר את הסיסמה"
 msgid "Confirm the time, link and who you'll meet. Glance at the resume and letter you sent."
 msgstr "אשר את השעה, הקישור ועם מי תיפגש. העף מבט בקורות החיים ובמכתב ששלחת."
 
-#. Email sent to a new address to finish an email change. appName: Reactive Resume
+#. Email sent to a new address to finish an email change. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Confirm this address to finish changing your {appName} email. The link works for 1 hour."
 msgstr "אשר את הכתובת הזו כדי לסיים את שינוי הדוא״ל שלך ב-{appName}. הקישור פעיל למשך שעה אחת."
 
-#. Verification email. appName: Reactive Resume
+#. Verification email. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Confirm this is your email address for {appName}. The link works for 1 hour."
 msgstr "אשר שזו כתובת הדוא״ל שלך ב-{appName}. הקישור פעיל למשך שעה אחת."
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Confirm your new {appName} email address"
 msgstr "אשר את כתובת הדוא״ל החדשה שלך ב-{appName}"
@@ -5618,12 +5637,25 @@ msgstr "חבר אחר..."
 msgid "Connect Gmail"
 msgstr ""
 
+#: src/features/career/today.tsx
+msgid "Connect Gmail or IMAP in Preferences. Recognized receipts update matching applications; employer requests appear in Today."
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Connect IMAP"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Connect on your terms"
+msgstr ""
+
 #: src/features/career/today.tsx
+#: src/features/homepage/page.tsx
 msgid "Connect your email"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Connect your email. Discover roles. Let application receipts and employer responses help keep your job search up to date."
 msgstr ""
 
 #: src/features/settings/account/security.tsx
@@ -5674,10 +5706,6 @@ msgstr ""
 msgctxt "Template style tag"
 msgid "Consulting"
 msgstr "ייעוץ"
-
-#: src/features/homepage/footer.tsx
-msgid "Contact"
-msgstr "מַגָע"
 
 #: src/features/ats-checker/messages.ts
 #: src/features/career/workspace/application-packet.tsx
@@ -6408,8 +6436,8 @@ msgid "Couldn't propose these edits: {0}"
 msgstr "לא ניתן להציע את העריכות הבאות: {0}"
 
 #: src/libs/error-message.ts
-msgid "Couldn't reach Reactive Resume. Check your internet connection, then try again."
-msgstr "לא ניתן היה להתחבר ל-Reactive Resume. בדוק את חיבור האינטרנט שלך ונסה שוב."
+msgid "Couldn't reach Reactive Apply. Check your internet connection, then try again."
+msgstr "לא ניתן היה להתחבר ל-Reactive Apply. בדוק את חיבור האינטרנט שלך ונסה שוב."
 
 #: src/features/documents/import/use-resume-import.ts
 msgid "Couldn't reach the AI provider. Try again in a moment."
@@ -7083,6 +7111,10 @@ msgstr "תחילה צרו או ייבאו קורות חיים במסמכים."
 msgid "Create resume"
 msgstr "צור קורות חיים"
 
+#: src/features/homepage/page.tsx
+msgid "Create your account, connect your mailbox, and give your next application a place to land."
+msgstr ""
+
 #: src/features/documents/documents-page.tsx
 #: src/features/resume/share/format.ts
 #: src/routes/builder/$resumeId/-components/document-details.tsx
@@ -7575,7 +7607,6 @@ msgid "Deselect new facts"
 msgstr "לבטל את בחירת העובדות החדשות"
 
 #: src/features/homepage/design.tsx
-#: src/features/homepage/header.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -7718,6 +7749,22 @@ msgstr "“{name}” נותק."
 msgid "Disconnecting your {providerName} account…"
 msgstr "מנתק את חשבון {providerName} שלך…"
 
+#: src/libs/seo.ts
+msgid "Discover jobs, prepare applications, and track employer responses with Gmail or IMAP. An open-source fork of Reactive Resume."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Discover opportunities, prepare your applications, and let recognized employer emails help keep your tracker up to date. Start by connecting your mailbox."
+msgstr ""
+
+#: src/features/auth/layout.tsx
+msgid "Discover roles, prepare your materials, and review employer responses in one place."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Discover your next role"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Discovery preferences saved"
 msgstr ""
@@ -7735,10 +7782,6 @@ msgstr "לְפַטֵר"
 msgid "Display name"
 msgstr ""
 
-#: src/features/settings/project-links.ts
-msgid "Docs"
-msgstr "תיעוד"
-
 #: src/features/resume/editor/chrome.tsx
 msgid "Document menu: {name}"
 msgstr "תפריט מסמכים: {name}"
@@ -7746,10 +7789,6 @@ msgstr "תפריט מסמכים: {name}"
 #: src/features/documents/documents-page.tsx
 msgid "Document type"
 msgstr "סוג מסמך"
-
-#: src/features/homepage/footer.tsx
-msgid "Documentation"
-msgstr "תיעוד"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
@@ -7808,7 +7847,6 @@ msgstr "אל תשתף"
 
 #: src/features/resume/share/download-menu.tsx
 #: src/features/resume/share/download-tab.tsx
-#: src/features/settings/project-links.ts
 msgid "Donate"
 msgstr "לִתְרוֹם"
 
@@ -7954,6 +7992,7 @@ msgstr "טיוטה"
 
 #: src/features/career/workspace/apply.tsx
 #: src/features/documents/document-status.tsx
+#: src/features/homepage/email-preview.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/features/resume/editor/write/entry-row.tsx
 #: src/features/resume/editor/write/entry-view.tsx
@@ -8244,8 +8283,8 @@ msgid "Edit interview…"
 msgstr "ערוך ראיון..."
 
 #: src/features/ats-checker/checker.tsx
-msgid "Edit it in Reactive Resume"
-msgstr "ערוך אותו ב-Reactive Resume"
+msgid "Edit it in Reactive Apply"
+msgstr "ערוך אותו ב-Reactive Apply"
 
 #: src/components/input/chip-input.tsx
 msgid "Edit keyword"
@@ -8418,9 +8457,21 @@ msgstr "כתובת הדוא\"ל לא תזוהה"
 msgid "email and phone saved"
 msgstr "דוא״ל וטלפון נשמרו"
 
+#: src/features/homepage/page.tsx
+msgid "Email connection is optional. Disconnect in Settings whenever you want. You can still add and manage applications yourself."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Email copies are unavailable on this server. In-app notifications still appear in Today."
 msgstr "עותקים בדוא״ל אינם זמינים בשרת הזה. התראות בתוך האפליקציה עדיין מופיעות ב„היום”."
+
+#: src/features/homepage/header.tsx
+msgid "Email integration"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Email is the missing connection"
+msgstr ""
 
 #. Label for login identifier input that accepts email or username
 #: src/features/auth/pages/login.tsx
@@ -8430,6 +8481,10 @@ msgstr "דוא״ל או שם משתמש"
 #: src/features/settings/profile.tsx
 msgid "email saved"
 msgstr "דוא״ל נשמר"
+
+#: src/libs/seo.ts
+msgid "Email sync and automatic job tracking"
+msgstr ""
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Email the recruiter"
@@ -8742,9 +8797,13 @@ msgstr "הראיות השתנו או הוסרו. ערוך ובדוק לפני ש
 msgid "Exactly the minimum"
 msgstr "בדיוק המינימום"
 
+#: src/features/homepage/email-preview.tsx
+msgid "Example workflow"
+msgstr ""
+
 #: src/features/homepage/sections.tsx
-msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
-msgstr "החליפו משוב על קורות חיים, שאלו שאלות ועזרו לעצב את Reactive Resume יחד עם הקהילה."
+msgid "Exchange resume feedback, ask questions, and help shape Reactive Apply with the community."
+msgstr "החליפו משוב על קורות חיים, שאלו שאלות ועזרו לעצב את Reactive Apply יחד עם הקהילה."
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Excluded keywords, one per line"
@@ -8953,10 +9012,6 @@ msgstr "מודל מהיר"
 msgid "Fast: {0} · Capable: {1}"
 msgstr "מהיר: {0} · חזק: {1}"
 
-#: src/features/homepage/footer.tsx
-msgid "Features"
-msgstr "יכולות"
-
 #: src/features/career/workspace/practise.tsx
 msgid "Feedback"
 msgstr "משוב"
@@ -8990,6 +9045,14 @@ msgstr "פחות עמודות"
 #: src/features/homepage/prepare.tsx
 msgid "Fewer support tickets isn’t backed by a number yet. Say it as something you noticed."
 msgstr "הירידה בפניות לתמיכה עדיין לא מגובה במספר. הצג אותה כמשהו ששמת לב אליו."
+
+#: src/features/homepage/email-preview.tsx
+msgid "Fictional Cedar Labs"
+msgstr ""
+
+#: src/features/homepage/email-preview.tsx
+msgid "Fictional Cedar Labs · Recruiting"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9100,6 +9163,10 @@ msgstr "למצוא אותם בעמוד"
 #: src/features/assistant/assistant-panel.tsx
 msgid "Find weak bullets"
 msgstr "מצא רשומות חלשות"
+
+#: src/features/homepage/page.tsx
+msgid "Finding a role does not submit an application. Reading a message does not send a reply. Your application materials and decisions stay yours."
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Finding roles needs a working web search service. Set it up first, or save jobs manually in Applications."
@@ -9358,8 +9425,8 @@ msgid "For portals and recruiters that ask for Word. Simpler layout."
 msgstr "לפורטלים ולמגייסים שמבקשים Word. פריסה פשוטה יותר."
 
 #: src/features/auth/email-text.ts
-msgid "For security, only use links from emails sent by Reactive Resume."
-msgstr "למען האבטחה, השתמש רק בקישורים מהודעות דוא״ל שנשלחו על ידי Reactive Resume."
+msgid "For security, only use links from emails sent by Reactive Apply."
+msgstr "למען האבטחה, השתמש רק בקישורים מהודעות דוא״ל שנשלחו על ידי Reactive Apply."
 
 #: src/features/career/workspace/debrief.tsx
 msgid "For the next round:"
@@ -9436,28 +9503,20 @@ msgid "Found for “{0}” · posting checked {1}"
 msgstr "נמצא עבור “{0}” · המודעה נבדקה {1}"
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and the sites being read."
-msgstr "קישורי מודעות דרושים שנמצאו נקראים על ידי Reactive Resume והאתרים הנקראים."
+msgid "Found posting links are read by Reactive Apply and the sites being read."
+msgstr "קישורי מודעות דרושים שנמצאו נקראים על ידי Reactive Apply והאתרים הנקראים."
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and, when needed, {reader} and the sites being read. The reader may charge."
-msgstr "קישורי מודעות דרושים שנמצאו נקראים על ידי Reactive Resume, ובמידת הצורך גם על ידי {reader} והאתרים הנקראים. הקורא עשוי לחייב."
+msgid "Found posting links are read by Reactive Apply and, when needed, {reader} and the sites being read. The reader may charge."
+msgstr "קישורי מודעות דרושים שנמצאו נקראים על ידי Reactive Apply, ובמידת הצורך גם על ידי {reader} והאתרים הנקראים. הקורא עשוי לחייב."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "התפקיד והחברה נמצאו בדף. בדוק את הפרטים לפני השמירה."
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "חינמי וקוד פתוח. הנתונים שלכם נשארים שלכם."
-
 #: src/libs/seo.ts
 msgid "Free ATS resume checker"
 msgstr "בודק קורות חיים ATS בחינם"
-
-#: src/libs/seo.ts
-msgid "Free resume builder with PDF & Word downloads"
-msgstr "בונה קורות חיים בחינם עם הורדות PDF ו-Word"
 
 #: src/libs/seo.ts
 msgid "Free resume templates with PDF examples"
@@ -9475,10 +9534,6 @@ msgstr "חופשי להתאמה אישית, עם הורדות PDF ו־Word ול�
 #: src/routes/builder/letter/-components/letter-page.tsx
 msgid "Free-form"
 msgstr "צורה חופשית"
-
-#: src/libs/seo.ts
-msgid "Free, open-source resume builder. Create, update, and share your resume, with PDF and Word downloads, no ads and no paywall."
-msgstr "בונה קורות חיים בחינם בקוד פתוח. צור, עדכן ושתף את קורות החיים שלך, עם הורדות PDF ו-Word, ללא מודעות וללא חומת תשלום."
 
 #: src/features/auth/pages/login.tsx
 msgid "Free, with no ads and no paywall"
@@ -9538,6 +9593,14 @@ msgstr "ממפתחים שתומכים בו"
 msgid "From Fit"
 msgstr "מהתאמה"
 
+#: src/features/career/today.tsx
+msgid "From receipt to next step"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "From setup to your next response"
+msgstr ""
+
 #: src/features/resume/share/format.ts
 msgid "from the assistant or API"
 msgstr "מהעוזר או API"
@@ -9561,6 +9624,10 @@ msgstr "מהמכתב המקדים שלך"
 #: src/features/assistant/assistant-panel.tsx
 msgid "From your experience entries"
 msgstr "מערכים מהניסיון שלך"
+
+#: src/features/homepage/email-preview.tsx
+msgid "From your inbox"
+msgstr ""
 
 #. placeholder {0}: plan.note
 #: src/features/career/knowledge/stories.tsx
@@ -9674,10 +9741,6 @@ msgstr "התכוננו בסביבת העבודה: שאלות צפויות, את 
 msgid "Get resume feedback on Discord"
 msgstr "קבלו משוב על קורות החיים ב-Discord"
 
-#: src/features/homepage/footer.tsx
-msgid "Get started"
-msgstr "התחל"
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Getting long. Try “Shorter”, or cut the least specific paragraph."
 msgstr "מתארך. נסה \"קצר יותר\", או חתוך את הפסקה הפחות ספציפית."
@@ -9732,8 +9795,8 @@ msgstr "מעבר ללוח בקרה"
 
 #: src/features/feedback/review-page.tsx
 #: src/features/resume/share/web-page-text.ts
-msgid "Go to Reactive Resume"
-msgstr "מעבר אל Reactive Resume"
+msgid "Go to Reactive Apply"
+msgstr "מעבר אל Reactive Apply"
 
 #: src/components/layout/error-screen.tsx
 #: src/components/layout/not-found-screen.tsx
@@ -9748,8 +9811,8 @@ msgstr "יעלה לאוויר בכתובת {0} כשתפרסם."
 
 #: src/features/resume/share/download-menu.tsx
 #: src/features/resume/share/download-tab.tsx
-msgid "Good luck out there. Reactive Resume stays free because people chip in."
-msgstr "בהצלחה שם בחוץ. Reactive Resume נשאר בחינם כי אנשים מצטרפים."
+msgid "Good luck out there. Reactive Apply stays free because people chip in."
+msgstr "בהצלחה שם בחוץ. Reactive Apply נשאר בחינם כי אנשים מצטרפים."
 
 #. Authentication provider display name in account settings
 #. Brand name label for Google social sign-in button
@@ -10083,6 +10146,11 @@ msgstr "כמה רחוק מגיעות הגשת מועמדות לעבודה"
 msgid "How is the bonus decided, and how much of it was paid out last year?"
 msgstr "איך נקבע הבונוס, וכמה ממנו שולם בשנה שעברה?"
 
+#: src/features/homepage/footer.tsx
+#: src/features/homepage/header.tsx
+msgid "How it works"
+msgstr ""
+
 #: src/features/career/knowledge/facts.tsx
 msgid "How it's used"
 msgstr "איך משתמשים בה"
@@ -10349,14 +10417,6 @@ msgstr "התקדמות הייבוא"
 msgid "Import steps"
 msgstr "שלבי ייבוא"
 
-#: src/features/career/today.tsx
-msgid "Import the one you have and every section is laid out for you to refine, or start from a blank page."
-msgstr "ייבאו את הקיימים, וכל מקטע יסודר לכם לליטוש, או התחילו מעמוד ריק."
-
-#: src/features/career/today.tsx
-msgid "Import the one you have and every section is laid out for you to refine, or start from a blank page. You can also drop a PDF, Word or JSON file anywhere in this window."
-msgstr "ייבאו את הקיימים, וכל מקטע יסודר לכם לליטוש, או התחילו מעמוד ריק. אפשר גם לשחרר קובץ PDF,‏ Word או JSON בכל מקום בחלון הזה."
-
 #: src/features/documents/documents-page.tsx
 msgid "Import the one you have, or start blank."
 msgstr "ייבא את מה שיש לך, או התחל ממסמך ריק."
@@ -10368,6 +10428,14 @@ msgstr "ייבאו את קורות החיים הקיימים, וכל מקטע י
 #: src/features/documents/documents-page.tsx
 msgid "Import the resume you have and every section is laid out for you to refine, or start from a blank page. Drop a PDF, Word or JSON file anywhere here."
 msgstr "ייבאו את קורות החיים הקיימים, וכל מקטע יסודר לכם לליטוש, או התחילו מעמוד ריק. שחררו קובץ PDF,‏ Word או JSON בכל מקום כאן."
+
+#: src/features/career/today.tsx
+msgid "Import your resume"
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Import your resume and add facts about your work. Prepare a resume and cover letter for each role, then apply with the employer."
+msgstr ""
 
 #: src/features/applications/components/detail/activity.tsx
 #: src/features/documents/import/import-page.tsx
@@ -10554,6 +10622,10 @@ msgstr "הראיון הסתיים"
 msgid "Interview in {duration}"
 msgstr "ראיון בעוד {duration}"
 
+#: src/features/homepage/page.tsx
+msgid "Interview invitations, screening requests, and coding assessments appear in Today."
+msgstr ""
+
 #: src/features/mail-sync/triage-banner.tsx
 msgid "Interview invite"
 msgstr ""
@@ -10625,8 +10697,8 @@ msgid "Is equity part of the offer?"
 msgstr "האם ההצעה כוללת אופציות?"
 
 #: src/features/homepage/faq.tsx
-msgid "Is Reactive Resume really free?"
-msgstr "האם Reactive Resume באמת בחינם?"
+msgid "Is Reactive Apply really free?"
+msgstr "האם Reactive Apply באמת בחינם?"
 
 #: src/features/career/offers.tsx
 msgid "Is there a bonus, and what does it depend on?"
@@ -10805,6 +10877,10 @@ msgstr "תיאור משרה"
 msgid "Job discovery filters"
 msgstr ""
 
+#: src/features/homepage/footer.tsx
+msgid "Job discovery, email sync, and application tracking. Together."
+msgstr ""
+
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Job dismissed"
 msgstr ""
@@ -10863,10 +10939,6 @@ msgstr "מעקב משרות"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Jobs"
 msgstr "משרות"
-
-#: src/features/homepage/footer.tsx
-msgid "Join Discord"
-msgstr "הצטרפות ל-Discord"
 
 #: src/features/homepage/sections.tsx
 msgid "Join the Discord community"
@@ -11405,10 +11477,6 @@ msgstr "נשאר ריק. הוסף זאת מאוחר יותר רק אם תוכל 
 msgid "Legacy Word files aren't supported. Open the file in Word and save it as .docx first."
 msgstr "קבצי Word מדור קודם אינם נתמכים. פתח את הקובץ ב-Word ושמור אותו בתור .docx תחילה."
 
-#: src/features/homepage/footer.tsx
-msgid "Legal"
-msgstr "משפטי"
-
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Legal"
@@ -11434,6 +11502,10 @@ msgstr "אורך אינו פגם, ואין כלל אוניברסלי של עמו
 #: src/features/assistant/conversation.tsx
 msgid "Let the assistant search facts and stories you share with all applications, read-only"
 msgstr "אפשר לעוזר לחפש, לקריאה בלבד, בעובדות ובסיפורים שאתה משתף עם כל המועמדויות"
+
+#: src/features/homepage/page.tsx
+msgid "Let the replies update you"
+msgstr ""
 
 #: src/features/settings/ai/mcp.tsx
 msgid "Lets an AI client work with your documents and applications. Sign in from the client, or use an API key."
@@ -11546,10 +11618,6 @@ msgctxt "Application workspace tab: earlier results kept for this job"
 msgid "Library"
 msgstr "ספרייה"
 
-#: src/features/homepage/footer.tsx
-msgid "Licensed under <0>MIT</0>"
-msgstr "ברישיון <0>MIT</0>"
-
 #: src/features/ats-checker/messages.ts
 msgid "Ligatures can drop letters out of words such as \"workflow\"."
 msgstr "ליגטורות עלולות להשמיט אותיות ממילים כמו ״workflow״."
@@ -11619,12 +11687,12 @@ msgid "Link a fact to practice this story"
 msgstr "יש לקשר עובדה כדי לתרגל את הסיפור"
 
 #: src/features/applications/components/application-form-sheet.tsx
-msgid "Link a Reactive Resume (recommended)"
-msgstr "קשר Reactive Resume (מומלץ)"
+msgid "Link a Reactive Apply (recommended)"
+msgstr "קשר Reactive Apply (מומלץ)"
 
 #: src/features/applications/components/application-form-sheet.tsx
-msgid "Link a Reactive Resume to use a fit check against each requirement and tailoring."
-msgstr "קשר קורות חיים מ-Reactive Resume כדי להשתמש בבדיקת התאמה לכל דרישה ובהתאמת קורות החיים."
+msgid "Link a Reactive Apply to use a fit check against each requirement and tailoring."
+msgstr "קשר קורות חיים מ-Reactive Apply כדי להשתמש בבדיקת התאמה לכל דרישה ובהתאמת קורות החיים."
 
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
@@ -12030,12 +12098,12 @@ msgid "Made {0} of {1} public. Letters have no public link, and locked documents
 msgstr "{0} מתוך {1} הפכו לציבוריים. למכתבים אין קישור ציבורי, ומסמכים נעולים נשארים כמו שהם."
 
 #: src/features/resume/share/web-page-text.ts
-msgid "Made with Reactive Resume"
-msgstr "נוצר עם Reactive Resume"
+msgid "Made with Reactive Apply"
+msgstr "נוצר עם Reactive Apply"
 
 #: src/features/resume/share/web-page-text.ts
-msgid "Made with Reactive Resume, free and open source"
-msgstr "מיוצר עם Reactive Resume, חינם וקוד פתוח"
+msgid "Made with Reactive Apply, free and open source"
+msgstr "מיוצר עם Reactive Apply, חינם וקוד פתוח"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -12110,6 +12178,10 @@ msgstr "הפוך לפרטי"
 #: src/features/documents/documents-page.tsx
 msgid "Make public"
 msgstr "הפוך לציבורי"
+
+#: src/features/homepage/page.tsx
+msgid "Make the application yours"
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Make the opening stronger"
@@ -13530,7 +13602,7 @@ msgstr "לא נמצא מקטע ניסיון תעסוקתי."
 msgid "No. {number} · {name}"
 msgstr "מס. {number} · {name}"
 
-#. Receipt line amount for something Reactive Resume doesn't have, e.g. ads.
+#. Receipt line amount for something Reactive Apply doesn't have, e.g. ads.
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/homepage/sections.tsx
 msgid "none"
@@ -14424,9 +14496,17 @@ msgstr "פתח קורות חיים"
 msgid "Open sent version"
 msgstr "פתח את הגרסה שנשלחה"
 
+#: src/features/homepage/page.tsx
+msgid "Open Settings → Preferences → Email Sync. Connect Gmail when available, or use an IMAP mailbox with an app password."
+msgstr ""
+
 #: src/features/resume/share/web-page-text.ts
 msgid "Open Share"
 msgstr "פתח את השיתוף"
+
+#: src/features/homepage/page.tsx
+msgid "Open source. Built on Reactive Resume. You stay in control."
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Open stories"
@@ -14521,6 +14601,14 @@ msgstr "לא חובה"
 msgid "Optional · none selected"
 msgstr "אופציונלי · לא נבחר דבר"
 
+#: src/features/homepage/page.tsx
+msgid "Optional browser push alerts help you notice employer requests."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Optional. You can explore jobs and manage applications without connecting email."
+msgstr ""
+
 #: src/components/ui/combobox.tsx
 #: src/features/documents/documents-page.tsx
 msgid "Options"
@@ -14601,6 +14689,10 @@ msgstr "מודעת הדרושים המקורית (PDF)"
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Original posting PDF"
 msgstr "PDF של מודעת הדרושים המקורית"
+
+#: src/features/homepage/footer.tsx
+msgid "Original project"
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 #: src/features/resume/editor/write/rich-text-editor.tsx
@@ -14888,7 +14980,6 @@ msgstr "הסיסמה הוגדרה. עכשיו אפשר להיכנס גם אית�
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "הדבק קישור למשרה או פרסום דרושים, ולאחר מכן בדוק את התפקיד והחברה."
 
-#: src/features/career/today.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Paste a job link. The posting is kept, so Check, the assistant and your letter can use it."
 msgstr "הדביקו קישור למשרה. המודעה נשמרת, כך שהבדיקה, העוזר והמכתב שלכם יכולים להשתמש בה."
@@ -15000,8 +15091,8 @@ msgid "PDF, JSON and LinkedIn files import on this device without it."
 msgstr "קובצי PDF,‏ JSON ו־LinkedIn מיובאים במכשיר הזה בלעדיו."
 
 #: src/features/homepage/faq.tsx
-msgid "PDF, Word (DOCX), Markdown and JSON. The JSON export imports back into any Reactive Resume, including one you host yourself, so your data is never locked in."
-msgstr "PDF, Word (DOCX), Markdown ו-JSON. היצוא JSON מייבא חזרה לכל Reactive Resume, כולל כזה שאתה מארח בעצמך, כך שהנתונים שלך לעולם לא יהיו נעולים."
+msgid "PDF, Word (DOCX), Markdown and JSON. The JSON export imports back into any Reactive Apply, including one you host yourself, so your data is never locked in."
+msgstr "PDF, Word (DOCX), Markdown ו-JSON. היצוא JSON מייבא חזרה לכל Reactive Apply, כולל כזה שאתה מארח בעצמך, כך שהנתונים שלך לעולם לא יהיו נעולים."
 
 #: src/features/documents/documents-page.tsx
 #: src/features/documents/import/import-page.tsx
@@ -15190,6 +15281,10 @@ msgstr "תכנן את ההכנה שלי"
 #: src/features/career/shared.tsx
 msgid "Planning your week"
 msgstr "מתכנן את השבוע שלך"
+
+#: src/features/homepage/email-preview.tsx
+msgid "Platform Engineer"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Play the list of languages"
@@ -15440,8 +15535,6 @@ msgid "Preferences · what you are looking for"
 msgstr "העדפות · מה אתם מחפשים"
 
 #: src/features/career/today.tsx
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/prepare.tsx
 msgid "Prepare"
 msgstr "הכנה"
@@ -15629,10 +15722,6 @@ msgstr "פרטי למועמדות הזו"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Private. Only you can see it."
 msgstr "פְּרָטִי. רק אתה יכול לראות את זה."
-
-#: src/features/homepage/footer.tsx
-msgid "Product"
-msgstr "מוצר"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -15953,16 +16042,28 @@ msgstr "Re: מעצב מוצר בכיר"
 
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/route.tsx
-msgid "Reactive Resume {__APP_VERSION__} · MIT"
-msgstr "Reactive Resume {__APP_VERSION__} · MIT"
+msgid "Reactive Apply {__APP_VERSION__} · MIT"
+msgstr "Reactive Apply {__APP_VERSION__} · MIT"
+
+#: src/features/homepage/footer.tsx
+msgid "Reactive Apply is an independent fork of <0>Reactive Resume</0>, created by <1>Amruth Pillai</1> and developed with its open-source contributors."
+msgstr ""
+
+#: src/features/settings/preferences.tsx
+msgid "Reactive Apply is translated by volunteers."
+msgstr "את Reactive Apply מתרגמים מתנדבים."
+
+#: src/features/homepage/footer.tsx
+msgid "Reactive Apply source"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Reactive Resume is open source under the MIT License. Amruth Pillai and a community of contributors keep it running, and donations pay for hosting and development. There’s no paid tier."
 msgstr "Reactive Resume הוא קוד פתוח ברישיון MIT. Amruth Pillai וקהילה של תורמים מתחזקים אותו, ותרומות מממנות את האחסון והפיתוח. אין מסלול בתשלום."
 
-#: src/features/settings/preferences.tsx
-msgid "Reactive Resume is translated by volunteers."
-msgstr "את Reactive Resume מתרגמים מתנדבים."
+#: src/features/homepage/page.tsx
+msgid "Reactive Resume provides the editor, templates, and career tools. Reactive Apply connects that foundation to your inbox and job discovery."
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -16226,6 +16327,14 @@ msgstr "נמען"
 msgid "Recipient, date and greeting are filled in. The body is yours."
 msgstr "הנמען, התאריך והפנייה מולאו. הגוף שלכם."
 
+#: src/features/homepage/email-preview.tsx
+msgid "Recognized receipt matched to your draft"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Recognized receipts update matching drafts. Interview invites and assessments surface in Today. Confirm unmatched receipts before adding them."
+msgstr ""
+
 #: src/features/settings/ai/provider-model.tsx
 msgid "Recommended"
 msgstr "מומלצים"
@@ -16446,8 +16555,6 @@ msgstr "רילוקיישן"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/shared.tsx
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/remember.tsx
 msgid "Remember"
 msgstr "זכור"
@@ -16851,7 +16958,6 @@ msgstr "להשיב להצעה · {late}"
 msgid "Reply to the offer by {0} · {deadlineRelative}. You send from your own email; nothing is sent from here."
 msgstr "השיבו להצעה עד {0} · {deadlineRelative}. אתם שולחים מהדוא״ל שלכם; שום דבר לא נשלח מכאן."
 
-#: src/features/homepage/footer.tsx
 #: src/features/homepage/sections.tsx
 #: src/features/settings/project-links.ts
 msgid "Report a bug"
@@ -16909,7 +17015,7 @@ msgstr "איפוס סיסמה"
 msgid "Reset width"
 msgstr "איפוס הרוחב"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Reset your {appName} password"
 msgstr "אפס את הסיסמה שלך ב-{appName}"
@@ -16930,10 +17036,6 @@ msgstr "איפוס הסיסמה שלך…"
 #: src/features/resume/editor/chrome/shell.tsx
 msgid "Resize panel"
 msgstr "שינוי גודל הלוח"
-
-#: src/features/homepage/footer.tsx
-msgid "Resources"
-msgstr "משאבים"
 
 #: src/features/career/offer-entry.tsx
 #: src/features/career/offers.tsx
@@ -17260,6 +17362,10 @@ msgstr "לבדוק שוב"
 msgid "Review and use"
 msgstr "בדוק והשתמש"
 
+#: src/features/homepage/page.tsx
+msgid "Review before you act"
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "Review before you reuse it"
 msgstr "בדקו לפני שימוש חוזר"
@@ -17411,10 +17517,6 @@ msgstr ""
 msgid "Roles, places and companies. Starts from your preferences; this schedule keeps its own copy."
 msgstr "תפקידים, מקומות וחברות. מתחיל מההעדפות שלכם; לתזמון הזה יש עותק משלו."
 
-#: src/features/career/today.tsx
-msgid "Roles, places and what matters to you. New roles are matched against them."
-msgstr "תפקידים, מקומות ומה שחשוב לכם. תפקידים חדשים מותאמים אליהם."
-
 #: src/features/career/career-page.tsx
 msgid "Roles, places, pay and ways of working"
 msgstr "תפקידים, מקומות, שכר ודרכי עבודה"
@@ -17565,7 +17667,6 @@ msgid "Save"
 msgstr "שמור"
 
 #: src/features/applications/components/add-application-dialog.tsx
-#: src/features/career/today.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
@@ -17765,6 +17866,14 @@ msgstr "שמור ניסוח"
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Save your backup codes"
 msgstr "שמור את קודי הגיבוי שלך"
+
+#: src/features/homepage/page.tsx
+msgid "Save your target roles, locations, and preferences. Matched jobs arrive in Today, ready for you to review."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Save your target roles, locations, and preferences. Review matched jobs below and choose Tailor & draft to start an application."
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "saved"
@@ -18363,10 +18472,6 @@ msgstr "קורות החיים שנבחרו:"
 msgid "Selected template"
 msgstr "התבנית שנבחרה"
 
-#: src/features/homepage/footer.tsx
-msgid "Self-hosting"
-msgstr "אירוח עצמי"
-
 #: src/features/resume/stylesheet/editor.tsx
 msgid "Semantic CSS stylesheet"
 msgstr "גיליון סגנונות CSS סמנטי"
@@ -18570,6 +18675,10 @@ msgstr "יש להגדיר סיסמה כדי להפעיל אימות דו־שלב
 msgid "Set by you"
 msgstr "נקבע על ידיכם"
 
+#: src/features/career/today.tsx
+msgid "Set job preferences"
+msgstr ""
+
 #. Primary action button to add a password to an account without one
 #: src/dialogs/auth/set-password.tsx
 #: src/features/resume/builder/password-dialog.tsx
@@ -18592,6 +18701,10 @@ msgstr "להגדיר"
 msgid "Set up AI"
 msgstr "הגדרת בינה מלאכותית"
 
+#: src/features/career/today.tsx
+msgid "Set up email sync"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 msgid "Set up two-step verification"
 msgstr "להגדיר אימות דו־שלבי"
@@ -18609,7 +18722,6 @@ msgid "Set up your authenticator app"
 msgstr "הגדר את אפליקציית המאמת שלך"
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
 msgid "Set your preferences"
 msgstr "הגדר את ההעדפות שלך"
 
@@ -18660,8 +18772,6 @@ msgid "Shadow width"
 msgstr "רוחב צל"
 
 #: src/features/documents/document-actions.tsx
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/share.tsx
 #: src/features/resume/share/share-panel.tsx
 #: src/features/resume/share/web-page-text.ts
@@ -18781,8 +18891,8 @@ msgid "Show"
 msgstr "הצג"
 
 #: src/features/resume/share/share-panel.tsx
-msgid "Show “Made with Reactive Resume”"
-msgstr "הצגת “נוצר באמצעות Reactive Resume”"
+msgid "Show “Made with Reactive Apply”"
+msgstr "הצגת “נוצר באמצעות Reactive Apply”"
 
 #. placeholder {0}: i18n.number(Math.min(remaining, COLUMN_PAGE_SIZE))
 #: src/features/applications/components/board.tsx
@@ -18860,6 +18970,10 @@ msgstr "הצג פחות"
 #: src/features/resume/editor/write/fields.tsx
 msgid "Show link in title"
 msgstr "הצג קישור בכותרת"
+
+#: src/features/homepage/page.tsx
+msgid "Show me how"
+msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 #: src/features/resume/editor/check/writing-tab.tsx
@@ -18960,7 +19074,6 @@ msgstr "סרגלי צד נקראים לרוב אחרונים, או מעורבב�
 #: src/features/auth/components/guest-banner.tsx
 #: src/features/auth/pages/consent.tsx
 #: src/features/auth/pages/login.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/homepage/marketing-layout.tsx
 #: src/features/homepage/ui.tsx
 #: src/routes/auth/login.tsx
@@ -19119,6 +19232,7 @@ msgstr "עמודה אחת; מלוטש ורציני לתפקידים בכירים
 msgid "Single-key shortcuts"
 msgstr "קיצורי מקש יחיד"
 
+#: src/features/homepage/header.tsx
 #: src/features/homepage/marketing-layout.tsx
 msgid "Site"
 msgstr "אתר"
@@ -19272,7 +19386,7 @@ msgstr "חלק מהטקסט מסובב."
 msgid "Some uploaded files were skipped. Check upload-manifest.json in the archive."
 msgstr "דולגו כמה קבצים שהועלו. יש לבדוק את upload-manifest.json בארכיון."
 
-#. Email change approval. appName: Reactive Resume; previousEmail and newEmail are email addresses
+#. Email change approval. appName: Reactive Apply; previousEmail and newEmail are email addresses
 #: src/features/auth/email-text.ts
 msgid "Someone asked to change your {appName} email from {previousEmail} to {newEmail}."
 msgstr "מישהו ביקש לשנות את כתובת הדוא״ל שלך ב-{appName} מ-{previousEmail} ל-{newEmail}."
@@ -19301,10 +19415,6 @@ msgstr "מיון: {0}"
 #: src/features/settings/project-links.ts
 msgid "Source"
 msgstr "מקור"
-
-#: src/features/homepage/footer.tsx
-msgid "Source code"
-msgstr "קוד מקור"
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "Source employer"
@@ -19351,6 +19461,10 @@ msgstr "כתוב את החודש במילים, כמו ב־״Mar 2022״."
 #: src/features/assistant/assistant-panel.tsx
 msgid "Spelling, length and what's missing"
 msgstr "איות, אורך ומה חסר"
+
+#: src/features/homepage/page.tsx
+msgid "Spend less time updating.<0/>More time moving forward."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 #: src/features/career/workspace/saved.tsx
@@ -19470,10 +19584,6 @@ msgstr "תשובות קבועות"
 msgid "Standard section headings"
 msgstr "כותרות סעיפים סטנדרטיים"
 
-#: src/features/homepage/header.tsx
-msgid "Star Reactive Resume on GitHub"
-msgstr "סמן את Reactive Resume ב-GitHub"
-
 #: src/features/homepage/sections.tsx
 msgid "Stars on GitHub"
 msgstr "כוכבים ב-GitHub"
@@ -19494,7 +19604,6 @@ msgstr "התחל תחקיר"
 msgid "Start a resume or a cover letter: blank, from a copy, or from a file."
 msgstr "התחילו קורות חיים או מכתב מקדים: ריק, מעותק או מקובץ."
 
-#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/documents/import/import-page.tsx
 msgid "Start blank"
@@ -19566,9 +19675,13 @@ msgstr "התחל להקליד. כדי לנסח אחד, קשר קודם כל קו
 msgid "Start with the sections most resumes have."
 msgstr "התחל עם הסעיפים שיש לרוב קורות החיים."
 
-#: src/features/career/today.tsx
-msgid "Start with your resume"
-msgstr "להתחיל עם קורות החיים שלכם"
+#: src/features/homepage/page.tsx
+msgid "Start with your mailbox. Reactive Apply connects the jobs you find, the applications you prepare, and the replies that come back."
+msgstr ""
+
+#: src/features/homepage/ui.tsx
+msgid "Start your job search"
+msgstr ""
 
 #. Title on the registration page
 #: src/features/auth/pages/register.tsx
@@ -19710,10 +19823,6 @@ msgstr "סיפורים · לכתוב אחד חלק אחר חלק"
 msgid "Stories to bring"
 msgstr "סיפורים להביא"
 
-#: src/features/homepage/header.tsx
-msgid "Story"
-msgstr "כַּתָבָה"
-
 #: src/features/homepage/remember.tsx
 msgid "Story · 5 of 5 parts"
 msgstr "סיפור · 5 מתוך 5 חלקים"
@@ -19782,10 +19891,6 @@ msgstr "הוגש מכתב נלווה מצורף: {0}"
 msgid "Submitted attached resume: {0}"
 msgstr "הוגשה קורות חיים מצורפים: {0}"
 
-#: src/features/homepage/footer.tsx
-msgid "Subreddit"
-msgstr "סברדיט"
-
 #: src/features/career/workspace/prepare.tsx
 msgid "Success at 90 days · next step"
 msgstr "הצלחה ב-90 יום · הצעד הבא"
@@ -19845,6 +19950,11 @@ msgstr "תקציר"
 msgid "Support"
 msgstr "תְמִיכָה"
 
+#: src/features/homepage/footer.tsx
+#: src/features/settings/project-links.ts
+msgid "Support Reactive Resume"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 #: src/features/career/workspace/fit.tsx
 #: src/features/homepage/prepare.tsx
@@ -19881,16 +19991,6 @@ msgstr "כבה את זה"
 msgid "Switch model"
 msgstr "החלף דגם"
 
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
-msgid "Switch to dark mode"
-msgstr "עבור למצב כהה"
-
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
-msgid "Switch to light mode"
-msgstr "עבור למצב אור"
-
 #: src/features/resume/editor/check/issues.ts
 msgid "Switch to one column"
 msgstr "עבור לעמודה אחת"
@@ -19899,8 +19999,16 @@ msgstr "עבור לעמודה אחת"
 msgid "Switched to one column"
 msgstr "עבר לעמודה אחת"
 
+#: src/features/career/today.tsx
+msgid "Sync is periodic. Check your mailbox for urgent requests and review detected updates."
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Sync needs attention. Check mailbox credentials or reconnect."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Sync runs periodically while the background service is available. Classification can miss a message or need correction. Check your mailbox for urgent requests."
 msgstr ""
 
 #: src/features/resume/builder/draft.ts
@@ -19965,7 +20073,6 @@ msgstr "התגיות היו: {0}"
 msgid "Tags…"
 msgstr "תגים…"
 
-#: src/features/homepage/header.tsx
 #: src/features/homepage/tailor.tsx
 msgid "Tailor"
 msgstr "התאימו לתיאור התפקיד"
@@ -20083,6 +20190,10 @@ msgstr "ספר לי על שיפור מוצר שהובלת. מה הייתה הת�
 msgid "Tell me about a time you disagreed with a colleague. How did you resolve it?"
 msgstr "ספר לי על פעם שלא הסכמת עם עמית. איך פתרתם את זה?"
 
+#: src/features/career/today.tsx
+msgid "Tell us what you're looking for"
+msgstr ""
+
 #: src/libs/locale.ts
 msgid "Telugu"
 msgstr "טלוגו"
@@ -20125,6 +20236,10 @@ msgstr "תבניות × {templates}"
 #: src/features/career/offers.tsx
 msgid "Terms"
 msgstr "תנאים"
+
+#: src/features/homepage/footer.tsx
+msgid "Terms of Service"
+msgstr ""
 
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Terms the pasted posting stresses, looked for in your file's text."
@@ -20239,6 +20354,10 @@ msgstr "תאית"
 #: src/features/homepage/sections.tsx
 msgid "Thank you for keeping it free."
 msgstr "תודה ששמרת את זה בחינם."
+
+#: src/features/homepage/email-preview.tsx
+msgid "Thanks for applying, Alex."
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sam. Here’s one: at Northwind Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
@@ -20778,6 +20897,10 @@ msgstr "הסיבה נשמרת לתובנות. לא נוגעים במסמכים �
 msgid "The records aren't visible yet. Check again later."
 msgstr "הרשומות עדיין לא גלויות. כדאי לבדוק שוב מאוחר יותר."
 
+#: src/features/homepage/page.tsx
+msgid "The reply arrives.<0/>Your tracker catches up."
+msgstr ""
+
 #: src/routes/builder/letter/-components/design-panel.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "the resume"
@@ -20791,6 +20914,10 @@ msgstr "קורות החיים “{0}”"
 #: src/features/resume/share/history-tab.tsx
 msgid "The resume as it is"
 msgstr "קורות החיים כפי שהם"
+
+#: src/features/homepage/footer.tsx
+msgid "The resume editor, templates, exports, and career workspace come from their work. This fork adds email-driven tracking and integrated job discovery. Thank you to everyone who built the foundation."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 msgid "The resume editor."
@@ -21141,8 +21268,8 @@ msgid "This file isn't a readable image. Choose a PNG, JPEG, WebP or GIF photo."
 msgstr "הקובץ הזה אינו תמונה קריאה. בחר תמונת PNG,‏ JPEG,‏ WebP או GIF."
 
 #: src/features/documents/import/use-resume-import.ts
-msgid "This file type can't be imported. Use a PDF, Word, Reactive Resume or JSON Resume file, or a LinkedIn export (.zip)."
-msgstr "לא ניתן לייבא סוג קובץ זה. השתמש בקובץ PDF, Word, Reactive Resume או JSON Resume, או יצוא LinkedIn (.zip)."
+msgid "This file type can't be imported. Use a PDF, Word, Reactive Apply or JSON Resume file, or a LinkedIn export (.zip)."
+msgstr "לא ניתן לייבא סוג קובץ זה. השתמש בקובץ PDF, Word, Reactive Apply או JSON Resume, או יצוא LinkedIn (.zip)."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file uses a lot of different fonts."
@@ -21173,8 +21300,8 @@ msgid "This is not a common resume page size."
 msgstr "זהו לא גודל עמוד נפוץ לקורות חיים."
 
 #: src/features/documents/import/use-resume-import.ts
-msgid "This JSON isn't a Reactive Resume or JSON Resume file."
-msgstr "קובץ ה-JSON הזה אינו קובץ Reactive Resume או JSON Resume."
+msgid "This JSON isn't a Reactive Apply or JSON Resume file."
+msgstr "קובץ ה-JSON הזה אינו קובץ Reactive Apply או JSON Resume."
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "This letter and “{resumeName}” as two PDFs, named to match."
@@ -21671,17 +21798,13 @@ msgstr "לעקוב אחרי {0}"
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "עקוב אחר משרה שאליה אתה מגיש מועמדות וקשר את קורות החיים ששלחת."
 
-#: src/features/career/today.tsx
-msgid "Track application updates and requests from employers in one place."
-msgstr ""
-
 #: src/features/settings/applicant-integrations.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
-msgid "Tracked using Reactive Resume"
-msgstr "נוהל באמצעות Reactive Resume"
+msgid "Tracked using Reactive Apply"
+msgstr "נוהל באמצעות Reactive Apply"
 
 #: src/features/homepage/sections.tsx
 msgid "Tracking"
@@ -21733,10 +21856,6 @@ msgstr "תרגם את קורות החיים האלה ל{language}. השאר שמ
 msgid "Translated into {languageCount} languages."
 msgstr "תורגמה ל־{languageCount} שפות."
 
-#: src/features/homepage/footer.tsx
-msgid "Translations"
-msgstr "תרגומים"
-
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/settings/root.tsx
@@ -21767,7 +21886,6 @@ msgstr "לסמוך על מכשיר זה למשך 30 יום"
 msgid "Try {0}"
 msgstr "נסה את {0}"
 
-#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 msgid "Try a sample"
 msgstr "נסה דוגמה"
@@ -21946,10 +22064,6 @@ msgstr "נמצאו שני פורמטים של תאריכים"
 #: src/features/career/offers.tsx
 msgid "Two offers, each in its own currency and pay period."
 msgstr "שתי הצעות, כל אחת במטבע ובתקופת תשלום משלה."
-
-#: src/features/auth/layout.tsx
-msgid "Two resumes made with Reactive Resume"
-msgstr "שני קורות חיים שנוצרו עם Reactive Resume"
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Two rows: company, then position"
@@ -22158,6 +22272,10 @@ msgstr "ביטול נעילה"
 msgid "Unlock editing"
 msgstr "בטל נעילת עריכה"
 
+#: src/features/homepage/page.tsx
+msgid "Unmatched application receipts wait for your confirmation."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "unnamed key"
 msgstr "מפתח ללא שם"
@@ -22263,6 +22381,10 @@ msgstr "מעלה תמונה…"
 msgctxt "Template style tag"
 msgid "Uppercase headings"
 msgstr "כותרות באותיות גדולות"
+
+#: src/features/settings/project-links.ts
+msgid "Upstream docs"
+msgstr ""
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "US Letter"
@@ -22665,7 +22787,7 @@ msgstr "אמתו שם, ואז נסו שוב."
 msgid "Verify your email"
 msgstr "אמת את הדוא״ל שלך"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Verify your email for {appName}"
 msgstr "אמת את הדוא״ל שלך ב-{appName}"
@@ -22850,10 +22972,14 @@ msgstr "דרכים לייבא ללא AI"
 msgid "WCAG 2.1 AA"
 msgstr "WCAG 2.1 AA"
 
-#. Password reset email. appName: Reactive Resume
+#. Password reset email. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "We received a request to reset your {appName} password."
 msgstr "קיבלנו בקשה לאפס את הסיסמה שלך ב-{appName}."
+
+#: src/features/homepage/email-preview.tsx
+msgid "We received your application for Platform Engineer."
+msgstr ""
 
 #: src/features/settings/account/profile.tsx
 msgid "We sent a confirmation link to {email}. Open it to finish the change."
@@ -22956,6 +23082,10 @@ msgstr "משקלים"
 #: src/features/auth/pages/login.tsx
 msgid "Welcome back"
 msgstr "ברוכים השבים"
+
+#: src/features/career/today.tsx
+msgid "Welcome to Reactive Apply"
+msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
 #: src/features/homepage/prepare.tsx
@@ -23245,10 +23375,6 @@ msgstr "מה אתה מחפש"
 msgid "What you've done, in your words"
 msgstr "מה שעשיתם, במילים שלכם"
 
-#: src/features/career/today.tsx
-msgid "What you've done, with numbers when you have them. The coach draws on them."
-msgstr "מה שעשיתם, עם מספרים כשיש לכם. המאמן נשען עליהם."
-
 #: src/features/settings/ai/api-keys.tsx
 msgid "What's it for?"
 msgstr "בשביל מה זה?"
@@ -23284,10 +23410,6 @@ msgstr "מתי תוכלו להתחיל, ומתי אתם צריכים את התש
 #: src/features/career/offers.tsx
 msgid "When would you start?"
 msgstr "מתי תתחיל?"
-
-#: src/features/career/today.tsx
-msgid "When you're ready"
-msgstr "כשתהיו מוכנים"
 
 #: src/features/career/knowledge/preferences.tsx
 msgid "Where these are used"
@@ -23523,8 +23645,6 @@ msgid "Worth asking"
 msgstr "שווה לשאול"
 
 #. Homepage scene title, one word followed by a full stop
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/write.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
 #: src/routes/builder/$resumeId/-components/editor-shell.tsx
@@ -23710,12 +23830,12 @@ msgid "Yes. Every job you track gets its own workspace: check your fit against t
 msgstr "כן. כל משרה שאתה עוקב אחריה מקבלת סביבת עבודה משלה: בדוק את ההתאמה שלך מול המודעה, נסח תשובות מסיפורים שכתבת פעם אחת, קבל תוכנית קצרה לפני הראיון, תרגל בקול עם משוב וערוך תחקיר אחר כך. כשמגיעות הצעות, השווה ביניהן זו לצד זו. האימון משתמש במפתח ה-AI שלך; ההשוואה לא צריכה מפתח."
 
 #: src/features/homepage/faq.tsx
-msgid "Yes. Import a PDF, a LinkedIn data export, a JSON Resume file or a Reactive Resume export, then pick up where it left off. With an AI provider set up, Word documents work too."
-msgstr "כֵּן. ייבא PDF, ייצוא נתונים LinkedIn, קובץ JSON Resume או ייצוא Reactive Resume, ואז המשיכו מהנקודה שבה הפסיקה. עם הגדרת ספק AI, גם מסמכי Word עובדים."
+msgid "Yes. Import a PDF, a LinkedIn data export, a JSON Resume file or a Reactive Apply export, then pick up where it left off. With an AI provider set up, Word documents work too."
+msgstr "כֵּן. ייבא PDF, ייצוא נתונים LinkedIn, קובץ JSON Resume או ייצוא Reactive Apply, ואז המשיכו מהנקודה שבה הפסיקה. עם הגדרת ספק AI, גם מסמכי Word עובדים."
 
 #: src/features/homepage/faq.tsx
-msgid "Yes. Reactive Resume is open source under the MIT License and ships as a Docker image, so it runs on your own server with your own database and storage."
-msgstr "כֵּן. Reactive Resume הוא קוד פתוח תחת MIT License ונשלח כתמונת Docker, כך שהוא פועל בשרת משלך עם מסד נתונים ואחסון משלך."
+msgid "Yes. Reactive Apply is open source under the MIT License and ships as a Docker image, so it runs on your own server with your own database and storage."
+msgstr "כֵּן. Reactive Apply הוא קוד פתוח תחת MIT License ונשלח כתמונת Docker, כך שהוא פועל בשרת משלך עם מסד נתונים ואחסון משלך."
 
 #: src/features/career/coach-thread.tsx
 msgid "Yesterday"
@@ -23892,6 +24012,14 @@ msgstr "התשובות שלכם"
 msgid "Your application profile and the checklist work without it."
 msgstr "פרופיל המועמדות שלכם ורשימת המשימות עובדים גם בלעדיו."
 
+#: src/features/homepage/email-preview.tsx
+msgid "Your application tracker"
+msgstr ""
+
+#: src/features/auth/layout.tsx
+msgid "Your applications, connected to your inbox."
+msgstr ""
+
 #: src/features/assistant/chat.ts
 msgid "Your assistant files can total up to 1 GB. Delete conversations you no longer need."
 msgstr "הקבצים של העוזר שלך יכולים להגיע עד 1 GB בסך הכול. מחק שיחות שאינך צריך עוד."
@@ -24020,6 +24148,10 @@ msgstr "הניסיון שלכם, פרוש על עמוד."
 msgid "Your file"
 msgstr "הקובץ שלך"
 
+#: src/features/career/today.tsx
+msgid "Your first three steps"
+msgstr ""
+
 #: src/features/career/workspace/prepare.tsx
 msgid "Your focus"
 msgstr "המיקוד שלך"
@@ -24043,6 +24175,18 @@ msgstr "הכותרות שלך נראות כמו טקסט הגוף שלך."
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Your headline changed on the resume. The letter updated too."
 msgstr "הכותרת שלך השתנתה בקורות החיים. גם המכתב עודכן."
+
+#: src/features/career/today.tsx
+msgid "Your inbox is part of your job search now."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Your inbox.<0/><1>Your next opportunity.</1>"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Your job search, connected"
+msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
 msgid "your Knowledge"
@@ -24159,10 +24303,6 @@ msgstr "קורות החיים שלך"
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "your resume and this letter"
 msgstr "קורות החיים שלכם והמכתב הזה"
-
-#: src/features/auth/layout.tsx
-msgid "Your resume and your job search, in one place."
-msgstr "קורות החיים וחיפוש העבודה שלכם, במקום אחד."
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Your resume as a web page"

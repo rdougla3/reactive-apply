@@ -1,20 +1,27 @@
 ---
 title: "Introduction"
-description: "Reactive Resume is a free, open-source resume builder. Write resumes and cover letters, track job applications, and share or download your work."
+description: "Connect your inbox, discover roles, and automate application tracking with Reactive Apply."
 ---
 
-Reactive Resume is a free and open-source resume builder. You write your resume on one side of the screen and see the finished page on the other, then download it as a PDF or share it with a link. There are no ads, no tracking and no paid tier.
+Reactive Apply connects your email, job discovery, and application materials. It is an independent fork of [Reactive Resume](https://github.com/reactive-resume/reactive-resume), created by **Amruth Pillai** and developed with its open-source contributors. The original editor, templates, exports, and career workspace are credited to their work. The original MIT license is preserved.
 
-[Create your free account](https://rxresu.me/auth/register) to build a resume and download it as PDF or Word.
-Want to look around first? [Browse all 18 resume templates](https://rxresu.me/resume-templates), including sample
-PDF downloads, or [check a resume PDF without signing in](https://rxresu.me/ats-checker).
-
-<Frame caption="Write your details beside the rendered resume">
+<Frame caption="Reactive Apply connects your inbox to job discovery and application tracking.">
   <img
-    src="/images/getting-started/editor-overview.webp"
-    alt="Resume editor with David Kowalski's fictional sample, editable Basics and a rendered page, plus Write, Design, Check and Share modes"
+    src="/images/guides/reactive-apply-home.png"
+    alt="Reactive Apply homepage explaining the email-first application workflow"
   />
 </Frame>
+
+## Start with your inbox
+
+1. Create an account and choose **Connect your email** in the Today tutorial.
+2. Connect Gmail when available, or use an IMAP mailbox with an app password, in **Settings → Preferences → Mail sync and push alerts**.
+3. Save your target roles and locations. Review **Matched jobs**, then choose **Tailor & draft**.
+4. Prepare your resume and letter, and apply with the employer. Recognized receipts can update matching drafts to Applied; interview and assessment requests surface in Today. Unmatched receipts wait for confirmation.
+
+Sync is periodic and can need correction. Check your mailbox for urgent requests. Email connection is optional, and Reactive Apply does not submit applications or send employer replies automatically.
+
+The resume and career tools below build on the original Reactive Resume project.
 
 ## What you can do with it
 
@@ -23,7 +30,7 @@ PDF downloads, or [check a resume PDF without signing in](https://rxresu.me/ats-
     Keep every resume and letter in **Documents**. Start blank, from a sample, or by importing a PDF, Word file, JSON or
     LinkedIn export.
   </Card>
-  <Card title="Design the page" icon="palette" href="https://rxresu.me/resume-templates">
+  <Card title="Design the page" icon="palette" href="https://applicant.observalabs.link/resume-templates">
     Pick from 18 templates, then adjust fonts, colors, page size and layout. The page updates as you type.
   </Card>
   <Card title="Check before you send" icon="list-check">
@@ -46,21 +53,18 @@ PDF downloads, or [check a resume PDF without signing in](https://rxresu.me/ats-
 
 ## Who it's for
 
-Reactive Resume is for anyone applying for jobs. You don't need design skills or an account with any other service.
-The app is available in 55 languages, works on phones, tablets and computers, and has light and dark themes.
+Reactive Apply is for people who want their job search and employer replies in one place. You do not need design skills. Email sync is optional; manual application tracking remains available.
 
-You can use it in two ways:
+The shared editor has translations in more than 50 languages, plus light and dark themes. New Reactive Apply tutorial copy falls back to English where translations are not yet available.
 
-- **The hosted version at [rxresu.me](https://rxresu.me/auth/register).** Create a free account and start writing. This is the
-  right choice for most people.
-- **Your own copy.** Reactive Resume is open source under the MIT license, so you or your organization can run it on
-  your own server with Docker. Self-hosted copies have the same features as the hosted version.
+- **[Use Reactive Apply](https://applicant.observalabs.link/auth/register).** Create an account, open Today, and connect your mailbox when you are ready.
+- **[Run your own copy](https://github.com/rdougla3/reactive-apply#development).** The fork is open source under the MIT license. Email sync and job discovery require the background services and connections described in the fork's README.
 
 ## Your data
 
 Your resumes belong to you. You can download any document as JSON and import it back later, export everything in your
 account from **Settings**, and delete your account at any time. The source code is public on
-[GitHub](https://github.com/reactive-resume/reactive-resume), so anyone can check what the app does with your data.
+[GitHub](https://github.com/rdougla3/reactive-apply), so anyone can check what the app does with your data.
 
 ## Get started
 
@@ -76,7 +80,7 @@ account from **Settings**, and delete your account at any time. The source code 
     applications.
   </Card>
   <Card title="Self-host with Docker" icon="docker" href="/self-hosting/docker">
-    Run Reactive Resume on your own server.
+    Start with the upstream Docker guide for the shared editor, then use the fork README for email sync and discovery.
   </Card>
   <Card title="Contribute" icon="code" href="/contributing/development">
     Set up a development environment to fix bugs or add features.
@@ -93,7 +97,7 @@ account from **Settings**, and delete your account at any time. The source code 
   >
     Ask questions about using or hosting Reactive Resume.
   </Card>
-  <Card title="GitHub Issues" icon="github" href="https://github.com/reactive-resume/reactive-resume/issues">
+  <Card title="GitHub Issues" icon="github" href="https://github.com/rdougla3/reactive-apply/issues">
     Report a bug you can reproduce, or propose a feature.
   </Card>
   <Card title="Discord" icon="discord" href="https://discord.gg/aSyA5ZSxpb">

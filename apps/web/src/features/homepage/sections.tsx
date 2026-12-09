@@ -296,7 +296,7 @@ export function Support() {
 	const templates = i18n.number(templateSchema.options.length);
 	const none = t({
 		message: "none",
-		comment: "Receipt line amount for something Reactive Resume doesn't have, e.g. ads.",
+		comment: "Receipt line amount for something Reactive Apply doesn't have, e.g. ads.",
 	});
 	const lineItems = [
 		[t`Resume builder`, nothing],
@@ -355,7 +355,7 @@ export function Support() {
 				<div className="grid max-w-[28em] gap-3 border-t border-line pt-5">
 					<h3 className="font-display text-2xl text-ink">{t`A second pair of eyes.`}</h3>
 					<p className="font-ui text-sm leading-normal text-ink-2">
-						{t`Exchange resume feedback, ask questions, and help shape Reactive Resume with the community.`}
+						{t`Exchange resume feedback, ask questions, and help shape Reactive Apply with the community.`}
 					</p>
 					<a href="https://discord.gg/jSVSJyWd2k" className={cn(doorwayLinkClass, "w-fit")}>
 						{t`Join the Discord community`} <span aria-hidden="true">↗</span>

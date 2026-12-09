@@ -109,9 +109,9 @@ export async function handleResumesSitemap(page: number) {
 export function handleLlms() {
 	const baseUrl = appUrl();
 	const body = [
-		"# Reactive Resume",
+		"# Reactive Apply",
 		"",
-		`> Reactive Resume is a free and open-source resume builder. Write a resume in an editor beside a live page, pick one of ${templateSchema.options.length} templates, check that applicant tracking systems can read it, tailor it to a job posting, and share it at a public link or download it. No ads, no tracking, no paid tier; it is funded by donations and released under the MIT License.`,
+		`> Reactive Apply is an independent, MIT-licensed fork of Reactive Resume by Amruth Pillai and its contributors. It adds Gmail/IMAP integration, automated application tracking, and built-in job discovery to the upstream resume editor and career workspace.`,
 		"",
 		"## Search",
 		"",
@@ -119,7 +119,7 @@ export function handleLlms() {
 		"",
 		"## Product",
 		"",
-		`- [Homepage](${baseUrl}/): what Reactive Resume does, with answers to common questions.`,
+		`- [Homepage](${baseUrl}/): an email-first tutorial for job discovery and automatic tracking.`,
 		`- [Resume templates](${baseUrl}/resume-templates): browse all ${templateSchema.options.length} free templates, compare layouts and download sample PDFs.`,
 		`- [ATS checker](${baseUrl}/ats-checker): a free tool that shows the text applicant tracking systems extract from a resume PDF and what to fix. It runs in the browser; the file is never uploaded.`,
 		`- [Get started](${baseUrl}/dashboard): create an account and a first resume.`,
@@ -137,7 +137,7 @@ export function handleLlms() {
 		"",
 		"## Documentation",
 		"",
-		`- [Documentation](${DOCS_URL}): guides for using and self-hosting Reactive Resume.`,
+		`- [Upstream Reactive Resume documentation](${DOCS_URL}): guides for the shared editor and self-hosting foundation. Fork-specific setup is in the Reactive Apply source repository.`,
 		`- [Documentation llms.txt](${DOCS_URL}/llms.txt)`,
 		`- [Self-hosting with Docker](${DOCS_URL}/self-hosting/docker)`,
 		`- [API reference](${DOCS_URL}/api-reference)`,
@@ -149,10 +149,10 @@ export function handleLlms() {
 		"",
 		"## Community",
 		"",
-		"- [Source code on GitHub](https://github.com/reactive-resume/reactive-resume)",
-		"- [Discord](https://discord.gg/aSyA5ZSxpb)",
-		"- [Subreddit](https://www.reddit.com/r/reactiveresume)",
-		"- [Translations on Crowdin](https://crowdin.com/project/reactive-resume)",
+		"- [Source code on GitHub](https://github.com/rdougla3/reactive-apply)",
+		"- [Upstream Discord](https://discord.gg/aSyA5ZSxpb)",
+		"- [Upstream subreddit](https://www.reddit.com/r/reactiveresume)",
+		"- [Upstream translations on Crowdin](https://crowdin.com/project/reactive-resume)",
 		"",
 	].join("\n");
 

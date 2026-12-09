@@ -29,7 +29,7 @@ export function CtaLink({ size, className }: CtaLinkProps) {
 				className,
 			)}
 		>
-			{signedIn ? <Trans>Go to dashboard</Trans> : <Trans>Build your resume</Trans>}
+			{signedIn ? <Trans>Go to dashboard</Trans> : <Trans>Start your job search</Trans>}
 			{size !== "header" && <Icon name="arrow-right" size={20} />}
 		</Link>
 	);

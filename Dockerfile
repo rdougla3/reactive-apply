@@ -38,14 +38,14 @@ FROM node:${NODE_VERSION}-slim AS runtime
 ARG APP_REVISION
 ENV APP_REVISION=${APP_REVISION}
 
-LABEL maintainer="amruthpillai"
+LABEL org.opencontainers.image.authors="Reactive Apply contributors; based on Reactive Resume by Amruth Pillai and contributors"
 LABEL org.opencontainers.image.licenses="MIT"
-LABEL org.opencontainers.image.title="Reactive Resume"
-LABEL org.opencontainers.image.description="A free and open-source resume builder."
-LABEL org.opencontainers.image.vendor="Amruth Pillai"
-LABEL org.opencontainers.image.url="https://rxresu.me"
-LABEL org.opencontainers.image.documentation="https://docs.rxresu.me"
-LABEL org.opencontainers.image.source="https://github.com/reactive-resume/reactive-resume"
+LABEL org.opencontainers.image.title="Reactive Apply"
+LABEL org.opencontainers.image.description="Email sync, job discovery, and automated application tracking, built on Reactive Resume."
+LABEL org.opencontainers.image.vendor="Reactive Apply"
+LABEL org.opencontainers.image.url="https://github.com/rdougla3/reactive-apply"
+LABEL org.opencontainers.image.documentation="https://github.com/rdougla3/reactive-apply#readme"
+LABEL org.opencontainers.image.source="https://github.com/rdougla3/reactive-apply"
 
 ENV NODE_ENV="production" \
     PORT=3000 \

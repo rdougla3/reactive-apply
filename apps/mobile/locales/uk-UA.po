@@ -1043,8 +1043,8 @@ msgstr "Дозволити"
 
 #. placeholder {0}: request.clientName
 #: src/features/auth/ConsentScreen.tsx
-msgid "Allow {0} to use your Reactive Resume?"
-msgstr "Дозволити {0} використовувати ваш Reactive Resume?"
+msgid "Allow {0} to use your Reactive Apply?"
+msgstr "Дозволити {0} використовувати ваш Reactive Apply?"
 
 #: src/features/builder/share/activity-screen.tsx
 msgid "Allow comments"
@@ -1488,15 +1488,19 @@ msgid "Briefing ready"
 msgstr "Брифінг готовий"
 
 #: src/features/today/screen.tsx
-msgid "Bring in your resume"
-msgstr "Імпортувати резюме"
-
-#: src/features/today/screen.tsx
-msgid "Bring your resume"
-msgstr "Додайте своє резюме"
+msgid "Bring your experience"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Browser push alerts"
+msgstr ""
+
+#: src/features/settings/SettingsScreen.tsx
+msgid "Built on Reactive Resume"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Built on Reactive Resume by Amruth Pillai and its contributors. Reactive Apply adds email sync and job discovery."
 msgstr ""
 
 #: src/api/ai-consent.ts
@@ -1982,6 +1986,10 @@ msgstr "Підключіться для пошуку всюди."
 
 #: src/features/today/screen.tsx
 msgid "Connect your email"
+msgstr ""
+
+#: src/features/auth/WelcomeScreen.tsx
+msgid "Connect your email, discover roles, and track employer responses. Built on Reactive Resume by Amruth Pillai and its contributors."
 msgstr ""
 
 #: src/features/settings/AIScreen.tsx
@@ -2575,6 +2583,10 @@ msgstr "Створити резюме"
 msgid "Created"
 msgstr "Створено"
 
+#: src/features/settings/SettingsScreen.tsx
+msgid "Created by Amruth Pillai and its contributors. MIT licensed."
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "Створення резюме"
@@ -2821,6 +2833,10 @@ msgstr "Від’єднати «{name}»?"
 #: src/features/settings/AccessScreens.tsx
 msgid "Disconnected “{0}”."
 msgstr "«{0}» відключено."
+
+#: src/features/today/screen.tsx
+msgid "Discover opportunities, prepare your applications, and let recognized employer emails help keep your tracker up to date. Start by connecting your mailbox."
+msgstr ""
 
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
@@ -3171,8 +3187,8 @@ msgid "Enter one of your saved backup codes."
 msgstr "Введіть один зі збережених резервних кодів."
 
 #: src/features/auth/ServerSheet.tsx
-msgid "Enter the address you open Reactive Resume at in a browser. The app checks it's a Reactive Resume server that allows app sign-in before you continue."
-msgstr "Введіть адресу, за якою ви відкриваєте Reactive Resume у браузері. Програма перевіряє, що це сервер Reactive Resume, який дозволяє ввійти в програму, перш ніж продовжити."
+msgid "Enter the address you open Reactive Apply at in a browser. The app checks it's a Reactive Apply server that allows app sign-in before you continue."
+msgstr "Введіть адресу, за якою ви відкриваєте Reactive Apply у браузері. Програма перевіряє, що це сервер Reactive Apply, який дозволяє ввійти в програму, перш ніж продовжити."
 
 #: src/features/settings/providers.ts
 msgid "Enter the API base URL of your service and test again."
@@ -3505,12 +3521,12 @@ msgid "Found {0} sections"
 msgstr "Знайдено розділів: {0}"
 
 #: src/api/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and the sites being read."
-msgstr "Знайдені посилання на оголошення читають Reactive Resume і сайти, які читаються."
+msgid "Found posting links are read by Reactive Apply and the sites being read."
+msgstr "Знайдені посилання на оголошення читають Reactive Apply і сайти, які читаються."
 
 #: src/api/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and, when needed, {reader} and the sites being read. The reader may charge."
-msgstr "Знайдені посилання на оголошення читають Reactive Resume, за потреби {reader}, а також сайти, які читаються. Засіб читання може стягувати плату."
+msgid "Found posting links are read by Reactive Apply and, when needed, {reader} and the sites being read. The reader may charge."
+msgstr "Знайдені посилання на оголошення читають Reactive Apply, за потреби {reader}, а також сайти, які читаються. Засіб читання може стягувати плату."
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Found the role and company. Review before saving."
@@ -3605,8 +3621,8 @@ msgid "Gmail connection is unavailable for this account. Use IMAP or contact the
 msgstr ""
 
 #: src/features/public/feedback.tsx
-msgid "Go to Reactive Resume"
-msgstr "Перейти до Reactive Resume"
+msgid "Go to Reactive Apply"
+msgstr "Перейти до Reactive Apply"
 
 #: src/features/documents/search.tsx
 msgid "Go to…"
@@ -3726,10 +3742,6 @@ msgstr "Чим закінчилося?"
 msgid "How far they got"
 msgstr "До якого етапу дійшли"
 
-#: src/features/today/screen.tsx
-msgid "How it works"
-msgstr "Як це працює"
-
 #: src/features/documents/import.tsx
 msgid "How to read it"
 msgstr "Як читати результати"
@@ -3810,17 +3822,8 @@ msgstr ""
 msgid "Import"
 msgstr "Імпортувати"
 
-#: src/features/today/screen.tsx
-msgid "Import a file or start from a template"
-msgstr "Імпортуйте файл або почніть із шаблону"
-
-#: src/features/today/screen.tsx
-msgid "Import a PDF or Word file and we'll fill in every section. You can check each one after."
-msgstr "Імпортуйте PDF або Word, і ми заповнимо всі розділи. Потім можна перевірити кожен із них."
-
 #: src/features/documents/import.tsx
 #: src/features/documents/new.tsx
-#: src/features/today/screen.tsx
 msgid "Import a resume"
 msgstr "Імпортувати резюме"
 
@@ -3840,6 +3843,10 @@ msgstr "Імпортуйте або створіть резюме"
 msgid "Import past 30 days"
 msgstr ""
 
+#: src/features/today/screen.tsx
+msgid "Import your resume. Prepare your materials for each role, then apply with the employer."
+msgstr ""
+
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
 msgstr "Імпортовано заявок: {imported}."
@@ -3850,8 +3857,8 @@ msgid "Imported {imported} applications. {0} rows had no company or role."
 msgstr "Імпортовано заявок: {imported}. Рядки без компанії або посади: {0}."
 
 #: src/features/builder/download/download-screen.tsx
-msgid "Imports back into Reactive Resume"
-msgstr "Можна імпортувати назад у Reactive Resume"
+msgid "Imports back into Reactive Apply"
+msgstr "Можна імпортувати назад у Reactive Apply"
 
 #: src/features/builder/description/DescriptionScreen.tsx
 #: src/features/builder/entry/EntryScreen.tsx
@@ -4523,10 +4530,6 @@ msgstr "Відповідність"
 msgid "Match my resume"
 msgstr "Порівняти моє резюме"
 
-#: src/features/today/screen.tsx
-msgid "Match the resume, write the letter, track it"
-msgstr "Адаптуйте резюме, напишіть лист, відстежуйте заявку"
-
 #: src/features/job-feed/feed.tsx
 msgid "Matched jobs"
 msgstr ""
@@ -5087,8 +5090,8 @@ msgid "No proposed edits yet."
 msgstr "Запропонованих змін ще немає."
 
 #: src/auth/messages.ts
-msgid "No Reactive Resume server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
-msgstr "Сервер Reactive Resume не відповідає за цією адресою. Перевірте правопис або запитайте свого адміністратора, чи сервер дозволяє вхід у програму."
+msgid "No Reactive Apply server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
+msgstr "Сервер Reactive Apply не відповідає за цією адресою. Перевірте правопис або запитайте свого адміністратора, чи сервер дозволяє вхід у програму."
 
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
@@ -5524,6 +5527,10 @@ msgstr "Відкриває налаштування застосунку, де �
 msgid "Optional"
 msgstr "Додатково"
 
+#: src/features/today/screen.tsx
+msgid "Optional. You can explore jobs and manage applications without connecting email."
+msgstr ""
+
 #: src/features/auth/SignInScreen.tsx
 msgid "or"
 msgstr "або"
@@ -5631,10 +5638,6 @@ msgstr "Вставити оголошення про роботу…"
 #: src/features/documents/new.tsx
 msgid "Paste a link or posting"
 msgstr "Вставте посилання або вакансію"
-
-#: src/features/today/screen.tsx
-msgid "Paste a link or share it from the browser"
-msgstr "Вставте посилання або поділіться ним із браузера"
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste a link or the posting"
@@ -6154,6 +6157,10 @@ msgstr "Нещодавні пошуки"
 msgid "Recipient"
 msgstr "Одержувач"
 
+#: src/features/today/screen.tsx
+msgid "Recognized receipts update matching applications. Employer requests appear in Today. Confirm unmatched receipts before adding them."
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Reconnect required"
 msgstr ""
@@ -6660,10 +6667,6 @@ msgstr "Спочатку збережіть вакансію"
 msgid "Save a job to practise for it."
 msgstr "Збережіть вакансію, щоб підготуватися до неї."
 
-#: src/features/today/screen.tsx
-msgid "Save a job you want"
-msgstr "Зберегти цікаву вакансію"
-
 #: src/features/public/ats-messages.ts
 msgid "Save an unprotected copy, with no password and no permissions restrictions."
 msgstr "Збережіть незахищену копію без пароля та обмежень дозволів."
@@ -6712,6 +6715,10 @@ msgstr "Зберегти у Файли"
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Save wording"
 msgstr "Зберегти формулювання"
+
+#: src/features/today/screen.tsx
+msgid "Save your target roles and locations. Review matched jobs and choose Tailor & draft to start an application."
+msgstr ""
 
 #: src/features/applications/model.ts
 #: src/features/applications/SaveJobScreen.tsx
@@ -7279,14 +7286,6 @@ msgstr "Починайте кожен пункт з конкретного ді�
 msgid "Start from a template"
 msgstr "Почати із шаблону"
 
-#: src/features/today/screen.tsx
-msgid "Start from a template instead"
-msgstr "Натомість почати із шаблону"
-
-#: src/features/today/screen.tsx
-msgid "Start here"
-msgstr "Почніть тут"
-
 #: src/features/public/ats-messages.ts
 msgid "Start the resume with your name on its own line."
 msgstr "Починайте резюме з вашого імені в окремому рядку."
@@ -7412,6 +7411,10 @@ msgstr "Перейшов на одну колонку"
 msgid "Sync and sign out"
 msgstr "Синхронізувати й вийти"
 
+#: src/features/today/screen.tsx
+msgid "Sync is periodic. Check your mailbox for urgent requests and review detected updates."
+msgstr ""
+
 #: src/features/settings/SignOutDialog.tsx
 msgid "Syncing…"
 msgstr "Синхронізація…"
@@ -7464,10 +7467,6 @@ msgstr "Теги…"
 #: src/features/job-feed/feed.tsx
 msgid "Tailor & draft"
 msgstr ""
-
-#: src/features/today/screen.tsx
-msgid "Tailor and apply"
-msgstr "Адаптувати й податися"
 
 #: src/features/documents/actions.tsx
 msgid "Tailor for a job…"
@@ -7536,6 +7535,10 @@ msgstr "Розкажіть про випадок, коли: {0}."
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Tell me about a time you disagreed with a colleague. How did you resolve it?"
 msgstr "Розкажіть про випадок, коли ви не погодилися з колегою. Як ви це вирішили?"
+
+#: src/features/today/screen.tsx
+msgid "Tell us what you're looking for"
+msgstr ""
 
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
@@ -7705,8 +7708,8 @@ msgid "The line changed since you asked, so it wasn't replaced."
 msgstr "Рядок змінився після вашого запиту, тому його не було замінено."
 
 #: src/features/workspace/Recorder.tsx
-msgid "The microphone is off for Reactive Resume. Type your answer, or turn it on in Settings."
-msgstr "Мікрофон для Reactive Resume вимкнено. Введіть відповідь або ввімкніть його в налаштуваннях."
+msgid "The microphone is off for Reactive Apply. Type your answer, or turn it on in Settings."
+msgstr "Мікрофон для Reactive Apply вимкнено. Введіть відповідь або ввімкніть його в налаштуваннях."
 
 #: src/features/settings/providers.ts
 msgid "The model wasn't available or couldn't complete the test. Check its name or try another model."
@@ -8085,10 +8088,6 @@ msgstr "Забагато спроб. Трохи зачекайте й повто
 #: src/data/ats-check.ts
 msgid "Too many requests. Try again later."
 msgstr "Забагато запитів. Повторіть спробу пізніше."
-
-#: src/features/today/screen.tsx
-msgid "Track application updates and requests from employers in one place."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Track in Applications"
@@ -8580,6 +8579,10 @@ msgstr "Будні"
 msgid "Weekly"
 msgstr "Щотижня"
 
+#: src/features/today/screen.tsx
+msgid "Welcome to Reactive Apply"
+msgstr ""
+
 #. placeholder {0}: account.data?.name.split(" ")[0] ?? ""
 #: src/features/today/screen.tsx
 msgid "Welcome, {0}."
@@ -8649,10 +8652,6 @@ msgstr "Що ви сказали"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "What you sent"
 msgstr "Що ви надіслали"
-
-#: src/features/today/screen.tsx
-msgid "When you're ready"
-msgstr "Коли будете готові"
 
 #: src/features/applications/InterviewSheet.tsx
 #: src/features/settings/FirstSendSheet.tsx
@@ -8789,10 +8788,6 @@ msgstr "Записуйте кожну посаду як чіткий рядок 
 msgid "Write it as one uninterrupted piece, with no special spacing."
 msgstr "Напишіть це як один суцільний фрагмент без спеціальних інтервалів."
 
-#: src/features/auth/WelcomeScreen.tsx
-msgid "Write it, tailor it to each job, and keep every application in one place. Free and open source."
-msgstr "Пишіть, адаптуйте під вакансії та зберігайте всі заявки разом. Безплатно, з відкритим кодом."
-
 #: src/features/public/ats-messages.ts
 msgid "Write the full address so it is recognized as a link."
 msgstr "Напишіть повну адресу, щоб вона розпізнавалася як посилання."
@@ -8919,9 +8914,21 @@ msgstr "Ваші дати записані кількома різними сп�
 msgid "Your email address is broken across pieces of text."
 msgstr "Ваша електронна адреса розбита на кілька фрагментів тексту."
 
+#: src/features/today/screen.tsx
+msgid "Your first three steps"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Your headings look the same as your body text."
 msgstr "Ваші заголовки виглядають так само, як основний текст."
+
+#: src/features/today/screen.tsx
+msgid "Your inbox is part of your job search now."
+msgstr ""
+
+#: src/features/auth/WelcomeScreen.tsx
+msgid "Your inbox. Your next opportunity."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Your lines are packed very tightly."
@@ -8992,10 +8999,6 @@ msgstr "Ваше резюме має фото"
 #: src/features/public/ats-messages.ts
 msgid "Your resume uses \"I\" and \"my\"."
 msgstr "Ваше резюме використовує \"I\" та \"my\"."
-
-#: src/features/auth/WelcomeScreen.tsx
-msgid "Your resume, from first draft to the offer."
-msgstr "Ваше резюме від чернетки до пропозиції."
 
 #: src/features/applications/InsightsScreen.tsx
 msgid "Your search over the last {range} days."

@@ -3,7 +3,7 @@ import type { ExpoConfig } from "expo/config";
 // Same identifiers as the first Expo app it replaced, so the production variant updates it in place. The development
 // and storyboard variants carry a suffix and install beside it.
 const host = "rxresu.me";
-const microphonePermission = "Reactive Resume records your answers when you practise for an interview.";
+const microphonePermission = "Reactive Apply records your answers when you practise for an interview.";
 
 type Variant = "development" | "storyboard" | "production";
 const variant = (process.env.APP_VARIANT ?? "development") as Variant;
@@ -12,7 +12,7 @@ const id = `me.rxresu${suffix}`;
 const storyboard = variant === "storyboard";
 
 const config: ExpoConfig = {
-	name: variant === "production" ? "Reactive Resume" : variant === "storyboard" ? "RR Storyboard" : "RR Dev",
+	name: variant === "production" ? "Reactive Apply" : variant === "storyboard" ? "RA Storyboard" : "RA Dev",
 	slug: "reactive-resume",
 	platforms: ["ios", "android"],
 	scheme: id,
@@ -44,7 +44,7 @@ const config: ExpoConfig = {
 			foregroundImage: "./assets/adaptive-foreground.png",
 			backgroundImage: "./assets/adaptive-background.png",
 			monochromeImage: "./assets/adaptive-monochrome.png",
-			backgroundColor: "#337344",
+			backgroundColor: "#ffffff",
 		},
 		blockedPermissions: [
 			"android.permission.SYSTEM_ALERT_WINDOW",
@@ -104,8 +104,8 @@ const config: ExpoConfig = {
 		[
 			"expo-image-picker",
 			{
-				photosPermission: "Reactive Resume uses your photos to set the picture on your resume.",
-				cameraPermission: "Reactive Resume uses your camera to take a profile photo.",
+				photosPermission: "Reactive Apply uses your photos to set the picture on your resume.",
+				cameraPermission: "Reactive Apply uses your camera to take a profile photo.",
 				microphonePermission,
 			},
 		],

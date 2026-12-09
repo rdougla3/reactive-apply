@@ -4,17 +4,18 @@ import { db } from "@reactive-resume/db/client";
 import * as schema from "@reactive-resume/db/schema";
 
 const CACHE_DURATION_MS = 6 * 60 * 60 * 1000; // 6 hours
-const GITHUB_API_URL = "https://api.github.com/repos/reactive-resume/reactive-resume";
+const GITHUB_API_URL = "https://api.github.com/repos/rdougla3/reactive-apply";
 const GITHUB_REQUEST_TIMEOUT_MS = 5_000;
 const GITHUB_REQUEST_MAX_ATTEMPTS = 2;
 
-const LAST_KNOWN = {
-	users: 1_213_116,
-	resumes: 1_651_895,
-	stars: 42_315,
+// A new fork must never fall back to the upstream project's audience totals.
+const FALLBACK_COUNTS = {
+	users: 0,
+	resumes: 0,
+	stars: 0,
 } as const;
 
-// ponytail: file-based disk cache replaced with module-level memo; LAST_KNOWN fallbacks cover restarts
+// ponytail: file-based disk cache replaced with module-level memo; FALLBACK_COUNTS fallbacks cover restarts
 const memCache = new Map<string, { value: number; cachedAt: number }>();
 
 const getCached = (key: string) => {
@@ -72,8 +73,8 @@ const fetchGitHubStars = async (): Promise<number | null> => {
 export const statisticsService = {
 	getTotals: async () => {
 		const [users, resumes] = await Promise.all([
-			getCachedCount("users", LAST_KNOWN.users, () => getCountFromDatabase(schema.user)),
-			getCachedCount("resumes", LAST_KNOWN.resumes, () => getCountFromDatabase(schema.resume)),
+			getCachedCount("users", FALLBACK_COUNTS.users, () => getCountFromDatabase(schema.user)),
+			getCachedCount("resumes", FALLBACK_COUNTS.resumes, () => getCountFromDatabase(schema.resume)),
 		]);
 		const usersCache = getCached("users");
 		const resumesCache = getCached("resumes");
@@ -88,5 +89,5 @@ export const statisticsService = {
 					: null,
 		};
 	},
-	getStarCount: () => getCachedCount("stars", LAST_KNOWN.stars, fetchGitHubStars),
+	getStarCount: () => getCachedCount("stars", FALLBACK_COUNTS.stars, fetchGitHubStars),
 };

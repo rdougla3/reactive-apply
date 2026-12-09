@@ -1043,8 +1043,8 @@ msgstr "Cho phép"
 
 #. placeholder {0}: request.clientName
 #: src/features/auth/ConsentScreen.tsx
-msgid "Allow {0} to use your Reactive Resume?"
-msgstr "Cho phép {0} dùng Reactive Resume của bạn?"
+msgid "Allow {0} to use your Reactive Apply?"
+msgstr "Cho phép {0} dùng Reactive Apply của bạn?"
 
 #: src/features/builder/share/activity-screen.tsx
 msgid "Allow comments"
@@ -1488,15 +1488,19 @@ msgid "Briefing ready"
 msgstr "Bản tóm tắt đã sẵn sàng"
 
 #: src/features/today/screen.tsx
-msgid "Bring in your resume"
-msgstr "Nhập CV của bạn"
-
-#: src/features/today/screen.tsx
-msgid "Bring your resume"
-msgstr "Đưa CV của bạn vào"
+msgid "Bring your experience"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Browser push alerts"
+msgstr ""
+
+#: src/features/settings/SettingsScreen.tsx
+msgid "Built on Reactive Resume"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Built on Reactive Resume by Amruth Pillai and its contributors. Reactive Apply adds email sync and job discovery."
 msgstr ""
 
 #: src/api/ai-consent.ts
@@ -1982,6 +1986,10 @@ msgstr "Kết nối để tìm mọi thứ."
 
 #: src/features/today/screen.tsx
 msgid "Connect your email"
+msgstr ""
+
+#: src/features/auth/WelcomeScreen.tsx
+msgid "Connect your email, discover roles, and track employer responses. Built on Reactive Resume by Amruth Pillai and its contributors."
 msgstr ""
 
 #: src/features/settings/AIScreen.tsx
@@ -2575,6 +2583,10 @@ msgstr "Tạo sơ yếu lý lịch"
 msgid "Created"
 msgstr "Đã tạo"
 
+#: src/features/settings/SettingsScreen.tsx
+msgid "Created by Amruth Pillai and its contributors. MIT licensed."
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "Đang tạo CV"
@@ -2821,6 +2833,10 @@ msgstr "Ngắt kết nối “{name}”?"
 #: src/features/settings/AccessScreens.tsx
 msgid "Disconnected “{0}”."
 msgstr "Đã ngắt kết nối “{0}”."
+
+#: src/features/today/screen.tsx
+msgid "Discover opportunities, prepare your applications, and let recognized employer emails help keep your tracker up to date. Start by connecting your mailbox."
+msgstr ""
 
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
@@ -3171,8 +3187,8 @@ msgid "Enter one of your saved backup codes."
 msgstr "Nhập một mã dự phòng đã lưu."
 
 #: src/features/auth/ServerSheet.tsx
-msgid "Enter the address you open Reactive Resume at in a browser. The app checks it's a Reactive Resume server that allows app sign-in before you continue."
-msgstr "Nhập địa chỉ bạn sử dụng để mở Reactive Resume trong trình duyệt. Trước khi bạn tiếp tục, ứng dụng di động sẽ xác minh rằng đây là máy chủ Reactive Resume đã bật đăng nhập trên thiết bị di động."
+msgid "Enter the address you open Reactive Apply at in a browser. The app checks it's a Reactive Apply server that allows app sign-in before you continue."
+msgstr "Nhập địa chỉ bạn sử dụng để mở Reactive Apply trong trình duyệt. Trước khi bạn tiếp tục, ứng dụng di động sẽ xác minh rằng đây là máy chủ Reactive Apply đã bật đăng nhập trên thiết bị di động."
 
 #: src/features/settings/providers.ts
 msgid "Enter the API base URL of your service and test again."
@@ -3505,12 +3521,12 @@ msgid "Found {0} sections"
 msgstr "Tìm thấy {0} phần"
 
 #: src/api/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and the sites being read."
-msgstr "Các liên kết tin tuyển dụng tìm được sẽ được Reactive Resume và các trang web đang được đọc xử lý."
+msgid "Found posting links are read by Reactive Apply and the sites being read."
+msgstr "Các liên kết tin tuyển dụng tìm được sẽ được Reactive Apply và các trang web đang được đọc xử lý."
 
 #: src/api/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and, when needed, {reader} and the sites being read. The reader may charge."
-msgstr "Các liên kết tin tuyển dụng tìm được sẽ được Reactive Resume và, khi cần, {reader} cùng các trang web đang được đọc xử lý. Trình đọc có thể tính phí."
+msgid "Found posting links are read by Reactive Apply and, when needed, {reader} and the sites being read. The reader may charge."
+msgstr "Các liên kết tin tuyển dụng tìm được sẽ được Reactive Apply và, khi cần, {reader} cùng các trang web đang được đọc xử lý. Trình đọc có thể tính phí."
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Found the role and company. Review before saving."
@@ -3605,8 +3621,8 @@ msgid "Gmail connection is unavailable for this account. Use IMAP or contact the
 msgstr ""
 
 #: src/features/public/feedback.tsx
-msgid "Go to Reactive Resume"
-msgstr "Đến Reactive Resume"
+msgid "Go to Reactive Apply"
+msgstr "Đến Reactive Apply"
 
 #: src/features/documents/search.tsx
 msgid "Go to…"
@@ -3726,10 +3742,6 @@ msgstr "Kết thúc thế nào?"
 msgid "How far they got"
 msgstr "Đã tiến xa đến đâu"
 
-#: src/features/today/screen.tsx
-msgid "How it works"
-msgstr "Cách hoạt động"
-
 #: src/features/documents/import.tsx
 msgid "How to read it"
 msgstr "Cách đọc kết quả"
@@ -3810,17 +3822,8 @@ msgstr ""
 msgid "Import"
 msgstr "Nhập"
 
-#: src/features/today/screen.tsx
-msgid "Import a file or start from a template"
-msgstr "Nhập tệp hoặc bắt đầu từ mẫu"
-
-#: src/features/today/screen.tsx
-msgid "Import a PDF or Word file and we'll fill in every section. You can check each one after."
-msgstr "Nhập PDF hoặc Word, chúng tôi sẽ điền mọi phần. Bạn có thể kiểm tra từng phần sau."
-
 #: src/features/documents/import.tsx
 #: src/features/documents/new.tsx
-#: src/features/today/screen.tsx
 msgid "Import a resume"
 msgstr "Nhập sơ yếu lý lịch"
 
@@ -3840,6 +3843,10 @@ msgstr "Nhập hoặc tạo sơ yếu lý lịch"
 msgid "Import past 30 days"
 msgstr ""
 
+#: src/features/today/screen.tsx
+msgid "Import your resume. Prepare your materials for each role, then apply with the employer."
+msgstr ""
+
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
 msgstr "Đã nhập {imported} đơn ứng tuyển."
@@ -3850,8 +3857,8 @@ msgid "Imported {imported} applications. {0} rows had no company or role."
 msgstr "Đã nhập {imported} đơn ứng tuyển. {0} hàng thiếu công ty hoặc vị trí việc làm."
 
 #: src/features/builder/download/download-screen.tsx
-msgid "Imports back into Reactive Resume"
-msgstr "Nhập lại vào Reactive Resume được"
+msgid "Imports back into Reactive Apply"
+msgstr "Nhập lại vào Reactive Apply được"
 
 #: src/features/builder/description/DescriptionScreen.tsx
 #: src/features/builder/entry/EntryScreen.tsx
@@ -4523,10 +4530,6 @@ msgstr "Mức khớp"
 msgid "Match my resume"
 msgstr "Đối chiếu CV của tôi"
 
-#: src/features/today/screen.tsx
-msgid "Match the resume, write the letter, track it"
-msgstr "Đối chiếu CV, viết thư, theo dõi đơn"
-
 #: src/features/job-feed/feed.tsx
 msgid "Matched jobs"
 msgstr ""
@@ -5087,8 +5090,8 @@ msgid "No proposed edits yet."
 msgstr "Chưa có đề xuất chỉnh sửa."
 
 #: src/auth/messages.ts
-msgid "No Reactive Resume server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
-msgstr "Không có máy chủ Reactive Resume nào trả lời tại địa chỉ này. Kiểm tra chính tả hoặc hỏi quản trị viên của bạn xem máy chủ có cho phép đăng nhập ứng dụng hay không."
+msgid "No Reactive Apply server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
+msgstr "Không có máy chủ Reactive Apply nào trả lời tại địa chỉ này. Kiểm tra chính tả hoặc hỏi quản trị viên của bạn xem máy chủ có cho phép đăng nhập ứng dụng hay không."
 
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
@@ -5524,6 +5527,10 @@ msgstr "Mở cài đặt ứng dụng, nơi điện thoại đặt ngôn ngữ"
 msgid "Optional"
 msgstr "Không bắt buộc"
 
+#: src/features/today/screen.tsx
+msgid "Optional. You can explore jobs and manage applications without connecting email."
+msgstr ""
+
 #: src/features/auth/SignInScreen.tsx
 msgid "or"
 msgstr "hoặc"
@@ -5631,10 +5638,6 @@ msgstr "Dán tin tuyển dụng…"
 #: src/features/documents/new.tsx
 msgid "Paste a link or posting"
 msgstr "Dán liên kết hoặc tin tuyển dụng"
-
-#: src/features/today/screen.tsx
-msgid "Paste a link or share it from the browser"
-msgstr "Dán liên kết hoặc chia sẻ từ trình duyệt"
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste a link or the posting"
@@ -6154,6 +6157,10 @@ msgstr "Tìm kiếm gần đây"
 msgid "Recipient"
 msgstr "Người nhận"
 
+#: src/features/today/screen.tsx
+msgid "Recognized receipts update matching applications. Employer requests appear in Today. Confirm unmatched receipts before adding them."
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Reconnect required"
 msgstr ""
@@ -6660,10 +6667,6 @@ msgstr "Lưu một việc trước"
 msgid "Save a job to practise for it."
 msgstr "Lưu một tin tuyển dụng để luyện tập cho công việc đó."
 
-#: src/features/today/screen.tsx
-msgid "Save a job you want"
-msgstr "Lưu việc bạn muốn"
-
 #: src/features/public/ats-messages.ts
 msgid "Save an unprotected copy, with no password and no permissions restrictions."
 msgstr "Lưu một bản không bảo vệ, không mật khẩu và không hạn chế quyền."
@@ -6712,6 +6715,10 @@ msgstr "Lưu vào Tệp"
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Save wording"
 msgstr "Lưu cách diễn đạt"
+
+#: src/features/today/screen.tsx
+msgid "Save your target roles and locations. Review matched jobs and choose Tailor & draft to start an application."
+msgstr ""
 
 #: src/features/applications/model.ts
 #: src/features/applications/SaveJobScreen.tsx
@@ -7279,14 +7286,6 @@ msgstr "Bắt đầu mỗi mục bằng một động từ cụ thể: xây dự
 msgid "Start from a template"
 msgstr "Bắt đầu từ mẫu"
 
-#: src/features/today/screen.tsx
-msgid "Start from a template instead"
-msgstr "Bắt đầu từ mẫu thay thế"
-
-#: src/features/today/screen.tsx
-msgid "Start here"
-msgstr "Bắt đầu ở đây"
-
 #: src/features/public/ats-messages.ts
 msgid "Start the resume with your name on its own line."
 msgstr "Bắt đầu sơ yếu lý lịch bằng tên của bạn trên một dòng riêng."
@@ -7412,6 +7411,10 @@ msgstr "Đã chuyển sang một cột"
 msgid "Sync and sign out"
 msgstr "Đồng bộ và đăng xuất"
 
+#: src/features/today/screen.tsx
+msgid "Sync is periodic. Check your mailbox for urgent requests and review detected updates."
+msgstr ""
+
 #: src/features/settings/SignOutDialog.tsx
 msgid "Syncing…"
 msgstr "Đang đồng bộ…"
@@ -7464,10 +7467,6 @@ msgstr "Thẻ…"
 #: src/features/job-feed/feed.tsx
 msgid "Tailor & draft"
 msgstr ""
-
-#: src/features/today/screen.tsx
-msgid "Tailor and apply"
-msgstr "Điều chỉnh và ứng tuyển"
 
 #: src/features/documents/actions.tsx
 msgid "Tailor for a job…"
@@ -7536,6 +7535,10 @@ msgstr "Hãy kể về một lần mà: {0}."
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Tell me about a time you disagreed with a colleague. How did you resolve it?"
 msgstr "Hãy kể về một lần bạn bất đồng với đồng nghiệp. Bạn đã giải quyết thế nào?"
+
+#: src/features/today/screen.tsx
+msgid "Tell us what you're looking for"
+msgstr ""
 
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
@@ -7705,8 +7708,8 @@ msgid "The line changed since you asked, so it wasn't replaced."
 msgstr "Dòng này đã thay đổi kể từ khi bạn hỏi nên nó không được thay thế."
 
 #: src/features/workspace/Recorder.tsx
-msgid "The microphone is off for Reactive Resume. Type your answer, or turn it on in Settings."
-msgstr "Micrô đã tắt cho Reactive Resume. Nhập câu trả lời hoặc bật trong Cài đặt."
+msgid "The microphone is off for Reactive Apply. Type your answer, or turn it on in Settings."
+msgstr "Micrô đã tắt cho Reactive Apply. Nhập câu trả lời hoặc bật trong Cài đặt."
 
 #: src/features/settings/providers.ts
 msgid "The model wasn't available or couldn't complete the test. Check its name or try another model."
@@ -8085,10 +8088,6 @@ msgstr "Quá nhiều lần thử. Hãy chờ một lát rồi thử lại."
 #: src/data/ats-check.ts
 msgid "Too many requests. Try again later."
 msgstr "Quá nhiều yêu cầu. Hãy thử lại sau."
-
-#: src/features/today/screen.tsx
-msgid "Track application updates and requests from employers in one place."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Track in Applications"
@@ -8580,6 +8579,10 @@ msgstr "Ngày trong tuần"
 msgid "Weekly"
 msgstr "Hằng tuần"
 
+#: src/features/today/screen.tsx
+msgid "Welcome to Reactive Apply"
+msgstr ""
+
 #. placeholder {0}: account.data?.name.split(" ")[0] ?? ""
 #: src/features/today/screen.tsx
 msgid "Welcome, {0}."
@@ -8649,10 +8652,6 @@ msgstr "Điều bạn đã nói"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "What you sent"
 msgstr "Những gì bạn đã gửi"
-
-#: src/features/today/screen.tsx
-msgid "When you're ready"
-msgstr "Khi bạn sẵn sàng"
 
 #: src/features/applications/InterviewSheet.tsx
 #: src/features/settings/FirstSendSheet.tsx
@@ -8789,10 +8788,6 @@ msgstr "Viết mỗi vai trò thành một dòng rõ ràng gồm chức danh và
 msgid "Write it as one uninterrupted piece, with no special spacing."
 msgstr "Viết nó thành một khối liền mạch, không có khoảng cách đặc biệt."
 
-#: src/features/auth/WelcomeScreen.tsx
-msgid "Write it, tailor it to each job, and keep every application in one place. Free and open source."
-msgstr "Viết, điều chỉnh cho mỗi việc và giữ mọi đơn ở một nơi. Miễn phí, mã nguồn mở."
-
 #: src/features/public/ats-messages.ts
 msgid "Write the full address so it is recognized as a link."
 msgstr "Viết đầy đủ địa chỉ để nó được nhận diện là một liên kết."
@@ -8919,9 +8914,21 @@ msgstr "Ngày tháng của bạn được viết theo nhiều cách khác nhau."
 msgid "Your email address is broken across pieces of text."
 msgstr "Địa chỉ email của bạn bị tách rời thành nhiều đoạn văn bản."
 
+#: src/features/today/screen.tsx
+msgid "Your first three steps"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Your headings look the same as your body text."
 msgstr "Tiêu đề của bạn trông giống hệt như văn bản nội dung."
+
+#: src/features/today/screen.tsx
+msgid "Your inbox is part of your job search now."
+msgstr ""
+
+#: src/features/auth/WelcomeScreen.tsx
+msgid "Your inbox. Your next opportunity."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Your lines are packed very tightly."
@@ -8992,10 +8999,6 @@ msgstr "Sơ yếu lý lịch của bạn có ảnh"
 #: src/features/public/ats-messages.ts
 msgid "Your resume uses \"I\" and \"my\"."
 msgstr "Sơ yếu lý lịch của bạn sử dụng \"tôi\" và \"của tôi\"."
-
-#: src/features/auth/WelcomeScreen.tsx
-msgid "Your resume, from first draft to the offer."
-msgstr "CV của bạn, từ bản nháp đầu đến đề nghị."
 
 #: src/features/applications/InsightsScreen.tsx
 msgid "Your search over the last {range} days."

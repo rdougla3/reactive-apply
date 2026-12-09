@@ -361,7 +361,7 @@ async function uiFontFace(): Promise<string | null> {
 const FLOW_W = 800;
 const FLOW_H = 340;
 
-/** Saves the hidden pipeline picture as a PNG, with the "Tracked using Reactive Resume" mark. */
+/** Saves the hidden pipeline picture as a PNG, with the "Tracked using Reactive Apply" mark. */
 async function exportFlow(svg: SVGSVGElement | null) {
 	if (!svg) return;
 	// Reveal the export-only watermark on a clone so the page's own copy stays as it is.
@@ -473,7 +473,7 @@ function PipelineFlow({ ref, funnel, active, closed }: PipelineFlowProps) {
 				</g>
 			))}
 
-			{/* export-only watermark: the Reactive Resume mark, bottom-right, 8px from each edge, in the theme's ink
+			{/* export-only watermark: the Reactive Apply mark, bottom-right, 8px from each edge, in the theme's ink
 			    so it reads on the light and dark surface alike. Paths are apps/web/public/icon/dark.svg verbatim. */}
 			<text
 				data-export-only
@@ -483,7 +483,7 @@ function PipelineFlow({ ref, funnel, active, closed }: PipelineFlowProps) {
 				textAnchor="end"
 				fontSize={11}
 				fill="var(--ink-2)"
-			>{t`Tracked using Reactive Resume`}</text>
+			>{t`Tracked using Reactive Apply`}</text>
 			<g
 				data-export-only
 				style={{ display: "none" }}

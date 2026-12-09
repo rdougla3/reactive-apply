@@ -42,7 +42,7 @@ export function FeedbackLinkScreen() {
 								? t`Check that you copied the whole link, or ask the person who sent it for a new one.`
 								: t`Ask the person who sent it for a new link. Comments you left are still with them.`}
 						</Text>
-						<Button label={t`Go to Reactive Resume`} onPress={() => router.replace("/")} />
+						<Button label={t`Go to Reactive Apply`} onPress={() => router.replace("/")} />
 					</>
 				) : (
 					<>

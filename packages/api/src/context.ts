@@ -92,7 +92,7 @@ export async function resolveAuthenticationFromRequestHeaders(headers: Headers):
 		((origin && !TRUSTED_ORIGINS.includes(origin)) || headers.get("sec-fetch-site") === "cross-site")
 	) {
 		throw new ORPCError("FORBIDDEN", {
-			message: "This request came from another site. Open Reactive Resume directly and try again.",
+			message: "This request came from another site. Open Reactive Apply directly and try again.",
 		});
 	}
 	// Do not let Better Auth turn an API key into an unrestricted synthetic session.

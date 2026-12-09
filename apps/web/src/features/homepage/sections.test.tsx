@@ -58,8 +58,8 @@ it("lists every language by its own name as links that keep the address and the 
 	expect(arabic.getAttribute("dir")).toBe("rtl");
 	expect(within(index).getByRole("link", { name: "Português (Brasil)" })).toBeDefined();
 	expect(within(index).getByRole("link", { name: "繁體中文" })).toBeDefined();
-	const doorway = screen.getByRole("link", { name: "English" });
-	expect(doorway.getAttribute("href")).toBe("#languages");
+	const doorway = screen.getByTitle("Change language");
+	expect(doorway.tagName).toBe("BUTTON");
 	expect(doorway.getAttribute("title")).toBe("Change language");
 
 	await user.click(screen.getByRole("button", { name: "Pause the list of languages" }));
@@ -80,7 +80,7 @@ it("lists every language by its own name as links that keep the address and the 
 			.getByRole("link", { name: "American English" })
 			.getAttribute("href"),
 	).toBe("/?campaign=audit&locale=en-US#languages");
-	const [, heroCta] = screen.getAllByRole("link", { name: "Erstellen Sie Ihren Lebenslauf" });
+	const [, heroCta] = screen.getAllByRole("link", { name: "Start your job search" });
 	if (!heroCta) throw new Error("The hero's call to action is missing.");
 	await user.click(heroCta);
 	await waitFor(() => expect(router.history.location.pathname).toBe("/auth/register"));

@@ -1,4 +1,4 @@
-// Reactive Resume mobile tokens, final storyboard (v4, 9 Nov 2026). Generated from the design system (oklch converted to sRGB).
+// Reactive Apply mobile tokens, final storyboard (v4, 9 Nov 2026). Generated from the design system (oklch converted to sRGB).
 // Units: React Native points/dp (1 CSS px on the boards = 1 dp). Font sizes in sp/pt.
 // dangerFill (filled danger buttons, swipe actions; white text) and warnMark (indicator dots) are the v3 contrast tokens.
 // Pure data, no imports: motion.tsx turns the curves into Reanimated and React Navigation easings.

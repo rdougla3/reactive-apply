@@ -121,9 +121,9 @@ export function SettingsRoot() {
 			</Button>
 			<footer className="mt-2 t-small text-ink-3">
 				<p>
-					<Trans>Reactive Resume {__APP_VERSION__} · MIT</Trans>
+					<Trans>Reactive Apply {__APP_VERSION__} · MIT</Trans>
 				</p>
-				<nav aria-label={t`About Reactive Resume`} className="flex flex-wrap gap-x-4 gap-y-2 pt-1">
+				<nav aria-label={t`About Reactive Apply`} className="flex flex-wrap gap-x-4 gap-y-2 pt-1">
 					{getProjectLinks().map((link) => (
 						<a
 							key={link.href}

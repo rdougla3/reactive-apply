@@ -193,7 +193,7 @@ function ExportContent({ letter = false }: { letter?: boolean }) {
 					{ id: "pdf", label: t`PDF`, reason: t`Best for applying` },
 					{ id: "docx", label: t`Word`, reason: t`For portals that ask for it` },
 					{ id: "md", label: textFormatLabel(), reason: t`For pasting into forms` },
-					{ id: "json", label: t`JSON backup`, reason: t`Imports back into Reactive Resume` },
+					{ id: "json", label: t`JSON backup`, reason: t`Imports back into Reactive Apply` },
 					...(more ? [{ id: "odt", label: t`OpenDocument`, reason: t`For editable documents` }] : []),
 				] as const
 			).map((item) => (

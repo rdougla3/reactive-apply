@@ -40,9 +40,7 @@ import { interviewStepTitle } from "@/features/applications/next-step";
 import { applicationsListQueryOptions, savedOffersQueryOptions } from "@/features/applications/queries";
 import { useApplicationActions } from "@/features/applications/use-application-actions";
 import { DocumentStatusBadge } from "@/features/documents/document-status";
-import { DropToImport } from "@/features/documents/documents-page";
 import { formatEdited } from "@/features/documents/filter";
-import { useStartDocument } from "@/features/documents/use-start-document";
 import { RecommendedFeed } from "@/features/job-feed/recommended-feed";
 import { useShortcutsPage } from "@/features/keyboard-shortcuts/store";
 import { MailTriageBanner } from "@/features/mail-sync/triage-banner";
@@ -1269,111 +1267,139 @@ function SchedulesPanel({ deleted, onOpenSchedule }: SchedulesPanelProps) {
 
 // ---- First run ----
 
-/** A new account: import leads, Start blank is its peer, the sample a quiet third; then where to go next. */
+/** Email-first setup stays beside mail triage and the live discovery feed. */
 function FirstRun() {
-	const { startBlank, trySample, creating } = useStartDocument();
-	const next: { icon: IconName; title: ReactNode; subtitle: ReactNode; link: ReactElement }[] = [
+	const steps: {
+		number: string;
+		icon: IconName;
+		title: ReactNode;
+		description: ReactNode;
+		link: ReactElement;
+		action: ReactNode;
+	}[] = [
 		{
-			icon: "briefcase",
-			title: <Trans>Save a job</Trans>,
-			subtitle: (
-				<Trans>Paste a job link. The posting is kept, so Check, the assistant and your letter can use it.</Trans>
-			),
-			link: <Link to="/dashboard/applications" search={{ create: true }} />,
-		},
-		{
+			number: "01",
 			icon: "envelope-simple",
 			title: <Trans>Connect your email</Trans>,
-			subtitle: <Trans>Track application updates and requests from employers in one place.</Trans>,
+			description: (
+				<Trans>
+					Connect Gmail or IMAP in Preferences. Recognized receipts update matching applications; employer requests
+					appear in Today.
+				</Trans>
+			),
 			link: <Link to="/dashboard/settings/preferences" hash="mail-sync" />,
+			action: <Trans>Set up email sync</Trans>,
 		},
 		{
+			number: "02",
 			icon: "target",
-			title: <Trans>Set your preferences</Trans>,
-			subtitle: <Trans>Roles, places and what matters to you. New roles are matched against them.</Trans>,
+			title: <Trans>Tell us what you're looking for</Trans>,
+			description: (
+				<Trans>
+					Save your target roles, locations, and preferences. Review matched jobs below and choose Tailor & draft to
+					start an application.
+				</Trans>
+			),
 			link: <Link to="/dashboard/career/knowledge/preferences" />,
+			action: <Trans>Set job preferences</Trans>,
 		},
 		{
-			icon: "books",
-			title: <Trans>Add facts about your work</Trans>,
-			subtitle: <Trans>What you've done, with numbers when you have them. The coach draws on them.</Trans>,
-			link: <Link to="/dashboard/career/knowledge/facts" />,
-		},
-		{
-			icon: "compass",
-			title: <Trans>Ask the coach</Trans>,
-			subtitle: <Trans>Bring a question about your search. Needs an AI connection.</Trans>,
-			link: <Link to="/dashboard/career/coach/{-$conversationId}" params={{ conversationId: undefined }} />,
+			number: "03",
+			icon: "file-arrow-up",
+			title: <Trans>Bring your experience</Trans>,
+			description: (
+				<Trans>
+					Import your resume and add facts about your work. Prepare a resume and cover letter for each role, then apply
+					with the employer.
+				</Trans>
+			),
+			link: <Link to="/dashboard/documents/import" />,
+			action: <Trans>Import your resume</Trans>,
 		},
 	];
-
 	return (
-		<>
-			<DropToImport />
-			<HeroCard
-				className="mt-5"
-				title={<Trans>Start with your resume</Trans>}
-				actions={
-					<>
-						<Button size="lg" className={LG} nativeButton={false} render={<Link to="/dashboard/documents/import" />}>
-							<Icon name="file-arrow-up" />
-							<Trans>Choose a file</Trans>
-						</Button>
-						<Button size="lg" variant="secondary" className={LG} disabled={creating} onClick={() => void startBlank()}>
-							<Trans>Start blank</Trans>
-						</Button>
-						<Button size="lg" variant="ghost" className={LG} disabled={creating} onClick={() => void trySample()}>
-							<Trans>Try a sample</Trans>
-						</Button>
-					</>
-				}
-			>
-				<span className="block pointer-coarse:hidden">
-					<Trans>
-						Import the one you have and every section is laid out for you to refine, or start from a blank page. You can
-						also drop a PDF, Word or JSON file anywhere in this window.
-					</Trans>
-				</span>
-				<span className="hidden pointer-coarse:block">
-					<Trans>
-						Import the one you have and every section is laid out for you to refine, or start from a blank page.
-					</Trans>
-				</span>
-			</HeroCard>
-			<Columns
-				aside={
-					<section aria-labelledby="coming-up">
-						<SectionHeading id="coming-up">
-							<Trans>Coming up</Trans>
-						</SectionHeading>
-						<p className="max-w-[36ch] pt-1 text-[13px]/[18px] text-ink-3">
-							<Trans>Interviews, follow-ups and offer deadlines appear here once you save a job.</Trans>
+		<div className="pt-5">
+			<section className="overflow-hidden rounded-2xl border border-line bg-raised">
+				<div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+					<div>
+						<p className="mb-4 text-xs font-semibold tracking-widest text-accent-text">
+							<Trans>Welcome to Reactive Apply</Trans>
 						</p>
-					</section>
-				}
-			>
-				<section aria-labelledby="when-ready">
-					<SectionHeading id="when-ready">
-						<Trans>When you're ready</Trans>
-					</SectionHeading>
-					<List>
-						{next.map((item) => (
-							<ListRow
-								key={item.icon}
-								leading={
-									<IconTile>
-										<Icon name={item.icon} size={20} />
-									</IconTile>
-								}
-								title={item.title}
-								subtitle={item.subtitle}
-								caret
-								render={item.link}
-							/>
-						))}
-					</List>
-				</section>
-			</Columns>
-		</>
+						<h2 className="max-w-xl font-display text-4xl leading-tight tracking-tight sm:text-5xl">
+							<Trans>Your inbox is part of your job search now.</Trans>
+						</h2>
+						<p className="mt-5 max-w-xl text-base leading-7 text-ink-2">
+							<Trans>
+								Discover opportunities, prepare your applications, and let recognized employer emails help keep your
+								tracker up to date. Start by connecting your mailbox.
+							</Trans>
+						</p>
+						<Button
+							className="mt-6"
+							size="lg"
+							nativeButton={false}
+							render={<Link to="/dashboard/settings/preferences" hash="mail-sync" />}
+						>
+							<Icon name="envelope-simple" />
+							<Trans>Connect your email</Trans>
+						</Button>
+						<p className="mt-3 text-xs leading-5 text-ink-3">
+							<Trans>Optional. You can explore jobs and manage applications without connecting email.</Trans>
+						</p>
+					</div>
+					<div className="rounded-xl bg-accent-soft p-6">
+						<Icon name="arrows-clockwise" size={28} className="mb-5 text-accent-text" />
+						<h3 className="text-lg font-semibold">
+							<Trans>From receipt to next step</Trans>
+						</h3>
+						<ol className="mt-5 space-y-4 text-sm leading-6">
+							<li>
+								<Trans>A recognized receipt matches your draft and moves it to Applied.</Trans>
+							</li>
+							<li>
+								<Trans>A new interview or assessment request appears in Today.</Trans>
+							</li>
+							<li>
+								<Trans>An unmatched receipt waits for you to confirm it.</Trans>
+							</li>
+						</ol>
+						<p className="mt-5 border-t border-accent/20 pt-4 text-xs leading-5 text-ink-2">
+							<Trans>Sync is periodic. Check your mailbox for urgent requests and review detected updates.</Trans>
+						</p>
+					</div>
+				</div>
+			</section>
+			<section aria-labelledby="setup-guide" className="py-8">
+				<h2 id="setup-guide" className="mb-6 font-display text-2xl">
+					<Trans>Your first three steps</Trans>
+				</h2>
+				<div className="grid gap-6 md:grid-cols-3">
+					{steps.map((step) => (
+						<article key={step.number} className="flex flex-col border-t border-line pt-5">
+							<div className="mb-4 flex items-center gap-3">
+								<Icon name={step.icon} size={22} className="text-accent-text" />
+								<span className="font-mono text-xs text-ink-3">{step.number}</span>
+							</div>
+							<h3 className="font-semibold">{step.title}</h3>
+							<p className="mt-3 flex-1 text-sm leading-6 text-ink-2">{step.description}</p>
+							<Button variant="link" className="mt-4 justify-start px-0" nativeButton={false} render={step.link}>
+								{step.action}
+								<Icon name="arrow-right" />
+							</Button>
+						</article>
+					))}
+				</div>
+			</section>
+			<p className="border-t border-line py-5 text-xs leading-6 text-ink-3">
+				<Trans>
+					Built on{" "}
+					<a href="https://github.com/reactive-resume/reactive-resume" className="underline underline-offset-3">
+						Reactive Resume
+					</a>{" "}
+					by Amruth Pillai and its contributors. Reactive Apply adds email sync and job discovery to their resume and
+					career tools.
+				</Trans>
+			</p>
+		</div>
 	);
 }

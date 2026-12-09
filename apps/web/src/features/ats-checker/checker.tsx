@@ -569,7 +569,7 @@ function Result({ result, file, signedIn, importError, onFix, onFile, onReset }:
 						<>
 							<Button size="lg" className="w-full leading-5" onClick={onFix}>
 								{issues.length === 0 ? (
-									<Trans>Edit it in Reactive Resume</Trans>
+									<Trans>Edit it in Reactive Apply</Trans>
 								) : (
 									<Trans>Fix these in the editor</Trans>
 								)}

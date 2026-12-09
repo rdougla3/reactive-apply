@@ -230,7 +230,7 @@ async function revokeTokensFromBeforeGrant(oauthQuery: string, headers: Headers 
 }
 
 /**
- * The Reactive Resume apps register their own client with this one callback. Only the signed official app receives it
+ * The Reactive Apply apps register their own client with this one callback. Only the signed official app receives it
  * (verified App Links and Universal Links; the web fallback opens it by package name), so an authorization code sent
  * there can't reach anyone else, and its sign-in skips the consent screen.
  */
@@ -822,7 +822,7 @@ const getAuthConfig = () => {
 	}
 
 	return betterAuth({
-		appName: "Reactive Resume",
+		appName: "Reactive Apply",
 		baseURL: authBaseUrl,
 		secret: env.AUTH_SECRET,
 
@@ -1243,7 +1243,7 @@ const getAuthConfig = () => {
 			passkey(),
 			genericOAuth({ config: authConfigs }),
 			twoFactor({
-				issuer: "Reactive Resume",
+				issuer: "Reactive Apply",
 				// Capitals without look-alike characters; the sign-in form also tries what's typed in capitals.
 				backupCodeOptions: { customBackupCodesGenerate: () => generateBackupCodes() },
 			}),

@@ -293,7 +293,7 @@ export function completeBoardSeed(state: Row, empty: boolean) {
 		})),
 	};
 	state.connectedApps = {
-		connections: ["Claude Desktop", "Reactive Resume"].map((clientName, i) => ({
+		connections: ["Claude Desktop", "Reactive Apply"].map((clientName, i) => ({
 			id: `connection-${i}`,
 			clientId: `client-${i}`,
 			clientName,

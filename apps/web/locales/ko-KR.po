@@ -1830,10 +1830,6 @@ msgstr "{stage} · {sentOn}에 레터 보냄"
 msgid "{stage} · not applied yet"
 msgstr "{stage} · 아직 지원 안 함"
 
-#: src/features/homepage/header.tsx
-msgid "{stars, plural, one {Star Reactive Resume on GitHub, # star} other {Star Reactive Resume on GitHub, # stars}}"
-msgstr "{stars, plural, one {GitHub에서 Reactive Resume에 별표 주기, 별 #개} other {GitHub에서 Reactive Resume에 별표 주기, 별 #개}}"
-
 #: src/features/documents/page-navigation.tsx
 msgid "{start}–{end} of {total}"
 msgstr "{start}–{end} / {total}"
@@ -2142,8 +2138,8 @@ msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits.
 msgstr "A는 수락하고 R은 집중된 편집을 거부합니다. ↑ 및 ↓는 편집 사이를 이동합니다."
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
-msgid "A backup of this letter. Imports back into Reactive Resume as a letter."
-msgstr "이 편지의 백업본입니다. 문자로 Reactive Resume에 다시 가져옵니다."
+msgid "A backup of this letter. Imports back into Reactive Apply as a letter."
+msgstr "이 편지의 백업본입니다. 문자로 Reactive Apply에 다시 가져옵니다."
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "A bullet"
@@ -2158,8 +2154,8 @@ msgid "A comfortable length, and it fits on one page."
 msgstr "길이도 적당하고 한 페이지에 딱 맞습니다."
 
 #: src/features/resume/share/download-tab.tsx
-msgid "A complete backup. Imports back into Reactive Resume."
-msgstr "전체 백업입니다. Reactive Resume로 다시 가져올 수 있습니다."
+msgid "A complete backup. Imports back into Reactive Apply."
+msgstr "전체 백업입니다. Reactive Apply로 다시 가져올 수 있습니다."
 
 #: src/features/career/workspace/practise.tsx
 msgid "A connection bills speech separately and may use tokens on your account. Your browser's speech is free, but its maker may process the audio. The server keeps transcripts, never recordings."
@@ -2280,6 +2276,10 @@ msgstr "공백 기간 자체는 문제가 아닙니다. 원한다면 한 줄로 
 msgid "A high bar for accessibility"
 msgstr "접근성에 대한 높은 기준"
 
+#: src/features/homepage/page.tsx
+msgid "A job search that keeps moving."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "A key acts as you, with the access you choose. Send it in the <0>x-api-key</0> header."
 msgstr "키는 선택한 권한으로 나를 대신해 작동합니다. <0>x-api-key</0> 헤더에 담아 보내세요."
@@ -2325,6 +2325,10 @@ msgstr "“업무용 노트북”처럼 이름을 붙이면 패스키를 구분�
 msgid "A new fact is saved to Knowledge only after you agree"
 msgstr "새 사실은 동의한 경우에만 지식에 저장됩니다"
 
+#: src/features/career/today.tsx
+msgid "A new interview or assessment request appears in Today."
+msgstr ""
+
 #: src/features/assistant/assistant-panel.tsx
 msgid "A new version of the whole letter, as edits to accept"
 msgstr "수락할 편집 형태로 된 레터 전체의 새 버전"
@@ -2349,6 +2353,10 @@ msgstr "붙여넣은 채용 공고는 나중에 채용 지원서로 저장할 �
 #: src/features/career/schedule-sheet.tsx
 msgid "A paused schedule keeps its settings."
 msgstr "일시 중지된 스케줄은 설정을 유지합니다."
+
+#: src/features/career/today.tsx
+msgid "A recognized receipt matches your draft and moves it to Applied."
+msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/applications/components/detail/next-step-card.tsx
@@ -2411,6 +2419,10 @@ msgstr "이후에 삭제한 스토리"
 msgid "A strong match, with one question to resolve"
 msgstr "높은 적합도, 확인할 질문 하나"
 
+#: src/features/homepage/page.tsx
+msgid "A strong open-source foundation"
+msgstr ""
+
 #: src/features/assistant/assistant-panel.tsx
 msgid "A tailored copy, linked to the job"
 msgstr "채용 건에 연결된 맞춤 사본"
@@ -2430,6 +2442,10 @@ msgstr "시간별 계획, 오프닝, 가져갈 스토리와 물어볼 질문. �
 #: src/components/typography/combobox.tsx
 msgid "A to Z"
 msgstr "가나다순"
+
+#: src/features/homepage/page.tsx
+msgid "A tracker is useful when it reflects what happened. Reactive Apply looks for recruitment messages in your connected mailbox and turns recognized responses into updates you can review."
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "A video link, an office address or a phone number."
@@ -2452,10 +2468,6 @@ msgstr "(연간)"
 msgid "A: {answer}"
 msgstr "답: {answer}"
 
-#: src/features/homepage/footer.tsx
-msgid "About"
-msgstr "이 앱 정보"
-
 #. placeholder {0}: isolate(application.company)
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "About {0}"
@@ -2471,8 +2483,8 @@ msgid "About 90 seconds when spoken"
 msgstr "말하면 약 90초 분량"
 
 #: src/features/settings/root.tsx
-msgid "About Reactive Resume"
-msgstr "Reactive Resume 정보"
+msgid "About Reactive Apply"
+msgstr "Reactive Apply 정보"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "About the job"
@@ -2818,10 +2830,6 @@ msgstr "경험 추가"
 #: src/features/career/workspace/fit.tsx
 msgid "Add facts"
 msgstr "사실 추가"
-
-#: src/features/career/today.tsx
-msgid "Add facts about your work"
-msgstr "업무에 관한 사실 추가"
 
 #: src/features/resume/editor/write/basics-card.tsx
 msgid "Add field"
@@ -3348,6 +3356,10 @@ msgstr "항목의 첫 줄"
 msgid "an hour"
 msgstr "(시간당)"
 
+#: src/features/career/today.tsx
+msgid "An unmatched receipt waits for you to confirm it."
+msgstr ""
+
 #. Hero headline, line 3 of 4: A free, open-source / resume builder / and / career manager.
 #: src/features/homepage/hero.tsx
 msgctxt "hero headline"
@@ -3552,6 +3564,10 @@ msgstr "지원 진행 상황"
 msgid "Application receipt"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Application receipts can move a matching draft to Applied."
+msgstr ""
+
 #: src/features/homepage/prepare.tsx
 msgid "Application tabs"
 msgstr "지원 탭"
@@ -3596,6 +3612,7 @@ msgid "Applications to export"
 msgstr "내보낼 지원 내역"
 
 #: src/features/applications/stages.ts
+#: src/features/homepage/email-preview.tsx
 #: src/features/homepage/prepare.tsx
 #: src/features/homepage/sections.tsx
 #: src/features/homepage/tailor.tsx
@@ -3683,7 +3700,7 @@ msgstr "승인하고 패킷 만들기"
 msgid "Approve change"
 msgstr "변경 승인"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Approve changing your {appName} email address"
 msgstr "{appName} 이메일 주소 변경 승인"
@@ -3836,7 +3853,6 @@ msgid "Ask the assistant to work it in"
 msgstr "어시스턴트에게 작업을 요청하세요."
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
 #: src/features/career/workspace/shell.tsx
 #: src/features/settings/ai/next-steps.tsx
 msgid "Ask the coach"
@@ -4203,6 +4219,10 @@ msgstr "기본 URL"
 msgid "Base URL (required)"
 msgstr "기본 URL (필수)"
 
+#: src/features/settings/project-links.ts
+msgid "Based on Reactive Resume"
+msgstr ""
+
 #: src/features/documents/import/import-page.tsx
 #: src/features/resume/editor/page-overlay.tsx
 #: src/features/resume/editor/write/basics-card.tsx
@@ -4398,8 +4418,8 @@ msgid "Briefing refresh paused"
 msgstr "브리핑 새로 고침 일시 중지됨"
 
 #: src/features/career/today.tsx
-msgid "Bring a question about your search. Needs an AI connection."
-msgstr "구직에 관한 질문을 가져오세요. AI 연결이 필요합니다."
+msgid "Bring your experience"
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "Brings this file into a free resume and opens Check."
@@ -4418,7 +4438,6 @@ msgid "Build a professional resume, download it as PDF or Word, and manage your 
 msgstr "전문적인 이력서를 작성하고 PDF 또는 Microsoft Word로 다운로드하고 한 곳에서 구직 활동을 관리하세요. 무료 템플릿, 광고 없음, 페이월 없음."
 
 #: src/features/homepage/marketing-layout.tsx
-#: src/features/homepage/ui.tsx
 msgid "Build your resume"
 msgstr "이력서 작성"
 
@@ -4433,6 +4452,14 @@ msgstr "6개 제품 팀이 사용하는 공용 디자인 시스템을 구축했�
 #: src/features/homepage/prepare.tsx
 msgid "Built from the posting, Sam’s message and your two strongest stories."
 msgstr "채용 공고, Sam의 메시지, 가장 강력한 스토리 두 개를 바탕으로 만들었습니다."
+
+#: src/features/career/today.tsx
+msgid "Built on <0>Reactive Resume</0> by Amruth Pillai and its contributors. Reactive Apply adds email sync and job discovery to their resume and career tools."
+msgstr ""
+
+#: src/features/homepage/header.tsx
+msgid "Built on Reactive Resume"
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "built-in reader"
@@ -4501,7 +4528,6 @@ msgid "by feature."
 msgstr "기능별."
 
 #: src/features/auth/email-text.ts
-#: src/features/homepage/footer.tsx
 msgid "By the community, for the community."
 msgstr "커뮤니티에 의해, 커뮤니티를 위해."
 
@@ -4750,10 +4776,6 @@ msgstr "비밀번호 변경"
 msgid "Changed the resume directly (an earlier conversation)"
 msgstr "이력서를 직접 변경함(이전 대화)"
 
-#: src/features/homepage/footer.tsx
-msgid "Changelog"
-msgstr "변경 로그"
-
 #. placeholder {0}: versionLabel(base)
 #: src/features/career/offers.tsx
 msgid "Changes since {0}"
@@ -4786,8 +4808,6 @@ msgstr "채팅"
 #. Homepage scene title, one word followed by a full stop
 #. The resume builder mode that reviews the resume for problems. Not the Screening application stage.
 #: src/features/homepage/check.tsx
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
 #: src/routes/builder/$resumeId/-components/editor-shell.tsx
@@ -5002,7 +5022,6 @@ msgstr "계속하기 전에 전송 대상을 선택하세요. 이전 메시지�
 msgid "Choose a document; review your question before sending"
 msgstr "서류를 선택하고, 보내기 전에 질문을 검토하세요"
 
-#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/documents/import/import-page.tsx
 msgid "Choose a file"
@@ -5104,6 +5123,10 @@ msgstr "서류를 선택하고 지원서 답변을 준비하세요"
 #: src/features/settings/ai/provider-model.tsx
 msgid "Choose model"
 msgstr "모델 선택"
+
+#: src/features/homepage/page.tsx
+msgid "Choose Tailor & draft to prepare your resume and cover letter in the application workspace. Review them, then apply with the employer."
+msgstr ""
 
 #: src/features/applications/components/list-view.tsx
 msgid "Choose up to 200 applications per bulk action."
@@ -5425,10 +5448,6 @@ msgctxt "Template style tag"
 msgid "Communications"
 msgstr "커뮤니케이션"
 
-#: src/features/homepage/footer.tsx
-msgid "Community"
-msgstr "커뮤니티"
-
 #: src/features/resume/editor/design/fit.ts
 #: src/features/resume/editor/design/style-groups.tsx
 #: src/routes/builder/$resumeId/-sidebar/right/sections/page.tsx
@@ -5545,17 +5564,17 @@ msgstr "비밀번호 확인"
 msgid "Confirm the time, link and who you'll meet. Glance at the resume and letter you sent."
 msgstr "시간, 링크, 만날 사람을 확인하세요. 보낸 이력서와 커버레터를 훑어보세요."
 
-#. Email sent to a new address to finish an email change. appName: Reactive Resume
+#. Email sent to a new address to finish an email change. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Confirm this address to finish changing your {appName} email. The link works for 1 hour."
 msgstr "이 주소를 확인하면 {appName} 이메일 변경이 완료됩니다. 링크는 1시간 동안 유효합니다."
 
-#. Verification email. appName: Reactive Resume
+#. Verification email. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Confirm this is your email address for {appName}. The link works for 1 hour."
 msgstr "{appName}에서 사용할 이메일 주소가 맞는지 확인하세요. 링크는 1시간 동안 유효합니다."
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Confirm your new {appName} email address"
 msgstr "새 {appName} 이메일 주소를 확인하세요"
@@ -5618,12 +5637,25 @@ msgstr "다른 것을 연결하세요…"
 msgid "Connect Gmail"
 msgstr ""
 
+#: src/features/career/today.tsx
+msgid "Connect Gmail or IMAP in Preferences. Recognized receipts update matching applications; employer requests appear in Today."
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Connect IMAP"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Connect on your terms"
+msgstr ""
+
 #: src/features/career/today.tsx
+#: src/features/homepage/page.tsx
 msgid "Connect your email"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Connect your email. Discover roles. Let application receipts and employer responses help keep your job search up to date."
 msgstr ""
 
 #: src/features/settings/account/security.tsx
@@ -5674,10 +5706,6 @@ msgstr ""
 msgctxt "Template style tag"
 msgid "Consulting"
 msgstr "컨설팅"
-
-#: src/features/homepage/footer.tsx
-msgid "Contact"
-msgstr "연락하다"
 
 #: src/features/ats-checker/messages.ts
 #: src/features/career/workspace/application-packet.tsx
@@ -6408,8 +6436,8 @@ msgid "Couldn't propose these edits: {0}"
 msgstr "다음 수정사항을 제안할 수 없습니다: {0}"
 
 #: src/libs/error-message.ts
-msgid "Couldn't reach Reactive Resume. Check your internet connection, then try again."
-msgstr "Reactive Resume에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도하세요."
+msgid "Couldn't reach Reactive Apply. Check your internet connection, then try again."
+msgstr "Reactive Apply에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도하세요."
 
 #: src/features/documents/import/use-resume-import.ts
 msgid "Couldn't reach the AI provider. Try again in a moment."
@@ -7083,6 +7111,10 @@ msgstr "먼저 문서에서 이력서를 만들거나 가져오세요."
 msgid "Create resume"
 msgstr "이력서 만들기"
 
+#: src/features/homepage/page.tsx
+msgid "Create your account, connect your mailbox, and give your next application a place to land."
+msgstr ""
+
 #: src/features/documents/documents-page.tsx
 #: src/features/resume/share/format.ts
 #: src/routes/builder/$resumeId/-components/document-details.tsx
@@ -7575,7 +7607,6 @@ msgid "Deselect new facts"
 msgstr "새 사실 선택 해제"
 
 #: src/features/homepage/design.tsx
-#: src/features/homepage/header.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -7718,6 +7749,22 @@ msgstr "“{name}” 연결을 해제했습니다."
 msgid "Disconnecting your {providerName} account…"
 msgstr "{providerName} 계정 연결을 해제하는 중…"
 
+#: src/libs/seo.ts
+msgid "Discover jobs, prepare applications, and track employer responses with Gmail or IMAP. An open-source fork of Reactive Resume."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Discover opportunities, prepare your applications, and let recognized employer emails help keep your tracker up to date. Start by connecting your mailbox."
+msgstr ""
+
+#: src/features/auth/layout.tsx
+msgid "Discover roles, prepare your materials, and review employer responses in one place."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Discover your next role"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Discovery preferences saved"
 msgstr ""
@@ -7735,10 +7782,6 @@ msgstr "닫기"
 msgid "Display name"
 msgstr ""
 
-#: src/features/settings/project-links.ts
-msgid "Docs"
-msgstr "문서"
-
 #: src/features/resume/editor/chrome.tsx
 msgid "Document menu: {name}"
 msgstr "문서 메뉴: {name}"
@@ -7746,10 +7789,6 @@ msgstr "문서 메뉴: {name}"
 #: src/features/documents/documents-page.tsx
 msgid "Document type"
 msgstr "문서 유형"
-
-#: src/features/homepage/footer.tsx
-msgid "Documentation"
-msgstr "문서"
 
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
@@ -7808,7 +7847,6 @@ msgstr "공유 안 함"
 
 #: src/features/resume/share/download-menu.tsx
 #: src/features/resume/share/download-tab.tsx
-#: src/features/settings/project-links.ts
 msgid "Donate"
 msgstr "기부하세요"
 
@@ -7954,6 +7992,7 @@ msgstr "초안"
 
 #: src/features/career/workspace/apply.tsx
 #: src/features/documents/document-status.tsx
+#: src/features/homepage/email-preview.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/features/resume/editor/write/entry-row.tsx
 #: src/features/resume/editor/write/entry-view.tsx
@@ -8244,8 +8283,8 @@ msgid "Edit interview…"
 msgstr "인터뷰 편집…"
 
 #: src/features/ats-checker/checker.tsx
-msgid "Edit it in Reactive Resume"
-msgstr "Reactive Resume에서 편집하기"
+msgid "Edit it in Reactive Apply"
+msgstr "Reactive Apply에서 편집하기"
 
 #: src/components/input/chip-input.tsx
 msgid "Edit keyword"
@@ -8418,9 +8457,21 @@ msgstr "이메일 주소가 인식되지 않습니다"
 msgid "email and phone saved"
 msgstr "이메일 및 전화번호 저장됨"
 
+#: src/features/homepage/page.tsx
+msgid "Email connection is optional. Disconnect in Settings whenever you want. You can still add and manage applications yourself."
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Email copies are unavailable on this server. In-app notifications still appear in Today."
 msgstr "이 서버에서는 이메일 사본을 사용할 수 없습니다. 앱 내 알림은 계속 오늘에 표시됩니다."
+
+#: src/features/homepage/header.tsx
+msgid "Email integration"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Email is the missing connection"
+msgstr ""
 
 #. Label for login identifier input that accepts email or username
 #: src/features/auth/pages/login.tsx
@@ -8430,6 +8481,10 @@ msgstr "이메일 또는 사용자 이름"
 #: src/features/settings/profile.tsx
 msgid "email saved"
 msgstr "이메일 저장됨"
+
+#: src/libs/seo.ts
+msgid "Email sync and automatic job tracking"
+msgstr ""
 
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Email the recruiter"
@@ -8742,9 +8797,13 @@ msgstr "근거가 변경되었거나 삭제되었습니다. 재사용하기 전�
 msgid "Exactly the minimum"
 msgstr "정확히 최저 기준"
 
+#: src/features/homepage/email-preview.tsx
+msgid "Example workflow"
+msgstr ""
+
 #: src/features/homepage/sections.tsx
-msgid "Exchange resume feedback, ask questions, and help shape Reactive Resume with the community."
-msgstr "이력서 피드백을 주고받고, 질문하고, 커뮤니티와 함께 Reactive Resume를 만들어 가세요."
+msgid "Exchange resume feedback, ask questions, and help shape Reactive Apply with the community."
+msgstr "이력서 피드백을 주고받고, 질문하고, 커뮤니티와 함께 Reactive Apply를 만들어 가세요."
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Excluded keywords, one per line"
@@ -8953,10 +9012,6 @@ msgstr "빠른 모델"
 msgid "Fast: {0} · Capable: {1}"
 msgstr "빠른 모델: {0} · 고성능 모델: {1}"
 
-#: src/features/homepage/footer.tsx
-msgid "Features"
-msgstr "기능"
-
 #: src/features/career/workspace/practise.tsx
 msgid "Feedback"
 msgstr "피드백"
@@ -8990,6 +9045,14 @@ msgstr "열 줄이기"
 #: src/features/homepage/prepare.tsx
 msgid "Fewer support tickets isn’t backed by a number yet. Say it as something you noticed."
 msgstr "고객 지원 문의 감소는 아직 수치로 뒷받침되지 않습니다. 직접 관찰한 점으로 말하세요."
+
+#: src/features/homepage/email-preview.tsx
+msgid "Fictional Cedar Labs"
+msgstr ""
+
+#: src/features/homepage/email-preview.tsx
+msgid "Fictional Cedar Labs · Recruiting"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9100,6 +9163,10 @@ msgstr "페이지에서 찾기"
 #: src/features/assistant/assistant-panel.tsx
 msgid "Find weak bullets"
 msgstr "약한 목록 항목 찾기"
+
+#: src/features/homepage/page.tsx
+msgid "Finding a role does not submit an application. Reading a message does not send a reply. Your application materials and decisions stay yours."
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Finding roles needs a working web search service. Set it up first, or save jobs manually in Applications."
@@ -9358,8 +9425,8 @@ msgid "For portals and recruiters that ask for Word. Simpler layout."
 msgstr "Word 파일을 요구하는 포털과 채용 담당자용. 더 단순한 레이아웃."
 
 #: src/features/auth/email-text.ts
-msgid "For security, only use links from emails sent by Reactive Resume."
-msgstr "보안을 위해 Reactive Resume에서 보낸 이메일의 링크만 사용하세요."
+msgid "For security, only use links from emails sent by Reactive Apply."
+msgstr "보안을 위해 Reactive Apply에서 보낸 이메일의 링크만 사용하세요."
 
 #: src/features/career/workspace/debrief.tsx
 msgid "For the next round:"
@@ -9436,28 +9503,20 @@ msgid "Found for “{0}” · posting checked {1}"
 msgstr "“{0}”(으)로 발견 · 채용 공고 확인 {1}"
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and the sites being read."
-msgstr "찾은 채용 공고 링크는 Reactive Resume와 해당 사이트에서 읽습니다."
+msgid "Found posting links are read by Reactive Apply and the sites being read."
+msgstr "찾은 채용 공고 링크는 Reactive Apply와 해당 사이트에서 읽습니다."
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and, when needed, {reader} and the sites being read. The reader may charge."
-msgstr "찾은 채용 공고 링크는 Reactive Resume와 필요한 경우 {reader}, 그리고 해당 사이트에서 읽습니다. 리더가 요금을 청구할 수 있습니다."
+msgid "Found posting links are read by Reactive Apply and, when needed, {reader} and the sites being read. The reader may charge."
+msgstr "찾은 채용 공고 링크는 Reactive Apply와 필요한 경우 {reader}, 그리고 해당 사이트에서 읽습니다. 리더가 요금을 청구할 수 있습니다."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "페이지에서 직무와 회사를 찾았습니다. 저장하기 전에 세부 정보를 검토하세요."
 
-#: src/features/auth/layout.tsx
-msgid "Free and open source. Your data stays yours."
-msgstr "무료 오픈 소스. 데이터는 온전히 내 것입니다."
-
 #: src/libs/seo.ts
 msgid "Free ATS resume checker"
 msgstr "무료 ATS 이력서 검사기"
-
-#: src/libs/seo.ts
-msgid "Free resume builder with PDF & Word downloads"
-msgstr "PDF 및 Microsoft Word 다운로드를 지원하는 무료 이력서 빌더"
 
 #: src/libs/seo.ts
 msgid "Free resume templates with PDF examples"
@@ -9475,10 +9534,6 @@ msgstr "자유롭게 꾸밀 수 있고, PDF와 Word로 다운로드하며 워터
 #: src/routes/builder/letter/-components/letter-page.tsx
 msgid "Free-form"
 msgstr "자유 형식"
-
-#: src/libs/seo.ts
-msgid "Free, open-source resume builder. Create, update, and share your resume, with PDF and Word downloads, no ads and no paywall."
-msgstr "무료 오픈 소스 이력서 작성 도구입니다. PDF 및 Word 다운로드, 광고 및 페이월 없이 이력서를 작성, 업데이트 및 공유하세요."
 
 #: src/features/auth/pages/login.tsx
 msgid "Free, with no ads and no paywall"
@@ -9538,6 +9593,14 @@ msgstr "응원하는 개발자들로부터"
 msgid "From Fit"
 msgstr "적합도에서"
 
+#: src/features/career/today.tsx
+msgid "From receipt to next step"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "From setup to your next response"
+msgstr ""
+
 #: src/features/resume/share/format.ts
 msgid "from the assistant or API"
 msgstr "보조자 또는 API에서"
@@ -9561,6 +9624,10 @@ msgstr "커버레터에서"
 #: src/features/assistant/assistant-panel.tsx
 msgid "From your experience entries"
 msgstr "귀하의 경험 항목에서"
+
+#: src/features/homepage/email-preview.tsx
+msgid "From your inbox"
+msgstr ""
 
 #. placeholder {0}: plan.note
 #: src/features/career/knowledge/stories.tsx
@@ -9674,10 +9741,6 @@ msgstr "작업 공간에서 준비하세요: 예상 질문, 만날 사람, 들�
 msgid "Get resume feedback on Discord"
 msgstr "Discord에서 이력서 피드백 받기"
 
-#: src/features/homepage/footer.tsx
-msgid "Get started"
-msgstr "시작하기"
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Getting long. Try “Shorter”, or cut the least specific paragraph."
 msgstr "점점 길어진다. \"더 짧게\" 시도하거나 최소한의 구체적인 단락을 잘라보세요."
@@ -9732,8 +9795,8 @@ msgstr "대시보드로 이동"
 
 #: src/features/feedback/review-page.tsx
 #: src/features/resume/share/web-page-text.ts
-msgid "Go to Reactive Resume"
-msgstr "Reactive Resume로 이동"
+msgid "Go to Reactive Apply"
+msgstr "Reactive Apply로 이동"
 
 #: src/components/layout/error-screen.tsx
 #: src/components/layout/not-found-screen.tsx
@@ -9748,8 +9811,8 @@ msgstr "게시하면 {0}에서 공개됩니다."
 
 #: src/features/resume/share/download-menu.tsx
 #: src/features/resume/share/download-tab.tsx
-msgid "Good luck out there. Reactive Resume stays free because people chip in."
-msgstr "행운을 빕니다. Reactive Resume는 사람들이 칩을 사용하기 때문에 무료로 유지됩니다."
+msgid "Good luck out there. Reactive Apply stays free because people chip in."
+msgstr "행운을 빕니다. Reactive Apply는 사람들이 칩을 사용하기 때문에 무료로 유지됩니다."
 
 #. Authentication provider display name in account settings
 #. Brand name label for Google social sign-in button
@@ -10083,6 +10146,11 @@ msgstr "입사 지원서가 얼마나 멀리까지 가는지"
 msgid "How is the bonus decided, and how much of it was paid out last year?"
 msgstr "보너스는 어떻게 결정되며, 작년에는 얼마나 지급되었나요?"
 
+#: src/features/homepage/footer.tsx
+#: src/features/homepage/header.tsx
+msgid "How it works"
+msgstr ""
+
 #: src/features/career/knowledge/facts.tsx
 msgid "How it's used"
 msgstr "사용 방식"
@@ -10349,14 +10417,6 @@ msgstr "가져오기 진행 상황"
 msgid "Import steps"
 msgstr "가져오기 단계"
 
-#: src/features/career/today.tsx
-msgid "Import the one you have and every section is laid out for you to refine, or start from a blank page."
-msgstr "가지고 있는 이력서를 가져오면 모든 섹션이 정리되어 다듬을 수 있습니다. 빈 페이지에서 시작할 수도 있습니다."
-
-#: src/features/career/today.tsx
-msgid "Import the one you have and every section is laid out for you to refine, or start from a blank page. You can also drop a PDF, Word or JSON file anywhere in this window."
-msgstr "가지고 있는 이력서를 가져오면 모든 섹션이 정리되어 다듬을 수 있습니다. 빈 페이지에서 시작할 수도 있습니다. 이 창 어디에나 PDF, Word 또는 JSON 파일을 놓아도 됩니다."
-
 #: src/features/documents/documents-page.tsx
 msgid "Import the one you have, or start blank."
 msgstr "가지고 있는 파일을 가져오거나, 빈 문서로 시작하세요."
@@ -10368,6 +10428,14 @@ msgstr "가지고 있는 이력서를 가져오면 모든 섹션이 정리되어
 #: src/features/documents/documents-page.tsx
 msgid "Import the resume you have and every section is laid out for you to refine, or start from a blank page. Drop a PDF, Word or JSON file anywhere here."
 msgstr "가지고 있는 이력서를 가져오면 모든 섹션이 정리되어 다듬을 수 있습니다. 빈 페이지에서 시작할 수도 있습니다. 여기 어디에나 PDF, Word 또는 JSON 파일을 놓으세요."
+
+#: src/features/career/today.tsx
+msgid "Import your resume"
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Import your resume and add facts about your work. Prepare a resume and cover letter for each role, then apply with the employer."
+msgstr ""
 
 #: src/features/applications/components/detail/activity.tsx
 #: src/features/documents/import/import-page.tsx
@@ -10554,6 +10622,10 @@ msgstr "면접 완료"
 msgid "Interview in {duration}"
 msgstr "{duration} 후 면접"
 
+#: src/features/homepage/page.tsx
+msgid "Interview invitations, screening requests, and coding assessments appear in Today."
+msgstr ""
+
 #: src/features/mail-sync/triage-banner.tsx
 msgid "Interview invite"
 msgstr ""
@@ -10625,8 +10697,8 @@ msgid "Is equity part of the offer?"
 msgstr "오퍼에 지분이 포함되나요?"
 
 #: src/features/homepage/faq.tsx
-msgid "Is Reactive Resume really free?"
-msgstr "Reactive Resume는 정말 무료인가요?"
+msgid "Is Reactive Apply really free?"
+msgstr "Reactive Apply는 정말 무료인가요?"
 
 #: src/features/career/offers.tsx
 msgid "Is there a bonus, and what does it depend on?"
@@ -10805,6 +10877,10 @@ msgstr "직무 설명"
 msgid "Job discovery filters"
 msgstr ""
 
+#: src/features/homepage/footer.tsx
+msgid "Job discovery, email sync, and application tracking. Together."
+msgstr ""
+
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Job dismissed"
 msgstr ""
@@ -10863,10 +10939,6 @@ msgstr "지원 현황 관리"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Jobs"
 msgstr "일자리"
-
-#: src/features/homepage/footer.tsx
-msgid "Join Discord"
-msgstr "Discord 참여하기"
 
 #: src/features/homepage/sections.tsx
 msgid "Join the Discord community"
@@ -11405,10 +11477,6 @@ msgstr "비워 두었습니다. 뒷받침할 수 있을 때만 나중에 추가�
 msgid "Legacy Word files aren't supported. Open the file in Word and save it as .docx first."
 msgstr "레거시 Word 파일은 지원되지 않습니다. Word에서 파일을 열고 먼저 .docx로 저장합니다."
 
-#: src/features/homepage/footer.tsx
-msgid "Legal"
-msgstr "법적 고지"
-
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Legal"
@@ -11434,6 +11502,10 @@ msgstr "길이 자체는 결함이 아니며, 보편적인 한 페이지 규칙�
 #: src/features/assistant/conversation.tsx
 msgid "Let the assistant search facts and stories you share with all applications, read-only"
 msgstr "모든 지원과 공유하는 사실과 스토리를 어시스턴트가 읽기 전용으로 검색하도록 허용"
+
+#: src/features/homepage/page.tsx
+msgid "Let the replies update you"
+msgstr ""
 
 #: src/features/settings/ai/mcp.tsx
 msgid "Lets an AI client work with your documents and applications. Sign in from the client, or use an API key."
@@ -11546,10 +11618,6 @@ msgctxt "Application workspace tab: earlier results kept for this job"
 msgid "Library"
 msgstr "라이브러리"
 
-#: src/features/homepage/footer.tsx
-msgid "Licensed under <0>MIT</0>"
-msgstr "<0>MIT</0> 라이선스"
-
 #: src/features/ats-checker/messages.ts
 msgid "Ligatures can drop letters out of words such as \"workflow\"."
 msgstr "합자(리게이처)는 \"workflow\"와 같은 단어에서 글자를 누락시킬 수 있습니다."
@@ -11619,12 +11687,12 @@ msgid "Link a fact to practice this story"
 msgstr "이 이야기를 연습하려면 사실을 연결하세요"
 
 #: src/features/applications/components/application-form-sheet.tsx
-msgid "Link a Reactive Resume (recommended)"
-msgstr "Reactive Resume 연결 (권장)"
+msgid "Link a Reactive Apply (recommended)"
+msgstr "Reactive Apply 연결 (권장)"
 
 #: src/features/applications/components/application-form-sheet.tsx
-msgid "Link a Reactive Resume to use a fit check against each requirement and tailoring."
-msgstr "각 요건에 대한 적합도 확인과 맞춤화를 사용하려면 Reactive Resume 이력서를 연결하세요."
+msgid "Link a Reactive Apply to use a fit check against each requirement and tailoring."
+msgstr "각 요건에 대한 적합도 확인과 맞춤화를 사용하려면 Reactive Apply 이력서를 연결하세요."
 
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
@@ -12030,12 +12098,12 @@ msgid "Made {0} of {1} public. Letters have no public link, and locked documents
 msgstr "{1}개 중 {0}개를 공개로 전환했습니다. 레터에는 공개 링크가 없으며, 잠긴 서류는 그대로 둡니다."
 
 #: src/features/resume/share/web-page-text.ts
-msgid "Made with Reactive Resume"
-msgstr "Reactive Resume로 제작"
+msgid "Made with Reactive Apply"
+msgstr "Reactive Apply로 제작"
 
 #: src/features/resume/share/web-page-text.ts
-msgid "Made with Reactive Resume, free and open source"
-msgstr "Reactive Resume로 제작되었으며 무료 오픈 소스입니다."
+msgid "Made with Reactive Apply, free and open source"
+msgstr "Reactive Apply로 제작되었으며 무료 오픈 소스입니다."
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -12110,6 +12178,10 @@ msgstr "비공개로 전환"
 #: src/features/documents/documents-page.tsx
 msgid "Make public"
 msgstr "공개로 전환"
+
+#: src/features/homepage/page.tsx
+msgid "Make the application yours"
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Make the opening stronger"
@@ -13530,7 +13602,7 @@ msgstr "경력 섹션을 찾을 수 없습니다."
 msgid "No. {number} · {name}"
 msgstr "번호 {number} · {name}"
 
-#. Receipt line amount for something Reactive Resume doesn't have, e.g. ads.
+#. Receipt line amount for something Reactive Apply doesn't have, e.g. ads.
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/homepage/sections.tsx
 msgid "none"
@@ -14424,9 +14496,17 @@ msgstr "이력서 열기"
 msgid "Open sent version"
 msgstr "보낸 버전 열기"
 
+#: src/features/homepage/page.tsx
+msgid "Open Settings → Preferences → Email Sync. Connect Gmail when available, or use an IMAP mailbox with an app password."
+msgstr ""
+
 #: src/features/resume/share/web-page-text.ts
 msgid "Open Share"
 msgstr "공유 열기"
+
+#: src/features/homepage/page.tsx
+msgid "Open source. Built on Reactive Resume. You stay in control."
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Open stories"
@@ -14521,6 +14601,14 @@ msgstr "선택 사항"
 msgid "Optional · none selected"
 msgstr "선택 사항 · 선택 안 함"
 
+#: src/features/homepage/page.tsx
+msgid "Optional browser push alerts help you notice employer requests."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Optional. You can explore jobs and manage applications without connecting email."
+msgstr ""
+
 #: src/components/ui/combobox.tsx
 #: src/features/documents/documents-page.tsx
 msgid "Options"
@@ -14601,6 +14689,10 @@ msgstr "원본 채용 공고(PDF)"
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Original posting PDF"
 msgstr "원본 채용 공고 PDF"
+
+#: src/features/homepage/footer.tsx
+msgid "Original project"
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 #: src/features/resume/editor/write/rich-text-editor.tsx
@@ -14888,7 +14980,6 @@ msgstr "비밀번호가 설정되었습니다. 이제 비밀번호로도 로그�
 msgid "Paste a job link or posting, then check the role and company."
 msgstr "채용 링크나 채용 공고를 붙여넣은 후 역할과 회사를 확인하세요."
 
-#: src/features/career/today.tsx
 #: src/routes/dashboard/applications/index.tsx
 msgid "Paste a job link. The posting is kept, so Check, the assistant and your letter can use it."
 msgstr "채용 링크를 붙여넣으세요. 채용 공고가 보관되어 검토, 어시스턴트, 레터에서 사용할 수 있습니다."
@@ -15000,8 +15091,8 @@ msgid "PDF, JSON and LinkedIn files import on this device without it."
 msgstr "PDF, JSON, LinkedIn 파일은 없어도 이 기기에서 가져옵니다."
 
 #: src/features/homepage/faq.tsx
-msgid "PDF, Word (DOCX), Markdown and JSON. The JSON export imports back into any Reactive Resume, including one you host yourself, so your data is never locked in."
-msgstr "PDF, Word (DOCX), Markdown 그리고 JSON. 그만큼 JSON 수출 수입을 다시 어떤 국가로든 Reactive Resume, 귀하가 직접 호스팅하는 것을 포함하여 귀하의 데이터가 결코 잠겨 있지 않습니다."
+msgid "PDF, Word (DOCX), Markdown and JSON. The JSON export imports back into any Reactive Apply, including one you host yourself, so your data is never locked in."
+msgstr "PDF, Word (DOCX), Markdown 그리고 JSON. 그만큼 JSON 수출 수입을 다시 어떤 국가로든 Reactive Apply, 귀하가 직접 호스팅하는 것을 포함하여 귀하의 데이터가 결코 잠겨 있지 않습니다."
 
 #: src/features/documents/documents-page.tsx
 #: src/features/documents/import/import-page.tsx
@@ -15190,6 +15281,10 @@ msgstr "준비 계획 세우기"
 #: src/features/career/shared.tsx
 msgid "Planning your week"
 msgstr "이번 주 계획 세우는 중"
+
+#: src/features/homepage/email-preview.tsx
+msgid "Platform Engineer"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Play the list of languages"
@@ -15440,8 +15535,6 @@ msgid "Preferences · what you are looking for"
 msgstr "선호 사항 · 찾고 있는 것"
 
 #: src/features/career/today.tsx
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/prepare.tsx
 msgid "Prepare"
 msgstr "준비"
@@ -15629,10 +15722,6 @@ msgstr "이 지원에서만 비공개"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Private. Only you can see it."
 msgstr "사적인. 오직 당신만이 그것을 볼 수 있습니다."
-
-#: src/features/homepage/footer.tsx
-msgid "Product"
-msgstr "제품"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -15953,16 +16042,28 @@ msgstr "Re: 시니어 프로덕트 디자이너"
 
 #: src/features/settings/root.tsx
 #: src/routes/dashboard/settings/route.tsx
-msgid "Reactive Resume {__APP_VERSION__} · MIT"
-msgstr "Reactive Resume {__APP_VERSION__} · MIT"
+msgid "Reactive Apply {__APP_VERSION__} · MIT"
+msgstr "Reactive Apply {__APP_VERSION__} · MIT"
+
+#: src/features/homepage/footer.tsx
+msgid "Reactive Apply is an independent fork of <0>Reactive Resume</0>, created by <1>Amruth Pillai</1> and developed with its open-source contributors."
+msgstr ""
+
+#: src/features/settings/preferences.tsx
+msgid "Reactive Apply is translated by volunteers."
+msgstr "Reactive Apply는 자원봉사자들이 번역합니다."
+
+#: src/features/homepage/footer.tsx
+msgid "Reactive Apply source"
+msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Reactive Resume is open source under the MIT License. Amruth Pillai and a community of contributors keep it running, and donations pay for hosting and development. There’s no paid tier."
 msgstr "Reactive Resume는 MIT 라이선스의 오픈 소스입니다. Amruth Pillai와 기여자 커뮤니티가 운영하며, 호스팅과 개발 비용은 기부로 충당합니다. 유료 요금제는 없습니다."
 
-#: src/features/settings/preferences.tsx
-msgid "Reactive Resume is translated by volunteers."
-msgstr "Reactive Resume는 자원봉사자들이 번역합니다."
+#: src/features/homepage/page.tsx
+msgid "Reactive Resume provides the editor, templates, and career tools. Reactive Apply connects that foundation to your inbox and job discovery."
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -16226,6 +16327,14 @@ msgstr "수신인"
 msgid "Recipient, date and greeting are filled in. The body is yours."
 msgstr "받는 사람, 날짜, 인사말이 채워집니다. 본문은 직접 작성하세요."
 
+#: src/features/homepage/email-preview.tsx
+msgid "Recognized receipt matched to your draft"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Recognized receipts update matching drafts. Interview invites and assessments surface in Today. Confirm unmatched receipts before adding them."
+msgstr ""
+
 #: src/features/settings/ai/provider-model.tsx
 msgid "Recommended"
 msgstr "추천"
@@ -16446,8 +16555,6 @@ msgstr "근무지 이전"
 
 #: src/features/assistant/remember-message.tsx
 #: src/features/career/shared.tsx
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/remember.tsx
 msgid "Remember"
 msgstr "기억하기"
@@ -16851,7 +16958,6 @@ msgstr "오퍼에 답변 · {late}"
 msgid "Reply to the offer by {0} · {deadlineRelative}. You send from your own email; nothing is sent from here."
 msgstr "{0}까지 오퍼에 답변하세요 · {deadlineRelative}. 답장은 내 이메일에서 보내며, 여기서는 아무것도 전송되지 않습니다."
 
-#: src/features/homepage/footer.tsx
 #: src/features/homepage/sections.tsx
 #: src/features/settings/project-links.ts
 msgid "Report a bug"
@@ -16909,7 +17015,7 @@ msgstr "비밀번호 재설정"
 msgid "Reset width"
 msgstr "너비 초기화"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Reset your {appName} password"
 msgstr "{appName} 비밀번호 재설정"
@@ -16930,10 +17036,6 @@ msgstr "비밀번호를 재설정하는 중입니다…"
 #: src/features/resume/editor/chrome/shell.tsx
 msgid "Resize panel"
 msgstr "패널 크기 조정"
-
-#: src/features/homepage/footer.tsx
-msgid "Resources"
-msgstr "리소스"
 
 #: src/features/career/offer-entry.tsx
 #: src/features/career/offers.tsx
@@ -17260,6 +17362,10 @@ msgstr "다시 검토"
 msgid "Review and use"
 msgstr "검토 후 사용"
 
+#: src/features/homepage/page.tsx
+msgid "Review before you act"
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 msgid "Review before you reuse it"
 msgstr "다시 사용하기 전에 검토하세요"
@@ -17411,10 +17517,6 @@ msgstr ""
 msgid "Roles, places and companies. Starts from your preferences; this schedule keeps its own copy."
 msgstr "직무, 지역, 회사. 선호 사항에서 시작하며 이 스케줄은 별도 사본을 유지합니다."
 
-#: src/features/career/today.tsx
-msgid "Roles, places and what matters to you. New roles are matched against them."
-msgstr "직무, 지역, 중요하게 생각하는 것. 새 직무는 이를 기준으로 매칭됩니다."
-
 #: src/features/career/career-page.tsx
 msgid "Roles, places, pay and ways of working"
 msgstr "직무, 지역, 급여, 근무 방식"
@@ -17565,7 +17667,6 @@ msgid "Save"
 msgstr "저장"
 
 #: src/features/applications/components/add-application-dialog.tsx
-#: src/features/career/today.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
@@ -17765,6 +17866,14 @@ msgstr "문구 저장"
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Save your backup codes"
 msgstr "백업 코드를 저장하세요"
+
+#: src/features/homepage/page.tsx
+msgid "Save your target roles, locations, and preferences. Matched jobs arrive in Today, ready for you to review."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Save your target roles, locations, and preferences. Review matched jobs below and choose Tailor & draft to start an application."
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "saved"
@@ -18363,10 +18472,6 @@ msgstr "선택한 이력서:"
 msgid "Selected template"
 msgstr "선택한 템플릿"
 
-#: src/features/homepage/footer.tsx
-msgid "Self-hosting"
-msgstr "자체 호스팅"
-
 #: src/features/resume/stylesheet/editor.tsx
 msgid "Semantic CSS stylesheet"
 msgstr "시맨틱 CSS 스타일시트"
@@ -18570,6 +18675,10 @@ msgstr "2단계 인증을 켜려면 비밀번호를 설정하세요."
 msgid "Set by you"
 msgstr "내가 설정함"
 
+#: src/features/career/today.tsx
+msgid "Set job preferences"
+msgstr ""
+
 #. Primary action button to add a password to an account without one
 #: src/dialogs/auth/set-password.tsx
 #: src/features/resume/builder/password-dialog.tsx
@@ -18592,6 +18701,10 @@ msgstr "설정"
 msgid "Set up AI"
 msgstr "AI 설정"
 
+#: src/features/career/today.tsx
+msgid "Set up email sync"
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 msgid "Set up two-step verification"
 msgstr "2단계 인증 설정"
@@ -18609,7 +18722,6 @@ msgid "Set up your authenticator app"
 msgstr "인증 앱 설정"
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
 msgid "Set your preferences"
 msgstr "선호 사항 설정"
 
@@ -18660,8 +18772,6 @@ msgid "Shadow width"
 msgstr "그림자 너비"
 
 #: src/features/documents/document-actions.tsx
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/share.tsx
 #: src/features/resume/share/share-panel.tsx
 #: src/features/resume/share/web-page-text.ts
@@ -18781,8 +18891,8 @@ msgid "Show"
 msgstr "펼치기"
 
 #: src/features/resume/share/share-panel.tsx
-msgid "Show “Made with Reactive Resume”"
-msgstr "“Reactive Resume로 제작” 표시"
+msgid "Show “Made with Reactive Apply”"
+msgstr "“Reactive Apply로 제작” 표시"
 
 #. placeholder {0}: i18n.number(Math.min(remaining, COLUMN_PAGE_SIZE))
 #: src/features/applications/components/board.tsx
@@ -18860,6 +18970,10 @@ msgstr "간략히 보기"
 #: src/features/resume/editor/write/fields.tsx
 msgid "Show link in title"
 msgstr "제목에 링크 표시"
+
+#: src/features/homepage/page.tsx
+msgid "Show me how"
+msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 #: src/features/resume/editor/check/writing-tab.tsx
@@ -18960,7 +19074,6 @@ msgstr "사이드바는 종종 마지막으로 읽히거나 기본 열에 혼합
 #: src/features/auth/components/guest-banner.tsx
 #: src/features/auth/pages/consent.tsx
 #: src/features/auth/pages/login.tsx
-#: src/features/homepage/footer.tsx
 #: src/features/homepage/marketing-layout.tsx
 #: src/features/homepage/ui.tsx
 #: src/routes/auth/login.tsx
@@ -19119,6 +19232,7 @@ msgstr "단일 열 구성에 세련되고 진중한 느낌을 더한 템플릿�
 msgid "Single-key shortcuts"
 msgstr "단일 키 단축키"
 
+#: src/features/homepage/header.tsx
 #: src/features/homepage/marketing-layout.tsx
 msgid "Site"
 msgstr "사이트"
@@ -19272,7 +19386,7 @@ msgstr "일부 텍스트가 회전되어 있습니다."
 msgid "Some uploaded files were skipped. Check upload-manifest.json in the archive."
 msgstr "일부 업로드한 파일을 건너뛰었습니다. 압축 파일의 upload-manifest.json을 확인하세요."
 
-#. Email change approval. appName: Reactive Resume; previousEmail and newEmail are email addresses
+#. Email change approval. appName: Reactive Apply; previousEmail and newEmail are email addresses
 #: src/features/auth/email-text.ts
 msgid "Someone asked to change your {appName} email from {previousEmail} to {newEmail}."
 msgstr "누군가 {appName} 이메일을 {previousEmail}에서 {newEmail}(으)로 변경하도록 요청했습니다."
@@ -19301,10 +19415,6 @@ msgstr "정렬: {0}"
 #: src/features/settings/project-links.ts
 msgid "Source"
 msgstr "출처"
-
-#: src/features/homepage/footer.tsx
-msgid "Source code"
-msgstr "소스 코드"
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "Source employer"
@@ -19351,6 +19461,10 @@ msgstr "\"2022년 3월\"처럼 월을 정확히 표기하세요."
 #: src/features/assistant/assistant-panel.tsx
 msgid "Spelling, length and what's missing"
 msgstr "맞춤법, 길이, 빠진 내용"
+
+#: src/features/homepage/page.tsx
+msgid "Spend less time updating.<0/>More time moving forward."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 #: src/features/career/workspace/saved.tsx
@@ -19470,10 +19584,6 @@ msgstr "표준 답변"
 msgid "Standard section headings"
 msgstr "표준 섹션 제목"
 
-#: src/features/homepage/header.tsx
-msgid "Star Reactive Resume on GitHub"
-msgstr "GitHub의 스타 Reactive Resume"
-
 #: src/features/homepage/sections.tsx
 msgid "Stars on GitHub"
 msgstr "GitHub 스타"
@@ -19494,7 +19604,6 @@ msgstr "회고 시작"
 msgid "Start a resume or a cover letter: blank, from a copy, or from a file."
 msgstr "이력서나 커버레터를 시작하세요: 빈 문서, 사본, 또는 파일에서."
 
-#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/documents/import/import-page.tsx
 msgid "Start blank"
@@ -19566,9 +19675,13 @@ msgstr "입력을 시작하세요. 초안을 작성하려면 먼저 이력서나
 msgid "Start with the sections most resumes have."
 msgstr "대부분의 이력서에 있는 섹션부터 시작하세요."
 
-#: src/features/career/today.tsx
-msgid "Start with your resume"
-msgstr "이력서로 시작하기"
+#: src/features/homepage/page.tsx
+msgid "Start with your mailbox. Reactive Apply connects the jobs you find, the applications you prepare, and the replies that come back."
+msgstr ""
+
+#: src/features/homepage/ui.tsx
+msgid "Start your job search"
+msgstr ""
 
 #. Title on the registration page
 #: src/features/auth/pages/register.tsx
@@ -19710,10 +19823,6 @@ msgstr "스토리 · 부분별로 작성"
 msgid "Stories to bring"
 msgstr "가져갈 스토리"
 
-#: src/features/homepage/header.tsx
-msgid "Story"
-msgstr "이야기"
-
 #: src/features/homepage/remember.tsx
 msgid "Story · 5 of 5 parts"
 msgstr "스토리 · 5/5 부분"
@@ -19782,10 +19891,6 @@ msgstr "제출된 자기소개서: {0}"
 msgid "Submitted attached resume: {0}"
 msgstr "제출된 이력서: {0}"
 
-#: src/features/homepage/footer.tsx
-msgid "Subreddit"
-msgstr "서브레딧"
-
 #: src/features/career/workspace/prepare.tsx
 msgid "Success at 90 days · next step"
 msgstr "90일 후의 성공 · 다음 단계"
@@ -19845,6 +19950,11 @@ msgstr "요약"
 msgid "Support"
 msgstr "지원하다"
 
+#: src/features/homepage/footer.tsx
+#: src/features/settings/project-links.ts
+msgid "Support Reactive Resume"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 #: src/features/career/workspace/fit.tsx
 #: src/features/homepage/prepare.tsx
@@ -19881,16 +19991,6 @@ msgstr "끄기"
 msgid "Switch model"
 msgstr "모델 전환"
 
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
-msgid "Switch to dark mode"
-msgstr "어두운 모드로 전환"
-
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
-msgid "Switch to light mode"
-msgstr "조명 모드로 전환"
-
 #: src/features/resume/editor/check/issues.ts
 msgid "Switch to one column"
 msgstr "하나의 열로 전환"
@@ -19899,8 +19999,16 @@ msgstr "하나의 열로 전환"
 msgid "Switched to one column"
 msgstr "1개 열로 전환됨"
 
+#: src/features/career/today.tsx
+msgid "Sync is periodic. Check your mailbox for urgent requests and review detected updates."
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Sync needs attention. Check mailbox credentials or reconnect."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Sync runs periodically while the background service is available. Classification can miss a message or need correction. Check your mailbox for urgent requests."
 msgstr ""
 
 #: src/features/resume/builder/draft.ts
@@ -19965,7 +20073,6 @@ msgstr "이전 태그: {0}"
 msgid "Tags…"
 msgstr "태그…"
 
-#: src/features/homepage/header.tsx
 #: src/features/homepage/tailor.tsx
 msgid "Tailor"
 msgstr "직업 설명에 적응"
@@ -20083,6 +20190,10 @@ msgstr "주도했던 제품 개선 사례를 말씀해 주세요. 어떻게 기�
 msgid "Tell me about a time you disagreed with a colleague. How did you resolve it?"
 msgstr "동료와 의견이 달랐던 때를 말씀해 주세요. 어떻게 해결했나요?"
 
+#: src/features/career/today.tsx
+msgid "Tell us what you're looking for"
+msgstr ""
+
 #: src/libs/locale.ts
 msgid "Telugu"
 msgstr "텔루구어"
@@ -20125,6 +20236,10 @@ msgstr "템플릿 × {templates}"
 #: src/features/career/offers.tsx
 msgid "Terms"
 msgstr "조건"
+
+#: src/features/homepage/footer.tsx
+msgid "Terms of Service"
+msgstr ""
 
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Terms the pasted posting stresses, looked for in your file's text."
@@ -20239,6 +20354,10 @@ msgstr "태국어"
 #: src/features/homepage/sections.tsx
 msgid "Thank you for keeping it free."
 msgstr "무료로 보관해 주셔서 감사합니다."
+
+#: src/features/homepage/email-preview.tsx
+msgid "Thanks for applying, Alex."
+msgstr ""
 
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sam. Here’s one: at Northwind Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
@@ -20778,6 +20897,10 @@ msgstr "이유는 Insights에 보관됩니다. 연결된 문서는 건드리지 
 msgid "The records aren't visible yet. Check again later."
 msgstr "아직 레코드가 확인되지 않습니다. 나중에 다시 확인하세요."
 
+#: src/features/homepage/page.tsx
+msgid "The reply arrives.<0/>Your tracker catches up."
+msgstr ""
+
 #: src/routes/builder/letter/-components/design-panel.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "the resume"
@@ -20791,6 +20914,10 @@ msgstr "이력서 “{0}”"
 #: src/features/resume/share/history-tab.tsx
 msgid "The resume as it is"
 msgstr "이력서는 그대로"
+
+#: src/features/homepage/footer.tsx
+msgid "The resume editor, templates, exports, and career workspace come from their work. This fork adds email-driven tracking and integrated job discovery. Thank you to everyone who built the foundation."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 msgid "The resume editor."
@@ -21141,8 +21268,8 @@ msgid "This file isn't a readable image. Choose a PNG, JPEG, WebP or GIF photo."
 msgstr "읽을 수 있는 이미지 파일이 아닙니다. PNG, JPEG, WebP 또는 GIF 사진을 선택하세요."
 
 #: src/features/documents/import/use-resume-import.ts
-msgid "This file type can't be imported. Use a PDF, Word, Reactive Resume or JSON Resume file, or a LinkedIn export (.zip)."
-msgstr "이 파일 형식은 가져올 수 없습니다. PDF, Word, Reactive Resume 또는 JSON Resume 파일이나 LinkedIn 내보내기(.zip)를 사용하세요."
+msgid "This file type can't be imported. Use a PDF, Word, Reactive Apply or JSON Resume file, or a LinkedIn export (.zip)."
+msgstr "이 파일 형식은 가져올 수 없습니다. PDF, Word, Reactive Apply 또는 JSON Resume 파일이나 LinkedIn 내보내기(.zip)를 사용하세요."
 
 #: src/features/ats-checker/messages.ts
 msgid "This file uses a lot of different fonts."
@@ -21173,8 +21300,8 @@ msgid "This is not a common resume page size."
 msgstr "일반적인 이력서 페이지 크기가 아닙니다."
 
 #: src/features/documents/import/use-resume-import.ts
-msgid "This JSON isn't a Reactive Resume or JSON Resume file."
-msgstr "이 JSON은 Reactive Resume 또는 JSON Resume 파일이 아닙니다."
+msgid "This JSON isn't a Reactive Apply or JSON Resume file."
+msgstr "이 JSON은 Reactive Apply 또는 JSON Resume 파일이 아닙니다."
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "This letter and “{resumeName}” as two PDFs, named to match."
@@ -21671,17 +21798,13 @@ msgstr "{0}개 추적"
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "지원 중인 공고를 추적하고 보낸 이력서를 연결하세요."
 
-#: src/features/career/today.tsx
-msgid "Track application updates and requests from employers in one place."
-msgstr ""
-
 #: src/features/settings/applicant-integrations.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
-msgid "Tracked using Reactive Resume"
-msgstr "Reactive Resume로 추적"
+msgid "Tracked using Reactive Apply"
+msgstr "Reactive Apply로 추적"
 
 #: src/features/homepage/sections.tsx
 msgid "Tracking"
@@ -21733,10 +21856,6 @@ msgstr "이 이력서를 {language}(으)로 번역하세요. 이름, 날짜, 숫
 msgid "Translated into {languageCount} languages."
 msgstr "{languageCount}개 언어로 번역되었습니다."
 
-#: src/features/homepage/footer.tsx
-msgid "Translations"
-msgstr "번역"
-
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
 #: src/features/settings/root.tsx
@@ -21767,7 +21886,6 @@ msgstr "이 기기를 30일 동안 신뢰"
 msgid "Try {0}"
 msgstr "{0}를 사용해 보세요"
 
-#: src/features/career/today.tsx
 #: src/features/documents/documents-page.tsx
 msgid "Try a sample"
 msgstr "샘플을 사용해 보세요"
@@ -21946,10 +22064,6 @@ msgstr "두 가지 날짜 형식이 발견되었습니다."
 #: src/features/career/offers.tsx
 msgid "Two offers, each in its own currency and pay period."
 msgstr "각각 고유한 통화와 급여 주기를 가진 오퍼 두 개."
-
-#: src/features/auth/layout.tsx
-msgid "Two resumes made with Reactive Resume"
-msgstr "Reactive Resume로 만든 이력서 두 개"
 
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Two rows: company, then position"
@@ -22158,6 +22272,10 @@ msgstr "잠금 해제"
 msgid "Unlock editing"
 msgstr "편집 잠금 해제"
 
+#: src/features/homepage/page.tsx
+msgid "Unmatched application receipts wait for your confirmation."
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "unnamed key"
 msgstr "이름 없는 키"
@@ -22263,6 +22381,10 @@ msgstr "사진 업로드 중…"
 msgctxt "Template style tag"
 msgid "Uppercase headings"
 msgstr "대문자 제목"
+
+#: src/features/settings/project-links.ts
+msgid "Upstream docs"
+msgstr ""
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "US Letter"
@@ -22665,7 +22787,7 @@ msgstr "그곳에서 인증한 후 다시 시도하세요."
 msgid "Verify your email"
 msgstr "이메일을 인증하세요"
 
-#. Email preview text. appName: Reactive Resume
+#. Email preview text. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "Verify your email for {appName}"
 msgstr "{appName} 이메일을 인증하세요"
@@ -22850,10 +22972,14 @@ msgstr "AI 없이 가져오는 방법"
 msgid "WCAG 2.1 AA"
 msgstr "WCAG 2.1 AA"
 
-#. Password reset email. appName: Reactive Resume
+#. Password reset email. appName: Reactive Apply
 #: src/features/auth/email-text.ts
 msgid "We received a request to reset your {appName} password."
 msgstr "{appName} 비밀번호 재설정 요청을 받았습니다."
+
+#: src/features/homepage/email-preview.tsx
+msgid "We received your application for Platform Engineer."
+msgstr ""
 
 #: src/features/settings/account/profile.tsx
 msgid "We sent a confirmation link to {email}. Open it to finish the change."
@@ -22956,6 +23082,10 @@ msgstr "굵기"
 #: src/features/auth/pages/login.tsx
 msgid "Welcome back"
 msgstr "다시 오신 것을 환영합니다"
+
+#: src/features/career/today.tsx
+msgid "Welcome to Reactive Apply"
+msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
 #: src/features/homepage/prepare.tsx
@@ -23245,10 +23375,6 @@ msgstr "찾고 있는 것"
 msgid "What you've done, in your words"
 msgstr "내가 한 일, 내 말로"
 
-#: src/features/career/today.tsx
-msgid "What you've done, with numbers when you have them. The coach draws on them."
-msgstr "내가 한 일, 가능하면 숫자와 함께. 코치가 이를 활용합니다."
-
 #: src/features/settings/ai/api-keys.tsx
 msgid "What's it for?"
 msgstr "그것은 무엇입니까?"
@@ -23284,10 +23410,6 @@ msgstr "언제부터 시작하시며, 언제까지 답변을 드려야 하나요
 #: src/features/career/offers.tsx
 msgid "When would you start?"
 msgstr "언제부터 근무하나요?"
-
-#: src/features/career/today.tsx
-msgid "When you're ready"
-msgstr "준비되면"
 
 #: src/features/career/knowledge/preferences.tsx
 msgid "Where these are used"
@@ -23523,8 +23645,6 @@ msgid "Worth asking"
 msgstr "물어볼 만한 것"
 
 #. Homepage scene title, one word followed by a full stop
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/write.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
 #: src/routes/builder/$resumeId/-components/editor-shell.tsx
@@ -23710,12 +23830,12 @@ msgid "Yes. Every job you track gets its own workspace: check your fit against t
 msgstr "네. 추적하는 모든 일자리마다 전용 작업 공간이 있습니다. 채용 공고와의 적합도를 확인하고, 한 번 써 둔 이야기로 답변 초안을 작성하고, 면접 전에 짧은 계획을 받고, 피드백을 받으며 소리 내어 연습하고, 끝난 뒤에는 회고할 수 있습니다. 제안이 오면 나란히 비교하세요. 코칭에는 본인의 AI 키가 사용되며, 비교에는 키가 필요하지 않습니다."
 
 #: src/features/homepage/faq.tsx
-msgid "Yes. Import a PDF, a LinkedIn data export, a JSON Resume file or a Reactive Resume export, then pick up where it left off. With an AI provider set up, Word documents work too."
-msgstr "예. PDF, LinkedIn 데이터 내보내기, JSON Resume 파일 또는 Reactive Resume 내보내기를 가져온 다음 중단된 부분부터 시작하세요. AI 공급자를 설정하면 Word 문서도 작동합니다."
+msgid "Yes. Import a PDF, a LinkedIn data export, a JSON Resume file or a Reactive Apply export, then pick up where it left off. With an AI provider set up, Word documents work too."
+msgstr "예. PDF, LinkedIn 데이터 내보내기, JSON Resume 파일 또는 Reactive Apply 내보내기를 가져온 다음 중단된 부분부터 시작하세요. AI 공급자를 설정하면 Word 문서도 작동합니다."
 
 #: src/features/homepage/faq.tsx
-msgid "Yes. Reactive Resume is open source under the MIT License and ships as a Docker image, so it runs on your own server with your own database and storage."
-msgstr "예. Reactive Resume는 MIT License의 오픈 소스이며 Docker 이미지로 제공되므로 자체 데이터베이스와 스토리지를 갖춘 자체 서버에서 실행됩니다."
+msgid "Yes. Reactive Apply is open source under the MIT License and ships as a Docker image, so it runs on your own server with your own database and storage."
+msgstr "예. Reactive Apply는 MIT License의 오픈 소스이며 Docker 이미지로 제공되므로 자체 데이터베이스와 스토리지를 갖춘 자체 서버에서 실행됩니다."
 
 #: src/features/career/coach-thread.tsx
 msgid "Yesterday"
@@ -23892,6 +24012,14 @@ msgstr "내 답변"
 msgid "Your application profile and the checklist work without it."
 msgstr "지원 프로필과 체크리스트는 없어도 작동합니다."
 
+#: src/features/homepage/email-preview.tsx
+msgid "Your application tracker"
+msgstr ""
+
+#: src/features/auth/layout.tsx
+msgid "Your applications, connected to your inbox."
+msgstr ""
+
 #: src/features/assistant/chat.ts
 msgid "Your assistant files can total up to 1 GB. Delete conversations you no longer need."
 msgstr "어시스턴트 파일은 총 1GB까지 저장할 수 있습니다. 더 이상 필요 없는 대화를 삭제하세요."
@@ -24020,6 +24148,10 @@ msgstr "내 경력을 한 페이지에."
 msgid "Your file"
 msgstr "귀하의 파일"
 
+#: src/features/career/today.tsx
+msgid "Your first three steps"
+msgstr ""
+
 #: src/features/career/workspace/prepare.tsx
 msgid "Your focus"
 msgstr "내 집중 분야"
@@ -24043,6 +24175,18 @@ msgstr "제목이 본문 텍스트와 동일하게 보입니다."
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Your headline changed on the resume. The letter updated too."
 msgstr "이력서의 헤드라인이 변경되었습니다. 편지도 업데이트되었습니다."
+
+#: src/features/career/today.tsx
+msgid "Your inbox is part of your job search now."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Your inbox.<0/><1>Your next opportunity.</1>"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Your job search, connected"
+msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
 msgid "your Knowledge"
@@ -24159,10 +24303,6 @@ msgstr "당신의 이력서"
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "your resume and this letter"
 msgstr "이력서와 이 레터"
-
-#: src/features/auth/layout.tsx
-msgid "Your resume and your job search, in one place."
-msgstr "이력서와 구직 활동을 한곳에서."
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Your resume as a web page"

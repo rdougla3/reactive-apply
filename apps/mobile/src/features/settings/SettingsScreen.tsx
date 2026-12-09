@@ -134,11 +134,17 @@ export function SettingsScreen() {
 				/>
 			</View>
 			<SectionHeading title={t`About`} />
-			<ListRow title={t`Help and feedback`} trailing="caret" onPress={() => open("https://docs.rxresu.me")} />
 			<ListRow
-				title={t`Privacy and terms`}
+				title={t`Help and feedback`}
 				trailing="caret"
-				onPress={() => open("https://docs.rxresu.me/legal/privacy-policy")}
+				onPress={() => open("https://github.com/rdougla3/reactive-apply/issues")}
+			/>
+			<ListRow title={t`Privacy and terms`} trailing="caret" onPress={() => open(`${session.server}/privacy`)} />
+			<ListRow
+				title={t`Built on Reactive Resume`}
+				secondary={t`Created by Amruth Pillai and its contributors. MIT licensed.`}
+				trailing="caret"
+				onPress={() => open("https://github.com/reactive-resume/reactive-resume")}
 			/>
 			<ListRow
 				title={t`Version`}

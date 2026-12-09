@@ -110,7 +110,7 @@ function RouteComponent() {
 						</div>
 						<footer className="mt-auto flex max-w-[704px] flex-wrap justify-between gap-4 border-t border-line pt-3 pb-[22px] text-[13px]/[18px] text-ink-2 max-sm:hidden">
 							<p className="text-ink-3">
-								<Trans>Reactive Resume {__APP_VERSION__} · MIT</Trans>
+								<Trans>Reactive Apply {__APP_VERSION__} · MIT</Trans>
 							</p>
 							<p className="text-ink-3">
 								{getProjectLinks().map((link, index) => (

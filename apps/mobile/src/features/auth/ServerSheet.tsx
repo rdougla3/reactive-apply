@@ -77,7 +77,7 @@ export function ServerSheet() {
 					testID="server-address"
 				/>
 				<Text variant="ui" color="ink3">
-					{t`Enter the address you open Reactive Resume at in a browser. The app checks it's a Reactive Resume server that allows app sign-in before you continue.`}
+					{t`Enter the address you open Reactive Apply at in a browser. The app checks it's a Reactive Apply server that allows app sign-in before you continue.`}
 				</Text>
 			</View>
 		</SheetScreen>

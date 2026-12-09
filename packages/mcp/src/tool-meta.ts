@@ -276,7 +276,7 @@ export const TOOL_META = withAnnotationTitles({
 	[T.importResume]: {
 		title: "Import Resume",
 		description: [
-			"Create a new resume from a full ResumeData JSON object (e.g. an exported file from Reactive Resume).",
+			"Create a new resume from a full ResumeData JSON object (e.g. an exported file from Reactive Apply).",
 			"A random name and slug are assigned automatically, like the web importer.",
 			`For small edits to an existing resume, prefer \`${T.patchResume}\` instead of re-importing.`,
 			"Large payloads may exceed MCP client message limits; in that case, use the web UI or the HTTP API.",
@@ -510,7 +510,7 @@ export const TOOL_META = withAnnotationTitles({
 	},
 	[T.exportCoverLetter]: {
 		title: "Export Cover Letter",
-		description: ["Export an independent library cover letter as versioned Reactive Resume cover-letter JSON."].join(
+		description: ["Export an independent library cover letter as versioned Reactive Apply cover-letter JSON."].join(
 			"\n",
 		),
 		outputSchema: toWireObjectSchema(coverLetterDto.export.output),
@@ -520,7 +520,7 @@ export const TOOL_META = withAnnotationTitles({
 	[T.importCoverLetter]: {
 		title: "Import Cover Letter",
 		description: [
-			"Import a versioned Reactive Resume cover-letter JSON document as a new independent library letter.",
+			"Import a versioned Reactive Apply cover-letter JSON document as a new independent library letter.",
 			"Use `export_cover_letter` to obtain the accepted document format.",
 		].join("\n"),
 		outputSchema: toWireObjectSchema(coverLetterDto.import.output),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Headless outbound-only background daemon for Applicant Dashboard (`server-stack`)."""
+"""Headless outbound-only background daemon for Reactive Apply (`server-stack`)."""
 
 from __future__ import annotations
 

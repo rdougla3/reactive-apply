@@ -40,16 +40,16 @@ export function WelcomeScreen() {
 				<Animated.View style={[{ flexDirection: "row", alignItems: "center", gap: 10, paddingTop: 24 }, logo]}>
 					<Logo size={28} />
 					<Text variant="topBarTitle" weight={600} style={{ fontSize: 16 }}>
-						Reactive Resume
+						Reactive Apply
 					</Text>
 				</Animated.View>
 				<Animated.View style={title}>
 					<Text variant="bigNumber" accessibilityRole="header" style={{ letterSpacing: -0.4 }}>
-						{t`Your resume, from first draft to the offer.`}
+						{t`Your inbox. Your next opportunity.`}
 					</Text>
 					<View style={{ paddingTop: 16 }}>
 						<Text variant="body" color="ink2">
-							{t`Write it, tailor it to each job, and keep every application in one place. Free and open source.`}
+							{t`Connect your email, discover roles, and track employer responses. Built on Reactive Resume by Amruth Pillai and its contributors.`}
 						</Text>
 					</View>
 				</Animated.View>

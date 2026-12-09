@@ -248,7 +248,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 			);
 		const register = async (redirect_uris: string[]) => {
 			const response = await post("oauth2/register", {
-				client_name: "Reactive Resume for Android",
+				client_name: "Reactive Apply for Android",
 				redirect_uris,
 				token_endpoint_auth_method: "none",
 				application_type: "native",
@@ -445,7 +445,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 			.join("; ");
 
 		const registration = await post("oauth2/register", {
-			client_name: "Reactive Resume for Android",
+			client_name: "Reactive Apply for Android",
 			redirect_uris: [appCallback],
 			token_endpoint_auth_method: "none",
 			application_type: "native",

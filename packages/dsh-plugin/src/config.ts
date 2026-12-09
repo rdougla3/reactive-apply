@@ -7,7 +7,7 @@ const SERVER_NAME_PATTERN = /^[A-Za-z0-9_-]{1,32}$/;
 export interface Config {
 	/** API key minted at `<url>/dashboard/settings/api-keys`. */
 	apiKey: string;
-	/** Reactive Resume origin, no trailing slash. */
+	/** Reactive Apply origin, no trailing slash. */
 	url: string;
 	/** Tool namespace: tools reach the model as `mcp__<serverName>__<rawName>`. */
 	serverName: string;
@@ -24,7 +24,7 @@ export const Config: z<{ [K in keyof Config]?: Config[K] | null } & Record<strin
 	url: z
 		.string()
 		.default("https://rxresu.me")
-		.description("Reactive Resume origin. Set this for a self-hosted instance."),
+		.description("Reactive Apply origin. Set this for a self-hosted instance."),
 	serverName: z
 		.string()
 		.pattern(SERVER_NAME_PATTERN)

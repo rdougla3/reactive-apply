@@ -14,7 +14,7 @@ function legalShell(title: string, bodyHtml: string): string {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${title} — Applicant Dashboard</title>
+<title>${title} — Reactive Apply</title>
 <style>
   :root { color-scheme: light dark; }
   body {
@@ -45,9 +45,10 @@ function legalShell(title: string, bodyHtml: string): string {
 </head>
 <body>
   <main>
-    <nav><a href="/">&larr; Back to Applicant Dashboard</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></nav>
+    <nav><a href="/">&larr; Back to Reactive Apply</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></nav>
     <article class="card">
       ${bodyHtml}
+      <h2>Open-source attribution</h2><p>Reactive Apply is an independent fork of <a href="https://github.com/reactive-resume/reactive-resume">Reactive Resume</a>, created by Amruth Pillai and developed by its contributors. The original resume editor, templates, exports, and career workspace are their work. The original MIT license and copyright notice are preserved.</p>
     </article>
   </main>
 </body>
@@ -60,7 +61,7 @@ export function handlePrivacyPolicy(): Response {
 			"Privacy Policy",
 			`<h1>Privacy Policy</h1>
 <p><strong>Effective Date:</strong> December 8, 2026</p>
-<p>Applicant Dashboard (<code>applicant.observalabs.link</code>) helps job seekers organize applications, tailor resumes and cover letters, and track application status updates while protecting Personal Identifiable Information (PII).</p>
+<p>Reactive Apply (<code>applicant.observalabs.link</code>) helps job seekers organize applications, tailor resumes and cover letters, and track application status updates while protecting Personal Identifiable Information (PII).</p>
 <h2>1. Data We Collect &amp; How It Is Protected</h2>
 <ul>
   <li><strong>Account Identity:</strong> Email address and display name via Email/Password or Google Sign-In (<code>openid email profile</code>).</li>
@@ -68,7 +69,7 @@ export function handlePrivacyPolicy(): Response {
   <li><strong>Optional Hosted Link Hub:</strong> Records aggregate open and link-click counts per application referral token without storing visitor IP addresses or tracking cookies.</li>
 </ul>
 <h2>2. Google Workspace / Gmail API Limited Use Disclosure</h2>
-<p>Connecting Gmail (<code>https://www.googleapis.com/auth/gmail.readonly</code>) is optional and requested incrementally only when you explicitly connect a mailbox. Applicant Dashboard's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/workspace/workspace-api-user-data-policy" rel="noopener noreferrer">Google Workspace API User Data and Developer Policy</a>, including the Limited Use requirements:</p>
+<p>Connecting Gmail (<code>https://www.googleapis.com/auth/gmail.readonly</code>) is optional and requested incrementally only when you explicitly connect a mailbox. Reactive Apply's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/workspace/workspace-api-user-data-policy" rel="noopener noreferrer">Google Workspace API User Data and Developer Policy</a>, including the Limited Use requirements:</p>
 <ul>
   <li>Inbox queries are restricted to recruitment and job-application status messages.</li>
   <li><strong>Zero Raw Email Retention:</strong> Raw email bodies and attachments are processed ephemerally in memory to classify application receipts, rejections, and interview/assessment inquiries, and are immediately discarded.</li>
@@ -88,7 +89,7 @@ export function handleTermsOfService(): Response {
 			`<h1>Terms of Service</h1>
 <p><strong>Effective Date:</strong> December 8, 2026</p>
 <h2>1. Use of Service</h2>
-<p>Applicant Dashboard provides tools for authoring resumes and cover letters, tracking job applications, and managing personal career links. You retain full ownership of all resumes, cover letters, and career content you create or upload.</p>
+<p>Reactive Apply provides tools for authoring resumes and cover letters, tracking job applications, and managing personal career links. You retain full ownership of all resumes, cover letters, and career content you create or upload.</p>
 <h2>2. User Responsibilities &amp; BYOK AI Keys</h2>
 <p>When configuring Bring-Your-Own-Key (BYOK) AI connections, usage is governed by your agreement with your selected AI provider. You are responsible for reviewing generated cover letters, resumes, and application packets for accuracy prior to submitting them to employers.</p>
 <h2>3. Acceptable Use</h2>

@@ -68,7 +68,7 @@ export function interviewCalendar(application: ResourceOutput<"application">, in
 	const lines = [
 		"BEGIN:VCALENDAR",
 		"VERSION:2.0",
-		"PRODID:-//Reactive Resume//Interviews//EN",
+		"PRODID:-//Reactive Apply//Interviews//EN",
 		"BEGIN:VEVENT",
 		`UID:${escapeICS(`${application.id}-${entry.id}@rxresu.me`)}`,
 		`DTSTAMP:${stamp(now())}`,

@@ -1043,8 +1043,8 @@ msgstr "اجازه دادن"
 
 #. placeholder {0}: request.clientName
 #: src/features/auth/ConsentScreen.tsx
-msgid "Allow {0} to use your Reactive Resume?"
-msgstr "به {0} اجازه استفاده از Reactive Resume داده شود؟"
+msgid "Allow {0} to use your Reactive Apply?"
+msgstr "به {0} اجازه استفاده از Reactive Apply داده شود؟"
 
 #: src/features/builder/share/activity-screen.tsx
 msgid "Allow comments"
@@ -1488,15 +1488,19 @@ msgid "Briefing ready"
 msgstr "گزارش توجیهی آماده است"
 
 #: src/features/today/screen.tsx
-msgid "Bring in your resume"
-msgstr "وارد کردن رزومه"
-
-#: src/features/today/screen.tsx
-msgid "Bring your resume"
-msgstr "رزومه خود را بیاورید"
+msgid "Bring your experience"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Browser push alerts"
+msgstr ""
+
+#: src/features/settings/SettingsScreen.tsx
+msgid "Built on Reactive Resume"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Built on Reactive Resume by Amruth Pillai and its contributors. Reactive Apply adds email sync and job discovery."
 msgstr ""
 
 #: src/api/ai-consent.ts
@@ -1982,6 +1986,10 @@ msgstr "برای جست‌وجوی همه‌چیز متصل شوید."
 
 #: src/features/today/screen.tsx
 msgid "Connect your email"
+msgstr ""
+
+#: src/features/auth/WelcomeScreen.tsx
+msgid "Connect your email, discover roles, and track employer responses. Built on Reactive Resume by Amruth Pillai and its contributors."
 msgstr ""
 
 #: src/features/settings/AIScreen.tsx
@@ -2575,6 +2583,10 @@ msgstr "ساخت رزومه"
 msgid "Created"
 msgstr "ایجاد شده"
 
+#: src/features/settings/SettingsScreen.tsx
+msgid "Created by Amruth Pillai and its contributors. MIT licensed."
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "در حال ساخت رزومه"
@@ -2821,6 +2833,10 @@ msgstr "قطع اتصال «{name}»؟"
 #: src/features/settings/AccessScreens.tsx
 msgid "Disconnected “{0}”."
 msgstr "اتصال «{0}» قطع شد."
+
+#: src/features/today/screen.tsx
+msgid "Discover opportunities, prepare your applications, and let recognized employer emails help keep your tracker up to date. Start by connecting your mailbox."
+msgstr ""
 
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
@@ -3171,8 +3187,8 @@ msgid "Enter one of your saved backup codes."
 msgstr "یکی از کدهای پشتیبان ذخیره‌شده را وارد کنید."
 
 #: src/features/auth/ServerSheet.tsx
-msgid "Enter the address you open Reactive Resume at in a browser. The app checks it's a Reactive Resume server that allows app sign-in before you continue."
-msgstr "آدرسی را که در آن باز می‌کنید Reactive Resume را در مرورگر وارد کنید. این برنامه بررسی می‌کند که سرور Reactive Resume است که اجازه می‌دهد قبل از ادامه وارد برنامه شوید."
+msgid "Enter the address you open Reactive Apply at in a browser. The app checks it's a Reactive Apply server that allows app sign-in before you continue."
+msgstr "آدرسی را که در آن باز می‌کنید Reactive Apply را در مرورگر وارد کنید. این برنامه بررسی می‌کند که سرور Reactive Apply است که اجازه می‌دهد قبل از ادامه وارد برنامه شوید."
 
 #: src/features/settings/providers.ts
 msgid "Enter the API base URL of your service and test again."
@@ -3505,12 +3521,12 @@ msgid "Found {0} sections"
 msgstr "{0} بخش پیدا شد"
 
 #: src/api/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and the sites being read."
-msgstr "لینک‌های آگهیِ پیدا‌شده را Reactive Resume و سایت‌های خوانده‌شده می‌خوانند."
+msgid "Found posting links are read by Reactive Apply and the sites being read."
+msgstr "لینک‌های آگهیِ پیدا‌شده را Reactive Apply و سایت‌های خوانده‌شده می‌خوانند."
 
 #: src/api/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and, when needed, {reader} and the sites being read. The reader may charge."
-msgstr "لینک‌های آگهیِ پیدا‌شده را Reactive Resume و در صورت نیاز {reader} و سایت‌های خوانده‌شده می‌خوانند. ممکن است خواننده هزینه بگیرد."
+msgid "Found posting links are read by Reactive Apply and, when needed, {reader} and the sites being read. The reader may charge."
+msgstr "لینک‌های آگهیِ پیدا‌شده را Reactive Apply و در صورت نیاز {reader} و سایت‌های خوانده‌شده می‌خوانند. ممکن است خواننده هزینه بگیرد."
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Found the role and company. Review before saving."
@@ -3605,8 +3621,8 @@ msgid "Gmail connection is unavailable for this account. Use IMAP or contact the
 msgstr ""
 
 #: src/features/public/feedback.tsx
-msgid "Go to Reactive Resume"
-msgstr "رفتن به Reactive Resume"
+msgid "Go to Reactive Apply"
+msgstr "رفتن به Reactive Apply"
 
 #: src/features/documents/search.tsx
 msgid "Go to…"
@@ -3726,10 +3742,6 @@ msgstr "چگونه پایان یافت؟"
 msgid "How far they got"
 msgstr "تا کجا پیش رفتند"
 
-#: src/features/today/screen.tsx
-msgid "How it works"
-msgstr "نحوه کار"
-
 #: src/features/documents/import.tsx
 msgid "How to read it"
 msgstr "راهنمای خواندن"
@@ -3810,17 +3822,8 @@ msgstr ""
 msgid "Import"
 msgstr "وارد کردن"
 
-#: src/features/today/screen.tsx
-msgid "Import a file or start from a template"
-msgstr "فایلی وارد کنید یا با قالب شروع کنید"
-
-#: src/features/today/screen.tsx
-msgid "Import a PDF or Word file and we'll fill in every section. You can check each one after."
-msgstr "فایل PDF یا Word وارد کنید تا همه بخش‌ها پر شوند. سپس می‌توانید هرکدام را بررسی کنید."
-
 #: src/features/documents/import.tsx
 #: src/features/documents/new.tsx
-#: src/features/today/screen.tsx
 msgid "Import a resume"
 msgstr "وارد کردن رزومه"
 
@@ -3840,6 +3843,10 @@ msgstr "وارد کردن یا ایجاد رزومه"
 msgid "Import past 30 days"
 msgstr ""
 
+#: src/features/today/screen.tsx
+msgid "Import your resume. Prepare your materials for each role, then apply with the employer."
+msgstr ""
+
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
 msgstr "{imported} درخواست وارد شد."
@@ -3850,8 +3857,8 @@ msgid "Imported {imported} applications. {0} rows had no company or role."
 msgstr "{imported} درخواست وارد شد. {0} ردیف فاقد شرکت یا عنوان شغلی بود."
 
 #: src/features/builder/download/download-screen.tsx
-msgid "Imports back into Reactive Resume"
-msgstr "دوباره در Reactive Resume وارد می‌شود"
+msgid "Imports back into Reactive Apply"
+msgstr "دوباره در Reactive Apply وارد می‌شود"
 
 #: src/features/builder/description/DescriptionScreen.tsx
 #: src/features/builder/entry/EntryScreen.tsx
@@ -4523,10 +4530,6 @@ msgstr "تطبیق"
 msgid "Match my resume"
 msgstr "تطبیق رزومه من"
 
-#: src/features/today/screen.tsx
-msgid "Match the resume, write the letter, track it"
-msgstr "تطبیق رزومه، نوشتن نامه، پیگیری درخواست"
-
 #: src/features/job-feed/feed.tsx
 msgid "Matched jobs"
 msgstr ""
@@ -5087,8 +5090,8 @@ msgid "No proposed edits yet."
 msgstr "هنوز ویرایش پیشنهادی نیست."
 
 #: src/auth/messages.ts
-msgid "No Reactive Resume server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
-msgstr "هیچ سرور Reactive Resume در این آدرس پاسخ نداده است. املا را بررسی کنید یا از سرپرست خود بپرسید که آیا سرور اجازه ورود به برنامه را می دهد یا خیر."
+msgid "No Reactive Apply server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
+msgstr "هیچ سرور Reactive Apply در این آدرس پاسخ نداده است. املا را بررسی کنید یا از سرپرست خود بپرسید که آیا سرور اجازه ورود به برنامه را می دهد یا خیر."
 
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
@@ -5524,6 +5527,10 @@ msgstr "تنظیمات این برنامه را باز می‌کند؛ زبان 
 msgid "Optional"
 msgstr "اختیاری"
 
+#: src/features/today/screen.tsx
+msgid "Optional. You can explore jobs and manage applications without connecting email."
+msgstr ""
+
 #: src/features/auth/SignInScreen.tsx
 msgid "or"
 msgstr "یا"
@@ -5631,10 +5638,6 @@ msgstr "چسباندن یک آگهی استخدام…"
 #: src/features/documents/new.tsx
 msgid "Paste a link or posting"
 msgstr "پیوند یا آگهی را بچسبانید"
-
-#: src/features/today/screen.tsx
-msgid "Paste a link or share it from the browser"
-msgstr "پیوندی بچسبانید یا از مرورگر به اشتراک بگذارید"
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste a link or the posting"
@@ -6154,6 +6157,10 @@ msgstr "جست‌وجوهای اخیر"
 msgid "Recipient"
 msgstr "گیرنده"
 
+#: src/features/today/screen.tsx
+msgid "Recognized receipts update matching applications. Employer requests appear in Today. Confirm unmatched receipts before adding them."
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Reconnect required"
 msgstr ""
@@ -6660,10 +6667,6 @@ msgstr "ابتدا شغلی ذخیره کنید"
 msgid "Save a job to practise for it."
 msgstr "برای تمرین، یک شغل ذخیره کنید."
 
-#: src/features/today/screen.tsx
-msgid "Save a job you want"
-msgstr "شغل دلخواهتان را ذخیره کنید"
-
 #: src/features/public/ats-messages.ts
 msgid "Save an unprotected copy, with no password and no permissions restrictions."
 msgstr "یک نسخهٔ بدون محافظت ذخیره کنید، بدون گذرواژه و بدون محدودیت دسترسی."
@@ -6712,6 +6715,10 @@ msgstr "ذخیره در Files"
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Save wording"
 msgstr "ذخیرهٔ متن"
+
+#: src/features/today/screen.tsx
+msgid "Save your target roles and locations. Review matched jobs and choose Tailor & draft to start an application."
+msgstr ""
 
 #: src/features/applications/model.ts
 #: src/features/applications/SaveJobScreen.tsx
@@ -7279,14 +7286,6 @@ msgstr "هر مورد را با یک فعل مشخص شروع کنید: ساخت
 msgid "Start from a template"
 msgstr "شروع با قالب"
 
-#: src/features/today/screen.tsx
-msgid "Start from a template instead"
-msgstr "شروع با قالب به‌جای آن"
-
-#: src/features/today/screen.tsx
-msgid "Start here"
-msgstr "از اینجا شروع کنید"
-
 #: src/features/public/ats-messages.ts
 msgid "Start the resume with your name on its own line."
 msgstr "رزومه را با نام خود در یک خط جداگانه شروع کنید."
@@ -7412,6 +7411,10 @@ msgstr "به یک ستون تغییر کرد"
 msgid "Sync and sign out"
 msgstr "همگام‌سازی و خروج"
 
+#: src/features/today/screen.tsx
+msgid "Sync is periodic. Check your mailbox for urgent requests and review detected updates."
+msgstr ""
+
 #: src/features/settings/SignOutDialog.tsx
 msgid "Syncing…"
 msgstr "در حال همگام‌سازی…"
@@ -7464,10 +7467,6 @@ msgstr "برچسب ها…"
 #: src/features/job-feed/feed.tsx
 msgid "Tailor & draft"
 msgstr ""
-
-#: src/features/today/screen.tsx
-msgid "Tailor and apply"
-msgstr "متناسب‌سازی و ارسال درخواست"
 
 #: src/features/documents/actions.tsx
 msgid "Tailor for a job…"
@@ -7536,6 +7535,10 @@ msgstr "دربارهٔ زمانی بگویید که: {0}."
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Tell me about a time you disagreed with a colleague. How did you resolve it?"
 msgstr "از زمانی بگویید که با همکاری اختلاف‌نظر داشتید. چگونه آن را حل کردید؟"
+
+#: src/features/today/screen.tsx
+msgid "Tell us what you're looking for"
+msgstr ""
 
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
@@ -7705,8 +7708,8 @@ msgid "The line changed since you asked, so it wasn't replaced."
 msgstr "از زمانی که شما درخواست کردید خط تغییر کرد، بنابراین جایگزین نشد."
 
 #: src/features/workspace/Recorder.tsx
-msgid "The microphone is off for Reactive Resume. Type your answer, or turn it on in Settings."
-msgstr "میکروفن برای Reactive Resume خاموش است. پاسخ را تایپ کنید یا آن را در تنظیمات روشن کنید."
+msgid "The microphone is off for Reactive Apply. Type your answer, or turn it on in Settings."
+msgstr "میکروفن برای Reactive Apply خاموش است. پاسخ را تایپ کنید یا آن را در تنظیمات روشن کنید."
 
 #: src/features/settings/providers.ts
 msgid "The model wasn't available or couldn't complete the test. Check its name or try another model."
@@ -8085,10 +8088,6 @@ msgstr "تلاش‌های بیش از حد. کمی صبر کنید و دوبار
 #: src/data/ats-check.ts
 msgid "Too many requests. Try again later."
 msgstr "درخواست های خیلی زیاد بعداً دوباره امتحان کنید."
-
-#: src/features/today/screen.tsx
-msgid "Track application updates and requests from employers in one place."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Track in Applications"
@@ -8580,6 +8579,10 @@ msgstr "روزهای کاری هفته"
 msgid "Weekly"
 msgstr "هفتگی"
 
+#: src/features/today/screen.tsx
+msgid "Welcome to Reactive Apply"
+msgstr ""
+
 #. placeholder {0}: account.data?.name.split(" ")[0] ?? ""
 #: src/features/today/screen.tsx
 msgid "Welcome, {0}."
@@ -8649,10 +8652,6 @@ msgstr "آنچه گفتید"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "What you sent"
 msgstr "چیزی که فرستادی"
-
-#: src/features/today/screen.tsx
-msgid "When you're ready"
-msgstr "هر وقت آماده بودید"
 
 #: src/features/applications/InterviewSheet.tsx
 #: src/features/settings/FirstSendSheet.tsx
@@ -8789,10 +8788,6 @@ msgstr "هر نقش را با یک عنوان و نام شرکت واضح بنو
 msgid "Write it as one uninterrupted piece, with no special spacing."
 msgstr "آن را به‌صورت یک متن پیوسته و بدون فاصله‌گذاری خاص بنویسید."
 
-#: src/features/auth/WelcomeScreen.tsx
-msgid "Write it, tailor it to each job, and keep every application in one place. Free and open source."
-msgstr "بنویسید، برای هر شغل متناسب کنید و همه درخواست‌ها را یکجا نگه دارید. رایگان و متن‌باز."
-
 #: src/features/public/ats-messages.ts
 msgid "Write the full address so it is recognized as a link."
 msgstr "آدرس کامل را بنویسید تا به‌عنوان پیوند شناخته شود."
@@ -8919,9 +8914,21 @@ msgstr "تاریخ‌های شما به چند شکل مختلف نوشته شد
 msgid "Your email address is broken across pieces of text."
 msgstr "آدرس ایمیل شما بین چند تکه متن شکسته شده است."
 
+#: src/features/today/screen.tsx
+msgid "Your first three steps"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Your headings look the same as your body text."
 msgstr "عنوان‌های شما شبیه متن اصلی به‌نظر می‌رسند."
+
+#: src/features/today/screen.tsx
+msgid "Your inbox is part of your job search now."
+msgstr ""
+
+#: src/features/auth/WelcomeScreen.tsx
+msgid "Your inbox. Your next opportunity."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Your lines are packed very tightly."
@@ -8992,10 +8999,6 @@ msgstr "رزومه شما دارای عکس است"
 #: src/features/public/ats-messages.ts
 msgid "Your resume uses \"I\" and \"my\"."
 msgstr "رزومهٔ شما از \"I\" و \"my\" استفاده می‌کند."
-
-#: src/features/auth/WelcomeScreen.tsx
-msgid "Your resume, from first draft to the offer."
-msgstr "رزومه شما، از اولین پیش‌نویس تا پیشنهاد شغلی."
 
 #: src/features/applications/InsightsScreen.tsx
 msgid "Your search over the last {range} days."

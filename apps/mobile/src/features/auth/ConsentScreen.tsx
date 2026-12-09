@@ -112,7 +112,7 @@ export function ConsentScreen() {
 				</IconTile>
 			</View>
 			<View style={{ paddingTop: 20 }}>
-				<PageTitle>{t`Allow ${request.clientName} to use your Reactive Resume?`}</PageTitle>
+				<PageTitle>{t`Allow ${request.clientName} to use your Reactive Apply?`}</PageTitle>
 			</View>
 			<PageSubtitle status>{t`${request.destination} · signed in as ${who}`}</PageSubtitle>
 			<SectionHeading title={t`It will be able to`} />

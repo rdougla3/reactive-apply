@@ -1,7 +1,7 @@
-// Browser Web Push Service Worker for Applicant Dashboard inquiry alerts
+// Browser Web Push Service Worker for Reactive Apply inquiry alerts
 self.addEventListener("push", (event) => {
 	let payload = {
-		title: "Applicant Dashboard — Inquiry Received",
+		title: "Reactive Apply — Inquiry Received",
 		body: "An employer sent an update requiring your attention.",
 		url: "/dashboard/applications",
 	};

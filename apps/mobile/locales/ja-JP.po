@@ -1043,8 +1043,8 @@ msgstr "許可"
 
 #. placeholder {0}: request.clientName
 #: src/features/auth/ConsentScreen.tsx
-msgid "Allow {0} to use your Reactive Resume?"
-msgstr "{0}にReactive Resumeの使用を許可しますか？"
+msgid "Allow {0} to use your Reactive Apply?"
+msgstr "{0}にReactive Applyの使用を許可しますか？"
 
 #: src/features/builder/share/activity-screen.tsx
 msgid "Allow comments"
@@ -1488,15 +1488,19 @@ msgid "Briefing ready"
 msgstr "ブリーフィングの準備ができました"
 
 #: src/features/today/screen.tsx
-msgid "Bring in your resume"
-msgstr "履歴書を取り込む"
-
-#: src/features/today/screen.tsx
-msgid "Bring your resume"
-msgstr "履歴書を用意"
+msgid "Bring your experience"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Browser push alerts"
+msgstr ""
+
+#: src/features/settings/SettingsScreen.tsx
+msgid "Built on Reactive Resume"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Built on Reactive Resume by Amruth Pillai and its contributors. Reactive Apply adds email sync and job discovery."
 msgstr ""
 
 #: src/api/ai-consent.ts
@@ -1982,6 +1986,10 @@ msgstr "すべてを検索するには接続してください。"
 
 #: src/features/today/screen.tsx
 msgid "Connect your email"
+msgstr ""
+
+#: src/features/auth/WelcomeScreen.tsx
+msgid "Connect your email, discover roles, and track employer responses. Built on Reactive Resume by Amruth Pillai and its contributors."
 msgstr ""
 
 #: src/features/settings/AIScreen.tsx
@@ -2575,6 +2583,10 @@ msgstr "レジュメを作成"
 msgid "Created"
 msgstr "作成日"
 
+#: src/features/settings/SettingsScreen.tsx
+msgid "Created by Amruth Pillai and its contributors. MIT licensed."
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "履歴書を作成中"
@@ -2821,6 +2833,10 @@ msgstr "「{name}」の接続を解除しますか?"
 #: src/features/settings/AccessScreens.tsx
 msgid "Disconnected “{0}”."
 msgstr "「{0}」を切断しました。"
+
+#: src/features/today/screen.tsx
+msgid "Discover opportunities, prepare your applications, and let recognized employer emails help keep your tracker up to date. Start by connecting your mailbox."
+msgstr ""
 
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
@@ -3171,8 +3187,8 @@ msgid "Enter one of your saved backup codes."
 msgstr "保存したバックアップコードを1つ入力してください。"
 
 #: src/features/auth/ServerSheet.tsx
-msgid "Enter the address you open Reactive Resume at in a browser. The app checks it's a Reactive Resume server that allows app sign-in before you continue."
-msgstr "ブラウザで Reactive Resume を開くアドレスを入力します。アプリは、続行する前に、アプリのサインインを許可する Reactive Resume サーバーであることを確認します。"
+msgid "Enter the address you open Reactive Apply at in a browser. The app checks it's a Reactive Apply server that allows app sign-in before you continue."
+msgstr "ブラウザで Reactive Apply を開くアドレスを入力します。アプリは、続行する前に、アプリのサインインを許可する Reactive Apply サーバーであることを確認します。"
 
 #: src/features/settings/providers.ts
 msgid "Enter the API base URL of your service and test again."
@@ -3505,12 +3521,12 @@ msgid "Found {0} sections"
 msgstr "{0}個のセクションを検出"
 
 #: src/api/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and the sites being read."
-msgstr "見つかった求人情報のリンクは、Reactive Resume と読み取り先のサイトによって読み取られます。"
+msgid "Found posting links are read by Reactive Apply and the sites being read."
+msgstr "見つかった求人情報のリンクは、Reactive Apply と読み取り先のサイトによって読み取られます。"
 
 #: src/api/ai-consent.ts
-msgid "Found posting links are read by Reactive Resume and, when needed, {reader} and the sites being read. The reader may charge."
-msgstr "見つかった求人情報のリンクは、Reactive Resume、必要に応じて {reader}、および読み取り先のサイトによって読み取られます。リーダーから料金が発生する場合があります。"
+msgid "Found posting links are read by Reactive Apply and, when needed, {reader} and the sites being read. The reader may charge."
+msgstr "見つかった求人情報のリンクは、Reactive Apply、必要に応じて {reader}、および読み取り先のサイトによって読み取られます。リーダーから料金が発生する場合があります。"
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Found the role and company. Review before saving."
@@ -3605,8 +3621,8 @@ msgid "Gmail connection is unavailable for this account. Use IMAP or contact the
 msgstr ""
 
 #: src/features/public/feedback.tsx
-msgid "Go to Reactive Resume"
-msgstr "Reactive Resume へ移動"
+msgid "Go to Reactive Apply"
+msgstr "Reactive Apply へ移動"
 
 #: src/features/documents/search.tsx
 msgid "Go to…"
@@ -3726,10 +3742,6 @@ msgstr "結果はどうでしたか？"
 msgid "How far they got"
 msgstr "選考の進み具合"
 
-#: src/features/today/screen.tsx
-msgid "How it works"
-msgstr "仕組み"
-
 #: src/features/documents/import.tsx
 msgid "How to read it"
 msgstr "読み方"
@@ -3810,17 +3822,8 @@ msgstr ""
 msgid "Import"
 msgstr "インポート"
 
-#: src/features/today/screen.tsx
-msgid "Import a file or start from a template"
-msgstr "ファイルを取り込むかテンプレートから開始"
-
-#: src/features/today/screen.tsx
-msgid "Import a PDF or Word file and we'll fill in every section. You can check each one after."
-msgstr "PDFまたはWordを取り込むと、各セクションが入力されます。後で個別に確認できます。"
-
 #: src/features/documents/import.tsx
 #: src/features/documents/new.tsx
-#: src/features/today/screen.tsx
 msgid "Import a resume"
 msgstr "履歴書をインポートする"
 
@@ -3840,6 +3843,10 @@ msgstr "履歴書をインポートまたは作成する"
 msgid "Import past 30 days"
 msgstr ""
 
+#: src/features/today/screen.tsx
+msgid "Import your resume. Prepare your materials for each role, then apply with the employer."
+msgstr ""
+
 #: src/features/applications/import-csv.ts
 msgid "Imported {imported} applications."
 msgstr "{imported}件の応募をインポートしました。"
@@ -3850,8 +3857,8 @@ msgid "Imported {imported} applications. {0} rows had no company or role."
 msgstr "{imported}件の応募をインポートしました。{0}行に会社名または職種がありませんでした。"
 
 #: src/features/builder/download/download-screen.tsx
-msgid "Imports back into Reactive Resume"
-msgstr "Reactive Resumeに再インポート可能"
+msgid "Imports back into Reactive Apply"
+msgstr "Reactive Applyに再インポート可能"
 
 #: src/features/builder/description/DescriptionScreen.tsx
 #: src/features/builder/entry/EntryScreen.tsx
@@ -4523,10 +4530,6 @@ msgstr "適合度"
 msgid "Match my resume"
 msgstr "履歴書を照合"
 
-#: src/features/today/screen.tsx
-msgid "Match the resume, write the letter, track it"
-msgstr "履歴書を合わせ、レターを書き、応募を管理"
-
 #: src/features/job-feed/feed.tsx
 msgid "Matched jobs"
 msgstr ""
@@ -5087,8 +5090,8 @@ msgid "No proposed edits yet."
 msgstr "まだ編集の提案がありません。"
 
 #: src/auth/messages.ts
-msgid "No Reactive Resume server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
-msgstr "このアドレスでは Reactive Resume サーバーが応答しませんでした。スペルを確認するか、サーバーがアプリのサインインを許可しているかどうか管理者に問い合わせてください。"
+msgid "No Reactive Apply server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
+msgstr "このアドレスでは Reactive Apply サーバーが応答しませんでした。スペルを確認するか、サーバーがアプリのサインインを許可しているかどうか管理者に問い合わせてください。"
 
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
@@ -5524,6 +5527,10 @@ msgstr "言語を指定する、このアプリのデバイス設定を開きま
 msgid "Optional"
 msgstr "オプション"
 
+#: src/features/today/screen.tsx
+msgid "Optional. You can explore jobs and manage applications without connecting email."
+msgstr ""
+
 #: src/features/auth/SignInScreen.tsx
 msgid "or"
 msgstr "または"
@@ -5631,10 +5638,6 @@ msgstr "求人情報を貼り付け…"
 #: src/features/documents/new.tsx
 msgid "Paste a link or posting"
 msgstr "リンクまたは求人情報を貼り付け"
-
-#: src/features/today/screen.tsx
-msgid "Paste a link or share it from the browser"
-msgstr "リンクを貼り付けるかブラウザーから共有"
 
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Paste a link or the posting"
@@ -6154,6 +6157,10 @@ msgstr "最近の検索"
 msgid "Recipient"
 msgstr "宛先"
 
+#: src/features/today/screen.tsx
+msgid "Recognized receipts update matching applications. Employer requests appear in Today. Confirm unmatched receipts before adding them."
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Reconnect required"
 msgstr ""
@@ -6660,10 +6667,6 @@ msgstr "先に求人を保存"
 msgid "Save a job to practise for it."
 msgstr "練習するには求人を保存してください。"
 
-#: src/features/today/screen.tsx
-msgid "Save a job you want"
-msgstr "希望する求人を保存"
-
 #: src/features/public/ats-messages.ts
 msgid "Save an unprotected copy, with no password and no permissions restrictions."
 msgstr "パスワードや権限制限のない、保護されていないコピーを保存してください。"
@@ -6712,6 +6715,10 @@ msgstr "ファイルに保存"
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Save wording"
 msgstr "文言を保存"
+
+#: src/features/today/screen.tsx
+msgid "Save your target roles and locations. Review matched jobs and choose Tailor & draft to start an application."
+msgstr ""
 
 #: src/features/applications/model.ts
 #: src/features/applications/SaveJobScreen.tsx
@@ -7279,14 +7286,6 @@ msgstr "それぞれを具体的な動詞から書き始めてください。例
 msgid "Start from a template"
 msgstr "テンプレートから開始"
 
-#: src/features/today/screen.tsx
-msgid "Start from a template instead"
-msgstr "代わりにテンプレートから開始"
-
-#: src/features/today/screen.tsx
-msgid "Start here"
-msgstr "ここから始める"
-
 #: src/features/public/ats-messages.ts
 msgid "Start the resume with your name on its own line."
 msgstr "履歴書は氏名を単独の行として先頭に配置してください。"
@@ -7412,6 +7411,10 @@ msgstr "1列に切り替えました"
 msgid "Sync and sign out"
 msgstr "同期してサインアウト"
 
+#: src/features/today/screen.tsx
+msgid "Sync is periodic. Check your mailbox for urgent requests and review detected updates."
+msgstr ""
+
 #: src/features/settings/SignOutDialog.tsx
 msgid "Syncing…"
 msgstr "同期中…"
@@ -7464,10 +7467,6 @@ msgstr "タグ…"
 #: src/features/job-feed/feed.tsx
 msgid "Tailor & draft"
 msgstr ""
-
-#: src/features/today/screen.tsx
-msgid "Tailor and apply"
-msgstr "調整して応募"
 
 #: src/features/documents/actions.tsx
 msgid "Tailor for a job…"
@@ -7536,6 +7535,10 @@ msgstr "次のような経験について教えてください：{0}。"
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Tell me about a time you disagreed with a colleague. How did you resolve it?"
 msgstr "同僚と意見が合わなかったときのことを教えてください。どのように解決しましたか？"
+
+#: src/features/today/screen.tsx
+msgid "Tell us what you're looking for"
+msgstr ""
 
 #: src/features/builder/design/DesignScreen.tsx
 #: src/features/builder/design/TemplateScreen.tsx
@@ -7705,8 +7708,8 @@ msgid "The line changed since you asked, so it wasn't replaced."
 msgstr "あなたが質問してから回線が変更されたため、置き換えられませんでした。"
 
 #: src/features/workspace/Recorder.tsx
-msgid "The microphone is off for Reactive Resume. Type your answer, or turn it on in Settings."
-msgstr "Reactive Resumeのマイクがオフです。回答を入力するか、設定でマイクを有効にしてください。"
+msgid "The microphone is off for Reactive Apply. Type your answer, or turn it on in Settings."
+msgstr "Reactive Applyのマイクがオフです。回答を入力するか、設定でマイクを有効にしてください。"
 
 #: src/features/settings/providers.ts
 msgid "The model wasn't available or couldn't complete the test. Check its name or try another model."
@@ -8085,10 +8088,6 @@ msgstr "試行回数が多すぎます。少し待ってから再試行してく
 #: src/data/ats-check.ts
 msgid "Too many requests. Try again later."
 msgstr "リクエストが多すぎます。後でもう一度試してください。"
-
-#: src/features/today/screen.tsx
-msgid "Track application updates and requests from employers in one place."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Track in Applications"
@@ -8580,6 +8579,10 @@ msgstr "平日"
 msgid "Weekly"
 msgstr "毎週"
 
+#: src/features/today/screen.tsx
+msgid "Welcome to Reactive Apply"
+msgstr ""
+
 #. placeholder {0}: account.data?.name.split(" ")[0] ?? ""
 #: src/features/today/screen.tsx
 msgid "Welcome, {0}."
@@ -8649,10 +8652,6 @@ msgstr "あなたの回答"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "What you sent"
 msgstr "あなたが送ったもの"
-
-#: src/features/today/screen.tsx
-msgid "When you're ready"
-msgstr "準備ができたら"
 
 #: src/features/applications/InterviewSheet.tsx
 #: src/features/settings/FirstSendSheet.tsx
@@ -8789,10 +8788,6 @@ msgstr "各職務を、役職名と会社名を明確にした1行として記�
 msgid "Write it as one uninterrupted piece, with no special spacing."
 msgstr "特殊な間隔を入れず、途切れのない1つの文字列として記載してください。"
 
-#: src/features/auth/WelcomeScreen.tsx
-msgid "Write it, tailor it to each job, and keep every application in one place. Free and open source."
-msgstr "履歴書を書き、各求人に合わせて調整し、すべての応募を1か所で管理。無料のオープンソースです。"
-
 #: src/features/public/ats-messages.ts
 msgid "Write the full address so it is recognized as a link."
 msgstr "リンクとして認識されるよう、アドレスを省略せず記載してください。"
@@ -8919,9 +8914,21 @@ msgstr "日付がいくつかの異なる形式で書かれています。"
 msgid "Your email address is broken across pieces of text."
 msgstr "メールアドレスが複数のテキスト片に分断されています。"
 
+#: src/features/today/screen.tsx
+msgid "Your first three steps"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Your headings look the same as your body text."
 msgstr "見出しが本文と同じ見た目になっています。"
+
+#: src/features/today/screen.tsx
+msgid "Your inbox is part of your job search now."
+msgstr ""
+
+#: src/features/auth/WelcomeScreen.tsx
+msgid "Your inbox. Your next opportunity."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Your lines are packed very tightly."
@@ -8992,10 +8999,6 @@ msgstr "履歴書には写真が付いています"
 #: src/features/public/ats-messages.ts
 msgid "Your resume uses \"I\" and \"my\"."
 msgstr "履歴書内に「I」や「my」が使われています。"
-
-#: src/features/auth/WelcomeScreen.tsx
-msgid "Your resume, from first draft to the offer."
-msgstr "最初の下書きから内定まで、あなたの履歴書を。"
 
 #: src/features/applications/InsightsScreen.tsx
 msgid "Your search over the last {range} days."

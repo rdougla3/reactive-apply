@@ -13,7 +13,7 @@ from typing import Any
 
 HKDF_SALT = b"applicant.observalabs.link:hkdf-salt:v1"
 INFO_INTERNAL_SYNC = b"applicant:internal-sync-hmac:v1"
-USER_AGENT = "ApplicantDashboardDaemon/1.0"
+USER_AGENT = "ReactiveApplyDaemon/1.0"
 
 
 def _hkdf_sha256(ikm: bytes, salt: bytes, info: bytes, length: int = 32) -> bytes:
