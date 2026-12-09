@@ -1274,57 +1274,35 @@ function FirstRun() {
 	const { startBlank, trySample, creating } = useStartDocument();
 	const next: { icon: IconName; title: ReactNode; subtitle: ReactNode; link: ReactElement }[] = [
 		{
-			icon: "target",
-			title: <Trans>1. Set target roles & discovery preferences</Trans>,
-			subtitle: (
-				<Trans>
-					Choose target roles, locations, remote preference, and minimum pay so Today → Matched jobs ranks ATS postings
-					for you.
-				</Trans>
-			),
-			link: <Link to="/dashboard/career/knowledge/preferences" />,
-		},
-		{
 			icon: "envelope-simple",
-			title: <Trans>2. Connect read-only Gmail, IMAP & Link Hub</Trans>,
-			subtitle: (
-				<Trans>
-					Auto-promote drafts when employer receipts arrive, enable Browser Web Push alerts, and set up your /u/handle
-					referral link page.
-				</Trans>
-			),
+			title: <Trans>Connect your email</Trans>,
+			subtitle: <Trans>Track application updates and requests from employers in one place.</Trans>,
 			link: <Link to="/dashboard/settings/preferences" hash="mail-sync" />,
 		},
 		{
 			icon: "briefcase",
-			title: <Trans>3. Tailor a 2-page Cover Letter + 1-page Resume packet</Trans>,
+			title: <Trans>Save a job</Trans>,
 			subtitle: (
-				<Trans>
-					Pick a posting from Matched jobs below, clip one with the browser extension, or paste an ATS URL to fit a
-					one-page resume and cover letter.
-				</Trans>
+				<Trans>Paste a job link. The posting is kept, so Check, the assistant and your letter can use it.</Trans>
 			),
 			link: <Link to="/dashboard/applications" search={{ create: true }} />,
 		},
 		{
+			icon: "target",
+			title: <Trans>Set your preferences</Trans>,
+			subtitle: <Trans>Roles, places and what matters to you. New roles are matched against them.</Trans>,
+			link: <Link to="/dashboard/career/knowledge/preferences" />,
+		},
+		{
 			icon: "books",
-			title: <Trans>4. Add verified facts & STAR stories to Knowledge</Trans>,
-			subtitle: (
-				<Trans>
-					Record quantified accomplishments once so cover letter drafts, Fit checks, and interview briefings stay
-					grounded in real work.
-				</Trans>
-			),
+			title: <Trans>Add facts about your work</Trans>,
+			subtitle: <Trans>What you've done, with numbers when you have them. The coach draws on them.</Trans>,
 			link: <Link to="/dashboard/career/knowledge/facts" />,
 		},
 		{
 			icon: "compass",
-			title: <Trans>5. Practise interviews & compare offers with the coach</Trans>,
-			subtitle: (
-				<Trans>
-					Connect your own AI key in Settings → AI when you want interactive coaching, role briefings, or Q&A practice.
-				</Trans>
-			),
+			title: <Trans>Ask the coach</Trans>,
+			subtitle: <Trans>Bring a question about your search. Needs an AI connection.</Trans>,
 			link: <Link to="/dashboard/career/coach/{-$conversationId}" params={{ conversationId: undefined }} />,
 		},
 	];
@@ -1334,7 +1312,7 @@ function FirstRun() {
 			<DropToImport />
 			<HeroCard
 				className="mt-5"
-				title={<Trans>Step 0: Import or build your master resume</Trans>}
+				title={<Trans>Start with your resume</Trans>}
 				actions={
 					<>
 						<Button size="lg" className={LG} nativeButton={false} render={<Link to="/dashboard/documents/import" />}>
@@ -1352,14 +1330,13 @@ function FirstRun() {
 			>
 				<span className="block pointer-coarse:hidden">
 					<Trans>
-						Drop a PDF, Word (.docx), or JSON file anywhere in this window (or start from scratch). Tag optional bullets
-						with skill keywords so Reactive Apply can automatically fit a tailored 1-page resume for every application.
+						Import the one you have and every section is laid out for you to refine, or start from a blank page. You can
+						also drop a PDF, Word or JSON file anywhere in this window.
 					</Trans>
 				</span>
 				<span className="hidden pointer-coarse:block">
 					<Trans>
-						Import an existing PDF, Word, or JSON resume (or start blank), then tag optional bullets with skill keywords
-						for automatic 1-page fitting.
+						Import the one you have and every section is laid out for you to refine, or start from a blank page.
 					</Trans>
 				</span>
 			</HeroCard>
@@ -1370,17 +1347,14 @@ function FirstRun() {
 							<Trans>Coming up</Trans>
 						</SectionHeading>
 						<p className="max-w-[36ch] pt-1 text-[13px]/[18px] text-ink-3">
-							<Trans>
-								Interviews, follow-ups, offer deadlines, and Link Hub open activity appear here once applications are
-								under consideration.
-							</Trans>
+							<Trans>Interviews, follow-ups and offer deadlines appear here once you save a job.</Trans>
 						</p>
 					</section>
 				}
 			>
 				<section aria-labelledby="when-ready">
 					<SectionHeading id="when-ready">
-						<Trans>Reactive Apply quick-start workflow</Trans>
+						<Trans>When you're ready</Trans>
 					</SectionHeading>
 					<List>
 						{next.map((item) => (

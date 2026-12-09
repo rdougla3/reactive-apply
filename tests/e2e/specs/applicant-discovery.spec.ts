@@ -37,9 +37,52 @@ test("new accounts can triage mail, undo a dismissal, and open a discovered Draf
 		);
 		await page.screenshot({ path: info.outputPath("reactive-apply-home.png"), fullPage: true, animations: "disabled" });
 		await page.goto("/dashboard/");
-		await expect(page.getByRole("heading", { name: "Step 0: Import or build your master resume" })).toBeVisible();
-		const ready = page.getByRole("region", { name: "Reactive Apply quick-start workflow" });
-		await ready.getByRole("link", { name: /Connect read-only Gmail, IMAP & Link Hub/ }).click();
+		await expect(page.getByRole("heading", { name: "Start with your resume", exact: true })).toBeVisible();
+		await expect(
+			page.getByText(
+				"Import the one you have and every section is laid out for you to refine, or start from a blank page. You can also drop a PDF, Word or JSON file anywhere in this window.",
+				{ exact: true },
+			),
+		).toBeVisible();
+		const ready = page.getByRole("region", { name: "When you're ready", exact: true });
+		const links = ready.getByRole("link");
+		await expect(links).toHaveCount(5);
+		for (const [index, item] of [
+			{
+				title: "Connect your email",
+				subtitle: "Track application updates and requests from employers in one place.",
+				href: "/dashboard/settings/preferences#mail-sync",
+			},
+			{
+				title: "Save a job",
+				subtitle: "Paste a job link. The posting is kept, so Check, the assistant and your letter can use it.",
+				href: "/dashboard/applications?create=true",
+			},
+			{
+				title: "Set your preferences",
+				subtitle: "Roles, places and what matters to you. New roles are matched against them.",
+				href: "/dashboard/career/knowledge/preferences",
+			},
+			{
+				title: "Add facts about your work",
+				subtitle: "What you've done, with numbers when you have them. The coach draws on them.",
+				href: "/dashboard/career/knowledge/facts",
+			},
+			{
+				title: "Ask the coach",
+				subtitle: "Bring a question about your search. Needs an AI connection.",
+				href: "/dashboard/career/coach",
+			},
+		].entries()) {
+			const link = links.nth(index);
+			await expect(link.getByText(item.title, { exact: true })).toBeVisible();
+			await expect(link.getByText(item.subtitle, { exact: true })).toBeVisible();
+			await expect(link).toHaveAttribute("href", item.href);
+		}
+		await expect(
+			page.getByText("Interviews, follow-ups and offer deadlines appear here once you save a job.", { exact: true }),
+		).toBeVisible();
+		await ready.getByRole("link", { name: /^Connect your email/ }).click();
 		await page.waitForURL("**/dashboard/settings/preferences#mail-sync");
 		await expect(page.locator("#mail-sync").getByRole("heading", { name: "Mail sync and push alerts" })).toBeVisible();
 		await page.goto("/dashboard/");
