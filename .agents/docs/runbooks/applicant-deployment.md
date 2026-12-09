@@ -74,6 +74,31 @@ with `GMAIL_ALLOWED_EMAILS` when access should be restricted. Existing connectio
 
 ## Build, inspect, publish
 
+### Hybrid frontend Worker
+
+The hybrid deployment uses `applicant-dashboard-frontend`, configured in `wrangler.edge.json`. Its static assets
+come from `apps/web/dist`; application requests are forwarded to the existing server through the tunnel.
+Use these commands for this Worker:
+
+```bash
+pnpm build:frontend
+pnpm check:frontend
+pnpm deploy:frontend
+```
+
+For Cloudflare Workers Builds, connect the fork repository and select its production branch. Set the root directory
+to `/`, the build command to `pnpm build:frontend`, and the deploy command to
+`pnpm exec wrangler deploy --config wrangler.edge.json`. The repository pins Node 26 in `.nvmrc` and pnpm in
+`package.json`. Keep development dependencies installed during the build. The default root Wrangler configuration
+targets the separate full backend Worker and must not be used for this frontend deployment.
+
+Workers Builds starts after a push to the connected branch; a local commit alone does not start a cloud build.
+The hybrid Worker currently receives page HTML from the backend, so keep the backend's web bundle in sync with
+the frontend asset deployment when releasing UI changes. See
+[Cloudflare Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/).
+
+### Full backend Worker
+
 ```bash
 pnpm lingui:extract
 pnpm lingui:check

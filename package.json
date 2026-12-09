@@ -24,6 +24,9 @@
 	],
 	"scripts": {
 		"build": "vp run -r bundle",
+		"build:frontend": "vp run web#bundle",
+		"deploy:frontend": "vp run build:frontend && wrangler deploy --config wrangler.edge.json",
+		"check:frontend": "vp run build:frontend && wrangler deploy --config wrangler.edge.json --dry-run",
 		"build:cloudflare": "vp run web#bundle && node tooling/cloudflare/build.mjs",
 		"dev:cloudflare": "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler dev",
 		"deploy:cloudflare": "vp run build:cloudflare && wrangler deploy",

@@ -1282,6 +1282,12 @@ function FirstRun() {
 			link: <Link to="/dashboard/applications" search={{ create: true }} />,
 		},
 		{
+			icon: "envelope-simple",
+			title: <Trans>Connect your email</Trans>,
+			subtitle: <Trans>Track application updates and requests from employers in one place.</Trans>,
+			link: <Link to="/dashboard/settings/preferences" hash="mail-sync" />,
+		},
+		{
 			icon: "target",
 			title: <Trans>Set your preferences</Trans>,
 			subtitle: <Trans>Roles, places and what matters to you. New roles are matched against them.</Trans>,

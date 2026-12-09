@@ -296,6 +296,18 @@ export function TodayScreen() {
 								last
 							/>
 						</FirstRunPart>
+						<FirstRunPart index={3}>
+							<SectionHeading title={t`When you're ready`} />
+							<ListRow
+								wrapTitle
+								wrapSecondary
+								title={t`Connect your email`}
+								secondary={t`Track application updates and requests from employers in one place.`}
+								leading={<Icon name="envelope-simple" />}
+								onPress={() => router.push("/settings/applicant")}
+								last
+							/>
+						</FirstRunPart>
 					</>
 				) : (
 					<>
