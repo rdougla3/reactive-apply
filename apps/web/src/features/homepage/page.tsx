@@ -742,7 +742,9 @@ function TutorialStepVisual({ stepId }: { stepId: TutorialStepId }) {
 							<Trans>PAGE 1 · COVER LETTER</Trans>
 						</p>
 						<p className="mt-1.5 text-xs font-semibold">Alex Rivera</p>
-						<p className="font-mono text-[11px] text-accent-text">applicant.observalabs.link/u/alex/k7m9x2p4</p>
+						<p className="font-mono text-[11px] [overflow-wrap:anywhere] text-accent-text">
+							applicant.observalabs.link/u/alex/k7m9x2p4
+						</p>
 						<div className="mt-2.5 space-y-1.5 text-[11px] leading-4 text-ink-2">
 							<p>
 								<Trans>Editable cover letter body grounded in your verified Knowledge facts and role prompt…</Trans>
@@ -754,7 +756,9 @@ function TutorialStepVisual({ stepId }: { stepId: TutorialStepId }) {
 							<Trans>PAGE 2 · 1-PAGE RESUME</Trans>
 						</p>
 						<p className="mt-1.5 text-xs font-semibold">Alex Rivera</p>
-						<p className="font-mono text-[11px] text-accent-text">applicant.observalabs.link/u/alex/k7m9x2p4</p>
+						<p className="font-mono text-[11px] [overflow-wrap:anywhere] text-accent-text">
+							applicant.observalabs.link/u/alex/k7m9x2p4
+						</p>
 						<div className="mt-2.5 space-y-1.5 text-[11px] leading-4 text-ink-2">
 							<p>
 								<Trans>Matching template typography, vector links, and 1-page Forme-fitted excerpts…</Trans>
