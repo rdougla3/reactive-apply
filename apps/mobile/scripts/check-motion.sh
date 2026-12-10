@@ -4,11 +4,17 @@
 cd "$(dirname "$0")/.." || exit 2
 
 # search <pattern> [excluded path prefix]
+# Jest mocks use raw native primitives; audit application code, not test doubles.
 search() {
 	if command -v rg >/dev/null 2>&1; then
-		if [ -n "$2" ]; then rg -n "$1" src app --glob "!$2**"; else rg -n "$1" src app; fi
+		if [ -n "$2" ]; then
+			rg -n "$1" src app --glob '!*.test.ts' --glob '!*.test.tsx' --glob "!$2**"
+		else
+			rg -n "$1" src app --glob '!*.test.ts' --glob '!*.test.tsx'
+		fi
 	else
-		find src app -type f ! -path "${2:-//none}*" -print0 2>/dev/null | xargs -0 grep -nE "$1" 2>/dev/null
+		find src app -type f ! -name '*.test.ts' ! -name '*.test.tsx' ! -path "${2:-//none}*" -print0 2>/dev/null |
+			xargs -0 grep -nE "$1" 2>/dev/null
 	fi
 }
 
