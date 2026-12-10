@@ -28,30 +28,28 @@ services:
       retries: 5
 
   applicant-server:
-    image: local/applicant-server:phase5
-    build:
-      context: /home/dougl/applicant-dashboard
-      dockerfile: Dockerfile
+    # Stable tunnel/daemon endpoint. Release containers are managed by backend CD.
+    image: nginx:1.28-alpine
     container_name: applicant-server
     restart: unless-stopped
-    user: "1000:1000"
+    user: "101:101"
+    entrypoint: ["nginx"]
+    command: ["-g", "daemon off;"]
     ports:
       - "127.0.0.1:8082:3000"
-    env_file:
-      - path: /home/dougl/server-stack/secrets/applicant-server.env
-        required: true
     volumes:
-      - applicant_data:/app/data
+      - ${HOME}/.local/state/reactive-apply/backend-cd/router:/etc/nginx:ro
     tmpfs:
-      - /tmp:rw,noexec,nosuid,size=64m
+      - /tmp:rw,noexec,nosuid,size=16m
+    read_only: true
     networks:
       - applicant_net
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
-    mem_limit: 768m
-    pids_limit: 128
+    mem_limit: 64m
+    pids_limit: 32
     depends_on:
       applicant-postgres:
         condition: service_healthy
@@ -61,13 +59,7 @@ services:
         max-size: 5m
         max-file: "3"
     healthcheck:
-      test:
-        [
-          "CMD",
-          "node",
-          "-e",
-          "fetch('http://127.0.0.1:3000/api/health').then((r)=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
-        ]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
       interval: 30s
       timeout: 10s
       start_period: 45s

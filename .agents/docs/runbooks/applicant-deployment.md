@@ -97,6 +97,78 @@ The hybrid Worker currently receives page HTML from the backend, so keep the bac
 the frontend asset deployment when releasing UI changes. See
 [Cloudflare Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/).
 
+### Docker backend continuous deployment
+
+The hybrid backend uses `.github/workflows/backend-deploy.yml`. Only successful **push** runs of the complete CI
+workflow on main request deployment. Pull requests and the manually dispatched live smoke workflow cannot deploy.
+The workflow checks out the tested SHA and creates a GitHub Deployment, then waits for its result. No production
+secrets or general-purpose self-hosted Actions runner are needed.
+
+An outbound-only host agent, `tooling/deployment/backend_agent.py`, polls requests, independently verifies their
+creator, CI workflow, successful conclusion, repository, branch and exact current main SHA, and fetches fresh source.
+It invokes the installed host controller, not scripts or artifacts supplied by CI. Superseded commits are rejected;
+main is checked again after building and before switching traffic. GitHub concurrency and host file locks serialize
+rollouts. Poll failures retry; private build/application/SQL diagnostics never appear in the public Actions log.
+
+`tooling/deployment/backend.py` fingerprints tracked Docker inputs against the **last successful image**, not the
+previous commit. Web assets, SSR, shared packages, migrations, dependencies and build tooling count. Docs, CI files,
+mobile-only source, daemon source, deployment tooling and tests do not. Unknown paths conservatively rebuild.
+Update its input classifier when Dockerfile or build inputs change. Unchanged inputs skip building/replacement and
+verify that the existing backend is still healthy. The health revision remains the last deployed source SHA.
+
+- Ordinary release: build while the old backend serves, start a candidate on the same network/data volume, require
+  three consecutive healthy responses with the exact revision and healthy database/storage, reload the stable nginx
+  proxy, then check local and public health. Failure restores the previous route. Success drains and stops the old
+  backend, retaining its container and image.
+- Database release: changes to migrations, database package or startup schema/migration code use maintenance mode.
+  Build first; then block traffic, stop the mail daemon and old backend, and take a verified custom-format PostgreSQL
+  backup plus a snapshot of local uploads. Start the replacement, letting normal startup apply migrations and strict schema checks. Health remains
+  accessible through the proxy while application traffic stays blocked. Only after local/public readiness succeeds
+  does the controller commit the release, reopen traffic and resume the daemon.
+- Failed database readiness: remove the candidate, restore the pre-migration database and local uploads, start/check the old
+  backend, restore traffic and resume the daemon. No user writes are accepted between backup and that decision.
+  Automatic database restore is never attempted after a release has committed and opened to users.
+
+The proxy retains the existing backend service name and port; tunnel and daemon URLs do not change. nginx reloads
+gracefully; Node drains HTTP and scheduled work before stopping. Long-lived connections may reconnect after the
+bounded drain. Database changes have a maintenance window for backup, migration and readiness; ordinary releases
+keep the old backend available throughout candidate checks. A private transaction journal recovers an interrupted
+rollout before accepting another request. If restore fails, maintenance remains in place for operator recovery.
+
+Host installation (private config and credentials stay outside the checkout):
+
+1. Copy `tooling/deployment/backend-config.example.json` to a private host directory; fill in repository, existing
+   Docker network/data volume, backend env file, database/daemon names and local/public health URLs. Authenticate
+   `gh` on the host with repository read and deployment-status write access. Use a mode-600 credential file.
+2. Keep the original backend Compose definition and image as a private rollback copy. Run
+   `python3 tooling/deployment/backend_install.py --config PRIVATE_CONFIG --source CHECKOUT --current-container CURRENT_BACKEND`.
+   This prepares/checks a copy of the current image and installs private state and a user service; it does not switch
+   traffic. Configure the proxy mount in `compose.stack.yaml` to match the private deployment directory.
+3. Stop/rename the original container, replace only its Compose service with the stable proxy, and verify local and
+   public health. If that fails, remove the proxy and restart the preserved original container. Keep database, data
+   volume and daemon in place.
+4. Enable the installed user service with `systemctl --user enable --now reactive-apply-backend-cd.service`. Enable
+   user lingering so it starts after host reboot. Confirm the service can read GitHub deployment requests.
+
+The private directory contains configuration, deployed state, transaction journal, build/deployment logs and backups.
+Monitor disk use and retain backups according to the operator's policy. No backup is uploaded to Actions. A stopped
+previous container is a rollback asset, not an instruction to restart it against a newly migrated live database.
+This Docker installation uses local upload storage. Remote object stores need their own consistent recovery/versioning
+plan before enabling automatic database rollback; the local-volume snapshot does not back up S3/R2 objects.
+To update the host controller, copy the reviewed backend/controller agent scripts into its private code directory
+and restart the user service between deployments; a repository push alone does not replace host control code.
+
+Validation:
+
+```bash
+pnpm exec vp run @reactive-resume/tooling#test deployment/backend.test.ts
+python3 tooling/deployment/backend_integration.py --image LOCAL_BUILT_BACKEND_IMAGE
+```
+
+The integration check creates an isolated Docker network, database and storage volume. It verifies skip, parallel
+rollout, successful database replacement, and actual restoration after a candidate changes schema/data then fails.
+It creates no application accounts and never uses production credentials or services.
+
 ### Full backend Worker
 
 ```bash

@@ -1,0 +1,18 @@
+{
+	"repository": "OWNER/REPOSITORY",
+	"source_url": "https://github.com/OWNER/REPOSITORY.git",
+	"branch": "main",
+	"directory": "/PRIVATE/DEPLOYMENT/DIRECTORY",
+	"image_repository": "local/backend",
+	"container_prefix": "backend-release",
+	"router": "backend-router",
+	"postgres": "postgres",
+	"daemon": "mail-daemon",
+	"network": "application-network",
+	"data_volume": "application-data",
+	"env_file": "/PRIVATE/BACKEND.env",
+	"health_url": "http://127.0.0.1:8082/api/health",
+	"public_health_url": "https://YOUR_ORIGIN/api/health",
+	"health_timeout": 180,
+	"drain_seconds": 5
+}
