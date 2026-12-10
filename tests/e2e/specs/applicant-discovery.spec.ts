@@ -96,7 +96,7 @@ test("new accounts can triage mail, undo a dismissal, and open a discovered Draf
 		await expect(feed.getByRole("heading", { name: "Platform engineer" })).toBeVisible();
 		await page.getByRole("button", { name: "Add as applied" }).click();
 		await expect(page.getByRole("button", { name: "Add as applied" })).toHaveCount(0);
-		await feed.getByRole("button", { name: "Tailor & draft" }).click();
+		await feed.getByRole("button", { name: "Save job" }).click();
 		await page.waitForURL(/\/dashboard\/applications\/[^/]+\/apply/);
 		const id = /applications\/([^/]+)/.exec(page.url())?.[1];
 		const response = await page.request.get(`/api/openapi/applications/${id}`);

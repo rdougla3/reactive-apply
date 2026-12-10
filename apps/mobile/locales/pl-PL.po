@@ -254,6 +254,11 @@ msgstr "Klucze: {0}"
 msgid "{0} may charge your account for this"
 msgstr "{0} może naliczyć opłatę"
 
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
+#: src/features/job-feed/feed.tsx
+msgid "{0} new"
+msgstr "Nowe: {0}"
+
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -1318,6 +1323,10 @@ msgstr "Dołącz PDF ogłoszenia o pracę"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "Nie zatwierdzono udostępniania dźwięku."
+
+#: src/features/job-feed/feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -2852,9 +2861,9 @@ msgstr "Odkrywanie jest wstrzymane."
 msgid "Discovery preferences saved"
 msgstr ""
 
-#: src/features/career/schedules.tsx
-msgid "Discovery uses the web-search connection configured by your server administrator."
-msgstr "Odkrywanie używa połączenia wyszukiwania skonfigurowanego przez administratora serwera."
+#: src/api/ai-consent.ts
+msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/documents/archive.tsx
@@ -2863,6 +2872,10 @@ msgstr "Odkrywanie używa połączenia wyszukiwania skonfigurowanego przez admin
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "Odrzucać"
+
+#: src/features/job-feed/feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Display name"
@@ -3527,6 +3540,11 @@ msgstr "Znalezione linki do ogłoszeń są odczytywane przez Reactive Apply oraz
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Found the role and company. Review before saving."
 msgstr "Znaleziono stanowisko i firmę. Sprawdź przed zapisaniem."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
@@ -4427,6 +4445,10 @@ msgstr "Zapisz kontakt ponowny"
 msgid "Long stretches are set in capitals."
 msgstr "Długie fragmenty są zapisane wielkimi literami."
 
+#: src/features/career/schedules.tsx
+msgid "Look for"
+msgstr "Szukaj"
+
 #: src/features/builder/check/issues.ts
 msgid "Looks like part of the entry above"
 msgstr "Wygląda na część wpisu powyżej"
@@ -4491,6 +4513,10 @@ msgstr ""
 msgid "Managed by your server"
 msgstr "Zarządzane przez Twój serwer"
 
+#: src/features/career/schedules.tsx
+msgid "Managed discovery is not enabled on this server."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Many bullets start with the same phrase."
 msgstr "Wiele punktów zaczyna się od tego samego zwrotu."
@@ -4540,6 +4566,7 @@ msgid "Match the resume, write the letter, track it"
 msgstr "Dopasuj CV, napisz list, śledź aplikację"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
 
@@ -4866,6 +4893,10 @@ msgstr "Nowy list motywacyjny"
 msgid "New detail: check it's true"
 msgstr "Nowy szczegół: sprawdź, czy jest prawdziwy"
 
+#: src/features/career/schedules.tsx
+msgid "New discovery schedule"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "New education"
 msgstr "Nowe wykształcenie"
@@ -4912,7 +4943,6 @@ msgstr "Nowe CV"
 
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
-#: src/features/today/screen.tsx
 msgid "New roles"
 msgstr "Nowe oferty"
 
@@ -5085,6 +5115,10 @@ msgstr "Dziś brak nowych ofert. Następne wyszukiwanie jutro o 07:00."
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "Brak ofert do porównania"
+
+#: src/features/career/schedules.tsx
+msgid "No personal API key needed"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "No phone number"
@@ -5775,6 +5809,11 @@ msgstr "Ogłoszenie"
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Posting asks for: design systems at scale · accessibility · page fit 1 → 1"
 msgstr "Wymagania: systemy projektowe na dużą skalę · dostępność · strony 1 → 1"
+
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Posting from the chosen application"
@@ -6631,6 +6670,10 @@ msgstr "Rdza"
 msgid "Salary"
 msgstr "Wynagrodzenie"
 
+#: src/features/job-feed/feed.tsx
+msgid "Salary not listed"
+msgstr ""
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Salary, application date"
 msgstr "Płaca, data aplikacji"
@@ -6694,6 +6737,7 @@ msgstr "Zapisz rozmowę"
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Save job"
 msgstr "Zapisz zadanie"
 
@@ -6704,6 +6748,10 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
 msgstr "Zapisz zaznaczone fakty"
+
+#: src/features/job-feed/feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
@@ -6844,6 +6892,10 @@ msgstr "Szukaj ogłoszeń"
 msgid "Search timezones"
 msgstr "Szukaj stref czasowych"
 
+#: src/features/career/schedules.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Section headings"
 msgstr "Nagłówki sekcji"
@@ -6860,6 +6912,10 @@ msgstr "Sekcje"
 #: src/features/public/ats.tsx
 msgid "Sections are found"
 msgstr "Sekcje są wykrywane"
+
+#: src/features/job-feed/feed.tsx
+msgid "See all"
+msgstr "Zobacz wszystkie"
 
 #: src/features/public/ats.tsx
 msgid "See how hiring software reads any resume. Nothing is saved."
@@ -6882,6 +6938,11 @@ msgstr "Zobacz CV, listy i aplikacje"
 #: src/features/today/screen.tsx
 msgid "Select"
 msgstr "Zaznacz"
+
+#. placeholder {0}: job.title
+#: src/features/job-feed/feed.tsx
+msgid "Select {0}"
+msgstr "Zaznacz {0}"
 
 #: src/features/documents/actions.tsx
 msgid "Select several"
@@ -7052,6 +7113,10 @@ msgstr "Pokaż wszystkie etapy"
 msgid "Show closed applications"
 msgstr "Wyświetl zamknięte podania o pracę"
 
+#: src/features/job-feed/feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/career/facts.tsx
 msgid "Show forgotten"
 msgstr "Pokaż zapomniane fakty"
@@ -7215,6 +7280,10 @@ msgstr "Niektóre glify nie mają znaczenia poza tym plikiem."
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Nie udało się odczytać niektórych szczegółów oferty pracy. Uzupełnij stanowisko i firmę lub wklej tekst ogłoszenia jednej oferty."
+
+#: src/features/job-feed/feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
@@ -7472,10 +7541,6 @@ msgstr "Tagi oddzielone przecinkami"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "Tagi…"
-
-#: src/features/job-feed/feed.tsx
-msgid "Tailor & draft"
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -8566,6 +8631,10 @@ msgstr "Wolontariat"
 msgid "Web access"
 msgstr "Dostęp do Internetu"
 
+#: src/features/job-feed/feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Web page"
@@ -8705,6 +8774,10 @@ msgstr "Z kim się spotkasz"
 msgid "Why do you want this role at {company}?"
 msgstr "Dlaczego chcesz tę rolę w {company}?"
 
+#: src/features/job-feed/feed.tsx
+msgid "Why this job?"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Wide"
 msgstr "Szeroki"
@@ -8780,6 +8853,10 @@ msgstr "Praca OpenAI · gpt-5-mini"
 #: src/features/career/coach.tsx
 msgid "Working…"
 msgstr "Pracując…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Worth remembering"
@@ -8868,8 +8945,8 @@ msgid "You're offline. Your changes are kept on this device."
 msgstr "Jesteś offline. Zmiany zachowano na urządzeniu."
 
 #: src/features/today/screen.tsx
-msgid "You're up to date. New roles, reminders and finished briefings appear here."
-msgstr "Wszystko aktualne. Nowe oferty, przypomnienia i gotowe przygotowania pojawią się tutaj."
+msgid "You're up to date. Matched jobs, reminders and finished briefings appear here."
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "You're using a guest account"

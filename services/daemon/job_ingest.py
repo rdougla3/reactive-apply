@@ -116,9 +116,10 @@ def normalize(source: str, board: str, raw: dict[str, Any], now: dt.datetime | N
     salary = annual_salary(raw.get("salaryMin"), raw.get("salaryMax"), raw.get("currency"), raw.get("period"))
     ident = str(raw.get("id") or hashlib.sha256(url.encode()).hexdigest())
     return {"externalKey": f"{source}:{board}:{ident}"[:250], "source": source, "company": company, "title": title,
-            "location": location, "isRemote": raw.get("remote") is True or bool(re.search(r"\b(fully remote|100% remote|remote)\b", location, re.I)) and not bool(re.search(r"\b(hybrid|not remote)\b", location, re.I)),
+            "location": location, "isRemote": (raw.get("remote") is True or bool(re.search(r"\b(fully remote|100% remote|remote)\b", location, re.I))) and not bool(re.search(r"\b(hybrid|not remote)\b", location, re.I)),
             "experienceLevel": experience(title), "salaryMin": salary[0], "salaryMax": salary[1], "currency": salary[2],
             "applyUrl": url, "description": plain_text(raw.get("description")), "postedAt": iso_date(raw.get("postedAt"), now),
+            "publicationKnown": raw.get("postedAt") is not None,
             "expiresAt": (now + dt.timedelta(days=45)).isoformat()}
 
 
@@ -231,7 +232,7 @@ def parse_greenhouse(data: dict[str, Any], slug: str) -> list[dict[str, Any]]:
     for j in data.get("jobs", [])[:MAX_POSTINGS]:
         p = normalize("greenhouse", slug, {"id": j.get("id"), "title": j.get("title"), "url": j.get("absolute_url"),
             "company": j.get("company_name") or slug, "location": (j.get("location") or {}).get("name"),
-            "description": j.get("content"), "postedAt": j.get("first_published") or j.get("updated_at")})
+            "description": j.get("content"), "postedAt": j.get("first_published")})
         if p:
             jobs.append(p)
     return jobs
@@ -346,6 +347,9 @@ def deduplicate(postings: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def run_job_ingest_tick(client: WorkerSyncClient) -> dict[str, Any]:
     config = client.fetch_job_queries()
+    if config.get("skip"):
+        return {"upserted": 0, "source_failures": 0, "skipped": True, "jobspy_available": importlib.util.find_spec("jobspy") is not None}
+    run_metadata = {"runLease": config["runLease"]} if config.get("runLease") else {}
     buffer: list[dict[str, Any]] = []
     buffer_bytes = 0
     keys: set[str] = set()
@@ -356,7 +360,7 @@ def run_job_ingest_tick(client: WorkerSyncClient) -> dict[str, Any]:
 
     def flush() -> None:
         nonlocal uploaded, buffer_bytes, batches
-        uploaded += client.submit_jobs_batch(buffer).get("upsertedCount", 0)
+        uploaded += client.submit_jobs_batch(buffer, **run_metadata).get("upsertedCount", 0)
         batches += 1
         buffer.clear()
         buffer_bytes = 0
@@ -390,7 +394,12 @@ def run_job_ingest_tick(client: WorkerSyncClient) -> dict[str, Any]:
         provider, slug = board.get("provider"), str(board.get("slug") or "")
         if provider not in fetchers or not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", slug):
             continue
+        before_keys, before_failures = set(keys), failures
         consume(safe_source(provider, fetchers[provider], slug))
+        if run_metadata:
+            if buffer:
+                flush()
+            client.submit_jobs_batch([], **run_metadata, scan={"prefix": f"{provider}:{slug}:", "complete": failures == before_failures and len(keys) < MAX_POSTINGS, "keys": sorted(keys - before_keys)})
         if len(keys) >= MAX_POSTINGS:
             break
     # One Remotive request per run, rather than one per user's search query.
@@ -407,6 +416,8 @@ def run_job_ingest_tick(client: WorkerSyncClient) -> dict[str, Any]:
     # Empty batches still prune expired records when every upstream source fails.
     if buffer or not batches:
         flush()
+    if run_metadata:
+        client.submit_jobs_batch([], **run_metadata, completeRun=True)
     return {"upserted": uploaded, "source_failures": failures, "jobspy_available": available}
 
 

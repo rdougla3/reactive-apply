@@ -803,11 +803,6 @@ msgstr "{0} vir teks, {1} vir vetdruk"
 msgid "{0} found"
 msgstr "{0} gevind"
 
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} found today"
-msgstr "{0} vandag gevind"
-
 #. placeholder {0}: i18n.number(semantics.dates.length)
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "{0} found, {unreadable} unreadable"
@@ -897,7 +892,9 @@ msgid "{0} min"
 msgstr "{0} min"
 
 #. placeholder {0}: i18n.number(unread)
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "{0} new"
 msgstr "{0} nuut"
 
@@ -1018,11 +1015,6 @@ msgstr "Voorskou van {0}-CV-sjabloon"
 msgid "{0} sees your name with it."
 msgstr "{0} sien jou naam daarby."
 
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "{0} selected"
-msgstr "{0} gekies"
-
 #. placeholder {0}: i18n.number(report.skippedChecks)
 #: src/features/ats-checker/report/score-header.tsx
 msgid "{0} skipped"
@@ -1037,22 +1029,6 @@ msgstr "{0}-teks"
 #: src/features/ats-checker/report/report-view.tsx
 msgid "{0} to fix"
 msgstr "{0} om reg te maak"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today"
-msgstr "{0} vandag"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today · role discovery runs daily at {clock}"
-msgstr "{0} vandag · roldeteksie loop daagliks om {clock}"
-
-#. placeholder {0}: i18n.number(done)
-#. placeholder {1}: i18n.number(failed.length)
-#: src/features/career/today.tsx
-msgid "{0} updated; {1} failed. The failed roles stay selected."
-msgstr "{0} bygewerk; {1} het misluk. Die mislukte rolle bly gekies."
 
 #. placeholder {0}: i18n.number(answer.split(/\s+/).filter(Boolean).length)
 #. placeholder {1}: i18n.number([...answer].length)
@@ -1403,14 +1379,6 @@ msgstr "{difference, plural, one {# woord korter} other {# woorde korter}}"
 #: src/features/trash/trash-page.tsx
 msgid "{documentCount} and {applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone."
 msgstr "{documentCount} en {applicationCount} word nou vir altyd uitgevee, met hul geskiedenis en tydlyne, in plaas van ná 30 dae. Dit kan nie ongedaan gemaak word nie."
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role hidden} other {# roles hidden}}"
-msgstr "{done, plural, one {# rol versteek} other {# rolle versteek}}"
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role saved to Applications} other {# roles saved to Applications}}"
-msgstr "{done, plural, one {# rol in Aansoeke bewaar} other {# rolle in Aansoeke bewaar}}"
 
 #. placeholder {0}: i18n.number(items.length)
 #: src/features/career/workspace/apply.tsx
@@ -3954,6 +3922,10 @@ msgstr "outomaties gestoor"
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "Outobewarings word per sessie gegroepeer en 90 dae lank bewaar. Benoemde en gestuurde weergawes word bewaar. Herstel bewaar eers die huidige toestand, so niks gaan verlore nie."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
+
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
 msgstr "Beskikbaar"
@@ -6117,10 +6089,6 @@ msgstr "Kon nie die PDF skep nie. Probeer weer."
 msgid "Couldn't get a suggestion. Nothing changed."
 msgstr "Kon nie 'n voorstel kry nie. Niks het verander nie."
 
-#: src/features/career/today.tsx
-msgid "Couldn't hide this role. Try again."
-msgstr "Kon nie hierdie pos versteek nie. Probeer weer."
-
 #: src/features/documents/import/import-page.tsx
 msgid "Couldn't import"
 msgstr "Kon nie invoer nie"
@@ -6381,10 +6349,6 @@ msgstr "Kon die CV nie herlaai nie. Jou veranderinge is nog oop."
 msgid "Couldn't remember that. Try again."
 msgstr "Kon dit nie onthou nie. Probeer weer."
 
-#: src/features/career/today.tsx
-msgid "Couldn't remove it from Applications. Try again."
-msgstr "Kon dit nie uit Aansoeke verwyder nie. Probeer weer."
-
 #: src/features/settings/account/security.tsx
 msgid "Couldn't remove the passkey. Try again."
 msgstr "Kon nie die wagwoord verwyder nie. Probeer weer."
@@ -6534,10 +6498,6 @@ msgstr "Kon nie die tydsone bewaar nie. Probeer weer."
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Couldn't save this role to Applications. Try again."
-msgstr "Kon nie hierdie pos in Aansoeke bewaar nie. Probeer weer."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Couldn't save this schedule. Try again."
@@ -7628,6 +7588,10 @@ msgstr ""
 msgid "Dismiss"
 msgstr "Maak toe"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Display name"
 msgstr ""
@@ -8019,11 +7983,6 @@ msgstr "Elke vereiste, met die bewyse daarvoor"
 #: src/features/ai/set-up-ai.tsx
 msgid "Each task asks before it shares your data."
 msgstr "Elke taak vra voordat dit jou data deel."
-
-#. placeholder {0}: stamp(row.lastSeenAt, now)
-#: src/features/career/today.tsx
-msgid "Earlier discovery result · last seen {0}"
-msgstr "Vroeëre ontdekkingsresultaat · laas gesien {0}"
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
@@ -9351,12 +9310,6 @@ msgstr "gevind"
 msgid "Found {0, plural, one {# section} other {# sections}} and {1, plural, one {# entry} other {# entries}}."
 msgstr "{0, plural, one {# afdeling} other {# afdelings}} en {1, plural, one {# inskrywing} other {# inskrywings}} gevind."
 
-#. placeholder {0}: row.discoverySource.query
-#. placeholder {1}: stamp(row.discoverySource.checkedAt, now)
-#: src/features/career/today.tsx
-msgid "Found for “{0}” · posting checked {1}"
-msgstr "Gevind vir “{0}” · advertensie nagegaan {1}"
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Apply and the sites being read."
 msgstr "Gevonde posplasingskakels word deur Reactive Apply en die webwerwe wat gelees word, gelees."
@@ -9368,6 +9321,11 @@ msgstr "Gevonde posplasingskakels word deur Reactive Apply en, wanneer nodig, {r
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "Het die pos en maatskappy op die bladsy gevind. Hersien die besonderhede voordat jy bewaar."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Free and open-source · No credit card or AI key required to start"
@@ -9570,10 +9528,6 @@ msgstr "Kry 'n API-sleutel by die operateur van jou eindpunt."
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "Kry terugvoer"
-
-#: src/features/career/today.tsx
-msgid "Get new roles here every morning"
-msgstr "Kry elke oggend nuwe poste hier"
 
 #: src/features/career/today.tsx
 msgid "Get ready in the workspace: likely questions, who you'll meet and stories to tell."
@@ -9829,10 +9783,6 @@ msgstr "Help om dit in jou taal te vertaal."
 #: src/features/resume/editor/write/entry-view.tsx
 msgid "Hidden"
 msgstr "Versteek"
-
-#: src/features/career/today.tsx
-msgid "Hidden from New roles"
-msgstr "Versteek uit Nuwe poste"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Hidden terms are back"
@@ -12134,15 +12084,6 @@ msgstr ""
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
-#. placeholder {0}: row.matches.join(", ")
-#: src/features/career/today.tsx
-msgid "matches {0}"
-msgstr "pas by {0}"
-
-#: src/features/career/today.tsx
-msgid "Matches are words your preferences share with the posting, not a checked salary, workplace or eligibility. Track it, then open Fit."
-msgstr "Ooreenkomste is woorde wat jou voorkeure met die advertensie deel, nie ’n nagegane salaris, werkplek of geskiktheid nie. Volg dit, maak dan Passing oop."
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Pas by die CV ({summary})."
@@ -12847,10 +12788,6 @@ msgid "New resume"
 msgstr "Nuwe CV"
 
 #: src/features/career/today.tsx
-msgid "New roles"
-msgstr "Nuwe rolle"
-
-#: src/features/career/today.tsx
 msgid "New roles, reminders and finished briefings appear here."
 msgstr "Nuwe rolle, herinneringe en voltooide voorbereidings verskyn hier."
 
@@ -13187,10 +13124,6 @@ msgstr "Geen passende bewaarde antwoorde nie. Vee die soektog uit om alle antwoo
 msgid "No name yet, so the greeting reads “Dear hiring team”."
 msgstr "Nog geen naam nie, so die groet lees “Geagte werwingspan”."
 
-#: src/features/career/today.tsx
-msgid "No new roles. Role discovery runs again at {clock}."
-msgstr "Geen nuwe rolle nie. Roldeteksie loop weer om {clock}."
-
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "Nog geen aanbiedinge om te vergelyk nie"
@@ -13227,10 +13160,6 @@ msgstr "Geen foto nie. Die meeste ATS ignoreer foto's; sommige streke verwag een
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "No postings found. Try different keywords."
 msgstr "Geen posplasings gevind nie. Probeer verskillende sleutelwoorde."
-
-#: src/features/career/today.tsx
-msgid "no preference phrase matches"
-msgstr "geen voorkeurfrase pas nie"
 
 #: src/features/career/offers.tsx
 msgid "No questions to ask before deciding."
@@ -13478,7 +13407,6 @@ msgstr "Nog nie gekoppel nie. Voeg sy DNS-rekords by waar jy die domein bestuur,
 msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Nog nie genoeg om te vergelyk nie: dit vereis 3 van elk."
 
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "Nie vir my nie"
@@ -13671,10 +13599,6 @@ msgstr "Niks hier moet jou 'n wedstryd kos nie."
 #: src/features/career/workspace/saved.tsx
 msgid "Nothing in your library yet"
 msgstr "Nog niks in jou biblioteek nie"
-
-#: src/features/career/today.tsx
-msgid "Nothing is applied for or created until you choose."
-msgstr "Daar word nie aansoek gedoen of iets geskep voordat jy kies nie."
 
 #: src/features/documents/import/import-page.tsx
 msgid "Nothing is created until you have checked what was read."
@@ -15107,6 +15031,11 @@ msgstr "plasing"
 msgid "Posting"
 msgstr "Posplasing"
 
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Posting source"
 msgstr "Posplasingbron"
@@ -15850,7 +15779,6 @@ msgid "Read only can't change or delete anything."
 msgstr "Slegs-lees kan niks verander of uitvee nie."
 
 #: src/features/ai/usage.tsx
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "Lees posplasing"
@@ -17177,10 +17105,6 @@ msgstr "Rol {0}"
 msgid "Role discovery"
 msgstr "Roldeteksie"
 
-#: src/features/career/today.tsx
-msgid "Role discovery runs daily at {clock}"
-msgstr "Roldeteksie loop daagliks om {clock}"
-
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
@@ -17310,9 +17234,9 @@ msgstr "Roesbruin"
 msgid "Salary"
 msgstr "Salaris"
 
-#: src/features/career/today.tsx
-msgid "salary not listed"
-msgstr "salaris nie gelys nie"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Salary not listed"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Same length"
@@ -17425,6 +17349,7 @@ msgstr "Stoor dit as ’n PDF, kies dan die PDF"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "Stoor werk"
 
@@ -17475,6 +17400,10 @@ msgstr "Bewaar hersiene antwoord"
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "Bewaar skedule"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -17586,11 +17515,6 @@ msgstr "Bewaar {0} · vergelyk in Aanbiedinge"
 msgid "Saved {0} · read-only"
 msgstr "Bewaar {0} · leesalleen"
 
-#. placeholder {0}: isolate(companyOf(row))
-#: src/features/career/today.tsx
-msgid "Saved {0} to Applications"
-msgstr "{0} in Aansoeke bewaar"
-
 #. placeholder {0}: story.data.title
 #: src/features/career/coach-chat.tsx
 msgid "Saved a story: {0}"
@@ -17669,10 +17593,6 @@ msgstr "Sopas bewaar"
 #: src/features/career/coach-chat.tsx
 msgid "Saved offers"
 msgstr "Gestoorde aanbiedinge"
-
-#: src/features/career/today.tsx
-msgid "Saved to Applications"
-msgstr "In Aansoeke bewaar"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Saved to Applications as a saved job, then linked to the copy. No AI request is made."
@@ -17983,6 +17903,10 @@ msgstr "Soek deur {searchService}, wat geld kan vra. Jou CV en Kennis word nie g
 msgid "Searches through your web search service, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "Soek deur jou websoekdiens, wat geld kan vra. Jou CV en Kennis word nie gestuur nie. Resultate wag in Vandag; daar word nie aansoek gedoen of iets geskep nie."
 
+#: src/features/career/schedule-sheet.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Searches with your server's search and reads links with the built-in reader, whichever AI provider you use."
 msgstr "Soek met jou bediener se soektog en lees skakels met die ingeboude leser, watter KI-verskaffer jy ook al gebruik."
@@ -18064,7 +17988,7 @@ msgid "Sections use headings systems recognize, and work experience shows."
 msgstr "Afdelings gebruik opskrifte wat stelsels herken, en werkservaring wys."
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "See all"
 msgstr "Sien alles"
 
@@ -18079,10 +18003,10 @@ msgstr "Kies"
 
 #. placeholder {0}: document.name
 #. placeholder {0}: item.name
-#. placeholder {0}: row.role
+#. placeholder {0}: job.title
 #: src/features/archive/archive-page.tsx
-#: src/features/career/today.tsx
 #: src/features/documents/document-card.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Select {0}"
 msgstr "Kies {0}"
@@ -18100,10 +18024,6 @@ msgstr "Kies ’n lettertipe…"
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
 msgstr "Kies al {total}"
-
-#: src/features/career/today.tsx
-msgid "Select all roles"
-msgstr "Kies alle poste"
 
 #: src/features/applications/components/list-view.tsx
 msgid "Select all visible applications"
@@ -18623,6 +18543,10 @@ msgstr "Wys DNS-rekords"
 msgid "Show edit {number}"
 msgstr "Wys wysiging {number}"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Show in search engines"
 msgstr "Wys in soekenjins"
@@ -19013,6 +18937,10 @@ msgstr "Sommige gliewe het geen betekenis buite hierdie lêer nie."
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Sommige werkbesonderhede kon nie gelees word nie. Vul die pos en maatskappy in, of plak een werk se plasingsteks."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
@@ -19699,7 +19627,6 @@ msgid "Tags…"
 msgstr "Merkers …"
 
 #: src/features/homepage/page.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
 msgstr ""
 
@@ -21383,15 +21310,6 @@ msgstr "Totale word doelbewus nie opgetel nie: bonus en aandele hang van voorwaa
 msgid "Totals aren't added up on purpose. Bonus and equity depend on conditions; read the offer documents before comparing."
 msgstr "Totale word doelbewus nie opgetel nie. Bonus en aandele hang van voorwaardes af; lees die aanboddokumente voordat jy vergelyk."
 
-#: src/features/career/today.tsx
-msgid "Track"
-msgstr "Volg"
-
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "Track {0}"
-msgstr "Volg {0}"
-
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Volg 'n werk waarvoor jy aansoek doen en skakel die CV wat jy gestuur het."
@@ -21794,7 +21712,6 @@ msgstr "Ingetoë"
 #: src/features/assistant/document.ts
 #: src/features/career/coach-chat.tsx
 #: src/features/career/shared.tsx
-#: src/features/career/today.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/fit.tsx
 #: src/features/career/workspace/messages.tsx
@@ -22602,6 +22519,10 @@ msgstr "Webadres"
 msgid "Web destination: {0}."
 msgstr "Webbestemming: {0}."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Web page"
 msgstr "Webblad"
@@ -23220,9 +23141,9 @@ msgstr "Werk aan ’n kopie. {name} is onveranderd."
 msgid "Working on a copy. The resume it came from is unchanged."
 msgstr "Werk aan ’n kopie. Die CV waaruit dit kom, is onveranderd."
 
-#: src/features/career/today.tsx
-msgid "workplace not stated"
-msgstr "werkplek nie vermeld nie"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."

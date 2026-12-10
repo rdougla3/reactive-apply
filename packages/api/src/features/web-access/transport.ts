@@ -35,6 +35,12 @@ async function requestJson(url: string, init: RequestInit, signal: AbortSignal) 
 					: response.status === 402
 						? "quota"
 						: "unreachable",
+			(() => {
+				const value = response.headers.get("retry-after");
+				if (!value) return undefined;
+				const duration = /^\d+$/.test(value) ? Number(value) * 1000 : Date.parse(value) - Date.now();
+				return Number.isFinite(duration) ? Math.min(3_600_000, Math.max(1000, duration)) : undefined;
+			})(),
 		);
 	}
 	if (Number(response.headers.get("content-length")) > MAX_PAGE_BYTES) {

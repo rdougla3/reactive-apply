@@ -108,7 +108,12 @@ function searchBackend(context: WebAccessContext, signal: AbortSignal) {
 	return {
 		name: connection.provider,
 		search: (query: string, region?: string) =>
-			externalSearch(query, region ? { connection, signal, region } : { connection, signal }),
+			externalSearch(
+				query,
+				region
+					? { connection, signal, region, userId: context.userId }
+					: { connection, signal, userId: context.userId },
+			),
 	};
 }
 
@@ -204,6 +209,7 @@ export async function readPage(input: string, context: WebAccessContext): Promis
 				// Remote services must independently protect their own redirects and DNS lookups.
 				const page = await externalRead(url.toString(), {
 					connection: context.connection,
+					userId: context.userId,
 					signal: externalSignal,
 				});
 				if (page.resolvedUrl) await assertPublicTarget(page.resolvedUrl, externalSignal);
@@ -275,10 +281,10 @@ export async function probeWebAccess(
 				await searchSearxng("example domain", { baseUrl: searxng, region: context.region, signal });
 			else if (!connection) throw new WebAccessError("unavailable");
 			else if (operation === "search")
-				await externalSearch("example domain", { connection, signal, region: context.region });
+				await externalSearch("example domain", { connection, signal, region: context.region, userId: context.userId });
 			else {
 				const url = await assertPublicTarget("https://example.com/", signal);
-				const page = await externalRead(url.toString(), { connection, signal });
+				const page = await externalRead(url.toString(), { connection, signal, userId: context.userId });
 				pageContent(page.content);
 				if (page.resolvedUrl) await assertPublicTarget(page.resolvedUrl, signal);
 			}

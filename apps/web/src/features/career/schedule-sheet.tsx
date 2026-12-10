@@ -246,6 +246,9 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 			{
 				...(form.existing ? { id: form.existing.id } : {}),
 				kind: draft.kind,
+				...(webAccess?.discoveryManaged && draft.kind === "discovery"
+					? { discoveryPolicy: "searxng-exa-v1" as const }
+					: {}),
 				applicationId:
 					draft.kind === "prepare"
 						? (interview?.application.id ?? null)
@@ -583,7 +586,12 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 							)}
 							{draft.kind === "discovery" && (
 								<p className="text-xs/4 text-ink-3">
-									{searchService ? (
+									{webAccess?.discoveryManaged ? (
+										<Trans>
+											Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting
+											URLs are shared. Matches appear in Today.
+										</Trans>
+									) : searchService ? (
 										<Trans>
 											Searches through {searchService}, which may charge. Your resume and Knowledge are not sent.
 											Results wait in Today; nothing is applied for or created.

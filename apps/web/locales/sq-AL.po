@@ -803,11 +803,6 @@ msgstr "{0} për tekstin, {1} për të theksuarin"
 msgid "{0} found"
 msgstr "{0} u gjet"
 
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} found today"
-msgstr "{0} të gjetura sot"
-
 #. placeholder {0}: i18n.number(semantics.dates.length)
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "{0} found, {unreadable} unreadable"
@@ -897,7 +892,9 @@ msgid "{0} min"
 msgstr "{0} min"
 
 #. placeholder {0}: i18n.number(unread)
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "{0} new"
 msgstr "{0} të reja"
 
@@ -1018,11 +1015,6 @@ msgstr "Pamje paraprake e shabllonit të CV-së {0}"
 msgid "{0} sees your name with it."
 msgstr "{0} e sheh emrin tuaj bashkë me të."
 
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "{0} selected"
-msgstr "{0} të zgjedhur"
-
 #. placeholder {0}: i18n.number(report.skippedChecks)
 #: src/features/ats-checker/report/score-header.tsx
 msgid "{0} skipped"
@@ -1037,22 +1029,6 @@ msgstr "Tekst {0}"
 #: src/features/ats-checker/report/report-view.tsx
 msgid "{0} to fix"
 msgstr "{0} për t'u rregulluar"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today"
-msgstr "{0} sot"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today · role discovery runs daily at {clock}"
-msgstr "{0} sot · kërkimi i pozicioneve kryhet çdo ditë në {clock}"
-
-#. placeholder {0}: i18n.number(done)
-#. placeholder {1}: i18n.number(failed.length)
-#: src/features/career/today.tsx
-msgid "{0} updated; {1} failed. The failed roles stay selected."
-msgstr "{0} u përditësuan; {1} dështuan. Pozicionet që dështuan mbeten të zgjedhura."
 
 #. placeholder {0}: i18n.number(answer.split(/\s+/).filter(Boolean).length)
 #. placeholder {1}: i18n.number([...answer].length)
@@ -1403,14 +1379,6 @@ msgstr "{difference, plural, one {Më i shkurtër me # fjalë} other {Më i shku
 #: src/features/trash/trash-page.tsx
 msgid "{documentCount} and {applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone."
 msgstr "{documentCount} dhe {applicationCount} fshihen përgjithmonë tani, bashkë me historikun dhe kronologjitë, në vend që pas 30 ditësh. Kjo nuk mund të zhbëhet."
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role hidden} other {# roles hidden}}"
-msgstr "{done, plural, one {# pozicion u fsheh} other {# pozicione u fshehën}}"
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role saved to Applications} other {# roles saved to Applications}}"
-msgstr "{done, plural, one {# pozicion u ruajt te Aplikimet} other {# pozicione u ruajtën te Aplikimet}}"
 
 #. placeholder {0}: i18n.number(items.length)
 #: src/features/career/workspace/apply.tsx
@@ -3954,6 +3922,10 @@ msgstr "i ruajtur automatikisht"
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "Ruajtjet automatike grupohen sipas sesionit dhe ruhen për 90 ditë. Versionet e emërtuara dhe të dërguara ruhen. Rikthimi ruan së pari gjendjen aktuale, kështu që asgjë nuk humbet."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
+
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
 msgstr "I lirë"
@@ -6117,10 +6089,6 @@ msgstr "PDF-ja nuk u gjenerua dot. Provoni përsëri."
 msgid "Couldn't get a suggestion. Nothing changed."
 msgstr "Nuk mund të merrja një sugjerim. Asgjë nuk ndryshoi."
 
-#: src/features/career/today.tsx
-msgid "Couldn't hide this role. Try again."
-msgstr "Ky rol nuk mund të fshihej nga pamja. Provoni përsëri."
-
 #: src/features/documents/import/import-page.tsx
 msgid "Couldn't import"
 msgstr "Nuk mund të importohej"
@@ -6381,10 +6349,6 @@ msgstr "CV nuk u ringarkua dot. Ndrrymimet e tua janë ende të hapura."
 msgid "Couldn't remember that. Try again."
 msgstr "Kjo nuk mund të mbahej mend. Provoni përsëri."
 
-#: src/features/career/today.tsx
-msgid "Couldn't remove it from Applications. Try again."
-msgstr "Nuk mund të hiqej nga Aplikimet. Provoni përsëri."
-
 #: src/features/settings/account/security.tsx
 msgid "Couldn't remove the passkey. Try again."
 msgstr "Çelësi i kalimit nuk mund të hiqej. Provo sërish."
@@ -6534,10 +6498,6 @@ msgstr "Zona kohore nuk mund të ruhej. Provoni përsëri."
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Couldn't save this role to Applications. Try again."
-msgstr "Ky rol nuk mund të ruhej te Aplikimet. Provoni përsëri."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Couldn't save this schedule. Try again."
@@ -7628,6 +7588,10 @@ msgstr ""
 msgid "Dismiss"
 msgstr "Hiq"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Display name"
 msgstr ""
@@ -8019,11 +7983,6 @@ msgstr "Çdo kërkesë, me provat për të"
 #: src/features/ai/set-up-ai.tsx
 msgid "Each task asks before it shares your data."
 msgstr "Çdo detyrë pyet para se të ndajë të dhënat tuaja."
-
-#. placeholder {0}: stamp(row.lastSeenAt, now)
-#: src/features/career/today.tsx
-msgid "Earlier discovery result · last seen {0}"
-msgstr "Rezultat i mëparshëm kërkimi · parë së fundi {0}"
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
@@ -9351,12 +9310,6 @@ msgstr "gjetur"
 msgid "Found {0, plural, one {# section} other {# sections}} and {1, plural, one {# entry} other {# entries}}."
 msgstr "U gjetën {0, plural, one {# seksion} other {# seksione}} dhe {1, plural, one {# hyrje} other {# hyrje}}."
 
-#. placeholder {0}: row.discoverySource.query
-#. placeholder {1}: stamp(row.discoverySource.checkedAt, now)
-#: src/features/career/today.tsx
-msgid "Found for “{0}” · posting checked {1}"
-msgstr "Gjetur për “{0}” · shpallja u kontrollua {1}"
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Apply and the sites being read."
 msgstr "Lidhjet e gjetura të njoftimeve lexohen nga Reactive Apply dhe nga site-et që po lexohen."
@@ -9368,6 +9321,11 @@ msgstr "Lidhjet e gjetura të njoftimeve lexohen nga Reactive Apply dhe, kur duh
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "Roli dhe kompania u gjetën në faqe. Rishikoni detajet para se të ruani."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Free and open-source · No credit card or AI key required to start"
@@ -9570,10 +9528,6 @@ msgstr "Merrni një çelës API nga operatori i pikës suaj fundore."
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "Merr komente"
-
-#: src/features/career/today.tsx
-msgid "Get new roles here every morning"
-msgstr "Merrni role të reja këtu çdo mëngjes"
 
 #: src/features/career/today.tsx
 msgid "Get ready in the workspace: likely questions, who you'll meet and stories to tell."
@@ -9829,10 +9783,6 @@ msgstr "Ndihmoni ta përkthejmë në gjuhën tuaj."
 #: src/features/resume/editor/write/entry-view.tsx
 msgid "Hidden"
 msgstr "E fshehur"
-
-#: src/features/career/today.tsx
-msgid "Hidden from New roles"
-msgstr "U fsheh nga Role të reja"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Hidden terms are back"
@@ -12134,15 +12084,6 @@ msgstr ""
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
-#. placeholder {0}: row.matches.join(", ")
-#: src/features/career/today.tsx
-msgid "matches {0}"
-msgstr "përputhet me {0}"
-
-#: src/features/career/today.tsx
-msgid "Matches are words your preferences share with the posting, not a checked salary, workplace or eligibility. Track it, then open Fit."
-msgstr "Përputhjet janë fjalë që preferencat tuaja ndajnë me shpalljen, jo pagë, vend pune apo pranueshmëri e kontrolluar. Ndiqeni, pastaj hapni Përputhjen."
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Përputhet me CV-në ({summary})."
@@ -12847,10 +12788,6 @@ msgid "New resume"
 msgstr "CV e re"
 
 #: src/features/career/today.tsx
-msgid "New roles"
-msgstr "Pozicione të reja"
-
-#: src/features/career/today.tsx
 msgid "New roles, reminders and finished briefings appear here."
 msgstr "Pozicionet e reja, kujtesat dhe përmbledhjet e përfunduara shfaqen këtu."
 
@@ -13187,10 +13124,6 @@ msgstr "Nuk ka përgjigje të ruajtura që përputhen. Pastro kërkimin për të
 msgid "No name yet, so the greeting reads “Dear hiring team”."
 msgstr "Ende pa emër, ndaj përshëndetja thotë “I nderuar ekip punësimi”."
 
-#: src/features/career/today.tsx
-msgid "No new roles. Role discovery runs again at {clock}."
-msgstr "Asnjë pozicion i ri. Kërkimi i pozicioneve kryhet përsëri në {clock}."
-
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "Ende nuk ka oferta për t’u krahasuar"
@@ -13227,10 +13160,6 @@ msgstr "Asnjë foto. Shumica e ATS injorojnë fotot; disa rajone presin një të
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "No postings found. Try different keywords."
 msgstr "Nuk u gjet asnjë njoftim pune. Provoni fjalë kyçe të ndryshme."
-
-#: src/features/career/today.tsx
-msgid "no preference phrase matches"
-msgstr "asnjë frazë preference nuk përputhet"
 
 #: src/features/career/offers.tsx
 msgid "No questions to ask before deciding."
@@ -13478,7 +13407,6 @@ msgstr "Nuk është lidhur ende. Shtoni regjistrimet e tij DNS aty ku menaxhoni 
 msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Ende jo mjaftueshëm për krahasim: duhen 3 nga secili."
 
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "Jo për mua"
@@ -13671,10 +13599,6 @@ msgstr "Asgjë këtu nuk duhet t'ju kushtojë një ndeshje."
 #: src/features/career/workspace/saved.tsx
 msgid "Nothing in your library yet"
 msgstr "Ende asgjë në bibliotekën tënde"
-
-#: src/features/career/today.tsx
-msgid "Nothing is applied for or created until you choose."
-msgstr "Asgjë nuk aplikohet apo krijohet derisa të zgjidhni ju."
 
 #: src/features/documents/import/import-page.tsx
 msgid "Nothing is created until you have checked what was read."
@@ -15107,6 +15031,11 @@ msgstr "shpallja"
 msgid "Posting"
 msgstr "Shpallje pune"
 
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Posting source"
 msgstr "burimi i shpalljes së punës"
@@ -15850,7 +15779,6 @@ msgid "Read only can't change or delete anything."
 msgstr "Vetëm për lexim nuk mund të ndryshojë ose të fshijë asgjë."
 
 #: src/features/ai/usage.tsx
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "Lexoni postimin e punës"
@@ -17177,10 +17105,6 @@ msgstr "Roli {0}"
 msgid "Role discovery"
 msgstr "Kërkimi i pozicioneve"
 
-#: src/features/career/today.tsx
-msgid "Role discovery runs daily at {clock}"
-msgstr "Kërkimi i pozicioneve kryhet çdo ditë në {clock}"
-
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
@@ -17310,9 +17234,9 @@ msgstr "Ndryshk"
 msgid "Salary"
 msgstr "Paga"
 
-#: src/features/career/today.tsx
-msgid "salary not listed"
-msgstr "paga nuk është shënuar"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Salary not listed"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Same length"
@@ -17425,6 +17349,7 @@ msgstr "Ruajeni si PDF, pastaj zgjidhni PDF-në"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "Ruaj punën"
 
@@ -17475,6 +17400,10 @@ msgstr "Ruaj përgjigjen e shqyrtuar"
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "Ruaj orarin"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -17586,11 +17515,6 @@ msgstr "Ruajtur {0} · krahasoni te Ofertat"
 msgid "Saved {0} · read-only"
 msgstr "Ruajtur {0} · vetëm për lexim"
 
-#. placeholder {0}: isolate(companyOf(row))
-#: src/features/career/today.tsx
-msgid "Saved {0} to Applications"
-msgstr "{0} u ruajt te Aplikimet"
-
 #. placeholder {0}: story.data.title
 #: src/features/career/coach-chat.tsx
 msgid "Saved a story: {0}"
@@ -17669,10 +17593,6 @@ msgstr "U ruajt tani"
 #: src/features/career/coach-chat.tsx
 msgid "Saved offers"
 msgstr "Oferta të ruajtura"
-
-#: src/features/career/today.tsx
-msgid "Saved to Applications"
-msgstr "U ruajt te Aplikimet"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Saved to Applications as a saved job, then linked to the copy. No AI request is made."
@@ -17983,6 +17903,10 @@ msgstr "Kërkon përmes {searchService}, i cili mund të faturojë. CV-ja dhe Nj
 msgid "Searches through your web search service, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "Kërkon përmes shërbimit tuaj të kërkimit në internet, i cili mund të faturojë. CV-ja dhe Njohuritë tuaja nuk dërgohen. Rezultatet presin te Sot; asgjë nuk aplikohet apo krijohet."
 
+#: src/features/career/schedule-sheet.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Searches with your server's search and reads links with the built-in reader, whichever AI provider you use."
 msgstr "Kërkon me kërkimin e serverit tuaj dhe lexon lidhjet me lexuesin e integruar, cilido ofrues i AI që përdorni."
@@ -18064,7 +17988,7 @@ msgid "Sections use headings systems recognize, and work experience shows."
 msgstr "Seksionet përdorin tituj që sistemet i njohin, dhe përvoja e punës shfaqet."
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "See all"
 msgstr "Shih të gjitha"
 
@@ -18079,10 +18003,10 @@ msgstr "Zgjidhni"
 
 #. placeholder {0}: document.name
 #. placeholder {0}: item.name
-#. placeholder {0}: row.role
+#. placeholder {0}: job.title
 #: src/features/archive/archive-page.tsx
-#: src/features/career/today.tsx
 #: src/features/documents/document-card.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Select {0}"
 msgstr "Zgjidh {0}"
@@ -18100,10 +18024,6 @@ msgstr "Zgjidh një font…"
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
 msgstr "Zgjidh të gjitha {total}"
-
-#: src/features/career/today.tsx
-msgid "Select all roles"
-msgstr "Përzgjidh të gjitha rolet"
 
 #: src/features/applications/components/list-view.tsx
 msgid "Select all visible applications"
@@ -18623,6 +18543,10 @@ msgstr "Shfaq regjistrimet DNS"
 msgid "Show edit {number}"
 msgstr "Shfaq redaktimin {number}"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Show in search engines"
 msgstr "Shfaq në motorët e kërkimit"
@@ -19013,6 +18937,10 @@ msgstr "Disa shenja nuk kanë kuptim jashtë këtij skedari."
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Disa detaje të punës nuk mund të lexoheshin. Plotësoni rolin dhe kompaninë ose ngjitni tekstin e shpalljes së një pune."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
@@ -19699,7 +19627,6 @@ msgid "Tags…"
 msgstr "Etiketa…"
 
 #: src/features/homepage/page.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
 msgstr ""
 
@@ -21383,15 +21310,6 @@ msgstr "Totalet nuk mblidhen qëllimisht: bonusi dhe kapitali varen nga kushtet.
 msgid "Totals aren't added up on purpose. Bonus and equity depend on conditions; read the offer documents before comparing."
 msgstr "Totalet nuk mblidhen qëllimisht. Bonusi dhe kapitali varen nga kushtet; lexoni dokumentet e ofertës para se të krahasoni."
 
-#: src/features/career/today.tsx
-msgid "Track"
-msgstr "Ndiq"
-
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "Track {0}"
-msgstr "Ndiq {0}"
-
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Ndiqni një punë për të cilën po aplikoni dhe lidhni CV-në që keni dërguar."
@@ -21794,7 +21712,6 @@ msgstr "I përmbajtur"
 #: src/features/assistant/document.ts
 #: src/features/career/coach-chat.tsx
 #: src/features/career/shared.tsx
-#: src/features/career/today.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/fit.tsx
 #: src/features/career/workspace/messages.tsx
@@ -22602,6 +22519,10 @@ msgstr "Adresa e internetit"
 msgid "Web destination: {0}."
 msgstr "Destinacion web: {0}."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Web page"
 msgstr "Faqja e internetit"
@@ -23220,9 +23141,9 @@ msgstr "Po punoni në një kopje. {name} mbetet e pandryshuar."
 msgid "Working on a copy. The resume it came from is unchanged."
 msgstr "Po punoni në një kopje. CV-ja nga e cila erdhi mbetet e pandryshuar."
 
-#: src/features/career/today.tsx
-msgid "workplace not stated"
-msgstr "vendi i punës nuk është përcaktuar"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."

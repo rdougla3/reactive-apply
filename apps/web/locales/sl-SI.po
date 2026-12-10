@@ -803,11 +803,6 @@ msgstr "{0} za besedilo, {1} za krepko"
 msgid "{0} found"
 msgstr "{0} najden"
 
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} found today"
-msgstr "Danes najdeno: {0}"
-
 #. placeholder {0}: i18n.number(semantics.dates.length)
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "{0} found, {unreadable} unreadable"
@@ -897,7 +892,9 @@ msgid "{0} min"
 msgstr "{0} min"
 
 #. placeholder {0}: i18n.number(unread)
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "{0} new"
 msgstr "Novo: {0}"
 
@@ -1018,11 +1015,6 @@ msgstr "Predogled predloge za življenjepis {0}"
 msgid "{0} sees your name with it."
 msgstr "{0} bo ob tem videl vaše ime."
 
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "{0} selected"
-msgstr "Izbrano: {0}"
-
 #. placeholder {0}: i18n.number(report.skippedChecks)
 #: src/features/ats-checker/report/score-header.tsx
 msgid "{0} skipped"
@@ -1037,22 +1029,6 @@ msgstr "Besedilo {0}"
 #: src/features/ats-checker/report/report-view.tsx
 msgid "{0} to fix"
 msgstr "{0} za popravilo"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today"
-msgstr "Danes: {0}"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today · role discovery runs daily at {clock}"
-msgstr "Danes: {0} · iskanje delovnih mest poteka vsak dan ob {clock}"
-
-#. placeholder {0}: i18n.number(done)
-#. placeholder {1}: i18n.number(failed.length)
-#: src/features/career/today.tsx
-msgid "{0} updated; {1} failed. The failed roles stay selected."
-msgstr "Posodobljeno: {0}; neuspešno: {1}. Neuspešna delovna mesta ostanejo izbrana."
 
 #. placeholder {0}: i18n.number(answer.split(/\s+/).filter(Boolean).length)
 #. placeholder {1}: i18n.number([...answer].length)
@@ -1403,14 +1379,6 @@ msgstr "{difference, plural, one {Krajše za # besedo} two {Krajše za # besedi}
 #: src/features/trash/trash-page.tsx
 msgid "{documentCount} and {applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone."
 msgstr "{documentCount} in {applicationCount} bo izbrisanih dokončno zdaj, skupaj z zgodovino in časovnicami, namesto po 30 dneh. Tega ni mogoče razveljaviti."
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role hidden} other {# roles hidden}}"
-msgstr "{done, plural, one {# delovno mesto skrito} two {# delovni mesti skriti} few {# delovna mesta skrita} other {# delovnih mest skritih}}"
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role saved to Applications} other {# roles saved to Applications}}"
-msgstr "{done, plural, one {# delovno mesto shranjeno v Prijave} two {# delovni mesti shranjeni v Prijave} few {# delovna mesta shranjena v Prijave} other {# delovnih mest shranjenih v Prijave}}"
 
 #. placeholder {0}: i18n.number(items.length)
 #: src/features/career/workspace/apply.tsx
@@ -3954,6 +3922,10 @@ msgstr "samodejno shranjeno"
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "Samodejno shranjene različice so združene po sejah in se hranijo 90 dni. Poimenovane in poslane različice se ohranijo. Obnovitev najprej shrani trenutno stanje, zato se nič ne izgubi."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
+
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
 msgstr "Prosta"
@@ -6117,10 +6089,6 @@ msgstr "Datoteke PDF ni bilo mogoče ustvariti. Poskusite znova."
 msgid "Couldn't get a suggestion. Nothing changed."
 msgstr "Ni bilo mogoče dobiti predloga. Nič se ni spremenilo."
 
-#: src/features/career/today.tsx
-msgid "Couldn't hide this role. Try again."
-msgstr "Te vloge ni bilo mogoče skriti. Poskusite znova."
-
 #: src/features/documents/import/import-page.tsx
 msgid "Couldn't import"
 msgstr "Ni bilo mogoče uvoziti"
@@ -6381,10 +6349,6 @@ msgstr "Življenjepisa ni bilo mogoče znova naložiti. Vaše spremembe so še v
 msgid "Couldn't remember that. Try again."
 msgstr "Tega si ni bilo mogoče zapomniti. Poskusite znova."
 
-#: src/features/career/today.tsx
-msgid "Couldn't remove it from Applications. Try again."
-msgstr "Tega ni bilo mogoče odstraniti iz Prijav. Poskusite znova."
-
 #: src/features/settings/account/security.tsx
 msgid "Couldn't remove the passkey. Try again."
 msgstr "Gesla ni bilo mogoče odstraniti. poskusi ponovno"
@@ -6534,10 +6498,6 @@ msgstr "Časovnega pasu ni bilo mogoče shraniti. Poskusite znova."
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Couldn't save this role to Applications. Try again."
-msgstr "Te vloge ni bilo mogoče shraniti v Prijave. Poskusite znova."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Couldn't save this schedule. Try again."
@@ -7628,6 +7588,10 @@ msgstr ""
 msgid "Dismiss"
 msgstr "Zavrzi"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Display name"
 msgstr ""
@@ -8019,11 +7983,6 @@ msgstr "Vsaka zahteva z dokazi zanjo"
 #: src/features/ai/set-up-ai.tsx
 msgid "Each task asks before it shares your data."
 msgstr "Vsako opravilo vpraša, preden deli vaše podatke."
-
-#. placeholder {0}: stamp(row.lastSeenAt, now)
-#: src/features/career/today.tsx
-msgid "Earlier discovery result · last seen {0}"
-msgstr "Prejšnji rezultat iskanja · nazadnje viden {0}"
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
@@ -9351,12 +9310,6 @@ msgstr "najdeno"
 msgid "Found {0, plural, one {# section} other {# sections}} and {1, plural, one {# entry} other {# entries}}."
 msgstr "Najdeno: {0, plural, one {# razdelek} two {# razdelka} few {# razdelki} other {# razdelkov}} in {1, plural, one {# vnos} two {# vnosa} few {# vnosi} other {# vnosov}}."
 
-#. placeholder {0}: row.discoverySource.query
-#. placeholder {1}: stamp(row.discoverySource.checkedAt, now)
-#: src/features/career/today.tsx
-msgid "Found for “{0}” · posting checked {1}"
-msgstr "Najdeno za »{0}« · oglas preverjen {1}"
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Apply and the sites being read."
 msgstr "Najdene povezave do oglasov berejo Reactive Apply in brana spletna mesta."
@@ -9368,6 +9321,11 @@ msgstr "Najdene povezave do oglasov berejo Reactive Apply in po potrebi {reader}
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "Na strani sta bili najdeni vloga in podjetje. Pred shranjevanjem preglejte podrobnosti."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Free and open-source · No credit card or AI key required to start"
@@ -9570,10 +9528,6 @@ msgstr "Pridobite ključ API od upravljavca svoje končne točke."
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "Pridobi povratne informacije"
-
-#: src/features/career/today.tsx
-msgid "Get new roles here every morning"
-msgstr "Vsako jutro prejmite nove vloge tukaj"
 
 #: src/features/career/today.tsx
 msgid "Get ready in the workspace: likely questions, who you'll meet and stories to tell."
@@ -9829,10 +9783,6 @@ msgstr "Pomagajte pri prevodu v svoj jezik."
 #: src/features/resume/editor/write/entry-view.tsx
 msgid "Hidden"
 msgstr "Skrito"
-
-#: src/features/career/today.tsx
-msgid "Hidden from New roles"
-msgstr "Skrito iz Novih vlog"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Hidden terms are back"
@@ -12134,15 +12084,6 @@ msgstr ""
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
-#. placeholder {0}: row.matches.join(", ")
-#: src/features/career/today.tsx
-msgid "matches {0}"
-msgstr "ujema se: {0}"
-
-#: src/features/career/today.tsx
-msgid "Matches are words your preferences share with the posting, not a checked salary, workplace or eligibility. Track it, then open Fit."
-msgstr "Ujemanja so besede, ki so skupne vašim željam in oglasu, ne preverjena plača, delovno okolje ali upravičenost. Spremljajte ga, nato odprite Prileganje."
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Ujema se z življenjepisom ({summary})."
@@ -12847,10 +12788,6 @@ msgid "New resume"
 msgstr "Nov življenjepis"
 
 #: src/features/career/today.tsx
-msgid "New roles"
-msgstr "Nova delovna mesta"
-
-#: src/features/career/today.tsx
 msgid "New roles, reminders and finished briefings appear here."
 msgstr "Nova delovna mesta, opomniki in dokončani povzetki se prikažejo tukaj."
 
@@ -13187,10 +13124,6 @@ msgstr "Ni ujemajočih se shranjenih odgovorov. Počistite iskanje, da vidite vs
 msgid "No name yet, so the greeting reads “Dear hiring team”."
 msgstr "Ime še ni vneseno, zato se pozdrav glasi »Spoštovana kadrovska ekipa«."
 
-#: src/features/career/today.tsx
-msgid "No new roles. Role discovery runs again at {clock}."
-msgstr "Ni novih delovnih mest. Iskanje delovnih mest se znova izvede ob {clock}."
-
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "Še ni ponudb za primerjavo"
@@ -13227,10 +13160,6 @@ msgstr "Brez fotografije. Večina ATS ignorira fotografije; nekatere regije ga p
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "No postings found. Try different keywords."
 msgstr "Ni oglasov za delo. Poskusite z različnimi ključnimi besedami."
-
-#: src/features/career/today.tsx
-msgid "no preference phrase matches"
-msgstr "nobena fraza iz želja se ne ujema"
 
 #: src/features/career/offers.tsx
 msgid "No questions to ask before deciding."
@@ -13478,7 +13407,6 @@ msgstr "Še ni povezana. Dodajte njene zapise DNS tam, kjer upravljate domeno, n
 msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Za primerjavo še ni dovolj podatkov: potrebne so 3 od vsakega."
 
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "Ni zame"
@@ -13671,10 +13599,6 @@ msgstr "Nič tukaj vas ne bi smelo stati tekme."
 #: src/features/career/workspace/saved.tsx
 msgid "Nothing in your library yet"
 msgstr "V vaši knjižnici še ni ničesar"
-
-#: src/features/career/today.tsx
-msgid "Nothing is applied for or created until you choose."
-msgstr "Dokler se ne odločite, se ne odda nobena prijava in nič se ne ustvari."
 
 #: src/features/documents/import/import-page.tsx
 msgid "Nothing is created until you have checked what was read."
@@ -15107,6 +15031,11 @@ msgstr "oglas"
 msgid "Posting"
 msgstr "Oglas za delo"
 
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Posting source"
 msgstr "vir objave zaposlitve"
@@ -15850,7 +15779,6 @@ msgid "Read only can't change or delete anything."
 msgstr "Samo za branje ne more ničesar spremeniti ali izbrisati."
 
 #: src/features/ai/usage.tsx
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "Preberite objavo za delo"
@@ -17177,10 +17105,6 @@ msgstr "Vloga {0}"
 msgid "Role discovery"
 msgstr "Iskanje delovnih mest"
 
-#: src/features/career/today.tsx
-msgid "Role discovery runs daily at {clock}"
-msgstr "Iskanje delovnih mest poteka vsak dan ob {clock}"
-
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
@@ -17310,9 +17234,9 @@ msgstr "Rja"
 msgid "Salary"
 msgstr "Plača"
 
-#: src/features/career/today.tsx
-msgid "salary not listed"
-msgstr "plača ni navedena"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Salary not listed"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Same length"
@@ -17425,6 +17349,7 @@ msgstr "Shranite ga kot PDF, nato izberite PDF"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "Shrani delo"
 
@@ -17475,6 +17400,10 @@ msgstr "Shrani pregledan odgovor"
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "Shrani urnik"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -17586,11 +17515,6 @@ msgstr "Shranjeno {0} · primerjajte v Ponudbah"
 msgid "Saved {0} · read-only"
 msgstr "Shranjeno {0} · samo za branje"
 
-#. placeholder {0}: isolate(companyOf(row))
-#: src/features/career/today.tsx
-msgid "Saved {0} to Applications"
-msgstr "{0} shranjeno v Prijave"
-
 #. placeholder {0}: story.data.title
 #: src/features/career/coach-chat.tsx
 msgid "Saved a story: {0}"
@@ -17669,10 +17593,6 @@ msgstr "Pravkar shranjeno"
 #: src/features/career/coach-chat.tsx
 msgid "Saved offers"
 msgstr "Shranjene ponudbe"
-
-#: src/features/career/today.tsx
-msgid "Saved to Applications"
-msgstr "Shranjeno v Prijave"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Saved to Applications as a saved job, then linked to the copy. No AI request is made."
@@ -17983,6 +17903,10 @@ msgstr "Išče prek {searchService}, ki lahko zaračuna. Vaš življenjepis in Z
 msgid "Searches through your web search service, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "Išče prek vaše spletne iskalne storitve, ki lahko zaračuna. Vaš življenjepis in Znanje se ne pošljeta. Rezultati čakajo v Danes; nič se ne odda ali ustvari."
 
+#: src/features/career/schedule-sheet.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Searches with your server's search and reads links with the built-in reader, whichever AI provider you use."
 msgstr "Išče z iskanjem vašega strežnika in bere povezave z vgrajenim bralnikom, ne glede na ponudnika AI, ki ga uporabljate."
@@ -18064,7 +17988,7 @@ msgid "Sections use headings systems recognize, and work experience shows."
 msgstr "Razdelki uporabljajo naslove, ki jih sistemi prepoznajo, delovne izkušnje pa so vidne."
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "See all"
 msgstr "Prikaži vse"
 
@@ -18079,10 +18003,10 @@ msgstr "Izberite"
 
 #. placeholder {0}: document.name
 #. placeholder {0}: item.name
-#. placeholder {0}: row.role
+#. placeholder {0}: job.title
 #: src/features/archive/archive-page.tsx
-#: src/features/career/today.tsx
 #: src/features/documents/document-card.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Select {0}"
 msgstr "Izberi {0}"
@@ -18100,10 +18024,6 @@ msgstr "Izberite pisavo …"
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
 msgstr "Izberi vseh {total}"
-
-#: src/features/career/today.tsx
-msgid "Select all roles"
-msgstr "Izberi vsa delovna mesta"
 
 #: src/features/applications/components/list-view.tsx
 msgid "Select all visible applications"
@@ -18623,6 +18543,10 @@ msgstr "Pokaži zapise DNS"
 msgid "Show edit {number}"
 msgstr "Prikaži spremembo {number}"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Show in search engines"
 msgstr "Prikaži v iskalnikih"
@@ -19013,6 +18937,10 @@ msgstr "Nekateri znaki nimajo pomena zunaj te datoteke."
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Nekaterih podrobnosti o delovnem mestu ni bilo mogoče prebrati. Izpolnite vlogo in podjetje ali prilepite besedilo oglasa za eno delovno mesto."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
@@ -19699,7 +19627,6 @@ msgid "Tags…"
 msgstr "Oznake ..."
 
 #: src/features/homepage/page.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
 msgstr ""
 
@@ -21383,15 +21310,6 @@ msgstr "Skupni zneski namenoma niso sešteti: bonus in delnice so odvisni od pog
 msgid "Totals aren't added up on purpose. Bonus and equity depend on conditions; read the offer documents before comparing."
 msgstr "Skupni zneski namenoma niso sešteti. Bonus in delnice so odvisni od pogojev; pred primerjavo preberite dokumente ponudbe."
 
-#: src/features/career/today.tsx
-msgid "Track"
-msgstr "Spremljaj"
-
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "Track {0}"
-msgstr "Spremljaj {0}"
-
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Sledite delovnemu mestu, na katerega se prijavljate, in povežite življenjepis, ki ste ga poslali."
@@ -21794,7 +21712,6 @@ msgstr "Zadržano"
 #: src/features/assistant/document.ts
 #: src/features/career/coach-chat.tsx
 #: src/features/career/shared.tsx
-#: src/features/career/today.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/fit.tsx
 #: src/features/career/workspace/messages.tsx
@@ -22602,6 +22519,10 @@ msgstr "Spletni naslov"
 msgid "Web destination: {0}."
 msgstr "Spletni cilj: {0}."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Web page"
 msgstr "Spletna stran"
@@ -23220,9 +23141,9 @@ msgstr "Delo na kopiji. {name} je nespremenjen."
 msgid "Working on a copy. The resume it came from is unchanged."
 msgstr "Delo na kopiji. Izvirni življenjepis je nespremenjen."
 
-#: src/features/career/today.tsx
-msgid "workplace not stated"
-msgstr "delovno okolje ni navedeno"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."

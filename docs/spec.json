@@ -56348,6 +56348,16 @@
 															"kind": {
 																"type": "string"
 															},
+															"discoveryPolicy": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
 															"query": {
 																"type": "string"
 															},
@@ -56970,6 +56980,28 @@
 																"format": "date-time",
 																"x-native-type": "date"
 															},
+															"jobPostingId": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"seenAt": {
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"format": "date-time",
+																		"x-native-type": "date"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
 															"url": {
 																"type": "string"
 															},
@@ -57050,6 +57082,8 @@
 															"userId",
 															"createdAt",
 															"updatedAt",
+															"jobPostingId",
+															"seenAt",
 															"url",
 															"role",
 															"company",
@@ -59375,6 +59409,16 @@
 											"kind": {
 												"type": "string"
 											},
+											"discoveryPolicy": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
 											"query": {
 												"type": "string"
 											},
@@ -59584,6 +59628,16 @@
 										],
 										"type": "string"
 									},
+									"discoveryPolicy": {
+										"anyOf": [
+											{
+												"const": "searxng-exa-v1"
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
 									"query": {
 										"type": "string",
 										"default": "",
@@ -59722,6 +59776,16 @@
 										},
 										"kind": {
 											"type": "string"
+										},
+										"discoveryPolicy": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
 										},
 										"query": {
 											"type": "string"
@@ -60324,6 +60388,28 @@
 												"format": "date-time",
 												"x-native-type": "date"
 											},
+											"jobPostingId": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"seenAt": {
+												"anyOf": [
+													{
+														"type": "string",
+														"format": "date-time",
+														"x-native-type": "date"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
 											"url": {
 												"type": "string"
 											},
@@ -60423,6 +60509,8 @@
 											"userId",
 											"createdAt",
 											"updatedAt",
+											"jobPostingId",
+											"seenAt",
 											"url",
 											"role",
 											"company",
@@ -100914,6 +101002,176 @@
 				]
 			}
 		},
+		"/job-feed/status": {
+			"get": {
+				"operationId": "jobDiscoveryStatus",
+				"summary": "Get managed discovery availability",
+				"tags": [
+					"Job Feed"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"managed": {
+											"type": "boolean"
+										},
+										"retrieval": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"managed",
+										"retrieval"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"https://rxresu.me/api/openapi/job-feed/status\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/job-feed/seen": {
+			"post": {
+				"operationId": "markMatchedJobsSeen",
+				"summary": "Mark reviewed jobs seen",
+				"tags": [
+					"Job Feed"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"ids": {
+										"type": "array",
+										"maxItems": 50,
+										"items": {
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 100
+										}
+									}
+								},
+								"required": [
+									"ids"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK"
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/job-feed/seen\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"ids\": [\n    \"<string>\"\n  ]\n}'"
+					}
+				]
+			}
+		},
 		"/job-feed/recommended": {
 			"get": {
 				"operationId": "recommendedJobs",
@@ -101057,6 +101315,50 @@
 											},
 											"expiresAt": {
 												"type": "string"
+											},
+											"score": {
+												"type": "number"
+											},
+											"unseen": {
+												"type": "boolean"
+											},
+											"newToday": {
+												"type": "boolean"
+											},
+											"scoreVersion": {
+												"type": "number"
+											},
+											"evidenceCoverage": {
+												"type": "number"
+											},
+											"uncertainties": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											},
+											"lastCheckedAt": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"availability": {
+												"type": "string"
+											},
+											"discoveredVia": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
 											},
 											"matches": {
 												"type": "array",
@@ -154799,6 +155101,9 @@
 											]
 										},
 										"managed": {
+											"type": "boolean"
+										},
+										"discoveryManaged": {
 											"type": "boolean"
 										},
 										"canSave": {

@@ -803,11 +803,6 @@ msgstr "{0} pro text, {1} pro tučné"
 msgid "{0} found"
 msgstr "{0} nalezeno"
 
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} found today"
-msgstr "Dnes nalezeno: {0}"
-
 #. placeholder {0}: i18n.number(semantics.dates.length)
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "{0} found, {unreadable} unreadable"
@@ -897,7 +892,9 @@ msgid "{0} min"
 msgstr "{0} min"
 
 #. placeholder {0}: i18n.number(unread)
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "{0} new"
 msgstr "Nové: {0}"
 
@@ -1018,11 +1015,6 @@ msgstr "Náhled šablony životopisu {0}"
 msgid "{0} sees your name with it."
 msgstr "{0} u toho uvidí vaše jméno."
 
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "{0} selected"
-msgstr "Vybráno: {0}"
-
 #. placeholder {0}: i18n.number(report.skippedChecks)
 #: src/features/ats-checker/report/score-header.tsx
 msgid "{0} skipped"
@@ -1037,22 +1029,6 @@ msgstr "Text {0}"
 #: src/features/ats-checker/report/report-view.tsx
 msgid "{0} to fix"
 msgstr "{0} k opravě"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today"
-msgstr "Dnes {0}"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today · role discovery runs daily at {clock}"
-msgstr "Dnes {0} · hledání pozic běží denně v {clock}"
-
-#. placeholder {0}: i18n.number(done)
-#. placeholder {1}: i18n.number(failed.length)
-#: src/features/career/today.tsx
-msgid "{0} updated; {1} failed. The failed roles stay selected."
-msgstr "Aktualizováno: {0}; selhalo: {1}. Neúspěšné pozice zůstávají vybrané."
 
 #. placeholder {0}: i18n.number(answer.split(/\s+/).filter(Boolean).length)
 #. placeholder {1}: i18n.number([...answer].length)
@@ -1403,14 +1379,6 @@ msgstr "{difference, plural, one {Kratší o # slovo} few {Kratší o # slova} o
 #: src/features/trash/trash-page.tsx
 msgid "{documentCount} and {applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone."
 msgstr "{documentCount} a {applicationCount} budou nyní smazány natrvalo, včetně historie a časových os, místo až po 30 dnech. Tuto akci nelze vrátit zpět."
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role hidden} other {# roles hidden}}"
-msgstr "{done, plural, one {# pozice skryta} few {# pozice skryty} many {# pozic skryto} other {# pozic skryto}}"
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role saved to Applications} other {# roles saved to Applications}}"
-msgstr "{done, plural, one {# pozice uložena do Žádostí} few {# pozice uloženy do Žádostí} many {# pozic uloženo do Žádostí} other {# pozic uloženo do Žádostí}}"
 
 #. placeholder {0}: i18n.number(items.length)
 #: src/features/career/workspace/apply.tsx
@@ -3954,6 +3922,10 @@ msgstr "automaticky uloženo"
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "Automatická uložení se seskupují podle relace a uchovávají se 90 dní. Pojmenované a odeslané verze zůstávají. Obnovení nejprve uloží současný stav, takže se nic neztratí."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
+
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
 msgstr "Volná"
@@ -6117,10 +6089,6 @@ msgstr "PDF se nepodařilo vygenerovat. Zkuste to znovu."
 msgid "Couldn't get a suggestion. Nothing changed."
 msgstr "Nepodařilo se získat návrh. Nic se nezměnilo."
 
-#: src/features/career/today.tsx
-msgid "Couldn't hide this role. Try again."
-msgstr "Tuto pozici se nepodařilo skrýt. Zkuste to znovu."
-
 #: src/features/documents/import/import-page.tsx
 msgid "Couldn't import"
 msgstr "Import se nezdařil"
@@ -6381,10 +6349,6 @@ msgstr "Životopis se nepodařilo znovu načíst. Vaše změny jsou stále otev�
 msgid "Couldn't remember that. Try again."
 msgstr "Nepodařilo se zapamatovat. Zkuste to znovu."
 
-#: src/features/career/today.tsx
-msgid "Couldn't remove it from Applications. Try again."
-msgstr "Nepodařilo se odebrat ze Žádostí. Zkuste to znovu."
-
 #: src/features/settings/account/security.tsx
 msgid "Couldn't remove the passkey. Try again."
 msgstr "Přístupový klíč se nepodařilo odebrat. Zkuste to znovu."
@@ -6534,10 +6498,6 @@ msgstr "Časové pásmo se nepodařilo uložit. Zkuste to znovu."
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Couldn't save this role to Applications. Try again."
-msgstr "Tuto pozici se nepodařilo uložit do Žádostí. Zkuste to znovu."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Couldn't save this schedule. Try again."
@@ -7628,6 +7588,10 @@ msgstr ""
 msgid "Dismiss"
 msgstr "Propustit"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Display name"
 msgstr ""
@@ -8019,11 +7983,6 @@ msgstr "Každý požadavek s doklady, které ho podporují"
 #: src/features/ai/set-up-ai.tsx
 msgid "Each task asks before it shares your data."
 msgstr "Každá úloha se zeptá, než sdílí vaše data."
-
-#. placeholder {0}: stamp(row.lastSeenAt, now)
-#: src/features/career/today.tsx
-msgid "Earlier discovery result · last seen {0}"
-msgstr "Dřívější výsledek hledání · naposledy viděno {0}"
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
@@ -9351,12 +9310,6 @@ msgstr "nalezeno"
 msgid "Found {0, plural, one {# section} other {# sections}} and {1, plural, one {# entry} other {# entries}}."
 msgstr "Nalezeno: {0, plural, one {# sekce} few {# sekce} other {# sekcí}} a {1, plural, one {# položka} few {# položky} other {# položek}}."
 
-#. placeholder {0}: row.discoverySource.query
-#. placeholder {1}: stamp(row.discoverySource.checkedAt, now)
-#: src/features/career/today.tsx
-msgid "Found for “{0}” · posting checked {1}"
-msgstr "Nalezeno pro „{0}“ · inzerát zkontrolován {1}"
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Apply and the sites being read."
 msgstr "Nalezené odkazy na nabídky čte Reactive Apply a prohlížené weby."
@@ -9368,6 +9321,11 @@ msgstr "Nalezené odkazy na nabídky čte Reactive Apply a v případě potřeby
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "Na stránce byla nalezena pozice a společnost. Před uložením zkontrolujte podrobnosti."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Free and open-source · No credit card or AI key required to start"
@@ -9570,10 +9528,6 @@ msgstr "Získejte klíč API od provozovatele svého koncového bodu."
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "Získat zpětnou vazbu"
-
-#: src/features/career/today.tsx
-msgid "Get new roles here every morning"
-msgstr "Dostávejte sem nové pozice každé ráno"
 
 #: src/features/career/today.tsx
 msgid "Get ready in the workspace: likely questions, who you'll meet and stories to tell."
@@ -9829,10 +9783,6 @@ msgstr "Pomozte s překladem do svého jazyka."
 #: src/features/resume/editor/write/entry-view.tsx
 msgid "Hidden"
 msgstr "Skryto"
-
-#: src/features/career/today.tsx
-msgid "Hidden from New roles"
-msgstr "Skryto z Nových pozic"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Hidden terms are back"
@@ -12134,15 +12084,6 @@ msgstr ""
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
-#. placeholder {0}: row.matches.join(", ")
-#: src/features/career/today.tsx
-msgid "matches {0}"
-msgstr "odpovídá {0}"
-
-#: src/features/career/today.tsx
-msgid "Matches are words your preferences share with the posting, not a checked salary, workplace or eligibility. Track it, then open Fit."
-msgstr "Shody jsou slova, která mají vaše preference společná s inzerátem, nikoli ověřená mzda, pracoviště nebo způsobilost. Sledujte ji a pak otevřete Shodu."
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Odpovídá resumé ({summary})."
@@ -12847,10 +12788,6 @@ msgid "New resume"
 msgstr "Nový životopis"
 
 #: src/features/career/today.tsx
-msgid "New roles"
-msgstr "Nové pozice"
-
-#: src/features/career/today.tsx
 msgid "New roles, reminders and finished briefings appear here."
 msgstr "Zde se zobrazí nové pozice, připomínky a hotové briefingy."
 
@@ -13187,10 +13124,6 @@ msgstr "Žádné odpovídající uložené odpovědi. Vymažte hledání a uvid�
 msgid "No name yet, so the greeting reads “Dear hiring team”."
 msgstr "Zatím bez jména, takže oslovení zní „Vážený náborový týme“."
 
-#: src/features/career/today.tsx
-msgid "No new roles. Role discovery runs again at {clock}."
-msgstr "Žádné nové pozice. Hledání pozic znovu poběží v {clock}."
-
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "Zatím žádné nabídky k porovnání"
@@ -13227,10 +13160,6 @@ msgstr "Žádná fotka. Většina ATS ignoruje fotografie; některé regiony ji 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "No postings found. Try different keywords."
 msgstr "Nebyly nalezeny žádné nabídky práce. Zkuste jiná klíčová slova."
-
-#: src/features/career/today.tsx
-msgid "no preference phrase matches"
-msgstr "žádná fráze z preferencí neodpovídá"
 
 #: src/features/career/offers.tsx
 msgid "No questions to ask before deciding."
@@ -13478,7 +13407,6 @@ msgstr "Zatím nepřipojeno. Přidejte záznamy DNS tam, kde spravujete doménu,
 msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Zatím málo dat k porovnání: od každého jsou potřeba 3."
 
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "Není pro mě"
@@ -13671,10 +13599,6 @@ msgstr "Nic by vás tu nemělo stát zápas."
 #: src/features/career/workspace/saved.tsx
 msgid "Nothing in your library yet"
 msgstr "Ve vaší knihovně zatím nic není"
-
-#: src/features/career/today.tsx
-msgid "Nothing is applied for or created until you choose."
-msgstr "Dokud se nerozhodnete, nic se nepodá ani nevytvoří."
 
 #: src/features/documents/import/import-page.tsx
 msgid "Nothing is created until you have checked what was read."
@@ -15107,6 +15031,11 @@ msgstr "inzerát"
 msgid "Posting"
 msgstr "Inzerát"
 
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Posting source"
 msgstr "Zdroj inzerátu"
@@ -15850,7 +15779,6 @@ msgid "Read only can't change or delete anything."
 msgstr "Přístup jen ke čtení nemůže nic změnit ani odstranit."
 
 #: src/features/ai/usage.tsx
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "Přečtěte si nabídku práce"
@@ -17177,10 +17105,6 @@ msgstr "Role {0}"
 msgid "Role discovery"
 msgstr "Hledání pozic"
 
-#: src/features/career/today.tsx
-msgid "Role discovery runs daily at {clock}"
-msgstr "Hledání pozic běží denně v {clock}"
-
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
@@ -17310,9 +17234,9 @@ msgstr "Rezavá"
 msgid "Salary"
 msgstr "Plat"
 
-#: src/features/career/today.tsx
-msgid "salary not listed"
-msgstr "mzda neuvedena"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Salary not listed"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Same length"
@@ -17425,6 +17349,7 @@ msgstr "Uložte ho jako PDF a pak vyberte toto PDF"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "Uložit práci"
 
@@ -17475,6 +17400,10 @@ msgstr "Uložit zkontrolovanou odpověď"
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "Uložit plán"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -17586,11 +17515,6 @@ msgstr "Uloženo {0} · porovnejte v Nabídkách"
 msgid "Saved {0} · read-only"
 msgstr "Uloženo {0} · jen ke čtení"
 
-#. placeholder {0}: isolate(companyOf(row))
-#: src/features/career/today.tsx
-msgid "Saved {0} to Applications"
-msgstr "Uloženo do Žádostí: {0}"
-
 #. placeholder {0}: story.data.title
 #: src/features/career/coach-chat.tsx
 msgid "Saved a story: {0}"
@@ -17669,10 +17593,6 @@ msgstr "Uloženo právě teď"
 #: src/features/career/coach-chat.tsx
 msgid "Saved offers"
 msgstr "Uložené nabídky"
-
-#: src/features/career/today.tsx
-msgid "Saved to Applications"
-msgstr "Uloženo do Žádostí"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Saved to Applications as a saved job, then linked to the copy. No AI request is made."
@@ -17983,6 +17903,10 @@ msgstr "Vyhledává přes {searchService}, která může účtovat poplatky. Vá
 msgid "Searches through your web search service, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "Vyhledává přes vaši webovou vyhledávací službu, která může účtovat poplatky. Váš životopis ani Znalosti se neodesílají. Výsledky čekají v Dnes; nic se neodešle ani nevytvoří."
 
+#: src/features/career/schedule-sheet.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Searches with your server's search and reads links with the built-in reader, whichever AI provider you use."
 msgstr "Vyhledává pomocí vyhledávání vašeho serveru a čte odkazy pomocí vestavěné čtečky, bez ohledu na to, kterého poskytovatele AI používáte."
@@ -18064,7 +17988,7 @@ msgid "Sections use headings systems recognize, and work experience shows."
 msgstr "Sekce používají nadpisy, které systémy rozpoznají, a pracovní zkušenosti jsou vidět."
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "See all"
 msgstr "Zobrazit vše"
 
@@ -18079,10 +18003,10 @@ msgstr "Vybrat"
 
 #. placeholder {0}: document.name
 #. placeholder {0}: item.name
-#. placeholder {0}: row.role
+#. placeholder {0}: job.title
 #: src/features/archive/archive-page.tsx
-#: src/features/career/today.tsx
 #: src/features/documents/document-card.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Select {0}"
 msgstr "Vybrat {0}"
@@ -18100,10 +18024,6 @@ msgstr "Vyberte písmo…"
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
 msgstr "Vybrat všech {total}"
-
-#: src/features/career/today.tsx
-msgid "Select all roles"
-msgstr "Vybrat všechny pozice"
 
 #: src/features/applications/components/list-view.tsx
 msgid "Select all visible applications"
@@ -18623,6 +18543,10 @@ msgstr "Zobrazit záznamy DNS"
 msgid "Show edit {number}"
 msgstr "Zobrazit úpravu {number}"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Show in search engines"
 msgstr "Zobrazovat ve vyhledávačích"
@@ -19013,6 +18937,10 @@ msgstr "Některé glyfy nemají mimo tento soubor žádný význam."
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Některé podrobnosti o pozici se nepodařilo přečíst. Vyplňte pozici a společnost, nebo vložte text inzerátu jedné pozice."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
@@ -19699,7 +19627,6 @@ msgid "Tags…"
 msgstr "Značky…"
 
 #: src/features/homepage/page.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
 msgstr ""
 
@@ -21383,15 +21310,6 @@ msgstr "Součty se záměrně nesčítají: bonus a akcie závisí na podmínká
 msgid "Totals aren't added up on purpose. Bonus and equity depend on conditions; read the offer documents before comparing."
 msgstr "Součty se záměrně nesčítají. Bonus a akcie závisí na podmínkách; před porovnáním si přečtěte dokumenty k nabídce."
 
-#: src/features/career/today.tsx
-msgid "Track"
-msgstr "Sledovat"
-
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "Track {0}"
-msgstr "Sledovat {0}"
-
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Sledujte pracovní pozici, o kterou se ucházíte, a přidejte odkaz na životopis, který jste odeslali."
@@ -21794,7 +21712,6 @@ msgstr "Decentní"
 #: src/features/assistant/document.ts
 #: src/features/career/coach-chat.tsx
 #: src/features/career/shared.tsx
-#: src/features/career/today.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/fit.tsx
 #: src/features/career/workspace/messages.tsx
@@ -22602,6 +22519,10 @@ msgstr "Webová adresa"
 msgid "Web destination: {0}."
 msgstr "Cíl na webu: {0}."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Web page"
 msgstr "Webová stránka"
@@ -23220,9 +23141,9 @@ msgstr "Pracujete na kopii. {name} zůstává beze změny."
 msgid "Working on a copy. The resume it came from is unchanged."
 msgstr "Pracujete na kopii. Původní životopis zůstává beze změny."
 
-#: src/features/career/today.tsx
-msgid "workplace not stated"
-msgstr "pracoviště neuvedeno"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."

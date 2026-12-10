@@ -254,6 +254,11 @@ msgstr "키 {0}개"
 msgid "{0} may charge your account for this"
 msgstr "{0}에서 계정에 요금을 청구할 수 있습니다"
 
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
+#: src/features/job-feed/feed.tsx
+msgid "{0} new"
+msgstr "새 항목 {0}개"
+
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -1318,6 +1323,10 @@ msgstr "채용 공고 PDF 첨부"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "오디오 공유가 승인되지 않았습니다."
+
+#: src/features/job-feed/feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -2852,9 +2861,9 @@ msgstr "채용 탐색 일시 중지됨."
 msgid "Discovery preferences saved"
 msgstr ""
 
-#: src/features/career/schedules.tsx
-msgid "Discovery uses the web-search connection configured by your server administrator."
-msgstr "채용 탐색은 서버 관리자가 설정한 웹 검색 연결을 사용합니다."
+#: src/api/ai-consent.ts
+msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/documents/archive.tsx
@@ -2863,6 +2872,10 @@ msgstr "채용 탐색은 서버 관리자가 설정한 웹 검색 연결을 사�
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "닫기"
+
+#: src/features/job-feed/feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Display name"
@@ -3527,6 +3540,11 @@ msgstr "찾은 채용 공고 링크는 Reactive Apply와 필요한 경우 {reade
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Found the role and company. Review before saving."
 msgstr "직무와 회사를 찾았습니다. 저장 전에 검토하세요."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
@@ -4427,6 +4445,10 @@ msgstr "후속 연락 기록"
 msgid "Long stretches are set in capitals."
 msgstr "긴 구간이 대문자로 작성되어 있습니다."
 
+#: src/features/career/schedules.tsx
+msgid "Look for"
+msgstr "찾을 대상"
+
 #: src/features/builder/check/issues.ts
 msgid "Looks like part of the entry above"
 msgstr "위 항목의 일부로 보입니다"
@@ -4491,6 +4513,10 @@ msgstr ""
 msgid "Managed by your server"
 msgstr "서버에서 관리"
 
+#: src/features/career/schedules.tsx
+msgid "Managed discovery is not enabled on this server."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Many bullets start with the same phrase."
 msgstr "많은 항목이 같은 문구로 시작합니다."
@@ -4540,6 +4566,7 @@ msgid "Match the resume, write the letter, track it"
 msgstr "이력서 맞추기, 자기소개서 작성, 지원 추적"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
 
@@ -4866,6 +4893,10 @@ msgstr "새 자기소개서"
 msgid "New detail: check it's true"
 msgstr "새 세부 정보: 사실인지 확인하세요"
 
+#: src/features/career/schedules.tsx
+msgid "New discovery schedule"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "New education"
 msgstr "새 학력"
@@ -4912,7 +4943,6 @@ msgstr "새 이력서"
 
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
-#: src/features/today/screen.tsx
 msgid "New roles"
 msgstr "새 직무"
 
@@ -5085,6 +5115,10 @@ msgstr "오늘 새 직무가 없습니다. 내일 07:00에 다시 실행합니�
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "아직 비교할 오퍼가 없습니다"
+
+#: src/features/career/schedules.tsx
+msgid "No personal API key needed"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "No phone number"
@@ -5775,6 +5809,11 @@ msgstr "채용 공고"
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Posting asks for: design systems at scale · accessibility · page fit 1 → 1"
 msgstr "공고 요구사항: 대규모 디자인 시스템 · 접근성 · 페이지 맞춤 1 → 1"
+
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Posting from the chosen application"
@@ -6631,6 +6670,10 @@ msgstr "녹슨 갈색"
 msgid "Salary"
 msgstr "급여"
 
+#: src/features/job-feed/feed.tsx
+msgid "Salary not listed"
+msgstr ""
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Salary, application date"
 msgstr "급여, 지원 날짜"
@@ -6694,6 +6737,7 @@ msgstr "면접 저장"
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Save job"
 msgstr "직업 저장"
 
@@ -6704,6 +6748,10 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
 msgstr "선택한 사실 저장"
+
+#: src/features/job-feed/feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
@@ -6844,6 +6892,10 @@ msgstr "공고 검색"
 msgid "Search timezones"
 msgstr "시간대 검색"
 
+#: src/features/career/schedules.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Section headings"
 msgstr "섹션 제목"
@@ -6860,6 +6912,10 @@ msgstr "섹션"
 #: src/features/public/ats.tsx
 msgid "Sections are found"
 msgstr "섹션이 감지됨"
+
+#: src/features/job-feed/feed.tsx
+msgid "See all"
+msgstr "모두 보기"
 
 #: src/features/public/ats.tsx
 msgid "See how hiring software reads any resume. Nothing is saved."
@@ -6882,6 +6938,11 @@ msgstr "이력서, 자기소개서, 지원 내역 보기"
 #: src/features/today/screen.tsx
 msgid "Select"
 msgstr "선택"
+
+#. placeholder {0}: job.title
+#: src/features/job-feed/feed.tsx
+msgid "Select {0}"
+msgstr "{0} 선택"
 
 #: src/features/documents/actions.tsx
 msgid "Select several"
@@ -7052,6 +7113,10 @@ msgstr "모든 단계 표시"
 msgid "Show closed applications"
 msgstr "마감된 지원 내역 표시"
 
+#: src/features/job-feed/feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/career/facts.tsx
 msgid "Show forgotten"
 msgstr "잊은 사실 표시"
@@ -7215,6 +7280,10 @@ msgstr "일부 글리프는 이 파일 밖에서는 의미가 없습니다."
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "일부 채용 정보를 읽을 수 없습니다. 직무와 회사를 입력하거나 채용 공고 하나의 텍스트를 붙여넣으세요."
+
+#: src/features/job-feed/feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
@@ -7472,10 +7541,6 @@ msgstr "태그(쉼표로 구분)"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "태그…"
-
-#: src/features/job-feed/feed.tsx
-msgid "Tailor & draft"
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -8566,6 +8631,10 @@ msgstr "봉사"
 msgid "Web access"
 msgstr "웹 접속"
 
+#: src/features/job-feed/feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Web page"
@@ -8705,6 +8774,10 @@ msgstr "만날 사람"
 msgid "Why do you want this role at {company}?"
 msgstr "{company}의 이 직무를 원하는 이유는 무엇인가요?"
 
+#: src/features/job-feed/feed.tsx
+msgid "Why this job?"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Wide"
 msgstr "넓은"
@@ -8780,6 +8853,10 @@ msgstr "업무용 OpenAI · gpt-5-mini"
 #: src/features/career/coach.tsx
 msgid "Working…"
 msgstr "일하는 중…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Worth remembering"
@@ -8868,8 +8945,8 @@ msgid "You're offline. Your changes are kept on this device."
 msgstr "오프라인입니다. 변경사항은 이 기기에 보관됩니다."
 
 #: src/features/today/screen.tsx
-msgid "You're up to date. New roles, reminders and finished briefings appear here."
-msgstr "모두 확인했습니다. 새 직무, 알림, 완성된 면접 자료가 여기에 표시됩니다."
+msgid "You're up to date. Matched jobs, reminders and finished briefings appear here."
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "You're using a guest account"

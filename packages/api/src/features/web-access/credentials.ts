@@ -68,6 +68,7 @@ export const webAccessService = {
 			configured: provider !== null,
 			provider,
 			managed: !!global,
+			discoveryManaged: env.DISCOVERY_ENABLED,
 			canSave: !global && !!env.ENCRYPTION_SECRET,
 			search: canSearch(provider !== null && saved?.testResult?.search.success !== false),
 			testResult: saved?.testResult ?? null,

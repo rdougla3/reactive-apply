@@ -803,11 +803,6 @@ msgstr "{0} untuk teks, {1} untuk tebal"
 msgid "{0} found"
 msgstr "{0} ditemui"
 
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} found today"
-msgstr "{0} ditemui hari ini"
-
 #. placeholder {0}: i18n.number(semantics.dates.length)
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "{0} found, {unreadable} unreadable"
@@ -897,7 +892,9 @@ msgid "{0} min"
 msgstr "{0} min"
 
 #. placeholder {0}: i18n.number(unread)
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "{0} new"
 msgstr "{0} baharu"
 
@@ -1018,11 +1015,6 @@ msgstr "Pratonton templat resume {0}"
 msgid "{0} sees your name with it."
 msgstr "{0} melihat nama anda bersamanya."
 
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "{0} selected"
-msgstr "{0} dipilih"
-
 #. placeholder {0}: i18n.number(report.skippedChecks)
 #: src/features/ats-checker/report/score-header.tsx
 msgid "{0} skipped"
@@ -1037,22 +1029,6 @@ msgstr "Teks {0}"
 #: src/features/ats-checker/report/report-view.tsx
 msgid "{0} to fix"
 msgstr "{0} untuk dibaiki"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today"
-msgstr "{0} hari ini"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today · role discovery runs daily at {clock}"
-msgstr "{0} hari ini · penemuan peranan berjalan setiap hari pada {clock}"
-
-#. placeholder {0}: i18n.number(done)
-#. placeholder {1}: i18n.number(failed.length)
-#: src/features/career/today.tsx
-msgid "{0} updated; {1} failed. The failed roles stay selected."
-msgstr "{0} dikemas kini; {1} gagal. Peranan yang gagal kekal dipilih."
 
 #. placeholder {0}: i18n.number(answer.split(/\s+/).filter(Boolean).length)
 #. placeholder {1}: i18n.number([...answer].length)
@@ -1403,14 +1379,6 @@ msgstr "{difference, plural, one {Lebih pendek # patah perkataan} other {Lebih p
 #: src/features/trash/trash-page.tsx
 msgid "{documentCount} and {applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone."
 msgstr "{documentCount} dan {applicationCount} dipadam selama-lamanya sekarang, bersama sejarah dan garis masanya, bukannya selepas 30 hari. Tindakan ini tidak boleh dibuat asal."
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role hidden} other {# roles hidden}}"
-msgstr "{done, plural, other {# peranan disembunyikan}}"
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role saved to Applications} other {# roles saved to Applications}}"
-msgstr "{done, plural, other {# peranan disimpan ke Permohonan}}"
 
 #. placeholder {0}: i18n.number(items.length)
 #: src/features/career/workspace/apply.tsx
@@ -3954,6 +3922,10 @@ msgstr "disimpan secara automatik"
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "Simpanan automatik dikumpulkan mengikut sesi dan disimpan selama 90 hari. Versi bernama dan versi yang dihantar disimpan. Memulihkan akan menyimpan keadaan semasa dahulu, jadi tiada apa yang hilang."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
+
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
 msgstr "Tersedia"
@@ -6117,10 +6089,6 @@ msgstr "Tidak dapat menjana PDF. Cuba lagi."
 msgid "Couldn't get a suggestion. Nothing changed."
 msgstr "Tidak dapat cadangan. Tiada apa yang berubah."
 
-#: src/features/career/today.tsx
-msgid "Couldn't hide this role. Try again."
-msgstr "Tidak dapat menyembunyikan peranan ini. Cuba lagi."
-
 #: src/features/documents/import/import-page.tsx
 msgid "Couldn't import"
 msgstr "Tidak dapat mengimport"
@@ -6381,10 +6349,6 @@ msgstr "Resume tidak dapat dimuat semula. Perubahan anda masih terbuka."
 msgid "Couldn't remember that. Try again."
 msgstr "Tidak dapat mengingati itu. Cuba lagi."
 
-#: src/features/career/today.tsx
-msgid "Couldn't remove it from Applications. Try again."
-msgstr "Tidak dapat mengalih keluarnya daripada Permohonan. Cuba lagi."
-
 #: src/features/settings/account/security.tsx
 msgid "Couldn't remove the passkey. Try again."
 msgstr "Tidak dapat mengalih keluar kunci laluan. Cuba lagi."
@@ -6534,10 +6498,6 @@ msgstr "Tidak dapat menyimpan zon waktu. Cuba lagi."
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Couldn't save this role to Applications. Try again."
-msgstr "Tidak dapat menyimpan peranan ini ke Permohonan. Cuba lagi."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Couldn't save this schedule. Try again."
@@ -7628,6 +7588,10 @@ msgstr ""
 msgid "Dismiss"
 msgstr "Ketepikan"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Display name"
 msgstr ""
@@ -8019,11 +7983,6 @@ msgstr "Setiap keperluan, bersama buktinya"
 #: src/features/ai/set-up-ai.tsx
 msgid "Each task asks before it shares your data."
 msgstr "Setiap tugas bertanya sebelum ia berkongsi data anda."
-
-#. placeholder {0}: stamp(row.lastSeenAt, now)
-#: src/features/career/today.tsx
-msgid "Earlier discovery result · last seen {0}"
-msgstr "Hasil penemuan terdahulu · terakhir dilihat {0}"
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
@@ -9351,12 +9310,6 @@ msgstr "ditemui"
 msgid "Found {0, plural, one {# section} other {# sections}} and {1, plural, one {# entry} other {# entries}}."
 msgstr "Ditemui {0, plural, one {# seksyen} other {# seksyen}} dan {1, plural, one {# entri} other {# entri}}."
 
-#. placeholder {0}: row.discoverySource.query
-#. placeholder {1}: stamp(row.discoverySource.checkedAt, now)
-#: src/features/career/today.tsx
-msgid "Found for “{0}” · posting checked {1}"
-msgstr "Ditemui untuk “{0}” · siaran kerja disemak {1}"
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Apply and the sites being read."
 msgstr "Pautan siaran yang ditemui akan dibaca oleh Reactive Apply dan tapak yang dibaca."
@@ -9368,6 +9321,11 @@ msgstr "Pautan siaran yang ditemui akan dibaca oleh Reactive Apply dan, apabila 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "Peranan dan syarikat ditemui pada halaman. Semak butiran sebelum menyimpan."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Free and open-source · No credit card or AI key required to start"
@@ -9570,10 +9528,6 @@ msgstr "Dapatkan kunci API daripada pengendali endpoint anda."
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "Dapatkan maklum balas"
-
-#: src/features/career/today.tsx
-msgid "Get new roles here every morning"
-msgstr "Dapatkan peranan baharu di sini setiap pagi"
 
 #: src/features/career/today.tsx
 msgid "Get ready in the workspace: likely questions, who you'll meet and stories to tell."
@@ -9829,10 +9783,6 @@ msgstr "Bantu menterjemahkannya ke dalam bahasa anda."
 #: src/features/resume/editor/write/entry-view.tsx
 msgid "Hidden"
 msgstr "Tersembunyi"
-
-#: src/features/career/today.tsx
-msgid "Hidden from New roles"
-msgstr "Disembunyikan daripada Peranan baharu"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Hidden terms are back"
@@ -12134,15 +12084,6 @@ msgstr ""
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
-#. placeholder {0}: row.matches.join(", ")
-#: src/features/career/today.tsx
-msgid "matches {0}"
-msgstr "sepadan dengan {0}"
-
-#: src/features/career/today.tsx
-msgid "Matches are words your preferences share with the posting, not a checked salary, workplace or eligibility. Track it, then open Fit."
-msgstr "Padanan ialah perkataan yang dikongsi oleh keutamaan anda dengan siaran kerja, bukan gaji, tempat kerja atau kelayakan yang disemak. Jejakinya, kemudian buka Kesesuaian."
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Padan dengan resume ({summary})."
@@ -12847,10 +12788,6 @@ msgid "New resume"
 msgstr "Resume baharu"
 
 #: src/features/career/today.tsx
-msgid "New roles"
-msgstr "Peranan baharu"
-
-#: src/features/career/today.tsx
 msgid "New roles, reminders and finished briefings appear here."
 msgstr "Peranan baharu, peringatan dan taklimat yang siap muncul di sini."
 
@@ -13187,10 +13124,6 @@ msgstr "Tiada jawapan tersimpan yang sepadan. Kosongkan carian untuk melihat sem
 msgid "No name yet, so the greeting reads “Dear hiring team”."
 msgstr "Belum ada nama, jadi salam berbunyi “Kepada pasukan pengambilan”."
 
-#: src/features/career/today.tsx
-msgid "No new roles. Role discovery runs again at {clock}."
-msgstr "Tiada peranan baharu. Penemuan peranan berjalan lagi pada {clock}."
-
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "Belum ada tawaran untuk dibandingkan"
@@ -13227,10 +13160,6 @@ msgstr "Tiada foto. Kebanyakan ATS mengabaikan foto; sesetengah wilayah menghara
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "No postings found. Try different keywords."
 msgstr "Tiada siaran pekerjaan ditemui. Cuba kata kunci yang berbeza."
-
-#: src/features/career/today.tsx
-msgid "no preference phrase matches"
-msgstr "tiada frasa keutamaan yang sepadan"
 
 #: src/features/career/offers.tsx
 msgid "No questions to ask before deciding."
@@ -13478,7 +13407,6 @@ msgstr "Belum bersambung. Tambahkan rekod DNSnya di tempat anda mengurus domain,
 msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Belum cukup untuk dibandingkan: ini memerlukan 3 setiap satu."
 
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "Bukan untuk saya"
@@ -13671,10 +13599,6 @@ msgstr "Tiada apa-apa di sini yang patut membebankan anda."
 #: src/features/career/workspace/saved.tsx
 msgid "Nothing in your library yet"
 msgstr "Pustaka anda masih kosong"
-
-#: src/features/career/today.tsx
-msgid "Nothing is applied for or created until you choose."
-msgstr "Tiada apa-apa dimohon atau dicipta sehingga anda memilih."
 
 #: src/features/documents/import/import-page.tsx
 msgid "Nothing is created until you have checked what was read."
@@ -15107,6 +15031,11 @@ msgstr "siaran kerja"
 msgid "Posting"
 msgstr "Siaran kerja"
 
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Posting source"
 msgstr "sumber siaran kerja"
@@ -15850,7 +15779,6 @@ msgid "Read only can't change or delete anything."
 msgstr "Baca sahaja tidak boleh mengubah atau memadam apa-apa."
 
 #: src/features/ai/usage.tsx
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "Baca siaran kerja"
@@ -17177,10 +17105,6 @@ msgstr "Peranan {0}"
 msgid "Role discovery"
 msgstr "Penemuan peranan"
 
-#: src/features/career/today.tsx
-msgid "Role discovery runs daily at {clock}"
-msgstr "Penemuan peranan berjalan setiap hari pada {clock}"
-
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
@@ -17310,9 +17234,9 @@ msgstr "Karat"
 msgid "Salary"
 msgstr "Gaji"
 
-#: src/features/career/today.tsx
-msgid "salary not listed"
-msgstr "gaji tidak disenaraikan"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Salary not listed"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Same length"
@@ -17425,6 +17349,7 @@ msgstr "Simpannya sebagai PDF, kemudian pilih PDF itu"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "Simpan kerja"
 
@@ -17475,6 +17400,10 @@ msgstr "Simpan jawapan disemak"
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "Simpan jadual"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -17586,11 +17515,6 @@ msgstr "Disimpan {0} · bandingkan dalam Tawaran"
 msgid "Saved {0} · read-only"
 msgstr "Disimpan {0} · baca sahaja"
 
-#. placeholder {0}: isolate(companyOf(row))
-#: src/features/career/today.tsx
-msgid "Saved {0} to Applications"
-msgstr "{0} disimpan ke Permohonan"
-
 #. placeholder {0}: story.data.title
 #: src/features/career/coach-chat.tsx
 msgid "Saved a story: {0}"
@@ -17669,10 +17593,6 @@ msgstr "Baru sahaja disimpan"
 #: src/features/career/coach-chat.tsx
 msgid "Saved offers"
 msgstr "Tawaran yang disimpan"
-
-#: src/features/career/today.tsx
-msgid "Saved to Applications"
-msgstr "Disimpan ke Permohonan"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Saved to Applications as a saved job, then linked to the copy. No AI request is made."
@@ -17983,6 +17903,10 @@ msgstr "Mencari melalui {searchService}, yang mungkin mengenakan caj. Resume dan
 msgid "Searches through your web search service, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "Mencari melalui perkhidmatan carian web anda, yang mungkin mengenakan caj. Resume dan Pengetahuan anda tidak dihantar. Hasil menunggu di Hari ini; tiada apa yang dipohon atau dicipta."
 
+#: src/features/career/schedule-sheet.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Searches with your server's search and reads links with the built-in reader, whichever AI provider you use."
 msgstr "Cari dengan carian pelayan anda dan membaca pautan dengan pembaca terbina dalam, mana-mana pembekal AI yang anda gunakan."
@@ -18064,7 +17988,7 @@ msgid "Sections use headings systems recognize, and work experience shows."
 msgstr "Seksyen menggunakan tajuk yang dikenali sistem, dan pengalaman kerja dipaparkan."
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "See all"
 msgstr "Lihat semua"
 
@@ -18079,10 +18003,10 @@ msgstr "Pilih"
 
 #. placeholder {0}: document.name
 #. placeholder {0}: item.name
-#. placeholder {0}: row.role
+#. placeholder {0}: job.title
 #: src/features/archive/archive-page.tsx
-#: src/features/career/today.tsx
 #: src/features/documents/document-card.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Select {0}"
 msgstr "Pilih {0}"
@@ -18100,10 +18024,6 @@ msgstr "Pilih fon…"
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
 msgstr "Pilih kesemua {total}"
-
-#: src/features/career/today.tsx
-msgid "Select all roles"
-msgstr "Pilih semua jawatan"
 
 #: src/features/applications/components/list-view.tsx
 msgid "Select all visible applications"
@@ -18623,6 +18543,10 @@ msgstr "Tunjukkan rekod DNS"
 msgid "Show edit {number}"
 msgstr "Tunjuk suntingan {number}"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Show in search engines"
 msgstr "Tunjukkan dalam enjin carian"
@@ -19013,6 +18937,10 @@ msgstr "Sesetengah glif tiada makna di luar fail ini."
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Sesetengah butiran kerja tidak dapat dibaca. Isikan peranan dan syarikat, atau tampal teks siaran untuk satu kerja."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
@@ -19699,7 +19627,6 @@ msgid "Tags…"
 msgstr "Tag…"
 
 #: src/features/homepage/page.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
 msgstr ""
 
@@ -21383,15 +21310,6 @@ msgstr "Jumlah sengaja tidak dicampurkan: bonus dan ekuiti bergantung pada syara
 msgid "Totals aren't added up on purpose. Bonus and equity depend on conditions; read the offer documents before comparing."
 msgstr "Jumlah sengaja tidak dicampurkan. Bonus dan ekuiti bergantung pada syarat; baca dokumen tawaran sebelum membandingkan."
 
-#: src/features/career/today.tsx
-msgid "Track"
-msgstr "Jejak"
-
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "Track {0}"
-msgstr "Jejak {0}"
-
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Jejaki pekerjaan yang anda mohon dan pautkan resume yang anda hantar."
@@ -21794,7 +21712,6 @@ msgstr "Bersahaja"
 #: src/features/assistant/document.ts
 #: src/features/career/coach-chat.tsx
 #: src/features/career/shared.tsx
-#: src/features/career/today.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/fit.tsx
 #: src/features/career/workspace/messages.tsx
@@ -22602,6 +22519,10 @@ msgstr "Alamat web"
 msgid "Web destination: {0}."
 msgstr "Destinasi web: {0}."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Web page"
 msgstr "Halaman web"
@@ -23220,9 +23141,9 @@ msgstr "Mengusahakan salinan. {name} tidak berubah."
 msgid "Working on a copy. The resume it came from is unchanged."
 msgstr "Mengusahakan salinan. Resume asalnya tidak berubah."
 
-#: src/features/career/today.tsx
-msgid "workplace not stated"
-msgstr "tempat kerja tidak dinyatakan"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."

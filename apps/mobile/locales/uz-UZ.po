@@ -254,6 +254,11 @@ msgstr "{0} ta kalit"
 msgid "{0} may charge your account for this"
 msgstr "Buning uchun {0} hisobingizdan haq olishi mumkin"
 
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
+#: src/features/job-feed/feed.tsx
+msgid "{0} new"
+msgstr "{0} ta yangi"
+
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -1318,6 +1323,10 @@ msgstr "Ish e’loni PDF faylini biriktirish"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "Audio ulashish tasdiqlanmadi."
+
+#: src/features/job-feed/feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -2852,9 +2861,9 @@ msgstr "Kashf qilish to‘xtatilgan."
 msgid "Discovery preferences saved"
 msgstr ""
 
-#: src/features/career/schedules.tsx
-msgid "Discovery uses the web-search connection configured by your server administrator."
-msgstr "Kashf qilish server administratori sozlagan veb-qidiruv ulanishidan foydalanadi."
+#: src/api/ai-consent.ts
+msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/documents/archive.tsx
@@ -2863,6 +2872,10 @@ msgstr "Kashf qilish server administratori sozlagan veb-qidiruv ulanishidan foyd
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "Bekor qilish"
+
+#: src/features/job-feed/feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Display name"
@@ -3527,6 +3540,11 @@ msgstr "Topilgan e'lon havolalari Reactive Apply va zarur bo'lganda {reader} ham
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Found the role and company. Review before saving."
 msgstr "Lavozim va kompaniya topildi. Saqlashdan oldin tekshiring."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
@@ -4427,6 +4445,10 @@ msgstr "Qayta murojaatni qayd etish"
 msgid "Long stretches are set in capitals."
 msgstr "Uzun matn qismlari bosh harflar bilan terilgan."
 
+#: src/features/career/schedules.tsx
+msgid "Look for"
+msgstr "Nimani qidirish"
+
 #: src/features/builder/check/issues.ts
 msgid "Looks like part of the entry above"
 msgstr "Yuqoridagi yozuvning bir qismiga o'xshaydi"
@@ -4491,6 +4513,10 @@ msgstr ""
 msgid "Managed by your server"
 msgstr "Serveringiz tomonidan boshqariladi"
 
+#: src/features/career/schedules.tsx
+msgid "Managed discovery is not enabled on this server."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Many bullets start with the same phrase."
 msgstr "Koʻplab nuqtalar bir xil ibora bilan boshlanadi."
@@ -4540,6 +4566,7 @@ msgid "Match the resume, write the letter, track it"
 msgstr "Rezyumeni moslang, xat yozing, arizani kuzating"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
 
@@ -4866,6 +4893,10 @@ msgstr "Yangi ilova xati"
 msgid "New detail: check it's true"
 msgstr "Yangi ma'lumot: to'g'riligini tekshiring"
 
+#: src/features/career/schedules.tsx
+msgid "New discovery schedule"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "New education"
 msgstr "Yangi ta’lim"
@@ -4912,7 +4943,6 @@ msgstr "Yangi rezyume"
 
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
-#: src/features/today/screen.tsx
 msgid "New roles"
 msgstr "Yangi lavozimlar"
 
@@ -5085,6 +5115,10 @@ msgstr "Bugun yangi lavozimlar yo‘q. Keyingi ishga tushirish ertaga 07:00."
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "Hali solishtirish uchun takliflar yo'q"
+
+#: src/features/career/schedules.tsx
+msgid "No personal API key needed"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "No phone number"
@@ -5775,6 +5809,11 @@ msgstr "Ish e’loni"
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Posting asks for: design systems at scale · accessibility · page fit 1 → 1"
 msgstr "E’lon talablari: yirik dizayn tizimlari · qulaylik · sahifaga sig‘ish 1 → 1"
+
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Posting from the chosen application"
@@ -6631,6 +6670,10 @@ msgstr "Zang jigarrang"
 msgid "Salary"
 msgstr "Maosh"
 
+#: src/features/job-feed/feed.tsx
+msgid "Salary not listed"
+msgstr ""
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Salary, application date"
 msgstr "Maosh, ariza sanasi"
@@ -6694,6 +6737,7 @@ msgstr "Intervyuni saqlash"
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Save job"
 msgstr "Ishni saqlash"
 
@@ -6704,6 +6748,10 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
 msgstr "Tanlangan faktlarni saqlash"
+
+#: src/features/job-feed/feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
@@ -6844,6 +6892,10 @@ msgstr "E’lonlarni qidirish"
 msgid "Search timezones"
 msgstr "Vaqt mintaqalarini qidirish"
 
+#: src/features/career/schedules.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Section headings"
 msgstr "Bo'lim sarlavhalari"
@@ -6860,6 +6912,10 @@ msgstr "Boʻlimlar"
 #: src/features/public/ats.tsx
 msgid "Sections are found"
 msgstr "Bo‘limlar topiladi"
+
+#: src/features/job-feed/feed.tsx
+msgid "See all"
+msgstr "Hammasini ko'rish"
 
 #: src/features/public/ats.tsx
 msgid "See how hiring software reads any resume. Nothing is saved."
@@ -6882,6 +6938,11 @@ msgstr "Rezyume, xat va arizalaringizni ko‘ring"
 #: src/features/today/screen.tsx
 msgid "Select"
 msgstr "Tanlang"
+
+#. placeholder {0}: job.title
+#: src/features/job-feed/feed.tsx
+msgid "Select {0}"
+msgstr "{0} ni tanlash"
 
 #: src/features/documents/actions.tsx
 msgid "Select several"
@@ -7052,6 +7113,10 @@ msgstr "Barcha bosqichlarni ko‘rsatish"
 msgid "Show closed applications"
 msgstr "Yopiq ish arizalarini ko'rsatish"
 
+#: src/features/job-feed/feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/career/facts.tsx
 msgid "Show forgotten"
 msgstr "Unutilgan faktlarni koʻrsatish"
@@ -7215,6 +7280,10 @@ msgstr "Ba'zi glif belgilari bu fayldan tashqarida ma'no anglatmaydi."
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Ba'zi ish tafsilotlarini o'qib bo'lmadi. Lavozim va kompaniyani to'ldiring yoki bitta ish e'loni matnini qo'ying."
+
+#: src/features/job-feed/feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
@@ -7472,10 +7541,6 @@ msgstr "Teglar, vergul bilan ajratilgan"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "Teglar…"
-
-#: src/features/job-feed/feed.tsx
-msgid "Tailor & draft"
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -8566,6 +8631,10 @@ msgstr "Ko‘ngillilar"
 msgid "Web access"
 msgstr "Internetga kirish"
 
+#: src/features/job-feed/feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Web page"
@@ -8705,6 +8774,10 @@ msgstr "Kim bilan uchrashasiz"
 msgid "Why do you want this role at {company}?"
 msgstr "Nega {company} kompaniyasida bu lavozimni xohlaysiz?"
 
+#: src/features/job-feed/feed.tsx
+msgid "Why this job?"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Wide"
 msgstr "Keng"
@@ -8780,6 +8853,10 @@ msgstr "Ish OpenAI · gpt-5-mini"
 #: src/features/career/coach.tsx
 msgid "Working…"
 msgstr "Ishlamoqda…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Worth remembering"
@@ -8868,8 +8945,8 @@ msgid "You're offline. Your changes are kept on this device."
 msgstr "Oflaynsiz. O‘zgarishlar shu qurilmada saqlanadi."
 
 #: src/features/today/screen.tsx
-msgid "You're up to date. New roles, reminders and finished briefings appear here."
-msgstr "Hammasi yangi. Yangi lavozimlar, eslatmalar va tayyor ma’lumotlar shu yerda ko‘rinadi."
+msgid "You're up to date. Matched jobs, reminders and finished briefings appear here."
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "You're using a guest account"

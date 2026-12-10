@@ -13,3 +13,5 @@ export * from "./applicant";
 export * from "./application-profile";
 export * from "./create-request";
 export * from "./feedback";
+
+export * from "./discovery";

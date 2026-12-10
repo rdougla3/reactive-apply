@@ -803,11 +803,6 @@ msgstr "உரைக்கு {0}, தடிமனுக்கு {1}"
 msgid "{0} found"
 msgstr "{0} கண்டறியப்பட்டது"
 
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} found today"
-msgstr "இன்று {0} கிடைத்தன"
-
 #. placeholder {0}: i18n.number(semantics.dates.length)
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "{0} found, {unreadable} unreadable"
@@ -897,7 +892,9 @@ msgid "{0} min"
 msgstr "{0} நிமி"
 
 #. placeholder {0}: i18n.number(unread)
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "{0} new"
 msgstr "{0} புதியவை"
 
@@ -1018,11 +1015,6 @@ msgstr "{0} ரெஸ்யூம் டெம்ப்ளேட் முன்
 msgid "{0} sees your name with it."
 msgstr "இதனுடன் உங்கள் பெயரை {0} பார்ப்பார்."
 
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "{0} selected"
-msgstr "{0} தேர்ந்தெடுக்கப்பட்டது"
-
 #. placeholder {0}: i18n.number(report.skippedChecks)
 #: src/features/ats-checker/report/score-header.tsx
 msgid "{0} skipped"
@@ -1037,22 +1029,6 @@ msgstr "{0} உரை"
 #: src/features/ats-checker/report/report-view.tsx
 msgid "{0} to fix"
 msgstr "சரிசெய்ய {0}"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today"
-msgstr "இன்று {0}"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today · role discovery runs daily at {clock}"
-msgstr "இன்று {0} · பதவி கண்டறிதல் தினமும் {clock}-க்கு இயங்கும்"
-
-#. placeholder {0}: i18n.number(done)
-#. placeholder {1}: i18n.number(failed.length)
-#: src/features/career/today.tsx
-msgid "{0} updated; {1} failed. The failed roles stay selected."
-msgstr "{0} புதுப்பிக்கப்பட்டன; {1} தோல்வி. தோல்வியடைந்த பதவிகள் தேர்ந்தெடுக்கப்பட்டே இருக்கும்."
 
 #. placeholder {0}: i18n.number(answer.split(/\s+/).filter(Boolean).length)
 #. placeholder {1}: i18n.number([...answer].length)
@@ -1403,14 +1379,6 @@ msgstr "{difference, plural, one {# சொல்லால் சுருக்�
 #: src/features/trash/trash-page.tsx
 msgid "{documentCount} and {applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone."
 msgstr "{documentCount} மற்றும் {applicationCount} 30 நாட்களுக்குப் பிறகு அல்லாமல், அவற்றின் வரலாறு மற்றும் காலவரிசைகளுடன் இப்போதே நிரந்தரமாக நீக்கப்படும். இதைச் செயல்தவிர்க்க முடியாது."
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role hidden} other {# roles hidden}}"
-msgstr "{done, plural, one {# பதவி மறைக்கப்பட்டது} other {# பதவிகள் மறைக்கப்பட்டன}}"
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role saved to Applications} other {# roles saved to Applications}}"
-msgstr "{done, plural, one {# பதவி விண்ணப்பங்களில் சேமிக்கப்பட்டது} other {# பதவிகள் விண்ணப்பங்களில் சேமிக்கப்பட்டன}}"
 
 #. placeholder {0}: i18n.number(items.length)
 #: src/features/career/workspace/apply.tsx
@@ -3954,6 +3922,10 @@ msgstr "தானாக சேமிக்கப்பட்டது"
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "தானியங்கு சேமிப்புகள் அமர்வு வாரியாகக் குழுவாக்கப்பட்டு 90 நாட்கள் வைக்கப்படும். பெயரிட்ட மற்றும் அனுப்பிய பதிப்புகள் வைக்கப்படும். மீட்டமைப்பது முதலில் தற்போதைய நிலையைச் சேமிக்கும், எனவே எதுவும் இழக்கப்படாது."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
+
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
 msgstr "கிடைக்கிறது"
@@ -6117,10 +6089,6 @@ msgstr "PDF-ஐ உருவாக்க முடியவில்லை. ம�
 msgid "Couldn't get a suggestion. Nothing changed."
 msgstr "பரிந்துரையைப் பெற முடியவில்லை. எதுவும் மாறவில்லை."
 
-#: src/features/career/today.tsx
-msgid "Couldn't hide this role. Try again."
-msgstr "இந்தப் பதவியை மறைக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
-
 #: src/features/documents/import/import-page.tsx
 msgid "Couldn't import"
 msgstr "இறக்குமதி செய்ய முடியவில்லை"
@@ -6381,10 +6349,6 @@ msgstr "ரெஸ்யூமை மீண்டும் ஏற்ற முட
 msgid "Couldn't remember that. Try again."
 msgstr "அதை நினைவில் வைக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
 
-#: src/features/career/today.tsx
-msgid "Couldn't remove it from Applications. Try again."
-msgstr "விண்ணப்பங்களிலிருந்து அதை அகற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
-
 #: src/features/settings/account/security.tsx
 msgid "Couldn't remove the passkey. Try again."
 msgstr "கடவுச் சாவியை அகற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
@@ -6534,10 +6498,6 @@ msgstr "நேர மண்டலத்தைச் சேமிக்க மு
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Couldn't save this role to Applications. Try again."
-msgstr "இந்தப் பதவியை விண்ணப்பங்களில் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Couldn't save this schedule. Try again."
@@ -7628,6 +7588,10 @@ msgstr ""
 msgid "Dismiss"
 msgstr "நிராகரி"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Display name"
 msgstr ""
@@ -8019,11 +7983,6 @@ msgstr "ஒவ்வொரு தேவையும், அதற்கான �
 #: src/features/ai/set-up-ai.tsx
 msgid "Each task asks before it shares your data."
 msgstr "ஒவ்வொரு பணியும் உங்கள் தரவைப் பகிரும் முன் கேட்கும்."
-
-#. placeholder {0}: stamp(row.lastSeenAt, now)
-#: src/features/career/today.tsx
-msgid "Earlier discovery result · last seen {0}"
-msgstr "முந்தைய கண்டறிதல் முடிவு · கடைசியாகப் பார்த்தது {0}"
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
@@ -9351,12 +9310,6 @@ msgstr "கண்டறியப்பட்டது"
 msgid "Found {0, plural, one {# section} other {# sections}} and {1, plural, one {# entry} other {# entries}}."
 msgstr "{0, plural, one {# பிரிவு} other {# பிரிவுகள்}} மற்றும் {1, plural, one {# பதிவு} other {# பதிவுகள்}} கண்டறியப்பட்டன."
 
-#. placeholder {0}: row.discoverySource.query
-#. placeholder {1}: stamp(row.discoverySource.checkedAt, now)
-#: src/features/career/today.tsx
-msgid "Found for “{0}” · posting checked {1}"
-msgstr "“{0}”-க்குக் கண்டறியப்பட்டது · வேலை அறிவிப்பு {1} சரிபார்க்கப்பட்டது"
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Apply and the sites being read."
 msgstr "கண்டறியப்பட்ட அறிவிப்பு இணைப்புகள், Reactive Apply மற்றும் படிக்கப்படும் தளங்களால் படிக்கப்படுகின்றன."
@@ -9368,6 +9321,11 @@ msgstr "கண்டறியப்பட்ட அறிவிப்பு இ�
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "பக்கத்தில் பதவியும் நிறுவனமும் கண்டறியப்பட்டன. சேமிக்கும் முன் விவரங்களை மதிப்பாய்வு செய்யவும்."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Free and open-source · No credit card or AI key required to start"
@@ -9570,10 +9528,6 @@ msgstr "உங்கள் எண்ட்பாயிண்ட் நிர்�
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "கருத்து பெறு"
-
-#: src/features/career/today.tsx
-msgid "Get new roles here every morning"
-msgstr "ஒவ்வொரு காலையும் புதிய பதவிகளை இங்கே பெறுங்கள்"
 
 #: src/features/career/today.tsx
 msgid "Get ready in the workspace: likely questions, who you'll meet and stories to tell."
@@ -9829,10 +9783,6 @@ msgstr "இதை உங்கள் மொழியில் மொழிபெ
 #: src/features/resume/editor/write/entry-view.tsx
 msgid "Hidden"
 msgstr "மறைக்கப்பட்டது"
-
-#: src/features/career/today.tsx
-msgid "Hidden from New roles"
-msgstr "புதிய பதவிகளிலிருந்து மறைக்கப்பட்டது"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Hidden terms are back"
@@ -12134,15 +12084,6 @@ msgstr ""
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
-#. placeholder {0}: row.matches.join(", ")
-#: src/features/career/today.tsx
-msgid "matches {0}"
-msgstr "{0} பொருந்துகிறது"
-
-#: src/features/career/today.tsx
-msgid "Matches are words your preferences share with the posting, not a checked salary, workplace or eligibility. Track it, then open Fit."
-msgstr "பொருத்தங்கள் என்பவை உங்கள் விருப்பங்களும் வேலை அறிவிப்பும் பகிரும் சொற்கள், சரிபார்த்த சம்பளம், பணியிடம் அல்லது தகுதி அல்ல. அதைக் கண்காணித்து, பின்னர் பொருத்தத்தைத் திறக்கவும்."
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "ரெஸ்யூம் ({summary}) உடன் பொருந்தும்."
@@ -12847,10 +12788,6 @@ msgid "New resume"
 msgstr "புதிய ரெஸ்யூம்"
 
 #: src/features/career/today.tsx
-msgid "New roles"
-msgstr "புதிய பதவிகள்"
-
-#: src/features/career/today.tsx
 msgid "New roles, reminders and finished briefings appear here."
 msgstr "புதிய பதவிகள், நினைவூட்டல்கள் மற்றும் முடிந்த சுருக்கக் குறிப்புகள் இங்கே தோன்றும்."
 
@@ -13187,10 +13124,6 @@ msgstr "பொருந்தும் சேமித்த பதில்க�
 msgid "No name yet, so the greeting reads “Dear hiring team”."
 msgstr "இன்னும் பெயர் இல்லை, எனவே வாழ்த்து “Dear hiring team” என்று இருக்கும்."
 
-#: src/features/career/today.tsx
-msgid "No new roles. Role discovery runs again at {clock}."
-msgstr "புதிய பதவிகள் இல்லை. பதவி கண்டறிதல் {clock}-க்கு மீண்டும் இயங்கும்."
-
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "ஒப்பிட இன்னும் சலுகைகள் இல்லை"
@@ -13227,10 +13160,6 @@ msgstr "புகைப்படம் இல்லை. பெரும்பா
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "No postings found. Try different keywords."
 msgstr "வேலை வாய்ப்புகள் இல்லை. வெவ்வேறு முக்கிய வார்த்தைகளை முயற்சிக்கவும்."
-
-#: src/features/career/today.tsx
-msgid "no preference phrase matches"
-msgstr "எந்த விருப்பச் சொற்றொடரும் பொருந்தவில்லை"
 
 #: src/features/career/offers.tsx
 msgid "No questions to ask before deciding."
@@ -13478,7 +13407,6 @@ msgstr "இன்னும் இணைக்கப்படவில்லை. 
 msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "ஒப்பிட இன்னும் போதுமானதாக இல்லை: ஒவ்வொன்றிலும் 3 தேவை."
 
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "எனக்கு ஏற்றதல்ல"
@@ -13671,10 +13599,6 @@ msgstr "இங்கே எதுவும் உங்களுக்கு ஒ
 #: src/features/career/workspace/saved.tsx
 msgid "Nothing in your library yet"
 msgstr "உங்கள் நூலகத்தில் இன்னும் எதுவும் இல்லை"
-
-#: src/features/career/today.tsx
-msgid "Nothing is applied for or created until you choose."
-msgstr "நீங்கள் தேர்ந்தெடுக்கும் வரை எதற்கும் விண்ணப்பிக்கப்படாது, எதுவும் உருவாக்கப்படாது."
 
 #: src/features/documents/import/import-page.tsx
 msgid "Nothing is created until you have checked what was read."
@@ -15107,6 +15031,11 @@ msgstr "வேலை அறிவிப்பு"
 msgid "Posting"
 msgstr "வேலை அறிவிப்பு"
 
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Posting source"
 msgstr "வேலை இடுகை ஆதாரம்"
@@ -15850,7 +15779,6 @@ msgid "Read only can't change or delete anything."
 msgstr "படிக்க மட்டும் பயனர் எதையும் மாற்றவோ நீக்கவோ முடியாது."
 
 #: src/features/ai/usage.tsx
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "வேலை இடுகையைப் படியுங்கள்"
@@ -17177,10 +17105,6 @@ msgstr "பங்கு {0}"
 msgid "Role discovery"
 msgstr "பதவி கண்டறிதல்"
 
-#: src/features/career/today.tsx
-msgid "Role discovery runs daily at {clock}"
-msgstr "பதவி கண்டறிதல் தினமும் {clock}-க்கு இயங்கும்"
-
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
@@ -17310,9 +17234,9 @@ msgstr "துருச் சிவப்பு"
 msgid "Salary"
 msgstr "சம்பளம்"
 
-#: src/features/career/today.tsx
-msgid "salary not listed"
-msgstr "சம்பளம் பட்டியலிடப்படவில்லை"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Salary not listed"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Same length"
@@ -17425,6 +17349,7 @@ msgstr "அதை PDF ஆகச் சேமித்து, பின்னர�
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "வேலையை காப்பாற்றுங்கள்"
 
@@ -17475,6 +17400,10 @@ msgstr "மதிப்பாய்வித்த பதிலைச் சே�
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "அட்டவணையைச் சேமி"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -17586,11 +17515,6 @@ msgstr "{0} சேமிக்கப்பட்டது · சலுகைக�
 msgid "Saved {0} · read-only"
 msgstr "{0} சேமிக்கப்பட்டது · படிக்க மட்டும்"
 
-#. placeholder {0}: isolate(companyOf(row))
-#: src/features/career/today.tsx
-msgid "Saved {0} to Applications"
-msgstr "{0} விண்ணப்பங்களில் சேமிக்கப்பட்டது"
-
 #. placeholder {0}: story.data.title
 #: src/features/career/coach-chat.tsx
 msgid "Saved a story: {0}"
@@ -17669,10 +17593,6 @@ msgstr "இப்போதுதான் சேமிக்கப்பட்�
 #: src/features/career/coach-chat.tsx
 msgid "Saved offers"
 msgstr "சேமித்த சலுகைகள்"
-
-#: src/features/career/today.tsx
-msgid "Saved to Applications"
-msgstr "விண்ணப்பங்களில் சேமிக்கப்பட்டது"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Saved to Applications as a saved job, then linked to the copy. No AI request is made."
@@ -17983,6 +17903,10 @@ msgstr "{searchService} மூலம் தேடும், இது கட்�
 msgid "Searches through your web search service, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "உங்கள் இணையத் தேடல் சேவை மூலம் தேடும், இது கட்டணம் வசூலிக்கலாம். உங்கள் ரெஸ்யூமும் அறிவுத் தளமும் அனுப்பப்படாது. முடிவுகள் இன்று பகுதியில் காத்திருக்கும்; எதற்கும் விண்ணப்பிக்கப்படாது, எதுவும் உருவாக்கப்படாது."
 
+#: src/features/career/schedule-sheet.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Searches with your server's search and reads links with the built-in reader, whichever AI provider you use."
 msgstr "உங்கள் சேவையகத்தின் தேடலைக் கொண்டு தேடுகிறது மற்றும் உள்ளமைக்கப்பட்ட ரீடருடன் நீங்கள் எந்த AI வழங்குநரைப் பயன்படுத்தினாலும் இணைப்புகளைப் படிக்கிறது."
@@ -18064,7 +17988,7 @@ msgid "Sections use headings systems recognize, and work experience shows."
 msgstr "பிரிவுகள் அமைப்புகள் அங்கீகரிக்கும் தலைப்புகளைப் பயன்படுத்துகின்றன, பணி அனுபவமும் தெரிகிறது."
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "See all"
 msgstr "அனைத்தையும் பார்"
 
@@ -18079,10 +18003,10 @@ msgstr "தேர்ந்தெடு"
 
 #. placeholder {0}: document.name
 #. placeholder {0}: item.name
-#. placeholder {0}: row.role
+#. placeholder {0}: job.title
 #: src/features/archive/archive-page.tsx
-#: src/features/career/today.tsx
 #: src/features/documents/document-card.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Select {0}"
 msgstr "{0} ஐத் தேர்ந்தெடு"
@@ -18100,10 +18024,6 @@ msgstr "எழுத்துருவைத் தேர்ந்தெடு�
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
 msgstr "அனைத்து {total}-ஐயும் தேர்ந்தெடு"
-
-#: src/features/career/today.tsx
-msgid "Select all roles"
-msgstr "அனைத்து பதவிகளையும் தேர்ந்தெடு"
 
 #: src/features/applications/components/list-view.tsx
 msgid "Select all visible applications"
@@ -18623,6 +18543,10 @@ msgstr "DNS பதிவுகளைக் காட்டு"
 msgid "Show edit {number}"
 msgstr "திருத்தம் {number}-ஐக் காட்டு"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Show in search engines"
 msgstr "தேடுபொறிகளில் காட்டு"
@@ -19013,6 +18937,10 @@ msgstr "சில எழுத்துருக் குறியீடுக�
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "சில வேலை விவரங்களைப் படிக்க முடியவில்லை. பதவியையும் நிறுவனத்தையும் நிரப்பவும், அல்லது ஒரு வேலையின் அறிவிப்பு உரையை ஒட்டவும்."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
@@ -19699,7 +19627,6 @@ msgid "Tags…"
 msgstr "குறிச்சொற்கள்…"
 
 #: src/features/homepage/page.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
 msgstr ""
 
@@ -21383,15 +21310,6 @@ msgstr "மொத்தங்கள் வேண்டுமென்றே க�
 msgid "Totals aren't added up on purpose. Bonus and equity depend on conditions; read the offer documents before comparing."
 msgstr "மொத்தங்கள் வேண்டுமென்றே கூட்டப்படவில்லை. போனஸும் பங்குரிமையும் நிபந்தனைகளைப் பொறுத்தவை; ஒப்பிடும் முன் சலுகை ஆவணங்களைப் படியுங்கள்."
 
-#: src/features/career/today.tsx
-msgid "Track"
-msgstr "கண்காணி"
-
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "Track {0}"
-msgstr "{0}-ஐக் கண்காணி"
-
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "நீங்கள் விண்ணப்பிக்கும் வேலையைக் கண்காணித்து, நீங்கள் அனுப்பிய ரெஸ்யூமை இணைக்கவும்."
@@ -21794,7 +21712,6 @@ msgstr "அடக்கமான"
 #: src/features/assistant/document.ts
 #: src/features/career/coach-chat.tsx
 #: src/features/career/shared.tsx
-#: src/features/career/today.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/fit.tsx
 #: src/features/career/workspace/messages.tsx
@@ -22602,6 +22519,10 @@ msgstr "இணைய முகவரி"
 msgid "Web destination: {0}."
 msgstr "இணைய இலக்கு: {0}."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Web page"
 msgstr "வலைப்பக்கம்"
@@ -23220,9 +23141,9 @@ msgstr "நகலில் பணியாற்றுகிறது. {name} �
 msgid "Working on a copy. The resume it came from is unchanged."
 msgstr "நகலில் பணியாற்றுகிறது. அது வந்த ரெஸ்யூம் மாறவில்லை."
 
-#: src/features/career/today.tsx
-msgid "workplace not stated"
-msgstr "பணியிடம் குறிப்பிடப்படவில்லை"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."

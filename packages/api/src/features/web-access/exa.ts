@@ -1,10 +1,16 @@
 import type { ProviderRequest } from "./contracts";
 import z from "zod";
+import { env } from "@reactive-resume/env/server";
 import { MAX_CONTENT_CHARS, MAX_PAGE_BYTES, WebAccessError } from "./contracts";
+import { reserveExa, sharedExa } from "./shared";
 import { normalizeSearch, parseResponse, postJson } from "./transport";
 
 const searchSchema = z.object({ results: z.array(z.unknown()).max(100) });
-export async function searchExa(query: string, { connection, signal, region }: ProviderRequest) {
+export async function searchExa(query: string, { connection, signal, region, userId }: ProviderRequest) {
+	signal.throwIfAborted();
+	const managed = sharedExa(connection.apiKey);
+	const mode = managed ? env.DISCOVERY_EXA_SEARCH_TYPE : "auto";
+	if (managed) await reserveExa(mode === "lite" ? 4000 : 7000, userId);
 	const response = parseResponse(
 		searchSchema,
 		await postJson(
@@ -15,7 +21,7 @@ export async function searchExa(query: string, { connection, signal, region }: P
 			{
 				query,
 				numResults: 5,
-				type: "auto",
+				type: mode,
 				// Two-letter ISO 3166-1 code: https://exa.ai/docs/reference/search (userLocation).
 				// Measured 2026-10-21: with "auto" it only nudges results, but it is the location signal Exa takes.
 				...(region ? { userLocation: region } : {}),
@@ -39,7 +45,9 @@ const contentsSchema = z.object({
 		.max(100),
 	statuses: z.array(z.object({ id: z.string(), status: z.string() })).optional(),
 });
-export async function readExa(url: string, { connection, signal }: ProviderRequest) {
+export async function readExa(url: string, { connection, signal, userId }: ProviderRequest) {
+	signal.throwIfAborted();
+	if (sharedExa(connection.apiKey)) await reserveExa(1000, userId, "contents");
 	const response = parseResponse(
 		contentsSchema,
 		await postJson(

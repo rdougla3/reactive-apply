@@ -1940,7 +1940,18 @@ export const careerService = {
 					);
 		}),
 	/** Saves a discovered role to Applications at Saved, with the posting link and why it matched. */
-	trackOpportunity: (userId: string, id: string) => {
+	trackOpportunity: async (userId: string, id: string): Promise<{ applicationId: string }> => {
+		const { reconcileAccountPostings } = await import("../job-feed/state");
+		await reconcileAccountPostings(userId);
+		const [linked] = await db
+			.select({ jobPostingId: tables.careerOpportunity.jobPostingId })
+			.from(tables.careerOpportunity)
+			.where(and(eq(tables.careerOpportunity.userId, userId), eq(tables.careerOpportunity.id, id)));
+		if (linked?.jobPostingId) {
+			const { jobFeedService } = await import("../job-feed/service");
+			const result = await jobFeedService.tailor(userId, linked.jobPostingId);
+			return { applicationId: result.applicationId };
+		}
 		// The opportunity row is the lock: a double click or a second tab returns the same application.
 		return db.transaction(async (tx) => {
 			await lockUser(tx, userId);

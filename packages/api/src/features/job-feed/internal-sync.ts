@@ -1,10 +1,16 @@
+import type { readOpenPosting } from "../applications/posting";
 import type { CareerProfileData } from "@reactive-resume/schema/career";
 import type z from "zod";
-import { asc, eq, lt, or, isNull, lte, sql } from "drizzle-orm";
+import { randomUUID, createHash } from "node:crypto";
+import { asc, eq, or, isNull, lte, sql, and, notInArray } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
+import { env } from "@reactive-resume/env/server";
+import { canonicalOpportunityUrl } from "@reactive-resume/schema/applications/posting-url";
 import { careerProfileDataSchema } from "@reactive-resume/schema/career";
+import { normalizedJobPostingSchema } from "@reactive-resume/schema/job-feed";
 import { internalJobsBatchSchema } from "@reactive-resume/schema/job-feed";
+import { upsertPosting } from "./postings";
 
 export { internalJobsBatchSchema };
 
@@ -31,54 +37,126 @@ export async function deriveDiscoveryQueries() {
 			}
 		for (const board of profile.trackedAtsBoards) boards.set(`${board.provider}:${board.slug.toLowerCase()}`, board);
 	}
+	const rotate = <T>(items: T[], count: number) => {
+		if (items.length <= count) return items;
+		const offset = (Math.floor(Date.now() / 86_400_000) * count) % items.length;
+		return [...items.slice(offset), ...items.slice(0, offset)].slice(0, count);
+	};
 	return {
-		queries: [...queries.values()]
-			.slice(0, 25)
-			.concat(queries.size ? [] : [{ query: "software engineer", location: "", remoteOnly: true }]),
-		atsBoards: (boards.size ? [...boards.values()] : DEFAULT_BOARDS).slice(0, 30),
+		queries: rotate([...queries.values()], 25).concat(
+			queries.size ? [] : [{ query: "software engineer", location: "", remoteOnly: true }],
+		),
+		atsBoards: rotate(boards.size ? [...boards.values()] : DEFAULT_BOARDS, 30),
 	};
 }
 
 export async function ingestJobPostingsBatch(input: z.input<typeof internalJobsBatchSchema>) {
-	const { postings } = internalJobsBatchSchema.parse(input);
+	const { postings, scan, runLease, completeRun } = internalJobsBatchSchema.parse(input);
+
 	// Duplicate external keys inside one INSERT would make PostgreSQL reject the entire batch.
 	const unique = [...new Map(postings.map((posting) => [posting.externalKey, posting])).values()];
 	const now = new Date();
-	const expiryCap = new Date(now.getTime() + 45 * 86_400_000);
 	return await db.transaction(async (tx) => {
-		if (unique.length)
+		if (env.DISCOVERY_ENABLED) {
+			const [run] = await tx
+				.select()
+				.from(tables.discoveryCache)
+				.where(eq(tables.discoveryCache.key, "ats-source-run-v1"))
+				.for("update");
+			if (!runLease || run?.lease !== runLease || !run.leaseUntil || run.leaseUntil < new Date())
+				throw new Error("Discovery source lease unavailable");
+		}
+		for (const posting of unique) {
+			const id = await upsertPosting(tx, posting);
+			await tx.update(tables.jobPosting).set({ missingScans: 0 }).where(eq(tables.jobPosting.id, id));
+		}
+		if (scan?.complete && runLease) {
+			const [completed] = await tx
+				.insert(tables.discoveryCache)
+				.values({
+					key: `ats-source-scan-v1:${runLease}:${scan.prefix}`,
+					freshUntil: new Date(now.getTime() + 7 * 86_400_000),
+					staleUntil: new Date(now.getTime() + 7 * 86_400_000),
+				})
+				.onConflictDoNothing()
+				.returning({ key: tables.discoveryCache.key });
+			if (!/^(greenhouse|lever|ashby):[a-zA-Z0-9_-]{1,80}:$/.test(scan.prefix))
+				throw new Error("Invalid source prefix");
+			if (completed)
+				await tx
+					.update(tables.jobPosting)
+					.set({
+						missingScans: sql`${tables.jobPosting.missingScans} + 1`,
+						availability: sql`case when ${tables.jobPosting.missingScans} >= 1 then 'closed' else ${tables.jobPosting.availability} end`,
+					})
+					.where(
+						and(
+							sql`left(${tables.jobPosting.externalKey}, length(${scan.prefix})) = ${scan.prefix}`,
+							scan.keys.length ? notInArray(tables.jobPosting.externalKey, scan.keys) : undefined,
+						),
+					);
+		}
+		if (completeRun && runLease)
 			await tx
-				.insert(tables.jobPosting)
-				.values(
-					unique.map((posting) => ({
-						...posting,
-						postedAt: new Date(Math.min(posting.postedAt.getTime(), now.getTime())),
-						expiresAt: new Date(Math.min(posting.expiresAt.getTime(), expiryCap.getTime())),
-					})),
-				)
-				.onConflictDoUpdate({
-					target: tables.jobPosting.externalKey,
-					set: {
-						source: sql`excluded.source`,
-						company: sql`excluded.company`,
-						title: sql`excluded.title`,
-						location: sql`excluded.location`,
-						isRemote: sql`excluded.is_remote`,
-						experienceLevel: sql`excluded.experience_level`,
-						salaryMin: sql`excluded.salary_min`,
-						salaryMax: sql`excluded.salary_max`,
-						currency: sql`excluded.currency`,
-						applyUrl: sql`excluded.apply_url`,
-						description: sql`excluded.description`,
-						postedAt: sql`excluded.posted_at`,
-						expiresAt: sql`excluded.expires_at`,
-						ingestedAt: now,
-					},
-				});
+				.update(tables.discoveryCache)
+				.set({ lease: null, leaseUntil: null })
+				.where(and(eq(tables.discoveryCache.key, "ats-source-run-v1"), eq(tables.discoveryCache.lease, runLease)));
 		const pruned = await tx
 			.delete(tables.jobPosting)
-			.where(lt(tables.jobPosting.expiresAt, now))
+			.where(
+				sql`${tables.jobPosting.expiresAt} < ${now} and not exists (select 1 from job_posting_dismissal d where d.job_posting_id = ${tables.jobPosting.id}) and not exists (select 1 from career_opportunity o where o.job_posting_id = ${tables.jobPosting.id}) and not exists (select 1 from application a where a.source_url = ${tables.jobPosting.applyUrl} or exists (select 1 from job_posting_alias u where u.posting_id = ${tables.jobPosting.id} and u.key = 'url:' || a.source_url))`,
+			)
 			.returning({ id: tables.jobPosting.id });
 		return { upsertedCount: unique.length, prunedCount: pruned.length };
 	});
+}
+
+/** Only newly validated public content enters the global pool; historical private descriptions remain private. */
+export async function ingestDiscoveredPosting(
+	url: string,
+	title: string,
+	posting: NonNullable<Awaited<ReturnType<typeof readOpenPosting>>>,
+	checkedAt: string | null,
+	via: string,
+) {
+	const canonical = canonicalOpportunityUrl(url);
+	if (!canonical) return undefined;
+	const value = normalizedJobPostingSchema.parse({
+		externalKey: `web:${createHash("sha256").update(canonical).digest("hex")}`,
+		source: "web",
+		applyUrl: posting.atsUrl ?? canonical,
+		title: (posting.page?.role || title).slice(0, 500),
+		company: (posting.page?.company || posting.company || new URL(canonical).hostname).slice(0, 500),
+		location: posting.page?.location ?? "",
+		isRemote: /(?:^|[·, -])remote(?:$|[·, -])/i.test(posting.page?.location ?? ""),
+		description: posting.text,
+		postedAt: new Date(posting.page?.publishedAt ?? checkedAt ?? new Date()),
+		publicationKnown: Boolean(posting.page?.publishedAt),
+		expiresAt: new Date(Date.now() + 45 * 86_400_000),
+	});
+	return await db.transaction((tx) =>
+		upsertPosting(tx, value, checkedAt ? new Date(checkedAt) : null, via, [canonical]),
+	);
+}
+
+/** Persist cadence across daemon restarts and refuse duplicate collectors. */
+export async function claimSourceRun() {
+	if (!env.DISCOVERY_ENABLED) return {};
+	const key = "ats-source-run-v1";
+	const now = new Date();
+	await db
+		.insert(tables.discoveryCache)
+		.values({ key, freshUntil: new Date(0), staleUntil: new Date(Date.now() + 7 * 86_400_000) })
+		.onConflictDoNothing();
+	const lease = randomUUID();
+	const rows = await db
+		.update(tables.discoveryCache)
+		.set({
+			lease,
+			leaseUntil: new Date(now.getTime() + 30 * 60_000),
+			freshUntil: new Date(now.getTime() + 4 * 60 * 60_000),
+		})
+		.where(and(eq(tables.discoveryCache.key, key), lte(tables.discoveryCache.freshUntil, now)))
+		.returning({ key: tables.discoveryCache.key });
+	return rows.length ? { runLease: lease } : { skip: true };
 }

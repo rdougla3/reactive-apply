@@ -16,12 +16,22 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@tanstack/react-router", () => ({ useNavigate: () => mocks.navigate }));
 vi.mock("@reactive-resume/ui/components/toast", () => ({ toast: { add: mocks.toast } }));
 vi.mock("@/libs/orpc/client", () => ({
+	client: {
+		jobFeed: {
+			tailor: (...args: unknown[]) => mocks.tailor(...args),
+			dismiss: (...args: unknown[]) => mocks.dismiss(...args),
+			markSeen: vi.fn(async () => undefined),
+		},
+	},
 	orpc: {
 		career: {
 			profile: { queryOptions: () => ({ queryKey: ["profile"], queryFn: async () => ({ maxOfficeDays: 0 }) }) },
 		},
 		applications: { key: () => ["applications"] },
 		jobFeed: {
+			status: {
+				queryOptions: () => ({ queryKey: ["status"], queryFn: async () => ({ managed: true, retrieval: "ready" }) }),
+			},
 			key: () => ["jobs"],
 			recommended: {
 				queryOptions: ({ input }: { input: unknown }) => ({
@@ -75,7 +85,7 @@ function mount() {
 it("saves a Draft and navigates directly to its Apply workspace", async () => {
 	const cache = mount();
 	const invalidate = vi.spyOn(cache, "invalidateQueries");
-	fireEvent.click(await screen.findByRole("button", { name: "Tailor & draft" }));
+	fireEvent.click(await screen.findByRole("button", { name: "Save job" }));
 	await waitFor(() => expect(mocks.tailor).toHaveBeenCalledWith({ id: "job" }, expect.anything()));
 	await waitFor(() =>
 		expect(mocks.navigate).toHaveBeenCalledWith({
@@ -96,7 +106,7 @@ it("dismisses a job and offers an undo action that restores it", async () => {
 });
 it("submits search and displays the saved remote preference", async () => {
 	mount();
-	await screen.findByText("Software engineer", { selector: "h3" });
+	await screen.findByRole("button", { name: "Software engineer" });
 	await waitFor(() => expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true"));
 	fireEvent.change(screen.getByRole("textbox", { name: "Search jobs" }), { target: { value: "systems" } });
 	fireEvent.click(screen.getByRole("button", { name: "Search" }));
@@ -106,4 +116,20 @@ it("shows a retry action when the job feed cannot load", async () => {
 	mocks.jobs.mockRejectedValue(new Error("Offline"));
 	mount();
 	expect(await screen.findByRole("button", { name: "Try again" })).toBeTruthy();
+});
+
+it("bulk saves selected jobs without navigating away from review", async () => {
+	mount();
+	fireEvent.click(await screen.findByRole("checkbox", { name: "Select Software engineer" }));
+	fireEvent.click(screen.getByRole("button", { name: "Save selected jobs" }));
+	await waitFor(() => expect(mocks.tailor).toHaveBeenCalledWith({ id: "job" }));
+	expect(mocks.navigate).not.toHaveBeenCalled();
+});
+it("expands provenance and check details on demand", async () => {
+	mount();
+	const title = await screen.findByRole("button", { name: "Software engineer" });
+	expect(title).toHaveAttribute("aria-expanded", "false");
+	fireEvent.click(title);
+	expect(title).toHaveAttribute("aria-expanded", "true");
+	expect(screen.getByText("Matches: Software engineer")).toBeTruthy();
 });

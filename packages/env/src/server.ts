@@ -219,6 +219,10 @@ export const env = createEnv({
 		WEB_ACCESS_PROVIDER: z.enum(["firecrawl", "tavily", "exa"]).optional(),
 		WEB_ACCESS_API_KEY: z.string().trim().min(1).optional(),
 		WEB_ACCESS_API_URL: z.url({ protocol: /^https?$/ }).optional(),
+		DISCOVERY_ENABLED: z.stringbool().default(false),
+		DISCOVERY_EXA_MONTHLY_MICRODOLLARS: z.coerce.number().int().min(0).max(8_000_000).default(8_000_000),
+		DISCOVERY_EXA_DAILY_MICRODOLLARS: z.coerce.number().int().min(0).max(250_000).default(250_000),
+		DISCOVERY_EXA_SEARCH_TYPE: z.enum(["lite", "auto"]).default("lite"),
 		// Optional operator-controlled SearXNG that takes over web search only; reading still uses the connection above.
 		WEB_SEARCH_SEARXNG_URL: z.url({ protocol: /^https?$/ }).optional(),
 		AI_PROVIDER: aiProviderSchema.optional(),

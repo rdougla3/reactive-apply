@@ -10,12 +10,11 @@ import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useRouteContext, useRouter } from "@tanstack/react-router";
 import { AnimatePresence } from "motion/react";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { latestOfferHints } from "@reactive-resume/schema/applications/next-step";
 import { applicationSentAt } from "@reactive-resume/schema/applications/outcomes";
 import { upcomingApplicationEvents } from "@reactive-resume/schema/applications/upcoming";
 import { Button } from "@reactive-resume/ui/components/button";
-import { Checkbox } from "@reactive-resume/ui/components/checkbox";
 import { EmptyState } from "@reactive-resume/ui/components/empty-state";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { IconButton } from "@reactive-resume/ui/components/icon-button";
@@ -23,7 +22,7 @@ import { Skeleton } from "@reactive-resume/ui/components/skeleton";
 import { Switch } from "@reactive-resume/ui/components/switch";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
-import { getInitials, isolate } from "@reactive-resume/utils/string";
+import { isolate } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
 import { CareerLoadError } from "./load-state";
 import { useApplicationsNeedingAttention } from "./needs-you";
@@ -52,7 +51,6 @@ import { toastError } from "@/libs/error-message";
 import { client, orpc, prepareRpc } from "@/libs/orpc/client";
 
 type Notification = RouterOutput["career"]["notifications"][number];
-type Opportunity = RouterOutput["career"]["opportunities"][number];
 
 type TodayPageProps = { schedule: string | undefined; onScheduleChange: (schedule: string | undefined) => void };
 
@@ -181,7 +179,7 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 						onHide={(id) => setPending((current) => [...current, id])}
 						onRestore={(id) => setPending((current) => current.filter((item) => item !== id))}
 					/>
-					<NewRoles now={now} selecting accent />
+					<RecommendedFeed />
 				</Columns>
 			) : (
 				<div className="grid items-start gap-x-12 xl:grid-cols-[minmax(0,1fr)_360px]">
@@ -192,12 +190,11 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 						<ComingUp now={now} />
 					</aside>
 					<div className="min-w-0 xl:col-start-1">
-						<NewRoles now={now} selecting={false} accent={false} />
+						<RecommendedFeed />
 						<PickUp documents={documents.data} />
 					</div>
 				</div>
 			)}
-			<RecommendedFeed />
 			{sheet}
 		</>
 	);
@@ -619,373 +616,6 @@ function ScheduleResults({
 				</AnimatePresence>
 			</List>
 		</section>
-	);
-}
-
-// ---- New roles ----
-
-/** "MF" for Marlow & Finch: letters only, two at most. */
-const initialsOf = (name: string) => getInitials(name.replace(/[^\p{L}\p{N}\s]/gu, " ").trim() || name).slice(0, 2);
-
-const companyOf = (row: Opportunity) => row.company || new URL(row.url).hostname.replace(/^www\./, "");
-
-type NewRolesProps = {
-	now: Date;
-	/** Every role, with a checkbox each: after the morning runs. Resting Today shows two. */
-	selecting: boolean;
-	/** No hero above: the selection's Track is the page's accent. */
-	accent: boolean;
-};
-
-function NewRoles({ now, selecting: selectingByDefault, accent }: NewRolesProps) {
-	const queryClient = useQueryClient();
-	const { time } = useCareerTime();
-	const distance = useDayDistance();
-	const { data: rows, isError, refetch } = useQuery(orpc.career.opportunities.queryOptions({ input: {} }));
-	const schedules = useQuery(orpc.career.schedules.queryOptions({ input: {} }));
-	const [hidden, setHidden] = useState<string[]>([]);
-	const [expanded, setExpanded] = useState(false);
-	const [open, setOpen] = useState<string | null>(null);
-	const [selected, setSelected] = useState<string[]>([]);
-	const [bulkPending, setBulkPending] = useState(false);
-	const allId = useId();
-	const selecting = selectingByDefault || expanded;
-	const invalidateRoles = () => queryClient.invalidateQueries({ queryKey: orpc.career.opportunities.key() });
-
-	const untrack = useMutation({
-		...orpc.applications.delete.mutationOptions(),
-		onSuccess: () => invalidateRoles(),
-		onError: (error) =>
-			toastError(error, t`Couldn't remove it from Applications. Try again.`, { allowServerMessage: true }),
-	});
-	// Callbacks live on the hook, not on mutate(), so each of several quick calls gets its own.
-	const track = useMutation({
-		...orpc.career.trackOpportunity.mutationOptions(),
-		onSuccess: ({ applicationId }, { id }) => {
-			const row = rows?.find((item) => item.id === id);
-			toast.add({
-				description: row ? t`Saved ${isolate(companyOf(row))} to Applications` : t`Saved to Applications`,
-				actionProps: { children: t`Undo`, onClick: () => untrack.mutate({ id: applicationId }) },
-			});
-		},
-		onError: (error) =>
-			toastError(error, t`Couldn't save this role to Applications. Try again.`, { allowServerMessage: true }),
-	});
-
-	if (isError || schedules.isError)
-		return (
-			<section aria-labelledby="new-roles">
-				<SectionHeading id="new-roles">
-					<Trans>New roles</Trans>
-				</SectionHeading>
-				<CareerLoadError
-					onRetry={() => {
-						void refetch();
-						void schedules.refetch();
-					}}
-				/>
-			</section>
-		);
-	if (!rows || !schedules.data) return <Skeleton className="mt-8 h-40 rounded-xl" />;
-
-	const visible = rows
-		.filter((row) => !hidden.includes(row.id) && !row.trackedApplicationId)
-		.sort((a, b) => new Date(b.firstSeenAt).getTime() - new Date(a.firstSeenAt).getTime() || a.id.localeCompare(b.id));
-	const shown = selecting ? visible : visible.slice(0, 2);
-	const discovery = schedules.data.find((row) => row.kind === "discovery" && row.enabled);
-	const today = visible.filter((row) => distance(row.firstSeenAt, now) === 0).length;
-	const selection = selected.filter((id) => visible.some((row) => row.id === id));
-
-	const onDismiss = (row: Opportunity) => {
-		withQueryUndo({
-			queryClient,
-			queryKey: orpc.career.opportunities.key(),
-			description: t`Hidden from New roles`,
-			errorMessage: t`Couldn't hide this role. Try again.`,
-			prepare: () => prepareRpc(client.career.dismissOpportunity, { id: row.id }),
-			hide: () => setHidden((current) => [...current, row.id]),
-			restore: () => setHidden((current) => current.filter((id) => id !== row.id)),
-		});
-	};
-
-	const bulk = async (kind: "track" | "dismiss") => {
-		if (bulkPending || !selection.length) return;
-		setBulkPending(true);
-		const failed: string[] = [];
-		// Each write takes the owner's mutex; send one at a time instead of flooding the server's queue.
-		for (const id of selection) {
-			try {
-				if (kind === "track") await client.career.trackOpportunity({ id });
-				else await client.career.dismissOpportunity({ id });
-			} catch {
-				failed.push(id);
-			}
-		}
-		const done = selection.length - failed.length;
-		setHidden((current) => [...new Set([...current, ...selection.filter((id) => !failed.includes(id))])]);
-		setSelected(failed);
-		if (failed.length)
-			toast.add({
-				type: "error",
-				description: t`${i18n.number(done)} updated; ${i18n.number(failed.length)} failed. The failed roles stay selected.`,
-			});
-		else
-			toast.add({
-				description:
-					kind === "track"
-						? plural(done, { one: "# role saved to Applications", other: "# roles saved to Applications" })
-						: plural(done, { one: "# role hidden", other: "# roles hidden" }),
-			});
-		await Promise.all([invalidateRoles(), queryClient.invalidateQueries({ queryKey: orpc.applications.key() })]);
-		setBulkPending(false);
-	};
-
-	const clock = discovery ? time(discovery.nextRunAt) : "";
-	const daily = discovery && (discovery.intervalDays ?? 1) === 1;
-	// No zero count: without roles found today the note only says when discovery runs.
-	const note =
-		today === 0
-			? daily && !selecting
-				? t`Role discovery runs daily at ${clock}`
-				: undefined
-			: selecting
-				? t`${i18n.number(today)} found today`
-				: daily
-					? t`${i18n.number(today)} today · role discovery runs daily at ${clock}`
-					: t`${i18n.number(today)} today`;
-	const all = visible.length > 0 && selection.length === visible.length;
-
-	return (
-		<section id="new-roles" aria-labelledby="new-roles-title" className="scroll-mt-6">
-			<SectionHeading
-				id="new-roles-title"
-				className={selecting && selection.length ? "items-center" : undefined}
-				note={visible.length ? note : undefined}
-				action={
-					selecting && selection.length > 0 ? (
-						<span className="flex items-center gap-1.5 font-normal">
-							<span className="me-1.5 text-[13px]/[18px] font-medium text-ink-2">
-								{t`${i18n.number(selection.length)} selected`}
-							</span>
-							<Button size="sm" variant="ghost" disabled={bulkPending} onClick={() => void bulk("dismiss")}>
-								<Trans>Not for me</Trans>
-							</Button>
-							<Button
-								size="sm"
-								variant={accent ? "primary" : "secondary"}
-								loading={bulkPending}
-								onClick={() => void bulk("track")}
-							>
-								<Icon name="bookmark-simple" />
-								<Trans>Track {i18n.number(selection.length)}</Trans>
-							</Button>
-						</span>
-					) : !selecting && visible.length > shown.length ? (
-						<button type="button" className="hover:underline" onClick={() => setExpanded(true)}>
-							<Trans>See all</Trans>
-						</button>
-					) : undefined
-				}
-			>
-				<Trans>New roles</Trans>
-			</SectionHeading>
-			{visible.length === 0 ? (
-				<EmptyState
-					variant="compact"
-					title={
-						discovery ? (
-							<Trans>No new roles. Role discovery runs again at {clock}.</Trans>
-						) : (
-							<Trans>Get new roles here every morning</Trans>
-						)
-					}
-				/>
-			) : (
-				<>
-					{selecting && (
-						<div className="flex items-center gap-3.5 pb-1.5 text-[13px]/[18px] text-ink-3">
-							<span className="flex items-center gap-2.5">
-								<Checkbox
-									id={allId}
-									checked={all}
-									indeterminate={selection.length > 0 && !all}
-									disabled={bulkPending}
-									onCheckedChange={() => setSelected(all ? [] : visible.map((row) => row.id))}
-								/>
-								<label htmlFor={allId}>
-									<Trans>Select all roles</Trans>
-								</label>
-							</span>
-							<span className="ms-auto">
-								<Trans>Nothing is applied for or created until you choose.</Trans>
-							</span>
-						</div>
-					)}
-					<List>
-						<AnimatePresence initial={false}>
-							{shown.map((row) => (
-								<CollapseRow key={row.id} className={COLLAPSE_ROW}>
-									<RoleRow
-										row={row}
-										now={now}
-										selecting={selecting}
-										selected={selection.includes(row.id)}
-										open={open === row.id}
-										pending={(track.isPending && track.variables?.id === row.id) || bulkPending}
-										onOpen={() => setOpen((current) => (current === row.id ? null : row.id))}
-										onSelect={() =>
-											setSelected((current) =>
-												current.includes(row.id) ? current.filter((id) => id !== row.id) : [...current, row.id],
-											)
-										}
-										onTrack={() => track.mutate({ id: row.id })}
-										onDismiss={() => onDismiss(row)}
-									/>
-								</CollapseRow>
-							))}
-						</AnimatePresence>
-					</List>
-				</>
-			)}
-		</section>
-	);
-}
-
-type RoleRowProps = {
-	row: Opportunity;
-	now: Date;
-	selecting: boolean;
-	selected: boolean;
-	open: boolean;
-	pending: boolean;
-	onOpen: () => void;
-	onSelect: () => void;
-	onTrack: () => void;
-	onDismiss: () => void;
-};
-
-/** A role as one row; its detail (how it was found, what a match means) opens under it, one at a time. */
-function RoleRow({ row, now, selecting, selected, open, pending, onOpen, onSelect, onTrack, onDismiss }: RoleRowProps) {
-	const stamp = useStamp();
-	const company = companyOf(row);
-	const why = row.matches.length
-		? t`matches ${row.matches.join(", ")}`
-		: row.unknowns.includes("salary")
-			? t`salary not listed`
-			: row.unknowns.includes("office")
-				? t`workplace not stated`
-				: t`no preference phrase matches`;
-	const host = new URL(row.url).hostname.replace(/^www\./, "");
-	const detailId = `role-detail-${row.id}`;
-
-	return (
-		<>
-			<ListRow
-				interactive
-				selected={selected}
-				className={cn(selecting && "min-h-[52px]", open && "border-transparent")}
-				leading={
-					<>
-						{selecting && (
-							<Checkbox
-								checked={selected}
-								disabled={pending}
-								onCheckedChange={onSelect}
-								aria-label={t`Select ${row.role}`}
-								className="relative z-10"
-							/>
-						)}
-						<IconTile
-							className={cn(
-								"group-hover/row:bg-raised",
-								selecting && "size-8 rounded-sm text-xs",
-								selected && "bg-raised",
-							)}
-						>
-							{initialsOf(company)}
-						</IconTile>
-					</>
-				}
-			>
-				<span className="flex min-w-0 flex-1 flex-col gap-px">
-					<button
-						type="button"
-						aria-expanded={open}
-						aria-controls={detailId}
-						onClick={onOpen}
-						className={cn("truncate text-start t-row-title", rowLinkClassName)}
-					>
-						{row.role}
-					</button>
-					<span className="truncate text-[13px]/[18px] text-ink-3">
-						{[isolate(company), row.location && isolate(row.location), why].filter(Boolean).join(" · ")}
-					</span>
-				</span>
-				{!selecting && (
-					<>
-						<HoverActions>
-							<Button size="sm" variant="ghost" disabled={pending} onClick={onDismiss}>
-								<Trans>Not for me</Trans>
-							</Button>
-							<Button size="sm" variant="secondary" loading={pending} onClick={onTrack}>
-								<Icon name="bookmark-simple" />
-								<Trans>Track</Trans>
-							</Button>
-						</HoverActions>
-						<RowCaret />
-					</>
-				)}
-			</ListRow>
-			{open && (
-				<div
-					id={detailId}
-					className={cn(
-						"flex flex-col gap-0.5 border-b border-line pt-0.5 pb-3 text-[13px]/[18px] text-ink-2",
-						selecting ? "ps-[76px]" : "ps-[54px]",
-					)}
-				>
-					<p>
-						{row.discoverySource ? (
-							<>
-								{t`Found for “${row.discoverySource.query}” · posting checked ${stamp(row.discoverySource.checkedAt, now)}`}
-								{" · "}
-								<span className="t-mono">{host}</span>
-							</>
-						) : (
-							<>
-								{t`Earlier discovery result · last seen ${stamp(row.lastSeenAt, now)}`}
-								{" · "}
-								<span className="t-mono">{host}</span>
-							</>
-						)}
-					</p>
-					<p className="text-ink-3">
-						<Trans>
-							Matches are words your preferences share with the posting, not a checked salary, workplace or eligibility.
-							Track it, then open Fit.
-						</Trans>
-					</p>
-					<div className="-ms-2.5 flex flex-wrap items-center gap-1 pt-2">
-						<Button
-							size="sm"
-							variant="ghost"
-							nativeButton={false}
-							render={<a href={row.url} target="_blank" rel="noopener noreferrer" />}
-						>
-							<Icon name="arrow-square-out" />
-							<Trans>Read posting</Trans>
-						</Button>
-						<Button size="sm" variant="ghost" loading={pending} onClick={onTrack}>
-							<Icon name="bookmark-simple" />
-							<Trans>Track</Trans>
-						</Button>
-						<Button size="sm" variant="ghost" disabled={pending} onClick={onDismiss}>
-							<Trans>Not for me</Trans>
-						</Button>
-					</div>
-				</div>
-			)}
-		</>
 	);
 }
 

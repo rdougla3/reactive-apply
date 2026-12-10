@@ -7,6 +7,7 @@ export type PagePosting = {
 	language: string;
 	/** When the employer stops taking applications (ISO), or "". */
 	closesAt: string;
+	publishedAt?: string;
 };
 
 const asText = (value: unknown): string => (typeof value === "string" ? value.trim() : "");
@@ -126,6 +127,9 @@ function toPagePosting(posting: Record<string, unknown>, htmlToText: (html: stri
 		description: decodeEscapedNewlines(richText(asText(posting.description), htmlToText)),
 		language: declaredLanguage(posting.inLanguage),
 		closesAt: asText(posting.validThrough),
+		...(asText(posting.datePosted) && Number.isFinite(Date.parse(asText(posting.datePosted)))
+			? { publishedAt: new Date(asText(posting.datePosted)).toISOString() }
+			: {}),
 	};
 }
 

@@ -803,11 +803,6 @@ msgstr "{0} för text, {1} för fetstil"
 msgid "{0} found"
 msgstr "{0} hittades"
 
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} found today"
-msgstr "{0} hittade i dag"
-
 #. placeholder {0}: i18n.number(semantics.dates.length)
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "{0} found, {unreadable} unreadable"
@@ -897,7 +892,9 @@ msgid "{0} min"
 msgstr "{0} min"
 
 #. placeholder {0}: i18n.number(unread)
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "{0} new"
 msgstr "{0} nya"
 
@@ -1018,11 +1015,6 @@ msgstr "Förhandsvisning av CV-mallen {0}"
 msgid "{0} sees your name with it."
 msgstr "{0} ser ditt namn tillsammans med den."
 
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "{0} selected"
-msgstr "{0} markerade"
-
 #. placeholder {0}: i18n.number(report.skippedChecks)
 #: src/features/ats-checker/report/score-header.tsx
 msgid "{0} skipped"
@@ -1037,22 +1029,6 @@ msgstr "{0} text"
 #: src/features/ats-checker/report/report-view.tsx
 msgid "{0} to fix"
 msgstr "{0} att åtgärda"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today"
-msgstr "{0} i dag"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today · role discovery runs daily at {clock}"
-msgstr "{0} i dag · rollsökning körs dagligen kl. {clock}"
-
-#. placeholder {0}: i18n.number(done)
-#. placeholder {1}: i18n.number(failed.length)
-#: src/features/career/today.tsx
-msgid "{0} updated; {1} failed. The failed roles stay selected."
-msgstr "{0} uppdaterade; {1} misslyckades. De misslyckade rollerna förblir markerade."
 
 #. placeholder {0}: i18n.number(answer.split(/\s+/).filter(Boolean).length)
 #. placeholder {1}: i18n.number([...answer].length)
@@ -1403,14 +1379,6 @@ msgstr "{difference, plural, one {Kortare med # ord} other {Kortare med # ord}}"
 #: src/features/trash/trash-page.tsx
 msgid "{documentCount} and {applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone."
 msgstr "{documentCount} och {applicationCount} raderas för gott nu, med sin historik och tidslinje, i stället för efter 30 dagar. Det går inte att ångra."
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role hidden} other {# roles hidden}}"
-msgstr "{done, plural, one {# roll dold} other {# roller dolda}}"
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role saved to Applications} other {# roles saved to Applications}}"
-msgstr "{done, plural, one {# roll sparad i Ansökningar} other {# roller sparade i Ansökningar}}"
 
 #. placeholder {0}: i18n.number(items.length)
 #: src/features/career/workspace/apply.tsx
@@ -3954,6 +3922,10 @@ msgstr "automatiskt sparad"
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "Automatiska sparningar grupperas per session och sparas i 90 dagar. Namngivna och skickade versioner sparas. Återställning sparar först det nuvarande läget, så inget går förlorat."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
+
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
 msgstr "Ledig"
@@ -6117,10 +6089,6 @@ msgstr "Det gick inte att generera PDF-filen. Försök igen."
 msgid "Couldn't get a suggestion. Nothing changed."
 msgstr "Kunde inte få ett förslag. Ingenting förändrades."
 
-#: src/features/career/today.tsx
-msgid "Couldn't hide this role. Try again."
-msgstr "Det gick inte att dölja rollen. Försök igen."
-
 #: src/features/documents/import/import-page.tsx
 msgid "Couldn't import"
 msgstr "Det gick inte att importera"
@@ -6381,10 +6349,6 @@ msgstr "Kunde inte läsa om CV:t. Dina ändringar är fortfarande öppna."
 msgid "Couldn't remember that. Try again."
 msgstr "Det gick inte att komma ihåg det. Försök igen."
 
-#: src/features/career/today.tsx
-msgid "Couldn't remove it from Applications. Try again."
-msgstr "Det gick inte att ta bort den från Ansökningar. Försök igen."
-
 #: src/features/settings/account/security.tsx
 msgid "Couldn't remove the passkey. Try again."
 msgstr "Det gick inte att ta bort lösenordet. Försök igen."
@@ -6534,10 +6498,6 @@ msgstr "Det gick inte att spara tidszonen. Försök igen."
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Couldn't save this role to Applications. Try again."
-msgstr "Det gick inte att spara rollen i Ansökningar. Försök igen."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Couldn't save this schedule. Try again."
@@ -7628,6 +7588,10 @@ msgstr ""
 msgid "Dismiss"
 msgstr "Avfärda"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Display name"
 msgstr ""
@@ -8019,11 +7983,6 @@ msgstr "Varje krav, med beläggen för det"
 #: src/features/ai/set-up-ai.tsx
 msgid "Each task asks before it shares your data."
 msgstr "Varje uppgift frågar innan den delar dina data."
-
-#. placeholder {0}: stamp(row.lastSeenAt, now)
-#: src/features/career/today.tsx
-msgid "Earlier discovery result · last seen {0}"
-msgstr "Tidigare sökresultat · senast sett {0}"
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
@@ -9351,12 +9310,6 @@ msgstr "hittat"
 msgid "Found {0, plural, one {# section} other {# sections}} and {1, plural, one {# entry} other {# entries}}."
 msgstr "Hittade {0, plural, one {# avsnitt} other {# avsnitt}} och {1, plural, one {# post} other {# poster}}."
 
-#. placeholder {0}: row.discoverySource.query
-#. placeholder {1}: stamp(row.discoverySource.checkedAt, now)
-#: src/features/career/today.tsx
-msgid "Found for “{0}” · posting checked {1}"
-msgstr "Hittad för ”{0}” · jobbannons kontrollerad {1}"
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Apply and the sites being read."
 msgstr "Hittade annonslänkar läses av Reactive Apply och webbplatserna som läses."
@@ -9368,6 +9321,11 @@ msgstr "Hittade annonslänkar läses av Reactive Apply och, vid behov, {reader} 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "Hittade rollen och företaget på sidan. Granska detaljerna innan du sparar."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Free and open-source · No credit card or AI key required to start"
@@ -9570,10 +9528,6 @@ msgstr "Hämta en API-nyckel från operatören för din slutpunkt."
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "Få feedback"
-
-#: src/features/career/today.tsx
-msgid "Get new roles here every morning"
-msgstr "Få nya roller här varje morgon"
 
 #: src/features/career/today.tsx
 msgid "Get ready in the workspace: likely questions, who you'll meet and stories to tell."
@@ -9829,10 +9783,6 @@ msgstr "Hjälp till att översätta appen till ditt språk."
 #: src/features/resume/editor/write/entry-view.tsx
 msgid "Hidden"
 msgstr "Dolt"
-
-#: src/features/career/today.tsx
-msgid "Hidden from New roles"
-msgstr "Dold från Nya roller"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Hidden terms are back"
@@ -12134,15 +12084,6 @@ msgstr ""
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
-#. placeholder {0}: row.matches.join(", ")
-#: src/features/career/today.tsx
-msgid "matches {0}"
-msgstr "matchar {0}"
-
-#: src/features/career/today.tsx
-msgid "Matches are words your preferences share with the posting, not a checked salary, workplace or eligibility. Track it, then open Fit."
-msgstr "Matchningar är ord som dina önskemål har gemensamt med jobbannonsen, inte en kontrollerad lön, arbetsplats eller behörighet. Bevaka den och öppna sedan Matchning."
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Matchar cv:n ({summary})."
@@ -12847,10 +12788,6 @@ msgid "New resume"
 msgstr "Nytt CV"
 
 #: src/features/career/today.tsx
-msgid "New roles"
-msgstr "Nya roller"
-
-#: src/features/career/today.tsx
 msgid "New roles, reminders and finished briefings appear here."
 msgstr "Nya roller, påminnelser och färdiga genomgångar visas här."
 
@@ -13187,10 +13124,6 @@ msgstr "Inga matchande sparade svar. Rensa sökningen för att se alla svar."
 msgid "No name yet, so the greeting reads “Dear hiring team”."
 msgstr "Inget namn än, så hälsningen lyder ”Hej rekryteringsteamet”."
 
-#: src/features/career/today.tsx
-msgid "No new roles. Role discovery runs again at {clock}."
-msgstr "Inga nya roller. Rollsökningen körs igen kl. {clock}."
-
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "Inga erbjudanden att jämföra än"
@@ -13227,10 +13160,6 @@ msgstr "Inget foto. De flesta ATS ignorerar foton; vissa regioner förväntar si
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "No postings found. Try different keywords."
 msgstr "Inga jobbannonser hittades. Prova olika sökord."
-
-#: src/features/career/today.tsx
-msgid "no preference phrase matches"
-msgstr "inga önskemålsfraser matchar"
 
 #: src/features/career/offers.tsx
 msgid "No questions to ask before deciding."
@@ -13478,7 +13407,6 @@ msgstr "Inte ansluten än. Lägg till dess DNS-poster där du hanterar domänen 
 msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Inte tillräckligt för att jämföra än: det krävs 3 av varje."
 
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "Inte för mig"
@@ -13671,10 +13599,6 @@ msgstr "Inget här borde kosta dig en match."
 #: src/features/career/workspace/saved.tsx
 msgid "Nothing in your library yet"
 msgstr "Inget i ditt bibliotek än"
-
-#: src/features/career/today.tsx
-msgid "Nothing is applied for or created until you choose."
-msgstr "Inget söks eller skapas förrän du väljer det."
 
 #: src/features/documents/import/import-page.tsx
 msgid "Nothing is created until you have checked what was read."
@@ -15107,6 +15031,11 @@ msgstr "annonsen"
 msgid "Posting"
 msgstr "Jobbannons"
 
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Posting source"
 msgstr "platsannonskälla"
@@ -15850,7 +15779,6 @@ msgid "Read only can't change or delete anything."
 msgstr "Skrivskyddat kan inte ändra eller ta bort något."
 
 #: src/features/ai/usage.tsx
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "Läs jobbannonsen"
@@ -17177,10 +17105,6 @@ msgstr "Roll {0}"
 msgid "Role discovery"
 msgstr "Rollsökning"
 
-#: src/features/career/today.tsx
-msgid "Role discovery runs daily at {clock}"
-msgstr "Rollsökningen körs dagligen kl. {clock}"
-
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
@@ -17310,9 +17234,9 @@ msgstr "Rostbrun"
 msgid "Salary"
 msgstr "Lön"
 
-#: src/features/career/today.tsx
-msgid "salary not listed"
-msgstr "lön inte angiven"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Salary not listed"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Same length"
@@ -17425,6 +17349,7 @@ msgstr "Spara den som PDF och välj sedan PDF:en"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "Spara jobbet"
 
@@ -17475,6 +17400,10 @@ msgstr "Spara granskat svar"
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "Spara schema"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -17586,11 +17515,6 @@ msgstr "Sparat {0} · jämför i Erbjudanden"
 msgid "Saved {0} · read-only"
 msgstr "Sparat {0} · skrivskyddat"
 
-#. placeholder {0}: isolate(companyOf(row))
-#: src/features/career/today.tsx
-msgid "Saved {0} to Applications"
-msgstr "{0} sparades i Ansökningar"
-
 #. placeholder {0}: story.data.title
 #: src/features/career/coach-chat.tsx
 msgid "Saved a story: {0}"
@@ -17669,10 +17593,6 @@ msgstr "Sparat nyss"
 #: src/features/career/coach-chat.tsx
 msgid "Saved offers"
 msgstr "Sparade erbjudanden"
-
-#: src/features/career/today.tsx
-msgid "Saved to Applications"
-msgstr "Sparad i Ansökningar"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Saved to Applications as a saved job, then linked to the copy. No AI request is made."
@@ -17983,6 +17903,10 @@ msgstr "Söker via {searchService}, som kan ta betalt. Ditt CV och din Kunskap s
 msgid "Searches through your web search service, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "Söker via din webbsöktjänst, som kan ta betalt. Ditt CV och din Kunskap skickas inte. Resultaten väntar i I dag; ingen ansökan görs och inget skapas."
 
+#: src/features/career/schedule-sheet.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Searches with your server's search and reads links with the built-in reader, whichever AI provider you use."
 msgstr "Söker med din servers sökning och läser länkar med den inbyggda läsaren, vilken AI-leverantör du än använder."
@@ -18064,7 +17988,7 @@ msgid "Sections use headings systems recognize, and work experience shows."
 msgstr "Avsnitten använder rubriker som system känner igen, och arbetslivserfarenheten syns."
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "See all"
 msgstr "Visa alla"
 
@@ -18079,10 +18003,10 @@ msgstr "Välj"
 
 #. placeholder {0}: document.name
 #. placeholder {0}: item.name
-#. placeholder {0}: row.role
+#. placeholder {0}: job.title
 #: src/features/archive/archive-page.tsx
-#: src/features/career/today.tsx
 #: src/features/documents/document-card.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Select {0}"
 msgstr "Välj {0}"
@@ -18100,10 +18024,6 @@ msgstr "Välj ett typsnitt…"
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
 msgstr "Markera alla {total}"
-
-#: src/features/career/today.tsx
-msgid "Select all roles"
-msgstr "Markera alla roller"
 
 #: src/features/applications/components/list-view.tsx
 msgid "Select all visible applications"
@@ -18623,6 +18543,10 @@ msgstr "Visa DNS-poster"
 msgid "Show edit {number}"
 msgstr "Visa ändring {number}"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Show in search engines"
 msgstr "Visa i sökmotorer"
@@ -19013,6 +18937,10 @@ msgstr "Vissa glyfer saknar betydelse utanför denna fil."
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Vissa jobbdetaljer kunde inte läsas. Fyll i roll och företag, eller klistra in annonstexten för ett jobb."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
@@ -19699,7 +19627,6 @@ msgid "Tags…"
 msgstr "Taggar..."
 
 #: src/features/homepage/page.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
 msgstr ""
 
@@ -21383,15 +21310,6 @@ msgstr "Totalsummor räknas medvetet inte ihop: bonus och aktier beror på villk
 msgid "Totals aren't added up on purpose. Bonus and equity depend on conditions; read the offer documents before comparing."
 msgstr "Totalsummor räknas medvetet inte ihop. Bonus och aktier beror på villkor; läs erbjudandedokumenten innan du jämför."
 
-#: src/features/career/today.tsx
-msgid "Track"
-msgstr "Bevaka"
-
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "Track {0}"
-msgstr "Bevaka {0}"
-
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Spåra ett jobb du ansöker till och länka det CV du skickade."
@@ -21794,7 +21712,6 @@ msgstr "Diskret"
 #: src/features/assistant/document.ts
 #: src/features/career/coach-chat.tsx
 #: src/features/career/shared.tsx
-#: src/features/career/today.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/fit.tsx
 #: src/features/career/workspace/messages.tsx
@@ -22602,6 +22519,10 @@ msgstr "Webbadress"
 msgid "Web destination: {0}."
 msgstr "Webbdestination: {0}."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Web page"
 msgstr "Webbsida"
@@ -23220,9 +23141,9 @@ msgstr "Arbetar med en kopia. {name} är oförändrat."
 msgid "Working on a copy. The resume it came from is unchanged."
 msgstr "Arbetar med en kopia. CV:t den kom från är oförändrat."
 
-#: src/features/career/today.tsx
-msgid "workplace not stated"
-msgstr "arbetsplats inte angiven"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."

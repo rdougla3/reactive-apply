@@ -1,6 +1,6 @@
 # Unified job discovery: SearXNG, Exa and Matched jobs
 
-Status: Proposed; implementation not started.
+Status: Accepted. Implemented behind `DISCOVERY_ENABLED`; production enablement and native store distribution are separate rollout steps.
 
 Date: December 10, 2026.
 
@@ -15,8 +15,7 @@ and optional digest delivery. Preserve Matched jobs' shared collection, filters,
 ranking. Saving a job creates a Saved application; tailoring remains a separate optional action. Discovery never
 submits applications or changes an application's stage automatically.
 
-This is an architecture and delivery plan, not a description of deployed behavior. Numerical limits below are
-proposed starting defaults. Validate them before release and keep them operator-configurable.
+This record defines the approved architecture. It does not establish that production is running the feature. The implementation uses the starting defaults below; Exa mode and lower spending ceilings are operator-configurable. Cache lifetimes, concurrency and scoring weights are versioned code constants.
 
 ## Current implementation and gaps
 
@@ -325,7 +324,7 @@ and native tests for duplicate suppression, unknown fields and bulk review. Run 
 Before enabling the new feed, run bounded live checks on a dedicated test account: SearXNG JSON search, Exa Lite
 regional search and one Contents read, with all Exa calls counted in the ledger. Include employer-hosted postings
 from the historical coverage gap and a confirmed closed role. Do not use production-user resumes or applications.
-No live Exa request was made to prepare this document.
+Live probes must reserve their costs through the same durable budget code. Never expose probe keys, query content or result text in logs.
 
 Monitor provider latency/error class, cache-hit rate, coalesced request count, unique active jobs, listing rejection
 reasons, stale/closed jobs, relevance benchmark results, reserved/used Exa budget and digest duplicates. Record safe
@@ -349,3 +348,13 @@ discovery producer or re-notify the backfill. Remove the temporary switch after 
 - [SearXNG Search API](https://docs.searxng.org/dev/search_api.html): JSON format, query and language parameters.
 - [SearXNG container installation](https://docs.searxng.org/admin/installation-docker.html): private deployment setup.
 - [SearXNG limiter](https://docs.searxng.org/admin/searx.limiter.html): upstream throttling and CAPTCHA behavior.
+
+## Implementation boundaries
+
+The additive migration introduces cache/usage/budget/alias tables, posting evidence and legacy association/seen/consent fields. Historical opportunities remain private adapters; reconciliation is lazy and chunked rather than a bulk publication migration. Ranking snapshots last ten minutes and include pool/review/application/preference revisions. The feed is bounded to 200 candidates and 50 returned results; See all expands that bounded list, with no paginated cursor yet.
+
+Provider coordination serializes searches with one-second spacing, allows two public readers, and opens a ten-minute circuit after three failures. Retry-After is bounded to one hour. Exa auth/quota failures suspend the source for a day; operators can recover credentials without resetting accumulated budget counters. Usage rows record maximum reservations rather than provider-confirmed settlements; uncertain requests remain charged. Cleanup removes at most 500 expired rows per category per daily run. Web rechecks process two due rows per tick, under active approved subscriptions.
+
+Account-private associations deduplicate scheduled digests across canonical jobs. Existing in-app and optional verified-email notification delivery remain the owners. The new count is bounded to the returned feed and UTC today. Local-day count semantics, pagination and provider-reported settlement can be added without changing legacy contracts.
+
+SearXNG is pinned and private in production Compose, with a loopback-only development port. Rollout configuration and rollback procedure are in [the deployment runbook](../runbooks/applicant-deployment.md#managed-discovery-rollout). Native changes require store builds; an Expo bundle is not device verification.

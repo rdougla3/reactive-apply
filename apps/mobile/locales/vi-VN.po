@@ -254,6 +254,11 @@ msgstr "{0} khóa"
 msgid "{0} may charge your account for this"
 msgstr "{0} có thể tính phí tài khoản của bạn cho việc này"
 
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
+#: src/features/job-feed/feed.tsx
+msgid "{0} new"
+msgstr "{0} mới"
+
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -1318,6 +1323,10 @@ msgstr "Đính kèm PDF tin tuyển dụng"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "Chưa chấp thuận chia sẻ âm thanh."
+
+#: src/features/job-feed/feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -2852,9 +2861,9 @@ msgstr "Khám phá đang tạm dừng."
 msgid "Discovery preferences saved"
 msgstr ""
 
-#: src/features/career/schedules.tsx
-msgid "Discovery uses the web-search connection configured by your server administrator."
-msgstr "Khám phá dùng kết nối tìm web do quản trị viên máy chủ cấu hình."
+#: src/api/ai-consent.ts
+msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/documents/archive.tsx
@@ -2863,6 +2872,10 @@ msgstr "Khám phá dùng kết nối tìm web do quản trị viên máy chủ c
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "Miễn nhiệm"
+
+#: src/features/job-feed/feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Display name"
@@ -3527,6 +3540,11 @@ msgstr "Các liên kết tin tuyển dụng tìm được sẽ được Reactive
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Found the role and company. Review before saving."
 msgstr "Đã tìm thấy vị trí và công ty. Xem lại trước khi lưu."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
@@ -4427,6 +4445,10 @@ msgstr "Ghi lại lần liên hệ"
 msgid "Long stretches are set in capitals."
 msgstr "Có những đoạn dài được viết toàn chữ hoa."
 
+#: src/features/career/schedules.tsx
+msgid "Look for"
+msgstr "Tìm gì"
+
 #: src/features/builder/check/issues.ts
 msgid "Looks like part of the entry above"
 msgstr "Có vẻ là một phần của mục phía trên"
@@ -4491,6 +4513,10 @@ msgstr ""
 msgid "Managed by your server"
 msgstr "Được quản lý bởi máy chủ của bạn"
 
+#: src/features/career/schedules.tsx
+msgid "Managed discovery is not enabled on this server."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Many bullets start with the same phrase."
 msgstr "Nhiều gạch đầu dòng bắt đầu bằng cùng một cụm từ."
@@ -4540,6 +4566,7 @@ msgid "Match the resume, write the letter, track it"
 msgstr "Đối chiếu CV, viết thư, theo dõi đơn"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
 
@@ -4866,6 +4893,10 @@ msgstr "Thư ứng tuyển mới"
 msgid "New detail: check it's true"
 msgstr "Chi tiết mới: hãy kiểm tra xem có đúng không"
 
+#: src/features/career/schedules.tsx
+msgid "New discovery schedule"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "New education"
 msgstr "Học vấn mới"
@@ -4912,7 +4943,6 @@ msgstr "Sơ yếu lý lịch mới"
 
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
-#: src/features/today/screen.tsx
 msgid "New roles"
 msgstr "Vị trí mới"
 
@@ -5085,6 +5115,10 @@ msgstr "Hôm nay không có vị trí mới. Lần chạy tiếp ngày mai, 07:0
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "Chưa có lời đề nghị nào để so sánh"
+
+#: src/features/career/schedules.tsx
+msgid "No personal API key needed"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "No phone number"
@@ -5775,6 +5809,11 @@ msgstr "Tin tuyển dụng"
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Posting asks for: design systems at scale · accessibility · page fit 1 → 1"
 msgstr "Tin yêu cầu: hệ thống thiết kế quy mô lớn · khả năng tiếp cận · vừa trang 1 → 1"
+
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Posting from the chosen application"
@@ -6631,6 +6670,10 @@ msgstr "Đỏ gỉ"
 msgid "Salary"
 msgstr "Lương"
 
+#: src/features/job-feed/feed.tsx
+msgid "Salary not listed"
+msgstr ""
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Salary, application date"
 msgstr "Lương, ngày ứng tuyển"
@@ -6694,6 +6737,7 @@ msgstr "Lưu buổi phỏng vấn"
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Save job"
 msgstr "Lưu công việc"
 
@@ -6704,6 +6748,10 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
 msgstr "Lưu các dữ kiện đã chọn"
+
+#: src/features/job-feed/feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
@@ -6844,6 +6892,10 @@ msgstr "Tìm tin tuyển dụng"
 msgid "Search timezones"
 msgstr "Tìm múi giờ"
 
+#: src/features/career/schedules.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Section headings"
 msgstr "Tiêu đề phần"
@@ -6860,6 +6912,10 @@ msgstr "Các mục"
 #: src/features/public/ats.tsx
 msgid "Sections are found"
 msgstr "Tìm thấy các phần"
+
+#: src/features/job-feed/feed.tsx
+msgid "See all"
+msgstr "Xem tất cả"
 
 #: src/features/public/ats.tsx
 msgid "See how hiring software reads any resume. Nothing is saved."
@@ -6882,6 +6938,11 @@ msgstr "Xem CV, thư và đơn ứng tuyển"
 #: src/features/today/screen.tsx
 msgid "Select"
 msgstr "Lựa chọn"
+
+#. placeholder {0}: job.title
+#: src/features/job-feed/feed.tsx
+msgid "Select {0}"
+msgstr "Chọn {0}"
 
 #: src/features/documents/actions.tsx
 msgid "Select several"
@@ -7052,6 +7113,10 @@ msgstr "Hiện tất cả giai đoạn"
 msgid "Show closed applications"
 msgstr "Hiển thị các hồ sơ ứng tuyển đã đóng"
 
+#: src/features/job-feed/feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/career/facts.tsx
 msgid "Show forgotten"
 msgstr "Hiện dữ kiện đã quên"
@@ -7215,6 +7280,10 @@ msgstr "Một số ký hiệu không có ý nghĩa bên ngoài tệp này."
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Không đọc được một số chi tiết công việc. Hãy điền vị trí và công ty, hoặc dán nội dung tin tuyển dụng của một công việc."
+
+#: src/features/job-feed/feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
@@ -7472,10 +7541,6 @@ msgstr "Thẻ, phân tách bằng dấu phẩy"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "Thẻ…"
-
-#: src/features/job-feed/feed.tsx
-msgid "Tailor & draft"
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -8566,6 +8631,10 @@ msgstr "Tình nguyện viên"
 msgid "Web access"
 msgstr "Truy cập web"
 
+#: src/features/job-feed/feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Web page"
@@ -8705,6 +8774,10 @@ msgstr "Người bạn sẽ gặp"
 msgid "Why do you want this role at {company}?"
 msgstr "Vì sao bạn muốn vị trí này tại {company}?"
 
+#: src/features/job-feed/feed.tsx
+msgid "Why this job?"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Wide"
 msgstr "Rộng"
@@ -8780,6 +8853,10 @@ msgstr "OpenAI công việc · gpt-5-mini"
 #: src/features/career/coach.tsx
 msgid "Working…"
 msgstr "Đang hoạt động…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Worth remembering"
@@ -8868,8 +8945,8 @@ msgid "You're offline. Your changes are kept on this device."
 msgstr "Bạn ngoại tuyến. Thay đổi giữ trên thiết bị này."
 
 #: src/features/today/screen.tsx
-msgid "You're up to date. New roles, reminders and finished briefings appear here."
-msgstr "Bạn đã cập nhật. Vị trí mới, lời nhắc và bản chuẩn bị hoàn tất xuất hiện ở đây."
+msgid "You're up to date. Matched jobs, reminders and finished briefings appear here."
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "You're using a guest account"

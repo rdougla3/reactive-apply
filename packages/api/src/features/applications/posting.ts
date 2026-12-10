@@ -74,7 +74,7 @@ export async function searchJobPostings(query: string, { locations, ...context }
 }
 
 /** Exclude known board/search pages; unknown sites still get a chance to describe one posting. */
-function isListingUrl(url: string) {
+export function isListingUrl(url: string) {
 	try {
 		const { hostname, pathname } = new URL(url);
 		if (/(^|\.)linkedin\.com$/.test(hostname))
@@ -119,21 +119,56 @@ const CLOSED =
  * One role's posting, still open: the page describes exactly one JobPosting, or sits at a posting address. A job
  * board's list, a careers page or an article is null.
  */
-export async function readOpenPosting(url: string, context: WebAccessContext) {
-	const { content, html = "", resolvedUrl } = await readPage(url, context);
+type OpenPosting = { page: ReturnType<typeof readJobPosting>; text: string; company: string; atsUrl?: string };
+export async function readOpenPosting(url: string, context: WebAccessContext): Promise<OpenPosting | null> {
+	return (await inspectPosting(url, context)).posting;
+}
+
+export async function inspectPosting(
+	url: string,
+	context: WebAccessContext,
+): Promise<{ posting: OpenPosting | null; availability: "open" | "closed" | "unknown"; checkedAt?: string | null }> {
+	const { content, html = "", resolvedUrl, method, providerFetchedAt, retrievedAt } = await readPage(url, context);
+	const checkedAt = method === "builtin" ? retrievedAt : (providerFetchedAt ?? null);
 	// The same posting published twice (an SEO plugin beside the tracking system's own) is still one role.
 	const postings = jobPostingsIn(html);
 	const page = postings.length === 1 && postings[0] ? readJobPosting(html) : null;
 	const address = POSTING_URLS.map((pattern) => pattern.exec(resolvedUrl ?? url)).find(Boolean);
-	if (postings.length > 1 || (!page && !address)) return null;
-	if (page?.closesAt && new Date(page.closesAt).getTime() < Date.now()) return null;
+	// Employer pages sometimes embed their single ATS posting without duplicating its JobPosting markup.
+	// Follow only one verified posting iframe, through the normal public-target reader. Never follow arbitrary links.
+	if (!page && !address && postings.length === 0) {
+		const embeds = [...html.matchAll(/<iframe\b[^>]*\bsrc=["']([^"']+)["']/gi)]
+			.map((match) => {
+				try {
+					return new URL((match[1] ?? "").replaceAll("&amp;", "&"), resolvedUrl ?? url).href;
+				} catch {
+					return "";
+				}
+			})
+			.filter(
+				(candidate) =>
+					/^https:\/\/(?:[^/]+\.)?(?:greenhouse\.io|lever\.co|ashbyhq\.com)\//.test(candidate) &&
+					POSTING_URLS.some((pattern) => pattern.test(candidate)),
+			);
+		if (embeds.length === 1 && embeds[0]) {
+			const embedded = await inspectPosting(embeds[0], context);
+			return { ...embedded, posting: embedded.posting ? { ...embedded.posting, atsUrl: embeds[0] } : null };
+		}
+	}
+	if (postings.length > 1 || (!page && !address)) return { posting: null, availability: "unknown", checkedAt };
+	if (page?.closesAt && new Date(page.closesAt).getTime() < Date.now())
+		return { posting: null, availability: "closed", checkedAt };
 	// ponytail: without JobPosting data, only the page's own words say a role closed; common English phrasings only.
-	if (!page && CLOSED.test(content)) return null;
+	if (CLOSED.test(content)) return { posting: null, availability: "closed", checkedAt };
 	return {
-		page,
-		text: (page?.description || content).slice(0, MAX_POSTING_CHARS),
-		/** The company as its address names it ("simpleclub"), for pages without JobPosting data. */
-		company: address?.[1]?.replaceAll(/[-_]+/g, " ") ?? "",
+		availability: checkedAt ? "open" : "unknown",
+		checkedAt,
+		posting: {
+			page,
+			text: (page?.description || content).slice(0, MAX_POSTING_CHARS),
+			/** The company as its address names it ("simpleclub"), for pages without JobPosting data. */
+			company: address?.[1]?.replaceAll(/[-_]+/g, " ") ?? "",
+		},
 	};
 }
 

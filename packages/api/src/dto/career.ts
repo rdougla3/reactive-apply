@@ -27,7 +27,9 @@ export const savedItemSchema = createSelectSchema(tables.careerArtifact, {
 	aiOperationId: z.string().nullable().optional(),
 	evidence: z.object({ factIds: z.array(z.string()), storyIds: z.array(z.string()) }),
 }).extend({ aiUsage: aiUsageSummarySchema.nullable().optional() });
-export const careerScheduleSchema = createSelectSchema(tables.careerSchedule).omit({ aiProviderVersion: true });
+export const careerScheduleSchema = createSelectSchema(tables.careerSchedule)
+	.omit({ aiProviderVersion: true })
+	.extend({ discoveryPolicy: z.string().nullable().optional() });
 /** A schedule in the list, with how its latest run went: "failed" after its last try, with the reason. */
 export const careerScheduleListItemSchema = careerScheduleSchema.extend({
 	lastRun: z

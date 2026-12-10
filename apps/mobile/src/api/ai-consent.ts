@@ -163,25 +163,27 @@ export async function authorizeAiRequest(
 					: null;
 	const data =
 		reviewData ??
-		(webOnly
-			? t`Only the search query and search countries go to your server's web search service. Resumes, Knowledge, application profiles and saved answers are not sent. The search service may charge. Results wait in Today; no applications are submitted.`
-			: operation === "applications.ai.searchPostings"
-				? t`Only your search query and search countries go to this AI connection if web access rejects its key or quota. No document, Knowledge or application context is added. The provider's search may charge.`
-				: operation === "career.suggestTargetRoles"
-					? t`Only the resume you selected and enabled shared Knowledge you opted into are sent through your server to this AI connection for editable target-role drafts. Application profiles, saved answers and private application facts are excluded.`
-					: !provider
-						? optionalAi
-							? t`The posting text or retrieved page. Links also go to the reader and the site being read.`
-							: t`Your search terms and public links go through your server to the selected web services and sites. No AI provider is used.`
-						: rebind
-							? t`Earlier messages and attachments in this conversation will be sent to this destination when you send again.`
-							: connectionTest
-								? t`Your server sends a test prompt and the saved API key to this provider.`
-								: operation === "career.voice.transcribe"
-									? t`Only your recording is sent to this transcription model. The returned transcript is saved to your account.`
-									: operation === "career.voice.speak"
-										? t`Only the text to read aloud is sent to this speech model.`
-										: t`Your request and relevant resume, letter, job posting, application, career information, conversation history, and attachments are sent through your server to this AI provider, according to the feature and context you selected. They can contain personal information.`);
+		(webOnly && webStatus?.discoveryManaged
+			? t`Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent.`
+			: webOnly
+				? t`Only the search query and search countries go to your server's web search service. Resumes, Knowledge, application profiles and saved answers are not sent. The search service may charge. Results wait in Today; no applications are submitted.`
+				: operation === "applications.ai.searchPostings"
+					? t`Only your search query and search countries go to this AI connection if web access rejects its key or quota. No document, Knowledge or application context is added. The provider's search may charge.`
+					: operation === "career.suggestTargetRoles"
+						? t`Only the resume you selected and enabled shared Knowledge you opted into are sent through your server to this AI connection for editable target-role drafts. Application profiles, saved answers and private application facts are excluded.`
+						: !provider
+							? optionalAi
+								? t`The posting text or retrieved page. Links also go to the reader and the site being read.`
+								: t`Your search terms and public links go through your server to the selected web services and sites. No AI provider is used.`
+							: rebind
+								? t`Earlier messages and attachments in this conversation will be sent to this destination when you send again.`
+								: connectionTest
+									? t`Your server sends a test prompt and the saved API key to this provider.`
+									: operation === "career.voice.transcribe"
+										? t`Only your recording is sent to this transcription model. The returned transcript is saved to your account.`
+										: operation === "career.voice.speak"
+											? t`Only the text to read aloud is sent to this speech model.`
+											: t`Your request and relevant resume, letter, job posting, application, career information, conversation history, and attachments are sent through your server to this AI provider, according to the feature and context you selected. They can contain personal information.`);
 	// Older servers leave `searxng` out. With it, searches go to the server's SearXNG and only reading uses the connection.
 	const reader = webStatus?.provider;
 	const webNotice =

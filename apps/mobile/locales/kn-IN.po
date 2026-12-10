@@ -254,6 +254,11 @@ msgstr "{0} ಕೀಗಳು"
 msgid "{0} may charge your account for this"
 msgstr "ಇದಕ್ಕಾಗಿ {0} ನಿಮ್ಮ ಖಾತೆಗೆ ಶುಲ್ಕ ವಿಧಿಸಬಹುದು"
 
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
+#: src/features/job-feed/feed.tsx
+msgid "{0} new"
+msgstr "{0} ಹೊಸದು"
+
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -1318,6 +1323,10 @@ msgstr "ಉದ್ಯೋಗ ಜಾಹೀರಾತಿನ PDF ಲಗತ್ತಿಸ
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "ಆಡಿಯೊ ಹಂಚಿಕೆಗೆ ಅನುಮತಿ ಸಿಕ್ಕಿಲ್ಲ."
+
+#: src/features/job-feed/feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -2852,9 +2861,9 @@ msgstr "ಅನ್ವೇಷಣೆ ವಿರಾಮದಲ್ಲಿದೆ."
 msgid "Discovery preferences saved"
 msgstr ""
 
-#: src/features/career/schedules.tsx
-msgid "Discovery uses the web-search connection configured by your server administrator."
-msgstr "ಅನ್ವೇಷಣೆಯು ಸರ್ವರ್ ನಿರ್ವಾಹಕರು ನಿಗದಿಪಡಿಸಿದ ವೆಬ್ ಹುಡುಕಾಟ ಸಂಪರ್ಕ ಬಳಸುತ್ತದೆ."
+#: src/api/ai-consent.ts
+msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/documents/archive.tsx
@@ -2863,6 +2872,10 @@ msgstr "ಅನ್ವೇಷಣೆಯು ಸರ್ವರ್ ನಿರ್ವಾಹ�
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "ವಜಾಗೊಳಿಸಿ"
+
+#: src/features/job-feed/feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Display name"
@@ -3527,6 +3540,11 @@ msgstr "ಸಿಕ್ಕ ಪೋಸ್ಟಿಂಗ್ ಲಿಂಕ್‌ಗಳನ�
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Found the role and company. Review before saving."
 msgstr "ಹುದ್ದೆ ಮತ್ತು ಕಂಪನಿ ಸಿಕ್ಕಿವೆ. ಉಳಿಸುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
@@ -4427,6 +4445,10 @@ msgstr "ಮರುಸಂಪರ್ಕ ದಾಖಲಿಸಿ"
 msgid "Long stretches are set in capitals."
 msgstr "ದೀರ್ಘ ಭಾಗಗಳನ್ನು ದೊಡ್ಡಕ್ಷರಗಳಲ್ಲಿ ಬರೆಯಲಾಗಿದೆ."
 
+#: src/features/career/schedules.tsx
+msgid "Look for"
+msgstr "ಹುಡುಕಬೇಕಾದ್ದು"
+
 #: src/features/builder/check/issues.ts
 msgid "Looks like part of the entry above"
 msgstr "ಮೇಲಿನ ಐಟಂನ ಭಾಗದಂತೆ ಕಾಣುತ್ತದೆ"
@@ -4491,6 +4513,10 @@ msgstr ""
 msgid "Managed by your server"
 msgstr "ನಿಮ್ಮ ಸರ್ವರ್‌ನಿಂದ ನಿರ್ವಹಿಸಲಾಗಿದೆ"
 
+#: src/features/career/schedules.tsx
+msgid "Managed discovery is not enabled on this server."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Many bullets start with the same phrase."
 msgstr "ಅನೇಕ ಬುಲೆಟ್‌ಗಳು ಒಂದೇ ಪದಗುಚ್ಛದಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತವೆ."
@@ -4540,6 +4566,7 @@ msgid "Match the resume, write the letter, track it"
 msgstr "ರೆಸ್ಯೂಮೆ ಹೊಂದಿಸಿ, ಪತ್ರ ಬರೆಯಿರಿ, ಅರ್ಜಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
 
@@ -4866,6 +4893,10 @@ msgstr "ಹೊಸ ಕವರ್ ಲೆಟರ್"
 msgid "New detail: check it's true"
 msgstr "ಹೊಸ ವಿವರ: ಸತ್ಯವೇ ಎಂದು ಪರಿಶೀಲಿಸಿ"
 
+#: src/features/career/schedules.tsx
+msgid "New discovery schedule"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "New education"
 msgstr "ಹೊಸ ಶಿಕ್ಷಣ"
@@ -4912,7 +4943,6 @@ msgstr "ಹೊಸ ರೆಸ್ಯೂಮ್"
 
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
-#: src/features/today/screen.tsx
 msgid "New roles"
 msgstr "ಹೊಸ ಹುದ್ದೆಗಳು"
 
@@ -5085,6 +5115,10 @@ msgstr "ಇಂದು ಹೊಸ ಹುದ್ದೆಗಳಿಲ್ಲ. ನಾಳ�
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "ಹೋಲಿಸಲು ಇನ್ನೂ ಆಫರ್‌ಗಳಿಲ್ಲ"
+
+#: src/features/career/schedules.tsx
+msgid "No personal API key needed"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "No phone number"
@@ -5775,6 +5809,11 @@ msgstr "ಉದ್ಯೋಗ ಜಾಹೀರಾತು"
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Posting asks for: design systems at scale · accessibility · page fit 1 → 1"
 msgstr "ಜಾಹೀರಾತಿನ ಬೇಡಿಕೆ: ದೊಡ್ಡ ಮಟ್ಟದ ವಿನ್ಯಾಸ ವ್ಯವಸ್ಥೆಗಳು · ಪ್ರವೇಶಸೌಲಭ್ಯ · ಪುಟ ಹೊಂದಾಣಿಕೆ 1 → 1"
+
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Posting from the chosen application"
@@ -6631,6 +6670,10 @@ msgstr "ತುಕ್ಕು"
 msgid "Salary"
 msgstr "ಸಂಬಳ"
 
+#: src/features/job-feed/feed.tsx
+msgid "Salary not listed"
+msgstr ""
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Salary, application date"
 msgstr "ವೇತನ, ಅರ್ಜಿ ದಿನಾಂಕ"
@@ -6694,6 +6737,7 @@ msgstr "ಸಂದರ್ಶನವನ್ನು ಉಳಿಸಿ"
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Save job"
 msgstr "ಕೆಲಸವನ್ನು ಉಳಿಸಿ"
 
@@ -6704,6 +6748,10 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
 msgstr "ಆಯ್ಕೆಮಾಡಿದ ಸಂಗತಿಗಳನ್ನು ಉಳಿಸಿ"
+
+#: src/features/job-feed/feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
@@ -6844,6 +6892,10 @@ msgstr "ಜಾಹೀರಾತುಗಳನ್ನು ಹುಡುಕಿ"
 msgid "Search timezones"
 msgstr "ಸಮಯ ವಲಯಗಳನ್ನು ಹುಡುಕಿ"
 
+#: src/features/career/schedules.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Section headings"
 msgstr "ವಿಭಾಗದ ಶೀರ್ಷಿಕೆಗಳು"
@@ -6860,6 +6912,10 @@ msgstr "ವಿಭಾಗಗಳು"
 #: src/features/public/ats.tsx
 msgid "Sections are found"
 msgstr "ವಿಭಾಗಗಳು ಪತ್ತೆಯಾಗುತ್ತವೆ"
+
+#: src/features/job-feed/feed.tsx
+msgid "See all"
+msgstr "ಎಲ್ಲವನ್ನೂ ನೋಡಿ"
 
 #: src/features/public/ats.tsx
 msgid "See how hiring software reads any resume. Nothing is saved."
@@ -6882,6 +6938,11 @@ msgstr "ನಿಮ್ಮ ರೆಸ್ಯೂಮೆಗಳು, ಪತ್ರಗಳು
 #: src/features/today/screen.tsx
 msgid "Select"
 msgstr "ಆಯ್ಕೆ ಮಾಡಿ"
+
+#. placeholder {0}: job.title
+#: src/features/job-feed/feed.tsx
+msgid "Select {0}"
+msgstr "{0} ಆಯ್ಕೆಮಾಡಿ"
 
 #: src/features/documents/actions.tsx
 msgid "Select several"
@@ -7052,6 +7113,10 @@ msgstr "ಎಲ್ಲ ಹಂತಗಳನ್ನು ತೋರಿಸಿ"
 msgid "Show closed applications"
 msgstr "ಮುಚ್ಚಿದ ಅರ್ಜಿಗಳನ್ನು ತೋರಿಸಿ"
 
+#: src/features/job-feed/feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/career/facts.tsx
 msgid "Show forgotten"
 msgstr "ಮರೆತ ಸಂಗತಿಗಳನ್ನು ತೋರಿಸಿ"
@@ -7215,6 +7280,10 @@ msgstr "ಕೆಲವು ಗ್ಲಿಫ್‌ಗಳಿಗೆ ಈ ಫೈಲ್‌
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "ಕೆಲವು ಉದ್ಯೋಗ ವಿವರಗಳನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಹುದ್ದೆ ಮತ್ತು ಕಂಪನಿಯನ್ನು ತುಂಬಿ, ಅಥವಾ ಒಂದೇ ಉದ್ಯೋಗದ ಜಾಹೀರಾತಿನ ಪಠ್ಯವನ್ನು ಅಂಟಿಸಿ."
+
+#: src/features/job-feed/feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
@@ -7472,10 +7541,6 @@ msgstr "ಟ್ಯಾಗ್‌ಗಳು, ಅಲ್ಪವಿರಾಮದಿಂದ 
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "ಟ್ಯಾಗ್‌ಗಳು…"
-
-#: src/features/job-feed/feed.tsx
-msgid "Tailor & draft"
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -8566,6 +8631,10 @@ msgstr "ಸ್ವಯಂಸೇವಕ"
 msgid "Web access"
 msgstr "ವೆಬ್ ಪ್ರವೇಶ"
 
+#: src/features/job-feed/feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Web page"
@@ -8705,6 +8774,10 @@ msgstr "ನೀವು ಭೇಟಿಯಾಗುವವರು"
 msgid "Why do you want this role at {company}?"
 msgstr "{company} ನಲ್ಲಿ ಈ ಹುದ್ದೆಯನ್ನು ನೀವು ಏಕೆ ಬಯಸುತ್ತೀರಿ?"
 
+#: src/features/job-feed/feed.tsx
+msgid "Why this job?"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Wide"
 msgstr "ಅಗಲ"
@@ -8780,6 +8853,10 @@ msgstr "ಕೆಲಸದ OpenAI · gpt-5-mini"
 #: src/features/career/coach.tsx
 msgid "Working…"
 msgstr "ಕೆಲಸ ಮಾಡುತ್ತಿದೆ..."
+
+#: src/features/job-feed/feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Worth remembering"
@@ -8868,8 +8945,8 @@ msgid "You're offline. Your changes are kept on this device."
 msgstr "ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ. ಬದಲಾವಣೆಗಳು ಈ ಸಾಧನದಲ್ಲಿವೆ."
 
 #: src/features/today/screen.tsx
-msgid "You're up to date. New roles, reminders and finished briefings appear here."
-msgstr "ಎಲ್ಲವೂ ನವೀಕೃತವಾಗಿದೆ. ಹೊಸ ಹುದ್ದೆಗಳು, ನೆನಪುಗಳು ಮತ್ತು ಪೂರ್ಣಗೊಂಡ ಸಿದ್ಧತೆಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ."
+msgid "You're up to date. Matched jobs, reminders and finished briefings appear here."
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "You're using a guest account"

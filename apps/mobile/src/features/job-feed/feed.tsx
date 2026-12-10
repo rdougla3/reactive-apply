@@ -15,6 +15,10 @@ export function DiscoveryFeed() {
 		queryFn: () => client.career.profile(undefined, { context: { scope: scope ?? undefined } }),
 		enabled: Boolean(scope),
 	});
+	const [open, setOpen] = useState<string | null>(null);
+	const [expanded, setExpanded] = useState(false);
+	const [selected, setSelected] = useState<string[]>([]);
+	const [bulkPending, setBulkPending] = useState(false);
 	const [search, setSearch] = useState("");
 	const [query, setQuery] = useState("");
 	const [remoteOnly, setRemoteOnly] = useState<boolean>();
@@ -33,6 +37,11 @@ export function DiscoveryFeed() {
 				},
 				{ context: { scope: scope ?? undefined } },
 			),
+		enabled: Boolean(scope),
+	});
+	const status = useQuery({
+		queryKey: ["discovery-status", scope],
+		queryFn: () => client.jobFeed.status({}, { context: { scope: scope ?? undefined } }),
 		enabled: Boolean(scope),
 	});
 	const refresh = async () => {
@@ -69,6 +78,28 @@ export function DiscoveryFeed() {
 		},
 		onError: () => showToast({ message: t`Couldn't dismiss this job. Try again.` }),
 	});
+
+	const bulk = async (kind: "save" | "dismiss") => {
+		if (bulkPending || scope !== getAccountScope()) return;
+		setBulkPending(true);
+		const failed: string[] = [];
+		for (const id of selected) {
+			if (scope !== getAccountScope()) break;
+			try {
+				if (kind === "save") await client.jobFeed.tailor({ id }, { context: { scope: scope ?? undefined } });
+				else await client.jobFeed.dismiss({ id }, { context: { scope: scope ?? undefined } });
+			} catch {
+				failed.push(id);
+			}
+		}
+		if (scope !== getAccountScope()) return;
+		setSelected(failed);
+		await refresh();
+		await cache.invalidateQueries();
+		if (scope !== getAccountScope()) return;
+		setBulkPending(false);
+		if (failed.length) showToast({ message: t`Some jobs couldn't be updated. Try the selected jobs again.` });
+	};
 	const levels = [
 		["entry", t`Entry`],
 		["mid", t`Mid-level`],
@@ -80,7 +111,17 @@ export function DiscoveryFeed() {
 	] as const;
 	return (
 		<>
-			<SectionHeading title={t`Matched jobs`} />
+			<SectionHeading
+				title={t`Matched jobs`}
+				count={
+					jobs.data?.filter((job) => job.unseen && job.newToday).length
+						? t`${jobs.data.filter((job) => job.unseen && job.newToday).length} new`
+						: undefined
+				}
+			/>
+			{status.data?.retrieval === "deferred" && (
+				<Text>{t`Web discovery is deferred. Collected jobs remain available.`}</Text>
+			)}
 			<View style={{ paddingHorizontal: 24, gap: 12 }}>
 				<TextField
 					label={t`Search jobs`}
@@ -111,16 +152,45 @@ export function DiscoveryFeed() {
 				) : jobs.data.length === 0 ? (
 					<Text>{t`No matching jobs yet. Update your preferences or check back after the next discovery scan.`}</Text>
 				) : (
-					jobs.data.map((job) => (
+					(expanded ? jobs.data : jobs.data.slice(0, 3)).map((job) => (
 						<View key={job.id} style={{ gap: 8, paddingVertical: 12 }}>
 							<Text variant="rowTitle">{job.title}</Text>
 							<Text>{[job.company, job.location, job.source].filter(Boolean).join(" · ")}</Text>
 							{job.currency && (job.salaryMin !== null || job.salaryMax !== null) && (
 								<Text>{t`${job.currency} ${job.salaryMin ?? "?"}–${job.salaryMax ?? "?"} / year`}</Text>
 							)}
-							{job.matches.length > 0 && <Text>{t`Matches: ${job.matches.join(" · ")}`}</Text>}
 							<Button
-								label={t`Tailor & draft`}
+								label={t`Why this job?`}
+								tone="ghost"
+								onPress={() => {
+									setOpen(open === job.id ? null : job.id);
+									void client.jobFeed
+										.markSeen({ ids: [job.id] }, { context: { scope: scope ?? undefined } })
+										.then(refresh)
+										.catch(() => undefined);
+								}}
+							/>
+							<Chip
+								label={t`Select ${job.title}`}
+								on={selected.includes(job.id)}
+								onPress={() =>
+									setSelected((ids) => (ids.includes(job.id) ? ids.filter((id) => id !== job.id) : [...ids, job.id]))
+								}
+							/>
+							{open === job.id && (
+								<>
+									{job.availability === "unknown" && <Text>{t`Availability not confirmed`}</Text>}
+									{job.discoveredVia && <Text>{t`Found through ${job.discoveredVia}`}</Text>}
+									{job.lastCheckedAt && (
+										<Text>{t`Posting checked ${new Date(job.lastCheckedAt).toLocaleDateString()}`}</Text>
+									)}
+									{job.unknowns?.includes("salary") && <Text>{t`Salary not listed`}</Text>}
+									{job.unknowns?.includes("office") && <Text>{t`Workplace not stated`}</Text>}
+									{job.matches.length > 0 && <Text>{t`Matches: ${job.matches.join(" · ")}`}</Text>}
+								</>
+							)}
+							<Button
+								label={t`Save job`}
 								tone="primary"
 								disabled={tailor.isPending}
 								onPress={() => tailor.mutate(job.id)}
@@ -134,6 +204,15 @@ export function DiscoveryFeed() {
 							/>
 						</View>
 					))
+				)}
+				{jobs.data && jobs.data.length > 3 && (
+					<Button label={expanded ? t`Show fewer` : t`See all`} tone="ghost" onPress={() => setExpanded(!expanded)} />
+				)}
+				{selected.length > 0 && (
+					<>
+						<Button label={t`Save selected jobs`} disabled={bulkPending} onPress={() => void bulk("save")} />
+						<Button label={t`Dismiss selected jobs`} disabled={bulkPending} onPress={() => void bulk("dismiss")} />
+					</>
 				)}
 			</View>
 		</>

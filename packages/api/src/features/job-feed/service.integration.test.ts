@@ -9,12 +9,23 @@ import { careerProfileDataSchema, careerProfileLegacySaveSchema } from "@reactiv
 import { normalizedJobPostingSchema } from "@reactive-resume/schema/job-feed";
 import { truncateCascade } from "../../test-database";
 
-const fixture = vi.hoisted(() => ({ db: undefined as ReturnType<typeof drizzle> | undefined }));
+const fixture = vi.hoisted(() => ({ enabled: false, db: undefined as ReturnType<typeof drizzle> | undefined }));
 vi.mock("@reactive-resume/db/client", () => ({
 	get db() {
 		return fixture.db;
 	},
 }));
+vi.mock("@reactive-resume/env/server", async (importOriginal) => {
+	const original = await importOriginal<typeof import("@reactive-resume/env/server")>();
+	return {
+		...original,
+		env: new Proxy(original.env, {
+			get(target, key) {
+				return key === "DISCOVERY_ENABLED" ? fixture.enabled : Reflect.get(target, key);
+			},
+		}),
+	};
+});
 function getDb() {
 	if (!fixture.db) throw new Error("Test database is not initialized.");
 	return fixture.db;
@@ -63,6 +74,8 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 		await admin?.end();
 	});
 	beforeEach(async () => {
+		fixture.enabled = false;
+		await getDb().delete(tables.discoveryCache);
 		await truncateCascade(pool, ['"user"', "job_posting"]);
 		for (const id of ["alice", "bob"])
 			await getDb()
@@ -90,7 +103,7 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 			atsBoards: [{ provider: "ashby", slug: "sample" }],
 		});
 	});
-	it("upserts repeated keys and prunes expired jobs with their dismissals", async () => {
+	it("upserts repeated keys and preserves expired identities with dismissals", async () => {
 		await sync.ingestJobPostingsBatch({ postings: [posting("one")] });
 		const [job] = await getDb().select().from(tables.jobPosting);
 		if (!job) throw new Error("Fixture job missing.");
@@ -100,9 +113,11 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 			.set({ expiresAt: new Date(0) });
 		expect(
 			await sync.ingestJobPostingsBatch({ postings: [posting("two"), posting("two", { title: "Updated title" })] }),
-		).toEqual({ upsertedCount: 1, prunedCount: 1 });
-		expect(await getDb().select().from(tables.jobPostingDismissal)).toHaveLength(0);
-		expect((await getDb().select().from(tables.jobPosting))[0]?.title).toBe("Updated title");
+		).toEqual({ upsertedCount: 1, prunedCount: 0 });
+		expect(await getDb().select().from(tables.jobPostingDismissal)).toHaveLength(1);
+		expect(
+			(await getDb().select().from(tables.jobPosting).where(eq(tables.jobPosting.externalKey, "two")))[0]?.title,
+		).toBe("Updated title");
 	});
 	it("ranks title matches first and applies saved experience, pay, remote, and literal exclusion filters", async () => {
 		await setProfile({
@@ -184,5 +199,249 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 		expect(new Set(results.map((r) => r.applicationId)).size).toBe(1);
 		expect(await getDb().select().from(tables.application)).toHaveLength(1);
 		expect(await mail.listPendingConfirmations("alice")).toHaveLength(0);
+	});
+	it("shares one durable provider request across concurrent cache misses", async () => {
+		const { cachedRequest } = await import("../web-access/shared");
+		let calls = 0;
+		const values = await Promise.all(
+			Array.from({ length: 12 }, () =>
+				cachedRequest(["test", "shared"], null, AbortSignal.timeout(5000), async () => {
+					calls++;
+					await new Promise((resolve) => setTimeout(resolve, 30));
+					return [{ url: "https://example.test/jobs/one" }];
+				}),
+			),
+		);
+		expect(calls).toBe(1);
+		expect(values.every((value) => value[0]?.url === "https://example.test/jobs/one")).toBe(true);
+	});
+
+	it("atomically reserves a global Exa budget under concurrent requests", async () => {
+		const { reserveExa } = await import("../web-access/shared");
+		await getDb().delete(tables.discoveryBudget);
+		const outcomes = await Promise.allSettled(Array.from({ length: 80 }, () => reserveExa(4000)));
+		expect(outcomes.filter((result) => result.status === "fulfilled")).toHaveLength(62);
+		const rows = await getDb().select().from(tables.discoveryBudget);
+		expect(rows.every((row) => row.spent === 248000)).toBe(true);
+		// Exhaustion survives another invocation; it is not an instance-local counter.
+		await expect(reserveExa(4000)).rejects.toMatchObject({ reason: "quota" });
+	});
+
+	it("keeps legacy private discoveries account scoped in the combined feed", async () => {
+		await getDb().insert(tables.careerOpportunity).values({
+			userId: "alice",
+			url: "https://example.test/private/one",
+			role: "Private engineer",
+			company: "Sample",
+			snippet: "Private search result",
+		});
+		expect((await service.recommended("alice", { limit: 20 })).map((row) => row.title)).toContain("Private engineer");
+		expect(await service.recommended("bob", { limit: 20 })).toHaveLength(0);
+		const [row] = await getDb().select().from(tables.careerOpportunity);
+		if (!row) throw new Error("Missing opportunity");
+		await getDb()
+			.update(tables.careerOpportunity)
+			.set({ dismissedAt: new Date() })
+			.where(eq(tables.careerOpportunity.id, row.id));
+		expect(await service.recommended("alice", { limit: 20 })).toHaveLength(0);
+	});
+
+	it("reconciles old private dismissals and restores both API entry points", async () => {
+		await sync.ingestJobPostingsBatch({ postings: [posting("legacy")] });
+		const [publicJob] = await getDb().select().from(tables.jobPosting);
+		if (!publicJob) throw new Error("Missing fixture");
+		const [privateJob] = await getDb()
+			.insert(tables.careerOpportunity)
+			.values({
+				userId: "alice",
+				url: publicJob.applyUrl,
+				role: publicJob.title,
+				snippet: "Public fixture",
+				dismissedAt: new Date(),
+			})
+			.returning();
+		expect(await service.recommended("alice", { limit: 20 })).toHaveLength(0);
+		expect(await getDb().select().from(tables.jobPostingDismissal)).toHaveLength(1);
+		await service.undismiss("alice", `career:${privateJob?.id}`);
+		expect(await service.recommended("alice", { limit: 20 })).toHaveLength(1);
+		expect(await getDb().select().from(tables.jobPostingDismissal)).toHaveLength(0);
+	});
+	it("coalesces ATS URL aliases and prevents a manual/save race", async () => {
+		const id = "12345678-1234-1234-1234-123456789abc";
+		await Promise.all([
+			sync.ingestJobPostingsBatch({
+				postings: [posting("ats-a", { source: "lever", applyUrl: `https://jobs.lever.co/sample/${id}` })],
+			}),
+			sync.ingestJobPostingsBatch({
+				postings: [posting("ats-b", { source: "web", applyUrl: `https://jobs.lever.co/sample/${id}/apply` })],
+			}),
+		]);
+		const rows = await getDb().select().from(tables.jobPosting);
+		expect(rows).toHaveLength(1);
+		const [app] = await getDb()
+			.insert(tables.application)
+			.values({
+				userId: "alice",
+				company: "Keep notes",
+				role: "Original",
+				sourceUrl: `https://jobs.lever.co/sample/${id}/apply`,
+			})
+			.returning();
+		const saved = await service.tailor("alice", rows[0]?.id ?? "missing");
+		expect(saved).toEqual({ applicationId: app?.id, created: false });
+		expect((await getDb().select().from(tables.application))[0]?.company).toBe("Keep notes");
+	});
+	it("keeps shared work when its first waiter cancels", async () => {
+		const { cachedRequest } = await import("../web-access/shared");
+		const controller = new AbortController();
+		let release!: () => void;
+		const gate = new Promise<void>((resolve) => {
+			release = resolve;
+		});
+		let started!: () => void;
+		const entered = new Promise<void>((resolve) => {
+			started = resolve;
+		});
+		const loader = vi.fn(async (signal: AbortSignal) => {
+			started();
+			await gate;
+			signal.throwIfAborted();
+			return ["shared"];
+		});
+		const parts = ["cancel-fixture", randomUUID()];
+		const first = cachedRequest(parts, null, controller.signal, loader);
+		const firstFailure = first.catch(() => "cancelled");
+		await entered;
+		const second = cachedRequest(parts, null, AbortSignal.timeout(5000), loader);
+		controller.abort();
+		release();
+		expect(await second).toEqual(["shared"]);
+		expect(await firstFailure).toBe("cancelled");
+		expect(loader).toHaveBeenCalledTimes(1);
+		const rows = await getDb().select().from(tables.discoveryCache);
+		expect(rows.some((row) => JSON.stringify(row.value) === '["shared"]')).toBe(true);
+	});
+	it("marks public jobs seen privately without notifying or leaking review state", async () => {
+		await sync.ingestJobPostingsBatch({ postings: [posting("seen")] });
+		const [row] = await getDb().select().from(tables.jobPosting);
+		await service.markSeen("alice", [row?.id ?? "missing"]);
+		expect((await service.recommended("alice", { limit: 20 }))[0]?.unseen).toBe(false);
+		expect((await service.recommended("bob", { limit: 20 }))[0]?.unseen).toBe(true);
+		expect(await getDb().select().from(tables.careerNotification)).toHaveLength(0);
+	});
+
+	it("fences source collectors and closes only after two distinct complete scans", async () => {
+		fixture.enabled = true;
+		const first = await sync.claimSourceRun();
+		if (!("runLease" in first) || !first.runLease) throw new Error("Missing source lease");
+		expect(await sync.claimSourceRun()).toEqual({ skip: true });
+		await sync.ingestJobPostingsBatch({ runLease: first.runLease, postings: [posting("greenhouse:sample:one")] });
+		await expect(sync.ingestJobPostingsBatch({ postings: [] })).rejects.toThrow("lease");
+		const complete = { prefix: "greenhouse:sample:", complete: true, keys: [] };
+		await sync.ingestJobPostingsBatch({ runLease: first.runLease, postings: [], scan: complete });
+		await sync.ingestJobPostingsBatch({ runLease: first.runLease, postings: [], scan: complete });
+		expect((await getDb().select().from(tables.jobPosting))[0]).toMatchObject({
+			availability: "open",
+			missingScans: 1,
+		});
+		await getDb()
+			.update(tables.discoveryCache)
+			.set({ freshUntil: new Date(0) })
+			.where(eq(tables.discoveryCache.key, "ats-source-run-v1"));
+		const second = await sync.claimSourceRun();
+		if (!("runLease" in second) || !second.runLease) throw new Error("Missing second lease");
+		await expect(sync.ingestJobPostingsBatch({ runLease: first.runLease, postings: [] })).rejects.toThrow("lease");
+		await sync.ingestJobPostingsBatch({
+			runLease: second.runLease,
+			postings: [],
+			scan: { ...complete, complete: false },
+		});
+		expect((await getDb().select().from(tables.jobPosting))[0]?.availability).toBe("open");
+		await sync.ingestJobPostingsBatch({ runLease: second.runLease, postings: [], scan: complete });
+		expect((await getDb().select().from(tables.jobPosting))[0]?.availability).toBe("closed");
+	});
+	it("upgrades populated legacy discovery without publishing private descriptions or dropping dismissals", async () => {
+		const migrationSchema = `upgrade_${randomUUID().replaceAll("-", "")}`;
+		await admin.query(`CREATE SCHEMA ${migrationSchema}`);
+		const legacy = new Pool({ connectionString: databaseUrl, options: `-c search_path=${migrationSchema}` });
+		try {
+			const root = new URL("../../../../../migrations/", import.meta.url);
+			const directories = (await readdir(root)).filter((name) => /^\d+_/.test(name)).sort();
+			const latest = directories.pop();
+			if (!latest) throw new Error("Migration fixture missing");
+			for (const directory of directories)
+				await legacy.query(
+					(await readFile(new URL(`${directory}/migration.sql`, root), "utf8")).replaceAll('"public".', ""),
+				);
+			await legacy.query(
+				`insert into "user" (id, name, email, username, display_username) values ('legacy', 'Legacy', 'legacy@example.test', 'legacy', 'legacy')`,
+			);
+			await legacy.query(
+				`insert into job_posting (id, external_key, source, company, title, location, apply_url, description, posted_at, ingested_at, expires_at) values ('public', 'legacy-job', 'greenhouse', 'Public company', 'Engineer', '', 'https://example.test/public', 'Public description', now(), '2026-11-01', now() + interval '45 days')`,
+			);
+			await legacy.query(
+				`insert into career_opportunity (id, user_id, url, snippet, description, dismissed_at) values ('private', 'legacy', 'https://example.test/public', 'Private snippet', 'Private historical text', now())`,
+			);
+			await legacy.query(`insert into job_posting_dismissal (user_id, job_posting_id) values ('legacy', 'public')`);
+			await legacy.query(
+				(await readFile(new URL(`${latest}/migration.sql`, root), "utf8")).replaceAll('"public".', ""),
+			);
+			expect(
+				(await legacy.query(`select description, first_seen_at, publication_known from job_posting`)).rows[0],
+			).toMatchObject({
+				description: "Public description",
+				first_seen_at: new Date("2026-11-01T00:00:00Z"),
+				publication_known: false,
+			});
+			expect((await legacy.query(`select description, job_posting_id from career_opportunity`)).rows[0]).toEqual({
+				description: "Private historical text",
+				job_posting_id: null,
+			});
+			expect((await legacy.query(`select * from job_posting_dismissal`)).rows).toHaveLength(1);
+		} finally {
+			await legacy.end();
+			await admin.query(`DROP SCHEMA ${migrationSchema} CASCADE`);
+		}
+	});
+
+	it("advances bounded web rechecks past jobs whose availability remains unknown", async () => {
+		fixture.enabled = false;
+		await sync.ingestJobPostingsBatch({ postings: ["a", "b", "c", "d"].map((key) => posting(key, { source: "web" })) });
+		const rows = await getDb().select().from(tables.jobPosting);
+		await getDb()
+			.update(tables.jobPosting)
+			.set({ lastCheckedAt: new Date(0) });
+		await getDb()
+			.insert(tables.careerOpportunity)
+			.values(
+				rows.map((row) => ({ userId: "alice", jobPostingId: row.id, url: row.applyUrl, snippet: "A public job" })),
+			);
+		await getDb()
+			.insert(tables.careerSchedule)
+			.values({
+				userId: "alice",
+				kind: "discovery",
+				enabled: true,
+				discoveryPolicy: "searxng-exa-v1",
+				nextRunAt: new Date(Date.now() + 86_400_000),
+			});
+		fixture.enabled = true;
+		const discovery = await import("./discovery");
+		const check = vi
+			.spyOn(discovery, "discoveryPosting")
+			.mockResolvedValue({ posting: null, availability: "unknown", checkedAt: null });
+		try {
+			const { maintainDiscovery } = await import("./maintenance");
+			await maintainDiscovery();
+			expect(check).toHaveBeenCalledTimes(2);
+			await maintainDiscovery();
+			expect(check).toHaveBeenCalledTimes(4);
+			expect(new Set(check.mock.calls.map((call) => call[1])).size).toBe(4);
+			expect((await getDb().select().from(tables.jobPosting)).every((row) => row.availability === "unknown")).toBe(
+				true,
+			);
+		} finally {
+			check.mockRestore();
+		}
 	});
 });

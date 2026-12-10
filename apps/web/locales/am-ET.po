@@ -803,11 +803,6 @@ msgstr "{0} ለጽሑፍ፣ {1} ለደማቅ"
 msgid "{0} found"
 msgstr "{0} ተገኝቷል"
 
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} found today"
-msgstr "ዛሬ {0} ተገኝተዋል"
-
 #. placeholder {0}: i18n.number(semantics.dates.length)
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "{0} found, {unreadable} unreadable"
@@ -897,7 +892,9 @@ msgid "{0} min"
 msgstr "{0} ደቂቃ"
 
 #. placeholder {0}: i18n.number(unread)
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "{0} new"
 msgstr "{0} አዲስ"
 
@@ -1018,11 +1015,6 @@ msgstr "የ{0} የስራ ልምድ ማስረጃ ቴምፕሌት ቅድመ እይ
 msgid "{0} sees your name with it."
 msgstr "{0} ስምዎን ከእሱ ጋር ያያል።"
 
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "{0} selected"
-msgstr "{0} ተመርጠዋል"
-
 #. placeholder {0}: i18n.number(report.skippedChecks)
 #: src/features/ats-checker/report/score-header.tsx
 msgid "{0} skipped"
@@ -1037,22 +1029,6 @@ msgstr "{0} ጽሑፍ"
 #: src/features/ats-checker/report/report-view.tsx
 msgid "{0} to fix"
 msgstr "{0} የሚታረሙ"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today"
-msgstr "ዛሬ {0}"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today · role discovery runs daily at {clock}"
-msgstr "ዛሬ {0} · የሥራ መደብ ፍለጋ በየቀኑ በ{clock} ይካሄዳል"
-
-#. placeholder {0}: i18n.number(done)
-#. placeholder {1}: i18n.number(failed.length)
-#: src/features/career/today.tsx
-msgid "{0} updated; {1} failed. The failed roles stay selected."
-msgstr "{0} ተዘምነዋል፤ {1} አልተሳኩም። ያልተሳኩት የሥራ መደቦች እንደተመረጡ ይቆያሉ።"
 
 #. placeholder {0}: i18n.number(answer.split(/\s+/).filter(Boolean).length)
 #. placeholder {1}: i18n.number([...answer].length)
@@ -1403,14 +1379,6 @@ msgstr "{difference, plural, one {በ# ቃል ያጥራል} other {በ# ቃላ�
 #: src/features/trash/trash-page.tsx
 msgid "{documentCount} and {applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone."
 msgstr "{documentCount} እና {applicationCount} ከ30 ቀናት በኋላ ሳይሆን አሁን ከታሪካቸው እና የጊዜ ሰሌዳዎቻቸው ጋር እስከመጨረሻው ይሰረዛሉ። ይህ ሊቀለበስ አይችልም።"
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role hidden} other {# roles hidden}}"
-msgstr "{done, plural, one {# የሥራ መደብ ተደብቋል} other {# የሥራ መደቦች ተደብቀዋል}}"
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role saved to Applications} other {# roles saved to Applications}}"
-msgstr "{done, plural, one {# የሥራ መደብ ወደ ማመልከቻዎች ተቀምጧል} other {# የሥራ መደቦች ወደ ማመልከቻዎች ተቀምጠዋል}}"
 
 #. placeholder {0}: i18n.number(items.length)
 #: src/features/career/workspace/apply.tsx
@@ -3954,6 +3922,10 @@ msgstr "በራስ የተቀመጠ"
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "ራስ-ሰር ቁጠባዎች በክፍለ ጊዜ ይመደባሉ እና ለ90 ቀናት ይቆያሉ። የተሰየሙ እና የተላኩ ስሪቶች ይቀመጣሉ። ወደነበረበት መመለስ አሁን ያለውን ሁኔታ መጀመሪያ ያስቀምጣል፣ ስለዚህ ምንም አይጠፋም።"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
+
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
 msgstr "ይገኛል"
@@ -6117,10 +6089,6 @@ msgstr "PDF መፍጠር አልተቻለም። እንደገና ይሞክሩ።"
 msgid "Couldn't get a suggestion. Nothing changed."
 msgstr "ጥቆማ ማግኘት አልተቻለም። ምንም አልተለወጠም።"
 
-#: src/features/career/today.tsx
-msgid "Couldn't hide this role. Try again."
-msgstr "ይህን የሥራ መደብ መደበቅ አልተቻለም። እንደገና ይሞክሩ።"
-
 #: src/features/documents/import/import-page.tsx
 msgid "Couldn't import"
 msgstr "ማስመጣት አልተቻለም"
@@ -6381,10 +6349,6 @@ msgstr "የስራ ልምድ ማስረጃውን እንደገና መጫን አል�
 msgid "Couldn't remember that. Try again."
 msgstr "ያንን ማስታወስ አልተቻለም። እንደገና ይሞክሩ።"
 
-#: src/features/career/today.tsx
-msgid "Couldn't remove it from Applications. Try again."
-msgstr "ከማመልከቻዎች ማስወገድ አልተቻለም። እንደገና ይሞክሩ።"
-
 #: src/features/settings/account/security.tsx
 msgid "Couldn't remove the passkey. Try again."
 msgstr "የይለፍ ቁልፉን ማስወገድ አልተቻለም። እንደገና ይሞክሩ።"
@@ -6534,10 +6498,6 @@ msgstr "የሰዓት ሰቁን ማስቀመጥ አልተቻለም። እንደ�
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Couldn't save this role to Applications. Try again."
-msgstr "ይህን የሥራ መደብ ወደ ማመልከቻዎች ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Couldn't save this schedule. Try again."
@@ -7628,6 +7588,10 @@ msgstr ""
 msgid "Dismiss"
 msgstr "አሰናብት"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Display name"
 msgstr ""
@@ -8019,11 +7983,6 @@ msgstr "እያንዳንዱ መስፈርት፣ ከማስረጃው ጋር"
 #: src/features/ai/set-up-ai.tsx
 msgid "Each task asks before it shares your data."
 msgstr "እያንዳንዱ ተግባር ውሂብዎን ከማጋራቱ በፊት ይጠይቃል።"
-
-#. placeholder {0}: stamp(row.lastSeenAt, now)
-#: src/features/career/today.tsx
-msgid "Earlier discovery result · last seen {0}"
-msgstr "የቀድሞ የፍለጋ ውጤት · ለመጨረሻ ጊዜ {0} የታየ"
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
@@ -9351,12 +9310,6 @@ msgstr "ተገኝቷል"
 msgid "Found {0, plural, one {# section} other {# sections}} and {1, plural, one {# entry} other {# entries}}."
 msgstr "{0, plural, one {# ክፍል} other {# ክፍሎች}} እና {1, plural, one {# ግቤት} other {# ግቤቶች}} ተገኝተዋል።"
 
-#. placeholder {0}: row.discoverySource.query
-#. placeholder {1}: stamp(row.discoverySource.checkedAt, now)
-#: src/features/career/today.tsx
-msgid "Found for “{0}” · posting checked {1}"
-msgstr "ለ“{0}” የተገኘ · የሥራ ማስታወቂያው {1} ተፈትሿል"
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Apply and the sites being read."
 msgstr "የተገኙ የማስታወቂያ አገናኞች በReactive Apply እና በሚነበቡት ጣቢያዎች ይነበባሉ።"
@@ -9368,6 +9321,11 @@ msgstr "የተገኙ የማስታወቂያ አገናኞች በReactive Apply እ
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "የሥራ መደቡን እና ኩባንያውን በገጹ ላይ አግኝተናል። ከማስቀመጥዎ በፊት ዝርዝሮቹን ይገምግሙ።"
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Free and open-source · No credit card or AI key required to start"
@@ -9570,10 +9528,6 @@ msgstr "ከመገናኛ ነጥብዎ አስተዳዳሪ የAPI ቁልፍ ያግ�
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "ግብረ መልስ አግኝ"
-
-#: src/features/career/today.tsx
-msgid "Get new roles here every morning"
-msgstr "በየማለዳው አዲስ የሥራ መደቦችን እዚህ ያግኙ"
 
 #: src/features/career/today.tsx
 msgid "Get ready in the workspace: likely questions, who you'll meet and stories to tell."
@@ -9829,10 +9783,6 @@ msgstr "ወደ የእርስዎ ቋንቋ ለመተርጎም ያግዙ።"
 #: src/features/resume/editor/write/entry-view.tsx
 msgid "Hidden"
 msgstr "ተደብቆ"
-
-#: src/features/career/today.tsx
-msgid "Hidden from New roles"
-msgstr "ከአዲስ የሥራ መደቦች ተደብቋል"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Hidden terms are back"
@@ -12134,15 +12084,6 @@ msgstr ""
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
-#. placeholder {0}: row.matches.join(", ")
-#: src/features/career/today.tsx
-msgid "matches {0}"
-msgstr "ከ{0} ጋር ይዛመዳል"
-
-#: src/features/career/today.tsx
-msgid "Matches are words your preferences share with the posting, not a checked salary, workplace or eligibility. Track it, then open Fit."
-msgstr "ተዛማጆች ምርጫዎችዎ ከሥራ ማስታወቂያው ጋር የሚጋሯቸው ቃላት ናቸው፣ የተፈተሸ ደመወዝ፣ የሥራ ቦታ ወይም ብቁነት አይደሉም። ይከታተሉት፣ ከዚያም ተስማሚነትን ይክፈቱ።"
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "ከመመዝገቢያው ({summary}) ጋር ይዛመዳል።"
@@ -12847,10 +12788,6 @@ msgid "New resume"
 msgstr "አዲስ የስራ ልምድ ማስረጃ"
 
 #: src/features/career/today.tsx
-msgid "New roles"
-msgstr "አዳዲስ የሥራ መደቦች"
-
-#: src/features/career/today.tsx
 msgid "New roles, reminders and finished briefings appear here."
 msgstr "አዳዲስ የሥራ መደቦች፣ አስታዋሾች እና የተጠናቀቁ ማብራሪያዎች እዚህ ይታያሉ።"
 
@@ -13187,10 +13124,6 @@ msgstr "የሚዛመዱ የተቀመጡ መልሶች የሉም። ሁሉንም �
 msgid "No name yet, so the greeting reads “Dear hiring team”."
 msgstr "እስካሁን ስም የለም፣ ስለዚህ ሰላምታው “ውድ የቅጥር ቡድን” ይላል።"
 
-#: src/features/career/today.tsx
-msgid "No new roles. Role discovery runs again at {clock}."
-msgstr "አዳዲስ የሥራ መደቦች የሉም። የሥራ መደብ ፍለጋ እንደገና በ{clock} ይካሄዳል።"
-
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "ለማነጻጸር እስካሁን ቅናሾች የሉም"
@@ -13227,10 +13160,6 @@ msgstr "ፎቶ የለም። አብዛኛዎቹ ATS ፎቶዎችን ችላ ይላ
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "No postings found. Try different keywords."
 msgstr "ምንም የስራ ማስታወቂያዎች አልተገኙም። የተለያዩ ቁልፍ ቃላትን ይሞክሩ።"
-
-#: src/features/career/today.tsx
-msgid "no preference phrase matches"
-msgstr "ምንም የምርጫ ሐረግ አይዛመድም"
 
 #: src/features/career/offers.tsx
 msgid "No questions to ask before deciding."
@@ -13478,7 +13407,6 @@ msgstr "ገና አልተገናኘም። ጎራውን በሚያስተዳድሩበ
 msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "ለማነጻጸር እስካሁን በቂ አይደለም፦ ከእያንዳንዱ 3 ያስፈልጋል።"
 
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "ለእኔ አይደለም"
@@ -13671,10 +13599,6 @@ msgstr "እዚህ ምንም ነገር ዋጋ ሊያስከፍልዎ አይገባ�
 #: src/features/career/workspace/saved.tsx
 msgid "Nothing in your library yet"
 msgstr "በቤተ-መጽሐፍትዎ ውስጥ እስካሁን ምንም የለም"
-
-#: src/features/career/today.tsx
-msgid "Nothing is applied for or created until you choose."
-msgstr "እርስዎ እስኪመርጡ ድረስ ምንም ማመልከቻ አይቀርብም ወይም አይፈጠርም።"
 
 #: src/features/documents/import/import-page.tsx
 msgid "Nothing is created until you have checked what was read."
@@ -15107,6 +15031,11 @@ msgstr "የሥራ ማስታወቂያ"
 msgid "Posting"
 msgstr "የሥራ ማስታወቂያ"
 
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Posting source"
 msgstr "የሥራ ማስታወቂያ ምንጭ"
@@ -15850,7 +15779,6 @@ msgid "Read only can't change or delete anything."
 msgstr "ለንባብ ብቻ ምንም ነገር መቀየር ወይም መሰረዝ አይችልም።"
 
 #: src/features/ai/usage.tsx
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "የሥራ ማስታወቂያውን ያንብቡ"
@@ -17177,10 +17105,6 @@ msgstr "ሚና {0}"
 msgid "Role discovery"
 msgstr "የሥራ መደብ ፍለጋ"
 
-#: src/features/career/today.tsx
-msgid "Role discovery runs daily at {clock}"
-msgstr "የሥራ መደብ ፍለጋ በየቀኑ በ{clock} ይካሄዳል"
-
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
@@ -17310,9 +17234,9 @@ msgstr "የዝገት ቡናማ"
 msgid "Salary"
 msgstr "ደመወዝ"
 
-#: src/features/career/today.tsx
-msgid "salary not listed"
-msgstr "ደመወዝ አልተዘረዘረም"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Salary not listed"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Same length"
@@ -17425,6 +17349,7 @@ msgstr "እንደ PDF ያስቀምጡት፣ ከዚያም PDFኡን ይምረጡ"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "ሥራ አስቀምጥ"
 
@@ -17475,6 +17400,10 @@ msgstr "የተገመገመውን መልስ አስቀምጥ"
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "መርሐ ግብሩን አስቀምጥ"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -17586,11 +17515,6 @@ msgstr "{0} ተቀምጧል · በቅናሾች ውስጥ ያነጻጽሩ"
 msgid "Saved {0} · read-only"
 msgstr "{0} ተቀምጧል · ለንባብ ብቻ"
 
-#. placeholder {0}: isolate(companyOf(row))
-#: src/features/career/today.tsx
-msgid "Saved {0} to Applications"
-msgstr "{0} ወደ ማመልከቻዎች ተቀምጧል"
-
 #. placeholder {0}: story.data.title
 #: src/features/career/coach-chat.tsx
 msgid "Saved a story: {0}"
@@ -17669,10 +17593,6 @@ msgstr "አሁን ተቀምጧል"
 #: src/features/career/coach-chat.tsx
 msgid "Saved offers"
 msgstr "የተቀመጡ ቅናሾች"
-
-#: src/features/career/today.tsx
-msgid "Saved to Applications"
-msgstr "ወደ ማመልከቻዎች ተቀምጧል"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Saved to Applications as a saved job, then linked to the copy. No AI request is made."
@@ -17983,6 +17903,10 @@ msgstr "በ{searchService} በኩል ይፈልጋል፣ ይህም ሊያስከ�
 msgid "Searches through your web search service, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "በድር ፍለጋ አገልግሎትዎ በኩል ይፈልጋል፣ ይህም ሊያስከፍል ይችላል። የስራ ልምድ ማስረጃዎ እና እውቀትዎ አይላኩም። ውጤቶች በዛሬ ውስጥ ይጠብቃሉ፤ ለምንም ሥራ አይመለከትም፣ ምንም አይፈጠርም።"
 
+#: src/features/career/schedule-sheet.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Searches with your server's search and reads links with the built-in reader, whichever AI provider you use."
 msgstr "በአገልጋይዎ ፍለጋ ይፈልጉ እና አብሮ ከተሰራው አንባቢ ጋር አገናኞችን ያነባል፣ የትኛውንም የ AI አቅራቢ ይጠቀሙ።"
@@ -18064,7 +17988,7 @@ msgid "Sections use headings systems recognize, and work experience shows."
 msgstr "ክፍሎች ስርዓቶች የሚያውቋቸውን ርዕሶች ይጠቀማሉ፣ እና የሥራ ልምድ ይታያል።"
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "See all"
 msgstr "ሁሉንም ይመልከቱ"
 
@@ -18079,10 +18003,10 @@ msgstr "ይምረጡ"
 
 #. placeholder {0}: document.name
 #. placeholder {0}: item.name
-#. placeholder {0}: row.role
+#. placeholder {0}: job.title
 #: src/features/archive/archive-page.tsx
-#: src/features/career/today.tsx
 #: src/features/documents/document-card.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Select {0}"
 msgstr "{0} ይምረጡ"
@@ -18100,10 +18024,6 @@ msgstr "ፊደል ይምረጡ…"
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
 msgstr "ሁሉንም {total} ምረጥ"
-
-#: src/features/career/today.tsx
-msgid "Select all roles"
-msgstr "ሁሉንም የሥራ መደቦች ምረጥ"
 
 #: src/features/applications/components/list-view.tsx
 msgid "Select all visible applications"
@@ -18623,6 +18543,10 @@ msgstr "የDNS መዝገቦችን አሳይ"
 msgid "Show edit {number}"
 msgstr "ማስተካከያ {number}ን አሳይ"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Show in search engines"
 msgstr "በፍለጋ ሞተሮች ውስጥ አሳይ"
@@ -19013,6 +18937,10 @@ msgstr "አንዳንድ ፊደላት ከዚህ ፋይል ውጭ ትርጉም የ
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "አንዳንድ የሥራ ዝርዝሮችን ማንበብ አልተቻለም። የሥራ መደቡን እና ኩባንያውን ይሙሉ፣ ወይም የአንድ ሥራ ማስታወቂያ ጽሑፍ ይለጥፉ።"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
@@ -19699,7 +19627,6 @@ msgid "Tags…"
 msgstr "መለያዎች…"
 
 #: src/features/homepage/page.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
 msgstr ""
 
@@ -21383,15 +21310,6 @@ msgstr "ድምሮች ሆን ተብለው አልተደመሩም፦ ጉርሻ እ�
 msgid "Totals aren't added up on purpose. Bonus and equity depend on conditions; read the offer documents before comparing."
 msgstr "ድምሮች ሆን ተብለው አልተደመሩም። ጉርሻ እና የአክሲዮን ድርሻ በሁኔታዎች ላይ የተመሠረቱ ናቸው፤ ከማነጻጸርዎ በፊት የቅናሽ ሰነዶቹን ያንብቡ።"
 
-#: src/features/career/today.tsx
-msgid "Track"
-msgstr "ተከታተል"
-
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "Track {0}"
-msgstr "{0} ተከታተል"
-
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "የሚያመለክቱበትን ሥራ ይከታተሉ እና የላኩትን የሥራ ልምድ (ሲቪ) ያገናኙ።"
@@ -21794,7 +21712,6 @@ msgstr "ልከኛ"
 #: src/features/assistant/document.ts
 #: src/features/career/coach-chat.tsx
 #: src/features/career/shared.tsx
-#: src/features/career/today.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/fit.tsx
 #: src/features/career/workspace/messages.tsx
@@ -22602,6 +22519,10 @@ msgstr "የድር አድራሻ"
 msgid "Web destination: {0}."
 msgstr "የድር መድረሻ፦ {0}።"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Web page"
 msgstr "ድረ-ገጽ"
@@ -23220,9 +23141,9 @@ msgstr "በቅጂ ላይ በመሥራት ላይ። {name} አልተለወጠም�
 msgid "Working on a copy. The resume it came from is unchanged."
 msgstr "በቅጂ ላይ በመሥራት ላይ። የመጣበት የስራ ልምድ ማስረጃ አልተለወጠም።"
 
-#: src/features/career/today.tsx
-msgid "workplace not stated"
-msgstr "የሥራ ቦታ አልተገለጸም"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."

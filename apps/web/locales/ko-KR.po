@@ -803,11 +803,6 @@ msgstr "본문 {0}, 굵게 {1}"
 msgid "{0} found"
 msgstr "{0} 발견"
 
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} found today"
-msgstr "오늘 {0}개 발견"
-
 #. placeholder {0}: i18n.number(semantics.dates.length)
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "{0} found, {unreadable} unreadable"
@@ -897,7 +892,9 @@ msgid "{0} min"
 msgstr "{0}분"
 
 #. placeholder {0}: i18n.number(unread)
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "{0} new"
 msgstr "새 항목 {0}개"
 
@@ -1018,11 +1015,6 @@ msgstr "{0} 이력서 템플릿 미리보기"
 msgid "{0} sees your name with it."
 msgstr "{0} 님에게 이름이 함께 표시됩니다."
 
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "{0} selected"
-msgstr "{0}개 선택됨"
-
 #. placeholder {0}: i18n.number(report.skippedChecks)
 #: src/features/ats-checker/report/score-header.tsx
 msgid "{0} skipped"
@@ -1037,22 +1029,6 @@ msgstr "{0} 텍스트"
 #: src/features/ats-checker/report/report-view.tsx
 msgid "{0} to fix"
 msgstr "수정할 항목 {0}개"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today"
-msgstr "오늘 {0}개"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today · role discovery runs daily at {clock}"
-msgstr "오늘 {0}개 · 직무 탐색은 매일 {clock}에 실행됩니다"
-
-#. placeholder {0}: i18n.number(done)
-#. placeholder {1}: i18n.number(failed.length)
-#: src/features/career/today.tsx
-msgid "{0} updated; {1} failed. The failed roles stay selected."
-msgstr "{0}개 업데이트됨, {1}개 실패. 실패한 직무는 선택된 상태로 남습니다."
 
 #. placeholder {0}: i18n.number(answer.split(/\s+/).filter(Boolean).length)
 #. placeholder {1}: i18n.number([...answer].length)
@@ -1403,14 +1379,6 @@ msgstr "{difference, plural, other {#단어 더 짧음}}"
 #: src/features/trash/trash-page.tsx
 msgid "{documentCount} and {applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone."
 msgstr "{documentCount} 및 {applicationCount}이(가) 30일 후가 아닌 지금 기록 및 타임라인과 함께 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다."
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role hidden} other {# roles hidden}}"
-msgstr "{done, plural, other {직무 #개 숨김}}"
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role saved to Applications} other {# roles saved to Applications}}"
-msgstr "{done, plural, other {직무 #개를 지원 목록에 저장함}}"
 
 #. placeholder {0}: i18n.number(items.length)
 #: src/features/career/workspace/apply.tsx
@@ -3954,6 +3922,10 @@ msgstr "자동 저장됨"
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "자동 저장은 세션별로 묶여 90일간 보관됩니다. 이름을 붙인 버전과 보낸 버전은 계속 보관됩니다. 복원 시 현재 상태를 먼저 저장하므로 잃는 것이 없습니다."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
+
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
 msgstr "등록 가능"
@@ -6117,10 +6089,6 @@ msgstr "PDF를 생성할 수 없습니다. 다시 시도해 보세요."
 msgid "Couldn't get a suggestion. Nothing changed."
 msgstr "추천을 받을 수 없습니다. 아무것도 바뀌지 않았습니다."
 
-#: src/features/career/today.tsx
-msgid "Couldn't hide this role. Try again."
-msgstr "이 직무를 숨길 수 없습니다. 다시 시도해 보세요."
-
 #: src/features/documents/import/import-page.tsx
 msgid "Couldn't import"
 msgstr "가져올 수 없습니다."
@@ -6381,10 +6349,6 @@ msgstr "이력서를 다시 불러올 수 없습니다. 변경 사항은 그대�
 msgid "Couldn't remember that. Try again."
 msgstr "기억하지 못했습니다. 다시 시도하세요."
 
-#: src/features/career/today.tsx
-msgid "Couldn't remove it from Applications. Try again."
-msgstr "지원 목록에서 제거할 수 없습니다. 다시 시도해 보세요."
-
 #: src/features/settings/account/security.tsx
 msgid "Couldn't remove the passkey. Try again."
 msgstr "암호키를 제거할 수 없습니다. 다시 시도해 보세요."
@@ -6534,10 +6498,6 @@ msgstr "시간대를 저장할 수 없습니다. 다시 시도해 보세요."
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Couldn't save this role to Applications. Try again."
-msgstr "이 직무를 지원 목록에 저장할 수 없습니다. 다시 시도해 보세요."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Couldn't save this schedule. Try again."
@@ -7628,6 +7588,10 @@ msgstr ""
 msgid "Dismiss"
 msgstr "닫기"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Display name"
 msgstr ""
@@ -8019,11 +7983,6 @@ msgstr "각 요건과 그 근거"
 #: src/features/ai/set-up-ai.tsx
 msgid "Each task asks before it shares your data."
 msgstr "각 작업은 데이터를 공유하기 전에 묻습니다."
-
-#. placeholder {0}: stamp(row.lastSeenAt, now)
-#: src/features/career/today.tsx
-msgid "Earlier discovery result · last seen {0}"
-msgstr "이전 탐색 결과 · 마지막 확인 {0}"
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
@@ -9351,12 +9310,6 @@ msgstr "발견됨"
 msgid "Found {0, plural, one {# section} other {# sections}} and {1, plural, one {# entry} other {# entries}}."
 msgstr "{0, plural, one {섹션 #개} other {섹션 #개}}와 {1, plural, one {항목 #개} other {항목 #개}}를 찾았습니다."
 
-#. placeholder {0}: row.discoverySource.query
-#. placeholder {1}: stamp(row.discoverySource.checkedAt, now)
-#: src/features/career/today.tsx
-msgid "Found for “{0}” · posting checked {1}"
-msgstr "“{0}”(으)로 발견 · 채용 공고 확인 {1}"
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Apply and the sites being read."
 msgstr "찾은 채용 공고 링크는 Reactive Apply와 해당 사이트에서 읽습니다."
@@ -9368,6 +9321,11 @@ msgstr "찾은 채용 공고 링크는 Reactive Apply와 필요한 경우 {reade
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "페이지에서 직무와 회사를 찾았습니다. 저장하기 전에 세부 정보를 검토하세요."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Free and open-source · No credit card or AI key required to start"
@@ -9570,10 +9528,6 @@ msgstr "엔드포인트 운영자에게서 API 키를 받으세요."
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "피드백 받기"
-
-#: src/features/career/today.tsx
-msgid "Get new roles here every morning"
-msgstr "매일 아침 새 직무를 여기서 받아 보기"
 
 #: src/features/career/today.tsx
 msgid "Get ready in the workspace: likely questions, who you'll meet and stories to tell."
@@ -9829,10 +9783,6 @@ msgstr "사용하시는 언어로 번역하는 데 도움을 주세요."
 #: src/features/resume/editor/write/entry-view.tsx
 msgid "Hidden"
 msgstr "숨김"
-
-#: src/features/career/today.tsx
-msgid "Hidden from New roles"
-msgstr "새 직무에서 숨김"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Hidden terms are back"
@@ -12134,15 +12084,6 @@ msgstr ""
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
-#. placeholder {0}: row.matches.join(", ")
-#: src/features/career/today.tsx
-msgid "matches {0}"
-msgstr "{0} 일치"
-
-#: src/features/career/today.tsx
-msgid "Matches are words your preferences share with the posting, not a checked salary, workplace or eligibility. Track it, then open Fit."
-msgstr "일치 항목은 선호 사항과 채용 공고에 공통으로 있는 단어일 뿐, 급여, 근무지, 자격을 확인한 것이 아닙니다. 추적한 후 적합도를 여세요."
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "이력서({summary})와 일치합니다."
@@ -12847,10 +12788,6 @@ msgid "New resume"
 msgstr "새 이력서"
 
 #: src/features/career/today.tsx
-msgid "New roles"
-msgstr "새 직무"
-
-#: src/features/career/today.tsx
 msgid "New roles, reminders and finished briefings appear here."
 msgstr "새 직무, 알림, 완료된 브리핑이 여기에 표시됩니다."
 
@@ -13187,10 +13124,6 @@ msgstr "일치하는 저장된 답변이 없습니다. 모든 답변을 보려�
 msgid "No name yet, so the greeting reads “Dear hiring team”."
 msgstr "아직 이름이 없어 인사말이 “채용 담당자님께”로 표시됩니다."
 
-#: src/features/career/today.tsx
-msgid "No new roles. Role discovery runs again at {clock}."
-msgstr "새 직무가 없습니다. 직무 탐색은 {clock}에 다시 실행됩니다."
-
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "아직 비교할 오퍼가 없습니다"
@@ -13227,10 +13160,6 @@ msgstr "사진이 없습니다. 대부분의 ATS는 사진을 무시합니다. �
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "No postings found. Try different keywords."
 msgstr "채용공고를 찾을 수 없습니다. 다른 키워드를 사용해 보세요."
-
-#: src/features/career/today.tsx
-msgid "no preference phrase matches"
-msgstr "일치하는 선호 문구 없음"
 
 #: src/features/career/offers.tsx
 msgid "No questions to ask before deciding."
@@ -13478,7 +13407,6 @@ msgstr "아직 연결되지 않았습니다. 도메인을 관리하는 곳에 DN
 msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "아직 비교하기에 부족합니다: 각각 3건이 필요합니다."
 
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "나와 맞지 않음"
@@ -13671,10 +13599,6 @@ msgstr "여기서는 일치하는 비용이 들지 않습니다."
 #: src/features/career/workspace/saved.tsx
 msgid "Nothing in your library yet"
 msgstr "아직 라이브러리에 항목이 없습니다"
-
-#: src/features/career/today.tsx
-msgid "Nothing is applied for or created until you choose."
-msgstr "직접 선택하기 전에는 아무것도 지원하거나 생성하지 않습니다."
 
 #: src/features/documents/import/import-page.tsx
 msgid "Nothing is created until you have checked what was read."
@@ -15107,6 +15031,11 @@ msgstr "채용 공고"
 msgid "Posting"
 msgstr "채용 공고"
 
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Posting source"
 msgstr "채용 공고 출처"
@@ -15850,7 +15779,6 @@ msgid "Read only can't change or delete anything."
 msgstr "읽기 전용은 아무것도 변경하거나 삭제할 수 없습니다."
 
 #: src/features/ai/usage.tsx
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "채용 공고 읽기"
@@ -17177,10 +17105,6 @@ msgstr "역할 {0}"
 msgid "Role discovery"
 msgstr "직무 탐색"
 
-#: src/features/career/today.tsx
-msgid "Role discovery runs daily at {clock}"
-msgstr "직무 탐색은 매일 {clock}에 실행됩니다"
-
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
@@ -17310,9 +17234,9 @@ msgstr "녹슨 갈색"
 msgid "Salary"
 msgstr "급여"
 
-#: src/features/career/today.tsx
-msgid "salary not listed"
-msgstr "급여 미기재"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Salary not listed"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Same length"
@@ -17425,6 +17349,7 @@ msgstr "PDF로 저장한 후 PDF를 선택하세요"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "직업 저장"
 
@@ -17475,6 +17400,10 @@ msgstr "검토된 답변 저장"
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "스케줄 저장"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -17586,11 +17515,6 @@ msgstr "{0} 저장 · 오퍼에서 비교"
 msgid "Saved {0} · read-only"
 msgstr "{0} 저장 · 읽기 전용"
 
-#. placeholder {0}: isolate(companyOf(row))
-#: src/features/career/today.tsx
-msgid "Saved {0} to Applications"
-msgstr "지원 목록에 {0} 저장됨"
-
 #. placeholder {0}: story.data.title
 #: src/features/career/coach-chat.tsx
 msgid "Saved a story: {0}"
@@ -17669,10 +17593,6 @@ msgstr "방금 저장됨"
 #: src/features/career/coach-chat.tsx
 msgid "Saved offers"
 msgstr "저장된 오퍼"
-
-#: src/features/career/today.tsx
-msgid "Saved to Applications"
-msgstr "지원 목록에 저장됨"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Saved to Applications as a saved job, then linked to the copy. No AI request is made."
@@ -17983,6 +17903,10 @@ msgstr "{searchService}를 통해 검색하며 요금이 부과될 수 있습니
 msgid "Searches through your web search service, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "웹 검색 서비스를 통해 검색하며 요금이 부과될 수 있습니다. 이력서와 지식은 전송되지 않습니다. 결과는 오늘에서 기다리며, 지원하거나 생성되는 것은 없습니다."
 
+#: src/features/career/schedule-sheet.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Searches with your server's search and reads links with the built-in reader, whichever AI provider you use."
 msgstr "어떤 AI 공급자를 사용하든 서버의 검색으로 검색하고 내장 리더로 링크를 읽습니다."
@@ -18064,7 +17988,7 @@ msgid "Sections use headings systems recognize, and work experience shows."
 msgstr "섹션에 시스템이 인식하는 제목이 사용되고, 경력이 표시됩니다."
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "See all"
 msgstr "모두 보기"
 
@@ -18079,10 +18003,10 @@ msgstr "선택"
 
 #. placeholder {0}: document.name
 #. placeholder {0}: item.name
-#. placeholder {0}: row.role
+#. placeholder {0}: job.title
 #: src/features/archive/archive-page.tsx
-#: src/features/career/today.tsx
 #: src/features/documents/document-card.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Select {0}"
 msgstr "{0} 선택"
@@ -18100,10 +18024,6 @@ msgstr "글꼴 선택…"
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
 msgstr "전체 {total}개 선택"
-
-#: src/features/career/today.tsx
-msgid "Select all roles"
-msgstr "모든 직무 선택"
 
 #: src/features/applications/components/list-view.tsx
 msgid "Select all visible applications"
@@ -18623,6 +18543,10 @@ msgstr "DNS 레코드 보기"
 msgid "Show edit {number}"
 msgstr "편집 {number} 보기"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Show in search engines"
 msgstr "검색 엔진에 표시"
@@ -19013,6 +18937,10 @@ msgstr "일부 글리프는 이 파일 밖에서는 의미가 없습니다."
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "일부 채용 정보를 읽을 수 없습니다. 직무와 회사를 입력하거나 채용 공고 하나의 텍스트를 붙여넣으세요."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
@@ -19699,7 +19627,6 @@ msgid "Tags…"
 msgstr "태그…"
 
 #: src/features/homepage/page.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
 msgstr ""
 
@@ -21383,15 +21310,6 @@ msgstr "합계는 일부러 계산하지 않습니다: 보너스와 지분은 �
 msgid "Totals aren't added up on purpose. Bonus and equity depend on conditions; read the offer documents before comparing."
 msgstr "합계는 일부러 계산하지 않습니다. 보너스와 지분은 조건에 따라 달라지므로 비교하기 전에 오퍼 문서를 읽어 보세요."
 
-#: src/features/career/today.tsx
-msgid "Track"
-msgstr "추적"
-
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "Track {0}"
-msgstr "{0}개 추적"
-
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "지원 중인 공고를 추적하고 보낸 이력서를 연결하세요."
@@ -21794,7 +21712,6 @@ msgstr "절제됨"
 #: src/features/assistant/document.ts
 #: src/features/career/coach-chat.tsx
 #: src/features/career/shared.tsx
-#: src/features/career/today.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/fit.tsx
 #: src/features/career/workspace/messages.tsx
@@ -22602,6 +22519,10 @@ msgstr "웹 주소"
 msgid "Web destination: {0}."
 msgstr "웹 전송 대상: {0}."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Web page"
 msgstr "웹 페이지"
@@ -23220,9 +23141,9 @@ msgstr "사본에서 작업 중입니다. {name}은(는) 변경되지 않습니�
 msgid "Working on a copy. The resume it came from is unchanged."
 msgstr "사본에서 작업 중입니다. 원본 이력서는 변경되지 않습니다."
 
-#: src/features/career/today.tsx
-msgid "workplace not stated"
-msgstr "근무지 미기재"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."

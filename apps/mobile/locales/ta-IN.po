@@ -254,6 +254,11 @@ msgstr "{0} விசைகள்"
 msgid "{0} may charge your account for this"
 msgstr "இதற்கு {0} உங்கள் கணக்கில் கட்டணம் வசூலிக்கலாம்"
 
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
+#: src/features/job-feed/feed.tsx
+msgid "{0} new"
+msgstr "{0} புதியவை"
+
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -1318,6 +1323,10 @@ msgstr "வேலை அறிவிப்பின் PDF-ஐ இணைக்�
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "ஒலிப் பகிர்வு அனுமதிக்கப்படவில்லை."
+
+#: src/features/job-feed/feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -2852,9 +2861,9 @@ msgstr "கண்டறிதல் இடைநிறுத்தப்பட�
 msgid "Discovery preferences saved"
 msgstr ""
 
-#: src/features/career/schedules.tsx
-msgid "Discovery uses the web-search connection configured by your server administrator."
-msgstr "சேவையக நிர்வாகி அமைத்த இணையத் தேடல் இணைப்பைக் கண்டறிதல் பயன்படுத்துகிறது."
+#: src/api/ai-consent.ts
+msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
+msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 #: src/features/documents/archive.tsx
@@ -2863,6 +2872,10 @@ msgstr "சேவையக நிர்வாகி அமைத்த இணை
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "நிராகரி"
+
+#: src/features/job-feed/feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Display name"
@@ -3527,6 +3540,11 @@ msgstr "கண்டறியப்பட்ட அறிவிப்பு இ�
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Found the role and company. Review before saving."
 msgstr "பதவியும் நிறுவனமும் கண்டறியப்பட்டன. சேமிக்கும் முன் சரிபார்க்கவும்."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
@@ -4427,6 +4445,10 @@ msgstr "தொடர் தொடர்பைப் பதிவு செய்
 msgid "Long stretches are set in capitals."
 msgstr "நீண்ட பகுதிகள் பெரிய எழுத்துக்களில் அமைக்கப்பட்டுள்ளன."
 
+#: src/features/career/schedules.tsx
+msgid "Look for"
+msgstr "தேட வேண்டியவை"
+
 #: src/features/builder/check/issues.ts
 msgid "Looks like part of the entry above"
 msgstr "மேலே உள்ள உள்ளீட்டின் ஒரு பகுதியாகத் தெரிகிறது"
@@ -4491,6 +4513,10 @@ msgstr ""
 msgid "Managed by your server"
 msgstr "உங்கள் சர்வரால் நிர்வகிக்கப்படுகிறது"
 
+#: src/features/career/schedules.tsx
+msgid "Managed discovery is not enabled on this server."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Many bullets start with the same phrase."
 msgstr "பல புல்லட் புள்ளிகள் ஒரே சொற்றொடரில் தொடங்குகின்றன."
@@ -4540,6 +4566,7 @@ msgid "Match the resume, write the letter, track it"
 msgstr "சுயவிவரத்தைப் பொருத்தி, கடிதம் எழுதி, விண்ணப்பத்தைக் கண்காணிக்கவும்"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
 
@@ -4866,6 +4893,10 @@ msgstr "புதிய முகப்புக் கடிதம்"
 msgid "New detail: check it's true"
 msgstr "புதிய விவரம்: உண்மையா எனச் சரிபார்க்கவும்"
 
+#: src/features/career/schedules.tsx
+msgid "New discovery schedule"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "New education"
 msgstr "புதிய கல்வி"
@@ -4912,7 +4943,6 @@ msgstr "புதிய ரெஸ்யூம்"
 
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
-#: src/features/today/screen.tsx
 msgid "New roles"
 msgstr "புதிய பதவிகள்"
 
@@ -5085,6 +5115,10 @@ msgstr "இன்று புதிய பதவிகள் இல்லை. �
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "ஒப்பிட இன்னும் சலுகைகள் இல்லை"
+
+#: src/features/career/schedules.tsx
+msgid "No personal API key needed"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "No phone number"
@@ -5775,6 +5809,11 @@ msgstr "வேலை அறிவிப்பு"
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Posting asks for: design systems at scale · accessibility · page fit 1 → 1"
 msgstr "அறிவிப்பின் தேவை: பெரிய அளவிலான வடிவமைப்பு அமைப்புகள் · அணுகல்தன்மை · பக்கப் பொருத்தம் 1 → 1"
+
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Posting from the chosen application"
@@ -6631,6 +6670,10 @@ msgstr "துருச் சிவப்பு"
 msgid "Salary"
 msgstr "சம்பளம்"
 
+#: src/features/job-feed/feed.tsx
+msgid "Salary not listed"
+msgstr ""
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Salary, application date"
 msgstr "ஊதியம், விண்ணப்பத் தேதி"
@@ -6694,6 +6737,7 @@ msgstr "நேர்காணலைச் சேமி"
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Save job"
 msgstr "வேலையை காப்பாற்றுங்கள்"
 
@@ -6704,6 +6748,10 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
 msgstr "தேர்ந்தெடுத்த தகவல்களைச் சேமி"
+
+#: src/features/job-feed/feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
@@ -6844,6 +6892,10 @@ msgstr "அறிவிப்புகளைத் தேடவும்"
 msgid "Search timezones"
 msgstr "நேர மண்டலங்களைத் தேடு"
 
+#: src/features/career/schedules.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Section headings"
 msgstr "பிரிவு தலைப்புகள்"
@@ -6860,6 +6912,10 @@ msgstr "பிரிவுகள்"
 #: src/features/public/ats.tsx
 msgid "Sections are found"
 msgstr "பிரிவுகள் கண்டறியப்படுகின்றன"
+
+#: src/features/job-feed/feed.tsx
+msgid "See all"
+msgstr "அனைத்தையும் பார்"
 
 #: src/features/public/ats.tsx
 msgid "See how hiring software reads any resume. Nothing is saved."
@@ -6882,6 +6938,11 @@ msgstr "சுயவிவரங்கள், கடிதங்கள், வ�
 #: src/features/today/screen.tsx
 msgid "Select"
 msgstr "தேர்ந்தெடு"
+
+#. placeholder {0}: job.title
+#: src/features/job-feed/feed.tsx
+msgid "Select {0}"
+msgstr "{0} ஐத் தேர்ந்தெடு"
 
 #: src/features/documents/actions.tsx
 msgid "Select several"
@@ -7052,6 +7113,10 @@ msgstr "அனைத்து நிலைகளையும் காட்ட�
 msgid "Show closed applications"
 msgstr "மூடப்பட்ட வேலை விண்ணப்பங்களைக் காட்டு"
 
+#: src/features/job-feed/feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/career/facts.tsx
 msgid "Show forgotten"
 msgstr "மறந்த தகவல்களைக் காட்டு"
@@ -7215,6 +7280,10 @@ msgstr "சில எழுத்துருக் குறியீடுக�
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "சில வேலை விவரங்களைப் படிக்க முடியவில்லை. பதவியையும் நிறுவனத்தையும் நிரப்பவும், அல்லது ஒரு வேலையின் அறிவிப்பு உரையை ஒட்டவும்."
+
+#: src/features/job-feed/feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
@@ -7472,10 +7541,6 @@ msgstr "காற்புள்ளிகளால் பிரிக்கப�
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "குறிச்சொற்கள்…"
-
-#: src/features/job-feed/feed.tsx
-msgid "Tailor & draft"
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -8566,6 +8631,10 @@ msgstr "தன்னார்வம்"
 msgid "Web access"
 msgstr "இணைய அணுகல்"
 
+#: src/features/job-feed/feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Web page"
@@ -8705,6 +8774,10 @@ msgstr "நீங்கள் சந்திப்பவர்கள்"
 msgid "Why do you want this role at {company}?"
 msgstr "{company}-இல் இந்தப் பதவியை ஏன் விரும்புகிறீர்கள்?"
 
+#: src/features/job-feed/feed.tsx
+msgid "Why this job?"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Wide"
 msgstr "பரந்த"
@@ -8780,6 +8853,10 @@ msgstr "பணி OpenAI · gpt-5-mini"
 #: src/features/career/coach.tsx
 msgid "Working…"
 msgstr "வேலை செய்கிறது…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Worth remembering"
@@ -8868,8 +8945,8 @@ msgid "You're offline. Your changes are kept on this device."
 msgstr "இணையமில்லை. மாற்றங்கள் இந்தச் சாதனத்தில் உள்ளன."
 
 #: src/features/today/screen.tsx
-msgid "You're up to date. New roles, reminders and finished briefings appear here."
-msgstr "அனைத்தும் புதுப்பிக்கப்பட்டுள்ளன. புதிய பதவிகள், நினைவூட்டல்கள், முடிந்த தயாரிப்புகள் இங்கே தோன்றும்."
+msgid "You're up to date. Matched jobs, reminders and finished briefings appear here."
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "You're using a guest account"

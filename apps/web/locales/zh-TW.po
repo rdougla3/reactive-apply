@@ -803,11 +803,6 @@ msgstr "內文用 {0}，粗體用 {1}"
 msgid "{0} found"
 msgstr "{0} 找到"
 
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} found today"
-msgstr "今天找到 {0} 個"
-
 #. placeholder {0}: i18n.number(semantics.dates.length)
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "{0} found, {unreadable} unreadable"
@@ -897,7 +892,9 @@ msgid "{0} min"
 msgstr "{0} 分鐘"
 
 #. placeholder {0}: i18n.number(unread)
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "{0} new"
 msgstr "{0} 個新的"
 
@@ -1018,11 +1015,6 @@ msgstr "{0} 履歷範本預覽"
 msgid "{0} sees your name with it."
 msgstr "{0} 會看到附上你的名字。"
 
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "{0} selected"
-msgstr "已選取 {0} 個"
-
 #. placeholder {0}: i18n.number(report.skippedChecks)
 #: src/features/ats-checker/report/score-header.tsx
 msgid "{0} skipped"
@@ -1037,22 +1029,6 @@ msgstr "{0} 文字"
 #: src/features/ats-checker/report/report-view.tsx
 msgid "{0} to fix"
 msgstr "{0} 項待修復"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today"
-msgstr "今天 {0} 個"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today · role discovery runs daily at {clock}"
-msgstr "今天 {0} 個 · 職位探索每天 {clock} 執行"
-
-#. placeholder {0}: i18n.number(done)
-#. placeholder {1}: i18n.number(failed.length)
-#: src/features/career/today.tsx
-msgid "{0} updated; {1} failed. The failed roles stay selected."
-msgstr "已更新 {0} 個；{1} 個失敗。失敗的職位仍保持選取。"
 
 #. placeholder {0}: i18n.number(answer.split(/\s+/).filter(Boolean).length)
 #. placeholder {1}: i18n.number([...answer].length)
@@ -1403,14 +1379,6 @@ msgstr "{difference, plural, other {少了 # 個字}}"
 #: src/features/trash/trash-page.tsx
 msgid "{documentCount} and {applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone."
 msgstr "{documentCount}和{applicationCount}現在會連同其歷史記錄和時間軸永久刪除，而不是在 30 天後刪除。此操作無法復原。"
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role hidden} other {# roles hidden}}"
-msgstr "{done, plural, other {已隱藏 # 個職位}}"
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role saved to Applications} other {# roles saved to Applications}}"
-msgstr "{done, plural, other {已將 # 個職位儲存至應徵紀錄}}"
 
 #. placeholder {0}: i18n.number(items.length)
 #: src/features/career/workspace/apply.tsx
@@ -3954,6 +3922,10 @@ msgstr "自動儲存"
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "自動儲存會依工作階段分組並保留 90 天。已命名和已寄出的版本會保留。還原前會先儲存目前狀態，因此不會遺失任何內容。"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
+
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
 msgstr "可註冊"
@@ -6117,10 +6089,6 @@ msgstr "無法產生 PDF。請再試一次。"
 msgid "Couldn't get a suggestion. Nothing changed."
 msgstr "無法得到建議。一切都沒有改變。"
 
-#: src/features/career/today.tsx
-msgid "Couldn't hide this role. Try again."
-msgstr "無法隱藏此職缺。請再試一次。"
-
 #: src/features/documents/import/import-page.tsx
 msgid "Couldn't import"
 msgstr "無法導入"
@@ -6381,10 +6349,6 @@ msgstr "無法重新載入履歷。您的變更仍然開啟中。"
 msgid "Couldn't remember that. Try again."
 msgstr "無法記住該內容。請重試。"
 
-#: src/features/career/today.tsx
-msgid "Couldn't remove it from Applications. Try again."
-msgstr "無法將其從「應徵紀錄」中移除。請再試一次。"
-
 #: src/features/settings/account/security.tsx
 msgid "Couldn't remove the passkey. Try again."
 msgstr "無法刪除密鑰。再試一次。"
@@ -6534,10 +6498,6 @@ msgstr "無法儲存時區。請再試一次。"
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Couldn't save this role to Applications. Try again."
-msgstr "無法將此職缺儲存到「應徵紀錄」。請再試一次。"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Couldn't save this schedule. Try again."
@@ -7628,6 +7588,10 @@ msgstr ""
 msgid "Dismiss"
 msgstr "關閉"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Display name"
 msgstr ""
@@ -8019,11 +7983,6 @@ msgstr "每項條件及其佐證"
 #: src/features/ai/set-up-ai.tsx
 msgid "Each task asks before it shares your data."
 msgstr "每項任務在分享你的資料前都會先詢問。"
-
-#. placeholder {0}: stamp(row.lastSeenAt, now)
-#: src/features/career/today.tsx
-msgid "Earlier discovery result · last seen {0}"
-msgstr "先前的探索結果 · 上次出現於 {0}"
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
@@ -9351,12 +9310,6 @@ msgstr "已找到"
 msgid "Found {0, plural, one {# section} other {# sections}} and {1, plural, one {# entry} other {# entries}}."
 msgstr "找到 {0, plural, other {# 個區塊}}和 {1, plural, other {# 個條目}}。"
 
-#. placeholder {0}: row.discoverySource.query
-#. placeholder {1}: stamp(row.discoverySource.checkedAt, now)
-#: src/features/career/today.tsx
-msgid "Found for “{0}” · posting checked {1}"
-msgstr "針對「{0}」找到 · 職缺公告檢查於 {1}"
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Apply and the sites being read."
 msgstr "找到的職缺公告連結會由 Reactive Apply 和所讀取的網站讀取。"
@@ -9368,6 +9321,11 @@ msgstr "找到的職缺公告連結會由 Reactive Apply、所讀取的網站，
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "已在頁面上找到職位和公司。儲存前請核對詳細資料。"
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Free and open-source · No credit card or AI key required to start"
@@ -9570,10 +9528,6 @@ msgstr "請向端點營運者取得 API 金鑰。"
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "取得回饋"
-
-#: src/features/career/today.tsx
-msgid "Get new roles here every morning"
-msgstr "每天早上在這裡取得新職缺"
 
 #: src/features/career/today.tsx
 msgid "Get ready in the workspace: likely questions, who you'll meet and stories to tell."
@@ -9829,10 +9783,6 @@ msgstr "幫忙將應用程式翻譯成你的語言。"
 #: src/features/resume/editor/write/entry-view.tsx
 msgid "Hidden"
 msgstr "隱藏"
-
-#: src/features/career/today.tsx
-msgid "Hidden from New roles"
-msgstr "已從新職缺中隱藏"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Hidden terms are back"
@@ -12134,15 +12084,6 @@ msgstr ""
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
-#. placeholder {0}: row.matches.join(", ")
-#: src/features/career/today.tsx
-msgid "matches {0}"
-msgstr "符合 {0}"
-
-#: src/features/career/today.tsx
-msgid "Matches are words your preferences share with the posting, not a checked salary, workplace or eligibility. Track it, then open Fit."
-msgstr "符合項目是你的偏好與職缺公告共有的字詞，並非已查核的薪資、工作地點或資格。追蹤它，然後開啟契合度。"
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "與履歷表相符 ({summary})。"
@@ -12847,10 +12788,6 @@ msgid "New resume"
 msgstr "新履歷"
 
 #: src/features/career/today.tsx
-msgid "New roles"
-msgstr "新職位"
-
-#: src/features/career/today.tsx
 msgid "New roles, reminders and finished briefings appear here."
 msgstr "新職位、提醒和已完成的簡報會顯示在這裡。"
 
@@ -13187,10 +13124,6 @@ msgstr "沒有符合的已儲存回答。清除搜尋即可查看所有回答。
 msgid "No name yet, so the greeting reads “Dear hiring team”."
 msgstr "尚無姓名，因此問候語為「敬啟者」。"
 
-#: src/features/career/today.tsx
-msgid "No new roles. Role discovery runs again at {clock}."
-msgstr "沒有新職位。職位探索會在 {clock} 再次執行。"
-
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "尚無可比較的錄取通知"
@@ -13227,10 +13160,6 @@ msgstr "沒有照片。大多數ATS忽略照片；有些地區預計會出現這
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "No postings found. Try different keywords."
 msgstr "沒有找到招聘資訊。嘗試不同的關鍵字。"
-
-#: src/features/career/today.tsx
-msgid "no preference phrase matches"
-msgstr "沒有符合的偏好詞句"
 
 #: src/features/career/offers.tsx
 msgid "No questions to ask before deciding."
@@ -13478,7 +13407,6 @@ msgstr "尚未連結。請在管理網域的地方新增其 DNS 記錄，然後�
 msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "資料不足以比較：每項各需要 3 筆。"
 
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "不適合我"
@@ -13671,10 +13599,6 @@ msgstr "這裡沒有任何事情會讓你輸掉一場比賽。"
 #: src/features/career/workspace/saved.tsx
 msgid "Nothing in your library yet"
 msgstr "您的收藏庫中還沒有任何內容"
-
-#: src/features/career/today.tsx
-msgid "Nothing is applied for or created until you choose."
-msgstr "在您做出選擇之前，不會應徵任何職缺，也不會建立任何內容。"
 
 #: src/features/documents/import/import-page.tsx
 msgid "Nothing is created until you have checked what was read."
@@ -15107,6 +15031,11 @@ msgstr "職缺公告"
 msgid "Posting"
 msgstr "職缺公告"
 
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Posting source"
 msgstr "職缺發布來源"
@@ -15850,7 +15779,6 @@ msgid "Read only can't change or delete anything."
 msgstr "唯讀權限無法變更或刪除任何內容。"
 
 #: src/features/ai/usage.tsx
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "閱讀職缺發布"
@@ -17177,10 +17105,6 @@ msgstr "角色 {0}"
 msgid "Role discovery"
 msgstr "職位探索"
 
-#: src/features/career/today.tsx
-msgid "Role discovery runs daily at {clock}"
-msgstr "職位探索每天 {clock} 執行"
-
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
@@ -17310,9 +17234,9 @@ msgstr "鐵鏽紅"
 msgid "Salary"
 msgstr "薪資"
 
-#: src/features/career/today.tsx
-msgid "salary not listed"
-msgstr "未列出薪資"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Salary not listed"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Same length"
@@ -17425,6 +17349,7 @@ msgstr "請另存為 PDF，再選擇該 PDF"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "保存工作"
 
@@ -17475,6 +17400,10 @@ msgstr "儲存審閱過的回答"
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "儲存排程"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -17586,11 +17515,6 @@ msgstr "儲存於 {0} · 在錄取通知中比較"
 msgid "Saved {0} · read-only"
 msgstr "儲存於 {0} · 唯讀"
 
-#. placeholder {0}: isolate(companyOf(row))
-#: src/features/career/today.tsx
-msgid "Saved {0} to Applications"
-msgstr "已將 {0} 儲存到「應徵紀錄」"
-
 #. placeholder {0}: story.data.title
 #: src/features/career/coach-chat.tsx
 msgid "Saved a story: {0}"
@@ -17669,10 +17593,6 @@ msgstr "剛剛已儲存"
 #: src/features/career/coach-chat.tsx
 msgid "Saved offers"
 msgstr "已儲存的錄取通知"
-
-#: src/features/career/today.tsx
-msgid "Saved to Applications"
-msgstr "已儲存到「應徵紀錄」"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Saved to Applications as a saved job, then linked to the copy. No AI request is made."
@@ -17983,6 +17903,10 @@ msgstr "透過 {searchService} 搜尋，可能會收費。不會傳送你的履�
 msgid "Searches through your web search service, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "透過你的網路搜尋服務搜尋，可能會收費。不會傳送你的履歷和知識庫。結果會在「今天」等待；不會代你投遞或建立任何內容。"
 
+#: src/features/career/schedule-sheet.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Searches with your server's search and reads links with the built-in reader, whichever AI provider you use."
 msgstr "無論您使用哪個人工智慧供應商，都可以使用伺服器的搜尋進行搜索，並使用內建閱讀器讀取連結。"
@@ -18064,7 +17988,7 @@ msgid "Sections use headings systems recognize, and work experience shows."
 msgstr "各區塊使用系統能辨識的標題，且工作經歷已顯示。"
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "See all"
 msgstr "查看全部"
 
@@ -18079,10 +18003,10 @@ msgstr "選擇"
 
 #. placeholder {0}: document.name
 #. placeholder {0}: item.name
-#. placeholder {0}: row.role
+#. placeholder {0}: job.title
 #: src/features/archive/archive-page.tsx
-#: src/features/career/today.tsx
 #: src/features/documents/document-card.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Select {0}"
 msgstr "選擇 {0}"
@@ -18100,10 +18024,6 @@ msgstr "選擇字型…"
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
 msgstr "全選 {total} 個"
-
-#: src/features/career/today.tsx
-msgid "Select all roles"
-msgstr "選取所有職位"
 
 #: src/features/applications/components/list-view.tsx
 msgid "Select all visible applications"
@@ -18623,6 +18543,10 @@ msgstr "顯示 DNS 記錄"
 msgid "Show edit {number}"
 msgstr "顯示編輯 {number}"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Show in search engines"
 msgstr "在搜尋引擎中顯示"
@@ -19013,6 +18937,10 @@ msgstr "有些字形脫離這份檔案後就沒有意義了。"
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "部分職缺資訊無法讀取。請填寫職位和公司，或貼上單一職缺的公告文字。"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
@@ -19699,7 +19627,6 @@ msgid "Tags…"
 msgstr "標籤..."
 
 #: src/features/homepage/page.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
 msgstr ""
 
@@ -21383,15 +21310,6 @@ msgstr "刻意不計算總額：獎金和股權視條件而定。比較總額前
 msgid "Totals aren't added up on purpose. Bonus and equity depend on conditions; read the offer documents before comparing."
 msgstr "刻意不計算總額。獎金和股權視條件而定；比較前請先閱讀錄取通知文件。"
 
-#: src/features/career/today.tsx
-msgid "Track"
-msgstr "追蹤"
-
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "Track {0}"
-msgstr "追蹤 {0} 個"
-
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "追蹤你正在應徵的職缺並連結已送出的履歷。"
@@ -21794,7 +21712,6 @@ msgstr "低調"
 #: src/features/assistant/document.ts
 #: src/features/career/coach-chat.tsx
 #: src/features/career/shared.tsx
-#: src/features/career/today.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/fit.tsx
 #: src/features/career/workspace/messages.tsx
@@ -22602,6 +22519,10 @@ msgstr "網址"
 msgid "Web destination: {0}."
 msgstr "網路目的地：{0}。"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Web page"
 msgstr "網頁"
@@ -23220,9 +23141,9 @@ msgstr "正在處理副本。{name} 維持不變。"
 msgid "Working on a copy. The resume it came from is unchanged."
 msgstr "正在處理副本。原始履歷維持不變。"
 
-#: src/features/career/today.tsx
-msgid "workplace not stated"
-msgstr "未說明工作地點"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."

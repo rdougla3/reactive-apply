@@ -1,0 +1,18 @@
+use_default_settings:
+  engines:
+    keep_only:
+      - google
+      - bing
+      - duckduckgo
+      - brave
+server:
+  bind_address: "0.0.0.0"
+  port: 8080
+  limiter: false
+search:
+  formats:
+    - json
+  safe_search: 0
+outgoing:
+  request_timeout: 8.0
+  max_request_timeout: 12.0
