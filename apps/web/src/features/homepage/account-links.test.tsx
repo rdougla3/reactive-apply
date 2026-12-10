@@ -75,7 +75,7 @@ it("introduces the fork's features and preserves links to the original project a
 		"Find roles, tailor one-page application packets, and track replies automatically",
 	);
 	expect(screen.getByRole("heading", { name: "What Reactive Apply adds on top of Reactive Resume" })).toBeVisible();
-	expect(screen.getByRole("heading", { name: "Every core Reactive Resume capability stays intact" })).toBeVisible();
+	expect(screen.getByRole("heading", { name: "Every core Reactive Resume capability" })).toBeVisible();
 
 	expect(screen.getByRole("link", { name: "Reactive Apply source" })).toHaveAttribute(
 		"href",

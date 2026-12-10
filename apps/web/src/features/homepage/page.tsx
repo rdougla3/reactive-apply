@@ -395,7 +395,7 @@ export function Homepage() {
 									<Trans>Base platform included</Trans>
 								</p>
 								<h2 className="mt-2 font-display text-3xl leading-tight font-semibold sm:text-4xl">
-									<Trans>Every core Reactive Resume capability stays intact</Trans>
+									<Trans>Every core Reactive Resume capability</Trans>
 								</h2>
 								<p className="mt-3 text-base leading-7 text-ink-2">
 									<Trans>
