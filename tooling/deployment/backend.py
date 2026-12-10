@@ -261,6 +261,15 @@ class Deployment:
     def rollback(self, transaction):
         old = transaction["previous"]
         candidate = transaction["candidate"]
+        if transaction.get("rollback_committed"):
+            # Traffic may already have reopened. Retrying recovery must never restore an older snapshot again.
+            self.docker("start", old["container"])
+            self.direct_health(old["container"], old["revision"])
+            self.route(old["container"])
+            if transaction.get("daemon_was_running"):
+                self.docker("start", self.config["daemon"])
+            self.journal_path.unlink()
+            return
         if transaction["database"]:
             self.route(None)
             # Candidate may have crashed or never started. Use an existence check, not a forced assumption.
@@ -272,7 +281,7 @@ class Deployment:
                 self.restore_data(Path(transaction["backup"] + ".data.tar.gz"), old["image"])
             self.docker("start", old["container"])
             self.direct_health(old["container"], old["revision"])
-            self.route(old["container"])
+            self.route(old["container"], maintenance=True)
         else:
             self.docker("start", old["container"])
             self.route(old["container"])
@@ -280,7 +289,13 @@ class Deployment:
                               stderr=subprocess.DEVNULL).returncode == 0:
                 self.remove(candidate)
         self.health(self.config["health_url"], old["revision"])
+        if transaction["database"] and self.config.get("public_health_url"):
+            self.health(self.config["public_health_url"], old["revision"])
         atomic_json(self.state_path, old)
+        if transaction["database"]:
+            transaction["rollback_committed"] = True
+            self.journal(transaction)
+            self.route(old["container"])
         if transaction.get("daemon_was_running"):
             self.docker("start", self.config["daemon"])
         self.journal_path.unlink()

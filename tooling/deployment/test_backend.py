@@ -220,6 +220,15 @@ class RolloutTests(unittest.TestCase):
         self.assertIn(("route", self.candidate, False), self.events)
         self.assertFalse(any(event[0] == "restore" for event in self.events))
 
+    def test_retry_after_completed_rollback_never_restores_over_new_user_writes(self):
+        transaction = {"previous": self.old, "candidate": self.candidate, "database": True,
+                       "rollback_committed": True, "daemon_was_running": True}
+        self.controller.journal(transaction)
+        self.controller.recover()
+        self.assertFalse(any(event[0] in ("restore", "restore_data", "remove") for event in self.events))
+        self.assertIn(("route", "old", False), self.events)
+        self.assertFalse(self.controller.journal_path.exists())
+
     def test_router_maintenance_only_exposes_health_and_rejects_injected_names(self):
         config = router_config("backend", maintenance=True)
         self.assertIn("location = /api/health", config)
