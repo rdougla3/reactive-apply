@@ -52,14 +52,14 @@ test("actual MV3 action through real extension popup and isolated Chrome injecti
 				body: `<!doctype html><title>Session posting</title><nav>UNRELATED ACCOUNT</nav><form><input type=password value=PASSWORD_PRIVATE></form><article>Build tools</article><script>window.PRIVATE_DATA="PAGE_PRIVATE";if(document.cookie.includes("SESSION_PRIVATE")){const s=document.createElement("script");s.type="application/ld+json";s.textContent=JSON.stringify({"@type":"JobPosting",title:"Session Engineer",hiringOrganization:{name:"Independent Fictional"},jobLocation:{address:{addressLocality:"Berlin"}},description:"<p>Build session-visible tools.</p>"});document.body.append(s);}</script>`,
 			});
 		});
+		// Keep the helper's fixed public destination while reviewing in this isolated test installation.
+		await context.route("https://applicant.observalabs.link/dashboard/applications/**", async (route) => {
+			await route.fulfill({ status: 302, headers: { location: server + "/dashboard/applications/" } });
+		});
 		const job = await context.newPage();
 		await job.goto("https://jobs.example.test/job/independent?jk=74&token=QUERY_PRIVATE#FRAGMENT_PRIVATE");
 		const action = () => openExtensionAction(cdp, id, job);
 		let popup = await action();
-		await popup(
-			`document.querySelector('#server').value=${JSON.stringify(server)};document.querySelector('#connect').dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))`,
-		);
-		await expect.poll(() => popup("document.querySelector('#connection').textContent")).toContain(server);
 		const posts: string[] = [];
 		context.on("request", (r) => {
 			if (r.method() === "POST") posts.push(r.url());
@@ -87,13 +87,6 @@ test("actual MV3 action through real extension popup and isolated Chrome injecti
 		await dialog.getByRole("button", { name: "Update posting details" }).click();
 		await expect(dialog).not.toBeVisible();
 		popup = await action();
-		await popup("document.querySelector('#disconnect').click()");
-		await expect.poll(() => popup("document.querySelector('#connect').hidden")).toBe(false);
-		expect(await popup("chrome.storage.local.get(null)")).toEqual({});
-		await popup(
-			`document.querySelector('#server').value=${JSON.stringify(server)};document.querySelector('#connect').dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))`,
-		);
-		await expect.poll(() => popup("document.querySelector('#connection').textContent")).toContain(server);
 		const final = await (await context.request.get(server + "/api/openapi/applications")).json();
 		expect(final).toHaveLength(1);
 		expect(final[0]).toMatchObject({
@@ -299,7 +292,7 @@ test("actual MV3 action through real extension popup and isolated Chrome injecti
 		await popup("document.querySelector('#capture').click()");
 		await expect
 			.poll(() => popup("document.querySelector('#status').textContent"))
-			.toContain("No single structured posting found");
+			.toContain("Select the posting text, then capture again.");
 		expect(context.pages()).toHaveLength(pagesBefore);
 		writeFileSync(archive + "/disclosure-hidden-only.json", JSON.stringify({ destinationOpened: false }, null, 2));
 		expect(posts.filter((u) => /ai\/|parse-posting|autofill/.test(u))).toEqual([]);

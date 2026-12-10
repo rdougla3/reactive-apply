@@ -36,23 +36,12 @@ function deferred<T>() {
 }
 async function controller() {
 	document.body.innerHTML = (await readFile(resolve("capture/popup.html"), "utf8")).replace(
-		/<script[^>]*>[\s\S]*?<\/script>/g,
+		/<script[^>]*>[\s\S]*?<\/script>|<link[^>]*>/g,
 		"",
 	);
-	const stored: Record<string, unknown> = { installation: "https://resume.example.test" };
 	const query = vi.fn(async () => [{ id: 75, url: targetUrl }]);
 	const execute = vi.fn(async (_input: { args?: FormFillPlan[] }) => [{ result: { results: [] } }]);
 	const chrome = {
-		storage: {
-			local: {
-				setAccessLevel: vi.fn(),
-				get: async () => stored,
-				set: async (value: object) => Object.assign(stored, value),
-				remove: async (key: string) => {
-					delete stored[key];
-				},
-			},
-		},
 		tabs: { query },
 		scripting: { executeScript: execute },
 	};
@@ -84,16 +73,7 @@ async function controller() {
 		importRead(Promise.resolve(JSON.stringify(packet(email))));
 		await vi.waitFor(() => expect(summary.textContent).toContain(email));
 	};
-	const disconnect = async () => {
-		get("disconnect").click();
-		await vi.waitFor(() => expect(stored.installation).toBeUndefined());
-	};
-	const connect = async () => {
-		get<HTMLInputElement>("server").value = "https://resume.example.test";
-		get("connect").dispatchEvent(new Event("submit", { cancelable: true }));
-		await vi.waitFor(() => expect(stored.installation).toBe("https://resume.example.test"));
-	};
-	return { importRead, importPacket, approved, button, summary, report, disconnect, connect, query, execute };
+	return { importRead, importPacket, approved, button, summary, report, query, execute };
 }
 
 it.each(["resolve", "reject"] as const)(
@@ -122,27 +102,6 @@ it.each(["resolve", "reject"] as const)(
 	},
 );
 
-it.each([false, true])("disconnect invalidates pending imports even after reconnect=%s", async (reconnect) => {
-	const c = await controller();
-	const old = deferred<string>();
-	c.importRead(old.promise);
-	await c.disconnect();
-	if (reconnect) {
-		await c.connect();
-		await c.importPacket("B-REVIEWED@example.test");
-		c.approved.click();
-	}
-	const summary = c.summary.textContent;
-	const report = c.report.textContent;
-	old.resolve(JSON.stringify(packet("A-DISCONNECTED@example.test")));
-	await old.promise;
-	expect(c.summary.textContent).toBe(summary);
-	expect(c.report.textContent).toBe(report);
-	expect(c.approved.checked).toBe(reconnect);
-	expect(c.button.disabled).toBe(!reconnect);
-	expect(c.execute).not.toHaveBeenCalled();
-});
-
 it("every accepted replacement requires fresh approval, including a checkbox checked during its read", async () => {
 	const c = await controller();
 	await c.importPacket("A@example.test");
@@ -158,20 +117,17 @@ it("every accepted replacement requires fresh approval, including a checkbox che
 	expect(c.button.disabled).toBe(true);
 });
 
-it.each(["disconnect", "replace"] as const)("pending active-tab lookup cannot fill after %s", async (action) => {
+it("pending active-tab lookup cannot fill after packet replacement", async () => {
 	const c = await controller();
 	await c.importPacket("A@example.test");
 	c.approved.click();
 	const lookup = deferred<{ id: number; url: string }[]>();
 	c.query.mockReturnValueOnce(lookup.promise);
 	c.button.click();
-	if (action === "disconnect") await c.disconnect();
-	else {
-		await c.importPacket("B@example.test");
-		c.approved.click();
-	}
+	await c.importPacket("B@example.test");
+	c.approved.click();
 	lookup.resolve([{ id: 75, url: targetUrl }]);
 	await lookup.promise;
 	expect(c.execute).not.toHaveBeenCalled();
-	expect(c.approved.checked).toBe(action === "replace");
+	expect(c.approved.checked).toBe(true);
 });

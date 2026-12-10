@@ -1,66 +1,76 @@
 <!doctype html>
 <html lang="en">
-	<meta charset="utf-8" />
-	<title>Save job</title>
-	<style>
-		body {
-			width: 320px;
-			padding: 16px;
-			font: 15px system-ui;
-			color: #202820;
-			background: #f8f7f3;
-		}
-		label,
-		input,
-		button {
-			display: block;
-			margin: 12px 0;
-		}
-		input {
-			box-sizing: border-box;
-			width: 100%;
-			padding: 8px;
-		}
-		button {
-			padding: 9px 16px;
-		}
-		p {
-			line-height: 1.5;
-		}
-		#status {
-			white-space: pre-wrap;
-		}
-	</style>
-	<h1>Save job</h1>
-	<p id="connection"></p>
-	<form id="connect">
-		<label for="server">Reactive Apply installation</label
-		><input id="server" type="url" placeholder="https://rxresu.me" required /><button>Connect</button>
-	</form>
-	<button id="capture" hidden>Capture this posting</button
-	><button id="open-sidepanel" hidden>Dock in Side Panel</button
-	><button id="fallback" hidden>Import URL or paste text</button
-	><button id="disconnect" hidden>Disconnect</button>
-	<p>
-		Only this posting's fields or selected text are captured. Review and correct before saving. No AI request is made.
-		Unsupported page? Select the posting text, or paste its URL/text in Applications.
-	</p>
-	<p id="status" role="status"></p>
-	<section id="packet-section" hidden>
-		<h2>Fill a reviewed packet (prototype)</h2>
-		<p>
-			Greenhouse, Lever and Ashby native-control candidates only; verified on synthetic forms. Framework/custom
-			controls, account/captcha and next pages are manual. No AI or submission. Imported copies can be stale.
-		</p>
-		<label for="packet-file">Reviewed application packet JSON</label
-		><input id="packet-file" type="file" accept="application/json,.json" />
-		<pre id="packet-summary" style="white-space: pre-wrap; overflow-wrap: anywhere"></pre>
-		<label
-			><input id="packet-reviewed" type="checkbox" />I reviewed this file's fields, answers, documents and exact
-			destination. Fill this page only.</label
-		>
-		<button id="fill-packet" disabled>Fill this page</button>
-		<pre id="fill-report" role="status" style="white-space: pre-wrap; overflow-wrap: anywhere"></pre>
-	</section>
-	<script type="module" src="popup.js"></script>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Reactive Apply</title>
+		<link rel="stylesheet" href="popup.css" />
+	</head>
+	<body>
+		<header>
+			<div class="brand">
+				<img class="brand-mark" src="brand.svg" width="28" height="28" alt="" />
+				<h1>Reactive Apply</h1>
+			</div>
+			<button
+				id="open-sidepanel"
+				class="icon-button"
+				type="button"
+				aria-label="Dock in side panel"
+				title="Dock in side panel"
+				hidden
+			>
+				<svg
+					width="20"
+					height="20"
+					viewBox="0 0 256 256"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="16"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<rect x="32" y="48" width="192" height="160" rx="8" />
+					<path d="M160 48v160" />
+				</svg>
+			</button>
+		</header>
+		<main>
+			<button id="capture" class="capture-button" type="button" disabled>
+				<span>Capture this posting</span>
+				<svg
+					width="20"
+					height="20"
+					viewBox="0 0 256 256"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="16"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M96 48H48v160h160v-48M144 48h64v64M112 144l96-96" />
+				</svg>
+			</button>
+			<p id="status" role="status" aria-live="polite"></p>
+		</main>
+		<section id="packet-section" hidden>
+			<h2>Fill a reviewed packet (prototype)</h2>
+			<p>
+				Greenhouse, Lever and Ashby native-control candidates only; verified on synthetic forms. Framework/custom
+				controls, account/captcha and next pages are manual. No AI or submission. Imported copies can be stale.
+			</p>
+			<label for="packet-file">Reviewed application packet JSON</label
+			><input id="packet-file" type="file" accept="application/json,.json" />
+			<pre id="packet-summary" style="white-space: pre-wrap; overflow-wrap: anywhere"></pre>
+			<label
+				><input id="packet-reviewed" type="checkbox" />I reviewed this file's fields, answers, documents and exact
+				destination. Fill this page only.</label
+			>
+			<button id="fill-packet" disabled>Fill this page</button>
+			<pre id="fill-report" role="status" style="white-space: pre-wrap; overflow-wrap: anywhere"></pre>
+		</section>
+		<script type="module" src="popup.js"></script>
+	</body>
 </html>

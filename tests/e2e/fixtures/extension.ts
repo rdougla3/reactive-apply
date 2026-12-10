@@ -60,10 +60,10 @@ export async function openExtensionAction(cdp: CDPSession, id: string, job: Page
 		});
 	}
 	try {
-		await expect.poll(() => evaluate('document.querySelector("#connection")?.textContent ?? ""')).not.toBe("");
+		await expect.poll(() => evaluate('document.querySelector("#capture")?.disabled')).toBe(false);
 	} catch (error) {
 		const bootstrap = await evaluate(
-			"JSON.stringify({url:location.href,ready:document.readyState,title:document.title,script:document.querySelector('script')?.src,bodyPresent:!!document.body,connectionPresent:!!document.querySelector('#connection'),storageAvailable:typeof chrome?.storage?.local})",
+			"JSON.stringify({url:location.href,ready:document.readyState,title:document.title,script:document.querySelector('script')?.src,bodyPresent:!!document.body,capturePresent:!!document.querySelector('#capture')})",
 		);
 		throw new Error(`Extension popup bootstrap failed: ${String(bootstrap)}`, { cause: error });
 	}
