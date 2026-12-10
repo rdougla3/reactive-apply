@@ -74,9 +74,12 @@ def router_config(backend, maintenance=False):
         proxy_set_header Connection $connection_upgrade;
         proxy_buffering off;
         proxy_request_buffering off;
+        proxy_buffer_size 32k;
+        proxy_buffers 8 16k;
         proxy_read_timeout 3600s;
         proxy_send_timeout 3600s;
-        client_max_body_size 100m;
+        # The backend enforces route-specific body limits (including 160 MiB RPC batches).
+        client_max_body_size 0;
     """
     locations = f"location / {{ {location} }}"
     if backend is not None and maintenance:
@@ -94,6 +97,7 @@ http {
     fastcgi_temp_path /tmp/fastcgi_temp;
     uwsgi_temp_path /tmp/uwsgi_temp;
     scgi_temp_path /tmp/scgi_temp;
+    large_client_header_buffers 4 16k;
     map $http_upgrade $connection_upgrade { default upgrade; '' ''; }
     server {
         listen 3000;

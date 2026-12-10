@@ -5,6 +5,7 @@ Never points at production services, creates application users, or sends email.
 """
 
 import argparse
+import http.client
 import json
 import os
 from pathlib import Path
@@ -88,6 +89,26 @@ FLAG_DISABLE_SIGNUPS=true
             config["health_url"] = f"http://127.0.0.1:{port}/api/health"
             config["public_health_url"] = config["health_url"]
             controller.health(config["health_url"], revision)
+            connection = http.client.HTTPConnection("127.0.0.1", int(port), timeout=5)
+            connection.request("GET", "/api/health", headers={"Cookie": "fixture=" + "x" * 10_000})
+            assert connection.getresponse().status == 200
+            connection.close()
+            # Headers only: compare direct/proxied handling without uploading 150 MiB or touching user data.
+            def large_request_headers(target_port):
+                connection = http.client.HTTPConnection("127.0.0.1", int(target_port), timeout=5)
+                connection.putrequest("OPTIONS", "/api/rpc")
+                connection.putheader("Origin", "http://localhost:3000")
+                connection.putheader("Access-Control-Request-Method", "POST")
+                connection.putheader("Content-Length", str(150 * 1024 * 1024))
+                connection.endheaders()
+                response_status = connection.getresponse().status
+                connection.close()
+                return response_status
+            direct_port = controller.inspect(old)["NetworkSettings"]["Ports"]["3000/tcp"][0]["HostPort"]
+            expected = large_request_headers(direct_port)
+            assert expected != 413
+            assert large_request_headers(port) == expected
+            print("PASS: proxy preserves large cookie headers and backend request-body limits", flush=True)
             def sql(query):
                 return command("docker", "exec", postgres, "psql", "-U", "fixture", "-d", "fixture",
                                "-At", "-v", "ON_ERROR_STOP=1", "-c", query).decode().strip()
