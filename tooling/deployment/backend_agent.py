@@ -45,6 +45,7 @@ def process(config, config_path):
     with (controller.directory / "deploy.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         controller.recover()
+        controller.recover_health()
     repository = config["repository"]
     completed_path = controller.directory / "completed-requests.json"
     completed = json.loads(completed_path.read_text()) if completed_path.exists() else []

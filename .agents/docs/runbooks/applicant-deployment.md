@@ -134,6 +134,9 @@ gracefully; Node drains HTTP and scheduled work before stopping. Long-lived conn
 bounded drain. Database changes have a maintenance window for backup, migration and readiness; ordinary releases
 keep the old backend available throughout candidate checks. A private transaction journal recovers an interrupted
 rollout before accepting another request. If restore fails, maintenance remains in place for operator recovery.
+The host agent also monitors the active release's Docker health, since the Compose watchdog now monitors the proxy.
+It waits for two minutes of unhealthy status, permits at most three restarts per hour with ten-minute cooldowns,
+and never restarts a candidate or interrupts a rollout/recovery transaction.
 
 Host installation (private config and credentials stay outside the checkout):
 

@@ -293,6 +293,30 @@ class Deployment:
             else:
                 self.rollback(transaction)
 
+    def recover_health(self):
+        # The existing Compose watchdog now sees the proxy. Keep equivalent recovery for its managed backend.
+        if self.journal_path.exists():
+            return
+        container = self.inspect(self.state()["container"])
+        current = container["State"]
+        path = self.directory / "health-recovery.json"
+        history = json.loads(path.read_text()) if path.exists() else {}
+        now = time.time()
+        attempts = [stamp for stamp in history.get("attempts", []) if now - stamp < 3600]
+        identity = container["Id"] + current["StartedAt"]
+        unhealthy = (current.get("Running") and not current.get("Restarting") and not current.get("Paused")
+                     and current.get("Health", {}).get("Status") == "unhealthy")
+        since = history.get("since") if history.get("identity") == identity else None
+        since = (since or now) if unhealthy else None
+        record = {"identity": identity, "since": since, "attempts": attempts}
+        if unhealthy and now - since >= 120 and len(attempts) < 3 and (not attempts or now - attempts[-1] >= 600):
+            # Reserve cooldown before restarting, including if Docker fails or the agent is interrupted.
+            record["attempts"].append(now)
+            atomic_json(path, record)
+            self.docker("restart", "--time", "120", self.state()["container"])
+        else:
+            atomic_json(path, record)
+
     def deploy(self, source, revision, inputs):
         self.recover()
         old = self.state()

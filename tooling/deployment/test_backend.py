@@ -227,6 +227,34 @@ class RolloutTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             router_config("backend; malicious")
 
+    def test_active_backend_health_recovery_is_delayed_bounded_and_skips_rollout_transactions(self):
+        container = {"Id": "fixture", "State": {"Running": True, "StartedAt": "initial",
+                                                  "Health": {"Status": "unhealthy"}}}
+        self.controller.inspect = lambda name: container
+        for now in (1000, 1100, 1121, 1150, 1722, 2323, 3000):
+            with patch("backend.time.time", return_value=now):
+                self.controller.recover_health()
+        restarts = [event for event in self.events if event[:2] == ("docker", "restart")]
+        self.assertEqual(len(restarts), 3)
+        self.controller.journal({"in_progress": True})
+        with patch("backend.time.time", return_value=5000):
+            self.controller.recover_health()
+        self.assertEqual(len([event for event in self.events if event[:2] == ("docker", "restart")]), 3)
+
+    def test_backend_health_recovery_resets_when_container_becomes_healthy(self):
+        container = {"Id": "fixture", "State": {"Running": True, "StartedAt": "initial",
+                                                  "Health": {"Status": "unhealthy"}}}
+        self.controller.inspect = lambda name: container
+        with patch("backend.time.time", return_value=1000):
+            self.controller.recover_health()
+        container["State"]["Health"]["Status"] = "healthy"
+        with patch("backend.time.time", return_value=1100):
+            self.controller.recover_health()
+        container["State"]["Health"]["Status"] = "unhealthy"
+        with patch("backend.time.time", return_value=1200):
+            self.controller.recover_health()
+        self.assertFalse(any(event[:2] == ("docker", "restart") for event in self.events))
+
 
 if __name__ == "__main__":
     unittest.main()
