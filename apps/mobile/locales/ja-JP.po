@@ -24,6 +24,10 @@ msgstr " と "
 msgid "· {0} time"
 msgstr "· {0}時間"
 
+#: src/features/today/screen.tsx
+msgid "· When you're ready"
+msgstr ""
+
 #. placeholder {0}: document.name
 #: src/features/documents/shared.tsx
 msgid "“{0}” archived"
@@ -254,11 +258,6 @@ msgstr "{0}個のキー"
 msgid "{0} may charge your account for this"
 msgstr "この処理で{0}からアカウントに請求される場合があります"
 
-#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
-#: src/features/job-feed/feed.tsx
-msgid "{0} new"
-msgstr "新着 {0} 件"
-
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -364,6 +363,10 @@ msgstr "{0}{1} · {3}問中{2}問目"
 msgid "{access} · last used {used}"
 msgstr "{access} · 最終使用：{used}"
 
+#: src/features/today/screen.tsx
+msgid "{activeSchedulesCount, plural, one {# schedule active} other {# schedules active}}"
+msgstr ""
+
 #: src/features/workspace/ApplyScreen.tsx
 msgid "{answerCount} answers saved"
 msgstr "{answerCount}件の回答を保存しました"
@@ -457,6 +460,10 @@ msgstr "{length}分"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · 次回の更新は24時間前"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
+msgstr ""
+
 #: src/features/builder/section/SectionScreen.tsx
 msgid "{n, plural, one {# column} other {# columns}}"
 msgstr "{n, plural, other {#列}}"
@@ -501,6 +508,10 @@ msgstr "{name} は 1 つの列を使用します"
 msgid "{names} come last in the text. Most systems still find them; some don't."
 msgstr "{names} はテキストの最後に来ます。ほとんどのシステムは依然としてそれらを見つけます。そうしない人もいます。"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "{newCount} new"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 msgid "{notes} notes"
 msgstr "{notes}件のメモ"
@@ -528,6 +539,10 @@ msgstr "求人情報から{requirementCount}件の要件を読み取りました
 #: src/features/settings/sign-out-copy.ts
 msgid "{total, plural, one {# change hasn't synced} other {# changes haven't synced}}"
 msgstr "{total, plural, other {#件の変更が未同期}}"
+
+#: src/features/job-feed/feed.tsx
+msgid "{unseenNewCount} new"
+msgstr ""
 
 #. placeholder {0}: requirements.length
 #: src/features/workspace/FitScreen.tsx
@@ -739,6 +754,10 @@ msgstr "アクション"
 msgid "Actions for {0}"
 msgstr "{0}の操作"
 
+#: src/features/today/screen.tsx
+msgid "active in pipeline"
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 msgid "Activity"
 msgstr "活動"
@@ -924,6 +943,10 @@ msgstr "概要を追加"
 msgid "Add tag"
 msgstr "タグを追加"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Add terms"
 msgstr "条件を追加"
@@ -1021,6 +1044,11 @@ msgstr "AI プロバイダーを読み込めませんでした。リロードし
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · プロダクトデザイナー · Lisbon"
+
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Aligns with {0} in your profile."
+msgstr ""
 
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "All"
@@ -1182,6 +1210,7 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "応募"
 
@@ -1191,6 +1220,7 @@ msgstr "応募済み"
 
 #: src/features/applications/model.ts
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/today/screen.tsx
 msgid "Applied"
 msgstr "応募済み"
 
@@ -1509,10 +1539,6 @@ msgstr "ブリーフィングの準備ができました"
 msgid "Bring in your resume"
 msgstr "履歴書を取り込む"
 
-#: src/features/today/screen.tsx
-msgid "Bring your resume"
-msgstr "履歴書を用意"
-
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Browser push alerts"
 msgstr ""
@@ -1811,6 +1837,10 @@ msgstr "Claudeと他1件"
 #: src/features/builder/design/presets.ts
 msgid "Clean"
 msgstr "シンプル"
+
+#: src/features/job-feed/feed.tsx
+msgid "Clear"
+msgstr "クリア"
 
 #: src/features/documents/library.tsx
 msgid "Clear filters"
@@ -2272,6 +2302,10 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Couldn't load opportunities right now."
+msgstr ""
+
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "レジュメの事実を読み込みまたは保存できませんでした。もう一度お試しください。"
@@ -2457,6 +2491,7 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "タイムゾーンを保存できませんでした。もう一度お試しください。"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
 
@@ -2621,6 +2656,18 @@ msgstr ""
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "履歴書を作成中"
+
+#: src/features/job-feed/format.ts
+msgid "Curated from {source} for your role discovery feed."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Curated roles matched to your preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Curated roles that match your experience, goals, and preferences."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Currency"
@@ -2865,11 +2912,20 @@ msgstr "「{name}」の接続を解除しますか?"
 msgid "Disconnected “{0}”."
 msgstr "「{0}」を切断しました。"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Discover"
+msgstr ""
+
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "求人探し"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Discovery filters"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
@@ -2901,6 +2957,10 @@ msgstr "閉じる"
 
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss selected jobs"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Dismiss setup"
 msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
@@ -3070,6 +3130,10 @@ msgstr "詳細を編集"
 msgid "Edit interview"
 msgstr "インタビューを編集する"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Edit preferences"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Edit terms"
 msgstr "条件を編集"
@@ -3149,6 +3213,10 @@ msgstr "メールアドレス"
 #: src/features/builder/check/issues.ts
 msgid "Email address won't be recognized"
 msgstr "メールアドレスが認識されません"
+
+#: src/features/today/screen.tsx
+msgid "Email not connected"
+msgstr ""
 
 #: src/features/auth/SignInScreen.tsx
 msgid "Email or username"
@@ -3577,6 +3645,11 @@ msgstr "職種と企業名を検出しました。保存前に確認してくだ
 msgid "Found through {0}"
 msgstr ""
 
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/format.ts
+msgid "Found through {0}."
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
 msgstr "自由形式"
@@ -3602,6 +3675,10 @@ msgstr "{0}から"
 #: src/features/career/preferences.tsx
 msgid "From {0} a {1}"
 msgstr "{1}あたり{0}から"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "From {source}"
+msgstr ""
 
 #: src/features/career/model.ts
 msgid "From a debrief"
@@ -3787,10 +3864,6 @@ msgstr "結果はどうでしたか？"
 msgid "How far they got"
 msgstr "選考の進み具合"
 
-#: src/features/today/screen.tsx
-msgid "How it works"
-msgstr "仕組み"
-
 #: src/features/documents/import.tsx
 msgid "How to read it"
 msgstr "読み方"
@@ -3872,10 +3945,6 @@ msgid "Import"
 msgstr "インポート"
 
 #: src/features/today/screen.tsx
-msgid "Import a file or start from a template"
-msgstr "ファイルを取り込むかテンプレートから開始"
-
-#: src/features/today/screen.tsx
 msgid "Import a PDF or Word file and we'll fill in every section. You can check each one after."
 msgstr "PDFまたはWordを取り込むと、各セクションが入力されます。後で個別に確認できます。"
 
@@ -3927,6 +3996,10 @@ msgstr "改善中…"
 msgid "in {days} days"
 msgstr "{days}日後"
 
+#: src/features/today/screen.tsx
+msgid "In progress"
+msgstr "進行中"
+
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "オファーのステージ、条件未入力"
@@ -3964,6 +4037,7 @@ msgstr "面接"
 
 #: src/features/applications/model.ts
 #: src/features/today/mail.tsx
+#: src/features/today/screen.tsx
 msgid "Interview"
 msgstr "面接"
 
@@ -4436,6 +4510,7 @@ msgid "Loading connection request…"
 msgstr "接続リクエストを読み込んでいます…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
 
@@ -4494,8 +4569,16 @@ msgstr "Lumenのカバーレター"
 msgid "Lumen posting"
 msgstr "Lumenの求人情報"
 
+#: src/features/today/screen.tsx
+msgid "Mail sync active"
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Mail sync paused"
 msgstr ""
 
 #: src/features/today/mail.tsx
@@ -4598,13 +4681,25 @@ msgstr "適合度"
 msgid "Match my resume"
 msgstr "履歴書を照合"
 
-#: src/features/today/screen.tsx
-msgid "Match the resume, write the letter, track it"
-msgstr "履歴書を合わせ、レターを書き、応募を管理"
+#: src/features/job-feed/format.ts
+msgid "Matched"
+msgstr ""
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 2).join(", ")
+#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {0}, with overlap on {1}."
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches your preferences for {0}."
 msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
@@ -4906,6 +5001,7 @@ msgstr "一度もない"
 
 #: src/features/documents/library.tsx
 #: src/features/documents/new.tsx
+#: src/features/job-feed/format.ts
 msgid "New"
 msgstr "新しい"
 
@@ -5045,6 +5141,10 @@ msgstr "歓迎条件"
 msgid "No"
 msgstr "いいえ"
 
+#: src/features/today/screen.tsx
+msgid "No active schedules"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "AI接続なし"
@@ -5137,8 +5237,16 @@ msgstr "「{debounced}」に一致する結果がありません。別の語句�
 msgid "No matching documents"
 msgstr "一致する書類がありません"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "No matching jobs yet"
+msgstr ""
+
 #: src/features/job-feed/feed.tsx
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "No matching roles for this filter."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5418,6 +5526,7 @@ msgid "Off"
 msgstr "オフ"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Offer"
 msgstr "内定"
 
@@ -5538,6 +5647,7 @@ msgstr "Onyx · インクブルー · クラシックな書体"
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open"
 msgstr "開く"
 
@@ -5549,11 +5659,19 @@ msgstr "先にロックされていない履歴書を開いてください。"
 msgid "Open application"
 msgstr "この応募類を開く"
 
+#: src/features/today/screen.tsx
+msgid "Open board"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Open briefing"
 msgstr "ブリーフィングを開く"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Discover"
+msgstr ""
 
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -5567,6 +5685,10 @@ msgstr "フィードバックページを開く"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "メールで開く"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open saved job"
+msgstr ""
 
 #: src/features/workspace/Recorder.tsx
 msgid "Open Settings"
@@ -5607,6 +5729,10 @@ msgstr "ファイルを開く"
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Opens this app's settings, where the phone sets its language"
 msgstr "言語を指定する、このアプリのデバイス設定を開きます"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Opportunities for you"
+msgstr ""
 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Optional"
@@ -6363,9 +6489,18 @@ msgstr "前日に通知"
 msgid "Reminder"
 msgstr "リマインダー"
 
+#: src/features/job-feed/format.ts
+msgid "Remote"
+msgstr "リモート"
+
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Remote only"
 msgstr "リモートのみ"
+
+#: src/features/job-feed/format.ts
+msgid "Remote role from {source} matching your discovery filters."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
@@ -6589,6 +6724,10 @@ msgstr "履歴書が変更されました。提案を再度確認してくださ
 msgid "Resume language"
 msgstr "履歴書の言語"
 
+#: src/features/today/screen.tsx
+msgid "Resume ready"
+msgstr ""
+
 #. placeholder {0}: dayMonth(sentOn, zone)
 #: src/features/applications/DetailScreen.tsx
 msgid "Resume sent {0}"
@@ -6610,6 +6749,7 @@ msgstr "レジュメ"
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 #: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
@@ -6691,6 +6831,10 @@ msgstr "右"
 msgid "Role"
 msgstr "職種"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Role preferences"
+msgstr ""
+
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "職種"
@@ -6698,6 +6842,10 @@ msgstr "職種"
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
 msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Roles, places and what matters to you. New roles are matched against them."
+msgstr "職種、勤務地、重視すること。新しい職種はこれらと照合されます。"
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6757,6 +6905,11 @@ msgstr "給与、応募日、送信した書類"
 msgid "Save"
 msgstr "保存"
 
+#. placeholder {0}: job.title
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Save {0}"
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 #: src/features/applications/parts.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -6764,6 +6917,7 @@ msgstr "保存"
 #: src/features/documents/new.tsx
 #: src/features/documents/search.tsx
 #: src/features/system/content.ts
+#: src/features/today/screen.tsx
 msgid "Save a job"
 msgstr "ジョブを保存する"
 
@@ -6837,6 +6991,7 @@ msgstr "文言を保存"
 #: src/features/applications/SaveJobScreen.tsx
 #: src/features/builder/entry/EntryScreen.tsx
 #: src/features/builder/shared/document.tsx
+#: src/features/today/screen.tsx
 msgid "Saved"
 msgstr "保存済み"
 
@@ -6859,6 +7014,10 @@ msgstr "保存した資料、適合度の結果、下書き"
 
 #: src/features/job-feed/feed.tsx
 msgid "Saved experience preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Saved to Applications"
 msgstr ""
 
 #: src/features/documents/library.tsx
@@ -6895,6 +7054,10 @@ msgstr "記憶が新しいうちに何があったか話してください。コ
 msgid "Schedule"
 msgstr "スケジュール"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Schedule active"
+msgstr ""
+
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -6907,6 +7070,11 @@ msgstr "予定を入れる"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "このサーバーではスケジュールされた作業を利用できません。サーバー管理者に設定を依頼してください。"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/today/screen.tsx
+msgid "Schedules"
+msgstr "スケジュール"
+
 #: src/features/builder/shared/model.ts
 msgid "School"
 msgstr "学校名"
@@ -6917,6 +7085,7 @@ msgstr "一次選考"
 
 #. Application stage: the first recruiter screen after applying.
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Screening"
 msgstr "スクリーニング"
 
@@ -6945,6 +7114,7 @@ msgstr "すべてを検索"
 msgid "Search facts"
 msgstr "事実を検索"
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Search jobs"
 msgstr ""
@@ -7086,6 +7256,11 @@ msgstr "サーバー：{0} ·"
 msgid "Set password"
 msgstr "パスワードを設定"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set preferences"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Set the document language when exporting."
 msgstr "エクスポート時に文書の言語を設定してください。"
@@ -7106,6 +7281,14 @@ msgstr "AIを設定すると、各要件を履歴書とナレッジに照らし�
 #: src/api/ai-consent.ts
 msgid "Set up web search in Settings before enabling discovery. AI is not required."
 msgstr "検出を有効にする前に、設定で Web 検索を設定してください。AI は必要ありません。"
+
+#: src/features/today/screen.tsx
+msgid "Set your preferences"
+msgstr "希望条件を設定"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
 msgid "Sets section titles, date words and text direction. Your content isn't translated."
@@ -7256,6 +7439,7 @@ msgstr "サイドバーは多くの場合、最後に読まれるか、メイン
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "サインイン"
@@ -7283,6 +7467,10 @@ msgstr "AIクライアントからサインインするか、APIキーを使用"
 #: src/features/auth/SignInScreen.tsx
 msgid "Sign in now"
 msgstr "今すぐサインイン"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
+msgstr ""
 
 #: src/features/settings/SettingsScreen.tsx
 msgid "Sign out"
@@ -7490,6 +7678,10 @@ msgstr "使うエピソード：{story} · 状況、課題、行動、結果、�
 msgid "Stress JS"
 msgstr "JS負荷テスト"
 
+#: src/features/job-feed/format.ts
+msgid "Strong match"
+msgstr ""
+
 #: src/features/builder/description/improve.ts
 msgid "stronger verb"
 msgstr "より力強い動詞"
@@ -7607,9 +7799,9 @@ msgstr "タグ（カンマ区切り）"
 msgid "Tags…"
 msgstr "タグ…"
 
-#: src/features/today/screen.tsx
-msgid "Tailor and apply"
-msgstr "調整して応募"
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Tailor for a job…"
@@ -8661,6 +8853,10 @@ msgstr "ビデオ通話"
 msgid "View"
 msgstr "ビュー"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "View posting"
+msgstr ""
+
 #. placeholder {0}: totals.data.downloads
 #: src/features/builder/share/activity-screen.tsx
 msgid "views in the last 30 days · {0} downloads"
@@ -8696,6 +8892,10 @@ msgstr "ボランティア"
 #: src/features/settings/AIScreen.tsx
 msgid "Web access"
 msgstr "ウェブアクセス"
+
+#: src/features/job-feed/format.ts
+msgid "Web discovery"
+msgstr ""
 
 #: src/features/job-feed/feed.tsx
 msgid "Web discovery is deferred. Collected jobs remain available."
@@ -8796,6 +8996,10 @@ msgstr "あなたの回答"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "What you sent"
 msgstr "あなたが送ったもの"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "What you're looking for"
+msgstr "探している仕事"
 
 #: src/features/today/screen.tsx
 msgid "When you're ready"
@@ -8921,6 +9125,7 @@ msgid "Working…"
 msgstr "処理…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/format.ts
 msgid "Workplace not stated"
 msgstr ""
 

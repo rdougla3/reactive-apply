@@ -24,6 +24,10 @@ msgstr " und "
 msgid "· {0} time"
 msgstr "· Zeit in {0}"
 
+#: src/features/today/screen.tsx
+msgid "· When you're ready"
+msgstr ""
+
 #. placeholder {0}: document.name
 #: src/features/documents/shared.tsx
 msgid "“{0}” archived"
@@ -254,11 +258,6 @@ msgstr "{0} Schlüssel"
 msgid "{0} may charge your account for this"
 msgstr "{0} kann dafür Gebühren berechnen"
 
-#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
-#: src/features/job-feed/feed.tsx
-msgid "{0} new"
-msgstr "{0} neu"
-
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -364,6 +363,10 @@ msgstr "{0}{1} · Frage {2} von {3}"
 msgid "{access} · last used {used}"
 msgstr "{access} · zuletzt verwendet {used}"
 
+#: src/features/today/screen.tsx
+msgid "{activeSchedulesCount, plural, one {# schedule active} other {# schedules active}}"
+msgstr ""
+
 #: src/features/workspace/ApplyScreen.tsx
 msgid "{answerCount} answers saved"
 msgstr "{answerCount} Antworten gespeichert"
@@ -457,6 +460,10 @@ msgstr "{length} Min."
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · nächste Aktualisierung 24 Std. vorher"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
+msgstr ""
+
 #: src/features/builder/section/SectionScreen.tsx
 msgid "{n, plural, one {# column} other {# columns}}"
 msgstr "{n, plural, one {# Spalte} other {# Spalten}}"
@@ -501,6 +508,10 @@ msgstr "{name} verwendet eine Spalte"
 msgid "{names} come last in the text. Most systems still find them; some don't."
 msgstr "{names} kommen im Text an letzter Stelle. Die meisten Systeme finden sie immer noch; manche nicht."
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "{newCount} new"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 msgid "{notes} notes"
 msgstr "{notes} Notizen"
@@ -528,6 +539,10 @@ msgstr "{requirementCount} Anforderungen aus der Stellenanzeige gelesen"
 #: src/features/settings/sign-out-copy.ts
 msgid "{total, plural, one {# change hasn't synced} other {# changes haven't synced}}"
 msgstr "{total, plural, one {# Änderung ist nicht synchronisiert} other {# Änderungen sind nicht synchronisiert}}"
+
+#: src/features/job-feed/feed.tsx
+msgid "{unseenNewCount} new"
+msgstr ""
 
 #. placeholder {0}: requirements.length
 #: src/features/workspace/FitScreen.tsx
@@ -739,6 +754,10 @@ msgstr "Aktionen"
 msgid "Actions for {0}"
 msgstr "Aktionen für {0}"
 
+#: src/features/today/screen.tsx
+msgid "active in pipeline"
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 msgid "Activity"
 msgstr "Aktivität"
@@ -924,6 +943,10 @@ msgstr "Zusammenfassung hinzufügen"
 msgid "Add tag"
 msgstr "Tag hinzufügen"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Add terms"
 msgstr "Konditionen hinzufügen"
@@ -1021,6 +1044,11 @@ msgstr "KI-Anbieter konnten nicht geladen werden. Neu laden, um es erneut zu ver
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · Produktdesigner · Lissabon"
+
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Aligns with {0} in your profile."
+msgstr ""
 
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "All"
@@ -1182,6 +1210,7 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "Bewerbungen"
 
@@ -1191,6 +1220,7 @@ msgstr "beworben"
 
 #: src/features/applications/model.ts
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/today/screen.tsx
 msgid "Applied"
 msgstr "Beworben"
 
@@ -1509,10 +1539,6 @@ msgstr "Briefing bereit"
 msgid "Bring in your resume"
 msgstr "Lebenslauf importieren"
 
-#: src/features/today/screen.tsx
-msgid "Bring your resume"
-msgstr "Lebenslauf mitbringen"
-
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Browser push alerts"
 msgstr ""
@@ -1811,6 +1837,10 @@ msgstr "Claude und 1 weiterer Anbieter"
 #: src/features/builder/design/presets.ts
 msgid "Clean"
 msgstr "Schlicht"
+
+#: src/features/job-feed/feed.tsx
+msgid "Clear"
+msgstr "Löschen"
 
 #: src/features/documents/library.tsx
 msgid "Clear filters"
@@ -2272,6 +2302,10 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Couldn't load opportunities right now."
+msgstr ""
+
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "Lebenslauffakten konnten nicht geladen oder gespeichert werden. Versuche es erneut."
@@ -2457,6 +2491,7 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "Die Zeitzone konnte nicht gespeichert werden. Versuchen Sie es erneut."
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
 
@@ -2621,6 +2656,18 @@ msgstr ""
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "Lebenslauf wird erstellt"
+
+#: src/features/job-feed/format.ts
+msgid "Curated from {source} for your role discovery feed."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Curated roles matched to your preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Curated roles that match your experience, goals, and preferences."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Currency"
@@ -2865,11 +2912,20 @@ msgstr "„{name}“ trennen?"
 msgid "Disconnected “{0}”."
 msgstr "Verbindung zu „{0}“ getrennt."
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Discover"
+msgstr ""
+
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "Stellensuche"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Discovery filters"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
@@ -2901,6 +2957,10 @@ msgstr "Ausblenden"
 
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss selected jobs"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Dismiss setup"
 msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
@@ -3070,6 +3130,10 @@ msgstr "Angaben bearbeiten"
 msgid "Edit interview"
 msgstr "Interview bearbeiten"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Edit preferences"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Edit terms"
 msgstr "Konditionen bearbeiten"
@@ -3149,6 +3213,10 @@ msgstr "E-Mail-Adresse"
 #: src/features/builder/check/issues.ts
 msgid "Email address won't be recognized"
 msgstr "E-Mail-Adresse wird nicht erkannt"
+
+#: src/features/today/screen.tsx
+msgid "Email not connected"
+msgstr ""
 
 #: src/features/auth/SignInScreen.tsx
 msgid "Email or username"
@@ -3577,6 +3645,11 @@ msgstr "Stelle und Unternehmen gefunden. Vor dem Speichern prüfen."
 msgid "Found through {0}"
 msgstr ""
 
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/format.ts
+msgid "Found through {0}."
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
 msgstr "Freiform"
@@ -3602,6 +3675,10 @@ msgstr "Von {0}"
 #: src/features/career/preferences.tsx
 msgid "From {0} a {1}"
 msgstr "Ab {0} pro {1}"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "From {source}"
+msgstr ""
 
 #: src/features/career/model.ts
 msgid "From a debrief"
@@ -3787,10 +3864,6 @@ msgstr "Wie ist es ausgegangen?"
 msgid "How far they got"
 msgstr "Wie weit die Bewerbungen kamen"
 
-#: src/features/today/screen.tsx
-msgid "How it works"
-msgstr "So funktioniert es"
-
 #: src/features/documents/import.tsx
 msgid "How to read it"
 msgstr "Lesehilfe"
@@ -3872,10 +3945,6 @@ msgid "Import"
 msgstr "Importieren"
 
 #: src/features/today/screen.tsx
-msgid "Import a file or start from a template"
-msgstr "Datei importieren oder mit einer Vorlage beginnen"
-
-#: src/features/today/screen.tsx
 msgid "Import a PDF or Word file and we'll fill in every section. You can check each one after."
 msgstr "Eine PDF- oder Word-Datei importieren, um alle Abschnitte auszufüllen. Jeder Abschnitt kann danach geprüft werden."
 
@@ -3927,6 +3996,10 @@ msgstr "Verbesserung…"
 msgid "in {days} days"
 msgstr "in {days} Tagen"
 
+#: src/features/today/screen.tsx
+msgid "In progress"
+msgstr "In Bearbeitung"
+
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "In der Angebotsphase, Konditionen nicht hinzugefügt"
@@ -3964,6 +4037,7 @@ msgstr "Vorstellungsgespräch"
 
 #: src/features/applications/model.ts
 #: src/features/today/mail.tsx
+#: src/features/today/screen.tsx
 msgid "Interview"
 msgstr "Interview"
 
@@ -4436,6 +4510,7 @@ msgid "Loading connection request…"
 msgstr "Verbindungsanfrage wird geladen…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
 
@@ -4494,8 +4569,16 @@ msgstr "Anschreiben für Lumen"
 msgid "Lumen posting"
 msgstr "Stellenanzeige von Lumen"
 
+#: src/features/today/screen.tsx
+msgid "Mail sync active"
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Mail sync paused"
 msgstr ""
 
 #: src/features/today/mail.tsx
@@ -4598,13 +4681,25 @@ msgstr "Abgleich"
 msgid "Match my resume"
 msgstr "Meinen Lebenslauf abgleichen"
 
-#: src/features/today/screen.tsx
-msgid "Match the resume, write the letter, track it"
-msgstr "Lebenslauf anpassen, Anschreiben verfassen, Bewerbung verfolgen"
+#: src/features/job-feed/format.ts
+msgid "Matched"
+msgstr ""
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 2).join(", ")
+#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {0}, with overlap on {1}."
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches your preferences for {0}."
 msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
@@ -4906,6 +5001,7 @@ msgstr "Niemals"
 
 #: src/features/documents/library.tsx
 #: src/features/documents/new.tsx
+#: src/features/job-feed/format.ts
 msgid "New"
 msgstr "Neu"
 
@@ -5045,6 +5141,10 @@ msgstr "Wünschenswert"
 msgid "No"
 msgstr "Nein"
 
+#: src/features/today/screen.tsx
+msgid "No active schedules"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "Keine KI-Verbindung"
@@ -5137,8 +5237,16 @@ msgstr "Keine Treffer für „{debounced}“. Andere Suchbegriffe versuchen."
 msgid "No matching documents"
 msgstr "Keine passenden Dokumente"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "No matching jobs yet"
+msgstr ""
+
 #: src/features/job-feed/feed.tsx
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "No matching roles for this filter."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5418,6 +5526,7 @@ msgid "Off"
 msgstr "Aus"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Offer"
 msgstr "Angebot"
 
@@ -5538,6 +5647,7 @@ msgstr "Onyx · Tintenblau · Klassische Schrift"
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open"
 msgstr "Öffnen"
 
@@ -5549,11 +5659,19 @@ msgstr "Zuerst einen entsperrten Lebenslauf öffnen."
 msgid "Open application"
 msgstr "Bewerbung öffnen"
 
+#: src/features/today/screen.tsx
+msgid "Open board"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Open briefing"
 msgstr "Briefing öffnen"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Discover"
+msgstr ""
 
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -5567,6 +5685,10 @@ msgstr "Feedbackseite öffnen"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "In Mail öffnen"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open saved job"
+msgstr ""
 
 #: src/features/workspace/Recorder.tsx
 msgid "Open Settings"
@@ -5607,6 +5729,10 @@ msgstr "Öffnen der Datei"
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Opens this app's settings, where the phone sets its language"
 msgstr "Öffnet die App-Einstellungen, in denen das Smartphone die Sprache festlegt"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Opportunities for you"
+msgstr ""
 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Optional"
@@ -6363,9 +6489,18 @@ msgstr "Am Vortag erinnern"
 msgid "Reminder"
 msgstr "Erinnerung"
 
+#: src/features/job-feed/format.ts
+msgid "Remote"
+msgstr "Remote"
+
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Remote only"
 msgstr "Nur remote"
+
+#: src/features/job-feed/format.ts
+msgid "Remote role from {source} matching your discovery filters."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
@@ -6589,6 +6724,10 @@ msgstr "Lebenslauf geändert. Vorschläge erneut prüfen."
 msgid "Resume language"
 msgstr "Sprache des Lebenslaufs"
 
+#: src/features/today/screen.tsx
+msgid "Resume ready"
+msgstr ""
+
 #. placeholder {0}: dayMonth(sentOn, zone)
 #: src/features/applications/DetailScreen.tsx
 msgid "Resume sent {0}"
@@ -6610,6 +6749,7 @@ msgstr "Lebensläufe"
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 #: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
@@ -6691,6 +6831,10 @@ msgstr "Rechts"
 msgid "Role"
 msgstr "Position"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Role preferences"
+msgstr ""
+
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "Positionen"
@@ -6698,6 +6842,10 @@ msgstr "Positionen"
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
 msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Roles, places and what matters to you. New roles are matched against them."
+msgstr "Positionen, Orte und was Ihnen wichtig ist. Neue Positionen werden damit abgeglichen."
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6757,6 +6905,11 @@ msgstr "Gehalt, Bewerbungsdatum, gesendete Dokumente"
 msgid "Save"
 msgstr "Speichern"
 
+#. placeholder {0}: job.title
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Save {0}"
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 #: src/features/applications/parts.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -6764,6 +6917,7 @@ msgstr "Speichern"
 #: src/features/documents/new.tsx
 #: src/features/documents/search.tsx
 #: src/features/system/content.ts
+#: src/features/today/screen.tsx
 msgid "Save a job"
 msgstr "Speichern Sie einen Job"
 
@@ -6837,6 +6991,7 @@ msgstr "Formulierung speichern"
 #: src/features/applications/SaveJobScreen.tsx
 #: src/features/builder/entry/EntryScreen.tsx
 #: src/features/builder/shared/document.tsx
+#: src/features/today/screen.tsx
 msgid "Saved"
 msgstr "Gespeichert"
 
@@ -6859,6 +7014,10 @@ msgstr "Gespeicherte Vorbereitungen, Eignungsergebnisse und Entwürfe"
 
 #: src/features/job-feed/feed.tsx
 msgid "Saved experience preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Saved to Applications"
 msgstr ""
 
 #: src/features/documents/library.tsx
@@ -6895,6 +7054,10 @@ msgstr "Erzähle, was passiert ist, solange die Erinnerung frisch ist. Der Coach
 msgid "Schedule"
 msgstr "Zeitplan"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Schedule active"
+msgstr ""
+
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -6907,6 +7070,11 @@ msgstr "Einplanen"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "Geplante Aufgaben sind auf diesem Server nicht verfügbar. Bitten Sie Ihre Serveradministration, sie zu konfigurieren."
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/today/screen.tsx
+msgid "Schedules"
+msgstr "Zeitpläne"
+
 #: src/features/builder/shared/model.ts
 msgid "School"
 msgstr "Schule"
@@ -6917,6 +7085,7 @@ msgstr "Erstgespräch"
 
 #. Application stage: the first recruiter screen after applying.
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Screening"
 msgstr "Screening"
 
@@ -6945,6 +7114,7 @@ msgstr "Alles durchsuchen"
 msgid "Search facts"
 msgstr "Fakten durchsuchen"
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Search jobs"
 msgstr ""
@@ -7086,6 +7256,11 @@ msgstr "Server: {0} ·"
 msgid "Set password"
 msgstr "Passwort festlegen"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set preferences"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Set the document language when exporting."
 msgstr "Legen Sie beim Export die Dokumentsprache fest."
@@ -7106,6 +7281,14 @@ msgstr "KI einrichten, um jede Anforderung mit Lebenslauf und Wissen abzugleiche
 #: src/api/ai-consent.ts
 msgid "Set up web search in Settings before enabling discovery. AI is not required."
 msgstr "Richten Sie die Websuche in den Einstellungen ein, bevor Sie die Entdeckung aktivieren. KI ist nicht erforderlich."
+
+#: src/features/today/screen.tsx
+msgid "Set your preferences"
+msgstr "Legen Sie Ihre Präferenzen fest"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
 msgid "Sets section titles, date words and text direction. Your content isn't translated."
@@ -7256,6 +7439,7 @@ msgstr "Seitenleisten werden oft zuletzt gelesen oder in die Hauptspalte eingef�
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "Anmelden"
@@ -7283,6 +7467,10 @@ msgstr "Über den KI-Client anmelden oder einen API-Schlüssel verwenden"
 #: src/features/auth/SignInScreen.tsx
 msgid "Sign in now"
 msgstr "Jetzt anmelden"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
+msgstr ""
 
 #: src/features/settings/SettingsScreen.tsx
 msgid "Sign out"
@@ -7490,6 +7678,10 @@ msgstr "Passende Geschichte: {story} · Situation, Aufgabe, Handlung, Ergebnis, 
 msgid "Stress JS"
 msgstr "JS belasten"
 
+#: src/features/job-feed/format.ts
+msgid "Strong match"
+msgstr ""
+
 #: src/features/builder/description/improve.ts
 msgid "stronger verb"
 msgstr "stärkeres Verb"
@@ -7607,9 +7799,9 @@ msgstr "Stichwörter, durch Kommas getrennt"
 msgid "Tags…"
 msgstr "Schlagworte…"
 
-#: src/features/today/screen.tsx
-msgid "Tailor and apply"
-msgstr "Anpassen und bewerben"
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Tailor for a job…"
@@ -8661,6 +8853,10 @@ msgstr "Videoanruf"
 msgid "View"
 msgstr "Sicht"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "View posting"
+msgstr ""
+
 #. placeholder {0}: totals.data.downloads
 #: src/features/builder/share/activity-screen.tsx
 msgid "views in the last 30 days · {0} downloads"
@@ -8696,6 +8892,10 @@ msgstr "Freiwillige Arbeit"
 #: src/features/settings/AIScreen.tsx
 msgid "Web access"
 msgstr "Webzugriff"
+
+#: src/features/job-feed/format.ts
+msgid "Web discovery"
+msgstr ""
 
 #: src/features/job-feed/feed.tsx
 msgid "Web discovery is deferred. Collected jobs remain available."
@@ -8796,6 +8996,10 @@ msgstr "Was du gesagt hast"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "What you sent"
 msgstr "Was Sie gesendet haben"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "What you're looking for"
+msgstr "Wonach Sie suchen"
 
 #: src/features/today/screen.tsx
 msgid "When you're ready"
@@ -8921,6 +9125,7 @@ msgid "Working…"
 msgstr "In Bearbeitung…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/format.ts
 msgid "Workplace not stated"
 msgstr ""
 

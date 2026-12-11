@@ -24,6 +24,10 @@ msgstr " และ "
 msgid "· {0} time"
 msgstr "· เวลา {0}"
 
+#: src/features/today/screen.tsx
+msgid "· When you're ready"
+msgstr ""
+
 #. placeholder {0}: document.name
 #: src/features/documents/shared.tsx
 msgid "“{0}” archived"
@@ -254,11 +258,6 @@ msgstr "คีย์ {0} รายการ"
 msgid "{0} may charge your account for this"
 msgstr "{0} อาจเรียกเก็บเงินจากบัญชีของคุณ"
 
-#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
-#: src/features/job-feed/feed.tsx
-msgid "{0} new"
-msgstr "ใหม่ {0}"
-
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -364,6 +363,10 @@ msgstr "{0}{1} · คำถาม {2} จาก {3}"
 msgid "{access} · last used {used}"
 msgstr "{access} · ใช้ล่าสุด {used}"
 
+#: src/features/today/screen.tsx
+msgid "{activeSchedulesCount, plural, one {# schedule active} other {# schedules active}}"
+msgstr ""
+
 #: src/features/workspace/ApplyScreen.tsx
 msgid "{answerCount} answers saved"
 msgstr "บันทึกคำตอบแล้ว {answerCount} ข้อ"
@@ -457,6 +460,10 @@ msgstr "{length} นาที"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · อัปเดตครั้งถัดไป 24 ชั่วโมงก่อนเริ่ม"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
+msgstr ""
+
 #: src/features/builder/section/SectionScreen.tsx
 msgid "{n, plural, one {# column} other {# columns}}"
 msgstr "{n, plural, other {# คอลัมน์}}"
@@ -501,6 +508,10 @@ msgstr "{name} ใช้หนึ่งคอลัมน์"
 msgid "{names} come last in the text. Most systems still find them; some don't."
 msgstr "{names} จะอยู่ท้ายข้อความ ระบบส่วนใหญ่ยังคงค้นหามันอยู่ บางคนทำไม่ได้"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "{newCount} new"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 msgid "{notes} notes"
 msgstr "บันทึกย่อ {notes} รายการ"
@@ -528,6 +539,10 @@ msgstr "อ่านข้อกำหนดจากประกาศแล้
 #: src/features/settings/sign-out-copy.ts
 msgid "{total, plural, one {# change hasn't synced} other {# changes haven't synced}}"
 msgstr "{total, plural, other {ยังไม่ได้ซิงค์ # การเปลี่ยนแปลง}}"
+
+#: src/features/job-feed/feed.tsx
+msgid "{unseenNewCount} new"
+msgstr ""
 
 #. placeholder {0}: requirements.length
 #: src/features/workspace/FitScreen.tsx
@@ -739,6 +754,10 @@ msgstr "การดำเนินการ"
 msgid "Actions for {0}"
 msgstr "การดำเนินการสำหรับ {0}"
 
+#: src/features/today/screen.tsx
+msgid "active in pipeline"
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 msgid "Activity"
 msgstr "กิจกรรม"
@@ -924,6 +943,10 @@ msgstr "เพิ่มสรุป"
 msgid "Add tag"
 msgstr "เพิ่มแท็ก"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Add terms"
 msgstr "เพิ่มเงื่อนไข"
@@ -1021,6 +1044,11 @@ msgstr "ไม่สามารถโหลดผู้ให้บริกา
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · นักออกแบบผลิตภัณฑ์ · Lisbon"
+
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Aligns with {0} in your profile."
+msgstr ""
 
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "All"
@@ -1182,6 +1210,7 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "ใบสมัคร"
 
@@ -1191,6 +1220,7 @@ msgstr "สมัครแล้ว"
 
 #: src/features/applications/model.ts
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/today/screen.tsx
 msgid "Applied"
 msgstr "สมัครแล้ว"
 
@@ -1509,10 +1539,6 @@ msgstr "สรุปย่อพร้อมแล้ว"
 msgid "Bring in your resume"
 msgstr "นำเข้าเรซูเม่ของคุณ"
 
-#: src/features/today/screen.tsx
-msgid "Bring your resume"
-msgstr "นำเรซูเม่ของคุณมา"
-
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Browser push alerts"
 msgstr ""
@@ -1811,6 +1837,10 @@ msgstr "Claude และอีก 1 ราย"
 #: src/features/builder/design/presets.ts
 msgid "Clean"
 msgstr "สะอาด"
+
+#: src/features/job-feed/feed.tsx
+msgid "Clear"
+msgstr "ล้าง"
 
 #: src/features/documents/library.tsx
 msgid "Clear filters"
@@ -2272,6 +2302,10 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Couldn't load opportunities right now."
+msgstr ""
+
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "โหลดหรือบันทึกข้อเท็จจริงจากเรซูเม่ไม่ได้ ลองอีกครั้ง"
@@ -2457,6 +2491,7 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "บันทึกเขตเวลาไม่ได้ ลองอีกครั้ง"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
 
@@ -2621,6 +2656,18 @@ msgstr ""
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "กำลังสร้างเรซูเม่"
+
+#: src/features/job-feed/format.ts
+msgid "Curated from {source} for your role discovery feed."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Curated roles matched to your preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Curated roles that match your experience, goals, and preferences."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Currency"
@@ -2865,11 +2912,20 @@ msgstr "ยกเลิกการเชื่อมต่อ “{name}” ห�
 msgid "Disconnected “{0}”."
 msgstr "ยกเลิกการเชื่อมต่อ “{0}” แล้ว"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Discover"
+msgstr ""
+
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "ค้นพบงาน"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Discovery filters"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
@@ -2901,6 +2957,10 @@ msgstr "อนุญาตให้ออกไป"
 
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss selected jobs"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Dismiss setup"
 msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
@@ -3070,6 +3130,10 @@ msgstr "แก้ไขรายละเอียด"
 msgid "Edit interview"
 msgstr "แก้ไขบทสัมภาษณ์"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Edit preferences"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Edit terms"
 msgstr "แก้ไขเงื่อนไข"
@@ -3149,6 +3213,10 @@ msgstr "ที่อยู่อีเมล"
 #: src/features/builder/check/issues.ts
 msgid "Email address won't be recognized"
 msgstr "ที่อยู่อีเมลจะไม่ได้รับการยอมรับ"
+
+#: src/features/today/screen.tsx
+msgid "Email not connected"
+msgstr ""
 
 #: src/features/auth/SignInScreen.tsx
 msgid "Email or username"
@@ -3577,6 +3645,11 @@ msgstr "พบตำแหน่งและบริษัทแล้ว ต�
 msgid "Found through {0}"
 msgstr ""
 
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/format.ts
+msgid "Found through {0}."
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
 msgstr "รูปแบบอิสระ"
@@ -3602,6 +3675,10 @@ msgstr "จาก {0}"
 #: src/features/career/preferences.tsx
 msgid "From {0} a {1}"
 msgstr "ตั้งแต่ {0} ต่อ{1}"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "From {source}"
+msgstr ""
 
 #: src/features/career/model.ts
 msgid "From a debrief"
@@ -3787,10 +3864,6 @@ msgstr "จบลงอย่างไร"
 msgid "How far they got"
 msgstr "ไปได้ไกลแค่ไหน"
 
-#: src/features/today/screen.tsx
-msgid "How it works"
-msgstr "วิธีทำงาน"
-
 #: src/features/documents/import.tsx
 msgid "How to read it"
 msgstr "วิธีอ่านผล"
@@ -3872,10 +3945,6 @@ msgid "Import"
 msgstr "นำเข้า"
 
 #: src/features/today/screen.tsx
-msgid "Import a file or start from a template"
-msgstr "นำเข้าไฟล์หรือเริ่มจากแม่แบบ"
-
-#: src/features/today/screen.tsx
 msgid "Import a PDF or Word file and we'll fill in every section. You can check each one after."
 msgstr "นำเข้า PDF หรือ Word แล้วเราจะกรอกทุกส่วนให้ คุณตรวจแต่ละส่วนได้ภายหลัง"
 
@@ -3927,6 +3996,10 @@ msgstr "กำลังปรับปรุง..."
 msgid "in {days} days"
 msgstr "ใน {days} วัน"
 
+#: src/features/today/screen.tsx
+msgid "In progress"
+msgstr "อยู่ระหว่างดำเนินการ"
+
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "อยู่ในขั้นตอนข้อเสนอ ยังไม่ได้เพิ่มเงื่อนไข"
@@ -3964,6 +4037,7 @@ msgstr "สัมภาษณ์"
 
 #: src/features/applications/model.ts
 #: src/features/today/mail.tsx
+#: src/features/today/screen.tsx
 msgid "Interview"
 msgstr "การสัมภาษณ์"
 
@@ -4436,6 +4510,7 @@ msgid "Loading connection request…"
 msgstr "กำลังโหลดคำขอเชื่อมต่อ…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
 
@@ -4494,8 +4569,16 @@ msgstr "จดหมายสมัครงาน Lumen"
 msgid "Lumen posting"
 msgstr "ประกาศ Lumen"
 
+#: src/features/today/screen.tsx
+msgid "Mail sync active"
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Mail sync paused"
 msgstr ""
 
 #: src/features/today/mail.tsx
@@ -4598,13 +4681,25 @@ msgstr "ความตรงกัน"
 msgid "Match my resume"
 msgstr "เทียบเรซูเม่ของฉัน"
 
-#: src/features/today/screen.tsx
-msgid "Match the resume, write the letter, track it"
-msgstr "ปรับเรซูเม่ เขียนจดหมาย ติดตามใบสมัคร"
+#: src/features/job-feed/format.ts
+msgid "Matched"
+msgstr ""
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 2).join(", ")
+#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {0}, with overlap on {1}."
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches your preferences for {0}."
 msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
@@ -4906,6 +5001,7 @@ msgstr "ไม่เคย"
 
 #: src/features/documents/library.tsx
 #: src/features/documents/new.tsx
+#: src/features/job-feed/format.ts
 msgid "New"
 msgstr "ใหม่"
 
@@ -5045,6 +5141,10 @@ msgstr "มีก็ดี"
 msgid "No"
 msgstr "ไม่"
 
+#: src/features/today/screen.tsx
+msgid "No active schedules"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "ไม่มีการเชื่อมต่อ AI"
@@ -5137,8 +5237,16 @@ msgstr "ไม่พบ “{debounced}” ลองใช้คำอื่น"
 msgid "No matching documents"
 msgstr "ไม่มีเอกสารตรงกัน"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "No matching jobs yet"
+msgstr ""
+
 #: src/features/job-feed/feed.tsx
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "No matching roles for this filter."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5418,6 +5526,7 @@ msgid "Off"
 msgstr "ปิด"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Offer"
 msgstr "ข้อเสนอ"
 
@@ -5538,6 +5647,7 @@ msgstr "Onyx · น้ำเงินหมึก · อักษรคลาส
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open"
 msgstr "เปิด"
 
@@ -5549,11 +5659,19 @@ msgstr "เปิดเรซูเม่ที่ไม่ได้ล็อก
 msgid "Open application"
 msgstr "เปิดใบสมัคร"
 
+#: src/features/today/screen.tsx
+msgid "Open board"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Open briefing"
 msgstr "เปิดสรุปย่อ"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Discover"
+msgstr ""
 
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -5567,6 +5685,10 @@ msgstr "เปิดหน้าความคิดเห็น"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "เปิดใน Mail"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open saved job"
+msgstr ""
 
 #: src/features/workspace/Recorder.tsx
 msgid "Open Settings"
@@ -5607,6 +5729,10 @@ msgstr "กำลังเปิดไฟล์"
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Opens this app's settings, where the phone sets its language"
 msgstr "เปิดการตั้งค่าแอปที่โทรศัพท์ใช้กำหนดภาษา"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Opportunities for you"
+msgstr ""
 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Optional"
@@ -6363,9 +6489,18 @@ msgstr "เตือนก่อนหนึ่งวัน"
 msgid "Reminder"
 msgstr "คำเตือน"
 
+#: src/features/job-feed/format.ts
+msgid "Remote"
+msgstr "ทำงานระยะไกล"
+
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Remote only"
 msgstr "ทางไกลเท่านั้น"
+
+#: src/features/job-feed/format.ts
+msgid "Remote role from {source} matching your discovery filters."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
@@ -6589,6 +6724,10 @@ msgstr "เรซูเม่เปลี่ยนแล้ว ตรวจข�
 msgid "Resume language"
 msgstr "ภาษาของเรซูเม่"
 
+#: src/features/today/screen.tsx
+msgid "Resume ready"
+msgstr ""
+
 #. placeholder {0}: dayMonth(sentOn, zone)
 #: src/features/applications/DetailScreen.tsx
 msgid "Resume sent {0}"
@@ -6610,6 +6749,7 @@ msgstr "เรซูเม่"
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 #: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
@@ -6691,6 +6831,10 @@ msgstr "ขวา"
 msgid "Role"
 msgstr "ตำแหน่งงาน"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Role preferences"
+msgstr ""
+
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "ตำแหน่งงาน"
@@ -6698,6 +6842,10 @@ msgstr "ตำแหน่งงาน"
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
 msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Roles, places and what matters to you. New roles are matched against them."
+msgstr "ตำแหน่งงาน สถานที่ และสิ่งที่สำคัญกับคุณ ตำแหน่งงานใหม่จะถูกจับคู่กับข้อมูลเหล่านี้"
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6757,6 +6905,11 @@ msgstr "เงินเดือน วันที่สมัคร เอก�
 msgid "Save"
 msgstr "บันทึก"
 
+#. placeholder {0}: job.title
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Save {0}"
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 #: src/features/applications/parts.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -6764,6 +6917,7 @@ msgstr "บันทึก"
 #: src/features/documents/new.tsx
 #: src/features/documents/search.tsx
 #: src/features/system/content.ts
+#: src/features/today/screen.tsx
 msgid "Save a job"
 msgstr "บันทึกงาน"
 
@@ -6837,6 +6991,7 @@ msgstr "บันทึกสำนวน"
 #: src/features/applications/SaveJobScreen.tsx
 #: src/features/builder/entry/EntryScreen.tsx
 #: src/features/builder/shared/document.tsx
+#: src/features/today/screen.tsx
 msgid "Saved"
 msgstr "บันทึกแล้ว"
 
@@ -6859,6 +7014,10 @@ msgstr "ข้อมูลเตรียมตัว ผลความเห�
 
 #: src/features/job-feed/feed.tsx
 msgid "Saved experience preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Saved to Applications"
 msgstr ""
 
 #: src/features/documents/library.tsx
@@ -6895,6 +7054,10 @@ msgstr "เล่าว่าเกิดอะไรขึ้นขณะที
 msgid "Schedule"
 msgstr "กำหนดการ"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Schedule active"
+msgstr ""
+
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -6907,6 +7070,11 @@ msgstr "กำหนดเวลาไว้"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "งานที่กำหนดเวลาไว้ไม่พร้อมใช้งานบนเซิร์ฟเวอร์นี้ ขอให้ผู้ดูแลเซิร์ฟเวอร์ตั้งค่า"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/today/screen.tsx
+msgid "Schedules"
+msgstr "กำหนดการ"
+
 #: src/features/builder/shared/model.ts
 msgid "School"
 msgstr "โรงเรียน"
@@ -6917,6 +7085,7 @@ msgstr "คัดกรอง"
 
 #. Application stage: the first recruiter screen after applying.
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Screening"
 msgstr "การคัดกรอง"
 
@@ -6945,6 +7114,7 @@ msgstr "ค้นหาทุกอย่าง"
 msgid "Search facts"
 msgstr "ค้นหาข้อเท็จจริง"
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Search jobs"
 msgstr ""
@@ -7086,6 +7256,11 @@ msgstr "เซิร์ฟเวอร์: {0} ·"
 msgid "Set password"
 msgstr "ตั้งรหัสผ่าน"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set preferences"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Set the document language when exporting."
 msgstr "ตั้งค่าภาษาของเอกสารเมื่อส่งออก"
@@ -7106,6 +7281,14 @@ msgstr "ตั้งค่า AI เพื่อเทียบแต่ละ�
 #: src/api/ai-consent.ts
 msgid "Set up web search in Settings before enabling discovery. AI is not required."
 msgstr "ตั้งค่าการค้นหาเว็บในการตั้งค่าก่อนเปิดใช้งานการค้นพบ ไม่จำเป็นต้องใช้ AI"
+
+#: src/features/today/screen.tsx
+msgid "Set your preferences"
+msgstr "ตั้งค่าความชอบของคุณ"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
 msgid "Sets section titles, date words and text direction. Your content isn't translated."
@@ -7256,6 +7439,7 @@ msgstr "แถบด้านข้างมักจะถูกอ่านค
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "เข้าสู่ระบบ"
@@ -7283,6 +7467,10 @@ msgstr "เข้าสู่ระบบจากไคลเอนต์ AI �
 #: src/features/auth/SignInScreen.tsx
 msgid "Sign in now"
 msgstr "ลงชื่อเข้าใช้ตอนนี้"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
+msgstr ""
 
 #: src/features/settings/SettingsScreen.tsx
 msgid "Sign out"
@@ -7490,6 +7678,10 @@ msgstr "เรื่องเล่าที่ใช้: {story} · สถา�
 msgid "Stress JS"
 msgstr "ทดสอบภาระ JS"
 
+#: src/features/job-feed/format.ts
+msgid "Strong match"
+msgstr ""
+
 #: src/features/builder/description/improve.ts
 msgid "stronger verb"
 msgstr "คำกริยาที่หนักแน่นขึ้น"
@@ -7607,9 +7799,9 @@ msgstr "แท็ก คั่นด้วยจุลภาค"
 msgid "Tags…"
 msgstr "แท็ก..."
 
-#: src/features/today/screen.tsx
-msgid "Tailor and apply"
-msgstr "ปรับและสมัคร"
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Tailor for a job…"
@@ -8661,6 +8853,10 @@ msgstr "วิดีโอคอล"
 msgid "View"
 msgstr "ดู"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "View posting"
+msgstr ""
+
 #. placeholder {0}: totals.data.downloads
 #: src/features/builder/share/activity-screen.tsx
 msgid "views in the last 30 days · {0} downloads"
@@ -8696,6 +8892,10 @@ msgstr "อาสาสมัคร"
 #: src/features/settings/AIScreen.tsx
 msgid "Web access"
 msgstr "การเข้าถึงเว็บ"
+
+#: src/features/job-feed/format.ts
+msgid "Web discovery"
+msgstr ""
 
 #: src/features/job-feed/feed.tsx
 msgid "Web discovery is deferred. Collected jobs remain available."
@@ -8796,6 +8996,10 @@ msgstr "สิ่งที่คุณพูด"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "What you sent"
 msgstr "สิ่งที่คุณส่ง"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "What you're looking for"
+msgstr "สิ่งที่คุณกำลังมองหา"
 
 #: src/features/today/screen.tsx
 msgid "When you're ready"
@@ -8921,6 +9125,7 @@ msgid "Working…"
 msgstr "ทำงาน…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/format.ts
 msgid "Workplace not stated"
 msgstr ""
 

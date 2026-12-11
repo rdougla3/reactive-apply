@@ -36,6 +36,7 @@ type NavItem = {
 		| "/dashboard"
 		| "/dashboard/documents"
 		| "/dashboard/applications"
+		| "/dashboard/discover"
 		| "/dashboard/career"
 		| "/dashboard/archive"
 		| "/dashboard/trash";
@@ -47,7 +48,7 @@ type NavItem = {
 	badge?: number;
 };
 
-/** The four places, then Archive and Trash. Counts appear once loaded; a zero shows nothing. */
+/** The five places, then Archive and Trash. Counts appear once loaded; a zero shows nothing. */
 function useNavItems() {
 	const needsYou = useNeedsYouCount();
 	const { data: counts } = useQuery(orpc.documents.counts.queryOptions());
@@ -75,7 +76,8 @@ function useNavItems() {
 					}
 				: {}),
 		},
-		{ to: "/dashboard/career", icon: "compass", label: t`Career` },
+		{ to: "/dashboard/discover", icon: "compass", label: t`Discover` },
+		{ to: "/dashboard/career", icon: "stairs", label: t`Career` },
 	];
 	// Always shown; documents and applications share it.
 	const trash: NavItem = {
@@ -482,7 +484,7 @@ function RailTip({ label, icon, filled = false, count: value, waiting, children 
 	);
 }
 
-/** Phones: Today · Documents · Applications · Career. Search and the account are in each page's header. */
+/** Phones: Today · Documents · Applications · Discover · Career. Search and the account are in each page's header. */
 function MobileTabs() {
 	const { t } = useLingui();
 	const { items } = useNavItems();
@@ -491,7 +493,7 @@ function MobileTabs() {
 	return (
 		<nav
 			aria-label={t`Main`}
-			className="sticky bottom-0 z-30 grid min-h-16 grid-cols-4 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] [view-transition-name:app-nav]"
+			className="sticky bottom-0 z-30 grid min-h-16 grid-cols-5 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] [view-transition-name:app-nav]"
 		>
 			{items.map(({ to, icon, label, badge: waiting }) => {
 				const current = isCurrent(to);

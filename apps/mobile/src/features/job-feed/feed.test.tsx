@@ -107,3 +107,11 @@ it("bulk saves selected jobs while keeping the review screen open", async () => 
 	await waitFor(() => expect(client.jobFeed.tailor).toHaveBeenCalledWith({ id: "job" }, expect.anything()));
 	expect(mockPush).not.toHaveBeenCalled();
 });
+
+it("auto-expands a focused posting and marks it seen when arriving from Today", async () => {
+	const view = await render(wrap(<DiscoveryFeed focusedJobId="job" />));
+	await view.findByText("Engineer");
+	await waitFor(() =>
+		expect(client.jobFeed.markSeen).toHaveBeenCalledWith({ ids: ["job"] }, { context: { scope: "synthetic-account" } }),
+	);
+});

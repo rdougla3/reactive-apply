@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { Client } from "pg";
 import { expect, test } from "../fixtures/test";
 
-test("new accounts can triage mail, undo a dismissal, and open a discovered Draft in Apply", async ({
+test("new accounts can triage mail on Today, explore postings in Discover, and open a Draft in Apply", async ({
 	authPage: page,
 	account,
 }, info) => {
@@ -36,6 +36,7 @@ test("new accounts can triage mail, undo a dismissal, and open a discovered Draf
 			"https://github.com/reactive-resume/reactive-resume",
 		);
 		await page.screenshot({ path: info.outputPath("reactive-apply-home.png"), fullPage: true, animations: "disabled" });
+
 		await page.goto("/dashboard/");
 		await expect(page.getByRole("heading", { name: "Start with your resume", exact: true })).toBeVisible();
 		await expect(
@@ -44,6 +45,13 @@ test("new accounts can triage mail, undo a dismissal, and open a discovered Draf
 				{ exact: true },
 			),
 		).toBeVisible();
+
+		// Verify 5-item navigation order: Today, Documents, Applications, Discover (4th), Career (5th).
+		const nav = page.getByRole("navigation", { name: "Main" });
+		const navLinks = nav.getByRole("link");
+		await expect(navLinks.filter({ hasText: "Discover" })).toHaveAttribute("href", "/dashboard/discover");
+		await expect(navLinks.filter({ hasText: "Career" })).toHaveAttribute("href", "/dashboard/career");
+
 		const ready = page.getByRole("region", { name: "When you're ready", exact: true });
 		const links = ready.getByRole("link");
 		await expect(links).toHaveCount(5);
@@ -85,17 +93,33 @@ test("new accounts can triage mail, undo a dismissal, and open a discovered Draf
 		await ready.getByRole("link", { name: /^Connect your email/ }).click();
 		await page.waitForURL("**/dashboard/settings/preferences#mail-sync");
 		await expect(page.locator("#mail-sync").getByRole("heading", { name: "Mail sync and push alerts" })).toBeVisible();
+
 		await page.goto("/dashboard/");
-		const feed = page.getByRole("region", { name: "Matched jobs" });
-		await expect(feed.getByRole("heading", { name: "Platform engineer" })).toBeVisible();
+		const opportunities = page.getByRole("region", { name: "Opportunities for you" });
+		await expect(opportunities.getByRole("heading", { name: "Platform engineer" })).toBeVisible();
 		await expect(page.getByRole("button", { name: "Add as applied" })).toBeVisible();
 		await page.screenshot({ path: info.outputPath("applicant-today.png"), fullPage: true, animations: "disabled" });
-		await feed.getByRole("button", { name: "Not for me" }).click();
-		await expect(feed.getByRole("heading", { name: "Platform engineer" })).toHaveCount(0);
-		await page.getByRole("button", { name: "Undo", exact: true }).click();
-		await expect(feed.getByRole("heading", { name: "Platform engineer" })).toBeVisible();
+
+		// Confirm unmatched receipt in Needs you.
 		await page.getByRole("button", { name: "Add as applied" }).click();
 		await expect(page.getByRole("button", { name: "Add as applied" })).toHaveCount(0);
+		await expect(page.getByRole("region", { name: "In progress" })).toBeVisible();
+
+		// View posting from Today's Opportunity Card navigates to Discover with the job focused & expanded.
+		await opportunities.getByRole("link", { name: "View posting" }).first().click();
+		await page.waitForURL(`**/dashboard/discover?job=${jobId}`);
+		await expect(page.getByRole("heading", { level: 1, name: "Discover" })).toBeVisible();
+		await expect(
+			page.getByRole("region", { name: "What you're looking for" }).getByRole("link", { name: /preferences/i }),
+		).toHaveAttribute("href", "/dashboard/career/knowledge/preferences");
+
+		const feed = page.getByRole("region", { name: "Matched jobs" });
+		await expect(feed.getByRole("button", { name: "Platform engineer" })).toHaveAttribute("aria-expanded", "true");
+		await feed.getByRole("button", { name: "Not for me" }).click();
+		await expect(feed.getByRole("button", { name: "Platform engineer" })).toHaveCount(0);
+		await page.getByRole("button", { name: "Undo", exact: true }).click();
+		await expect(feed.getByRole("button", { name: "Platform engineer" })).toBeVisible();
+
 		await feed.getByRole("button", { name: "Save job" }).click();
 		await page.waitForURL(/\/dashboard\/applications\/[^/]+\/apply/);
 		const id = /applications\/([^/]+)/.exec(page.url())?.[1];
@@ -106,6 +130,7 @@ test("new accounts can triage mail, undo a dismissal, and open a discovered Draf
 			status: "saved",
 			jobDescription: "Build reliable services with Python and PostgreSQL.",
 		});
+
 		await page.goto("/dashboard/settings/preferences");
 		await page.getByRole("textbox", { name: "Excluded keywords, one per line" }).fill("Travel required");
 		await page.getByRole("checkbox", { name: "Senior", exact: true }).check();

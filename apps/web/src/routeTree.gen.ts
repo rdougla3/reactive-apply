@@ -35,6 +35,7 @@ import { Route as DashboardIndexRouteImport } from "./routes/dashboard/index";
 import { Route as DashboardArchiveRouteImport } from "./routes/dashboard/archive";
 import { Route as DashboardCareerRouteRouteImport } from "./routes/dashboard/career/route";
 import { Route as DashboardCoverLettersRouteImport } from "./routes/dashboard/cover-letters";
+import { Route as DashboardDiscoverRouteImport } from "./routes/dashboard/discover";
 import { Route as DashboardDocumentsRouteImport } from "./routes/dashboard/documents";
 import { Route as DashboardSettingsRouteRouteImport } from "./routes/dashboard/settings/route";
 import { Route as DashboardTrashRouteImport } from "./routes/dashboard/trash";
@@ -192,6 +193,11 @@ const DashboardCareerRouteRoute = DashboardCareerRouteRouteImport.update({
 const DashboardCoverLettersRoute = DashboardCoverLettersRouteImport.update({
   id: "/cover-letters",
   path: "/cover-letters",
+  getParentRoute: () => DashboardRouteRoute,
+} as any);
+const DashboardDiscoverRoute = DashboardDiscoverRouteImport.update({
+  id: "/discover",
+  path: "/discover",
   getParentRoute: () => DashboardRouteRoute,
 } as any);
 const DashboardDocumentsRoute = DashboardDocumentsRouteImport.update({
@@ -383,6 +389,7 @@ export interface FileRoutesByFullPath {
   "/builder/kit": typeof BuilderKitRoute;
   "/dashboard/archive": typeof DashboardArchiveRoute;
   "/dashboard/cover-letters": typeof DashboardCoverLettersRoute;
+  "/dashboard/discover": typeof DashboardDiscoverRoute;
   "/dashboard/documents": typeof DashboardDocumentsRoute;
   "/dashboard/trash": typeof DashboardTrashRoute;
   "/feedback/$token": typeof FeedbackTokenRoute;
@@ -432,6 +439,7 @@ export interface FileRoutesByTo {
   "/builder/kit": typeof BuilderKitRoute;
   "/dashboard/archive": typeof DashboardArchiveRoute;
   "/dashboard/cover-letters": typeof DashboardCoverLettersRoute;
+  "/dashboard/discover": typeof DashboardDiscoverRoute;
   "/dashboard/documents": typeof DashboardDocumentsRoute;
   "/dashboard/trash": typeof DashboardTrashRoute;
   "/feedback/$token": typeof FeedbackTokenRoute;
@@ -490,6 +498,7 @@ export interface FileRoutesById {
   "/builder/kit": typeof BuilderKitRoute;
   "/dashboard/archive": typeof DashboardArchiveRoute;
   "/dashboard/cover-letters": typeof DashboardCoverLettersRoute;
+  "/dashboard/discover": typeof DashboardDiscoverRoute;
   "/dashboard/documents": typeof DashboardDocumentsRoute;
   "/dashboard/trash": typeof DashboardTrashRoute;
   "/feedback/$token": typeof FeedbackTokenRoute;
@@ -549,6 +558,7 @@ export interface FileRouteTypes {
     | "/builder/kit"
     | "/dashboard/archive"
     | "/dashboard/cover-letters"
+    | "/dashboard/discover"
     | "/dashboard/documents"
     | "/dashboard/trash"
     | "/feedback/$token"
@@ -598,6 +608,7 @@ export interface FileRouteTypes {
     | "/builder/kit"
     | "/dashboard/archive"
     | "/dashboard/cover-letters"
+    | "/dashboard/discover"
     | "/dashboard/documents"
     | "/dashboard/trash"
     | "/feedback/$token"
@@ -655,6 +666,7 @@ export interface FileRouteTypes {
     | "/builder/kit"
     | "/dashboard/archive"
     | "/dashboard/cover-letters"
+    | "/dashboard/discover"
     | "/dashboard/documents"
     | "/dashboard/trash"
     | "/feedback/$token"
@@ -882,6 +894,13 @@ declare module "@tanstack/react-router" {
       path: "/cover-letters";
       fullPath: "/dashboard/cover-letters";
       preLoaderRoute: typeof DashboardCoverLettersRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
+    "/dashboard/discover": {
+      id: "/dashboard/discover";
+      path: "/discover";
+      fullPath: "/dashboard/discover";
+      preLoaderRoute: typeof DashboardDiscoverRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
     "/dashboard/documents": {
@@ -1232,6 +1251,7 @@ interface DashboardRouteRouteChildren {
   DashboardSettingsRouteRoute: typeof DashboardSettingsRouteRouteWithChildren;
   DashboardArchiveRoute: typeof DashboardArchiveRoute;
   DashboardCoverLettersRoute: typeof DashboardCoverLettersRoute;
+  DashboardDiscoverRoute: typeof DashboardDiscoverRoute;
   DashboardDocumentsRoute: typeof DashboardDocumentsRoute;
   DashboardTrashRoute: typeof DashboardTrashRoute;
   DashboardIndexRoute: typeof DashboardIndexRoute;
@@ -1247,6 +1267,7 @@ const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardSettingsRouteRoute: DashboardSettingsRouteRouteWithChildren,
   DashboardArchiveRoute: DashboardArchiveRoute,
   DashboardCoverLettersRoute: DashboardCoverLettersRoute,
+  DashboardDiscoverRoute: DashboardDiscoverRoute,
   DashboardDocumentsRoute: DashboardDocumentsRoute,
   DashboardTrashRoute: DashboardTrashRoute,
   DashboardIndexRoute: DashboardIndexRoute,

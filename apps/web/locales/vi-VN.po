@@ -40,6 +40,10 @@ msgstr " Bản tóm tắt của bạn đã sẵn sàng: các câu hỏi có th�
 msgid ", with {0}"
 msgstr ", cùng {0}"
 
+#: src/features/career/today.tsx
+msgid "· When you're ready:"
+msgstr ""
+
 #. placeholder {0}: issue.title
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "“{0}”"
@@ -401,6 +405,11 @@ msgstr "{0, plural, other {# lời đề nghị đã lưu}}"
 #: src/features/career/workspace/answer-library.tsx
 msgid "{0, plural, one {# saved} other {# saved}}"
 msgstr "{0, plural, other {Đã lưu #}}"
+
+#. placeholder {0}: activeSchedules.length
+#: src/features/career/today.tsx
+msgid "{0, plural, one {# schedule active} other {# schedules active}}"
+msgstr ""
 
 #. placeholder {0}: step.sections
 #. placeholder {0}: summary.sections
@@ -891,10 +900,8 @@ msgstr "{0} dòng"
 msgid "{0} min"
 msgstr "{0} phút"
 
-#. placeholder {0}: i18n.number(unread)
-#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
-#: src/features/career/today.tsx
-#: src/features/job-feed/recommended-feed.tsx
+#. placeholder {0}: i18n.number(newCount)
+#: src/features/job-feed/opportunities-section.tsx
 msgid "{0} new"
 msgstr "{0} mới"
 
@@ -1014,6 +1021,11 @@ msgstr "Xem trước mẫu sơ yếu lý lịch {0}"
 #: src/features/feedback/review-page.tsx
 msgid "{0} sees your name with it."
 msgstr "{0} sẽ thấy tên bạn kèm theo."
+
+#. placeholder {0}: selected.length
+#: src/features/job-feed/recommended-feed.tsx
+msgid "{0} selected"
+msgstr ""
 
 #. placeholder {0}: i18n.number(report.skippedChecks)
 #: src/features/ats-checker/report/score-header.tsx
@@ -1151,6 +1163,10 @@ msgstr "{automaticNames} lấy từ múi giờ của bạn. Tìm kiếm trên we
 #: src/features/documents/new-document-dialog.tsx
 msgid "{base} (copy)"
 msgstr "{base} (bản sao)"
+
+#: src/features/job-feed/discover-page.tsx
+msgid "{boardsCount, plural, one {# tracked board} other {# tracked boards}}"
+msgstr ""
 
 #: src/features/settings/account/sessions.tsx
 msgid "{browser} on {system}"
@@ -1417,6 +1433,10 @@ msgstr "{entry} không có ngày tháng và đọc như một câu bị cắt ra
 msgid "{entry} names the role but not what you did, so it adds no keywords."
 msgstr "{entry} đặt tên cho vai trò chứ không phải tên bạn đã làm nên không thêm từ khóa nào."
 
+#: src/features/job-feed/discover-page.tsx
+msgid "{excludedCount, plural, one {# excluded keyword} other {# excluded keywords}}"
+msgstr ""
+
 #: src/features/career/knowledge/stories.tsx
 #: src/features/career/role-suggestions.tsx
 msgid "{factCount, plural, one {# fact} other {# facts}}"
@@ -1552,6 +1572,10 @@ msgstr "{made, plural, other {Đã đặt # thành riêng tư}}"
 #: src/features/documents/document-actions.tsx
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, other {Đã đặt # thành công khai}}"
+
+#: src/features/job-feed/discover-page.tsx
+msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
+msgstr ""
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "{mentions, plural, one {found in # place} other {found in # places}}"
@@ -1825,17 +1849,8 @@ msgstr "{title} đã xóa"
 msgid "{title} for {name}"
 msgstr "{title} cho {name}"
 
-#: src/features/career/today.tsx
-msgid "{title} is off"
-msgstr "{title} đang tắt"
-
-#: src/features/career/today.tsx
-msgid "{title} is on"
-msgstr "{title} đang bật"
-
 #. placeholder {0}: when(saved.nextRunAt)
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "{title} is on · next {0}"
 msgstr "{title} đang bật · lần tới {0}"
 
@@ -1849,7 +1864,6 @@ msgid "{title} moved to position {position} of {0}"
 msgstr "Đã chuyển {title} đến vị trí {position} / {0}"
 
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "{title} paused"
 msgstr "Đã tạm dừng {title}"
 
@@ -1901,6 +1915,10 @@ msgstr "{unmatched, plural, other {Chọn nơi chuyển # giai đoạn trước 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "{unresolved, plural, one {# citation didn't match anything the assistant could read.} other {# citations didn't match anything the assistant could read.}}"
 msgstr "{unresolved, plural, other {# trích dẫn không khớp với nội dung nào mà trợ lý có thể đọc.}}"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "{unseenNewCount} new"
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "{value} a month"
@@ -2038,7 +2056,6 @@ msgstr "2 tập tin"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "2 hours before"
 msgstr "Trước 2 giờ"
 
@@ -2076,7 +2093,6 @@ msgstr "2021 – Hiện tại"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "24 hours before"
 msgstr "Trước 24 giờ"
 
@@ -2514,6 +2530,14 @@ msgstr "Tích cực"
 msgid "Active (4)"
 msgstr ""
 
+#: src/features/career/today.tsx
+msgid "Active applications across your pipeline and the documents you edited most recently."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "active in pipeline"
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "Activity"
 msgstr "Hoạt động"
@@ -2746,6 +2770,7 @@ msgid "Add experience"
 msgstr "Thêm kinh nghiệm"
 
 #: src/features/career/career-page.tsx
+#: src/features/career/today.tsx
 #: src/features/career/workspace/fit.tsx
 msgid "Add facts"
 msgstr "Thêm dữ kiện"
@@ -2829,6 +2854,10 @@ msgstr "Thêm khoảng trắng giữa các phần để người đọc có th�
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "Add stage"
 msgstr "Thêm giai đoạn"
+
+#: src/features/job-feed/discover-page.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+msgstr ""
 
 #: src/features/applications/next-step.ts
 msgid "Add the date when you have it"
@@ -3107,6 +3136,11 @@ msgstr "Căn trái"
 msgid "Align right"
 msgstr "Căn phải"
 
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Aligns with {0} in your profile."
+msgstr ""
+
 #: src/features/career/knowledge/facts.tsx
 msgid "all"
 msgstr "tất cả"
@@ -3131,6 +3165,10 @@ msgstr "Tất cả hồ sơ ứng tuyển"
 #: src/features/applications/components/export-applications-sheet.tsx
 msgid "All applications, including closed"
 msgstr "Tất cả hồ sơ ứng tuyển, kể cả đã đóng"
+
+#: src/features/career/today.tsx
+msgid "All documents"
+msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "All employers"
@@ -3492,6 +3530,7 @@ msgstr "Không gian hồ sơ ứng tuyển"
 #: src/features/career/career-page.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/coach.tsx
+#: src/features/career/today.tsx
 #: src/features/career/workspace/shell.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
@@ -3527,6 +3566,7 @@ msgid "Applications to export"
 msgstr "Hồ sơ ứng tuyển để xuất"
 
 #: src/features/applications/stages.ts
+#: src/features/career/today.tsx
 #: src/features/homepage/email-preview.tsx
 msgid "Applied"
 msgstr "Đã ứng tuyển"
@@ -5041,6 +5081,7 @@ msgid "Clean typography"
 msgstr "Kiểu chữ gọn gàng"
 
 #: src/features/applications/components/detail/next-step-card.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Clear"
 msgstr "Xóa"
@@ -5519,6 +5560,10 @@ msgstr ""
 msgid "Connect another…"
 msgstr "Kết nối cái khác…"
 
+#: src/features/career/today.tsx
+msgid "Connect email"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Connect Gmail"
 msgstr ""
@@ -5920,7 +5965,6 @@ msgid "Couldn't change the schedule. Try again."
 msgstr "Không thể thay đổi lịch trình. Hãy thử lại."
 
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Couldn't change this schedule. Try again."
 msgstr "Không thể thay đổi lịch trình này. Hãy thử lại."
 
@@ -6513,6 +6557,7 @@ msgstr "Không thể lưu thẻ. Hãy thử lại."
 msgid "Couldn't save the timezone. Try again."
 msgstr "Không thể lưu múi giờ. Hãy thử lại."
 
+#: src/features/job-feed/opportunities-section.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
@@ -7009,6 +7054,14 @@ msgstr "Lãnh đạo đa chức năng"
 msgid "CSV data"
 msgstr "Dữ liệu CSV"
 
+#: src/features/job-feed/format.ts
+msgid "Curated from {source} for your role discovery feed."
+msgstr ""
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Curated roles that match your experience, goals, and preferences."
+msgstr ""
+
 #: src/features/career/currency-select.tsx
 #: src/features/career/offer-entry.tsx
 #: src/features/career/workspace/messages.tsx
@@ -7106,7 +7159,6 @@ msgid "Czech"
 msgstr "Tiếng Séc"
 
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Daily at {clock} · next {next}"
 msgstr "Hằng ngày lúc {clock} · lần tới {next}"
 
@@ -7585,6 +7637,13 @@ msgstr "Đã ngắt kết nối “{name}”."
 msgid "Disconnecting your {providerName} account…"
 msgstr "Đang ngắt kết nối tài khoản {providerName} của bạn…"
 
+#: src/features/command-palette/pages/navigation.tsx
+#: src/features/job-feed/discover-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/discover.tsx
+msgid "Discover"
+msgstr ""
+
 #: src/features/homepage/page.tsx
 msgid "Discover & clip roles"
 msgstr ""
@@ -7595,6 +7654,10 @@ msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Discovery"
+msgstr ""
+
+#: src/features/job-feed/discover-page.tsx
+msgid "Discovery filters"
 msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
@@ -7612,6 +7675,10 @@ msgstr "Miễn nhiệm"
 
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Dismiss selected jobs"
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Dismiss setup"
 msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
@@ -7713,7 +7780,6 @@ msgstr "Xong"
 
 #. placeholder {0}: day(row.nextRunAt)
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Done · {0}"
 msgstr "Xong · {0}"
 
@@ -8145,6 +8211,10 @@ msgstr "Chỉnh sửa điều khoản lời đề nghị"
 msgid "Edit posting"
 msgstr "Chỉnh sửa tin tuyển dụng"
 
+#: src/features/job-feed/discover-page.tsx
+msgid "Edit preferences"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Edit profile"
 msgstr "Chỉnh sửa hồ sơ"
@@ -8299,6 +8369,10 @@ msgstr "đã lưu email và điện thoại"
 msgid "Email copies are unavailable on this server. In-app notifications still appear in Today."
 msgstr "Máy chủ này không hỗ trợ gửi bản sao qua email. Thông báo trong ứng dụng vẫn hiển thị trong Hôm nay."
 
+#: src/features/career/today.tsx
+msgid "Email not connected"
+msgstr ""
+
 #. Label for login identifier input that accepts email or username
 #: src/features/auth/pages/login.tsx
 msgid "Email or username"
@@ -8324,6 +8398,10 @@ msgstr "Nhúng tất cả font khi xuất tệp, để các ký tự hiển th�
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Employer"
 msgstr "Nhà tuyển dụng"
+
+#: src/features/career/today.tsx
+msgid "Employer replies, follow-ups, and schedule results appear here."
+msgstr ""
 
 #: src/features/career/workspace/application-packet.tsx
 msgid "Employer-form packet"
@@ -8563,7 +8641,6 @@ msgid "Estimated overflow change: {change} lines."
 msgstr "Thay đổi phần tràn ước tính: {change} dòng."
 
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Every {days} days at {clock} · next {next}"
 msgstr "Mỗi {days} ngày lúc {clock} · lần tới {next}"
 
@@ -8686,6 +8763,10 @@ msgstr "Hết hạn"
 #: src/features/settings/ai/api-keys.tsx
 msgid "expires {0}"
 msgstr "hết hạn {0}"
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Explore in Discover"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Explore templates"
@@ -8827,7 +8908,6 @@ msgstr "Thất bại"
 
 #. placeholder {0}: day(row.nextRunAt)
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Failed · {0} · open to check it"
 msgstr "Thất bại · {0} · mở để kiểm tra"
 
@@ -9005,6 +9085,10 @@ msgstr "Tìm phần"
 #: src/features/career/shared.tsx
 msgid "Finding what works"
 msgstr "Đang tìm điều hiệu quả"
+
+#: src/features/career/today.tsx
+msgid "Finish setup"
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Finnish"
@@ -9346,6 +9430,11 @@ msgstr "Đã tìm thấy vị trí và công ty trên trang. Hãy xem lại chi 
 msgid "Found through {0}"
 msgstr ""
 
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/format.ts
+msgid "Found through {0}."
+msgstr ""
+
 #: src/features/homepage/page.tsx
 msgid "Free and open-source · No credit card or AI key required to start"
 msgstr ""
@@ -9408,6 +9497,10 @@ msgstr "từ “{0}”"
 msgid "From {0}"
 msgstr "Từ {0}"
 
+#: src/features/job-feed/opportunities-section.tsx
+msgid "From {source}"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "From <0>Preferences</0>. A question mark means the posting doesn't say."
 msgstr "Từ <0>Tùy chọn</0>. Dấu chấm hỏi nghĩa là tin tuyển dụng không nêu."
@@ -9468,10 +9561,6 @@ msgstr "Từ sơ yếu lý lịch của bạn"
 #: src/features/career/workspace/application-packet.tsx
 msgid "From your reviewed application profile"
 msgstr "Từ hồ sơ ứng viên bạn đã xem lại"
-
-#: src/features/career/today.tsx
-msgid "From your schedules"
-msgstr "Từ lịch trình của bạn"
 
 #: src/features/career/workspace/practise.tsx
 msgid "From your story"
@@ -10307,6 +10396,7 @@ msgstr "Trong điều khoản khác, không so sánh"
 
 #: src/features/career/offer-entry.tsx
 #: src/features/career/offers.tsx
+#: src/features/career/today.tsx
 msgid "In progress"
 msgstr "Đang tiến hành"
 
@@ -11115,7 +11205,6 @@ msgid "Last message {0}"
 msgstr "Tin nhắn cuối {0}"
 
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Last run failed · open to check it"
 msgstr "Lần chạy gần nhất thất bại · mở để kiểm tra"
 
@@ -11860,8 +11949,16 @@ msgctxt "Template style tag"
 msgid "Magenta accent"
 msgstr "Nhấn màu đỏ tía"
 
+#: src/features/career/today.tsx
+msgid "Mail sync active"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Mail sync paused"
 msgstr ""
 
 #: src/features/career/today.tsx
@@ -11952,7 +12049,6 @@ msgstr "Tiếng Mã Lai"
 msgid "Malayalam"
 msgstr "Tiếng Malayalam"
 
-#: src/features/career/today.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/account/sessions.tsx
 msgid "Manage"
@@ -12091,6 +12187,11 @@ msgstr "Chủ đề hệ thống trận đấu"
 msgid "Match this posting"
 msgstr "Phù hợp với tin tuyển dụng này"
 
+#: src/features/job-feed/format.ts
+msgid "Matched"
+msgstr ""
+
+#: src/features/command-palette/pages/navigation.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Matched jobs"
 msgstr ""
@@ -12109,9 +12210,20 @@ msgstr ""
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
+#. placeholder {0}: matches.slice(0, 2).join(", ")
+#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {0}, with overlap on {1}."
+msgstr ""
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Phù hợp với sơ yếu lý lịch ({summary})."
+
+#. placeholder {0}: matches.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches your preferences for {0}."
+msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/recommended-feed.tsx
@@ -12356,7 +12468,6 @@ msgstr "Thêm: Xóa kết nối"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Morning of"
 msgstr "Sáng hôm đó"
 
@@ -12730,6 +12841,8 @@ msgstr "chưa từng dùng"
 
 #: src/features/career/coach.tsx
 #: src/features/documents/document-card.tsx
+#: src/features/job-feed/format.ts
+#: src/features/job-feed/recommended-feed.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "New"
 msgstr "Mới"
@@ -12811,10 +12924,6 @@ msgstr "Mật khẩu mới"
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "New resume"
 msgstr "Sơ yếu lý lịch mới"
-
-#: src/features/career/today.tsx
-msgid "New roles, reminders and finished briefings appear here."
-msgstr "Vị trí mới, lời nhắc và bản tóm tắt đã xong sẽ hiện ở đây."
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -12918,6 +13027,10 @@ msgstr "Chưa có tài khoản? Bạn tạo tài khoản trước, tệp sẽ ch
 #: src/features/applications/components/interview-dialog.tsx
 msgid "No active applications."
 msgstr "Không có đơn xin việc đang hoạt động."
+
+#: src/features/career/today.tsx
+msgid "No active schedules"
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "No AI provider is used for this operation."
@@ -13136,6 +13249,10 @@ msgstr "Không còn được hỗ trợ bởi: {0}"
 #: src/routes/dashboard/applications/index.tsx
 msgid "No matching applications"
 msgstr "Không có hồ sơ ứng tuyển phù hợp"
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "No matching jobs yet"
+msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
@@ -13672,7 +13789,6 @@ msgid "Nothing recorded as sent."
 msgstr "Chưa có gì được ghi nhận là đã gửi."
 
 #: src/features/applications/components/calendar-view.tsx
-#: src/features/career/today.tsx
 msgid "Nothing scheduled yet."
 msgstr "Chưa lên lịch gì."
 
@@ -14096,6 +14212,7 @@ msgstr "mở"
 #: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/documents/document-actions.tsx
+#: src/features/job-feed/opportunities-section.tsx
 #: src/features/trash/trash-page.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Open"
@@ -14122,10 +14239,18 @@ msgid "Open application"
 msgstr "Mở hồ sơ ứng tuyển"
 
 #: src/features/career/today.tsx
+msgid "Open board"
+msgstr ""
+
+#: src/features/career/today.tsx
 #: src/features/career/workspace/overview.tsx
 #: src/features/career/workspace/saved.tsx
 msgid "Open briefing"
 msgstr "Mở bản tóm tắt"
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Open Discover"
+msgstr ""
 
 #: src/features/applications/components/detail/activity.tsx
 #: src/features/career/today.tsx
@@ -14189,6 +14314,10 @@ msgstr "Câu hỏi còn bỏ ngỏ"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open resume"
 msgstr "Mở sơ yếu lý lịch"
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Open saved job"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open sent version"
@@ -14283,6 +14412,14 @@ msgstr "Mở với tên và thông tin liên hệ của bạn. Không cần đi�
 msgctxt "Template style tag"
 msgid "Operations"
 msgstr "Vận hành"
+
+#: src/features/command-palette/pages/navigation.tsx
+msgid "Opportunities"
+msgstr ""
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Opportunities for you"
+msgstr ""
 
 #: src/features/career/knowledge/stories.tsx
 #: src/features/career/workspace/prepare-review.tsx
@@ -14755,7 +14892,6 @@ msgid "Paused"
 msgstr ""
 
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Paused · {line}"
 msgstr "Đã tạm dừng · {line}"
 
@@ -15683,7 +15819,6 @@ msgstr "Nâng cao bảng thiết kế"
 
 #. placeholder {0}: day(row.nextRunAt)
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Ran {0} · done for this interview"
 msgstr "Đã chạy {0} · hoàn tất cho buổi phỏng vấn này"
 
@@ -16306,6 +16441,8 @@ msgstr "từ xa"
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/offers.tsx
+#: src/features/job-feed/format.ts
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote"
 msgstr "Từ xa"
 
@@ -16320,9 +16457,14 @@ msgstr "chỉ từ xa"
 
 #: src/features/career/offers.tsx
 #: src/features/homepage/page.tsx
+#: src/features/job-feed/discover-page.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Remote only"
 msgstr "Chỉ từ xa"
+
+#: src/features/job-feed/format.ts
+msgid "Remote role from {source} matching your discovery filters."
+msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Remote, Hybrid, a city…"
@@ -16908,6 +17050,10 @@ msgstr "PDF sơ yếu lý lịch"
 msgid "Resume proposals"
 msgstr "Đề xuất cho CV"
 
+#: src/features/career/today.tsx
+msgid "Resume ready"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Resume recorded as sent"
 msgstr "Đã ghi nhận sơ yếu lý lịch là đã gửi"
@@ -17158,6 +17304,10 @@ msgstr "Tìm vị trí"
 msgid "Role of person {0}"
 msgstr "Vai trò của người {0}"
 
+#: src/features/job-feed/discover-page.tsx
+msgid "Role preferences"
+msgstr ""
+
 #: src/features/ai/usage.tsx
 msgid "Role suggestions"
 msgstr "Gợi ý vị trí"
@@ -17166,10 +17316,18 @@ msgstr "Gợi ý vị trí"
 msgid "Role, company or location"
 msgstr "Vai trò, công ty hoặc vị trí"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Role, company, or keyword…"
+msgstr ""
+
 #: src/features/career/coach-chat.tsx
 #: src/features/resume/editor/write/entries.tsx
 msgid "Roles"
 msgstr "Vị trí"
+
+#: src/features/job-feed/discover-page.tsx
+msgid "Roles collected from tracked boards and scheduled web discovery, matched to your preferences."
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
@@ -17256,7 +17414,6 @@ msgstr ""
 
 #. placeholder {0}: day(row.nextRunAt)
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Running · {0}"
 msgstr "Đang chạy · {0}"
 
@@ -17315,6 +17472,11 @@ msgstr "Mẫu hiển thị 3/5"
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Save"
 msgstr "Lưu"
+
+#. placeholder {0}: job.title
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Save {0}"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/career/today.tsx
@@ -17529,6 +17691,7 @@ msgstr "đã lưu"
 
 #: src/features/applications/stages.ts
 #: src/features/career/knowledge/preferences.tsx
+#: src/features/career/today.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -17642,6 +17805,10 @@ msgstr "Vừa lưu"
 msgid "Saved offers"
 msgstr "Lời đề nghị đã lưu"
 
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Saved to Applications"
+msgstr ""
+
 #: src/features/documents/new-document-dialog.tsx
 msgid "Saved to Applications as a saved job, then linked to the copy. No AI request is made."
 msgstr "Đã lưu vào Hồ sơ ứng tuyển dưới dạng công việc đã lưu, rồi liên kết với bản sao. Không có yêu cầu AI nào được thực hiện."
@@ -17715,6 +17882,10 @@ msgstr "Quét mã QR bằng ứng dụng xác thực của bạn, hoặc sao ch�
 msgid "Scan this with your authenticator app."
 msgstr "Quét mã này bằng ứng dụng xác thực."
 
+#: src/features/job-feed/discover-page.tsx
+msgid "Schedule active"
+msgstr ""
+
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Schedule an interview"
 msgstr "Lên lịch phỏng vấn"
@@ -17746,6 +17917,10 @@ msgstr ""
 msgid "Schedule it"
 msgstr "Lên lịch"
 
+#: src/features/career/today.tsx
+msgid "Schedule needs attention"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Schedule saved"
 msgstr "Đã lưu lịch trình"
@@ -17765,6 +17940,7 @@ msgstr "Máy chủ này không hỗ trợ tác vụ theo lịch."
 #: src/features/career/career-page.tsx
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
+#: src/features/job-feed/discover-page.tsx
 #: src/routes/dashboard/career/schedules.tsx
 msgid "Schedules"
 msgstr "Lịch trình"
@@ -17780,6 +17956,7 @@ msgstr ""
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
 #: src/features/applications/stages.ts
+#: src/features/career/today.tsx
 msgid "Screening"
 msgstr "Sàng lọc"
 
@@ -17872,6 +18049,7 @@ msgstr "Tìm phông chữ…"
 msgid "Search for an icon"
 msgstr "Tìm kiếm biểu tượng"
 
+#: src/features/command-palette/pages/navigation.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Search jobs"
 msgstr ""
@@ -18330,6 +18508,12 @@ msgstr "Do bạn đặt"
 msgid "Set password"
 msgstr "Đặt mật khẩu"
 
+#: src/features/career/today.tsx
+#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Set preferences"
+msgstr ""
+
 #: src/features/homepage/page.tsx
 msgid "Set target roles and salary/remote requirements in Career → Preferences, and optionally enable Gmail, IMAP, or Hosted Link Hub in Settings → Preferences."
 msgstr ""
@@ -18370,6 +18554,10 @@ msgstr "Thiết lập ứng dụng xác thực của bạn"
 #: src/features/career/today.tsx
 msgid "Set your preferences"
 msgstr "Đặt tùy chọn của bạn"
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Set your target roles and preferences, or browse incoming roles in Discover."
+msgstr ""
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/resume/editor/design/style-groups.tsx
@@ -19471,6 +19659,10 @@ msgstr "Cần cải thiện"
 msgid "Strikethrough"
 msgstr "Gạch ngang"
 
+#: src/features/job-feed/format.ts
+msgid "Strong match"
+msgstr ""
+
 #: src/features/resume/editor/write/improve.tsx
 msgid "Stronger verb"
 msgstr "Động từ mạnh hơn"
@@ -19684,6 +19876,7 @@ msgid "Tags…"
 msgstr "Thẻ…"
 
 #: src/features/homepage/page.tsx
+#: src/features/job-feed/opportunities-section.tsx
 msgid "Tailor & draft"
 msgstr ""
 
@@ -22432,6 +22625,10 @@ msgstr "Xem"
 msgid "View full size"
 msgstr "Xem kích thước đầy đủ"
 
+#: src/features/job-feed/opportunities-section.tsx
+msgid "View posting"
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "View posting on {host}"
 msgstr "Xem tin tuyển dụng trên {host}"
@@ -22576,6 +22773,10 @@ msgstr "Địa chỉ web"
 msgid "Web destination: {0}."
 msgstr "Đích đến web: {0}."
 
+#: src/features/job-feed/format.ts
+msgid "Web discovery"
+msgstr ""
+
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Web discovery is deferred. Collected jobs remain available."
 msgstr ""
@@ -22630,7 +22831,6 @@ msgid "Website"
 msgstr "Trang web"
 
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Weekly at {clock} · next {next}"
 msgstr "Hằng tuần lúc {clock} · lần tới {next}"
 
@@ -22937,6 +23137,7 @@ msgid "What you'll send"
 msgstr "Những gì bạn sẽ gửi"
 
 #: src/features/career/knowledge/preferences.tsx
+#: src/features/job-feed/discover-page.tsx
 msgid "What you're looking for"
 msgstr "Bạn đang tìm gì"
 
@@ -23198,6 +23399,7 @@ msgstr "Đang làm việc trên bản sao. {name} không thay đổi."
 msgid "Working on a copy. The resume it came from is unchanged."
 msgstr "Đang làm việc trên bản sao. Sơ yếu lý lịch gốc không thay đổi."
 
+#: src/features/job-feed/format.ts
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Workplace not stated"
 msgstr ""
@@ -23726,6 +23928,10 @@ msgstr "Lề trang của bạn rất hẹp."
 #: src/features/assistant/conversation.tsx
 msgid "Your message is kept."
 msgstr "Tin nhắn của bạn vẫn được giữ."
+
+#: src/features/career/today.tsx
+msgid "Your most recently edited resumes and cover letters appear here."
+msgstr ""
 
 #: src/features/feedback/review-page.tsx
 msgid "Your name"

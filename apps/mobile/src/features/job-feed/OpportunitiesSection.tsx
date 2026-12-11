@@ -1,0 +1,188 @@
+import { t } from "@lingui/core/macro";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "expo-router";
+import { useState } from "react";
+import { View } from "react-native";
+import {
+	buildOpportunityRationale,
+	formatJobSource,
+	formatSalaryShort,
+	formatWorkplaceLabel,
+	getOpportunityBadge,
+} from "./format";
+import { client } from "@/api/client";
+import { getAccountScope } from "@/auth/session";
+import { Badge, Button, Card, Icon, IconButton, Monogram, SectionHeading, Text, showToast } from "@/ui";
+
+const monogram = (company: string) => {
+	const words = company.split(/\s+/).filter(Boolean);
+	return (words.length > 1 ? `${words[0]?.[0] ?? ""}${words[1]?.[0] ?? ""}` : company.slice(0, 2)).toUpperCase();
+};
+
+export function OpportunitiesSection() {
+	const scope = getAccountScope();
+	const router = useRouter();
+	const cache = useQueryClient();
+	const [savedMap, setSavedMap] = useState<Record<string, string>>({});
+
+	const jobs = useQuery({
+		queryKey: ["discovery", scope, "today-featured"],
+		queryFn: () => client.jobFeed.recommended({ limit: 4 }, { context: { scope: scope ?? undefined } }),
+		enabled: Boolean(scope),
+	});
+
+	const refresh = async () => {
+		await cache.invalidateQueries({ queryKey: ["discovery", scope] });
+	};
+
+	const tailor = useMutation({
+		mutationFn: (id: string) => client.jobFeed.tailor({ id }, { context: { scope: scope ?? undefined } }),
+		onSuccess: async ({ applicationId }) => {
+			if (scope !== getAccountScope()) return;
+			await cache.invalidateQueries();
+			if (scope !== getAccountScope()) return;
+			router.push(`/applications/${applicationId}/apply`);
+		},
+		onError: () => showToast({ message: t`Couldn't save this job. Refresh the feed and try again.` }),
+	});
+
+	const bookmark = useMutation({
+		mutationFn: (id: string) => client.jobFeed.tailor({ id }, { context: { scope: scope ?? undefined } }),
+		onSuccess: async ({ applicationId }, id) => {
+			if (scope !== getAccountScope()) return;
+			setSavedMap((current) => ({ ...current, [id]: applicationId }));
+			await cache.invalidateQueries();
+			if (scope !== getAccountScope()) return;
+			showToast({
+				message: t`Saved to Applications`,
+				action: {
+					label: t`Open`,
+					onPress: () => {
+						if (scope === getAccountScope()) router.push(`/applications/${applicationId}/apply`);
+					},
+				},
+			});
+		},
+		onError: () => showToast({ message: t`Couldn't save this job. Refresh the feed and try again.` }),
+	});
+
+	const newCount = jobs.data?.filter((job) => job.unseen && job.newToday).length ?? 0;
+	const featured = (jobs.data ?? []).slice(0, 3);
+
+	return (
+		<>
+			<SectionHeading
+				title={t`Opportunities for you`}
+				count={newCount > 0 ? t`${newCount} new` : undefined}
+				action={t`Discover`}
+				onAction={() => router.push("/discover")}
+			/>
+			<View style={{ paddingHorizontal: 24, paddingBottom: 8 }}>
+				<Text variant="small" color="ink3">
+					{t`Curated roles that match your experience, goals, and preferences.`}
+				</Text>
+			</View>
+
+			{jobs.isError ? (
+				<Card style={{ marginHorizontal: 24, marginTop: 4 }}>
+					<Text variant="ui" color="ink2">
+						{t`Couldn't load opportunities right now.`}
+					</Text>
+					<Button label={t`Retry`} size="sm" onPress={() => void jobs.refetch()} />
+				</Card>
+			) : jobs.isPending ? (
+				<View style={{ paddingHorizontal: 24, paddingVertical: 8 }}>
+					<Text variant="small" color="ink3">
+						{t`Loading jobs…`}
+					</Text>
+				</View>
+			) : featured.length === 0 ? (
+				<Card style={{ marginHorizontal: 24, marginTop: 4 }}>
+					<Text variant="label">{t`No matching jobs yet`}</Text>
+					<Text variant="small" color="ink2">
+						{t`Set your target roles and preferences, or explore incoming roles in Discover.`}
+					</Text>
+					<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 4 }}>
+						<Button label={t`Set preferences`} size="sm" onPress={() => router.push("/career/knowledge/preferences")} />
+						<Button label={t`Open Discover`} size="sm" tone="ghost" onPress={() => router.push("/discover")} />
+					</View>
+				</Card>
+			) : (
+				<View style={{ paddingHorizontal: 24, gap: 12 }}>
+					{featured.map((job) => {
+						const badge = getOpportunityBadge(job);
+						const savedApplicationId = savedMap[job.id];
+						const isSaved = Boolean(savedApplicationId);
+						const salary = formatSalaryShort(job);
+						const source = formatJobSource(job.source);
+						const workplace = formatWorkplaceLabel(job);
+
+						return (
+							<Card key={job.id} gap={8} padding={18}>
+								<View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+									<Badge label={badge.label} tone="accent" icon={badge.kind === "new" ? "plus" : "target"} />
+									<IconButton
+										icon="bookmark-simple"
+										size={36}
+										on={isSaved}
+										label={isSaved ? t`Open saved job` : t`Save ${job.title}`}
+										disabled={bookmark.isPending}
+										onPress={() => {
+											if (savedApplicationId) {
+												router.push(`/applications/${savedApplicationId}/apply`);
+												return;
+											}
+											bookmark.mutate(job.id);
+										}}
+									/>
+								</View>
+
+								<Text variant="sheetTitle">{job.title}</Text>
+
+								<View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+									<Monogram letters={monogram(job.company)} />
+									<Text variant="label" color="ink2" numberOfLines={1} style={{ flex: 1 }}>
+										{job.company}
+									</Text>
+								</View>
+
+								<View style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 6 }}>
+									<Icon name={job.isRemote ? "desktop" : "globe-simple"} size={14} color="ink3" />
+									<Text variant="caption" color="ink3">
+										{[workplace, t`From ${source}`, salary].filter(Boolean).join(" · ")}
+									</Text>
+								</View>
+
+								<Text variant="small" color="ink2" numberOfLines={2}>
+									{buildOpportunityRationale(job)}
+								</Text>
+
+								<View style={{ flexDirection: "row", gap: 8, marginTop: 4 }}>
+									<Button
+										label={t`View posting`}
+										size="sm"
+										tone="secondary"
+										grow
+										onPress={() => {
+											void refresh();
+											router.push({ pathname: "/discover", params: { job: job.id } });
+										}}
+									/>
+									<Button
+										label={t`Tailor & draft`}
+										size="sm"
+										tone="soft"
+										icon="pencil-simple"
+										grow
+										disabled={tailor.isPending}
+										onPress={() => tailor.mutate(job.id)}
+									/>
+								</View>
+							</Card>
+						);
+					})}
+				</View>
+			)}
+		</>
+	);
+}

@@ -40,6 +40,10 @@ msgstr " O seu briefing está pronto: perguntas prováveis e {0} para contar."
 msgid ", with {0}"
 msgstr ", com {0}"
 
+#: src/features/career/today.tsx
+msgid "· When you're ready:"
+msgstr ""
+
 #. placeholder {0}: issue.title
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "“{0}”"
@@ -401,6 +405,11 @@ msgstr "{0, plural, one {# oferta guardada} other {# ofertas guardadas}}"
 #: src/features/career/workspace/answer-library.tsx
 msgid "{0, plural, one {# saved} other {# saved}}"
 msgstr "{0, plural, one {# guardada} other {# guardadas}}"
+
+#. placeholder {0}: activeSchedules.length
+#: src/features/career/today.tsx
+msgid "{0, plural, one {# schedule active} other {# schedules active}}"
+msgstr ""
 
 #. placeholder {0}: step.sections
 #. placeholder {0}: summary.sections
@@ -891,10 +900,8 @@ msgstr "{0} linhas"
 msgid "{0} min"
 msgstr "{0} min"
 
-#. placeholder {0}: i18n.number(unread)
-#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
-#: src/features/career/today.tsx
-#: src/features/job-feed/recommended-feed.tsx
+#. placeholder {0}: i18n.number(newCount)
+#: src/features/job-feed/opportunities-section.tsx
 msgid "{0} new"
 msgstr "{0} novas"
 
@@ -1014,6 +1021,11 @@ msgstr "Pré-visualização do modelo de currículo {0}"
 #: src/features/feedback/review-page.tsx
 msgid "{0} sees your name with it."
 msgstr "{0} vê o seu nome junto."
+
+#. placeholder {0}: selected.length
+#: src/features/job-feed/recommended-feed.tsx
+msgid "{0} selected"
+msgstr ""
 
 #. placeholder {0}: i18n.number(report.skippedChecks)
 #: src/features/ats-checker/report/score-header.tsx
@@ -1151,6 +1163,10 @@ msgstr "{automaticNames} vem do seu fuso horário. As pesquisas na web procuram 
 #: src/features/documents/new-document-dialog.tsx
 msgid "{base} (copy)"
 msgstr "{base} (cópia)"
+
+#: src/features/job-feed/discover-page.tsx
+msgid "{boardsCount, plural, one {# tracked board} other {# tracked boards}}"
+msgstr ""
 
 #: src/features/settings/account/sessions.tsx
 msgid "{browser} on {system}"
@@ -1417,6 +1433,10 @@ msgstr "{entry} não tem datas e parece uma frase cortada da entrada acima, o qu
 msgid "{entry} names the role but not what you did, so it adds no keywords."
 msgstr "{entry} nomeia a função, mas não o que fez, pelo que não adiciona palavras-chave."
 
+#: src/features/job-feed/discover-page.tsx
+msgid "{excludedCount, plural, one {# excluded keyword} other {# excluded keywords}}"
+msgstr ""
+
 #: src/features/career/knowledge/stories.tsx
 #: src/features/career/role-suggestions.tsx
 msgid "{factCount, plural, one {# fact} other {# facts}}"
@@ -1552,6 +1572,10 @@ msgstr "{made, plural, one {# tornado privado} other {# tornados privados}}"
 #: src/features/documents/document-actions.tsx
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, one {# tornado público} other {# tornados públicos}}"
+
+#: src/features/job-feed/discover-page.tsx
+msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
+msgstr ""
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "{mentions, plural, one {found in # place} other {found in # places}}"
@@ -1825,17 +1849,8 @@ msgstr "{title} apagado"
 msgid "{title} for {name}"
 msgstr "{title} para {name}"
 
-#: src/features/career/today.tsx
-msgid "{title} is off"
-msgstr "{title} está desligado"
-
-#: src/features/career/today.tsx
-msgid "{title} is on"
-msgstr "{title} está ligado"
-
 #. placeholder {0}: when(saved.nextRunAt)
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "{title} is on · next {0}"
 msgstr "{title} ativado · próximo {0}"
 
@@ -1849,7 +1864,6 @@ msgid "{title} moved to position {position} of {0}"
 msgstr "{title} movido para a posição {position} de {0}"
 
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "{title} paused"
 msgstr "{title} em pausa"
 
@@ -1901,6 +1915,10 @@ msgstr "{unmatched, plural, one {Escolha para onde vai # fase antes de importar.
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "{unresolved, plural, one {# citation didn't match anything the assistant could read.} other {# citations didn't match anything the assistant could read.}}"
 msgstr "{unresolved, plural, one {# citação não corresponde a nada que o assistente conseguisse ler.} other {# citações não correspondem a nada que o assistente conseguisse ler.}}"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "{unseenNewCount} new"
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "{value} a month"
@@ -2038,7 +2056,6 @@ msgstr "2 ficheiros"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "2 hours before"
 msgstr "2 horas antes"
 
@@ -2076,7 +2093,6 @@ msgstr "2021 – Presente"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "24 hours before"
 msgstr "24 horas antes"
 
@@ -2514,6 +2530,14 @@ msgstr "Ativo"
 msgid "Active (4)"
 msgstr ""
 
+#: src/features/career/today.tsx
+msgid "Active applications across your pipeline and the documents you edited most recently."
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "active in pipeline"
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "Activity"
 msgstr "Atividade"
@@ -2746,6 +2770,7 @@ msgid "Add experience"
 msgstr "Adicionar experiência"
 
 #: src/features/career/career-page.tsx
+#: src/features/career/today.tsx
 #: src/features/career/workspace/fit.tsx
 msgid "Add facts"
 msgstr "Adicionar factos"
@@ -2829,6 +2854,10 @@ msgstr "Adicione algum espaço em branco entre as secções para que uma pessoa 
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "Add stage"
 msgstr "Adicionar fase"
+
+#: src/features/job-feed/discover-page.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+msgstr ""
 
 #: src/features/applications/next-step.ts
 msgid "Add the date when you have it"
@@ -3107,6 +3136,11 @@ msgstr "Alinhar à esquerda"
 msgid "Align right"
 msgstr "Alinhar à direita"
 
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Aligns with {0} in your profile."
+msgstr ""
+
 #: src/features/career/knowledge/facts.tsx
 msgid "all"
 msgstr "todos"
@@ -3131,6 +3165,10 @@ msgstr "Todas as candidaturas"
 #: src/features/applications/components/export-applications-sheet.tsx
 msgid "All applications, including closed"
 msgstr "Todas as candidaturas, incluindo as fechadas"
+
+#: src/features/career/today.tsx
+msgid "All documents"
+msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "All employers"
@@ -3492,6 +3530,7 @@ msgstr "Área da candidatura"
 #: src/features/career/career-page.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/coach.tsx
+#: src/features/career/today.tsx
 #: src/features/career/workspace/shell.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
@@ -3527,6 +3566,7 @@ msgid "Applications to export"
 msgstr "Candidaturas a exportar"
 
 #: src/features/applications/stages.ts
+#: src/features/career/today.tsx
 #: src/features/homepage/email-preview.tsx
 msgid "Applied"
 msgstr "Candidatura enviada"
@@ -5041,6 +5081,7 @@ msgid "Clean typography"
 msgstr "Tipografia limpa"
 
 #: src/features/applications/components/detail/next-step-card.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Clear"
 msgstr "Limpar"
@@ -5519,6 +5560,10 @@ msgstr ""
 msgid "Connect another…"
 msgstr "Ligue outro…"
 
+#: src/features/career/today.tsx
+msgid "Connect email"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Connect Gmail"
 msgstr ""
@@ -5920,7 +5965,6 @@ msgid "Couldn't change the schedule. Try again."
 msgstr "Não foi possível alterar o agendamento. Tente novamente."
 
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Couldn't change this schedule. Try again."
 msgstr "Não foi possível alterar este agendamento. Tente novamente."
 
@@ -6513,6 +6557,7 @@ msgstr "Não foi possível guardar as etiquetas. Tente novamente."
 msgid "Couldn't save the timezone. Try again."
 msgstr "Não foi possível guardar o fuso horário. Tente novamente."
 
+#: src/features/job-feed/opportunities-section.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
@@ -7009,6 +7054,14 @@ msgstr "Liderança multifuncional"
 msgid "CSV data"
 msgstr "Dados CSV"
 
+#: src/features/job-feed/format.ts
+msgid "Curated from {source} for your role discovery feed."
+msgstr ""
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Curated roles that match your experience, goals, and preferences."
+msgstr ""
+
 #: src/features/career/currency-select.tsx
 #: src/features/career/offer-entry.tsx
 #: src/features/career/workspace/messages.tsx
@@ -7106,7 +7159,6 @@ msgid "Czech"
 msgstr "Checo"
 
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Daily at {clock} · next {next}"
 msgstr "Diariamente às {clock} · próximo {next}"
 
@@ -7585,6 +7637,13 @@ msgstr "“{name}” desligada."
 msgid "Disconnecting your {providerName} account…"
 msgstr "A desligar a sua conta {providerName}…"
 
+#: src/features/command-palette/pages/navigation.tsx
+#: src/features/job-feed/discover-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/discover.tsx
+msgid "Discover"
+msgstr ""
+
 #: src/features/homepage/page.tsx
 msgid "Discover & clip roles"
 msgstr ""
@@ -7595,6 +7654,10 @@ msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Discovery"
+msgstr ""
+
+#: src/features/job-feed/discover-page.tsx
+msgid "Discovery filters"
 msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
@@ -7612,6 +7675,10 @@ msgstr "Dispensar"
 
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Dismiss selected jobs"
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Dismiss setup"
 msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
@@ -7713,7 +7780,6 @@ msgstr "Concluído"
 
 #. placeholder {0}: day(row.nextRunAt)
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Done · {0}"
 msgstr "Concluído · {0}"
 
@@ -8145,6 +8211,10 @@ msgstr "Editar condições da oferta"
 msgid "Edit posting"
 msgstr "Editar anúncio"
 
+#: src/features/job-feed/discover-page.tsx
+msgid "Edit preferences"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Edit profile"
 msgstr "Editar perfil"
@@ -8299,6 +8369,10 @@ msgstr "email e telefone guardados"
 msgid "Email copies are unavailable on this server. In-app notifications still appear in Today."
 msgstr "As cópias por email não estão disponíveis neste servidor. As notificações na aplicação continuam a aparecer em Hoje."
 
+#: src/features/career/today.tsx
+msgid "Email not connected"
+msgstr ""
+
 #. Label for login identifier input that accepts email or username
 #: src/features/auth/pages/login.tsx
 msgid "Email or username"
@@ -8324,6 +8398,10 @@ msgstr "Incorpore todas as fontes ao exportar, para que os caracteres sejam mape
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Employer"
 msgstr "Empregador"
+
+#: src/features/career/today.tsx
+msgid "Employer replies, follow-ups, and schedule results appear here."
+msgstr ""
 
 #: src/features/career/workspace/application-packet.tsx
 msgid "Employer-form packet"
@@ -8563,7 +8641,6 @@ msgid "Estimated overflow change: {change} lines."
 msgstr "Alteração estimada do excesso: {change} linhas."
 
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Every {days} days at {clock} · next {next}"
 msgstr "A cada {days} dias às {clock} · próximo {next}"
 
@@ -8686,6 +8763,10 @@ msgstr "Expira"
 #: src/features/settings/ai/api-keys.tsx
 msgid "expires {0}"
 msgstr "expira a {0}"
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Explore in Discover"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Explore templates"
@@ -8827,7 +8908,6 @@ msgstr "Falhou"
 
 #. placeholder {0}: day(row.nextRunAt)
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Failed · {0} · open to check it"
 msgstr "Falhou · {0} · abra para verificar"
 
@@ -9005,6 +9085,10 @@ msgstr "Encontrando secções"
 #: src/features/career/shared.tsx
 msgid "Finding what works"
 msgstr "A descobrir o que funciona"
+
+#: src/features/career/today.tsx
+msgid "Finish setup"
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Finnish"
@@ -9346,6 +9430,11 @@ msgstr "Encontrámos o cargo e a empresa na página. Reveja os detalhes antes de
 msgid "Found through {0}"
 msgstr ""
 
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/format.ts
+msgid "Found through {0}."
+msgstr ""
+
 #: src/features/homepage/page.tsx
 msgid "Free and open-source · No credit card or AI key required to start"
 msgstr ""
@@ -9408,6 +9497,10 @@ msgstr "de “{0}”"
 msgid "From {0}"
 msgstr "De {0}"
 
+#: src/features/job-feed/opportunities-section.tsx
+msgid "From {source}"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "From <0>Preferences</0>. A question mark means the posting doesn't say."
 msgstr "Das <0>Preferências</0>. Um ponto de interrogação significa que o anúncio não indica."
@@ -9468,10 +9561,6 @@ msgstr "Do seu currículo"
 #: src/features/career/workspace/application-packet.tsx
 msgid "From your reviewed application profile"
 msgstr "Do seu perfil de candidatura revisto"
-
-#: src/features/career/today.tsx
-msgid "From your schedules"
-msgstr "Dos seus agendamentos"
 
 #: src/features/career/workspace/practise.tsx
 msgid "From your story"
@@ -10307,6 +10396,7 @@ msgstr "Noutras condições, não comparado"
 
 #: src/features/career/offer-entry.tsx
 #: src/features/career/offers.tsx
+#: src/features/career/today.tsx
 msgid "In progress"
 msgstr "Em curso"
 
@@ -11115,7 +11205,6 @@ msgid "Last message {0}"
 msgstr "Última mensagem {0}"
 
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Last run failed · open to check it"
 msgstr "A última execução falhou · abra para verificar"
 
@@ -11860,8 +11949,16 @@ msgctxt "Template style tag"
 msgid "Magenta accent"
 msgstr "Destaque magenta"
 
+#: src/features/career/today.tsx
+msgid "Mail sync active"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Mail sync paused"
 msgstr ""
 
 #: src/features/career/today.tsx
@@ -11952,7 +12049,6 @@ msgstr "Malaio"
 msgid "Malayalam"
 msgstr "Malaiala"
 
-#: src/features/career/today.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/account/sessions.tsx
 msgid "Manage"
@@ -12091,6 +12187,11 @@ msgstr "Tema do sistema de correspondência"
 msgid "Match this posting"
 msgstr "Corresponder a este anúncio de emprego"
 
+#: src/features/job-feed/format.ts
+msgid "Matched"
+msgstr ""
+
+#: src/features/command-palette/pages/navigation.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Matched jobs"
 msgstr ""
@@ -12109,9 +12210,20 @@ msgstr ""
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
+#. placeholder {0}: matches.slice(0, 2).join(", ")
+#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {0}, with overlap on {1}."
+msgstr ""
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Corresponde ao currículo ({summary})."
+
+#. placeholder {0}: matches.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches your preferences for {0}."
+msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/recommended-feed.tsx
@@ -12356,7 +12468,6 @@ msgstr "Mais: Remover ligação"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Morning of"
 msgstr "Na manhã do dia"
 
@@ -12730,6 +12841,8 @@ msgstr "nunca usada"
 
 #: src/features/career/coach.tsx
 #: src/features/documents/document-card.tsx
+#: src/features/job-feed/format.ts
+#: src/features/job-feed/recommended-feed.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "New"
 msgstr "Novo"
@@ -12811,10 +12924,6 @@ msgstr "Nova senha"
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "New resume"
 msgstr "Novo currículo"
-
-#: src/features/career/today.tsx
-msgid "New roles, reminders and finished briefings appear here."
-msgstr "As novas funções, os lembretes e os briefings concluídos aparecem aqui."
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -12918,6 +13027,10 @@ msgstr "Ainda não tem conta? Crie uma primeiro e o ficheiro fica à espera."
 #: src/features/applications/components/interview-dialog.tsx
 msgid "No active applications."
 msgstr "Sem formulário de emprego ativo."
+
+#: src/features/career/today.tsx
+msgid "No active schedules"
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "No AI provider is used for this operation."
@@ -13136,6 +13249,10 @@ msgstr "Já não é sustentado por: {0}"
 #: src/routes/dashboard/applications/index.tsx
 msgid "No matching applications"
 msgstr "Não existem candidaturas de emprego correspondentes"
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "No matching jobs yet"
+msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
@@ -13672,7 +13789,6 @@ msgid "Nothing recorded as sent."
 msgstr "Nada registado como enviado."
 
 #: src/features/applications/components/calendar-view.tsx
-#: src/features/career/today.tsx
 msgid "Nothing scheduled yet."
 msgstr "Ainda nada agendado."
 
@@ -14096,6 +14212,7 @@ msgstr "abrir"
 #: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/documents/document-actions.tsx
+#: src/features/job-feed/opportunities-section.tsx
 #: src/features/trash/trash-page.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Open"
@@ -14122,10 +14239,18 @@ msgid "Open application"
 msgstr "Abrir candidatura"
 
 #: src/features/career/today.tsx
+msgid "Open board"
+msgstr ""
+
+#: src/features/career/today.tsx
 #: src/features/career/workspace/overview.tsx
 #: src/features/career/workspace/saved.tsx
 msgid "Open briefing"
 msgstr "Abrir briefing"
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Open Discover"
+msgstr ""
 
 #: src/features/applications/components/detail/activity.tsx
 #: src/features/career/today.tsx
@@ -14189,6 +14314,10 @@ msgstr "Perguntas em aberto"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open resume"
 msgstr "Abrir currículo"
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Open saved job"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open sent version"
@@ -14283,6 +14412,14 @@ msgstr "Abre com o seu nome e dados de contacto. Nada para preencher primeiro."
 msgctxt "Template style tag"
 msgid "Operations"
 msgstr "Operações"
+
+#: src/features/command-palette/pages/navigation.tsx
+msgid "Opportunities"
+msgstr ""
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Opportunities for you"
+msgstr ""
 
 #: src/features/career/knowledge/stories.tsx
 #: src/features/career/workspace/prepare-review.tsx
@@ -14755,7 +14892,6 @@ msgid "Paused"
 msgstr ""
 
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Paused · {line}"
 msgstr "Em pausa · {line}"
 
@@ -15683,7 +15819,6 @@ msgstr "Levante a folha de desenho"
 
 #. placeholder {0}: day(row.nextRunAt)
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Ran {0} · done for this interview"
 msgstr "Executado em {0} · concluído para esta entrevista"
 
@@ -16306,6 +16441,8 @@ msgstr "remoto"
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/offers.tsx
+#: src/features/job-feed/format.ts
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote"
 msgstr "Remoto"
 
@@ -16320,9 +16457,14 @@ msgstr "só remoto"
 
 #: src/features/career/offers.tsx
 #: src/features/homepage/page.tsx
+#: src/features/job-feed/discover-page.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Remote only"
 msgstr "Só remoto"
+
+#: src/features/job-feed/format.ts
+msgid "Remote role from {source} matching your discovery filters."
+msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Remote, Hybrid, a city…"
@@ -16908,6 +17050,10 @@ msgstr "PDF do currículo"
 msgid "Resume proposals"
 msgstr "Propostas para o currículo"
 
+#: src/features/career/today.tsx
+msgid "Resume ready"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Resume recorded as sent"
 msgstr "Currículo registado como enviado"
@@ -17158,6 +17304,10 @@ msgstr "Descoberta de funções"
 msgid "Role of person {0}"
 msgstr "Cargo da pessoa {0}"
 
+#: src/features/job-feed/discover-page.tsx
+msgid "Role preferences"
+msgstr ""
+
 #: src/features/ai/usage.tsx
 msgid "Role suggestions"
 msgstr "Sugestões de funções"
@@ -17166,10 +17316,18 @@ msgstr "Sugestões de funções"
 msgid "Role, company or location"
 msgstr "Função, empresa ou localização"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Role, company, or keyword…"
+msgstr ""
+
 #: src/features/career/coach-chat.tsx
 #: src/features/resume/editor/write/entries.tsx
 msgid "Roles"
 msgstr "Cargos"
+
+#: src/features/job-feed/discover-page.tsx
+msgid "Roles collected from tracked boards and scheduled web discovery, matched to your preferences."
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
@@ -17256,7 +17414,6 @@ msgstr ""
 
 #. placeholder {0}: day(row.nextRunAt)
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Running · {0}"
 msgstr "Em execução · {0}"
 
@@ -17315,6 +17472,11 @@ msgstr "Os exemplos mostram 3 de 5"
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Save"
 msgstr "Guardar"
+
+#. placeholder {0}: job.title
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Save {0}"
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/career/today.tsx
@@ -17529,6 +17691,7 @@ msgstr "salvo"
 
 #: src/features/applications/stages.ts
 #: src/features/career/knowledge/preferences.tsx
+#: src/features/career/today.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -17642,6 +17805,10 @@ msgstr "Guardado agora mesmo"
 msgid "Saved offers"
 msgstr "Ofertas guardadas"
 
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Saved to Applications"
+msgstr ""
+
 #: src/features/documents/new-document-dialog.tsx
 msgid "Saved to Applications as a saved job, then linked to the copy. No AI request is made."
 msgstr "Guardado em Candidaturas como vaga guardada e depois associado à cópia. Não é feito nenhum pedido à IA."
@@ -17715,6 +17882,10 @@ msgstr "Digitalize o código QR com a sua aplicação de autenticação ou copie
 msgid "Scan this with your authenticator app."
 msgstr "Leia isto com a sua aplicação de autenticação."
 
+#: src/features/job-feed/discover-page.tsx
+msgid "Schedule active"
+msgstr ""
+
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Schedule an interview"
 msgstr "Agende uma entrevista"
@@ -17746,6 +17917,10 @@ msgstr ""
 msgid "Schedule it"
 msgstr "Agendar"
 
+#: src/features/career/today.tsx
+msgid "Schedule needs attention"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Schedule saved"
 msgstr "Agendamento guardado"
@@ -17765,6 +17940,7 @@ msgstr "As tarefas agendadas não estão disponíveis neste servidor."
 #: src/features/career/career-page.tsx
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
+#: src/features/job-feed/discover-page.tsx
 #: src/routes/dashboard/career/schedules.tsx
 msgid "Schedules"
 msgstr "Agendamentos"
@@ -17780,6 +17956,7 @@ msgstr ""
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
 #: src/features/applications/stages.ts
+#: src/features/career/today.tsx
 msgid "Screening"
 msgstr "Triagem"
 
@@ -17872,6 +18049,7 @@ msgstr "Pesquisar tipos de letra…"
 msgid "Search for an icon"
 msgstr "Pesquise por um ícone"
 
+#: src/features/command-palette/pages/navigation.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Search jobs"
 msgstr ""
@@ -18330,6 +18508,12 @@ msgstr "Definido por si"
 msgid "Set password"
 msgstr "Definir senha"
 
+#: src/features/career/today.tsx
+#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Set preferences"
+msgstr ""
+
 #: src/features/homepage/page.tsx
 msgid "Set target roles and salary/remote requirements in Career → Preferences, and optionally enable Gmail, IMAP, or Hosted Link Hub in Settings → Preferences."
 msgstr ""
@@ -18370,6 +18554,10 @@ msgstr "Configure a sua aplicação de autenticação"
 #: src/features/career/today.tsx
 msgid "Set your preferences"
 msgstr "Defina as suas preferências"
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Set your target roles and preferences, or browse incoming roles in Discover."
+msgstr ""
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/resume/editor/design/style-groups.tsx
@@ -19471,6 +19659,10 @@ msgstr "Reforçar"
 msgid "Strikethrough"
 msgstr "Rasurado"
 
+#: src/features/job-feed/format.ts
+msgid "Strong match"
+msgstr ""
+
 #: src/features/resume/editor/write/improve.tsx
 msgid "Stronger verb"
 msgstr "Verbo mais forte"
@@ -19684,6 +19876,7 @@ msgid "Tags…"
 msgstr "Etiquetas…"
 
 #: src/features/homepage/page.tsx
+#: src/features/job-feed/opportunities-section.tsx
 msgid "Tailor & draft"
 msgstr ""
 
@@ -22432,6 +22625,10 @@ msgstr "Ver"
 msgid "View full size"
 msgstr "Ver em tamanho real"
 
+#: src/features/job-feed/opportunities-section.tsx
+msgid "View posting"
+msgstr ""
+
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "View posting on {host}"
 msgstr "Ver anúncio em {host}"
@@ -22576,6 +22773,10 @@ msgstr "Endereço web"
 msgid "Web destination: {0}."
 msgstr "Destino na web: {0}."
 
+#: src/features/job-feed/format.ts
+msgid "Web discovery"
+msgstr ""
+
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Web discovery is deferred. Collected jobs remain available."
 msgstr ""
@@ -22630,7 +22831,6 @@ msgid "Website"
 msgstr "Site"
 
 #: src/features/career/schedules.tsx
-#: src/features/career/today.tsx
 msgid "Weekly at {clock} · next {next}"
 msgstr "Semanalmente às {clock} · próximo {next}"
 
@@ -22937,6 +23137,7 @@ msgid "What you'll send"
 msgstr "O que vai enviar"
 
 #: src/features/career/knowledge/preferences.tsx
+#: src/features/job-feed/discover-page.tsx
 msgid "What you're looking for"
 msgstr "O que procura"
 
@@ -23198,6 +23399,7 @@ msgstr "A trabalhar numa cópia. {name} não foi alterado."
 msgid "Working on a copy. The resume it came from is unchanged."
 msgstr "A trabalhar numa cópia. O currículo de origem não foi alterado."
 
+#: src/features/job-feed/format.ts
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Workplace not stated"
 msgstr ""
@@ -23726,6 +23928,10 @@ msgstr "As suas margens são muito estreitas."
 #: src/features/assistant/conversation.tsx
 msgid "Your message is kept."
 msgstr "A sua mensagem foi mantida."
+
+#: src/features/career/today.tsx
+msgid "Your most recently edited resumes and cover letters appear here."
+msgstr ""
 
 #: src/features/feedback/review-page.tsx
 msgid "Your name"

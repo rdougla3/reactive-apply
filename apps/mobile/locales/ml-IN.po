@@ -24,6 +24,10 @@ msgstr " ഒപ്പം "
 msgid "· {0} time"
 msgstr "· {0} സമയം"
 
+#: src/features/today/screen.tsx
+msgid "· When you're ready"
+msgstr ""
+
 #. placeholder {0}: document.name
 #: src/features/documents/shared.tsx
 msgid "“{0}” archived"
@@ -254,11 +258,6 @@ msgstr "{0} കീകൾ"
 msgid "{0} may charge your account for this"
 msgstr "ഇതിന് {0} നിരക്ക് ഈടാക്കിയേക്കാം"
 
-#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
-#: src/features/job-feed/feed.tsx
-msgid "{0} new"
-msgstr "{0} പുതിയത്"
-
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -364,6 +363,10 @@ msgstr "{0}{1} · ചോദ്യം {2}/{3}"
 msgid "{access} · last used {used}"
 msgstr "{access} · അവസാനം ഉപയോഗിച്ചത് {used}"
 
+#: src/features/today/screen.tsx
+msgid "{activeSchedulesCount, plural, one {# schedule active} other {# schedules active}}"
+msgstr ""
+
 #: src/features/workspace/ApplyScreen.tsx
 msgid "{answerCount} answers saved"
 msgstr "{answerCount} ഉത്തരങ്ങൾ സംരക്ഷിച്ചു"
@@ -457,6 +460,10 @@ msgstr "{length} മിനിറ്റ്"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · 24 മണിക്കൂർ മുമ്പ് പുതുക്കും"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
+msgstr ""
+
 #: src/features/builder/section/SectionScreen.tsx
 msgid "{n, plural, one {# column} other {# columns}}"
 msgstr "{n, plural, one {# നിര} other {# നിരകൾ}}"
@@ -501,6 +508,10 @@ msgstr "{name} ഒരു കോളം ഉപയോഗിക്കുന്നു
 msgid "{names} come last in the text. Most systems still find them; some don't."
 msgstr "{names} വാചകത്തിൽ അവസാനം വരുന്നു. മിക്ക സിസ്റ്റങ്ങളും ഇപ്പോഴും അവരെ കണ്ടെത്തുന്നു; ചിലത് ചെയ്യില്ല."
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "{newCount} new"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 msgid "{notes} notes"
 msgstr "{notes} കുറിപ്പുകൾ"
@@ -528,6 +539,10 @@ msgstr "പരസ്യത്തിൽ നിന്ന് {requirementCount} ആ
 #: src/features/settings/sign-out-copy.ts
 msgid "{total, plural, one {# change hasn't synced} other {# changes haven't synced}}"
 msgstr "{total, plural, one {# മാറ്റം സമന്വയിച്ചിട്ടില്ല} other {# മാറ്റങ്ങൾ സമന്വയിച്ചിട്ടില്ല}}"
+
+#: src/features/job-feed/feed.tsx
+msgid "{unseenNewCount} new"
+msgstr ""
 
 #. placeholder {0}: requirements.length
 #: src/features/workspace/FitScreen.tsx
@@ -739,6 +754,10 @@ msgstr "പ്രവർത്തനങ്ങൾ"
 msgid "Actions for {0}"
 msgstr "{0} നുള്ള പ്രവർത്തനങ്ങൾ"
 
+#: src/features/today/screen.tsx
+msgid "active in pipeline"
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 msgid "Activity"
 msgstr "പ്രവർത്തനം"
@@ -924,6 +943,10 @@ msgstr "സംഗ്രഹം ചേർക്കുക"
 msgid "Add tag"
 msgstr "ടാഗ് ചേർക്കുക"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Add terms"
 msgstr "നിബന്ധനകൾ ചേർക്കുക"
@@ -1021,6 +1044,11 @@ msgstr "AI ദാതാക്കളെ ലോഡുചെയ്യാനായ�
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · ഉൽപ്പന്ന ഡിസൈനർ · Lisbon"
+
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Aligns with {0} in your profile."
+msgstr ""
 
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "All"
@@ -1182,6 +1210,7 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "അപേക്ഷകൾ"
 
@@ -1191,6 +1220,7 @@ msgstr "അപേക്ഷിച്ചു"
 
 #: src/features/applications/model.ts
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/today/screen.tsx
 msgid "Applied"
 msgstr "അപേക്ഷിച്ചു"
 
@@ -1509,10 +1539,6 @@ msgstr "ബ്രീഫിംഗ് തയ്യാർ"
 msgid "Bring in your resume"
 msgstr "റെസ്യൂമെ ഇറക്കുമതി ചെയ്യുക"
 
-#: src/features/today/screen.tsx
-msgid "Bring your resume"
-msgstr "റെസ്യൂമെ കൊണ്ടുവരുക"
-
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Browser push alerts"
 msgstr ""
@@ -1811,6 +1837,10 @@ msgstr "Claude, മറ്റൊന്ന്"
 #: src/features/builder/design/presets.ts
 msgid "Clean"
 msgstr "ലളിതം"
+
+#: src/features/job-feed/feed.tsx
+msgid "Clear"
+msgstr "മായ്ക്കുക"
 
 #: src/features/documents/library.tsx
 msgid "Clear filters"
@@ -2272,6 +2302,10 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Couldn't load opportunities right now."
+msgstr ""
+
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "റെസ്യൂമെ വസ്തുതകൾ ലോഡ് ചെയ്യാനോ സംരക്ഷിക്കാനോ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക."
@@ -2457,6 +2491,7 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "സമയമേഖല സേവ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
 
@@ -2621,6 +2656,18 @@ msgstr ""
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "റെസ്യൂമെ സൃഷ്ടിക്കുന്നു"
+
+#: src/features/job-feed/format.ts
+msgid "Curated from {source} for your role discovery feed."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Curated roles matched to your preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Curated roles that match your experience, goals, and preferences."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Currency"
@@ -2865,11 +2912,20 @@ msgstr "“{name}” ഡിസ്കണക്ട് ചെയ്യണോ?"
 msgid "Disconnected “{0}”."
 msgstr "“{0}” വിച്ഛേദിച്ചു."
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Discover"
+msgstr ""
+
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "ജോലി കണ്ടെത്തൽ"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Discovery filters"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
@@ -2901,6 +2957,10 @@ msgstr "നിരസിക്കുക"
 
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss selected jobs"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Dismiss setup"
 msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
@@ -3070,6 +3130,10 @@ msgstr "വിശദാംശങ്ങൾ തിരുത്തുക"
 msgid "Edit interview"
 msgstr "അഭിമുഖം എഡിറ്റ് ചെയ്യുക"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Edit preferences"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Edit terms"
 msgstr "നിബന്ധനകൾ തിരുത്തുക"
@@ -3149,6 +3213,10 @@ msgstr "ഇമെയിൽ വിലാസം"
 #: src/features/builder/check/issues.ts
 msgid "Email address won't be recognized"
 msgstr "ഇമെയിൽ വിലാസം തിരിച്ചറിയപ്പെടില്ല"
+
+#: src/features/today/screen.tsx
+msgid "Email not connected"
+msgstr ""
 
 #: src/features/auth/SignInScreen.tsx
 msgid "Email or username"
@@ -3577,6 +3645,11 @@ msgstr "തസ്തികയും കമ്പനിയും കണ്ടെ�
 msgid "Found through {0}"
 msgstr ""
 
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/format.ts
+msgid "Found through {0}."
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
 msgstr "ഫ്രീ-ഫോം"
@@ -3602,6 +3675,10 @@ msgstr "{0} ൽ നിന്ന്"
 #: src/features/career/preferences.tsx
 msgid "From {0} a {1}"
 msgstr "ഒരു {1} ന് {0} മുതൽ"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "From {source}"
+msgstr ""
 
 #: src/features/career/model.ts
 msgid "From a debrief"
@@ -3787,10 +3864,6 @@ msgstr "എങ്ങനെ അവസാനിച്ചു?"
 msgid "How far they got"
 msgstr "എത്ര മുന്നിലെത്തി"
 
-#: src/features/today/screen.tsx
-msgid "How it works"
-msgstr "എങ്ങനെ പ്രവർത്തിക്കുന്നു"
-
 #: src/features/documents/import.tsx
 msgid "How to read it"
 msgstr "എങ്ങനെ വായിക്കാം"
@@ -3872,10 +3945,6 @@ msgid "Import"
 msgstr "ഇംപോർട്ട്"
 
 #: src/features/today/screen.tsx
-msgid "Import a file or start from a template"
-msgstr "ഫയൽ ഇറക്കുമതി ചെയ്യുക അല്ലെങ്കിൽ ടെംപ്ലേറ്റിൽ തുടങ്ങുക"
-
-#: src/features/today/screen.tsx
 msgid "Import a PDF or Word file and we'll fill in every section. You can check each one after."
 msgstr "PDF അല്ലെങ്കിൽ Word ഇറക്കുമതി ചെയ്താൽ എല്ലാ വിഭാഗവും പൂരിപ്പിക്കും. പിന്നീട് ഓരോന്നും പരിശോധിക്കാം."
 
@@ -3927,6 +3996,10 @@ msgstr "മെച്ചപ്പെടുത്തുന്നു..."
 msgid "in {days} days"
 msgstr "{days} ദിവസത്തിൽ"
 
+#: src/features/today/screen.tsx
+msgid "In progress"
+msgstr "പുരോഗതിയിൽ"
+
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "ഓഫർ ഘട്ടത്തിൽ, നിബന്ധനകൾ ചേർത്തിട്ടില്ല"
@@ -3964,6 +4037,7 @@ msgstr "അഭിമുഖം"
 
 #: src/features/applications/model.ts
 #: src/features/today/mail.tsx
+#: src/features/today/screen.tsx
 msgid "Interview"
 msgstr "അഭിമുഖം"
 
@@ -4436,6 +4510,7 @@ msgid "Loading connection request…"
 msgstr "കണക്ഷൻ അഭ്യർത്ഥന ലോഡ് ചെയ്യുന്നു…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
 
@@ -4494,8 +4569,16 @@ msgstr "Lumen കവർ ലെറ്റർ"
 msgid "Lumen posting"
 msgstr "Lumen ജോലി പരസ്യം"
 
+#: src/features/today/screen.tsx
+msgid "Mail sync active"
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Mail sync paused"
 msgstr ""
 
 #: src/features/today/mail.tsx
@@ -4598,13 +4681,25 @@ msgstr "പൊരുത്തം"
 msgid "Match my resume"
 msgstr "എന്റെ റെസ്യൂമെ പൊരുത്തപ്പെടുത്തുക"
 
-#: src/features/today/screen.tsx
-msgid "Match the resume, write the letter, track it"
-msgstr "റെസ്യൂമെ പൊരുത്തപ്പെടുത്തുക, കത്തെഴുതുക, പുരോഗതി നോക്കുക"
+#: src/features/job-feed/format.ts
+msgid "Matched"
+msgstr ""
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 2).join(", ")
+#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {0}, with overlap on {1}."
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches your preferences for {0}."
 msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
@@ -4906,6 +5001,7 @@ msgstr "ഒരിക്കലുമില്ല"
 
 #: src/features/documents/library.tsx
 #: src/features/documents/new.tsx
+#: src/features/job-feed/format.ts
 msgid "New"
 msgstr "പുതിയത്"
 
@@ -5045,6 +5141,10 @@ msgstr "ഉണ്ടെങ്കിൽ നല്ലത്"
 msgid "No"
 msgstr "വേണ്ട"
 
+#: src/features/today/screen.tsx
+msgid "No active schedules"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "AI കണക്ഷനില്ല"
@@ -5137,8 +5237,16 @@ msgstr "“{debounced}” ന് ഫലങ്ങളില്ല. വേറെ �
 msgid "No matching documents"
 msgstr "പൊരുത്തമുള്ള രേഖകളില്ല"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "No matching jobs yet"
+msgstr ""
+
 #: src/features/job-feed/feed.tsx
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "No matching roles for this filter."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5418,6 +5526,7 @@ msgid "Off"
 msgstr "ഓഫ്"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Offer"
 msgstr "ഓഫർ"
 
@@ -5538,6 +5647,7 @@ msgstr "Onyx · മഷിനീല · ക്ലാസിക് അക്ഷര�
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open"
 msgstr "ഓപ്പൺ ചെയ്യുക"
 
@@ -5549,11 +5659,19 @@ msgstr "ആദ്യം പൂട്ടാത്ത റെസ്യൂമെ ത
 msgid "Open application"
 msgstr "ഈ തൊഴിൽ അപേക്ഷ തുറക്കുക"
 
+#: src/features/today/screen.tsx
+msgid "Open board"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Open briefing"
 msgstr "ബ്രീഫിംഗ് തുറക്കുക"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Discover"
+msgstr ""
 
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -5567,6 +5685,10 @@ msgstr "അഭിപ്രായ പേജ് തുറക്കുക"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "മെയിലിൽ തുറക്കുക"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open saved job"
+msgstr ""
 
 #: src/features/workspace/Recorder.tsx
 msgid "Open Settings"
@@ -5607,6 +5729,10 @@ msgstr "ഫയൽ തുറക്കുന്നു"
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Opens this app's settings, where the phone sets its language"
 msgstr "ഫോൺ ഭാഷ നിശ്ചയിക്കുന്ന ആപ്പ് ക്രമീകരണങ്ങൾ തുറക്കും"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Opportunities for you"
+msgstr ""
 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Optional"
@@ -6363,9 +6489,18 @@ msgstr "തലേദിവസം ഓർമ്മിപ്പിക്കുക"
 msgid "Reminder"
 msgstr "ഓർമ്മപ്പെടുത്തൽ"
 
+#: src/features/job-feed/format.ts
+msgid "Remote"
+msgstr "റിമോട്ട്"
+
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Remote only"
 msgstr "റിമോട്ട് മാത്രം"
+
+#: src/features/job-feed/format.ts
+msgid "Remote role from {source} matching your discovery filters."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
@@ -6589,6 +6724,10 @@ msgstr "റെസ്യൂമെ മാറി. നിർദ്ദേശങ്ങ
 msgid "Resume language"
 msgstr "റെസ്യൂമെയുടെ ഭാഷ"
 
+#: src/features/today/screen.tsx
+msgid "Resume ready"
+msgstr ""
+
 #. placeholder {0}: dayMonth(sentOn, zone)
 #: src/features/applications/DetailScreen.tsx
 msgid "Resume sent {0}"
@@ -6610,6 +6749,7 @@ msgstr "റെസ്യൂമെകൾ"
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 #: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
@@ -6691,6 +6831,10 @@ msgstr "ശരിയാണ്"
 msgid "Role"
 msgstr "തസ്തിക"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Role preferences"
+msgstr ""
+
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "റോളുകൾ"
@@ -6698,6 +6842,10 @@ msgstr "റോളുകൾ"
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
 msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Roles, places and what matters to you. New roles are matched against them."
+msgstr "തസ്തികകൾ, സ്ഥലങ്ങൾ, നിങ്ങൾക്ക് പ്രധാനപ്പെട്ടവ. പുതിയ തസ്തികകൾ അവയുമായി ഒത്തുനോക്കുന്നു."
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6757,6 +6905,11 @@ msgstr "വേതനം, അപേക്ഷാ തീയതി, അയച്ച 
 msgid "Save"
 msgstr "സേവ് ചെയ്യുക"
 
+#. placeholder {0}: job.title
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Save {0}"
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 #: src/features/applications/parts.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -6764,6 +6917,7 @@ msgstr "സേവ് ചെയ്യുക"
 #: src/features/documents/new.tsx
 #: src/features/documents/search.tsx
 #: src/features/system/content.ts
+#: src/features/today/screen.tsx
 msgid "Save a job"
 msgstr "ഒരു ജോലി സംരക്ഷിക്കുക"
 
@@ -6837,6 +6991,7 @@ msgstr "വാചാലത സേവ് ചെയ്യുക"
 #: src/features/applications/SaveJobScreen.tsx
 #: src/features/builder/entry/EntryScreen.tsx
 #: src/features/builder/shared/document.tsx
+#: src/features/today/screen.tsx
 msgid "Saved"
 msgstr "സംരക്ഷിച്ചു"
 
@@ -6859,6 +7014,10 @@ msgstr "സംരക്ഷിച്ച തയ്യാറെടുപ്പു�
 
 #: src/features/job-feed/feed.tsx
 msgid "Saved experience preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Saved to Applications"
 msgstr ""
 
 #: src/features/documents/library.tsx
@@ -6895,6 +7054,10 @@ msgstr "ഓർമ്മ പുതുമയുള്ളപ്പോൾ എന്�
 msgid "Schedule"
 msgstr "സമയക്രമം"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Schedule active"
+msgstr ""
+
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -6907,6 +7070,11 @@ msgstr "അത് ഷെഡ്യൂൾ ചെയ്യുക"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "ഈ സെർവറിൽ ഷെഡ്യൂൾ ചെയ്ത ജോലി ലഭ്യമല്ല. ഇത് കോൺഫിഗർ ചെയ്യാൻ നിങ്ങളുടെ സെർവർ അഡ്മിനിസ്ട്രേറ്ററോട് ആവശ്യപ്പെടുക."
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/today/screen.tsx
+msgid "Schedules"
+msgstr "ഷെഡ്യൂളുകൾ"
+
 #: src/features/builder/shared/model.ts
 msgid "School"
 msgstr "സ്കൂൾ"
@@ -6917,6 +7085,7 @@ msgstr "പ്രാഥമിക അഭിമുഖം"
 
 #. Application stage: the first recruiter screen after applying.
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Screening"
 msgstr "സ്ക്രീനിംഗ്"
 
@@ -6945,6 +7114,7 @@ msgstr "എല്ലാം തിരയുക"
 msgid "Search facts"
 msgstr "വസ്തുതകൾ തിരയുക"
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Search jobs"
 msgstr ""
@@ -7086,6 +7256,11 @@ msgstr "സെർവർ: {0} ·"
 msgid "Set password"
 msgstr "പാസ്‌വേഡ് സജ്ജമാക്കുക"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set preferences"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Set the document language when exporting."
 msgstr "എക്സ്പോർട്ട് ചെയ്യുമ്പോൾ രേഖയുടെ ഭാഷ സെറ്റ് ചെയ്യുക."
@@ -7106,6 +7281,14 @@ msgstr "ആവശ്യങ്ങൾ റെസ്യൂമെയും അറി�
 #: src/api/ai-consent.ts
 msgid "Set up web search in Settings before enabling discovery. AI is not required."
 msgstr "ഡിസ്കവറി പ്രവർത്തനസജ്ജമാക്കും മുമ്പ് ക്രമീകരണങ്ങളിൽ വെബ് സെർച്ച് സജ്ജമാക്കുക. AI ആവശ്യമില്ല."
+
+#: src/features/today/screen.tsx
+msgid "Set your preferences"
+msgstr "നിങ്ങളുടെ പ്രിഫറൻസുകൾ സജ്ജമാക്കുക"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
 msgid "Sets section titles, date words and text direction. Your content isn't translated."
@@ -7256,6 +7439,7 @@ msgstr "സൈഡ്‌ബാറുകൾ പലപ്പോഴും അവസ�
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "സൈൻ ഇൻ"
@@ -7283,6 +7467,10 @@ msgstr "AI ക്ലയന്റിൽ നിന്ന് പ്രവേശി�
 #: src/features/auth/SignInScreen.tsx
 msgid "Sign in now"
 msgstr "ഇപ്പോൾ സൈൻ ഇൻ ചെയ്യുക"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
+msgstr ""
 
 #: src/features/settings/SettingsScreen.tsx
 msgid "Sign out"
@@ -7490,6 +7678,10 @@ msgstr "അനുഭവകഥ: {story} · സാഹചര്യം, ചുമത
 msgid "Stress JS"
 msgstr "JS സമ്മർദ്ദപരിശോധന"
 
+#: src/features/job-feed/format.ts
+msgid "Strong match"
+msgstr ""
+
 #: src/features/builder/description/improve.ts
 msgid "stronger verb"
 msgstr "ശക്തമായ ക്രിയ"
@@ -7607,9 +7799,9 @@ msgstr "ടാഗുകൾ, കോമ ഉപയോഗിച്ച് വേർ�
 msgid "Tags…"
 msgstr "ടാഗുകൾ…"
 
-#: src/features/today/screen.tsx
-msgid "Tailor and apply"
-msgstr "അനുയോജ്യമാക്കി അപേക്ഷിക്കുക"
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Tailor for a job…"
@@ -8661,6 +8853,10 @@ msgstr "വീഡിയോ കോൾ"
 msgid "View"
 msgstr "കാണുക"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "View posting"
+msgstr ""
+
 #. placeholder {0}: totals.data.downloads
 #: src/features/builder/share/activity-screen.tsx
 msgid "views in the last 30 days · {0} downloads"
@@ -8696,6 +8892,10 @@ msgstr "വളന്റിയർ"
 #: src/features/settings/AIScreen.tsx
 msgid "Web access"
 msgstr "വെബ് ആക്സസ്"
+
+#: src/features/job-feed/format.ts
+msgid "Web discovery"
+msgstr ""
 
 #: src/features/job-feed/feed.tsx
 msgid "Web discovery is deferred. Collected jobs remain available."
@@ -8796,6 +8996,10 @@ msgstr "നിങ്ങൾ പറഞ്ഞത്"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "What you sent"
 msgstr "നിങ്ങൾ അയച്ചത്"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "What you're looking for"
+msgstr "നിങ്ങൾ തിരയുന്നത്"
 
 #: src/features/today/screen.tsx
 msgid "When you're ready"
@@ -8921,6 +9125,7 @@ msgid "Working…"
 msgstr "പ്രോസസ്സ് ചെയ്യുന്നു..."
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/format.ts
 msgid "Workplace not stated"
 msgstr ""
 

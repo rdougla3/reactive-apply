@@ -24,6 +24,10 @@ msgstr " এবং "
 msgid "· {0} time"
 msgstr "· {0} সময়"
 
+#: src/features/today/screen.tsx
+msgid "· When you're ready"
+msgstr ""
+
 #. placeholder {0}: document.name
 #: src/features/documents/shared.tsx
 msgid "“{0}” archived"
@@ -254,11 +258,6 @@ msgstr "{0}টি কী"
 msgid "{0} may charge your account for this"
 msgstr "এজন্য {0} আপনার অ্যাকাউন্টে চার্জ করতে পারে"
 
-#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
-#: src/features/job-feed/feed.tsx
-msgid "{0} new"
-msgstr "{0}টি নতুন"
-
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -364,6 +363,10 @@ msgstr "{0}{1} · {3}টির মধ্যে {2} নম্বর প্রশ�
 msgid "{access} · last used {used}"
 msgstr "{access} · শেষ ব্যবহার {used}"
 
+#: src/features/today/screen.tsx
+msgid "{activeSchedulesCount, plural, one {# schedule active} other {# schedules active}}"
+msgstr ""
+
 #: src/features/workspace/ApplyScreen.tsx
 msgid "{answerCount} answers saved"
 msgstr "{answerCount}টি উত্তর সংরক্ষিত"
@@ -457,6 +460,10 @@ msgstr "{length} মিনিট"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · পরবর্তী রিফ্রেশ ২৪ ঘণ্টা আগে"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
+msgstr ""
+
 #: src/features/builder/section/SectionScreen.tsx
 msgid "{n, plural, one {# column} other {# columns}}"
 msgstr "{n, plural, one {#টি কলাম} other {#টি কলাম}}"
@@ -501,6 +508,10 @@ msgstr "{name} একটি কলাম ব্যবহার করে"
 msgid "{names} come last in the text. Most systems still find them; some don't."
 msgstr "{names} টেক্সটে শেষ আসে। অধিকাংশ সিস্টেম এখনও তাদের খুঁজে; কিছু না."
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "{newCount} new"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 msgid "{notes} notes"
 msgstr "{notes}টি নোট"
@@ -528,6 +539,10 @@ msgstr "বিজ্ঞপ্তি থেকে {requirementCount}টি শর
 #: src/features/settings/sign-out-copy.ts
 msgid "{total, plural, one {# change hasn't synced} other {# changes haven't synced}}"
 msgstr "{total, plural, one {#টি পরিবর্তন সিঙ্ক হয়নি} other {#টি পরিবর্তন সিঙ্ক হয়নি}}"
+
+#: src/features/job-feed/feed.tsx
+msgid "{unseenNewCount} new"
+msgstr ""
 
 #. placeholder {0}: requirements.length
 #: src/features/workspace/FitScreen.tsx
@@ -739,6 +754,10 @@ msgstr "কর্ম"
 msgid "Actions for {0}"
 msgstr "{0}-এর কাজগুলো"
 
+#: src/features/today/screen.tsx
+msgid "active in pipeline"
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 msgid "Activity"
 msgstr "কার্যকলাপ"
@@ -924,6 +943,10 @@ msgstr "সারসংক্ষেপ যোগ করুন"
 msgid "Add tag"
 msgstr "ট্যাগ যোগ করুন"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Add terms"
 msgstr "শর্ত যোগ করুন"
@@ -1021,6 +1044,11 @@ msgstr "AI প্রদানকারী লোড করা যায়নি
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · পণ্য ডিজাইনার · Lisbon"
+
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Aligns with {0} in your profile."
+msgstr ""
 
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "All"
@@ -1182,6 +1210,7 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "আবেদন"
 
@@ -1191,6 +1220,7 @@ msgstr "আবেদন করা হয়েছে"
 
 #: src/features/applications/model.ts
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/today/screen.tsx
 msgid "Applied"
 msgstr "আবেদন করা হয়েছে"
 
@@ -1509,10 +1539,6 @@ msgstr "ব্রিফিং প্রস্তুত"
 msgid "Bring in your resume"
 msgstr "জীবনবৃত্তান্ত আমদানি করুন"
 
-#: src/features/today/screen.tsx
-msgid "Bring your resume"
-msgstr "জীবনবৃত্তান্ত নিয়ে আসুন"
-
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Browser push alerts"
 msgstr ""
@@ -1811,6 +1837,10 @@ msgstr "Claude ও আরও ১টি"
 #: src/features/builder/design/presets.ts
 msgid "Clean"
 msgstr "পরিচ্ছন্ন"
+
+#: src/features/job-feed/feed.tsx
+msgid "Clear"
+msgstr "সাফ করুন"
 
 #: src/features/documents/library.tsx
 msgid "Clear filters"
@@ -2272,6 +2302,10 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Couldn't load opportunities right now."
+msgstr ""
+
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "জীবনবৃত্তান্তের তথ্য লোড বা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"
@@ -2457,6 +2491,7 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "টাইমজোন সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
 
@@ -2621,6 +2656,18 @@ msgstr ""
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "জীবনবৃত্তান্ত তৈরি হচ্ছে"
+
+#: src/features/job-feed/format.ts
+msgid "Curated from {source} for your role discovery feed."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Curated roles matched to your preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Curated roles that match your experience, goals, and preferences."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Currency"
@@ -2865,11 +2912,20 @@ msgstr "“{name}” ডিসকানেক্ট করবেন?"
 msgid "Disconnected “{0}”."
 msgstr "“{0}”-এর সংযোগ বিচ্ছিন্ন হয়েছে।"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Discover"
+msgstr ""
+
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "চাকরি খোঁজা"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Discovery filters"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
@@ -2901,6 +2957,10 @@ msgstr "খারিজ করুন"
 
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss selected jobs"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Dismiss setup"
 msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
@@ -3070,6 +3130,10 @@ msgstr "বিস্তারিত সম্পাদনা করুন"
 msgid "Edit interview"
 msgstr "সাক্ষাৎকার সম্পাদনা করুন"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Edit preferences"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Edit terms"
 msgstr "শর্ত সম্পাদনা করুন"
@@ -3149,6 +3213,10 @@ msgstr "ইমেইল ঠিকানা"
 #: src/features/builder/check/issues.ts
 msgid "Email address won't be recognized"
 msgstr "ইমেইল ঠিকানা চেনা যাবে না"
+
+#: src/features/today/screen.tsx
+msgid "Email not connected"
+msgstr ""
 
 #: src/features/auth/SignInScreen.tsx
 msgid "Email or username"
@@ -3577,6 +3645,11 @@ msgstr "পদ ও কোম্পানি পাওয়া গেছে। �
 msgid "Found through {0}"
 msgstr ""
 
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/format.ts
+msgid "Found through {0}."
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
 msgstr "মুক্ত-ফর্ম"
@@ -3602,6 +3675,10 @@ msgstr "{0} থেকে"
 #: src/features/career/preferences.tsx
 msgid "From {0} a {1}"
 msgstr "প্রতি {1}-এ {0} থেকে"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "From {source}"
+msgstr ""
 
 #: src/features/career/model.ts
 msgid "From a debrief"
@@ -3787,10 +3864,6 @@ msgstr "কীভাবে শেষ হলো?"
 msgid "How far they got"
 msgstr "কত দূর এগিয়েছে"
 
-#: src/features/today/screen.tsx
-msgid "How it works"
-msgstr "যেভাবে কাজ করে"
-
 #: src/features/documents/import.tsx
 msgid "How to read it"
 msgstr "যেভাবে পড়বেন"
@@ -3872,10 +3945,6 @@ msgid "Import"
 msgstr "ইমপোর্ট"
 
 #: src/features/today/screen.tsx
-msgid "Import a file or start from a template"
-msgstr "ফাইল আমদানি করুন বা টেমপ্লেট দিয়ে শুরু করুন"
-
-#: src/features/today/screen.tsx
 msgid "Import a PDF or Word file and we'll fill in every section. You can check each one after."
 msgstr "PDF বা Word ফাইল আমদানি করলে প্রতিটি বিভাগ পূরণ হবে। পরে প্রতিটি যাচাই করতে পারবেন।"
 
@@ -3927,6 +3996,10 @@ msgstr "উন্নতি হচ্ছে..."
 msgid "in {days} days"
 msgstr "{days} দিনের মধ্যে"
 
+#: src/features/today/screen.tsx
+msgid "In progress"
+msgstr "চলমান"
+
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "অফার পর্যায়ে, শর্ত যোগ করা হয়নি"
@@ -3964,6 +4037,7 @@ msgstr "সাক্ষাৎকার"
 
 #: src/features/applications/model.ts
 #: src/features/today/mail.tsx
+#: src/features/today/screen.tsx
 msgid "Interview"
 msgstr "ইন্টারভিউ"
 
@@ -4436,6 +4510,7 @@ msgid "Loading connection request…"
 msgstr "সংযোগের অনুরোধ লোড হচ্ছে…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
 
@@ -4494,8 +4569,16 @@ msgstr "Lumen-এর কভার লেটার"
 msgid "Lumen posting"
 msgstr "Lumen-এর বিজ্ঞপ্তি"
 
+#: src/features/today/screen.tsx
+msgid "Mail sync active"
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Mail sync paused"
 msgstr ""
 
 #: src/features/today/mail.tsx
@@ -4598,13 +4681,25 @@ msgstr "মেলান"
 msgid "Match my resume"
 msgstr "আমার জীবনবৃত্তান্ত মেলান"
 
-#: src/features/today/screen.tsx
-msgid "Match the resume, write the letter, track it"
-msgstr "জীবনবৃত্তান্ত মেলান, চিঠি লিখুন, আবেদন অনুসরণ করুন"
+#: src/features/job-feed/format.ts
+msgid "Matched"
+msgstr ""
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 2).join(", ")
+#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {0}, with overlap on {1}."
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches your preferences for {0}."
 msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
@@ -4906,6 +5001,7 @@ msgstr "কখনই না"
 
 #: src/features/documents/library.tsx
 #: src/features/documents/new.tsx
+#: src/features/job-feed/format.ts
 msgid "New"
 msgstr "নতুন"
 
@@ -5045,6 +5141,10 @@ msgstr "থাকলে ভালো"
 msgid "No"
 msgstr "না"
 
+#: src/features/today/screen.tsx
+msgid "No active schedules"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "AI সংযোগ নেই"
@@ -5137,8 +5237,16 @@ msgstr "“{debounced}”-এর মিল নেই। অন্য শব্�
 msgid "No matching documents"
 msgstr "মিলে যাওয়া নথি নেই"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "No matching jobs yet"
+msgstr ""
+
 #: src/features/job-feed/feed.tsx
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "No matching roles for this filter."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5418,6 +5526,7 @@ msgid "Off"
 msgstr "বন্ধ"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Offer"
 msgstr "অফার"
 
@@ -5538,6 +5647,7 @@ msgstr "Onyx · কালির নীল · ধ্রুপদি ফন্ট"
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open"
 msgstr "খুলুন"
 
@@ -5549,11 +5659,19 @@ msgstr "আগে আনলক করা জীবনবৃত্তান্ত
 msgid "Open application"
 msgstr "আবেদন খুলুন"
 
+#: src/features/today/screen.tsx
+msgid "Open board"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Open briefing"
 msgstr "ব্রিফিং খুলুন"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Discover"
+msgstr ""
 
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -5567,6 +5685,10 @@ msgstr "মতামতের পৃষ্ঠা খুলুন"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "মেইলে খুলুন"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open saved job"
+msgstr ""
 
 #: src/features/workspace/Recorder.tsx
 msgid "Open Settings"
@@ -5607,6 +5729,10 @@ msgstr "ফাইল খুলছে"
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Opens this app's settings, where the phone sets its language"
 msgstr "অ্যাপের সেটিংস খোলে, যেখানে ফোন এর ভাষা নির্ধারণ করে"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Opportunities for you"
+msgstr ""
 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Optional"
@@ -6363,9 +6489,18 @@ msgstr "আগের দিন মনে করাবেন"
 msgid "Reminder"
 msgstr "অনুস্মারক"
 
+#: src/features/job-feed/format.ts
+msgid "Remote"
+msgstr "রিমোট"
+
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Remote only"
 msgstr "শুধু রিমোট"
+
+#: src/features/job-feed/format.ts
+msgid "Remote role from {source} matching your discovery filters."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
@@ -6589,6 +6724,10 @@ msgstr "জীবনবৃত্তান্ত বদলেছে। প্র�
 msgid "Resume language"
 msgstr "জীবনবৃত্তান্তের ভাষা"
 
+#: src/features/today/screen.tsx
+msgid "Resume ready"
+msgstr ""
+
 #. placeholder {0}: dayMonth(sentOn, zone)
 #: src/features/applications/DetailScreen.tsx
 msgid "Resume sent {0}"
@@ -6610,6 +6749,7 @@ msgstr "জীবনবৃত্তান্তসমূহ"
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 #: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
@@ -6691,6 +6831,10 @@ msgstr "ঠিক"
 msgid "Role"
 msgstr "পদ"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Role preferences"
+msgstr ""
+
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "পদ"
@@ -6698,6 +6842,10 @@ msgstr "পদ"
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
 msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Roles, places and what matters to you. New roles are matched against them."
+msgstr "পদ, জায়গা এবং আপনার কাছে যা গুরুত্বপূর্ণ। নতুন পদগুলো এগুলোর সাথে মেলানো হয়।"
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6757,6 +6905,11 @@ msgstr "বেতন, আবেদনের তারিখ, পাঠানো 
 msgid "Save"
 msgstr "সংরক্ষণ করুন"
 
+#. placeholder {0}: job.title
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Save {0}"
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 #: src/features/applications/parts.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -6764,6 +6917,7 @@ msgstr "সংরক্ষণ করুন"
 #: src/features/documents/new.tsx
 #: src/features/documents/search.tsx
 #: src/features/system/content.ts
+#: src/features/today/screen.tsx
 msgid "Save a job"
 msgstr "একটি কাজ সংরক্ষণ করুন"
 
@@ -6837,6 +6991,7 @@ msgstr "শব্দসজ্জা সেভ করুন"
 #: src/features/applications/SaveJobScreen.tsx
 #: src/features/builder/entry/EntryScreen.tsx
 #: src/features/builder/shared/document.tsx
+#: src/features/today/screen.tsx
 msgid "Saved"
 msgstr "সংরক্ষিত"
 
@@ -6859,6 +7014,10 @@ msgstr "সংরক্ষিত প্রস্তুতি-সারাংশ,
 
 #: src/features/job-feed/feed.tsx
 msgid "Saved experience preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Saved to Applications"
 msgstr ""
 
 #: src/features/documents/library.tsx
@@ -6895,6 +7054,10 @@ msgstr "মনে তাজা থাকতেই কী ঘটেছে বল�
 msgid "Schedule"
 msgstr "সময়সূচি"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Schedule active"
+msgstr ""
+
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -6907,6 +7070,11 @@ msgstr "এটি শিডিউল করুন"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "এই সার্ভারে নির্ধারিত কাজ উপলব্ধ নেই। আপনার সার্ভার প্রশাসককে এটি কনফিগার করতে বলুন।"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/today/screen.tsx
+msgid "Schedules"
+msgstr "সময়সূচি"
+
 #: src/features/builder/shared/model.ts
 msgid "School"
 msgstr "স্কুল"
@@ -6917,6 +7085,7 @@ msgstr "প্রাথমিক যাচাই"
 
 #. Application stage: the first recruiter screen after applying.
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Screening"
 msgstr "স্ক্রীনিং"
 
@@ -6945,6 +7114,7 @@ msgstr "সবকিছু খুঁজুন"
 msgid "Search facts"
 msgstr "তথ্য খুঁজুন"
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Search jobs"
 msgstr ""
@@ -7086,6 +7256,11 @@ msgstr "সার্ভার: {0} ·"
 msgid "Set password"
 msgstr "পাসওয়ার্ড সেট করুন"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set preferences"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Set the document language when exporting."
 msgstr "এক্সপোর্ট করার সময় ডকুমেন্টের ভাষা নির্ধারণ করুন।"
@@ -7106,6 +7281,14 @@ msgstr "প্রতিটি শর্ত জীবনবৃত্তান্�
 #: src/api/ai-consent.ts
 msgid "Set up web search in Settings before enabling discovery. AI is not required."
 msgstr "ডিসকভারি চালু করার আগে সেটিংসে ওয়েব সার্চ সেট আপ করুন। AI দরকার নেই।"
+
+#: src/features/today/screen.tsx
+msgid "Set your preferences"
+msgstr "আপনার পছন্দগুলো নির্ধারণ করুন"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
 msgid "Sets section titles, date words and text direction. Your content isn't translated."
@@ -7256,6 +7439,7 @@ msgstr "সাইডবার প্রায়ই শেষ পড়া হ�
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "সাইন ইন"
@@ -7283,6 +7467,10 @@ msgstr "AI ক্লায়েন্ট থেকে সাইন ইন ক�
 #: src/features/auth/SignInScreen.tsx
 msgid "Sign in now"
 msgstr "এখন সাইন ইন করুন"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
+msgstr ""
 
 #: src/features/settings/SettingsScreen.tsx
 msgid "Sign out"
@@ -7490,6 +7678,10 @@ msgstr "ব্যবহারযোগ্য অভিজ্ঞতা: {story} �
 msgid "Stress JS"
 msgstr "JS চাপ পরীক্ষা"
 
+#: src/features/job-feed/format.ts
+msgid "Strong match"
+msgstr ""
+
 #: src/features/builder/description/improve.ts
 msgid "stronger verb"
 msgstr "আরও জোরালো ক্রিয়া"
@@ -7607,9 +7799,9 @@ msgstr "ট্যাগ, কমা দিয়ে আলাদা করা"
 msgid "Tags…"
 msgstr "ট্যাগ..."
 
-#: src/features/today/screen.tsx
-msgid "Tailor and apply"
-msgstr "মানিয়ে আবেদন করুন"
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Tailor for a job…"
@@ -8661,6 +8853,10 @@ msgstr "ভিডিও কল"
 msgid "View"
 msgstr "দেখুন"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "View posting"
+msgstr ""
+
 #. placeholder {0}: totals.data.downloads
 #: src/features/builder/share/activity-screen.tsx
 msgid "views in the last 30 days · {0} downloads"
@@ -8696,6 +8892,10 @@ msgstr "স্বেচ্ছাসেবী"
 #: src/features/settings/AIScreen.tsx
 msgid "Web access"
 msgstr "ওয়েব অ্যাক্সেস"
+
+#: src/features/job-feed/format.ts
+msgid "Web discovery"
+msgstr ""
 
 #: src/features/job-feed/feed.tsx
 msgid "Web discovery is deferred. Collected jobs remain available."
@@ -8796,6 +8996,10 @@ msgstr "আপনি কী বলেছেন"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "What you sent"
 msgstr "যা তুমি পাঠিয়েছ"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "What you're looking for"
+msgstr "আপনি যা খুঁজছেন"
 
 #: src/features/today/screen.tsx
 msgid "When you're ready"
@@ -8921,6 +9125,7 @@ msgid "Working…"
 msgstr "কাজ করছে..."
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/format.ts
 msgid "Workplace not stated"
 msgstr ""
 

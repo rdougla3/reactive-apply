@@ -24,6 +24,10 @@ msgstr " र "
 msgid "· {0} time"
 msgstr "· {0} समय"
 
+#: src/features/today/screen.tsx
+msgid "· When you're ready"
+msgstr ""
+
 #. placeholder {0}: document.name
 #: src/features/documents/shared.tsx
 msgid "“{0}” archived"
@@ -254,11 +258,6 @@ msgstr "{0} कुञ्जी"
 msgid "{0} may charge your account for this"
 msgstr "यसका लागि {0} ले शुल्क लिन सक्छ"
 
-#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
-#: src/features/job-feed/feed.tsx
-msgid "{0} new"
-msgstr "{0} नयाँ"
-
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -364,6 +363,10 @@ msgstr "{0}{1} · प्रश्न {2}/{3}"
 msgid "{access} · last used {used}"
 msgstr "{access} · पछिल्लो प्रयोग {used}"
 
+#: src/features/today/screen.tsx
+msgid "{activeSchedulesCount, plural, one {# schedule active} other {# schedules active}}"
+msgstr ""
+
 #: src/features/workspace/ApplyScreen.tsx
 msgid "{answerCount} answers saved"
 msgstr "{answerCount} उत्तर सुरक्षित"
@@ -457,6 +460,10 @@ msgstr "{length} मिनेट"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · 24 घण्टाअघि अद्यावधिक"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
+msgstr ""
+
 #: src/features/builder/section/SectionScreen.tsx
 msgid "{n, plural, one {# column} other {# columns}}"
 msgstr "{n, plural, one {# स्तम्भ} other {# स्तम्भ}}"
@@ -501,6 +508,10 @@ msgstr "{name} ले एउटा स्तम्भ प्रयोग गर�
 msgid "{names} come last in the text. Most systems still find them; some don't."
 msgstr "{names} पाठमा अन्तिममा आउँछ। धेरैजसो प्रणालीहरूले अझै पनि तिनीहरूलाई फेला पार्छन्; केही गर्दैनन्।"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "{newCount} new"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 msgid "{notes} notes"
 msgstr "{notes} टिपोट"
@@ -528,6 +539,10 @@ msgstr "विज्ञापनबाट {requirementCount} आवश्यक�
 #: src/features/settings/sign-out-copy.ts
 msgid "{total, plural, one {# change hasn't synced} other {# changes haven't synced}}"
 msgstr "{total, plural, one {# परिवर्तन सिङ्क भएन} other {# परिवर्तन सिङ्क भएनन्}}"
+
+#: src/features/job-feed/feed.tsx
+msgid "{unseenNewCount} new"
+msgstr ""
 
 #. placeholder {0}: requirements.length
 #: src/features/workspace/FitScreen.tsx
@@ -739,6 +754,10 @@ msgstr "कार्यहरू"
 msgid "Actions for {0}"
 msgstr "{0} का कार्य"
 
+#: src/features/today/screen.tsx
+msgid "active in pipeline"
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 msgid "Activity"
 msgstr "गतिविधि"
@@ -924,6 +943,10 @@ msgstr "सारांश थप्नुहोस्"
 msgid "Add tag"
 msgstr "ट्याग थप्नुहोस्"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Add terms"
 msgstr "सर्तहरू थप्नुहोस्"
@@ -1021,6 +1044,11 @@ msgstr "AI प्रदायकहरू लोड गर्न सकिएन
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · उत्पादन डिजाइनर · Lisbon"
+
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Aligns with {0} in your profile."
+msgstr ""
 
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "All"
@@ -1182,6 +1210,7 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "आवेदनहरू"
 
@@ -1191,6 +1220,7 @@ msgstr "आवेदन दिइयो"
 
 #: src/features/applications/model.ts
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/today/screen.tsx
 msgid "Applied"
 msgstr "आवेदन गरियो"
 
@@ -1509,10 +1539,6 @@ msgstr "ब्रिफिङ तयार छ"
 msgid "Bring in your resume"
 msgstr "बायोडाटा आयात गर्नुहोस्"
 
-#: src/features/today/screen.tsx
-msgid "Bring your resume"
-msgstr "आफ्नो बायोडाटा ल्याउनुहोस्"
-
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Browser push alerts"
 msgstr ""
@@ -1811,6 +1837,10 @@ msgstr "Claude र अर्को 1"
 #: src/features/builder/design/presets.ts
 msgid "Clean"
 msgstr "सफा"
+
+#: src/features/job-feed/feed.tsx
+msgid "Clear"
+msgstr "खाली गर्नुहोस्"
 
 #: src/features/documents/library.tsx
 msgid "Clear filters"
@@ -2272,6 +2302,10 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Couldn't load opportunities right now."
+msgstr ""
+
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "बायोडाटाका तथ्यहरू लोड वा सुरक्षित गर्न सकिएन। फेरि प्रयास गर्नुहोस्।"
@@ -2457,6 +2491,7 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "समय क्षेत्र सुरक्षित गर्न सकिएन। पुन: प्रयास गर्नुहोस्।"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
 
@@ -2621,6 +2656,18 @@ msgstr ""
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "बायोडाटा बन्दैछ"
+
+#: src/features/job-feed/format.ts
+msgid "Curated from {source} for your role discovery feed."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Curated roles matched to your preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Curated roles that match your experience, goals, and preferences."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Currency"
@@ -2865,11 +2912,20 @@ msgstr "“{name}” लाई विच्छेद गर्ने हो?"
 msgid "Disconnected “{0}”."
 msgstr "“{0}” को जडान विच्छेद भयो।"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Discover"
+msgstr ""
+
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "जागिर खोज"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Discovery filters"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
@@ -2901,6 +2957,10 @@ msgstr "खारेज गर्नुहोस्"
 
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss selected jobs"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Dismiss setup"
 msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
@@ -3070,6 +3130,10 @@ msgstr "विवरण सम्पादन गर्नुहोस्"
 msgid "Edit interview"
 msgstr "अन्तर्वार्ता सम्पादन गर्नुहोस्"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Edit preferences"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Edit terms"
 msgstr "सर्तहरू सम्पादन गर्नुहोस्"
@@ -3149,6 +3213,10 @@ msgstr "इमेल ठेगाना"
 #: src/features/builder/check/issues.ts
 msgid "Email address won't be recognized"
 msgstr "इमेल ठेगाना पहिचान गरिने छैन"
+
+#: src/features/today/screen.tsx
+msgid "Email not connected"
+msgstr ""
 
 #: src/features/auth/SignInScreen.tsx
 msgid "Email or username"
@@ -3577,6 +3645,11 @@ msgstr "पद र कम्पनी भेटिए। सुरक्षि�
 msgid "Found through {0}"
 msgstr ""
 
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/format.ts
+msgid "Found through {0}."
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
 msgstr "फ्री-फर्म"
@@ -3602,6 +3675,10 @@ msgstr "{0} बाट"
 #: src/features/career/preferences.tsx
 msgid "From {0} a {1}"
 msgstr "प्रति {1} {0} देखि"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "From {source}"
+msgstr ""
 
 #: src/features/career/model.ts
 msgid "From a debrief"
@@ -3787,10 +3864,6 @@ msgstr "कसरी सकियो?"
 msgid "How far they got"
 msgstr "कति अगाडि पुगे"
 
-#: src/features/today/screen.tsx
-msgid "How it works"
-msgstr "कसरी काम गर्छ"
-
 #: src/features/documents/import.tsx
 msgid "How to read it"
 msgstr "कसरी पढ्ने"
@@ -3872,10 +3945,6 @@ msgid "Import"
 msgstr "आयात गर्नुहोस्"
 
 #: src/features/today/screen.tsx
-msgid "Import a file or start from a template"
-msgstr "फाइल आयात वा टेम्प्लेटबाट सुरु गर्नुहोस्"
-
-#: src/features/today/screen.tsx
 msgid "Import a PDF or Word file and we'll fill in every section. You can check each one after."
 msgstr "PDF वा Word आयात गर्दा सबै खण्ड भरिन्छन्। पछि हरेक जाँच्न सक्नुहुन्छ।"
 
@@ -3927,6 +3996,10 @@ msgstr "सुधार गर्दै…"
 msgid "in {days} days"
 msgstr "{days} दिनमा"
 
+#: src/features/today/screen.tsx
+msgid "In progress"
+msgstr "प्रगतिमा"
+
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "प्रस्ताव स्टेजमा, सर्तहरू थपिएका छैनन्"
@@ -3964,6 +4037,7 @@ msgstr "अन्तर्वार्ता"
 
 #: src/features/applications/model.ts
 #: src/features/today/mail.tsx
+#: src/features/today/screen.tsx
 msgid "Interview"
 msgstr "अन्तर्वार्ता"
 
@@ -4436,6 +4510,7 @@ msgid "Loading connection request…"
 msgstr "जडान अनुरोध लोड गर्दै…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
 
@@ -4494,8 +4569,16 @@ msgstr "Lumen आवरण पत्र"
 msgid "Lumen posting"
 msgstr "Lumen विज्ञापन"
 
+#: src/features/today/screen.tsx
+msgid "Mail sync active"
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Mail sync paused"
 msgstr ""
 
 #: src/features/today/mail.tsx
@@ -4598,13 +4681,25 @@ msgstr "मेल"
 msgid "Match my resume"
 msgstr "मेरो बायोडाटा मिलाउनुहोस्"
 
-#: src/features/today/screen.tsx
-msgid "Match the resume, write the letter, track it"
-msgstr "बायोडाटा मिलाउनुहोस्, पत्र लेख्नुहोस्, प्रगति हेर्नुहोस्"
+#: src/features/job-feed/format.ts
+msgid "Matched"
+msgstr ""
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 2).join(", ")
+#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {0}, with overlap on {1}."
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches your preferences for {0}."
 msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
@@ -4906,6 +5001,7 @@ msgstr "कहिल्यै"
 
 #: src/features/documents/library.tsx
 #: src/features/documents/new.tsx
+#: src/features/job-feed/format.ts
 msgid "New"
 msgstr "नयाँ"
 
@@ -5045,6 +5141,10 @@ msgstr "भए राम्रो"
 msgid "No"
 msgstr "होइन"
 
+#: src/features/today/screen.tsx
+msgid "No active schedules"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "AI जडान छैन"
@@ -5137,8 +5237,16 @@ msgstr "“{debounced}” को नतिजा छैन। फरक शब�
 msgid "No matching documents"
 msgstr "मिल्ने कागजात छैनन्"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "No matching jobs yet"
+msgstr ""
+
 #: src/features/job-feed/feed.tsx
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "No matching roles for this filter."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5418,6 +5526,7 @@ msgid "Off"
 msgstr "बन्द"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Offer"
 msgstr "प्रस्ताव"
 
@@ -5538,6 +5647,7 @@ msgstr "Onyx · मसी नीलो · शास्त्रीय अक्�
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open"
 msgstr "खोल्नुहोस्"
 
@@ -5549,11 +5659,19 @@ msgstr "पहिले अनलक बायोडाटा खोल्नु
 msgid "Open application"
 msgstr "आवेदन खोल्नुहोस्"
 
+#: src/features/today/screen.tsx
+msgid "Open board"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Open briefing"
 msgstr "ब्रिफिङ खोल्नुहोस्"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Discover"
+msgstr ""
 
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -5567,6 +5685,10 @@ msgstr "प्रतिक्रिया पृष्ठ खोल्नुह�
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "मेलमा खोल्नुहोस्"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open saved job"
+msgstr ""
 
 #: src/features/workspace/Recorder.tsx
 msgid "Open Settings"
@@ -5607,6 +5729,10 @@ msgstr "फाइल खोल्दै"
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Opens this app's settings, where the phone sets its language"
 msgstr "फोनले भाषा तोक्ने एप सेटिङ खोल्छ"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Opportunities for you"
+msgstr ""
 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Optional"
@@ -6363,9 +6489,18 @@ msgstr "अघिल्लो दिन सम्झाउनुहोस्"
 msgid "Reminder"
 msgstr "रिमाइन्डर"
 
+#: src/features/job-feed/format.ts
+msgid "Remote"
+msgstr "रिमोट"
+
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Remote only"
 msgstr "रिमोट मात्र"
+
+#: src/features/job-feed/format.ts
+msgid "Remote role from {source} matching your discovery filters."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
@@ -6589,6 +6724,10 @@ msgstr "बायोडाटा बदलियो। प्रस्ताव 
 msgid "Resume language"
 msgstr "बायोडाटाको भाषा"
 
+#: src/features/today/screen.tsx
+msgid "Resume ready"
+msgstr ""
+
 #. placeholder {0}: dayMonth(sentOn, zone)
 #: src/features/applications/DetailScreen.tsx
 msgid "Resume sent {0}"
@@ -6610,6 +6749,7 @@ msgstr "बायोडाटाहरू"
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 #: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
@@ -6691,6 +6831,10 @@ msgstr "सहि"
 msgid "Role"
 msgstr "पद"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Role preferences"
+msgstr ""
+
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "भूमिकाहरू"
@@ -6698,6 +6842,10 @@ msgstr "भूमिकाहरू"
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
 msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Roles, places and what matters to you. New roles are matched against them."
+msgstr "पद, स्थान र तपाईंका लागि महत्त्वपूर्ण कुराहरू। नयाँ पदहरू यिनसँग मिलाइन्छन्।"
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6757,6 +6905,11 @@ msgstr "तलब, आवेदन मिति, पठाएका कागज
 msgid "Save"
 msgstr "सुरक्षित गर्नुहोस्"
 
+#. placeholder {0}: job.title
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Save {0}"
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 #: src/features/applications/parts.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -6764,6 +6917,7 @@ msgstr "सुरक्षित गर्नुहोस्"
 #: src/features/documents/new.tsx
 #: src/features/documents/search.tsx
 #: src/features/system/content.ts
+#: src/features/today/screen.tsx
 msgid "Save a job"
 msgstr "जागिर बचाउनुहोस्"
 
@@ -6837,6 +6991,7 @@ msgstr "शब्दावली सुरक्षित गर्नुहो�
 #: src/features/applications/SaveJobScreen.tsx
 #: src/features/builder/entry/EntryScreen.tsx
 #: src/features/builder/shared/document.tsx
+#: src/features/today/screen.tsx
 msgid "Saved"
 msgstr "सुरक्षित गरियो"
 
@@ -6859,6 +7014,10 @@ msgstr "सुरक्षित तयारी, उपयुक्तता �
 
 #: src/features/job-feed/feed.tsx
 msgid "Saved experience preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Saved to Applications"
 msgstr ""
 
 #: src/features/documents/library.tsx
@@ -6895,6 +7054,10 @@ msgstr "याद ताजै हुँदा के भयो भन्नु�
 msgid "Schedule"
 msgstr "तालिका"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Schedule active"
+msgstr ""
+
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -6907,6 +7070,11 @@ msgstr "तालिकाबद्ध गर्नुहोस्"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "यो सर्भरमा तालिकाबद्ध काम उपलब्ध छैन। यसलाई कन्फिगर गर्न आफ्नो सर्भर प्रशासकलाई भन्नुहोस्।"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/today/screen.tsx
+msgid "Schedules"
+msgstr "तालिकाहरू"
+
 #: src/features/builder/shared/model.ts
 msgid "School"
 msgstr "विद्यालय/शैक्षिक संस्था"
@@ -6917,6 +7085,7 @@ msgstr "प्रारम्भिक अन्तर्वार्ता"
 
 #. Application stage: the first recruiter screen after applying.
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Screening"
 msgstr "स्क्रिनिङ"
 
@@ -6945,6 +7114,7 @@ msgstr "सबै खोज्नुहोस्"
 msgid "Search facts"
 msgstr "तथ्यहरू खोज्नुहोस्"
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Search jobs"
 msgstr ""
@@ -7086,6 +7256,11 @@ msgstr "सर्भर: {0} ·"
 msgid "Set password"
 msgstr "पासवर्ड राख्नुहोस्"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set preferences"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Set the document language when exporting."
 msgstr "निर्यात गर्दा कागजातको भाषा सेट गर्नुहोस्।"
@@ -7106,6 +7281,14 @@ msgstr "आवश्यकता बायोडाटा र ज्ञानभ
 #: src/api/ai-consent.ts
 msgid "Set up web search in Settings before enabling discovery. AI is not required."
 msgstr "डिस्कभरी सक्रिय गर्नुअघि सेटिङहरूमा वेब खोज सेटअप गर्नुहोस्। AI आवश्यक छैन।"
+
+#: src/features/today/screen.tsx
+msgid "Set your preferences"
+msgstr "आफ्ना प्राथमिकताहरू सेट गर्नुहोस्"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
 msgid "Sets section titles, date words and text direction. Your content isn't translated."
@@ -7256,6 +7439,7 @@ msgstr "साइडबारहरू प्रायः अन्तिमम�
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "साइन इन"
@@ -7283,6 +7467,10 @@ msgstr "AI क्लाइन्टबाट साइन इन वा API क�
 #: src/features/auth/SignInScreen.tsx
 msgid "Sign in now"
 msgstr "अहिले लगइन गर्नुहोस्"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
+msgstr ""
 
 #: src/features/settings/SettingsScreen.tsx
 msgid "Sign out"
@@ -7490,6 +7678,10 @@ msgstr "अनुभवकथा: {story} · परिस्थिति, का
 msgid "Stress JS"
 msgstr "JS दबाब परीक्षण"
 
+#: src/features/job-feed/format.ts
+msgid "Strong match"
+msgstr ""
+
 #: src/features/builder/description/improve.ts
 msgid "stronger verb"
 msgstr "सशक्त क्रिया"
@@ -7607,9 +7799,9 @@ msgstr "ट्यागहरू, अल्पविरामले छुट्
 msgid "Tags…"
 msgstr "ट्यागहरू…"
 
-#: src/features/today/screen.tsx
-msgid "Tailor and apply"
-msgstr "अनुकूल गरी आवेदन दिनुहोस्"
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Tailor for a job…"
@@ -8661,6 +8853,10 @@ msgstr "भिडियो कल"
 msgid "View"
 msgstr "हेर्नुहोस्"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "View posting"
+msgstr ""
+
 #. placeholder {0}: totals.data.downloads
 #: src/features/builder/share/activity-screen.tsx
 msgid "views in the last 30 days · {0} downloads"
@@ -8696,6 +8892,10 @@ msgstr "स्वयंसेवक"
 #: src/features/settings/AIScreen.tsx
 msgid "Web access"
 msgstr "वेब पहुँच"
+
+#: src/features/job-feed/format.ts
+msgid "Web discovery"
+msgstr ""
 
 #: src/features/job-feed/feed.tsx
 msgid "Web discovery is deferred. Collected jobs remain available."
@@ -8796,6 +8996,10 @@ msgstr "तपाईंले भनेको कुरा"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "What you sent"
 msgstr "जे पठाउनुभयो"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "What you're looking for"
+msgstr "तपाईं के खोज्दै हुनुहुन्छ"
 
 #: src/features/today/screen.tsx
 msgid "When you're ready"
@@ -8921,6 +9125,7 @@ msgid "Working…"
 msgstr "काम गर्दै…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/format.ts
 msgid "Workplace not stated"
 msgstr ""
 

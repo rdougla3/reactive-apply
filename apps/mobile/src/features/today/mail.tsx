@@ -87,6 +87,7 @@ export function useTodayMail(enabled: boolean) {
 	const hasNeedsYou = reauth.length > 0 || pendingRows.length > 0 || inquiryRows.length > 0;
 
 	return {
+		connectedCount: connections.data?.length ?? 0,
 		reauth,
 		pending: pendingRows,
 		inquiries: inquiryRows,

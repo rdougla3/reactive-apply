@@ -24,6 +24,10 @@ msgstr " మరియు "
 msgid "· {0} time"
 msgstr "· {0} సమయం"
 
+#: src/features/today/screen.tsx
+msgid "· When you're ready"
+msgstr ""
+
 #. placeholder {0}: document.name
 #: src/features/documents/shared.tsx
 msgid "“{0}” archived"
@@ -254,11 +258,6 @@ msgstr "{0} కీలు"
 msgid "{0} may charge your account for this"
 msgstr "దీనికి {0} మీ ఖాతాకు ఛార్జీ విధించవచ్చు"
 
-#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
-#: src/features/job-feed/feed.tsx
-msgid "{0} new"
-msgstr "{0} కొత్తవి"
-
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -364,6 +363,10 @@ msgstr "{0}{1} · {3} లో ప్రశ్న {2}"
 msgid "{access} · last used {used}"
 msgstr "{access} · చివరిగా ఉపయోగించినది {used}"
 
+#: src/features/today/screen.tsx
+msgid "{activeSchedulesCount, plural, one {# schedule active} other {# schedules active}}"
+msgstr ""
+
 #: src/features/workspace/ApplyScreen.tsx
 msgid "{answerCount} answers saved"
 msgstr "{answerCount} సమాధానాలు సేవ్ అయ్యాయి"
@@ -457,6 +460,10 @@ msgstr "{length} నిమి"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · తదుపరి నవీకరణ 24 గంటల ముందు"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
+msgstr ""
+
 #: src/features/builder/section/SectionScreen.tsx
 msgid "{n, plural, one {# column} other {# columns}}"
 msgstr "{n, plural, one {# నిలువు వరుస} other {# నిలువు వరుసలు}}"
@@ -501,6 +508,10 @@ msgstr "{name} ఒక నిలువు వరుసను ఉపయోగి�
 msgid "{names} come last in the text. Most systems still find them; some don't."
 msgstr "{names} వచనంలో చివరిగా వస్తుంది. చాలా సిస్టమ్‌లు ఇప్పటికీ వాటిని కనుగొంటాయి; కొన్ని చేయవు."
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "{newCount} new"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 msgid "{notes} notes"
 msgstr "{notes} గమనికలు"
@@ -528,6 +539,10 @@ msgstr "ప్రకటన నుంచి {requirementCount} అవసరాల
 #: src/features/settings/sign-out-copy.ts
 msgid "{total, plural, one {# change hasn't synced} other {# changes haven't synced}}"
 msgstr "{total, plural, one {# మార్పు సమకాలీకరించబడలేదు} other {# మార్పులు సమకాలీకరించబడలేదు}}"
+
+#: src/features/job-feed/feed.tsx
+msgid "{unseenNewCount} new"
+msgstr ""
 
 #. placeholder {0}: requirements.length
 #: src/features/workspace/FitScreen.tsx
@@ -739,6 +754,10 @@ msgstr "చర్యలు"
 msgid "Actions for {0}"
 msgstr "{0} కోసం చర్యలు"
 
+#: src/features/today/screen.tsx
+msgid "active in pipeline"
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 msgid "Activity"
 msgstr "కార్యాచరణ"
@@ -924,6 +943,10 @@ msgstr "సారాంశాన్ని జోడించండి"
 msgid "Add tag"
 msgstr "ట్యాగ్‌ను జోడించు"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Add terms"
 msgstr "నిబంధనలను జోడించు"
@@ -1021,6 +1044,11 @@ msgstr "AI ప్రొవైడర్‌లను లోడ్ చేయడం 
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · ఉత్పత్తి డిజైనర్ · Lisbon"
+
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Aligns with {0} in your profile."
+msgstr ""
 
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "All"
@@ -1182,6 +1210,7 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "దరఖాస్తులు"
 
@@ -1191,6 +1220,7 @@ msgstr "దరఖాస్తు చేశారు"
 
 #: src/features/applications/model.ts
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/today/screen.tsx
 msgid "Applied"
 msgstr "దరఖాస్తు చేశారు"
 
@@ -1509,10 +1539,6 @@ msgstr "బ్రీఫింగ్ సిద్ధంగా ఉంది"
 msgid "Bring in your resume"
 msgstr "రెజ్యూమేను దిగుమతి చేయండి"
 
-#: src/features/today/screen.tsx
-msgid "Bring your resume"
-msgstr "మీ రెజ్యూమేను తీసుకురండి"
-
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Browser push alerts"
 msgstr ""
@@ -1811,6 +1837,10 @@ msgstr "Claude, మరొకరు"
 #: src/features/builder/design/presets.ts
 msgid "Clean"
 msgstr "సరళం"
+
+#: src/features/job-feed/feed.tsx
+msgid "Clear"
+msgstr "తొలగించు"
 
 #: src/features/documents/library.tsx
 msgid "Clear filters"
@@ -2272,6 +2302,10 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Couldn't load opportunities right now."
+msgstr ""
+
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "రెజ్యూమె వాస్తవాలను లోడ్ చేయడం లేదా సేవ్ చేయడం సాధ్యపడలేదు. మళ్లీ ప్రయత్నించండి."
@@ -2457,6 +2491,7 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "టైమ్ జోన్‌ను సేవ్ చేయడం సాధ్యపడలేదు. మళ్ళీ ప్రయత్నించండి."
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
 
@@ -2621,6 +2656,18 @@ msgstr ""
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "రెజ్యూమే సృష్టిస్తోంది"
+
+#: src/features/job-feed/format.ts
+msgid "Curated from {source} for your role discovery feed."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Curated roles matched to your preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Curated roles that match your experience, goals, and preferences."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Currency"
@@ -2865,11 +2912,20 @@ msgstr "“{name}”ను డిస్కనెక్ట్ చేయాలా?
 msgid "Disconnected “{0}”."
 msgstr "“{0}” కనెక్షన్ తీసివేయబడింది."
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Discover"
+msgstr ""
+
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "అన్వేషణ"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Discovery filters"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
@@ -2901,6 +2957,10 @@ msgstr "కొట్టివేయండి"
 
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss selected jobs"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Dismiss setup"
 msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
@@ -3070,6 +3130,10 @@ msgstr "వివరాలను సవరించు"
 msgid "Edit interview"
 msgstr "ఇంటర్వ్యూని సవరించండి"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Edit preferences"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Edit terms"
 msgstr "షరతులను సవరించండి"
@@ -3149,6 +3213,10 @@ msgstr "ఇమెయిల్ చిరునామా"
 #: src/features/builder/check/issues.ts
 msgid "Email address won't be recognized"
 msgstr "ఇమెయిల్ చిరునామా గుర్తించబడదు"
+
+#: src/features/today/screen.tsx
+msgid "Email not connected"
+msgstr ""
 
 #: src/features/auth/SignInScreen.tsx
 msgid "Email or username"
@@ -3577,6 +3645,11 @@ msgstr "ఉద్యోగం, కంపెనీ కనుగొనబడ్డ
 msgid "Found through {0}"
 msgstr ""
 
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/format.ts
+msgid "Found through {0}."
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
 msgstr "స్వేచ్ఛా రూపం"
@@ -3602,6 +3675,10 @@ msgstr "{0} నుంచి"
 #: src/features/career/preferences.tsx
 msgid "From {0} a {1}"
 msgstr "{1} కు {0} నుంచి"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "From {source}"
+msgstr ""
 
 #: src/features/career/model.ts
 msgid "From a debrief"
@@ -3787,10 +3864,6 @@ msgstr "ఎలా ముగిసింది?"
 msgid "How far they got"
 msgstr "ఎంతవరకు వెళ్లాయి"
 
-#: src/features/today/screen.tsx
-msgid "How it works"
-msgstr "ఇది పనిచేసే విధానం"
-
 #: src/features/documents/import.tsx
 msgid "How to read it"
 msgstr "దీన్ని చదివే విధానం"
@@ -3872,10 +3945,6 @@ msgid "Import"
 msgstr "ఇంపోర్ట్"
 
 #: src/features/today/screen.tsx
-msgid "Import a file or start from a template"
-msgstr "ఫైల్ దిగుమతి చేయండి లేదా మూసతో మొదలుపెట్టండి"
-
-#: src/features/today/screen.tsx
 msgid "Import a PDF or Word file and we'll fill in every section. You can check each one after."
 msgstr "PDF లేదా Word దిగుమతి చేస్తే ప్రతి విభాగం నింపుతాము. తర్వాత ఒక్కొక్కటి తనిఖీ చేయవచ్చు."
 
@@ -3927,6 +3996,10 @@ msgstr "మెరుగుపడుతోంది..."
 msgid "in {days} days"
 msgstr "{days} రోజుల్లో"
 
+#: src/features/today/screen.tsx
+msgid "In progress"
+msgstr "పురోగతిలో ఉంది"
+
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "Offer దశలో, షరతులు జోడించబడలేదు"
@@ -3964,6 +4037,7 @@ msgstr "ఇంటర్వ్యూ"
 
 #: src/features/applications/model.ts
 #: src/features/today/mail.tsx
+#: src/features/today/screen.tsx
 msgid "Interview"
 msgstr "ఇంటర్వ్యూ"
 
@@ -4436,6 +4510,7 @@ msgid "Loading connection request…"
 msgstr "కనెక్షన్ అభ్యర్థన లోడ్ అవుతోంది…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
 
@@ -4494,8 +4569,16 @@ msgstr "Lumen కవర్ లెటర్"
 msgid "Lumen posting"
 msgstr "Lumen ఉద్యోగ ప్రకటన"
 
+#: src/features/today/screen.tsx
+msgid "Mail sync active"
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Mail sync paused"
 msgstr ""
 
 #: src/features/today/mail.tsx
@@ -4598,13 +4681,25 @@ msgstr "సరిపోలిక"
 msgid "Match my resume"
 msgstr "నా రెజ్యూమేను సరిపోల్చండి"
 
-#: src/features/today/screen.tsx
-msgid "Match the resume, write the letter, track it"
-msgstr "రెజ్యూమే సరిపోల్చి, లేఖ రాసి, దరఖాస్తు ట్రాక్ చేయండి"
+#: src/features/job-feed/format.ts
+msgid "Matched"
+msgstr ""
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 2).join(", ")
+#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {0}, with overlap on {1}."
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches your preferences for {0}."
 msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
@@ -4906,6 +5001,7 @@ msgstr "ఎప్పటికీ కాదు"
 
 #: src/features/documents/library.tsx
 #: src/features/documents/new.tsx
+#: src/features/job-feed/format.ts
 msgid "New"
 msgstr "కొత్తది"
 
@@ -5045,6 +5141,10 @@ msgstr "ఉంటే మంచిది"
 msgid "No"
 msgstr "కాదు"
 
+#: src/features/today/screen.tsx
+msgid "No active schedules"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "AI కనెక్షన్ లేదు"
@@ -5137,8 +5237,16 @@ msgstr "“{debounced}” కు ఫలితాలు లేవు. వేర�
 msgid "No matching documents"
 msgstr "సరిపోయే పత్రాలు లేవు"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "No matching jobs yet"
+msgstr ""
+
 #: src/features/job-feed/feed.tsx
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "No matching roles for this filter."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5418,6 +5526,7 @@ msgid "Off"
 msgstr "ఆఫ్"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Offer"
 msgstr "ఆఫర్"
 
@@ -5538,6 +5647,7 @@ msgstr "Onyx · సిరా నీలం · సంప్రదాయ ఫాం�
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open"
 msgstr "తెరవండి"
 
@@ -5549,11 +5659,19 @@ msgstr "ముందుగా అన్‌లాక్ చేసిన రెజ
 msgid "Open application"
 msgstr "దరఖాస్తును తెరవండి"
 
+#: src/features/today/screen.tsx
+msgid "Open board"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Open briefing"
 msgstr "బ్రీఫింగ్‌ను తెరువు"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Discover"
+msgstr ""
 
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -5567,6 +5685,10 @@ msgstr "అభిప్రాయ పేజీని తెరువు"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "Mail లో తెరవండి"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open saved job"
+msgstr ""
 
 #: src/features/workspace/Recorder.tsx
 msgid "Open Settings"
@@ -5607,6 +5729,10 @@ msgstr "ఫైల్‌ను తెరవడం"
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Opens this app's settings, where the phone sets its language"
 msgstr "ఫోన్ భాషను నిర్ణయించే ఈ యాప్ సెట్టింగ్‌లను తెరుస్తుంది"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Opportunities for you"
+msgstr ""
 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Optional"
@@ -6363,9 +6489,18 @@ msgstr "ముందు రోజు గుర్తుచేయండి"
 msgid "Reminder"
 msgstr "రిమైండర్"
 
+#: src/features/job-feed/format.ts
+msgid "Remote"
+msgstr "రిమోట్"
+
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Remote only"
 msgstr "రిమోట్ మాత్రమే"
+
+#: src/features/job-feed/format.ts
+msgid "Remote role from {source} matching your discovery filters."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
@@ -6589,6 +6724,10 @@ msgstr "రెజ్యూమే మారింది. ప్రతిపాద
 msgid "Resume language"
 msgstr "రెజ్యూమె భాష"
 
+#: src/features/today/screen.tsx
+msgid "Resume ready"
+msgstr ""
+
 #. placeholder {0}: dayMonth(sentOn, zone)
 #: src/features/applications/DetailScreen.tsx
 msgid "Resume sent {0}"
@@ -6610,6 +6749,7 @@ msgstr "రిజ్యూమ్స్"
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 #: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
@@ -6691,6 +6831,10 @@ msgstr "కుడి"
 msgid "Role"
 msgstr "పదవి"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Role preferences"
+msgstr ""
+
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "పదవులు"
@@ -6698,6 +6842,10 @@ msgstr "పదవులు"
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
 msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Roles, places and what matters to you. New roles are matched against them."
+msgstr "పదవులు, ప్రదేశాలు మరియు మీకు ముఖ్యమైనవి. కొత్త పదవులు వాటితో సరిపోల్చబడతాయి."
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6757,6 +6905,11 @@ msgstr "వేతనం, దరఖాస్తు తేదీ, పంపిన 
 msgid "Save"
 msgstr "సేవ్ చేయండి"
 
+#. placeholder {0}: job.title
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Save {0}"
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 #: src/features/applications/parts.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -6764,6 +6917,7 @@ msgstr "సేవ్ చేయండి"
 #: src/features/documents/new.tsx
 #: src/features/documents/search.tsx
 #: src/features/system/content.ts
+#: src/features/today/screen.tsx
 msgid "Save a job"
 msgstr "ఉద్యోగాన్ని ఆదా చేయండి"
 
@@ -6837,6 +6991,7 @@ msgstr "పదాలను సేవ్ చేయండి"
 #: src/features/applications/SaveJobScreen.tsx
 #: src/features/builder/entry/EntryScreen.tsx
 #: src/features/builder/shared/document.tsx
+#: src/features/today/screen.tsx
 msgid "Saved"
 msgstr "సేవ్ చేయబడింది"
 
@@ -6859,6 +7014,10 @@ msgstr "సేవ్ చేసిన సన్నాహక వివరాలు
 
 #: src/features/job-feed/feed.tsx
 msgid "Saved experience preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Saved to Applications"
 msgstr ""
 
 #: src/features/documents/library.tsx
@@ -6895,6 +7054,10 @@ msgstr "జరిగింది ఇంకా గుర్తున్నప్�
 msgid "Schedule"
 msgstr "షెడ్యూల్"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Schedule active"
+msgstr ""
+
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -6907,6 +7070,11 @@ msgstr "షెడ్యూల్ చేయండి"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "ఈ సర్వర్‌లో షెడ్యూల్ చేసిన పని అందుబాటులో లేదు. దీన్ని కాన్ఫిగర్ చేయమని మీ సర్వర్ నిర్వాహకుడిని అడగండి."
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/today/screen.tsx
+msgid "Schedules"
+msgstr "షెడ్యూల్‌లు"
+
 #: src/features/builder/shared/model.ts
 msgid "School"
 msgstr "పాఠశాల"
@@ -6917,6 +7085,7 @@ msgstr "ప్రాథమిక"
 
 #. Application stage: the first recruiter screen after applying.
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Screening"
 msgstr "స్క్రీనింగ్"
 
@@ -6945,6 +7114,7 @@ msgstr "అన్నింటిలో వెతకండి"
 msgid "Search facts"
 msgstr "వాస్తవాలను వెతుకు"
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Search jobs"
 msgstr ""
@@ -7086,6 +7256,11 @@ msgstr "సర్వర్: {0} ·"
 msgid "Set password"
 msgstr "పాస్‌వర్డ్ సెట్ చేయండి"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set preferences"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Set the document language when exporting."
 msgstr "ఎగుమతి చేసేటప్పుడు డాక్యుమెంట్ భాషను సెట్ చేయండి."
@@ -7106,6 +7281,14 @@ msgstr "ప్రతి అవసరాన్ని రెజ్యూమే, �
 #: src/api/ai-consent.ts
 msgid "Set up web search in Settings before enabling discovery. AI is not required."
 msgstr "డిస్కవరీ ఎనేబుల్ చేయడానికి ముందు Settings‌లో వెబ్ సెర్చ్ సెటప్ చేయండి. AI అవసరం లేదు."
+
+#: src/features/today/screen.tsx
+msgid "Set your preferences"
+msgstr "మీ ప్రాధాన్యతలను సెట్ చేయండి"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
 msgid "Sets section titles, date words and text direction. Your content isn't translated."
@@ -7256,6 +7439,7 @@ msgstr "సైడ్‌బార్లు తరచుగా చివరిగ�
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "సైన్ ఇన్ చేయండి"
@@ -7283,6 +7467,10 @@ msgstr "మీ AI క్లయింట్ నుంచి సైన్ ఇన�
 #: src/features/auth/SignInScreen.tsx
 msgid "Sign in now"
 msgstr "ఇప్పుడు సైన్ ఇన్ చేయండి"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
+msgstr ""
 
 #: src/features/settings/SettingsScreen.tsx
 msgid "Sign out"
@@ -7490,6 +7678,10 @@ msgstr "ఉపయోగించాల్సిన కథ: {story} · పరి�
 msgid "Stress JS"
 msgstr "JS ఒత్తిడి పరీక్ష"
 
+#: src/features/job-feed/format.ts
+msgid "Strong match"
+msgstr ""
+
 #: src/features/builder/description/improve.ts
 msgid "stronger verb"
 msgstr "బలమైన క్రియ"
@@ -7607,9 +7799,9 @@ msgstr "కామాలతో వేరు చేసిన ట్యాగ్స
 msgid "Tags…"
 msgstr "ట్యాగ్‌లు…"
 
-#: src/features/today/screen.tsx
-msgid "Tailor and apply"
-msgstr "అనుకూలించి దరఖాస్తు చేయండి"
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Tailor for a job…"
@@ -8661,6 +8853,10 @@ msgstr "వీడియో కాల్"
 msgid "View"
 msgstr "చూడండి"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "View posting"
+msgstr ""
+
 #. placeholder {0}: totals.data.downloads
 #: src/features/builder/share/activity-screen.tsx
 msgid "views in the last 30 days · {0} downloads"
@@ -8696,6 +8892,10 @@ msgstr "వాలంటియర్"
 #: src/features/settings/AIScreen.tsx
 msgid "Web access"
 msgstr "వెబ్ యాక్సెస్"
+
+#: src/features/job-feed/format.ts
+msgid "Web discovery"
+msgstr ""
 
 #: src/features/job-feed/feed.tsx
 msgid "Web discovery is deferred. Collected jobs remain available."
@@ -8796,6 +8996,10 @@ msgstr "మీరు చెప్పినది"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "What you sent"
 msgstr "మీరు ఏమి పంపారు"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "What you're looking for"
+msgstr "మీరు వెతుకుతున్నది"
 
 #: src/features/today/screen.tsx
 msgid "When you're ready"
@@ -8921,6 +9125,7 @@ msgid "Working…"
 msgstr "పని జరుగుతోంది…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/format.ts
 msgid "Workplace not stated"
 msgstr ""
 

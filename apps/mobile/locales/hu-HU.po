@@ -24,6 +24,10 @@ msgstr " és "
 msgid "· {0} time"
 msgstr "· {0} szerinti idő"
 
+#: src/features/today/screen.tsx
+msgid "· When you're ready"
+msgstr ""
+
 #. placeholder {0}: document.name
 #: src/features/documents/shared.tsx
 msgid "“{0}” archived"
@@ -254,11 +258,6 @@ msgstr "{0} kulcs"
 msgid "{0} may charge your account for this"
 msgstr "{0} ezért díjat terhelhet a fiókodra"
 
-#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
-#: src/features/job-feed/feed.tsx
-msgid "{0} new"
-msgstr "{0} új"
-
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -364,6 +363,10 @@ msgstr "{0}{1} · {2}/{3}. kérdés"
 msgid "{access} · last used {used}"
 msgstr "{access} · utoljára használva: {used}"
 
+#: src/features/today/screen.tsx
+msgid "{activeSchedulesCount, plural, one {# schedule active} other {# schedules active}}"
+msgstr ""
+
 #: src/features/workspace/ApplyScreen.tsx
 msgid "{answerCount} answers saved"
 msgstr "{answerCount} válasz mentve"
@@ -457,6 +460,10 @@ msgstr "{length} perc"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · következő frissítés 24 órával előtte"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
+msgstr ""
+
 #: src/features/builder/section/SectionScreen.tsx
 msgid "{n, plural, one {# column} other {# columns}}"
 msgstr "{n, plural, one {# oszlop} other {# oszlop}}"
@@ -501,6 +508,10 @@ msgstr "A {name} egy oszlopot használ"
 msgid "{names} come last in the text. Most systems still find them; some don't."
 msgstr "A {names} utolsó helyen áll a szövegben. A legtöbb rendszer még mindig megtalálja őket; néhányan nem."
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "{newCount} new"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 msgid "{notes} notes"
 msgstr "{notes} jegyzet"
@@ -528,6 +539,10 @@ msgstr "{requirementCount} követelmény kiolvasva a hirdetésből"
 #: src/features/settings/sign-out-copy.ts
 msgid "{total, plural, one {# change hasn't synced} other {# changes haven't synced}}"
 msgstr "{total, plural, one {# módosítás nincs szinkronizálva} other {# módosítás nincs szinkronizálva}}"
+
+#: src/features/job-feed/feed.tsx
+msgid "{unseenNewCount} new"
+msgstr ""
 
 #. placeholder {0}: requirements.length
 #: src/features/workspace/FitScreen.tsx
@@ -739,6 +754,10 @@ msgstr "Akciók"
 msgid "Actions for {0}"
 msgstr "Műveletek: {0}"
 
+#: src/features/today/screen.tsx
+msgid "active in pipeline"
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 msgid "Activity"
 msgstr "Tevékenység"
@@ -924,6 +943,10 @@ msgstr "Összefoglaló hozzáadása"
 msgid "Add tag"
 msgstr "Címke hozzáadása"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Add terms"
 msgstr "Feltételek hozzáadása"
@@ -1021,6 +1044,11 @@ msgstr "Az AI-szolgáltatókat nem sikerült betölteni. Töltse be újra az új
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · Terméktervező · Lisbon"
+
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Aligns with {0} in your profile."
+msgstr ""
 
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "All"
@@ -1182,6 +1210,7 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "Jelentkezések"
 
@@ -1191,6 +1220,7 @@ msgstr "beküldve"
 
 #: src/features/applications/model.ts
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/today/screen.tsx
 msgid "Applied"
 msgstr "Jelentkezve"
 
@@ -1509,10 +1539,6 @@ msgstr "Az eligazítás elkészült"
 msgid "Bring in your resume"
 msgstr "Önéletrajz importálása"
 
-#: src/features/today/screen.tsx
-msgid "Bring your resume"
-msgstr "Hozd az önéletrajzodat"
-
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Browser push alerts"
 msgstr ""
@@ -1811,6 +1837,10 @@ msgstr "Claude és 1 másik"
 #: src/features/builder/design/presets.ts
 msgid "Clean"
 msgstr "Letisztult"
+
+#: src/features/job-feed/feed.tsx
+msgid "Clear"
+msgstr "Törlés"
 
 #: src/features/documents/library.tsx
 msgid "Clear filters"
@@ -2272,6 +2302,10 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Couldn't load opportunities right now."
+msgstr ""
+
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "Nem sikerült betölteni vagy menteni az önéletrajz tényeit. Próbálja újra."
@@ -2457,6 +2491,7 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "Nem sikerült menteni az időzónát. Próbáld újra."
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
 
@@ -2621,6 +2656,18 @@ msgstr ""
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "Önéletrajz létrehozása"
+
+#: src/features/job-feed/format.ts
+msgid "Curated from {source} for your role discovery feed."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Curated roles matched to your preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Curated roles that match your experience, goals, and preferences."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Currency"
@@ -2865,11 +2912,20 @@ msgstr "Leválasztod: „{name}”?"
 msgid "Disconnected “{0}”."
 msgstr "„{0}” leválasztva."
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Discover"
+msgstr ""
+
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "Álláskereső"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Discovery filters"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
@@ -2901,6 +2957,10 @@ msgstr "Elvetés"
 
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss selected jobs"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Dismiss setup"
 msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
@@ -3070,6 +3130,10 @@ msgstr "Adatok szerkesztése"
 msgid "Edit interview"
 msgstr "Interjú szerkesztése"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Edit preferences"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Edit terms"
 msgstr "Feltételek szerkesztése"
@@ -3149,6 +3213,10 @@ msgstr "E-mail-cím"
 #: src/features/builder/check/issues.ts
 msgid "Email address won't be recognized"
 msgstr "Az e-mail-címet a rendszerek nem fogják felismerni"
+
+#: src/features/today/screen.tsx
+msgid "Email not connected"
+msgstr ""
 
 #: src/features/auth/SignInScreen.tsx
 msgid "Email or username"
@@ -3577,6 +3645,11 @@ msgstr "Munkakör és cég megtalálva. Mentés előtt nézd át."
 msgid "Found through {0}"
 msgstr ""
 
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/format.ts
+msgid "Found through {0}."
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
 msgstr "Szabad formátumú"
@@ -3602,6 +3675,10 @@ msgstr "Innen: {0}"
 #: src/features/career/preferences.tsx
 msgid "From {0} a {1}"
 msgstr "{0} összegtől / {1}"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "From {source}"
+msgstr ""
 
 #: src/features/career/model.ts
 msgid "From a debrief"
@@ -3787,10 +3864,6 @@ msgstr "Hogyan végződött?"
 msgid "How far they got"
 msgstr "Meddig jutottak"
 
-#: src/features/today/screen.tsx
-msgid "How it works"
-msgstr "Így működik"
-
 #: src/features/documents/import.tsx
 msgid "How to read it"
 msgstr "Így értelmezd"
@@ -3872,10 +3945,6 @@ msgid "Import"
 msgstr "Importálás"
 
 #: src/features/today/screen.tsx
-msgid "Import a file or start from a template"
-msgstr "Fájl importálása vagy kezdés sablonból"
-
-#: src/features/today/screen.tsx
 msgid "Import a PDF or Word file and we'll fill in every section. You can check each one after."
 msgstr "Importálj PDF- vagy Word-fájlt, és kitöltünk minden szakaszt. Utána egyenként átnézheted őket."
 
@@ -3927,6 +3996,10 @@ msgstr "Javuló…"
 msgid "in {days} days"
 msgstr "{days} nap múlva"
 
+#: src/features/today/screen.tsx
+msgid "In progress"
+msgstr "Folyamatban"
+
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "Ajánlat szakaszban, feltételek nincsenek megadva"
@@ -3964,6 +4037,7 @@ msgstr "interjú"
 
 #: src/features/applications/model.ts
 #: src/features/today/mail.tsx
+#: src/features/today/screen.tsx
 msgid "Interview"
 msgstr "Interjú"
 
@@ -4436,6 +4510,7 @@ msgid "Loading connection request…"
 msgstr "Csatlakozási kérelem betöltése…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
 
@@ -4494,8 +4569,16 @@ msgstr "Lumen motivációs levél"
 msgid "Lumen posting"
 msgstr "Lumen álláshirdetés"
 
+#: src/features/today/screen.tsx
+msgid "Mail sync active"
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Mail sync paused"
 msgstr ""
 
 #: src/features/today/mail.tsx
@@ -4598,13 +4681,25 @@ msgstr "Egyezés"
 msgid "Match my resume"
 msgstr "Önéletrajzom hozzáigazítása"
 
-#: src/features/today/screen.tsx
-msgid "Match the resume, write the letter, track it"
-msgstr "Önéletrajz igazítása, levélírás és nyomon követés"
+#: src/features/job-feed/format.ts
+msgid "Matched"
+msgstr ""
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 2).join(", ")
+#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {0}, with overlap on {1}."
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches your preferences for {0}."
 msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
@@ -4906,6 +5001,7 @@ msgstr "Soha"
 
 #: src/features/documents/library.tsx
 #: src/features/documents/new.tsx
+#: src/features/job-feed/format.ts
 msgid "New"
 msgstr "Új"
 
@@ -5045,6 +5141,10 @@ msgstr "Előnyös"
 msgid "No"
 msgstr "Nem"
 
+#: src/features/today/screen.tsx
+msgid "No active schedules"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "Nincs MI-kapcsolat"
@@ -5137,8 +5237,16 @@ msgstr "Nincs találat erre: „{debounced}”. Próbálj más szavakat."
 msgid "No matching documents"
 msgstr "Nincs egyező dokumentum"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "No matching jobs yet"
+msgstr ""
+
 #: src/features/job-feed/feed.tsx
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "No matching roles for this filter."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5418,6 +5526,7 @@ msgid "Off"
 msgstr "Le"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Offer"
 msgstr "Ajánlat"
 
@@ -5538,6 +5647,7 @@ msgstr "Onyx · Tintakék · Klasszikus tipográfia"
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open"
 msgstr "Megnyitás"
 
@@ -5549,11 +5659,19 @@ msgstr "Előbb nyiss meg egy nem zárolt önéletrajzot."
 msgid "Open application"
 msgstr "Nyissa meg az jelentkezést"
 
+#: src/features/today/screen.tsx
+msgid "Open board"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Open briefing"
 msgstr "Eligazítás megnyitása"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Discover"
+msgstr ""
 
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -5567,6 +5685,10 @@ msgstr "Visszajelzési oldal megnyitása"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "Megnyitás a Mailben"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open saved job"
+msgstr ""
 
 #: src/features/workspace/Recorder.tsx
 msgid "Open Settings"
@@ -5607,6 +5729,10 @@ msgstr "A fájl megnyitása"
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Opens this app's settings, where the phone sets its language"
 msgstr "Megnyitja az alkalmazás beállításait, ahol a telefon meghatározza a nyelvet"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Opportunities for you"
+msgstr ""
 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Optional"
@@ -6363,9 +6489,18 @@ msgstr "Emlékeztessen előző nap"
 msgid "Reminder"
 msgstr "Emlékeztető"
 
+#: src/features/job-feed/format.ts
+msgid "Remote"
+msgstr "Távmunka"
+
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Remote only"
 msgstr "Csak távmunka"
+
+#: src/features/job-feed/format.ts
+msgid "Remote role from {source} matching your discovery filters."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
@@ -6589,6 +6724,10 @@ msgstr "Az önéletrajz megváltozott. Nézd át újra a javaslatokat."
 msgid "Resume language"
 msgstr "Az önéletrajz nyelve"
 
+#: src/features/today/screen.tsx
+msgid "Resume ready"
+msgstr ""
+
 #. placeholder {0}: dayMonth(sentOn, zone)
 #: src/features/applications/DetailScreen.tsx
 msgid "Resume sent {0}"
@@ -6610,6 +6749,7 @@ msgstr "Önéletrajzok"
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 #: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
@@ -6691,6 +6831,10 @@ msgstr "Jobbra"
 msgid "Role"
 msgstr "Pozíció"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Role preferences"
+msgstr ""
+
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "Pozíciók"
@@ -6698,6 +6842,10 @@ msgstr "Pozíciók"
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
 msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Roles, places and what matters to you. New roles are matched against them."
+msgstr "Pozíciók, helyek és ami fontos neked. Az új pozíciókat ezekhez illesztjük."
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6757,6 +6905,11 @@ msgstr "Fizetés, jelentkezési dátum, elküldött dokumentumok"
 msgid "Save"
 msgstr "Mentés"
 
+#. placeholder {0}: job.title
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Save {0}"
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 #: src/features/applications/parts.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -6764,6 +6917,7 @@ msgstr "Mentés"
 #: src/features/documents/new.tsx
 #: src/features/documents/search.tsx
 #: src/features/system/content.ts
+#: src/features/today/screen.tsx
 msgid "Save a job"
 msgstr "Ments meg egy munkát"
 
@@ -6837,6 +6991,7 @@ msgstr "Megfogalmazás mentése"
 #: src/features/applications/SaveJobScreen.tsx
 #: src/features/builder/entry/EntryScreen.tsx
 #: src/features/builder/shared/document.tsx
+#: src/features/today/screen.tsx
 msgid "Saved"
 msgstr "Mentett"
 
@@ -6859,6 +7014,10 @@ msgstr "Mentett felkészítők, alkalmassági eredmények és piszkozatok"
 
 #: src/features/job-feed/feed.tsx
 msgid "Saved experience preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Saved to Applications"
 msgstr ""
 
 #: src/features/documents/library.tsx
@@ -6895,6 +7054,10 @@ msgstr "Mondd el, mi történt, amíg friss az emlék. A tanácsadó megőrzi a 
 msgid "Schedule"
 msgstr "Ütemezés"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Schedule active"
+msgstr ""
+
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -6907,6 +7070,11 @@ msgstr "Ütemezés"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "Az ütemezett munka nem érhető el ezen a szerveren. Kérd meg a szerver rendszergazdáját, hogy állítsa be."
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/today/screen.tsx
+msgid "Schedules"
+msgstr "Ütemezések"
+
 #: src/features/builder/shared/model.ts
 msgid "School"
 msgstr "Iskola"
@@ -6917,6 +7085,7 @@ msgstr "előszűrés"
 
 #. Application stage: the first recruiter screen after applying.
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Screening"
 msgstr "Szűrés"
 
@@ -6945,6 +7114,7 @@ msgstr "Keresés mindenben"
 msgid "Search facts"
 msgstr "Tények keresése"
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Search jobs"
 msgstr ""
@@ -7086,6 +7256,11 @@ msgstr "Kiszolgáló: {0} ·"
 msgid "Set password"
 msgstr "Jelszó beállítása"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set preferences"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Set the document language when exporting."
 msgstr "Állítsd be a dokumentum nyelvét exportáláskor."
@@ -7106,6 +7281,14 @@ msgstr "Állítsd be az MI-t a követelmények önéletrajzoddal és Tudástára
 #: src/api/ai-consent.ts
 msgid "Set up web search in Settings before enabling discovery. AI is not required."
 msgstr "Állítsd be a webkeresést a Beállításokban, mielőtt engedélyezed a felderítést. AI nem szükséges hozzá."
+
+#: src/features/today/screen.tsx
+msgid "Set your preferences"
+msgstr "Állítsd be a preferenciáidat"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
 msgid "Sets section titles, date words and text direction. Your content isn't translated."
@@ -7256,6 +7439,7 @@ msgstr "Az oldalsávokat gyakran utoljára olvassák be, vagy keverik a fő oszl
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "Bejelentkezés"
@@ -7283,6 +7467,10 @@ msgstr "Jelentkezz be az MI-kliensedből, vagy használj API-kulcsot"
 #: src/features/auth/SignInScreen.tsx
 msgid "Sign in now"
 msgstr "Jelentkezzen be most"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
+msgstr ""
 
 #: src/features/settings/SettingsScreen.tsx
 msgid "Sign out"
@@ -7490,6 +7678,10 @@ msgstr "Használható történet: {story} · Helyzet, Feladat, Cselekvés, Eredm
 msgid "Stress JS"
 msgstr "JS terhelése"
 
+#: src/features/job-feed/format.ts
+msgid "Strong match"
+msgstr ""
+
 #: src/features/builder/description/improve.ts
 msgid "stronger verb"
 msgstr "erősebb ige"
@@ -7607,9 +7799,9 @@ msgstr "Címkék, vesszővel elválasztva"
 msgid "Tags…"
 msgstr "Címkék…"
 
-#: src/features/today/screen.tsx
-msgid "Tailor and apply"
-msgstr "Testreszabás és jelentkezés"
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Tailor for a job…"
@@ -8661,6 +8853,10 @@ msgstr "Videóhívás"
 msgid "View"
 msgstr "Kilátás"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "View posting"
+msgstr ""
+
 #. placeholder {0}: totals.data.downloads
 #: src/features/builder/share/activity-screen.tsx
 msgid "views in the last 30 days · {0} downloads"
@@ -8696,6 +8892,10 @@ msgstr "Önkéntesség"
 #: src/features/settings/AIScreen.tsx
 msgid "Web access"
 msgstr "Web hozzáférés"
+
+#: src/features/job-feed/format.ts
+msgid "Web discovery"
+msgstr ""
 
 #: src/features/job-feed/feed.tsx
 msgid "Web discovery is deferred. Collected jobs remain available."
@@ -8796,6 +8996,10 @@ msgstr "Mit mondtál"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "What you sent"
 msgstr "Amit küldtél"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "What you're looking for"
+msgstr "Amit keresel"
 
 #: src/features/today/screen.tsx
 msgid "When you're ready"
@@ -8921,6 +9125,7 @@ msgid "Working…"
 msgstr "Dolgozik…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/format.ts
 msgid "Workplace not stated"
 msgstr ""
 
