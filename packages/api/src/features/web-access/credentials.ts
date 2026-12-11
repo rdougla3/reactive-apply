@@ -7,6 +7,7 @@ import { webAccessCredential } from "@reactive-resume/db/schema";
 import { env } from "@reactive-resume/env/server";
 import { decryptCredential, encryptCredential } from "../ai/credentials";
 import { assertWebDestination } from "../ai/destination";
+import { managedDiscoveryAvailable } from "../job-feed/discovery";
 
 function serverConfig(): WebAccessConnection | null {
 	if (env.WEB_ACCESS_PROVIDER) {
@@ -68,6 +69,7 @@ export const webAccessService = {
 			configured: provider !== null,
 			provider,
 			managed: !!global,
+			discoveryManaged: managedDiscoveryAvailable(),
 			canSave: !global && !!env.ENCRYPTION_SECRET,
 			search: canSearch(provider !== null && saved?.testResult?.search.success !== false),
 			testResult: saved?.testResult ?? null,

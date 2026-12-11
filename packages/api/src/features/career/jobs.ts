@@ -7,6 +7,7 @@ import * as tables from "@reactive-resume/db/schema";
 import { sendCareerNotification } from "@reactive-resume/email/transport";
 import { env } from "@reactive-resume/env/server";
 import { followUpInstant } from "@reactive-resume/schema/applications/follow-up";
+import { DISCOVERY_POLICY } from "@reactive-resume/schema/career";
 import { generateId } from "@reactive-resume/utils/string";
 import { STALE_AGENT_RUN_TTL_MS } from "../agent/runs";
 import { aiProvidersService } from "../ai-providers/service";
@@ -17,6 +18,9 @@ import { readOpenPosting, searchJobPostings } from "../applications/posting";
 import { applicationService } from "../applications/service";
 import { lockUser } from "../documents/ownership";
 import { documentsService } from "../documents/service";
+import { discoverySearch, discoveryPosting, managedDiscoveryAvailable } from "../job-feed/discovery";
+import { ingestDiscoveredPosting } from "../job-feed/internal-sync";
+import { reconcileAccountPostings } from "../job-feed/state";
 import { webAccessService } from "../web-access/credentials";
 import { searchScope } from "../web-access/regions";
 import { generateCareer } from "./generate";
@@ -114,10 +118,20 @@ export const careerJobs = {
 		if (
 			input.kind === "discovery" &&
 			input.enabled &&
+			!managedDiscoveryAvailable() &&
 			!webAccessService.canSearch(Boolean(await webAccessService.resolve(userId)))
 		)
 			throw new ORPCError("PRECONDITION_FAILED", {
 				message: "Set up web search in Settings before enabling discovery. AI is not required.",
+			});
+		if (
+			input.kind === "discovery" &&
+			input.enabled &&
+			managedDiscoveryAvailable() &&
+			input.discoveryPolicy !== DISCOVERY_POLICY
+		)
+			throw new ORPCError("PRECONDITION_FAILED", {
+				message: "Review this discovery schedule to approve searches through SearXNG and Exa.",
 			});
 		if (input.kind !== "discovery" && !input.applicationId)
 			throw new ORPCError("BAD_REQUEST", { message: "Choose an application." });
@@ -357,13 +371,19 @@ export const careerJobs = {
 		return rows.map(({ description, ...row }) => ({ ...row, ...matchPosting({ ...row, description }, profile) }));
 	},
 	dismissOpportunity: async (userId: string, id: string) => {
+		await reconcileAccountPostings(userId);
 		await db.transaction(async (tx) => {
 			await lockUser(tx, userId);
 			const [row] = await tx
 				.update(tables.careerOpportunity)
 				.set({ dismissedAt: new Date() })
 				.where(and(eq(tables.careerOpportunity.id, id), eq(tables.careerOpportunity.userId, userId)))
-				.returning({ id: tables.careerOpportunity.id });
+				.returning({ id: tables.careerOpportunity.id, jobPostingId: tables.careerOpportunity.jobPostingId });
+			if (row?.jobPostingId)
+				await tx
+					.insert(tables.jobPostingDismissal)
+					.values({ userId, jobPostingId: row.jobPostingId })
+					.onConflictDoNothing();
 			if (!row) throw new ORPCError("NOT_FOUND");
 		});
 	},
@@ -377,10 +397,16 @@ type Posting = Awaited<ReturnType<typeof readOpenPosting>>;
  * never read again. Untracked roles are rechecked weekly so saved descriptions do not remain stale forever.
  */
 async function discover(userId: string, query: string) {
-	const [connection, scope] = await Promise.all([webAccessService.resolve(userId), searchScope(userId)]);
+	const managed = managedDiscoveryAvailable();
+	const [connection, scope] = await Promise.all([
+		managed ? null : webAccessService.resolve(userId),
+		searchScope(userId),
+	]);
 	const signal = AbortSignal.timeout(90_000);
 	// A background run has no request locale, so the place is named in English.
-	const hits = await searchJobPostings(query, { userId, connection, signal, ...scope });
+	const hits = managed
+		? await discoverySearch(userId, query, scope, signal)
+		: await searchJobPostings(query, { userId, connection, signal, ...scope });
 	const found = new Map<string, (typeof hits)[number]>();
 	for (const hit of hits) {
 		const url = canonicalOpportunityUrl(hit.url);
@@ -391,6 +417,7 @@ async function discover(userId: string, query: string) {
 				.select({
 					url: tables.careerOpportunity.url,
 					updatedAt: tables.careerOpportunity.updatedAt,
+					discoverySource: tables.careerOpportunity.discoverySource,
 					dismissedAt: tables.careerOpportunity.dismissedAt,
 					trackedApplicationId: tables.careerOpportunity.trackedApplicationId,
 				})
@@ -400,22 +427,39 @@ async function discover(userId: string, query: string) {
 				)
 		: [];
 	const seen = new Map(known.map((row) => [row.url, row]));
-	return Promise.all(
-		[...found].map(async ([url, hit]) => {
-			const prior = seen.get(url);
-			if (
-				prior &&
-				(prior.dismissedAt || prior.trackedApplicationId || prior.updatedAt.getTime() > Date.now() - 7 * 86_400_000)
-			)
-				return { url, hit, posting: undefined, existing: true };
-			// A failed read is undefined: skipped this run and tried again on the next, never taken for "not a posting".
-			const read = (via: typeof connection) =>
-				readOpenPosting(url, { userId, connection: via, signal }).catch((): Posting | undefined => undefined);
-			const builtin = await read(null);
-			const posting = builtin || !connection ? builtin : await read(connection);
-			return { url, hit, posting, existing: Boolean(prior) };
-		}),
-	);
+	const entries = [...found];
+	const results: Awaited<ReturnType<typeof readCandidate>>[] = [];
+	async function readCandidate([url, hit]: (typeof entries)[number]) {
+		const prior = seen.get(url);
+		if (
+			prior &&
+			(prior.dismissedAt ||
+				prior.trackedApplicationId ||
+				(managed ? Date.parse(prior.discoverySource?.checkedAt ?? "") : prior.updatedAt.getTime()) >
+					Date.now() - (managed ? 1 : 7) * 86_400_000)
+		)
+			return { url, hit, posting: undefined, existing: true };
+		// A failed read is undefined: skipped this run and tried again on the next, never taken for "not a posting".
+		const read = (via: typeof connection) =>
+			readOpenPosting(url, { userId, connection: via, signal }).catch((): Posting | undefined => undefined);
+		const checked = managed ? await discoveryPosting(userId, url, signal).catch(() => undefined) : undefined;
+		const builtin = managed ? checked?.posting : await read(null);
+		const posting = builtin || !connection ? builtin : await read(connection);
+		const jobPostingId =
+			posting && managed
+				? await ingestDiscoveredPosting(
+						url,
+						hit.title,
+						posting,
+						checked?.checkedAt ?? null,
+						"provider" in hit ? String(hit.provider) : "web",
+					)
+				: undefined;
+		return { url, hit, posting, jobPostingId, checkedAt: checked?.checkedAt, existing: Boolean(prior) };
+	}
+	for (let index = 0; index < entries.length; index += 2)
+		results.push(...(await Promise.all(entries.slice(index, index + 2).map(readCandidate))));
+	return results;
 }
 
 async function enqueue() {
@@ -559,6 +603,34 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 			.where(and(eq(tables.careerJob.id, job.id), eq(tables.careerJob.status, "running")));
 		return;
 	}
+	const managedDiscovery = managedDiscoveryAvailable();
+	if (schedule.kind === "discovery" && managedDiscovery && schedule.discoveryPolicy !== DISCOVERY_POLICY) {
+		await db.transaction(async (tx) => {
+			await lockUser(tx, job.userId);
+			await tx
+				.update(tables.careerSchedule)
+				.set({ enabled: false })
+				.where(
+					and(
+						eq(tables.careerSchedule.id, schedule.id),
+						or(
+							isNull(tables.careerSchedule.discoveryPolicy),
+							sql`${tables.careerSchedule.discoveryPolicy} <> ${DISCOVERY_POLICY}`,
+						),
+					),
+				);
+			await tx
+				.update(tables.careerJob)
+				.set({
+					status: "canceled",
+					lease: null,
+					leaseUntil: null,
+					error: "Review this discovery schedule to approve searches through SearXNG and Exa.",
+				})
+				.where(and(eq(tables.careerJob.id, job.id), eq(tables.careerJob.lease, job.lease ?? "")));
+		});
+		return;
+	}
 	if (schedule.kind === "prepare" && (!schedule.aiProviderId || !schedule.aiProviderVersion)) {
 		await db.transaction(async (tx) => {
 			await lockUser(tx, job.userId);
@@ -619,7 +691,37 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 			);
 		return;
 	}
-	const results = schedule.kind === "discovery" ? await discover(job.userId, schedule.query) : [];
+	let retrievalStatus = "ready";
+	const results =
+		schedule.kind === "discovery"
+			? await discover(job.userId, schedule.query).catch((error) => {
+					if (!managedDiscovery) throw error;
+					retrievalStatus = "deferred";
+					return [];
+				})
+			: [];
+	const matched =
+		schedule.kind === "discovery" && managedDiscovery
+			? await (await import("../job-feed/service")).jobFeedService.recommended(job.userId, { limit: 50 })
+			: [];
+	if (managedDiscovery && schedule.kind === "discovery")
+		await db
+			.insert(tables.discoveryCache)
+			.values({
+				key: `discovery-status:${job.userId}`,
+				userId: job.userId,
+				value: { status: retrievalStatus, checkedAt: new Date().toISOString() },
+				freshUntil: new Date(Date.now() + 86_400_000),
+				staleUntil: new Date(Date.now() + 7 * 86_400_000),
+			})
+			.onConflictDoUpdate({
+				target: tables.discoveryCache.key,
+				set: {
+					value: { status: retrievalStatus, checkedAt: new Date().toISOString() },
+					freshUntil: new Date(Date.now() + 86_400_000),
+					staleUntil: new Date(Date.now() + 7 * 86_400_000),
+				},
+			});
 	if (schedule.kind === "prepare") {
 		if (!application || !schedule.interviewId) throw new Error("Preparation application unavailable.");
 		const [saved] = await db
@@ -706,7 +808,7 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 			.for("update");
 		if (!current || !current.leaseUntil || current.leaseUntil < new Date()) return;
 		let changed = 0;
-		for (const { url, hit, posting, existing } of results) {
+		for (const { url, hit, posting, existing, ...extra } of results) {
 			// Seen before, or unreadable this run.
 			if (posting === undefined) {
 				await tx
@@ -723,6 +825,7 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 					.trim(),
 			);
 			const values = {
+				jobPostingId: "jobPostingId" in extra ? (extra.jobPostingId as string | undefined) : undefined,
 				userId: job.userId,
 				url,
 				role: (posting?.page?.role || title.role).slice(0, 200),
@@ -730,7 +833,13 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 				location: (posting?.page?.location ?? "").slice(0, 200),
 				snippet: plainSnippet(hit.description || posting?.text || ""),
 				description: posting?.text ?? "",
-				discoverySource: posting ? { query: schedule.query, checkedAt: new Date().toISOString() } : null,
+				discoverySource:
+					posting && (!managedDiscovery || ("checkedAt" in extra && extra.checkedAt))
+						? {
+								query: schedule.query,
+								checkedAt: "checkedAt" in extra && extra.checkedAt ? extra.checkedAt : new Date().toISOString(),
+							}
+						: null,
 				// Not a posting: kept out of New roles, and never read again.
 				...(posting ? {} : { dismissedAt: new Date() }),
 			};
@@ -740,6 +849,7 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 				.onConflictDoUpdate({
 					target: [tables.careerOpportunity.userId, tables.careerOpportunity.url],
 					set: {
+						jobPostingId: values.jobPostingId,
 						role: values.role,
 						company: values.company,
 						location: values.location,
@@ -753,6 +863,32 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 				})
 				.returning();
 			if (inserted && posting && !existing) changed++;
+		}
+		// ATS and web jobs share the same account association and notification watermark.
+		for (const row of matched) {
+			if (row.id.startsWith("career:")) continue;
+			const [known] = await tx
+				.select({ id: tables.careerOpportunity.id })
+				.from(tables.careerOpportunity)
+				.where(and(eq(tables.careerOpportunity.userId, job.userId), eq(tables.careerOpportunity.jobPostingId, row.id)))
+				.limit(1);
+			if (known) continue;
+			const [added] = await tx
+				.insert(tables.careerOpportunity)
+				.values({
+					userId: job.userId,
+					jobPostingId: row.id,
+					url: row.applyUrl,
+					role: row.title.slice(0, 200),
+					company: row.company.slice(0, 200),
+					location: row.location.slice(0, 200),
+					snippet: plainSnippet(row.description),
+					description: row.description,
+					discoverySource: row.lastCheckedAt ? { query: schedule.query, checkedAt: row.lastCheckedAt } : null,
+				})
+				.onConflictDoNothing()
+				.returning({ id: tables.careerOpportunity.id });
+			if (added) changed++;
 		}
 		// New roles all wait in one list, so the newest "new roles" notice replaces older unread ones.
 		if (schedule.kind === "discovery" && changed)
@@ -785,7 +921,10 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 									role: application?.role ?? "",
 									...(schedule.kind === "follow-up" && followUpNote ? { note: followUpNote } : {}),
 								},
-					url: workspaceUrl(schedule.applicationId, schedule.kind === "prepare" ? "prepare" : undefined),
+					url:
+						schedule.kind === "discovery"
+							? "/dashboard#new-roles"
+							: workspaceUrl(schedule.applicationId, schedule.kind === "prepare" ? "prepare" : undefined),
 				})
 				.onConflictDoNothing();
 		await tx
@@ -890,6 +1029,7 @@ async function sendPendingEmail() {
 
 /** One bounded scheduler tick. No work continues after this promise resolves. */
 export async function runCareerJobs() {
+	if (env.DISCOVERY_ENABLED) await (await import("../job-feed/maintenance")).maintainDiscovery();
 	const exhausted = await db
 		.update(tables.careerJob)
 		.set({

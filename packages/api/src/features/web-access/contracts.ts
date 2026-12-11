@@ -59,7 +59,10 @@ export type WebAccessFailure =
 	| "rate-limit";
 
 export class WebAccessError extends Error {
-	constructor(readonly reason: WebAccessFailure) {
+	constructor(
+		readonly reason: WebAccessFailure,
+		readonly retryAfterMs?: number,
+	) {
 		super(`Web access failed (${reason}).`);
 		this.name = "WebAccessError";
 	}
@@ -72,6 +75,7 @@ export const MAX_SEARCH_QUERY_CHARS = 512;
 export const WEB_ACCESS_DEADLINE_MS = 20_000;
 
 export type ProviderRequest = {
+	userId?: string;
 	connection: WebAccessConnection;
 	signal: AbortSignal;
 	/** One ISO 3166-1 alpha-2 country for the provider's location parameter. */

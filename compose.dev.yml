@@ -1,6 +1,29 @@
 name: reactive_resume
 
 services:
+  applicant-searxng:
+    image: searxng/searxng@sha256:649ac027b32c7175cd21f7dfb52d2aac208a4366d8fdb5df9861320b8c377581
+    restart: unless-stopped
+    environment:
+      SEARXNG_SECRET: "${SEARXNG_SECRET:-local-discovery-development-secret}"
+    volumes:
+      - ./tooling/searxng/settings.yml:/etc/searxng/settings.yml:ro
+    mem_limit: 512m
+    pids_limit: 64
+    logging:
+      driver: local
+      options:
+        max-size: 2m
+        max-file: "3"
+    ports:
+      - "127.0.0.1:8888:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
   postgres:
     image: postgres:latest
     restart: unless-stopped

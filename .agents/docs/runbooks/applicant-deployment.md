@@ -253,3 +253,18 @@ Provider references: [Greenhouse](https://docs.greenhouse.io/job-board),
 [Lever](https://github.com/lever/postings-api), [Ashby](https://developers.ashbyhq.com/docs/public-job-posting-api),
 [Remotive](https://github.com/remotive-com/remote-jobs-api), [JobSpy](https://github.com/speedyapply/JobSpy), and
 [Web Push library](https://github.com/block65/webcrypto-web-push).
+
+## Managed discovery rollout
+
+The hybrid installation runs discovery in Node beside PostgreSQL. Cloudflare proxies frontend/API traffic; do not add a second Cloudflare cron or host crontab. Python retains ATS collection every four hours and mail checks every ten minutes. Backend startup/minute ticks dispatch due schedules, two bounded posting rechecks, reconciliation and daily cleanup.
+
+1. Back up PostgreSQL. Deploy the additive migration/backend while `DISCOVERY_ENABLED=false`; existing clients and daemon behavior remain compatible.
+2. Configure a random `SEARXNG_SECRET` in the private Compose environment. Start `applicant-searxng` from `compose.stack.yaml`. Its pinned image uses the repository settings, four non-paid engines and JSON output. Keep it on `applicant_net` without a published port. Development Compose alone publishes `127.0.0.1:8888`.
+3. Set backend `WEB_SEARCH_SEARXNG_URL=http://applicant-searxng:8080`, `WEB_ACCESS_PROVIDER=exa`, and the private `WEB_ACCESS_API_KEY`. The backend release containers must join `applicant_net`. `.env.local` configures development only. Neither the daemon nor frontend Worker receives the Exa key.
+4. Verify the Exa account's recurring credits and pricing. Keep automatic top-ups/overages disabled. Default ceilings are 8,000,000 microdollars/month ($8), 250,000/day ($0.25), five calls/account/day; environment ceilings can be lowered but cannot exceed these caps. Lite reserves 4,000/request, Auto 7,000 and Contents 1,000. Only bounded search and text requests are supported. Budget reservations persist in PostgreSQL; never clear counters during deploy/key rotation.
+5. Verify SearXNG JSON and one budgeted Exa Lite/Contents probe on synthetic data. Observe container memory against its 512 MiB limit. Review the deterministic country/remote/pay fixtures and a sample of actual search relevance before enabling schedules.
+6. Update the daemon with source-lease support before setting `DISCOVERY_ENABLED=true`. Deploy matching web assets, then native store builds through the existing mobile release workflow. Existing enabled discovery schedules pause until their owner reviews SearXNG/Exa sharing; their timezone, recurrence and email settings remain saved.
+
+Monitor safe provider error classes/latency, `discovery_usage` reservations and remaining daily/monthly counters, cache freshness, source failures and due schedule lag. No raw search query, posting body or credential belongs in operational logs. Feed reads never trigger search. On outages or budget exhaustion, ATS/cached matches remain available and scheduled web retrieval reports deferred.
+
+For rollback, turn `DISCOVERY_ENABLED=false` and restore the previous backend/web release through the existing controller. Leave additive tables and legacy IDs intact. Previously installed native apps retain old route contracts. Do not delete budgets, aliases or dismissal associations; native fixes require a new store build. Test rollback on disposable fixtures before production enablement.

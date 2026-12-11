@@ -10,6 +10,9 @@ worktree. `pnpm check:agent-docs` checks that repo paths named in these docs exi
 | `research/`        | Investigations behind decisions; historical, so paths in them may be gone            |
 | `runbooks/`        | Maintainer procedures: container publishing, mobile CI and releases, Vite Task cache |
 
+Accepted architecture: [Unified job discovery](decisions/0006-unified-job-discovery.md) covers consolidating New roles
+and Matched jobs, SearXNG/Exa retrieval, scheduling, caching, budgets and relevance scoring.
+
 ## What goes where
 
 - **Durable and public-safe** (a convention, a runbook, a decision): here. Name files by topic, never by ticket;

@@ -254,6 +254,11 @@ msgstr "{0} کلید"
 msgid "{0} may charge your account for this"
 msgstr "ممکن است {0} بابت این کار از حسابتان هزینه کسر کند"
 
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
+#: src/features/job-feed/feed.tsx
+msgid "{0} new"
+msgstr "{0} جدید"
+
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -1318,6 +1323,10 @@ msgstr "PDF آگهی شغلی را پیوست کنید"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "اشتراک‌گذاری صدا تأیید نشد."
+
+#: src/features/job-feed/feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -2852,6 +2861,10 @@ msgstr "کشف فرصت‌ها متوقف شده است."
 msgid "Discovery preferences saved"
 msgstr ""
 
+#: src/api/ai-consent.ts
+msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Discovery uses the web-search connection configured by your server administrator."
 msgstr "کشف فرصت‌ها از اتصال جست‌وجوی وب پیکربندی‌شده توسط مدیر سرور استفاده می‌کند."
@@ -2863,6 +2876,10 @@ msgstr "کشف فرصت‌ها از اتصال جست‌وجوی وب پیکرب
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "رد کردن"
+
+#: src/features/job-feed/feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Display name"
@@ -3527,6 +3544,11 @@ msgstr "لینک‌های آگهیِ پیدا‌شده را Reactive Apply و د
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Found the role and company. Review before saving."
 msgstr "موقعیت شغلی و شرکت پیدا شد. پیش از ذخیره بررسی کنید."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
@@ -4427,6 +4449,10 @@ msgstr "ثبت پیگیری"
 msgid "Long stretches are set in capitals."
 msgstr "بخش‌های طولانی با حروف بزرگ نوشته شده‌اند."
 
+#: src/features/career/schedules.tsx
+msgid "Look for"
+msgstr "موارد جستجو"
+
 #: src/features/builder/check/issues.ts
 msgid "Looks like part of the entry above"
 msgstr "به بخشی از ورودی بالا شبیه است"
@@ -4491,6 +4517,10 @@ msgstr ""
 msgid "Managed by your server"
 msgstr "توسط سرور شما مدیریت می شود"
 
+#: src/features/career/schedules.tsx
+msgid "Managed discovery is not enabled on this server."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Many bullets start with the same phrase."
 msgstr "بسیاری از موارد فهرست‌وار با عبارت یکسانی شروع می‌شوند."
@@ -4540,6 +4570,7 @@ msgid "Match the resume, write the letter, track it"
 msgstr "تطبیق رزومه، نوشتن نامه، پیگیری درخواست"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
 
@@ -4866,6 +4897,10 @@ msgstr "نامه معرفی جدید"
 msgid "New detail: check it's true"
 msgstr "جزئیات جدید: درستی‌اش را بررسی کنید"
 
+#: src/features/career/schedules.tsx
+msgid "New discovery schedule"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "New education"
 msgstr "سابقه تحصیلی جدید"
@@ -4912,7 +4947,6 @@ msgstr "رزومهٔ جدید"
 
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
-#: src/features/today/screen.tsx
 msgid "New roles"
 msgstr "فرصت‌های شغلی جدید"
 
@@ -5085,6 +5119,10 @@ msgstr "امروز فرصت جدیدی نیست. اجرای بعدی فردا س
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "هنوز پیشنهادی برای مقایسه نیست"
+
+#: src/features/career/schedules.tsx
+msgid "No personal API key needed"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "No phone number"
@@ -5683,6 +5721,10 @@ msgid "Paused at {0}"
 msgstr "متوقف در {0}"
 
 #: src/features/career/schedules.tsx
+msgid "Paused: review SearXNG and Exa sharing to resume"
+msgstr ""
+
+#: src/features/career/schedules.tsx
 msgid "Paused: your AI connection changed"
 msgstr "متوقف: اتصال هوش مصنوعی تغییر کرد"
 
@@ -5775,6 +5817,11 @@ msgstr "آگهی شغلی"
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Posting asks for: design systems at scale · accessibility · page fit 1 → 1"
 msgstr "آگهی می‌خواهد: سیستم‌های طراحی در مقیاس بزرگ · دسترس‌پذیری · تعداد صفحات 1 → 1"
+
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Posting from the chosen application"
@@ -6631,6 +6678,10 @@ msgstr "قهوه‌ای زنگاری"
 msgid "Salary"
 msgstr "حقوق"
 
+#: src/features/job-feed/feed.tsx
+msgid "Salary not listed"
+msgstr ""
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Salary, application date"
 msgstr "حقوق، تاریخ درخواست"
@@ -6694,6 +6745,7 @@ msgstr "ذخیرهٔ مصاحبه"
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Save job"
 msgstr "شغل را ذخیره کنید"
 
@@ -6704,6 +6756,10 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
 msgstr "ذخیرهٔ واقعیت‌های انتخاب‌شده"
+
+#: src/features/job-feed/feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
@@ -6844,6 +6900,10 @@ msgstr "جست‌وجوی آگهی‌ها"
 msgid "Search timezones"
 msgstr "جستجوی منطقه‌های زمانی"
 
+#: src/features/career/schedules.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Section headings"
 msgstr "سرفصل های بخش"
@@ -6860,6 +6920,10 @@ msgstr "بخش‌ها"
 #: src/features/public/ats.tsx
 msgid "Sections are found"
 msgstr "بخش‌ها تشخیص داده می‌شوند"
+
+#: src/features/job-feed/feed.tsx
+msgid "See all"
+msgstr "دیدن همه"
 
 #: src/features/public/ats.tsx
 msgid "See how hiring software reads any resume. Nothing is saved."
@@ -6882,6 +6946,11 @@ msgstr "دیدن رزومه‌ها، نامه‌ها و درخواست‌های 
 #: src/features/today/screen.tsx
 msgid "Select"
 msgstr "انتخاب کنید"
+
+#. placeholder {0}: job.title
+#: src/features/job-feed/feed.tsx
+msgid "Select {0}"
+msgstr "انتخاب {0}"
 
 #: src/features/documents/actions.tsx
 msgid "Select several"
@@ -7052,6 +7121,10 @@ msgstr "نمایش همهٔ مراحل"
 msgid "Show closed applications"
 msgstr "نمایش درخواست های شغلی بسته"
 
+#: src/features/job-feed/feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/career/facts.tsx
 msgid "Show forgotten"
 msgstr "نمایش واقعیت‌های فراموش‌شده"
@@ -7215,6 +7288,10 @@ msgstr "برخی گلیف‌ها خارج از این فایل معنایی ند
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "برخی جزئیات شغل خوانده نشد. موقعیت شغلی و شرکت را پر کنید یا متن آگهی یک شغل را بچسبانید."
+
+#: src/features/job-feed/feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
@@ -7472,10 +7549,6 @@ msgstr "برچسب‌ها، جداشده با کاما"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "برچسب ها…"
-
-#: src/features/job-feed/feed.tsx
-msgid "Tailor & draft"
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -8566,6 +8639,10 @@ msgstr "داوطلبانه"
 msgid "Web access"
 msgstr "دسترسی به وب"
 
+#: src/features/job-feed/feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Web page"
@@ -8705,6 +8782,10 @@ msgstr "با چه کسانی ملاقات می‌کنید"
 msgid "Why do you want this role at {company}?"
 msgstr "چرا این موقعیت را در {company} می‌خواهید؟"
 
+#: src/features/job-feed/feed.tsx
+msgid "Why this job?"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Wide"
 msgstr "عریض"
@@ -8780,6 +8861,10 @@ msgstr "OpenAI کاری · gpt-5-mini"
 #: src/features/career/coach.tsx
 msgid "Working…"
 msgstr "در حال کار…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Worth remembering"
@@ -8868,8 +8953,8 @@ msgid "You're offline. Your changes are kept on this device."
 msgstr "آفلاین هستید. تغییرات شما در این دستگاه حفظ شده‌اند."
 
 #: src/features/today/screen.tsx
-msgid "You're up to date. New roles, reminders and finished briefings appear here."
-msgstr "همه‌چیز به‌روز است. فرصت‌های جدید، یادآوری‌ها و گزارش‌های آماده اینجا نمایش داده می‌شوند."
+msgid "You're up to date. Matched jobs, reminders and finished briefings appear here."
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "You're using a guest account"

@@ -12,6 +12,7 @@ import type {
 import * as pg from "drizzle-orm/pg-core";
 import { generateId } from "@reactive-resume/utils/string";
 import { aiProvider } from "./agent";
+import { jobPosting } from "./applicant";
 import { application } from "./applications";
 import { user } from "./auth";
 
@@ -105,6 +106,7 @@ export const careerSchedule = pg.pgTable(
 		applicationId: applicationId(),
 		interviewId: pg.text("interview_id"),
 		kind: pg.text("kind").notNull(),
+		discoveryPolicy: pg.text("discovery_policy"),
 		query: pg.text("query").notNull().default(""),
 		/** Prepare only: 24h, 2h or morning (08:00 on the interview day). */
 		lead: pg.text("lead"),
@@ -174,6 +176,8 @@ export const careerOpportunity = pg.pgTable(
 	"career_opportunity",
 	{
 		...owned(),
+		jobPostingId: pg.text("job_posting_id").references(() => jobPosting.id, { onDelete: "set null" }),
+		seenAt: pg.timestamp("seen_at", { withTimezone: true }),
 		url: pg.text("url").notNull(),
 		/** Read from the posting page (its JobPosting data when it has some, else its title). */
 		role: pg.text("role").notNull().default(""),
@@ -194,6 +198,7 @@ export const careerOpportunity = pg.pgTable(
 		pg.uniqueIndex().on(t.userId, t.url),
 		// Looked up when the row it points to is deleted.
 		pg.index().on(t.trackedApplicationId),
+		pg.index().on(t.jobPostingId),
 	],
 );
 

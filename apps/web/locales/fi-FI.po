@@ -803,11 +803,6 @@ msgstr "{0} tekstille, {1} lihavoinnille"
 msgid "{0} found"
 msgstr "{0} löydetty"
 
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} found today"
-msgstr "Tänään löydetty: {0}"
-
 #. placeholder {0}: i18n.number(semantics.dates.length)
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "{0} found, {unreadable} unreadable"
@@ -897,7 +892,9 @@ msgid "{0} min"
 msgstr "{0} min"
 
 #. placeholder {0}: i18n.number(unread)
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
 #: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "{0} new"
 msgstr "Uusia: {0}"
 
@@ -1018,11 +1015,6 @@ msgstr "Mallipohjan {0} esikatselu"
 msgid "{0} sees your name with it."
 msgstr "{0} näkee nimesi sen yhteydessä."
 
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "{0} selected"
-msgstr "{0} valittu"
-
 #. placeholder {0}: i18n.number(report.skippedChecks)
 #: src/features/ats-checker/report/score-header.tsx
 msgid "{0} skipped"
@@ -1037,22 +1029,6 @@ msgstr "Teksti: {0}"
 #: src/features/ats-checker/report/report-view.tsx
 msgid "{0} to fix"
 msgstr "{0} korjattavaa"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today"
-msgstr "Tänään: {0}"
-
-#. placeholder {0}: i18n.number(today)
-#: src/features/career/today.tsx
-msgid "{0} today · role discovery runs daily at {clock}"
-msgstr "Tänään: {0} · tehtävien haku ajetaan päivittäin klo {clock}"
-
-#. placeholder {0}: i18n.number(done)
-#. placeholder {1}: i18n.number(failed.length)
-#: src/features/career/today.tsx
-msgid "{0} updated; {1} failed. The failed roles stay selected."
-msgstr "Päivitetty: {0}; epäonnistui: {1}. Epäonnistuneet tehtävät pysyvät valittuina."
 
 #. placeholder {0}: i18n.number(answer.split(/\s+/).filter(Boolean).length)
 #. placeholder {1}: i18n.number([...answer].length)
@@ -1403,14 +1379,6 @@ msgstr "{difference, plural, one {# sana lyhyempi} other {# sanaa lyhyempi}}"
 #: src/features/trash/trash-page.tsx
 msgid "{documentCount} and {applicationCount} are deleted for good now, with their history and timelines, instead of after 30 days. This can't be undone."
 msgstr "{documentCount} ja {applicationCount} poistetaan nyt lopullisesti historioineen ja aikajanoineen 30 päivän odotuksen sijaan. Tätä ei voi kumota."
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role hidden} other {# roles hidden}}"
-msgstr "{done, plural, one {# tehtävä piilotettu} other {# tehtävää piilotettu}}"
-
-#: src/features/career/today.tsx
-msgid "{done, plural, one {# role saved to Applications} other {# roles saved to Applications}}"
-msgstr "{done, plural, one {# tehtävä tallennettu hakemuksiin} other {# tehtävää tallennettu hakemuksiin}}"
 
 #. placeholder {0}: i18n.number(items.length)
 #: src/features/career/workspace/apply.tsx
@@ -3954,6 +3922,10 @@ msgstr "automaattisesti tallennettu"
 msgid "Autosaves are grouped by session and kept for 90 days. Named and sent versions are kept. Restoring saves the current state first, so nothing is lost."
 msgstr "Automaattiset tallennukset ryhmitellään istunnoittain ja säilytetään 90 päivää. Nimetyt ja lähetetyt versiot säilytetään. Palauttaminen tallentaa ensin nykyisen tilan, joten mitään ei menetetä."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
+
 #: src/features/resume/share/cv-domain-card.tsx
 msgid "Available"
 msgstr "Vapaana"
@@ -6117,10 +6089,6 @@ msgstr "PDF-tiedostoa ei voitu luoda. Yritä uudelleen."
 msgid "Couldn't get a suggestion. Nothing changed."
 msgstr "Ehdotusta ei saatu. Mikään ei muuttunut."
 
-#: src/features/career/today.tsx
-msgid "Couldn't hide this role. Try again."
-msgstr "Tätä roolia ei voitu piilottaa. Yritä uudelleen."
-
 #: src/features/documents/import/import-page.tsx
 msgid "Couldn't import"
 msgstr "Tuonti epäonnistui"
@@ -6381,10 +6349,6 @@ msgstr "Ansioluetteloa ei voitu ladata uudelleen. Muutoksesi ovat yhä auki."
 msgid "Couldn't remember that. Try again."
 msgstr "Muistaminen epäonnistui. Yritä uudelleen."
 
-#: src/features/career/today.tsx
-msgid "Couldn't remove it from Applications. Try again."
-msgstr "Poistaminen hakemuksista epäonnistui. Yritä uudelleen."
-
 #: src/features/settings/account/security.tsx
 msgid "Couldn't remove the passkey. Try again."
 msgstr "Salasanaa ei voitu poistaa. Yritä uudelleen."
@@ -6534,10 +6498,6 @@ msgstr "Aikavyöhykettä ei voitu tallentaa. Yritä uudelleen."
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
-
-#: src/features/career/today.tsx
-msgid "Couldn't save this role to Applications. Try again."
-msgstr "Tätä roolia ei voitu tallentaa hakemuksiin. Yritä uudelleen."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Couldn't save this schedule. Try again."
@@ -7628,6 +7588,10 @@ msgstr ""
 msgid "Dismiss"
 msgstr "Hylkää"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Display name"
 msgstr ""
@@ -8019,11 +7983,6 @@ msgstr "Jokainen vaatimus ja sen näyttö"
 #: src/features/ai/set-up-ai.tsx
 msgid "Each task asks before it shares your data."
 msgstr "Jokainen tehtävä kysyy ennen kuin jakaa tietojasi."
-
-#. placeholder {0}: stamp(row.lastSeenAt, now)
-#: src/features/career/today.tsx
-msgid "Earlier discovery result · last seen {0}"
-msgstr "Aiempi hakutulos · viimeksi nähty {0}"
 
 #: src/libs/orpc/ai-consent.ts
 msgid "Earlier messages and attachments in this conversation will be sent to this destination when you send again."
@@ -9351,12 +9310,6 @@ msgstr "löytyi"
 msgid "Found {0, plural, one {# section} other {# sections}} and {1, plural, one {# entry} other {# entries}}."
 msgstr "Löytyi {0, plural, one {# osio} other {# osiota}} ja {1, plural, one {# merkintä} other {# merkintää}}."
 
-#. placeholder {0}: row.discoverySource.query
-#. placeholder {1}: stamp(row.discoverySource.checkedAt, now)
-#: src/features/career/today.tsx
-msgid "Found for “{0}” · posting checked {1}"
-msgstr "Löytyi haulla ”{0}” · ilmoitus tarkistettu {1}"
-
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Apply and the sites being read."
 msgstr "Löydetyt ilmoituslinkit lukee Reactive Apply ja luettavat sivustot."
@@ -9368,6 +9321,11 @@ msgstr "Löydetyt ilmoituslinkit lukee Reactive Apply ja tarvittaessa {reader} j
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Found the role and company on the page. Review the details before saving."
 msgstr "Tehtävä ja yritys löytyivät sivulta. Tarkista tiedot ennen tallentamista."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Free and open-source · No credit card or AI key required to start"
@@ -9570,10 +9528,6 @@ msgstr "Hanki API-avain päätepisteesi ylläpitäjältä."
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "Pyydä palautetta"
-
-#: src/features/career/today.tsx
-msgid "Get new roles here every morning"
-msgstr "Saat uusia työpaikkoja tänne joka aamu"
 
 #: src/features/career/today.tsx
 msgid "Get ready in the workspace: likely questions, who you'll meet and stories to tell."
@@ -9829,10 +9783,6 @@ msgstr "Auta kääntämään se omalle kielellesi."
 #: src/features/resume/editor/write/entry-view.tsx
 msgid "Hidden"
 msgstr "Piilossa"
-
-#: src/features/career/today.tsx
-msgid "Hidden from New roles"
-msgstr "Piilotettu uusista työpaikoista"
 
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Hidden terms are back"
@@ -12134,15 +12084,6 @@ msgstr ""
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
-#. placeholder {0}: row.matches.join(", ")
-#: src/features/career/today.tsx
-msgid "matches {0}"
-msgstr "vastaa: {0}"
-
-#: src/features/career/today.tsx
-msgid "Matches are words your preferences share with the posting, not a checked salary, workplace or eligibility. Track it, then open Fit."
-msgstr "Vastaavuudet ovat sanoja, jotka toiveesi jakavat ilmoituksen kanssa, eivät tarkistettua palkkaa, työpaikkaa tai kelpoisuutta. Seuraa sitä ja avaa sitten Sopivuus."
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Vastaa ansioluetteloa ({summary})."
@@ -12847,10 +12788,6 @@ msgid "New resume"
 msgstr "Uusi ansioluettelo"
 
 #: src/features/career/today.tsx
-msgid "New roles"
-msgstr "Uudet tehtävät"
-
-#: src/features/career/today.tsx
 msgid "New roles, reminders and finished briefings appear here."
 msgstr "Uudet tehtävät, muistutukset ja valmiit muistiot näkyvät tässä."
 
@@ -13187,10 +13124,6 @@ msgstr "Tallennettuja vastauksia ei täsmännyt. Tyhjennä haku nähdäksesi kai
 msgid "No name yet, so the greeting reads “Dear hiring team”."
 msgstr "Nimeä ei vielä ole, joten tervehdys kuuluu ”Hyvä rekrytointitiimi”."
 
-#: src/features/career/today.tsx
-msgid "No new roles. Role discovery runs again at {clock}."
-msgstr "Ei uusia tehtäviä. Tehtävien haku ajetaan uudelleen klo {clock}."
-
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "Ei vielä vertailtavia tarjouksia"
@@ -13227,10 +13160,6 @@ msgstr "Ei valokuvaa. Useimmat ATS jättävät valokuvat huomioimatta; jotkut al
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "No postings found. Try different keywords."
 msgstr "Työpaikkailmoituksia ei löytynyt. Kokeile eri avainsanoja."
-
-#: src/features/career/today.tsx
-msgid "no preference phrase matches"
-msgstr "mikään toivefraasi ei vastaa"
 
 #: src/features/career/offers.tsx
 msgid "No questions to ask before deciding."
@@ -13470,6 +13399,10 @@ msgstr "Ei yhdistetty"
 msgid "Not connected · finds roles and reads pages the reader can't"
 msgstr "Ei yhdistetty · löytää tehtäviä ja lukee sivuja, joita lukija ei pysty lukemaan"
 
+#: src/features/settings/ai/web-access.tsx
+msgid "Not connected · role discovery is managed by this server; optional for assistant search and reading"
+msgstr ""
+
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "Not connected yet. Add its DNS records where you manage the domain, then check."
 msgstr "Ei vielä yhdistetty. Lisää sen DNS-tietueet palveluun, jossa hallinnoit verkkotunnusta, ja tarkista sitten."
@@ -13478,7 +13411,6 @@ msgstr "Ei vielä yhdistetty. Lisää sen DNS-tietueet palveluun, jossa hallinno
 msgid "Not enough to compare yet: this needs 3 of each."
 msgstr "Ei vielä tarpeeksi vertailuun: tämä vaatii 3 kumpaakin."
 
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Not for me"
 msgstr "Ei minulle"
@@ -13671,10 +13603,6 @@ msgstr "Minkään täällä ei pitäisi maksaa sinulle ottelua."
 #: src/features/career/workspace/saved.tsx
 msgid "Nothing in your library yet"
 msgstr "Kirjastosi on vielä tyhjä"
-
-#: src/features/career/today.tsx
-msgid "Nothing is applied for or created until you choose."
-msgstr "Mitään ei haeta tai luoda ennen kuin valitset."
 
 #: src/features/documents/import/import-page.tsx
 msgid "Nothing is created until you have checked what was read."
@@ -15107,6 +15035,11 @@ msgstr "ilmoitus"
 msgid "Posting"
 msgstr "Työpaikkailmoitus"
 
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Posting source"
 msgstr "työpaikkailmoituslähde"
@@ -15850,7 +15783,6 @@ msgid "Read only can't change or delete anything."
 msgstr "Vain luku ei voi muuttaa tai poistaa mitään."
 
 #: src/features/ai/usage.tsx
-#: src/features/career/today.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Read posting"
 msgstr "Lue työpaikkailmoitus"
@@ -17101,6 +17033,10 @@ msgstr "Tarkista valmius ja kirjaa lähetyksesi"
 msgid "Review saved version"
 msgstr "Tarkista tallennettu versio"
 
+#: src/features/career/schedule-sheet.tsx
+msgid "Review SearXNG and Exa sharing below, then save to resume this schedule."
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Review the form answers and remove anything you can't support"
 msgstr "Tarkista lomakevastaukset ja poista kaikki, mitä et voi perustella"
@@ -17176,10 +17112,6 @@ msgstr "Rooli {0}"
 #: src/features/career/today.tsx
 msgid "Role discovery"
 msgstr "Tehtävien haku"
-
-#: src/features/career/today.tsx
-msgid "Role discovery runs daily at {clock}"
-msgstr "Tehtävien haku ajetaan päivittäin klo {clock}"
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
@@ -17310,9 +17242,9 @@ msgstr "Ruosteenpunainen"
 msgid "Salary"
 msgstr "Palkka"
 
-#: src/features/career/today.tsx
-msgid "salary not listed"
-msgstr "palkkaa ei mainittu"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Salary not listed"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 msgid "Same length"
@@ -17425,6 +17357,7 @@ msgstr "Tallenna se PDF:nä ja valitse sitten PDF"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "Tallenna työpaikka"
 
@@ -17475,6 +17408,10 @@ msgstr "Tallenna tarkistettu vastaus"
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "Tallenna ajastus"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -17586,11 +17523,6 @@ msgstr "Tallennettu {0} · vertaa Tarjouksissa"
 msgid "Saved {0} · read-only"
 msgstr "Tallennettu {0} · vain luku"
 
-#. placeholder {0}: isolate(companyOf(row))
-#: src/features/career/today.tsx
-msgid "Saved {0} to Applications"
-msgstr "{0} tallennettu hakemuksiin"
-
 #. placeholder {0}: story.data.title
 #: src/features/career/coach-chat.tsx
 msgid "Saved a story: {0}"
@@ -17669,10 +17601,6 @@ msgstr "Tallennettu juuri"
 #: src/features/career/coach-chat.tsx
 msgid "Saved offers"
 msgstr "Tallennetut tarjoukset"
-
-#: src/features/career/today.tsx
-msgid "Saved to Applications"
-msgstr "Tallennettu hakemuksiin"
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Saved to Applications as a saved job, then linked to the copy. No AI request is made."
@@ -17983,6 +17911,10 @@ msgstr "Hakee palvelun {searchService} kautta, joka voi veloittaa. Ansioluettelo
 msgid "Searches through your web search service, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "Hakee verkkohakupalvelusi kautta, joka voi veloittaa. Ansioluetteloasi ja Tietopankkia ei lähetetä. Tulokset odottavat Tänään-näkymässä; mitään ei haeta eikä luoda."
 
+#: src/features/career/schedule-sheet.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/settings/ai/web-access.tsx
 msgid "Searches with your server's search and reads links with the built-in reader, whichever AI provider you use."
 msgstr "Hakee palvelimesi haulla ja lukee linkkejä sisäänrakennetulla lukijalla riippumatta siitä, mitä tekoälypalveluntarjoajaa käytät."
@@ -18064,7 +17996,7 @@ msgid "Sections use headings systems recognize, and work experience shows."
 msgstr "Osiot käyttävät otsikoita, jotka järjestelmät tunnistavat, ja työkokemus näkyy."
 
 #: src/features/career/career-page.tsx
-#: src/features/career/today.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "See all"
 msgstr "Näytä kaikki"
 
@@ -18079,10 +18011,10 @@ msgstr "Valitse"
 
 #. placeholder {0}: document.name
 #. placeholder {0}: item.name
-#. placeholder {0}: row.role
+#. placeholder {0}: job.title
 #: src/features/archive/archive-page.tsx
-#: src/features/career/today.tsx
 #: src/features/documents/document-card.tsx
+#: src/features/job-feed/recommended-feed.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Select {0}"
 msgstr "Valitse {0}"
@@ -18100,10 +18032,6 @@ msgstr "Valitse fontti…"
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
 msgstr "Valitse kaikki {total}"
-
-#: src/features/career/today.tsx
-msgid "Select all roles"
-msgstr "Valitse kaikki roolit"
 
 #: src/features/applications/components/list-view.tsx
 msgid "Select all visible applications"
@@ -18623,6 +18551,10 @@ msgstr "Näytä DNS-tietueet"
 msgid "Show edit {number}"
 msgstr "Näytä muutos {number}"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Show in search engines"
 msgstr "Näytä hakukoneissa"
@@ -19013,6 +18945,10 @@ msgstr "Osalla glyfeistä ei ole merkitystä tämän tiedoston ulkopuolella."
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Joitakin työpaikan tietoja ei voitu lukea. Täytä tehtävä ja yritys tai liitä yhden työpaikan ilmoitusteksti."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
@@ -19699,7 +19635,6 @@ msgid "Tags…"
 msgstr "Tunnisteet…"
 
 #: src/features/homepage/page.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
 msgstr ""
 
@@ -21383,15 +21318,6 @@ msgstr "Kokonaissummia ei lasketa tarkoituksella yhteen: bonus ja osakkeet riipp
 msgid "Totals aren't added up on purpose. Bonus and equity depend on conditions; read the offer documents before comparing."
 msgstr "Kokonaissummia ei lasketa tarkoituksella yhteen. Bonus ja osakkeet riippuvat ehdoista; lue tarjousasiakirjat ennen vertailua."
 
-#: src/features/career/today.tsx
-msgid "Track"
-msgstr "Seuraa"
-
-#. placeholder {0}: i18n.number(selection.length)
-#: src/features/career/today.tsx
-msgid "Track {0}"
-msgstr "Seuraa ({0})"
-
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Track a job you're applying to and link the resume you sent."
 msgstr "Seuraa työpaikkaa, johon haet, ja linkitä lähettämäsi ansioluettelo."
@@ -21794,7 +21720,6 @@ msgstr "Vähäeleinen"
 #: src/features/assistant/document.ts
 #: src/features/career/coach-chat.tsx
 #: src/features/career/shared.tsx
-#: src/features/career/today.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/fit.tsx
 #: src/features/career/workspace/messages.tsx
@@ -22602,6 +22527,10 @@ msgstr "Verkko-osoite"
 msgid "Web destination: {0}."
 msgstr "Verkkokohde: {0}."
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Web page"
 msgstr "Verkkosivu"
@@ -23220,9 +23149,9 @@ msgstr "Työstetään kopiota. {name} on ennallaan."
 msgid "Working on a copy. The resume it came from is unchanged."
 msgstr "Työstetään kopiota. Alkuperäinen ansioluettelo on ennallaan."
 
-#: src/features/career/today.tsx
-msgid "workplace not stated"
-msgstr "työskentelypaikkaa ei mainittu"
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."

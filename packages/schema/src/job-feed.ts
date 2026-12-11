@@ -13,7 +13,17 @@ export const jobFeedFiltersSchema = z.object({
 export const normalizedJobPostingSchema = z
 	.object({
 		externalKey: z.string().trim().min(1).max(250),
-		source: z.enum(["greenhouse", "lever", "ashby", "remotive", "indeed", "linkedin", "glassdoor", "zip_recruiter"]),
+		source: z.enum([
+			"greenhouse",
+			"lever",
+			"ashby",
+			"remotive",
+			"indeed",
+			"linkedin",
+			"glassdoor",
+			"zip_recruiter",
+			"web",
+		]),
 		company: z.string().trim().min(1).max(500),
 		title: z.string().trim().min(1).max(500),
 		location: z.string().trim().max(500).default(""),
@@ -51,6 +61,7 @@ export const normalizedJobPostingSchema = z
 			}),
 		description: z.string().max(32_000),
 		postedAt: z.coerce.date(),
+		publicationKnown: z.boolean().default(false),
 		expiresAt: z.coerce.date(),
 	})
 	.refine((v) => v.salaryMin === null || v.salaryMax === null || v.salaryMin <= v.salaryMax, {
@@ -58,7 +69,14 @@ export const normalizedJobPostingSchema = z
 		path: ["salaryMin"],
 	});
 
-export const internalJobsBatchSchema = z.object({ postings: z.array(normalizedJobPostingSchema).max(200) });
+export const internalJobsBatchSchema = z.object({
+	postings: z.array(normalizedJobPostingSchema).max(200),
+	runLease: z.string().uuid().optional(),
+	completeRun: z.boolean().optional(),
+	scan: z
+		.object({ prefix: z.string().max(200), complete: z.boolean(), keys: z.array(z.string().max(250)).max(3000) })
+		.optional(),
+});
 export type JobFeedFilters = z.infer<typeof jobFeedFiltersSchema>;
 
 const careerDiscoverySettingsSchema = careerProfileUpdateSchema

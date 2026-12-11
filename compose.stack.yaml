@@ -1,4 +1,30 @@
 services:
+  applicant-searxng:
+    image: searxng/searxng@sha256:649ac027b32c7175cd21f7dfb52d2aac208a4366d8fdb5df9861320b8c377581
+    container_name: applicant-searxng
+    restart: unless-stopped
+    environment:
+      SEARXNG_SECRET: "${SEARXNG_SECRET:?Set a private SearXNG secret}"
+    volumes:
+      - /home/dougl/applicant-dashboard/tooling/searxng/settings.yml:/etc/searxng/settings.yml:ro
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 64
+    logging:
+      driver: local
+      options:
+        max-size: 2m
+        max-file: "3"
+    networks:
+      - applicant_net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
   applicant-postgres:
     image: postgres:17-alpine
     container_name: applicant-postgres

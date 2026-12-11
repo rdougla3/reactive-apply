@@ -29,11 +29,11 @@ Saving waits while the automatic note is loading. If loading fails without any s
 
 ## Review the server discovery feed
 
-On Applicant installations with the home daemon enabled, **Today → Matched jobs** is an additional feed from employer ATS boards and Remotive, plus optional JobSpy sources. It works without an AI or web-search connection. A scan runs on startup and every four hours; source failures can delay results.
+On Applicant installations with the home daemon enabled, **Today → Matched jobs** is the shared feed from employer ATS boards and Remotive, plus optional JobSpy sources. It works without an AI or web-search connection. The daemon checks for a due scan at startup and every four hours; a persisted lease prevents duplicate scans after restarts. Scheduled web discoveries appear in the same list when managed discovery is enabled. Source failures can delay results.
 
 Use **Search**, **Remote only**, or **Experience** to narrow results. Empty search and **Saved experience preferences** use your saved career preferences. Remote starts from your saved office-days preference. Locations affect ranking; read the posting's geographic restrictions even for remote jobs. Unknown experience and pay remain visible. Known pay is annualized; different currencies are shown without conversion.
 
-Choose **Tailor & draft** to save an application and open **Apply**. Generate or edit documents there before submitting them yourself. Repeated presses return the same application. **Read posting** opens the source; **Not for me** hides the job for your account, with **Undo** in the confirmation toast.
+Choose **Save job** to save an application and open **Apply**. Generate or edit documents there before submitting them yourself. Repeated presses return the same application. **Read posting** opens the source; **Not for me** hides the job for your account, with **Undo** in the confirmation toast.
 
 In web **Settings → Preferences**, or native **Settings → Preferences → Applicant integrations**, edit **Job discovery filters**. Enter excluded phrases and select experience levels. Track employer boards with one `greenhouse:company`, `lever:company`, or `ashby:company` per line. Base target roles, locations, office days, and minimum pay stay in Career preferences. Filters can be saved independently.
 
@@ -44,7 +44,7 @@ The same settings screen manages Gmail or TLS IMAP, disconnects, and a 30-day ba
 <Frame caption="A fictional new account can review an unmatched receipt and save a discovered job alongside its first-run setup.">
   <img
     src="/images/guides/career/applicant-discovery.png"
-    alt="Today shows Fictional Pine Labs mail receipt with Add as applied and Dismiss, first-run resume setup, and a Fictional Cedar Labs Platform engineer posting with Tailor and draft, Read posting, and Not for me"
+    alt="Today shows Fictional Pine Labs mail receipt with Add as applied and Dismiss, first-run resume setup, and a Fictional Cedar Labs Platform engineer posting with Save job, Read posting, and Not for me"
   />
 </Frame>
 
@@ -87,7 +87,7 @@ Suggestions show the exact Knowledge statements or resume excerpt they cite. The
 
 Set your timezone in **Settings → Preferences**. New schedules use that timezone. Existing exact-time and repeating schedules retain their saved timezone when edited. Date-only follow-ups from earlier app versions run at 09:00 in your current account timezone; changing it moves pending reminders with that clock. Already delivered follow-ups stay delivered.
 
-Discovery needs a web search connection or server-configured SearXNG search. Check **Settings → AI → Web access**, or ask your installation's administrator if services are configured centrally. AI text coaching is a separate connection. It is not required just to schedule a discovery search.
+On installations with managed discovery, the server provides SearXNG search and a budgeted Exa fallback. No personal search key or AI connection is needed. Other installations retain their existing web-access setup.
 
 <Frame caption="A follow-up set on the fictional Lumen Health application appears in Today as the same reminder.">
   <img
@@ -105,7 +105,9 @@ Discovery needs a web search connection or server-configured SearXNG search. Che
 5. Set **First run** and **Time**. For morning results, choose a morning time such as 08:00.
 6. Leave **Turn this schedule on** enabled and select **Save schedule**.
 
-If search still needs a connection, choose **Set up web access** at the top or bottom of the form. Setup opens in place on web and native. Closing setup or saving a connection keeps your query, frequency, first-run date and time. Review the schedule and approve scheduled sharing before saving it; saving a connection alone does not start a search.
+Managed discovery names SearXNG and Exa before you save. Existing schedules need review of this sharing policy before their first managed search. Their saved time, timezone, recurrence and email choices are preserved. On native, open **Routines → New discovery schedule** to create a search, or open an existing schedule to review and resume it.
+
+On other installations, if search still needs a connection, choose **Set up web access** at the top or bottom of the form. Setup opens in place on web and native. Closing setup or saving a connection keeps your query, frequency, first-run date and time. Review the schedule and approve scheduled sharing before saving it; saving a connection alone does not start a search.
 
 <Frame caption="Review the role discovery schedule">
   <img
@@ -114,32 +116,22 @@ If search still needs a connection, choose **Set up web access** at the top or b
   />
 </Frame>
 
-The server runs the schedule while your browser is closed. Only its saved query and search countries go to web search; discovery does not send resumes or Knowledge to that service. Found posting links are read by Reactive Resume and the sites being read, with the configured reader used when needed. The schedule names that reader before you enable it. Both search and reading services may charge for usage. Repeating schedules retain local wall-clock time across clock changes. A nonexistent time moves forward on a recurrence; an invalid initial time must be corrected before saving. Missed occurrences combine into one run, rather than replaying every missed search. See [Schedule controls](/guides/career-workspace-reference#schedules) for delivery and email options.
+The Node backend runs schedules while your browser is closed, checking for due work every minute. Queries and search countries go to SearXNG and its search engines; Exa receives fallback queries and may read public posting URLs when direct reading fails. Resumes and Knowledge are not sent. The server funds managed discovery within its configured limits. Repeating schedules retain local wall-clock time across clock changes. Missed occurrences combine into one run. See [Schedule controls](/guides/career-workspace-reference#schedules) for delivery and email options.
 
 ## Review the roles on Today
 
-When discovery finishes, **Needs you** tells you there are results to review. Under **New roles from your search**, each role has a summary, posting link and match details.
+Review **Matched jobs** on Today. The compact list shows three jobs; **See all** expands the collected results. Search and filters read the existing pool without triggering a paid search.
 
-<Frame caption="Today brings together your next steps">
-  <img
-    src="/images/guides/career/today.png"
-    alt="Today with the fictional Alex Morgan’s Lumen interview, Parcel offer deadline, Fieldnote follow-up and new roles"
-  />
-</Frame>
+Open a job title, or **Why this job?** on native, for matched preferences, source, discovery provider and posting-check date. Missing pay, workplace details or availability stay marked unknown. Check dates describe past checks; they do not guarantee the employer is still accepting applications. Remote work does not imply worldwide eligibility. Known publication dates stay distinct from discovery dates.
 
-Each card names its posting source and when the link was last seen in search. New discoveries also record the actual search query and posting check time. Earlier results explicitly mark missing provenance as unknown. A check is historical: the job may have changed or closed since then. Publication dates are not retained, and search coverage is incomplete.
+- **Read posting** opens the employer or board page.
+- **Save job** creates a Saved application and opens Apply. Tailoring is optional there.
+- **Not for me** dismisses a job for your account and offers **Undo**.
+- Select jobs, then **Save selected jobs** or **Dismiss selected jobs** for bulk review. Partial failures leave failed jobs selected.
 
-**Preference phrase matches** means the posting contains the significant words of a target role or location; **Keyword overlap** shows individual target-role words. Neither is an AI fit assessment, salary/workplace verification or eligibility check. **Salary not detected** and **Workplace arrangement unknown** flag details not established by conservative text checks. Search snippets alone never establish these details. Unknowns are questions to resolve, not confirmation that a preference is met.
+Dismissed and saved jobs stay suppressed across web searches and ATS scans. Existing New roles links and installed older clients retain the same review state. New-result notices include eligible ATS and web discoveries without notifying again when another source finds the same posting. A small new count reflects unseen jobs first found today, rather than a claim about publication dates.
 
-For each role:
-
-- **Read posting** to inspect the job before deciding.
-- **Track in Applications** to create a Saved application with its posting and match notes. This does not submit an application.
-- **Not for me** to dismiss it. Use **Undo** if you change your mind.
-
-Select individual role checkboxes or **Select all roles**, then **Track selected** or **Dismiss selected**. Each action succeeds or fails independently. A partial failure reports counts and keeps available failed roles selected for retry; successful roles leave the queue. Bulk dismiss is immediate; the individual **Not for me** action still offers Undo. Dismissed and already tracked links stay suppressed on later discovery runs. Tracking the same result twice returns the same saved application.
-
-Once tracked, [check Fit](/guides/checking-job-fit) using your experience, then prepare the application.
+If web discovery is deferred because a provider is unavailable or its budget is exhausted, collected ATS jobs and cached matches remain available. No application is submitted automatically.
 
 ## Adjust or pause the search
 
@@ -147,8 +139,8 @@ Select a schedule's row to edit its search, frequency or time. Use its switch to
 
 Pausing or changing a schedule cancels its old work still in progress. A cancelled run does not publish a briefing or notification.
 
-Untracked postings found again are rechecked after a week. Changed descriptions or recognized closures update the existing role without another new-role notice.
+Managed web postings are rechecked after 24 hours while actively recommended. Changed descriptions or recognized closures update the existing role without another new-role notice.
 
 Changing your preferences updates how role details are matched. Review the schedule's **Look for** text separately when your search direction changes; it was copied from preferences when you created the schedule.
 
-If nothing new appears, check that the schedule is on and when it last ran. A completed search can have no new usable postings. For a failure notice, check the web connection and [troubleshooting](/guides/career-workspace-reference#when-something-does-not-work).
+If nothing new appears, check that the schedule is on and when it last ran. A completed search can have no new usable postings. For a failure notice, check the retrieval status, schedule and [troubleshooting](/guides/career-workspace-reference#when-something-does-not-work).

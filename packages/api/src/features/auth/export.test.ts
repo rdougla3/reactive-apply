@@ -13,6 +13,19 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@reactive-resume/db/client", () => ({ db: { select: mocks.select } }));
 vi.mock("@reactive-resume/db/schema", () => ({
 	user: { id: "user.id" },
+	discoveryCache: {
+		key: "cache.key",
+		userId: "cache.userId",
+		freshUntil: "cache.freshUntil",
+		staleUntil: "cache.staleUntil",
+	},
+	discoveryBudget: { spent: "budget.spent", userId: "budget.userId", expiresAt: "budget.expiresAt" },
+	discoveryUsage: {
+		operation: "usage.operation",
+		reservedMicrodollars: "usage.cost",
+		createdAt: "usage.createdAt",
+		userId: "usage.userId",
+	},
 	jobPostingDismissal: {
 		userId: "jobPostingDismissal.userId",
 		jobPostingId: "jobPostingDismissal.jobPostingId",
@@ -118,6 +131,9 @@ describe("account backup", () => {
 				],
 				[{ id: "approved-letter-version", userId: "owner", coverLetterId: "letter", kind: "named", data: letter }],
 				[{ id: "report", userId: "owner", content: "Reported output" }],
+				[],
+				[],
+				[],
 				jobDismissals,
 				aiRequests,
 				writingReviews,
@@ -137,7 +153,15 @@ describe("account backup", () => {
 			expect(exported.applications).toEqual([{ id: "application", company: "Lumen", role: "Designer" }]);
 			expect(mocks.predicates).toContainEqual({ column: "coverLetter.userId", value: "owner" });
 			expect(mocks.exportCareer).toHaveBeenCalledExactlyOnceWith("owner");
-			expect(exported.career).toEqual({ ...career, jobDismissals, aiRequests, writingReviews });
+			expect(exported.career).toEqual({
+				...career,
+				discoveryRequests: [],
+				discoveryReservations: [],
+				discoveryUsage: [],
+				jobDismissals,
+				aiRequests,
+				writingReviews,
+			});
 			expect(mocks.predicates).toContainEqual({ column: "aiRequest.userId", value: "owner" });
 			expect(mocks.predicates).toContainEqual({ column: "jobPostingDismissal.userId", value: "owner" });
 			expect(mocks.predicates).toContainEqual({ column: "resumeWritingReview.userId", value: "owner" });

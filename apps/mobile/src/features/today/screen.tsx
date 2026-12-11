@@ -348,7 +348,7 @@ export function TodayScreen() {
 							</HeroCard>
 						) : (
 							<CollectionState
-								message={t`You're up to date. New roles, reminders and finished briefings appear here.`}
+								message={t`You're up to date. Matched jobs, reminders and finished briefings appear here.`}
 							/>
 						)}
 						{needs.length || notifications.length ? (
@@ -416,13 +416,20 @@ export function TodayScreen() {
 											secondary={notice.body}
 											trailing="caret"
 											last={index === notifications.length - 1}
-											onPress={() =>
-												router.push(
-													notice.applicationId
-														? `/applications/${notice.applicationId}/${notice.notice.type === "briefing" ? "prepare" : "messages"}`
-														: "/career",
-												)
-											}
+											onPress={() => {
+												if (notice.applicationId) {
+													router.push(
+														`/applications/${notice.applicationId}/${notice.notice.type === "briefing" ? "prepare" : "messages"}`,
+													);
+													return;
+												}
+												const scheduleMatch = /[?&]schedule=([^&#]+)/.exec(notice.url ?? "");
+												if (scheduleMatch?.[1]) {
+													router.push(`/career/schedules/${decodeURIComponent(scheduleMatch[1])}`);
+													return;
+												}
+												if (notice.notice.type !== "opportunities") router.push("/career");
+											}}
 										/>
 									</SwipeRow>
 								))}
@@ -457,80 +464,84 @@ export function TodayScreen() {
 								)}
 							</>
 						) : null}
-						<SectionHeading
-							title={t`New roles`}
-							count={fake && roles.length ? t`4 today` : String(roles.length)}
-							action={selectingRoles ? t`Done` : t`Select`}
-							onAction={() => {
-								// Done ends the selection; Select starts an empty one.
-								setSelectedRoles([]);
-								setSelectingRoles(!selectingRoles);
-							}}
-						/>
-						{roles.length ? (
-							roles.map((role) => (
-								<ListRow
-									wrapTitle
-									wrapSecondary
-									key={role.id}
-									title={role.role}
-									secondary={[role.company, role.location, role.snippet].filter(Boolean).join(" · ")}
-									leading={
-										selectingRoles ? (
-											<Checkbox value={selectedRoles.includes(role.id)} interactive={false} />
-										) : (
-											<Monogram letters={monogram(role.company)} />
-										)
-									}
-									trailing="caret"
-									onPress={() =>
-										selectingRoles
-											? setSelectedRoles((ids) =>
-													ids.includes(role.id) ? ids.filter((id) => id !== role.id) : [...ids, role.id],
+						{fake && (
+							<>
+								<SectionHeading
+									title={t`Matched jobs`}
+									count={fake && roles.length ? t`4 today` : String(roles.length)}
+									action={selectingRoles ? t`Done` : t`Select`}
+									onAction={() => {
+										// Done ends the selection; Select starts an empty one.
+										setSelectedRoles([]);
+										setSelectingRoles(!selectingRoles);
+									}}
+								/>
+								{roles.length ? (
+									roles.map((role) => (
+										<ListRow
+											wrapTitle
+											wrapSecondary
+											key={role.id}
+											title={role.role}
+											secondary={[role.company, role.location, role.snippet].filter(Boolean).join(" · ")}
+											leading={
+												selectingRoles ? (
+													<Checkbox value={selectedRoles.includes(role.id)} interactive={false} />
+												) : (
+													<Monogram letters={monogram(role.company)} />
 												)
-											: setRoleId(role.id)
-									}
-									onLongPress={() => {
-										setSelectingRoles(true);
-										setSelectedRoles([role.id]);
-									}}
-									testID={`today-role-${role.id}`}
-									last
-								/>
-							))
-						) : (
-							<CollectionState
-								message={
-									discovery?.enabled
-										? t`No new roles today. Next run tomorrow, 07:00.`
-										: discovery
-											? t`Discovery is paused.`
-											: t`Discovery is off.`
-								}
-								action={discovery?.enabled ? undefined : discovery ? t`Resume` : t`Turn on`}
-								onPress={() =>
-									router.push(discovery ? `/career/schedules/${discovery.id}` : "/career/knowledge/preferences")
-								}
-							/>
-						)}
-						{selectingRoles && selectedRoles.length ? (
-							<View style={{ padding: 24 }}>
-								<Button
-									label={t`Not for me`}
-									onPress={() => {
-										void (async () => {
-											try {
-												for (const id of selectedRoles)
-													await actions.write("stories-and-facts", "career.dismissOpportunity", { id });
-												setSelectedRoles([]);
-											} catch {
-												setFailure(true);
 											}
-										})();
-									}}
-								/>
-							</View>
-						) : null}
+											trailing="caret"
+											onPress={() =>
+												selectingRoles
+													? setSelectedRoles((ids) =>
+															ids.includes(role.id) ? ids.filter((id) => id !== role.id) : [...ids, role.id],
+														)
+													: setRoleId(role.id)
+											}
+											onLongPress={() => {
+												setSelectingRoles(true);
+												setSelectedRoles([role.id]);
+											}}
+											testID={`today-role-${role.id}`}
+											last
+										/>
+									))
+								) : (
+									<CollectionState
+										message={
+											discovery?.enabled
+												? t`No new roles today. Next run tomorrow, 07:00.`
+												: discovery
+													? t`Discovery is paused.`
+													: t`Discovery is off.`
+										}
+										action={discovery?.enabled ? undefined : discovery ? t`Resume` : t`Turn on`}
+										onPress={() =>
+											router.push(discovery ? `/career/schedules/${discovery.id}` : "/career/knowledge/preferences")
+										}
+									/>
+								)}
+								{selectingRoles && selectedRoles.length ? (
+									<View style={{ padding: 24 }}>
+										<Button
+											label={t`Not for me`}
+											onPress={() => {
+												void (async () => {
+													try {
+														for (const id of selectedRoles)
+															await actions.write("stories-and-facts", "career.dismissOpportunity", { id });
+														setSelectedRoles([]);
+													} catch {
+														setFailure(true);
+													}
+												})();
+											}}
+										/>
+									</View>
+								) : null}
+							</>
+						)}
 						<SectionHeading title={t`Pick up where you left off`} />
 						{documents.data?.slice(0, 3).map((doc, index) => (
 							<ListRow

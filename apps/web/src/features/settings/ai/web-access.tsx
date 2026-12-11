@@ -289,7 +289,13 @@ export function WebAccessSection() {
 						title={<Trans>Search provider</Trans>}
 						subtitle={
 							status.canSave ? (
-								<Trans>Not connected · finds roles and reads pages the reader can't</Trans>
+								status.discoveryManaged ? (
+									<Trans>
+										Not connected · role discovery is managed by this server; optional for assistant search and reading
+									</Trans>
+								) : (
+									<Trans>Not connected · finds roles and reads pages the reader can't</Trans>
+								)
 							) : (
 								<Trans>
 									Ask your server administrator to enable credential encryption or configure a shared web connection.

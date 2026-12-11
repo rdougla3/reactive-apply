@@ -19,7 +19,8 @@ class InputsTests(unittest.TestCase):
                      "Dockerfile", ".dockerignore", "pnpm-lock.yaml", "apps/mobile/package.json"):
             self.assertTrue(image_input(path), path)
         for path in ("docs/guide.mdx", ".github/workflows/ci.yml", "README.md", "apps/mobile/app/index.tsx",
-                     "services/daemon/daemon.py", "tooling/deployment/backend.py", "packages/api/src/foo.test.ts"):
+                     "services/daemon/daemon.py", "tooling/deployment/backend.py", "tooling/searxng/settings.yml",
+                     "packages/api/src/foo.test.ts"):
             self.assertFalse(image_input(path), path)
         self.assertTrue(database_input("migrations/new/migration.sql"))
         self.assertTrue(database_input("packages/db/src/schema/applicant.ts"))

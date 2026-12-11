@@ -254,6 +254,11 @@ msgstr "{0} nøkler"
 msgid "{0} may charge your account for this"
 msgstr "{0} kan belaste kontoen din for dette"
 
+#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
+#: src/features/job-feed/feed.tsx
+msgid "{0} new"
+msgstr "{0} nye"
+
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -1318,6 +1323,10 @@ msgstr "Legg ved stillingsannonsen som PDF"
 #: src/data/workspace.ts
 msgid "Audio sharing was not approved."
 msgstr "Lyddeling ble ikke godkjent."
+
+#: src/features/job-feed/feed.tsx
+msgid "Availability not confirmed"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Avoid"
@@ -2852,6 +2861,10 @@ msgstr "Jobbsøk er satt på pause."
 msgid "Discovery preferences saved"
 msgstr ""
 
+#: src/api/ai-consent.ts
+msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Discovery uses the web-search connection configured by your server administrator."
 msgstr "Jobbsøk bruker nettsøktilkoblingen som serveradministratoren har satt opp."
@@ -2863,6 +2876,10 @@ msgstr "Jobbsøk bruker nettsøktilkoblingen som serveradministratoren har satt 
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss"
 msgstr "Avskjedige"
+
+#: src/features/job-feed/feed.tsx
+msgid "Dismiss selected jobs"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Display name"
@@ -3527,6 +3544,11 @@ msgstr "Funnede utlysningslenker leses av Reactive Apply og, ved behov, {reader}
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Found the role and company. Review before saving."
 msgstr "Fant stilling og bedrift. Se gjennom før du lagrer."
+
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/feed.tsx
+msgid "Found through {0}"
+msgstr ""
 
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
@@ -4427,6 +4449,10 @@ msgstr "Registrer oppfølging"
 msgid "Long stretches are set in capitals."
 msgstr "Lange tekstpartier er satt i store bokstaver."
 
+#: src/features/career/schedules.tsx
+msgid "Look for"
+msgstr "Se etter"
+
 #: src/features/builder/check/issues.ts
 msgid "Looks like part of the entry above"
 msgstr "Ser ut som en del av oppføringen over"
@@ -4491,6 +4517,10 @@ msgstr ""
 msgid "Managed by your server"
 msgstr "Administrert av serveren din"
 
+#: src/features/career/schedules.tsx
+msgid "Managed discovery is not enabled on this server."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Many bullets start with the same phrase."
 msgstr "Mange punkter starter med samme frase."
@@ -4540,6 +4570,7 @@ msgid "Match the resume, write the letter, track it"
 msgstr "Tilpass CV-en, skriv brevet, følg søknaden"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
 
@@ -4866,6 +4897,10 @@ msgstr "Nytt søknadsbrev"
 msgid "New detail: check it's true"
 msgstr "Ny detalj: sjekk at den stemmer"
 
+#: src/features/career/schedules.tsx
+msgid "New discovery schedule"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "New education"
 msgstr "Ny utdanning"
@@ -4912,7 +4947,6 @@ msgstr "Ny CV"
 
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
-#: src/features/today/screen.tsx
 msgid "New roles"
 msgstr "Nye stillinger"
 
@@ -5085,6 +5119,10 @@ msgstr "Ingen nye stillinger i dag. Neste kjøring i morgen kl. 07:00."
 #: src/features/career/offers.tsx
 msgid "No offers to compare yet"
 msgstr "Ingen tilbud å sammenligne ennå"
+
+#: src/features/career/schedules.tsx
+msgid "No personal API key needed"
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "No phone number"
@@ -5683,6 +5721,10 @@ msgid "Paused at {0}"
 msgstr "Satt på pause {0}"
 
 #: src/features/career/schedules.tsx
+msgid "Paused: review SearXNG and Exa sharing to resume"
+msgstr ""
+
+#: src/features/career/schedules.tsx
 msgid "Paused: your AI connection changed"
 msgstr "Satt på pause: KI-tilkoblingen din er endret"
 
@@ -5775,6 +5817,11 @@ msgstr "Stillingsannonse"
 #: src/features/builder/assistant/proposals-screen.tsx
 msgid "Posting asks for: design systems at scale · accessibility · page fit 1 → 1"
 msgstr "Annonsen ber om: designsystemer i stor skala · tilgjengelighet · sidetilpasning 1 → 1"
+
+#. placeholder {0}: new Date(job.lastCheckedAt).toLocaleDateString()
+#: src/features/job-feed/feed.tsx
+msgid "Posting checked {0}"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Posting from the chosen application"
@@ -6631,6 +6678,10 @@ msgstr "Rustrød"
 msgid "Salary"
 msgstr "Lønn"
 
+#: src/features/job-feed/feed.tsx
+msgid "Salary not listed"
+msgstr ""
+
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Salary, application date"
 msgstr "Lønn, søknadsdato"
@@ -6694,6 +6745,7 @@ msgstr "Lagre intervju"
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/job-feed/feed.tsx
 msgid "Save job"
 msgstr "Lagre jobben"
 
@@ -6704,6 +6756,10 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
 msgstr "Lagre valgte fakta"
+
+#: src/features/job-feed/feed.tsx
+msgid "Save selected jobs"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
@@ -6844,6 +6900,10 @@ msgstr "Søk i annonser"
 msgid "Search timezones"
 msgstr "Søk etter tidssoner"
 
+#: src/features/career/schedules.tsx
+msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Section headings"
 msgstr "Seksjonsoverskrifter"
@@ -6860,6 +6920,10 @@ msgstr "Seksjoner"
 #: src/features/public/ats.tsx
 msgid "Sections are found"
 msgstr "Seksjonene blir funnet"
+
+#: src/features/job-feed/feed.tsx
+msgid "See all"
+msgstr "Se alle"
 
 #: src/features/public/ats.tsx
 msgid "See how hiring software reads any resume. Nothing is saved."
@@ -6882,6 +6946,11 @@ msgstr "Se CV-er, brev og søknader"
 #: src/features/today/screen.tsx
 msgid "Select"
 msgstr "Velg"
+
+#. placeholder {0}: job.title
+#: src/features/job-feed/feed.tsx
+msgid "Select {0}"
+msgstr "Velg {0}"
 
 #: src/features/documents/actions.tsx
 msgid "Select several"
@@ -7052,6 +7121,10 @@ msgstr "Vis alle stadier"
 msgid "Show closed applications"
 msgstr "Vis lukkede jobbsøknader"
 
+#: src/features/job-feed/feed.tsx
+msgid "Show fewer"
+msgstr ""
+
 #: src/features/career/facts.tsx
 msgid "Show forgotten"
 msgstr "Vis glemte fakta"
@@ -7215,6 +7288,10 @@ msgstr "Enkelte glyfer har ingen betydning utenfor denne filen."
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Noen jobbdetaljer kunne ikke leses. Fyll inn rolle og firma, eller lim inn annonseteksten for én jobb."
+
+#: src/features/job-feed/feed.tsx
+msgid "Some jobs couldn't be updated. Try the selected jobs again."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
@@ -7472,10 +7549,6 @@ msgstr "Tagger, atskilt med komma"
 #: src/features/documents/actions.tsx
 msgid "Tags…"
 msgstr "Tagger..."
-
-#: src/features/job-feed/feed.tsx
-msgid "Tailor & draft"
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Tailor and apply"
@@ -8566,6 +8639,10 @@ msgstr "Frivillig"
 msgid "Web access"
 msgstr "Netttilgang"
 
+#: src/features/job-feed/feed.tsx
+msgid "Web discovery is deferred. Collected jobs remain available."
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Web page"
@@ -8705,6 +8782,10 @@ msgstr "Hvem du skal møte"
 msgid "Why do you want this role at {company}?"
 msgstr "Hvorfor vil du ha denne rollen hos {company}?"
 
+#: src/features/job-feed/feed.tsx
+msgid "Why this job?"
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Wide"
 msgstr "Bred"
@@ -8780,6 +8861,10 @@ msgstr "Jobb-OpenAI · gpt-5-mini"
 #: src/features/career/coach.tsx
 msgid "Working…"
 msgstr "Fungerer…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Workplace not stated"
+msgstr ""
 
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Worth remembering"
@@ -8868,8 +8953,8 @@ msgid "You're offline. Your changes are kept on this device."
 msgstr "Du er frakoblet. Endringene dine beholdes på denne enheten."
 
 #: src/features/today/screen.tsx
-msgid "You're up to date. New roles, reminders and finished briefings appear here."
-msgstr "Du er ajour. Nye stillinger, påminnelser og ferdige forberedelser vises her."
+msgid "You're up to date. Matched jobs, reminders and finished briefings appear here."
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "You're using a guest account"

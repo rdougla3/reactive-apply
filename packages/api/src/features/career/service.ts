@@ -1940,7 +1940,18 @@ export const careerService = {
 					);
 		}),
 	/** Saves a discovered role to Applications at Saved, with the posting link and why it matched. */
-	trackOpportunity: (userId: string, id: string) => {
+	trackOpportunity: async (userId: string, id: string): Promise<{ applicationId: string }> => {
+		const { reconcileAccountPostings } = await import("../job-feed/state");
+		await reconcileAccountPostings(userId);
+		const [linked] = await db
+			.select({ jobPostingId: tables.careerOpportunity.jobPostingId })
+			.from(tables.careerOpportunity)
+			.where(and(eq(tables.careerOpportunity.userId, userId), eq(tables.careerOpportunity.id, id)));
+		if (linked?.jobPostingId) {
+			const { jobFeedService } = await import("../job-feed/service");
+			const result = await jobFeedService.tailor(userId, linked.jobPostingId);
+			return { applicationId: result.applicationId };
+		}
 		// The opportunity row is the lock: a double click or a second tab returns the same application.
 		return db.transaction(async (tx) => {
 			await lockUser(tx, userId);
@@ -1950,7 +1961,13 @@ export const careerService = {
 				.where(and(eq(tables.careerOpportunity.id, id), eq(tables.careerOpportunity.userId, userId)))
 				.for("update");
 			if (!opportunity) throw new ORPCError("NOT_FOUND");
-			if (opportunity.trackedApplicationId) return { applicationId: opportunity.trackedApplicationId };
+			if (opportunity.trackedApplicationId) {
+				const [active] = await tx
+					.select({ id: tables.application.id })
+					.from(tables.application)
+					.where(and(eq(tables.application.id, opportunity.trackedApplicationId), activeApplications(userId)));
+				if (active) return { applicationId: active.id };
+			}
 			if (opportunity.dismissedAt)
 				throw new ORPCError("CONFLICT", { message: "This role was dismissed. Refresh the review queue." });
 			const [profile] = await tx.select().from(tables.careerProfile).where(eq(tables.careerProfile.userId, userId));

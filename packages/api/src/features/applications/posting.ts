@@ -2,6 +2,7 @@ import type { WebAccessContext } from "../web-access/contracts";
 import { z } from "zod";
 import { jobPostingsIn, readJobPosting as readStructuredPosting } from "@reactive-resume/import/job-posting";
 import { countryName } from "@reactive-resume/utils/region";
+import { postingAliases } from "../job-feed/postings";
 import { htmlToText } from "../web-access/builtin";
 import { MAX_CONTENT_CHARS, MAX_SEARCH_QUERY_CHARS, WebAccessError } from "../web-access/contracts";
 import { readPage, searchWeb } from "../web-access/service";
@@ -74,7 +75,7 @@ export async function searchJobPostings(query: string, { locations, ...context }
 }
 
 /** Exclude known board/search pages; unknown sites still get a chance to describe one posting. */
-function isListingUrl(url: string) {
+export function isListingUrl(url: string) {
 	try {
 		const { hostname, pathname } = new URL(url);
 		if (/(^|\.)linkedin\.com$/.test(hostname))
@@ -98,6 +99,7 @@ function isListingUrl(url: string) {
  */
 const POSTING_URLS = [
 	/^https:\/\/(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io\/([^/]+)\/jobs\/\d+/,
+	/^https:\/\/(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io\/embed\/job_app\?(?=[^#]*\btoken=\d+)(?:[^#]*&)?for=([^&#]+)/,
 	/[?&]gh_jid=\d+/,
 	/^https:\/\/jobs\.(?:eu\.)?lever\.co\/([^/]+)\/[\da-f-]{36}/,
 	/^https:\/\/jobs\.ashbyhq\.com\/([^/]+)\/[\da-f-]{36}/,
@@ -119,21 +121,61 @@ const CLOSED =
  * One role's posting, still open: the page describes exactly one JobPosting, or sits at a posting address. A job
  * board's list, a careers page or an article is null.
  */
-export async function readOpenPosting(url: string, context: WebAccessContext) {
-	const { content, html = "", resolvedUrl } = await readPage(url, context);
+type OpenPosting = { page: ReturnType<typeof readJobPosting>; text: string; company: string; atsUrl?: string };
+export async function readOpenPosting(url: string, context: WebAccessContext): Promise<OpenPosting | null> {
+	return (await inspectPosting(url, context)).posting;
+}
+
+export async function inspectPosting(
+	url: string,
+	context: WebAccessContext,
+	depth = 0,
+): Promise<{ posting: OpenPosting | null; availability: "open" | "closed" | "unknown"; checkedAt?: string | null }> {
+	const { content, html = "", resolvedUrl, method, providerFetchedAt, retrievedAt } = await readPage(url, context);
+	const checkedAt = method === "builtin" ? retrievedAt : (providerFetchedAt ?? null);
 	// The same posting published twice (an SEO plugin beside the tracking system's own) is still one role.
 	const postings = jobPostingsIn(html);
 	const page = postings.length === 1 && postings[0] ? readJobPosting(html) : null;
 	const address = POSTING_URLS.map((pattern) => pattern.exec(resolvedUrl ?? url)).find(Boolean);
-	if (postings.length > 1 || (!page && !address)) return null;
-	if (page?.closesAt && new Date(page.closesAt).getTime() < Date.now()) return null;
+	// Employer pages often embed or link to their single ATS requisition without duplicating JobPosting markup.
+	// Follow at most one verified ATS posting identity through the public-target reader; reject multi-job boards.
+	if (depth === 0 && !page && !address && postings.length === 0) {
+		const candidates = new Map<string, string>();
+		for (const match of html.matchAll(/<(?:iframe\b[^>]*\bsrc|a\b[^>]*\bhref)=["']([^"']+)["']/gi)) {
+			try {
+				const candidate = new URL((match[1] ?? "").replaceAll("&amp;", "&"), resolvedUrl ?? url).href;
+				if (
+					!/^https:\/\/(?:[^/]+\.)?(?:greenhouse\.io|lever\.co|ashbyhq\.com)\//.test(candidate) ||
+					isListingUrl(candidate) ||
+					!POSTING_URLS.some((pattern) => pattern.test(candidate))
+				)
+					continue;
+				const atsKey = postingAliases(candidate).find((key) => key.startsWith("ats:")) ?? candidate;
+				if (!candidates.has(atsKey)) candidates.set(atsKey, candidate);
+			} catch {
+				// Ignore malformed relative attributes.
+			}
+		}
+		const [singleAtsUrl] = candidates.size === 1 ? [...candidates.values()] : [];
+		if (singleAtsUrl) {
+			const embedded = await inspectPosting(singleAtsUrl, context, depth + 1);
+			return { ...embedded, posting: embedded.posting ? { ...embedded.posting, atsUrl: singleAtsUrl } : null };
+		}
+	}
+	if (postings.length > 1 || (!page && !address)) return { posting: null, availability: "unknown", checkedAt };
+	if (page?.closesAt && new Date(page.closesAt).getTime() < Date.now())
+		return { posting: null, availability: "closed", checkedAt };
 	// ponytail: without JobPosting data, only the page's own words say a role closed; common English phrasings only.
-	if (!page && CLOSED.test(content)) return null;
+	if (CLOSED.test(content)) return { posting: null, availability: "closed", checkedAt };
 	return {
-		page,
-		text: (page?.description || content).slice(0, MAX_POSTING_CHARS),
-		/** The company as its address names it ("simpleclub"), for pages without JobPosting data. */
-		company: address?.[1]?.replaceAll(/[-_]+/g, " ") ?? "",
+		availability: checkedAt ? "open" : "unknown",
+		checkedAt,
+		posting: {
+			page,
+			text: (page?.description || content).slice(0, MAX_POSTING_CHARS),
+			/** The company as its address names it ("simpleclub"), for pages without JobPosting data. */
+			company: address?.[1]?.replaceAll(/[-_]+/g, " ") ?? "",
+		},
 	};
 }
 

@@ -16,6 +16,8 @@ jest.mock("@/api/client", () => ({
 	client: {
 		career: { profile: jest.fn(async () => ({ maxOfficeDays: 0 })) },
 		jobFeed: {
+			status: jest.fn(async () => ({ managed: true, retrieval: "ready" })),
+			markSeen: jest.fn(async () => undefined),
 			recommended: jest.fn(async () => [
 				{
 					id: "job",
@@ -53,7 +55,11 @@ jest.mock("@/ui", () => {
 		ListRow: ({ title }: { title: string }) => <Text>{title}</Text>,
 		SectionHeading: ({ title }: { title: string }) => <Text>{title}</Text>,
 		Switch: () => <View />,
-		Chip: () => null,
+		Chip: ({ label, onPress }: { label: string; onPress: () => void }) => (
+			<Pressable accessibilityRole="checkbox" accessibilityLabel={label} onPress={onPress}>
+				<Text>{label}</Text>
+			</Pressable>
+		),
 		showToast: jest.fn(),
 		Button: ({ label, onPress }: { label: string; onPress: () => void }) => (
 			<Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>
@@ -78,7 +84,7 @@ function wrap(child: React.ReactNode) {
 }
 test("native feed creates a Draft in the initiating account and opens Apply", async () => {
 	const view = await render(wrap(<DiscoveryFeed />));
-	const button = await view.findByLabelText("Tailor & draft");
+	const button = await view.findByLabelText("Save job");
 	await fireEvent.press(button);
 	await waitFor(() => expect(mockPush).toHaveBeenCalledWith("/applications/application/apply"));
 	expect(client.jobFeed.tailor).toHaveBeenCalledWith({ id: "job" }, { context: { scope: "synthetic-account" } });
@@ -92,4 +98,22 @@ test("native triage uses the track action and scoped receipt ID", async () => {
 			{ context: { scope: "synthetic-account" } },
 		),
 	);
+});
+
+it("bulk saves selected jobs while keeping the review screen open", async () => {
+	i18n.loadAndActivate({ locale: "en-US", messages: {} });
+	const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+	caches.push(cache);
+	mockPush.mockClear();
+	const view = await render(
+		<I18nProvider i18n={i18n}>
+			<QueryClientProvider client={cache}>
+				<DiscoveryFeed />
+			</QueryClientProvider>
+		</I18nProvider>,
+	);
+	await fireEvent.press(await view.findByLabelText("Select Engineer"));
+	await fireEvent.press(view.getByLabelText("Save selected jobs"));
+	await waitFor(() => expect(client.jobFeed.tailor).toHaveBeenCalledWith({ id: "job" }, expect.anything()));
+	expect(mockPush).not.toHaveBeenCalled();
 });

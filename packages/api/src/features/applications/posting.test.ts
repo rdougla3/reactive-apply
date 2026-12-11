@@ -138,6 +138,57 @@ describe("readOpenPosting", () => {
 		});
 		expect((await readOpenPosting(url, { connection: null, userId: "user" }))?.company ?? null).toBe(expected);
 	});
+
+	it("reconciles an employer page referencing one verified ATS requisition and rejects multi-job boards", async () => {
+		const ashby = "https://jobs.ashbyhq.com/linear/0c5b9e8a-3f7e-4a43-9d36-0d4c1b1e2f3a";
+		vi.mocked(readPage).mockImplementation(async (requestedUrl) => ({
+			requestedUrl,
+			content: requestedUrl === ashby ? "Linear product engineer posting" : "Careers at Linear",
+			html:
+				requestedUrl === "https://linear.example/careers/product-engineer"
+					? `<main><a href="${ashby}">Apply</a><a href="${ashby}/application">Apply now</a></main>`
+					: requestedUrl === "https://linear.example/careers"
+						? `<main><a href="${ashby}">One</a><a href="https://jobs.ashbyhq.com/linear/11111111-2222-3333-4444-555555555555">Two</a></main>`
+						: "<main>Linear product engineer posting</main>",
+			format: "text",
+			retrievedAt: "2026-12-10T12:00:00.000Z",
+			method: "builtin",
+			truncated: false,
+			completeness: "unknown",
+		}));
+		expect(
+			await readOpenPosting("https://linear.example/careers/product-engineer", { connection: null, userId: "user" }),
+		).toMatchObject({
+			company: "linear",
+			atsUrl: ashby,
+			text: "Linear product engineer posting",
+		});
+		expect(await readOpenPosting("https://linear.example/careers", { connection: null, userId: "user" })).toBeNull();
+	});
+
+	it("follows a Greenhouse embed iframe and extracts the company slug", async () => {
+		const embed = "https://boards.greenhouse.io/embed/job_app?for=databricks&token=5839201003";
+		vi.mocked(readPage).mockImplementation(async (requestedUrl) => ({
+			requestedUrl,
+			content: requestedUrl === embed ? "Distributed systems role" : "Databricks careers",
+			html:
+				requestedUrl === embed
+					? "<main>Distributed systems role</main>"
+					: `<iframe src="${embed.replace("&", "&amp;")}"></iframe>`,
+			format: "text",
+			retrievedAt: "2026-12-10T12:00:00.000Z",
+			method: "builtin",
+			truncated: false,
+			completeness: "unknown",
+		}));
+		expect(
+			await readOpenPosting("https://databricks.example/company/careers/role", { connection: null, userId: "user" }),
+		).toMatchObject({
+			company: "databricks",
+			atsUrl: embed,
+			text: "Distributed systems role",
+		});
+	});
 });
 
 describe("posting retrieval", () => {

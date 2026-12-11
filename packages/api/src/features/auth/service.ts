@@ -132,6 +132,26 @@ export const authService = {
 			// This existing backup section carries AI conversations; older archive clients preserve new fields here.
 			career: {
 				...(await careerService.exportData(input.userId)),
+				discoveryRequests: await db
+					.select({
+						key: schema.discoveryCache.key,
+						freshUntil: schema.discoveryCache.freshUntil,
+						staleUntil: schema.discoveryCache.staleUntil,
+					})
+					.from(schema.discoveryCache)
+					.where(eq(schema.discoveryCache.userId, input.userId)),
+				discoveryReservations: await db
+					.select({
+						operation: schema.discoveryUsage.operation,
+						reservedMicrodollars: schema.discoveryUsage.reservedMicrodollars,
+						createdAt: schema.discoveryUsage.createdAt,
+					})
+					.from(schema.discoveryUsage)
+					.where(eq(schema.discoveryUsage.userId, input.userId)),
+				discoveryUsage: await db
+					.select({ spent: schema.discoveryBudget.spent, expiresAt: schema.discoveryBudget.expiresAt })
+					.from(schema.discoveryBudget)
+					.where(eq(schema.discoveryBudget.userId, input.userId)),
 				jobDismissals: await db
 					.select({
 						jobPostingId: schema.jobPostingDismissal.jobPostingId,

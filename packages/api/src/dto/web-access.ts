@@ -13,6 +13,7 @@ export const webAccessDto = {
 			lastTestedAt: z.date().nullable(),
 			provider: webAccessProviderSchema.nullable(),
 			managed: z.boolean(),
+			discoveryManaged: z.boolean().optional(),
 			canSave: z.boolean(),
 			search: z.boolean(),
 			/** Searches go to the server's SearXNG rather than the connection. Older servers leave it out. */

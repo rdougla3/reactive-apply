@@ -464,8 +464,14 @@ export const careerNoticeSchema = z.discriminatedUnion("type", [
 ]);
 export type CareerNotice = z.infer<typeof careerNoticeSchema>;
 
+export const DISCOVERY_POLICY = "searxng-exa-v1" as const;
+
 export const careerScheduleInputSchema = careerScopeSchema.extend({
 	kind: z.enum(["discovery", "prepare", "follow-up"]),
+	discoveryPolicy: z
+		.literal(DISCOVERY_POLICY)
+		.nullish()
+		.transform((value) => value ?? undefined),
 	query: z
 		.string()
 		.trim()

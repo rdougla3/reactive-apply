@@ -1,10 +1,13 @@
-import type { RouterOutput } from "@/api/client";
+import type { RouterInput, RouterOutput } from "@/api/client";
 import { t } from "@lingui/core/macro";
 import DateTimePicker from "@react-native-community/datetimepicker";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 import { ResourceState } from "./shared";
+import { client } from "@/api/client";
+import { getAccountScope } from "@/auth/session";
 import {
 	providerConnection,
 	recurringApprovalChanged,
@@ -26,6 +29,7 @@ import {
 	SheetScreen,
 	Switch,
 	Text,
+	TextField,
 	haptic,
 } from "@/ui";
 
@@ -58,13 +62,36 @@ export function SchedulesScreen() {
 					</View>
 				)}
 			</ResourceState>
+			<View style={{ padding: 24 }}>
+				<Button label={t`New discovery schedule`} onPress={() => router.push("/career/schedules/new")} />
+			</View>
 		</PushScreen>
 	);
 }
 export function ScheduleScreen() {
 	const { id } = useLocalSearchParams<{ id: string }>();
 	const query = useCareerSchedules();
-	const schedule = query.data?.find((s) => s.id === id);
+	const [newSchedule] = useState<RouterOutput["career"]["schedules"][number]>(() => ({
+		id: "new",
+		userId: "",
+		applicationId: null,
+		interviewId: null,
+		kind: "discovery",
+		query: "",
+		lead: null,
+		locale: "en-US",
+		timezone: timeZone(),
+		enabled: true,
+		email: false,
+		nextRunAt: new Date(Date.now() + 3_600_000),
+		lastQueuedAt: null,
+		intervalDays: 1,
+		aiProviderId: null,
+		discoveryPolicy: null,
+		createdAt: new Date(),
+		updatedAt: new Date(),
+	}));
+	const schedule = id === "new" ? newSchedule : query.data?.find((s) => s.id === id);
 	return schedule ? (
 		<ScheduleEditor key={schedule.id} schedule={schedule} />
 	) : (
@@ -84,20 +111,39 @@ function ScheduleEditor({ schedule }: ScheduleEditorProps) {
 	const settings = useSettings();
 	const { backend } = useDataBackend();
 	const fake = backend.kind === "fake";
+	const [search, setSearch] = useState(schedule.query);
 	const [providerId, setProviderId] = useState(schedule.aiProviderId);
 	const [choosingProvider, setChoosingProvider] = useState(false);
 	const provider = providers.data?.find((p) => p.id === providerId && p.enabled);
 	const connection = provider ? providerConnection(provider) : null;
-	// Paused when the connection changed since this schedule was approved; the server may also have switched it off.
+	const discoveryLive = schedule.kind === "discovery" && !fake;
+	const scope = getAccountScope();
+	const cache = useQueryClient();
+	const web = useQuery({
+		queryKey: ["discovery-policy", scope],
+		queryFn: () => client.webAccess.status({}, { context: { scope: scope ?? undefined } }),
+		enabled: discoveryLive && Boolean(scope),
+	});
+	const managed = discoveryLive && web.data?.discoveryManaged === true;
+	const discoveryReady = discoveryLive && (managed || web.data?.search === true);
+	const policyPaused =
+		managed && schedule.id !== "new" && !schedule.enabled && schedule.discoveryPolicy !== "searxng-exa-v1";
+	// Paused when the connection or managed discovery policy requires review; the server may also have switched it off.
 	const paused =
-		!!connection &&
-		(schedule.enabled
-			? recurringWorkStatus(schedule.id, connection) === "paused"
-			: recurringApprovalChanged(schedule.id, connection));
+		policyPaused ||
+		(!!connection &&
+			(schedule.enabled
+				? recurringWorkStatus(schedule.id, connection) === "paused"
+				: recurringApprovalChanged(schedule.id, connection)));
 	const [frequency, setFrequency] = useState(schedule.intervalDays === 7 ? "weekly" : "daily");
 	const [instant, setInstant] = useState(new Date(schedule.nextRunAt));
 	// Review and resume turns a paused schedule back on.
 	const [enabled, setEnabled] = useState(schedule.enabled || paused);
+	const [prevPolicyPaused, setPrevPolicyPaused] = useState(policyPaused);
+	if (policyPaused && !prevPolicyPaused) {
+		setPrevPolicyPaused(true);
+		setEnabled(true);
+	}
 	const [notify, setNotify] = useState(settings.data?.notificationCategories.newRoles !== false);
 	const [picker, setPicker] = useState(false);
 	const [pause, setPause] = useState(false);
@@ -107,34 +153,38 @@ function ScheduleEditor({ schedule }: ScheduleEditorProps) {
 	const zone = schedule.timezone;
 	const local = zonedParts(instant, zone);
 	const here = zonedParts(instant, timeZone());
-	const discoveryLive = schedule.kind === "discovery" && !fake;
+	const queryValid = schedule.kind !== "discovery" || search.trim().length >= 3;
+	const canSave = !saving && queryValid && (discoveryLive ? discoveryReady : Boolean(connection));
 	const dirty =
+		search !== schedule.query ||
 		providerId !== schedule.aiProviderId ||
 		enabled !== schedule.enabled ||
 		instant.getTime() !== new Date(schedule.nextRunAt).getTime() ||
 		frequency !== (schedule.intervalDays === 7 ? "weekly" : "daily");
 	const save = async () => {
-		if (!connection || saving || discoveryLive) return;
+		if (!canSave) return;
 		setSaving(true);
 		setError(null);
 		try {
-			await saveApprovedSchedule(
-				{
-					id: schedule.id,
-					kind: schedule.kind === "prepare" ? "prepare" : schedule.kind === "follow-up" ? "follow-up" : "discovery",
-					query: schedule.query ?? "",
-					applicationId: schedule.applicationId,
-					interviewId: schedule.interviewId,
-					lead: schedule.lead === "24h" || schedule.lead === "2h" || schedule.lead === "morning" ? schedule.lead : null,
-					enabled,
-					timezone: zone,
-					nextRunAt: instant,
-					intervalDays: frequency === "weekly" ? 7 : 1,
-					aiProviderId: provider?.id ?? null,
-					email: schedule.email,
-				},
-				connection,
-			);
+			const input: RouterInput["career"]["saveSchedule"] = {
+				id: schedule.id === "new" ? undefined : schedule.id,
+				kind: schedule.kind === "prepare" ? "prepare" : schedule.kind === "follow-up" ? "follow-up" : "discovery",
+				query: search.trim(),
+				applicationId: schedule.applicationId,
+				interviewId: schedule.interviewId,
+				lead: schedule.lead === "24h" || schedule.lead === "2h" || schedule.lead === "morning" ? schedule.lead : null,
+				enabled,
+				timezone: zone,
+				nextRunAt: instant,
+				intervalDays: frequency === "weekly" ? 7 : 1,
+				aiProviderId: discoveryLive ? null : (provider?.id ?? null),
+				email: schedule.email,
+				...(managed ? { discoveryPolicy: "searxng-exa-v1" as const } : {}),
+			};
+			if (discoveryLive) await client.career.saveSchedule(input, { context: { scope: scope ?? undefined } });
+			else if (connection) await saveApprovedSchedule(input, connection);
+			if (scope !== getAccountScope()) return;
+			await cache.invalidateQueries();
 			await settings.save({ notificationCategories: { ...settings.data?.notificationCategories, newRoles: notify } });
 			haptic("success");
 			router.back();
@@ -166,7 +216,7 @@ function ScheduleEditor({ schedule }: ScheduleEditorProps) {
 							grow
 							size="lg"
 							tone="primary"
-							disabled={!connection || saving || discoveryLive || frequency === "weekdays"}
+							disabled={!canSave || frequency === "weekdays"}
 							onPress={() => void save()}
 						/>
 					</FooterBar>
@@ -179,6 +229,11 @@ function ScheduleEditor({ schedule }: ScheduleEditorProps) {
 							: t`Prepare for your next interview.`}
 					</Text>
 				</View>
+				{schedule.kind === "discovery" && (
+					<View style={{ paddingHorizontal: 24, paddingTop: 16 }}>
+						<TextField label={t`Look for`} value={search} onChangeText={setSearch} />
+					</View>
+				)}
 				<View style={{ marginHorizontal: 24, marginTop: 20 }}>
 					<Segmented
 						value={frequency}
@@ -214,23 +269,40 @@ function ScheduleEditor({ schedule }: ScheduleEditorProps) {
 						title={
 							discoveryLive ? t`Runs with this server's web-search connection` : t`Runs with ${provider?.label ?? "—"}`
 						}
-						secondary={t`Your provider may charge for each run`}
+						secondary={
+							managed
+								? t`No personal API key needed`
+								: discoveryLive
+									? undefined
+									: t`Your provider may charge for each run`
+						}
 						last
 						// The board's last row (no divider) registers no ListRow box of its own.
 						trailing="caret"
-						onPress={() => setChoosingProvider(true)}
+						onPress={discoveryLive ? undefined : () => setChoosingProvider(true)}
 					/>
 				</View>
 				<View style={{ paddingHorizontal: 24, paddingTop: 8 }}>
 					<Text variant="ui" color="ink3">
-						{discoveryLive
-							? t`Discovery uses the web-search connection configured by your server administrator.`
-							: schedule.kind === "prepare"
-								? t`Each run sends your interview, application, resume and Knowledge to ${connection ? new URL(connection.host).host : "—"} with your key.`
-								: t`Each run sends your target roles, places and pay to ${connection ? new URL(connection.host).host : "—"} with your key.`}
+						{managed
+							? t`Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today.`
+							: discoveryLive
+								? web.data?.search
+									? t`Discovery uses the web-search connection configured by your server administrator.`
+									: t`Managed discovery is not enabled on this server.`
+								: schedule.kind === "prepare"
+									? t`Each run sends your interview, application, resume and Knowledge to ${connection ? new URL(connection.host).host : "—"} with your key.`
+									: t`Each run sends your target roles, places and pay to ${connection ? new URL(connection.host).host : "—"} with your key.`}
 					</Text>
 				</View>
-				{paused ? (
+				{policyPaused ? (
+					<Text
+						variant="body"
+						color="dangerText"
+						style={{ paddingHorizontal: 24 }}
+						testID="schedule-paused"
+					>{t`Paused: review SearXNG and Exa sharing to resume`}</Text>
+				) : paused ? (
 					<Text
 						variant="body"
 						color="dangerText"
@@ -238,7 +310,7 @@ function ScheduleEditor({ schedule }: ScheduleEditorProps) {
 						testID="schedule-paused"
 					>{t`Paused: your AI connection changed`}</Text>
 				) : null}
-				{!connection ? (
+				{!connection && !discoveryLive ? (
 					<Text
 						variant="body"
 						color="dangerText"

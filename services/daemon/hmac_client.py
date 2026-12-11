@@ -106,5 +106,5 @@ class WorkerSyncClient:
     def fetch_job_queries(self) -> dict[str, Any]:
         return self._request_json("GET", "/api/internal/sync/job-queries")
 
-    def submit_jobs_batch(self, postings: list[dict[str, Any]]) -> dict[str, Any]:
-        return self._request_json("POST", "/api/internal/sync/jobs", {"postings": postings})
+    def submit_jobs_batch(self, postings: list[dict[str, Any]], **metadata: Any) -> dict[str, Any]:
+        return self._request_json("POST", "/api/internal/sync/jobs", {"postings": postings, **metadata})

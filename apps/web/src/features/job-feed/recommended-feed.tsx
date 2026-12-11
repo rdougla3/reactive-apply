@@ -14,11 +14,15 @@ import { SectionHeading } from "@/components/calm/section-heading";
 import { CareerLoadError } from "@/features/career/load-state";
 import { getAccountGeneration } from "@/libs/auth/account-scope";
 import { toastError } from "@/libs/error-message";
-import { orpc } from "@/libs/orpc/client";
+import { client, orpc } from "@/libs/orpc/client";
 
 export function RecommendedFeed() {
 	const remoteId = useId();
 	const profile = useQuery(orpc.career.profile.queryOptions());
+	const [open, setOpen] = useState<string | null>(null);
+	const [expanded, setExpanded] = useState(false);
+	const [selected, setSelected] = useState<string[]>([]);
+	const [bulkPending, setBulkPending] = useState(false);
 	const [query, setQuery] = useState("");
 	const [search, setSearch] = useState("");
 	const [remoteOnly, setRemoteOnly] = useState<boolean>();
@@ -35,6 +39,7 @@ export function RecommendedFeed() {
 			},
 		}),
 	);
+	const status = useQuery(orpc.jobFeed.status.queryOptions({ input: {} }));
 	const refresh = () => cache.invalidateQueries({ queryKey: orpc.jobFeed.key() });
 	const tailor = useMutation({
 		...orpc.jobFeed.tailor.mutationOptions(),
@@ -73,11 +78,43 @@ export function RecommendedFeed() {
 		onError: (error) => toastError(error, t`Couldn't dismiss this job. Try again.`),
 	});
 
+	const bulk = async (kind: "save" | "dismiss") => {
+		if (bulkPending) return;
+		const generation = getAccountGeneration();
+		setBulkPending(true);
+		const failed: string[] = [];
+		for (const id of selected) {
+			if (generation !== getAccountGeneration()) return;
+			try {
+				if (kind === "save") await client.jobFeed.tailor({ id });
+				else await client.jobFeed.dismiss({ id });
+			} catch {
+				failed.push(id);
+			}
+		}
+		if (generation !== getAccountGeneration()) return;
+		setSelected(failed);
+		await refresh();
+		await cache.invalidateQueries({ queryKey: orpc.applications.key() });
+		if (generation !== getAccountGeneration()) return;
+		setBulkPending(false);
+		if (failed.length)
+			toast.add({ type: "error", description: t`Some jobs couldn't be updated. Try the selected jobs again.` });
+	};
+
 	return (
-		<section aria-label={t`Matched jobs`}>
+		<section id="new-roles" aria-label={t`Matched jobs`}>
 			<SectionHeading>
 				<Trans>Matched jobs</Trans>
+				{!!jobs.data?.filter((job) => job.unseen && job.newToday).length && (
+					<span className="ml-2 text-sm font-normal text-ink-3">{t`${jobs.data.filter((job) => job.unseen && job.newToday).length} new`}</span>
+				)}
 			</SectionHeading>
+			{status.data?.retrieval === "deferred" && (
+				<p className="mb-3 text-sm text-ink-3">
+					<Trans>Web discovery is deferred. Collected jobs remain available.</Trans>
+				</p>
+			)}
 			<form
 				className="flex flex-wrap items-center gap-3 pb-4"
 				onSubmit={(event) => {
@@ -149,10 +186,36 @@ export function RecommendedFeed() {
 				</p>
 			) : (
 				<List>
-					{jobs.data.map((job) => (
+					{(expanded ? jobs.data : jobs.data.slice(0, 3)).map((job) => (
 						<ListRow key={job.id} leading={<IconTile>{getInitials(job.company)}</IconTile>}>
 							<div className="min-w-0 flex-1 py-2">
-								<h3 className="font-medium">{job.title}</h3>
+								<div className="flex items-center gap-3">
+									<input
+										type="checkbox"
+										aria-label={t`Select ${job.title}`}
+										checked={selected.includes(job.id)}
+										onChange={() =>
+											setSelected((ids) =>
+												ids.includes(job.id) ? ids.filter((id) => id !== job.id) : [...ids, job.id],
+											)
+										}
+									/>
+									<h3 className="font-medium">
+										<button
+											type="button"
+											aria-expanded={open === job.id}
+											onClick={() => {
+												setOpen(open === job.id ? null : job.id);
+												void client.jobFeed
+													.markSeen({ ids: [job.id] })
+													.then(refresh)
+													.catch(() => undefined);
+											}}
+										>
+											{job.title}
+										</button>
+									</h3>
+								</div>
 								<p className="text-sm text-ink-3">
 									{[
 										job.company,
@@ -165,14 +228,37 @@ export function RecommendedFeed() {
 										.filter(Boolean)
 										.join(" · ")}
 								</p>
-								{job.matches.length > 0 && (
-									<p className="mt-1 text-sm text-accent-text">
-										<Trans>Matches: {job.matches.join(" · ")}</Trans>
-									</p>
+								{open === job.id && (
+									<>
+										{job.availability === "unknown" && (
+											<p className="text-sm text-ink-3">
+												<Trans>Availability not confirmed</Trans>
+											</p>
+										)}
+										{job.discoveredVia && <p className="text-sm text-ink-3">{t`Found through ${job.discoveredVia}`}</p>}
+										{job.lastCheckedAt && (
+											<p className="mt-2 text-sm text-ink-3">{t`Posting checked ${new Date(job.lastCheckedAt).toLocaleDateString()}`}</p>
+										)}
+										{job.unknowns?.includes("salary") && (
+											<p className="text-sm text-ink-3">
+												<Trans>Salary not listed</Trans>
+											</p>
+										)}
+										{job.unknowns?.includes("office") && (
+											<p className="text-sm text-ink-3">
+												<Trans>Workplace not stated</Trans>
+											</p>
+										)}
+										{job.matches.length > 0 && (
+											<p className="mt-1 text-sm text-accent-text">
+												<Trans>Matches: {job.matches.join(" · ")}</Trans>
+											</p>
+										)}
+									</>
 								)}
 								<div className="mt-2 flex flex-wrap gap-2">
 									<Button size="sm" disabled={tailor.isPending} onClick={() => tailor.mutate({ id: job.id })}>
-										<Trans>Tailor & draft</Trans>
+										<Trans>Save job</Trans>
 									</Button>
 									<Button
 										size="sm"
@@ -195,6 +281,21 @@ export function RecommendedFeed() {
 						</ListRow>
 					))}
 				</List>
+			)}
+			{jobs.data && jobs.data.length > 3 && (
+				<Button variant="ghost" onClick={() => setExpanded(!expanded)}>
+					{expanded ? <Trans>Show fewer</Trans> : <Trans>See all</Trans>}
+				</Button>
+			)}
+			{selected.length > 0 && (
+				<div className="mt-3 flex gap-2">
+					<Button disabled={bulkPending} onClick={() => void bulk("save")}>
+						<Trans>Save selected jobs</Trans>
+					</Button>
+					<Button variant="ghost" disabled={bulkPending} onClick={() => void bulk("dismiss")}>
+						<Trans>Dismiss selected jobs</Trans>
+					</Button>
+				</div>
 			)}
 		</section>
 	);

@@ -1,5 +1,6 @@
 import { lt } from "drizzle-orm";
 import {
+	claimSourceRun,
 	deriveDiscoveryQueries,
 	ingestJobPostingsBatch,
 	internalJobsBatchSchema,
@@ -42,7 +43,8 @@ async function authenticate(request: Request) {
 export async function handleInternalJobQueries(request: Request): Promise<Response> {
 	const checked = await authenticate(request);
 	if (checked.response) return checked.response;
-	return Response.json(await deriveDiscoveryQueries(), { headers });
+	const run = await claimSourceRun();
+	return Response.json({ ...(await deriveDiscoveryQueries()), ...run }, { headers });
 }
 
 export async function handleInternalJobBatch(request: Request): Promise<Response> {

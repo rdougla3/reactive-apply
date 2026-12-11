@@ -8,7 +8,12 @@ vi.mock("@reactive-resume/env/server", () => ({
 }));
 vi.mock("@reactive-resume/api/features/job-feed", async () => {
 	const { internalJobsBatchSchema } = await import("@reactive-resume/schema/job-feed");
-	return { deriveDiscoveryQueries: mocks.queries, ingestJobPostingsBatch: mocks.ingest, internalJobsBatchSchema };
+	return {
+		claimSourceRun: () => Promise.resolve({}),
+		deriveDiscoveryQueries: mocks.queries,
+		ingestJobPostingsBatch: mocks.ingest,
+		internalJobsBatchSchema,
+	};
 });
 vi.mock("@reactive-resume/db/client", () => ({
 	db: {

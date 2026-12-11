@@ -21,12 +21,43 @@ const jobOutput = z.object({
 	postedAt: z.string(),
 	ingestedAt: z.string(),
 	expiresAt: z.string(),
+	score: z.number().optional(),
+	unseen: z.boolean().optional(),
+	newToday: z.boolean().optional(),
+	scoreVersion: z.number().optional(),
+	evidenceCoverage: z.number().optional(),
+	uncertainties: z.array(z.string()).optional(),
+	lastCheckedAt: z.string().nullable().optional(),
+	availability: z.string().optional(),
+	discoveredVia: z.string().nullable().optional(),
 	matches: z.array(z.string()),
 	unknowns: z.array(z.enum(["salary", "office"])),
 	keywordOverlap: z.array(z.string()),
 });
 
 export const jobFeedRouter = {
+	status: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/job-feed/status",
+			tags: ["Job Feed"],
+			operationId: "jobDiscoveryStatus",
+			summary: "Get managed discovery availability",
+		})
+		.input(z.object({}).optional())
+		.output(z.object({ managed: z.boolean(), retrieval: z.string() }))
+		.handler(({ context }) => jobFeedService.status(context.user.id)),
+	markSeen: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/job-feed/seen",
+			tags: ["Job Feed"],
+			operationId: "markMatchedJobsSeen",
+			summary: "Mark reviewed jobs seen",
+		})
+		.input(z.object({ ids: z.array(z.string().min(1).max(100)).max(50) }))
+		.output(z.void())
+		.handler(({ context, input }) => jobFeedService.markSeen(context.user.id, input.ids)),
 	recommended: protectedProcedure
 		.route({
 			method: "GET",

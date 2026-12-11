@@ -34,7 +34,7 @@ def image_input(path):
     if path == "apps/mobile/package.json":
         return True
     if path.startswith((".agents/", ".github/", ".vscode/", "docs/", "tests/", "services/",
-                        "apps/mobile/", "tooling/deployment/")):
+                        "apps/mobile/", "tooling/deployment/", "tooling/searxng/")):
         return False
     if path in ("AGENTS.md", "CLAUDE.md", "CODING_STANDARDS.md", "README.md", "NOTICE.md",
                 "GLOSSARY.md", "SECURITY.md", "LICENSE") or path.startswith("compose."):
