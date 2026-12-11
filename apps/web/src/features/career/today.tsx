@@ -89,13 +89,6 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 	const documents = useQuery(orpc.documents.list.queryOptions({ input: { sort: "edited", limit: 2 } }));
 	const applications = useQuery(applicationsListQueryOptions());
 	const mail = useMailNeedsYou();
-	const upcomingMail = useQuery(
-		orpc.mailSync?.upcomingEvents?.queryOptions({ input: {} }) ?? {
-			queryKey: ["mailSync", "upcomingEvents"],
-			queryFn: (): Promise<RouterOutput["mailSync"]["upcomingEvents"]> => Promise.resolve([]),
-			enabled: false,
-		},
-	);
 	const [showRead, setShowRead] = useState(false);
 	const [pending, setPending] = useState<string[]>([]);
 	// Deleted schedules stay hidden locally until the Undo toast closes; any mutation refetches every query.
@@ -149,16 +142,10 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 	const results = showRead ? notifications.data.filter((row) => !pending.includes(row.id)) : unread;
 	const readCount = notifications.data.length - unread.length;
 
-	if (
-		documents.data.length === 0 &&
-		applications.data.length === 0 &&
-		notifications.data.length === 0 &&
-		mail.count === 0 &&
-		(upcomingMail.data?.length ?? 0) === 0
-	)
+	if (documents.data.length === 0 && applications.data.length === 0 && notifications.data.length === 0)
 		return (
 			<>
-				<FirstRun />
+				<FirstRun now={now} hasMailNeeds={mail.count > 0} />
 				<RecommendedFeed />
 				{sheet}
 			</>
@@ -1172,7 +1159,7 @@ function SchedulesPanel({ deleted, onOpenSchedule }: SchedulesPanelProps) {
 // ---- First run ----
 
 /** A new account: import leads, Start blank is its peer, the sample a quiet third; then where to go next. */
-function FirstRun() {
+function FirstRun({ now, hasMailNeeds }: { now: Date; hasMailNeeds: boolean }) {
 	const { startBlank, trySample, creating } = useStartDocument();
 	const next: { icon: IconName; title: ReactNode; subtitle: ReactNode; link: ReactElement }[] = [
 		{
@@ -1242,18 +1229,8 @@ function FirstRun() {
 					</Trans>
 				</span>
 			</HeroCard>
-			<Columns
-				aside={
-					<section aria-labelledby="coming-up">
-						<SectionHeading id="coming-up">
-							<Trans>Coming up</Trans>
-						</SectionHeading>
-						<p className="max-w-[36ch] pt-1 text-[13px]/[18px] text-ink-3">
-							<Trans>Interviews, follow-ups and offer deadlines appear here once you save a job.</Trans>
-						</p>
-					</section>
-				}
-			>
+			<Columns aside={<ComingUp now={now} />}>
+				{hasMailNeeds && <NeedsYou now={now} />}
 				<section aria-labelledby="when-ready">
 					<SectionHeading id="when-ready">
 						<Trans>When you're ready</Trans>

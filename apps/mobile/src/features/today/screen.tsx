@@ -132,7 +132,6 @@ export function TodayScreen() {
 		!documents.isError &&
 		!applications.length &&
 		!notifications.length &&
-		!mail.hasItems &&
 		(fake || today.firstRun.data === true);
 	const hero = upToDate
 		? undefined
@@ -291,6 +290,26 @@ export function TodayScreen() {
 								</View>
 							</HeroCard>
 						</FirstRunPart>
+						{mail.hasNeedsYou ? (
+							<>
+								<SectionHeading title={t`Needs you`} />
+								<TodayMailNeedsRows mail={mail} hasFollowingRows={false} timeZone={today.timeZone} />
+							</>
+						) : null}
+						{mail.upcoming.length ? (
+							<>
+								<SectionHeading title={t`Coming up`} />
+								{mail.upcoming.map((event, index) => (
+									<TodayMailUpcomingRow
+										key={event.id}
+										event={event}
+										format={format}
+										time={time}
+										last={index === mail.upcoming.length - 1}
+									/>
+								))}
+							</>
+						) : null}
 						<FirstRunPart index={2}>
 							<SectionHeading title={t`How it works`} />
 							<ListRow
