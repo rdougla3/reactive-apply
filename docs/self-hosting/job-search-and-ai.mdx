@@ -238,6 +238,22 @@ Enabling discovery requires available web search. A paused schedule can retain i
 
 The additive `career_opportunity.discovery_source` column records the successful posting check time and query for new or rechecked results. Null means historical provenance is unknown. Account export includes this metadata and account deletion cascades it with opportunities. This metadata does not certify current availability, publication date, completeness or hiring success. Apply migrations before deploying the new backend and mobile bundle.
 
+### Managed discovery with SearXNG and budgeted Exa
+
+Set `DISCOVERY_ENABLED=true` alongside a private `WEB_SEARCH_SEARXNG_URL` and/or a server-owned Exa key (`WEB_ACCESS_PROVIDER="exa"` and `WEB_ACCESS_API_KEY`) to run scheduled web discovery without personal search keys:
+
+```dotenv
+DISCOVERY_ENABLED="true"
+WEB_SEARCH_SEARXNG_URL="http://applicant-searxng:8080"
+WEB_ACCESS_PROVIDER="exa"
+WEB_ACCESS_API_KEY="replace-with-server-exa-key"
+DISCOVERY_EXA_SEARCH_TYPE="lite"
+DISCOVERY_EXA_MONTHLY_MICRODOLLARS="8000000"
+DISCOVERY_EXA_DAILY_MICRODOLLARS="250000"
+```
+
+Keep SearXNG on an internal container network without a public port. Scheduled searches check cached results first, query SearXNG with one-second spacing, and fall back to Exa at most once per normalized query and country per 24 hours when SearXNG fails or returns no individual postings. Posting pages use the built-in reader first and reserve an Exa Contents read only when direct reading cannot verify the page. PostgreSQL enforces the monthly, daily and per-account (five calls/day) Exa budgets across restarts and instances; when ceilings are reached, collected ATS postings and cached matches stay available while external web discovery reports deferred. Existing enabled discovery schedules pause until their owner reviews and saves SearXNG/Exa sharing (`searxng-exa-v1`), preserving saved times, timezones and email preferences.
+
 ## Browser capture and native shares
 
 The bundled browser helper opens the public Reactive Apply site at `https://applicant.observalabs.link` in a new tab for authenticated review. It has no connection settings and stores no API key, OAuth token or posting history. Build from source with `pnpm exec vp run @reactive-resume/tooling#capture:build`; the normal web build includes `capture-helper.zip`. A self-hosted fork must change the destination in `tooling/capture/popup.mjs` and rebuild its helper.

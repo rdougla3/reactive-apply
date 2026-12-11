@@ -67,7 +67,10 @@ export async function cachedRequest<T>(
 				throw error;
 			}
 		}
-		if (row?.leaseUntil && row.leaseUntil > now && row.lease === null) throw new WebAccessError("unavailable");
+		if (row?.leaseUntil && row.leaseUntil > now && row.lease === null) {
+			if (row.value !== null && row.value !== undefined && row.staleUntil > now) return row.value as T;
+			throw new WebAccessError("unavailable");
+		}
 		await new Promise<void>((resolve, reject) => {
 			const abort = () => {
 				clearTimeout(timer);

@@ -330,11 +330,19 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 		expect(await getDb().select().from(tables.careerNotification)).toHaveLength(0);
 	});
 
-	it("fences source collectors and closes only after two distinct complete scans", async () => {
+	it("fences source collectors, recovers abandoned leases, and closes only after two distinct complete scans", async () => {
 		fixture.enabled = true;
-		const first = await sync.claimSourceRun();
-		if (!("runLease" in first) || !first.runLease) throw new Error("Missing source lease");
+		const crashed = await sync.claimSourceRun();
+		if (!("runLease" in crashed) || !crashed.runLease) throw new Error("Missing initial lease");
 		expect(await sync.claimSourceRun()).toEqual({ skip: true });
+		// Simulate 30-minute lease expiry after an unfinished daemon run: recovery must not wait 4 hours.
+		await getDb()
+			.update(tables.discoveryCache)
+			.set({ leaseUntil: new Date(0) })
+			.where(eq(tables.discoveryCache.key, "ats-source-run-v1"));
+		const first = await sync.claimSourceRun();
+		if (!("runLease" in first) || !first.runLease) throw new Error("Missing recovered source lease");
+		expect(first.runLease).not.toBe(crashed.runLease);
 		await sync.ingestJobPostingsBatch({ runLease: first.runLease, postings: [posting("greenhouse:sample:one")] });
 		await expect(sync.ingestJobPostingsBatch({ postings: [] })).rejects.toThrow("lease");
 		const complete = { prefix: "greenhouse:sample:", complete: true, keys: [] };
@@ -344,6 +352,9 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 			availability: "open",
 			missingScans: 1,
 		});
+		await sync.ingestJobPostingsBatch({ runLease: first.runLease, postings: [], completeRun: true });
+		// Completed run holds the 4-hour cadence across restarts even after lease is cleared.
+		expect(await sync.claimSourceRun()).toEqual({ skip: true });
 		await getDb()
 			.update(tables.discoveryCache)
 			.set({ freshUntil: new Date(0) })
@@ -359,6 +370,54 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 		expect((await getDb().select().from(tables.jobPosting))[0]?.availability).toBe("open");
 		await sync.ingestJobPostingsBatch({ runLease: second.runLease, postings: [], scan: complete });
 		expect((await getDb().select().from(tables.jobPosting))[0]?.availability).toBe("closed");
+	});
+	it("returns stale cached items during failure backoff and deduplicates employer gh_jid URLs", async () => {
+		const { cachedRequest } = await import("../web-access/shared");
+		const parts = ["stale-backoff", randomUUID()];
+		await cachedRequest(parts, null, AbortSignal.timeout(5000), async () => ["cached-role"], 1000, 60_000);
+		await getDb()
+			.update(tables.discoveryCache)
+			.set({ freshUntil: new Date(0) });
+		expect(
+			await cachedRequest(parts, null, AbortSignal.timeout(5000), async () => {
+				throw new Error("upstream down");
+			}),
+		).toEqual(["cached-role"]);
+		// Subsequent callers within the 60-second failure backoff also receive the stale snapshot.
+		expect(
+			await cachedRequest(parts, null, AbortSignal.timeout(5000), async () => {
+				throw new Error("still down");
+			}),
+		).toEqual(["cached-role"]);
+
+		await sync.ingestJobPostingsBatch({
+			postings: [
+				posting("gh-board", {
+					source: "greenhouse",
+					applyUrl: "https://boards.greenhouse.io/acme/jobs/5839201003",
+				}),
+				posting("gh-employer", {
+					source: "web",
+					applyUrl: "https://acme.example/careers/role?gh_jid=5839201003",
+				}),
+			],
+		});
+		expect(await getDb().select().from(tables.jobPosting)).toHaveLength(1);
+
+		const [privateOpp] = await getDb()
+			.insert(tables.careerOpportunity)
+			.values({
+				userId: "alice",
+				url: "https://private.example/jobs/legacy-1",
+				role: "Legacy engineer",
+				company: "Private Co",
+				snippet: "Legacy snippet",
+			})
+			.returning();
+		const firstSave = await service.tailor("alice", `career:${privateOpp?.id}`);
+		const secondSave = await service.tailor("alice", `career:${privateOpp?.id}`);
+		expect(firstSave.created).toBe(true);
+		expect(secondSave).toEqual({ applicationId: firstSave.applicationId, created: false });
 	});
 	it("upgrades populated legacy discovery without publishing private descriptions or dropping dismissals", async () => {
 		const migrationSchema = `upgrade_${randomUUID().replaceAll("-", "")}`;

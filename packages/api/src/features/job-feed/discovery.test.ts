@@ -98,3 +98,10 @@ it("does not turn undated provider content into a fresh availability check", asy
 		availability: "unknown",
 	});
 });
+it("coalesces identical structured role-location queries across subscribers with different saved location lists", async () => {
+	await discoverySearch("alice", "Engineer · Chicago", { regions: ["US"], locations: ["Chicago", "Remote"] }, signal());
+	await discoverySearch("bob", "Engineer · Chicago", { regions: ["US"], locations: ["Chicago", "Austin"] }, signal());
+	expect(mocks.cache.mock.calls[0]?.[0]).toEqual(mocks.cache.mock.calls[1]?.[0]);
+	expect(mocks.cache.mock.calls[0]?.[1]).toBeNull();
+	expect(mocks.cache.mock.calls[1]?.[1]).toBeNull();
+});

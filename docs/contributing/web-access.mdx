@@ -41,6 +41,15 @@ Connection tests call `probeWebAccess`, which probes provider search and reading
 fallback. Status queries do not call providers. Logs may contain provider, operation, duration, safe failure category
 and fallback outcome; they must never contain keys, raw pages or private resume content.
 
+## Durable coordination and Exa budget enforcement
+
+`packages/api/src/features/web-access/shared.ts` coordinates cross-process caching, provider pacing, bounded posting reads and server-funded Exa budgets in PostgreSQL (`discovery_cache`, `discovery_budget`, `discovery_usage`):
+
+- `cachedRequest` serializes concurrent misses on one durable lease, keeps shared network work independent of an individual caller's cancellation, and falls back to unexpired stale values during upstream outages and failure backoff windows.
+- `providerRequest` enforces one-second minimum spacing, Retry-After bounds (capped at one hour), a ten-minute circuit breaker after three consecutive failures, and a 24-hour suspension on Exa authentication or quota errors.
+- `postingReader` bounds concurrent public posting reads to two shared slots across backend instances.
+- `reserveExa` atomically reserves microdollar costs (`4000` Lite search, `7000` Auto search, `1000` Contents read) against monthly, daily and per-account daily limits before any network call using the server's shared Exa key. Uncertain or timed-out calls remain charged, and budget storage failures fail closed without an in-memory fallback.
+
 ## Contribution checks
 
 Extend shared table-driven mocked HTTP tests for mapping, per-URL failures, authentication/quota failures,

@@ -11,9 +11,12 @@ export function postingAliases(address: string) {
 	if (!canonical) return [];
 	const url = new URL(canonical);
 	const keys = [`url:${canonical}`];
+	const ghJid = url.searchParams.get("gh_jid");
+	if (ghJid && /^\d+$/.test(ghJid)) keys.push(`ats:greenhouse:${ghJid}`);
 	if (/(^|\.)greenhouse\.io$/.test(url.hostname)) {
-		const id = /\/jobs\/(\d+)/.exec(url.pathname)?.[1] ?? url.searchParams.get("gh_jid");
-		if (id) keys.push(`ats:greenhouse:${id}`);
+		const token = url.pathname.startsWith("/embed/job_app") ? url.searchParams.get("token") : null;
+		const id = /\/jobs\/(\d+)/.exec(url.pathname)?.[1] ?? (token && /^\d+$/.test(token) ? token : null);
+		if (id && id !== ghJid) keys.push(`ats:greenhouse:${id}`);
 	}
 	if (/(^|\.)lever\.co$/.test(url.hostname) || /(^|\.)ashbyhq\.com$/.test(url.hostname)) {
 		const id = /[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}/i.exec(url.pathname)?.[0];

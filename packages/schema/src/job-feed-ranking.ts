@@ -23,6 +23,14 @@ const words = (text: string) =>
 		.normalize("NFKC")
 		.split(/[^\p{L}\p{N}]+/u)
 		.filter((w) => w.length > 1);
+const escapePattern = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const hasPhrase = (haystack: string, needle: string) => {
+	const cleaned = needle.normalize("NFKC").trim();
+	if (!cleaned) return false;
+	return new RegExp(`(?:^|[^\\p{L}\\p{N}])${escapePattern(cleaned)}(?=$|[^\\p{L}\\p{N}])`, "iu").test(
+		haystack.normalize("NFKC"),
+	);
+};
 export const roleSynonyms = (role: string) => {
 	const value = role
 		.toLowerCase()
@@ -92,11 +100,11 @@ export function rankJobPosting(job: Posting, profile: CareerProfileData, now = n
 			const overlap = terms.filter((term) => titleWords.has(term)).length;
 			const synonym = roleSynonyms(role)
 				.slice(1)
-				.some((term) => job.title.toLowerCase().includes(term));
+				.some((term) => hasPhrase(job.title, term));
 			const descriptionHit = terms.length > 0 && terms.every((term) => descriptionWords.has(term));
 			titleScore = Math.max(
 				titleScore,
-				job.title.toLowerCase().includes(role.toLowerCase())
+				hasPhrase(job.title, role)
 					? 40
 					: synonym
 						? 32
@@ -112,17 +120,27 @@ export function rankJobPosting(job: Posting, profile: CareerProfileData, now = n
 		points += titleScore;
 	}
 	const unknowns: string[] = [];
-	if (profile.locations.length || profile.maxOfficeDays === 0 || profile.searchRegions?.length) {
+	const hasGeoPreference = Boolean(profile.locations.length || profile.searchRegions?.length);
+	if (hasGeoPreference || profile.maxOfficeDays === 0) {
 		weight += 25;
 		evidenceWeight += 25;
-		const location = profile.locations.some((place) => job.location.toLowerCase().includes(place.toLowerCase()));
-		const country =
-			job.allowedCountries?.includes("*") ||
-			profile.searchRegions?.some((region) => job.allowedCountries?.includes(region));
-		if (location || country) {
-			points += location || job.isRemote ? 25 : 20;
-			knownWeight += 25;
-		} else unknowns.push("location");
+		if (!hasGeoPreference) {
+			if (job.isRemote || job.workplace === "remote") {
+				points += 25;
+				knownWeight += 25;
+			} else if (job.workplace === "onsite" || job.workplace === "hybrid") {
+				knownWeight += 25;
+			} else unknowns.push("location");
+		} else {
+			const location = profile.locations.some((place) => hasPhrase(job.location, place));
+			const country =
+				job.allowedCountries?.includes("*") ||
+				profile.searchRegions?.some((region) => job.allowedCountries?.includes(region));
+			if (location || country) {
+				points += location || job.isRemote ? 25 : 20;
+				knownWeight += 25;
+			} else unknowns.push("location");
+		}
 	}
 	if (profile.experienceLevels.length) {
 		weight += 15;

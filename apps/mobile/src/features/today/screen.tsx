@@ -416,13 +416,20 @@ export function TodayScreen() {
 											secondary={notice.body}
 											trailing="caret"
 											last={index === notifications.length - 1}
-											onPress={() =>
-												router.push(
-													notice.applicationId
-														? `/applications/${notice.applicationId}/${notice.notice.type === "briefing" ? "prepare" : "messages"}`
-														: "/career",
-												)
-											}
+											onPress={() => {
+												if (notice.applicationId) {
+													router.push(
+														`/applications/${notice.applicationId}/${notice.notice.type === "briefing" ? "prepare" : "messages"}`,
+													);
+													return;
+												}
+												const scheduleMatch = /[?&]schedule=([^&#]+)/.exec(notice.url ?? "");
+												if (scheduleMatch?.[1]) {
+													router.push(`/career/schedules/${decodeURIComponent(scheduleMatch[1])}`);
+													return;
+												}
+												if (notice.notice.type !== "opportunities") router.push("/career");
+											}}
 										/>
 									</SwipeRow>
 								))}

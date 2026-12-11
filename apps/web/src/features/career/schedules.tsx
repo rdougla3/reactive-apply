@@ -36,6 +36,7 @@ export function useSchedules() {
 	const { day, time, when } = useCareerTime();
 	const queryKey = orpc.career.schedules.queryKey({ input: {} });
 	const query = useQuery(orpc.career.schedules.queryOptions({ input: {} }));
+	const { data: webAccess } = useQuery(orpc.webAccess.status.queryOptions());
 	const applicationQuery = useQuery(applicationsListQueryOptions());
 	const applications = applicationQuery.data;
 	const [deleted, setDeleted] = useState<string[]>([]);
@@ -145,6 +146,8 @@ export function useSchedules() {
 	const toggle = (row: Schedule, enabled: boolean, open: (id: string) => void) => {
 		// A finished one-off reminder has nothing left to run: switching it on means picking a new time.
 		if (enabled && done(row) && new Date(row.nextRunAt).getTime() <= Date.now()) return open(row.id);
+		if (enabled && row.kind === "discovery" && webAccess?.discoveryManaged && row.discoveryPolicy !== "searxng-exa-v1")
+			return open(row.id);
 		// Turning a repeating schedule back on starts from its next future run, at the same time of day.
 		const nextRunAt =
 			enabled && row.intervalDays
@@ -153,6 +156,7 @@ export function useSchedules() {
 		save.mutate({
 			id: row.id,
 			kind: row.kind as Kind,
+			...(row.discoveryPolicy === "searxng-exa-v1" ? { discoveryPolicy: "searxng-exa-v1" as const } : {}),
 			applicationId: row.applicationId,
 			query: row.query,
 			interviewId: row.interviewId,

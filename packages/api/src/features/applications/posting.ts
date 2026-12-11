@@ -2,6 +2,7 @@ import type { WebAccessContext } from "../web-access/contracts";
 import { z } from "zod";
 import { jobPostingsIn, readJobPosting as readStructuredPosting } from "@reactive-resume/import/job-posting";
 import { countryName } from "@reactive-resume/utils/region";
+import { postingAliases } from "../job-feed/postings";
 import { htmlToText } from "../web-access/builtin";
 import { MAX_CONTENT_CHARS, MAX_SEARCH_QUERY_CHARS, WebAccessError } from "../web-access/contracts";
 import { readPage, searchWeb } from "../web-access/service";
@@ -98,6 +99,7 @@ export function isListingUrl(url: string) {
  */
 const POSTING_URLS = [
 	/^https:\/\/(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io\/([^/]+)\/jobs\/\d+/,
+	/^https:\/\/(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io\/embed\/job_app\?(?=[^#]*\btoken=\d+)(?:[^#]*&)?for=([^&#]+)/,
 	/[?&]gh_jid=\d+/,
 	/^https:\/\/jobs\.(?:eu\.)?lever\.co\/([^/]+)\/[\da-f-]{36}/,
 	/^https:\/\/jobs\.ashbyhq\.com\/([^/]+)\/[\da-f-]{36}/,
@@ -127,6 +129,7 @@ export async function readOpenPosting(url: string, context: WebAccessContext): P
 export async function inspectPosting(
 	url: string,
 	context: WebAccessContext,
+	depth = 0,
 ): Promise<{ posting: OpenPosting | null; availability: "open" | "closed" | "unknown"; checkedAt?: string | null }> {
 	const { content, html = "", resolvedUrl, method, providerFetchedAt, retrievedAt } = await readPage(url, context);
 	const checkedAt = method === "builtin" ? retrievedAt : (providerFetchedAt ?? null);
@@ -134,25 +137,29 @@ export async function inspectPosting(
 	const postings = jobPostingsIn(html);
 	const page = postings.length === 1 && postings[0] ? readJobPosting(html) : null;
 	const address = POSTING_URLS.map((pattern) => pattern.exec(resolvedUrl ?? url)).find(Boolean);
-	// Employer pages sometimes embed their single ATS posting without duplicating its JobPosting markup.
-	// Follow only one verified posting iframe, through the normal public-target reader. Never follow arbitrary links.
-	if (!page && !address && postings.length === 0) {
-		const embeds = [...html.matchAll(/<iframe\b[^>]*\bsrc=["']([^"']+)["']/gi)]
-			.map((match) => {
-				try {
-					return new URL((match[1] ?? "").replaceAll("&amp;", "&"), resolvedUrl ?? url).href;
-				} catch {
-					return "";
-				}
-			})
-			.filter(
-				(candidate) =>
-					/^https:\/\/(?:[^/]+\.)?(?:greenhouse\.io|lever\.co|ashbyhq\.com)\//.test(candidate) &&
-					POSTING_URLS.some((pattern) => pattern.test(candidate)),
-			);
-		if (embeds.length === 1 && embeds[0]) {
-			const embedded = await inspectPosting(embeds[0], context);
-			return { ...embedded, posting: embedded.posting ? { ...embedded.posting, atsUrl: embeds[0] } : null };
+	// Employer pages often embed or link to their single ATS requisition without duplicating JobPosting markup.
+	// Follow at most one verified ATS posting identity through the public-target reader; reject multi-job boards.
+	if (depth === 0 && !page && !address && postings.length === 0) {
+		const candidates = new Map<string, string>();
+		for (const match of html.matchAll(/<(?:iframe\b[^>]*\bsrc|a\b[^>]*\bhref)=["']([^"']+)["']/gi)) {
+			try {
+				const candidate = new URL((match[1] ?? "").replaceAll("&amp;", "&"), resolvedUrl ?? url).href;
+				if (
+					!/^https:\/\/(?:[^/]+\.)?(?:greenhouse\.io|lever\.co|ashbyhq\.com)\//.test(candidate) ||
+					isListingUrl(candidate) ||
+					!POSTING_URLS.some((pattern) => pattern.test(candidate))
+				)
+					continue;
+				const atsKey = postingAliases(candidate).find((key) => key.startsWith("ats:")) ?? candidate;
+				if (!candidates.has(atsKey)) candidates.set(atsKey, candidate);
+			} catch {
+				// Ignore malformed relative attributes.
+			}
+		}
+		const [singleAtsUrl] = candidates.size === 1 ? [...candidates.values()] : [];
+		if (singleAtsUrl) {
+			const embedded = await inspectPosting(singleAtsUrl, context, depth + 1);
+			return { ...embedded, posting: embedded.posting ? { ...embedded.posting, atsUrl: singleAtsUrl } : null };
 		}
 	}
 	if (postings.length > 1 || (!page && !address)) return { posting: null, availability: "unknown", checkedAt };

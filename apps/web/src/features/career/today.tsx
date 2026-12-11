@@ -743,6 +743,7 @@ function SchedulesPanel({ deleted, onOpenSchedule }: SchedulesPanelProps) {
 	const { day, time, when } = useCareerTime();
 	const queryKey = orpc.career.schedules.queryKey({ input: {} });
 	const { data: schedules, isError, refetch } = useQuery(orpc.career.schedules.queryOptions({ input: {} }));
+	const { data: webAccess } = useQuery(orpc.webAccess.status.queryOptions());
 	const save = useMutation({
 		...orpc.career.saveSchedule.mutationOptions(),
 		onMutate: (input) => {
@@ -814,6 +815,8 @@ function SchedulesPanel({ deleted, onOpenSchedule }: SchedulesPanelProps) {
 	};
 
 	const toggle = (row: Schedule, enabled: boolean) => {
+		if (enabled && row.kind === "discovery" && webAccess?.discoveryManaged && row.discoveryPolicy !== "searxng-exa-v1")
+			return onOpenSchedule(row.id);
 		// Turning a repeating schedule back on starts from its next future run, at the same time of day.
 		const nextRunAt =
 			enabled && row.intervalDays
@@ -822,6 +825,7 @@ function SchedulesPanel({ deleted, onOpenSchedule }: SchedulesPanelProps) {
 		save.mutate({
 			id: row.id,
 			kind: row.kind as Kind,
+			...(row.discoveryPolicy === "searxng-exa-v1" ? { discoveryPolicy: "searxng-exa-v1" as const } : {}),
 			applicationId: row.applicationId,
 			query: row.query,
 			interviewId: row.interviewId,

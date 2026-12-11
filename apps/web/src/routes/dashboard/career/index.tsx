@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import z from "zod";
 import { CareerPage } from "@/features/career/career-page";
 import { useOverlayHistory } from "@/features/career/hooks";
@@ -9,6 +9,11 @@ export const Route = createFileRoute("/dashboard/career/")({
 	head: () => ({ meta: [{ title: getPageTitle(t`Career`) }] }),
 	// `schedule`: a schedule's id or "new" opens the schedule sheet, so links from server emails and notifications open it.
 	validateSearch: z.object({ schedule: z.string().min(1).optional().catch(undefined) }),
+	beforeLoad: ({ location }) => {
+		if (location.hash.replace(/^#/, "") === "new-roles") {
+			throw redirect({ to: "/dashboard", hash: "new-roles", replace: true });
+		}
+	},
 	component: RouteComponent,
 });
 

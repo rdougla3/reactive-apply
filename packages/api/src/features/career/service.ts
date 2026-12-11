@@ -1961,7 +1961,13 @@ export const careerService = {
 				.where(and(eq(tables.careerOpportunity.id, id), eq(tables.careerOpportunity.userId, userId)))
 				.for("update");
 			if (!opportunity) throw new ORPCError("NOT_FOUND");
-			if (opportunity.trackedApplicationId) return { applicationId: opportunity.trackedApplicationId };
+			if (opportunity.trackedApplicationId) {
+				const [active] = await tx
+					.select({ id: tables.application.id })
+					.from(tables.application)
+					.where(and(eq(tables.application.id, opportunity.trackedApplicationId), activeApplications(userId)));
+				if (active) return { applicationId: active.id };
+			}
 			if (opportunity.dismissedAt)
 				throw new ORPCError("CONFLICT", { message: "This role was dismissed. Refresh the review queue." });
 			const [profile] = await tx.select().from(tables.careerProfile).where(eq(tables.careerProfile.userId, userId));

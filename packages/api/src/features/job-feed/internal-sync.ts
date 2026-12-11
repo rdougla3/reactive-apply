@@ -99,7 +99,12 @@ export async function ingestJobPostingsBatch(input: z.input<typeof internalJobsB
 		if (completeRun && runLease)
 			await tx
 				.update(tables.discoveryCache)
-				.set({ lease: null, leaseUntil: null })
+				.set({
+					lease: null,
+					leaseUntil: null,
+					freshUntil: new Date(now.getTime() + 4 * 60 * 60_000),
+					staleUntil: new Date(now.getTime() + 7 * 86_400_000),
+				})
 				.where(and(eq(tables.discoveryCache.key, "ats-source-run-v1"), eq(tables.discoveryCache.lease, runLease)));
 		const pruned = await tx
 			.delete(tables.jobPosting)
@@ -154,9 +159,15 @@ export async function claimSourceRun() {
 		.set({
 			lease,
 			leaseUntil: new Date(now.getTime() + 30 * 60_000),
-			freshUntil: new Date(now.getTime() + 4 * 60 * 60_000),
+			staleUntil: new Date(now.getTime() + 7 * 86_400_000),
 		})
-		.where(and(eq(tables.discoveryCache.key, key), lte(tables.discoveryCache.freshUntil, now)))
+		.where(
+			and(
+				eq(tables.discoveryCache.key, key),
+				lte(tables.discoveryCache.freshUntil, now),
+				or(isNull(tables.discoveryCache.leaseUntil), lte(tables.discoveryCache.leaseUntil, now)),
+			),
+		)
 		.returning({ key: tables.discoveryCache.key });
 	return rows.length ? { runLease: lease } : { skip: true };
 }

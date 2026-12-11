@@ -127,11 +127,11 @@ export const careerJobs = {
 		if (
 			input.kind === "discovery" &&
 			input.enabled &&
-			env.DISCOVERY_ENABLED &&
+			managedDiscoveryAvailable() &&
 			input.discoveryPolicy !== DISCOVERY_POLICY
 		)
 			throw new ORPCError("PRECONDITION_FAILED", {
-				message: "Review discovery in Routines to approve searches through SearXNG and Exa.",
+				message: "Review this discovery schedule to approve searches through SearXNG and Exa.",
 			});
 		if (input.kind !== "discovery" && !input.applicationId)
 			throw new ORPCError("BAD_REQUEST", { message: "Choose an application." });
@@ -397,13 +397,14 @@ type Posting = Awaited<ReturnType<typeof readOpenPosting>>;
  * never read again. Untracked roles are rechecked weekly so saved descriptions do not remain stale forever.
  */
 async function discover(userId: string, query: string) {
+	const managed = managedDiscoveryAvailable();
 	const [connection, scope] = await Promise.all([
-		env.DISCOVERY_ENABLED ? null : webAccessService.resolve(userId),
+		managed ? null : webAccessService.resolve(userId),
 		searchScope(userId),
 	]);
 	const signal = AbortSignal.timeout(90_000);
 	// A background run has no request locale, so the place is named in English.
-	const hits = env.DISCOVERY_ENABLED
+	const hits = managed
 		? await discoverySearch(userId, query, scope, signal)
 		: await searchJobPostings(query, { userId, connection, signal, ...scope });
 	const found = new Map<string, (typeof hits)[number]>();
@@ -434,20 +435,18 @@ async function discover(userId: string, query: string) {
 			prior &&
 			(prior.dismissedAt ||
 				prior.trackedApplicationId ||
-				(env.DISCOVERY_ENABLED ? Date.parse(prior.discoverySource?.checkedAt ?? "") : prior.updatedAt.getTime()) >
-					Date.now() - (env.DISCOVERY_ENABLED ? 1 : 7) * 86_400_000)
+				(managed ? Date.parse(prior.discoverySource?.checkedAt ?? "") : prior.updatedAt.getTime()) >
+					Date.now() - (managed ? 1 : 7) * 86_400_000)
 		)
 			return { url, hit, posting: undefined, existing: true };
 		// A failed read is undefined: skipped this run and tried again on the next, never taken for "not a posting".
 		const read = (via: typeof connection) =>
 			readOpenPosting(url, { userId, connection: via, signal }).catch((): Posting | undefined => undefined);
-		const checked = env.DISCOVERY_ENABLED
-			? await discoveryPosting(userId, url, signal).catch(() => undefined)
-			: undefined;
-		const builtin = env.DISCOVERY_ENABLED ? checked?.posting : await read(null);
+		const checked = managed ? await discoveryPosting(userId, url, signal).catch(() => undefined) : undefined;
+		const builtin = managed ? checked?.posting : await read(null);
 		const posting = builtin || !connection ? builtin : await read(connection);
 		const jobPostingId =
-			posting && env.DISCOVERY_ENABLED
+			posting && managed
 				? await ingestDiscoveredPosting(
 						url,
 						hit.title,
@@ -604,20 +603,29 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 			.where(and(eq(tables.careerJob.id, job.id), eq(tables.careerJob.status, "running")));
 		return;
 	}
-	if (schedule.kind === "discovery" && env.DISCOVERY_ENABLED && schedule.discoveryPolicy !== DISCOVERY_POLICY) {
+	const managedDiscovery = managedDiscoveryAvailable();
+	if (schedule.kind === "discovery" && managedDiscovery && schedule.discoveryPolicy !== DISCOVERY_POLICY) {
 		await db.transaction(async (tx) => {
 			await lockUser(tx, job.userId);
 			await tx
 				.update(tables.careerSchedule)
 				.set({ enabled: false })
-				.where(and(eq(tables.careerSchedule.id, schedule.id), isNull(tables.careerSchedule.discoveryPolicy)));
+				.where(
+					and(
+						eq(tables.careerSchedule.id, schedule.id),
+						or(
+							isNull(tables.careerSchedule.discoveryPolicy),
+							sql`${tables.careerSchedule.discoveryPolicy} <> ${DISCOVERY_POLICY}`,
+						),
+					),
+				);
 			await tx
 				.update(tables.careerJob)
 				.set({
 					status: "canceled",
 					lease: null,
 					leaseUntil: null,
-					error: "Review discovery in Routines to approve SearXNG and Exa.",
+					error: "Review this discovery schedule to approve searches through SearXNG and Exa.",
 				})
 				.where(and(eq(tables.careerJob.id, job.id), eq(tables.careerJob.lease, job.lease ?? "")));
 		});
@@ -687,16 +695,16 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 	const results =
 		schedule.kind === "discovery"
 			? await discover(job.userId, schedule.query).catch((error) => {
-					if (!env.DISCOVERY_ENABLED) throw error;
+					if (!managedDiscovery) throw error;
 					retrievalStatus = "deferred";
 					return [];
 				})
 			: [];
 	const matched =
-		schedule.kind === "discovery" && env.DISCOVERY_ENABLED
+		schedule.kind === "discovery" && managedDiscovery
 			? await (await import("../job-feed/service")).jobFeedService.recommended(job.userId, { limit: 50 })
 			: [];
-	if (env.DISCOVERY_ENABLED && schedule.kind === "discovery")
+	if (managedDiscovery && schedule.kind === "discovery")
 		await db
 			.insert(tables.discoveryCache)
 			.values({
@@ -826,7 +834,7 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 				snippet: plainSnippet(hit.description || posting?.text || ""),
 				description: posting?.text ?? "",
 				discoverySource:
-					posting && (!env.DISCOVERY_ENABLED || ("checkedAt" in extra && extra.checkedAt))
+					posting && (!managedDiscovery || ("checkedAt" in extra && extra.checkedAt))
 						? {
 								query: schedule.query,
 								checkedAt: "checkedAt" in extra && extra.checkedAt ? extra.checkedAt : new Date().toISOString(),
@@ -913,7 +921,10 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 									role: application?.role ?? "",
 									...(schedule.kind === "follow-up" && followUpNote ? { note: followUpNote } : {}),
 								},
-					url: workspaceUrl(schedule.applicationId, schedule.kind === "prepare" ? "prepare" : undefined),
+					url:
+						schedule.kind === "discovery"
+							? "/dashboard#new-roles"
+							: workspaceUrl(schedule.applicationId, schedule.kind === "prepare" ? "prepare" : undefined),
 				})
 				.onConflictDoNothing();
 		await tx

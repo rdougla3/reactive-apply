@@ -4,7 +4,9 @@ Measured November 1, 2026 against `main` at `6a595ebf2`. Linear: RX-78 (plan ite
 
 ## Decision
 
-**No-go on direct employer ATS feed adapters.** The search provider found the exact open posting for most targeted queries, and every applicant-tracking-system posting it returned was still open. The largest measured loss is not search coverage. It is the posting check in `packages/api/src/features/applications/posting.ts`, which refuses many employer-hosted copies of postings that search did find. Fixing that check is cheaper than a feed adapter and stays inside the existing posting owner.
+> **Update (December 2026):** The November 2026 no-go conclusion on direct ATS board collection is superseded by the shipped Python daemon ATS collectors (Greenhouse, Lever, Ashby and Remotive) and [Unified job discovery](../decisions/0006-unified-job-discovery.md). The employer-domain/ATS-ID reconciliation recommended below also shipped in `packages/api/src/features/applications/posting.ts` and `packages/api/src/features/job-feed/postings.ts`. The historical measurements and limitations from November 1, 2026 are retained below unchanged as a coverage baseline, not as current SearXNG/Exa provider benchmarks.
+
+**Historical decision (November 1, 2026): No-go on direct employer ATS feed adapters.** The search provider found the exact open posting for most targeted queries, and every applicant-tracking-system posting it returned was still open. The largest measured loss is not search coverage. It is the posting check in `packages/api/src/features/applications/posting.ts`, which refuses many employer-hosted copies of postings that search did find. Fixing that check is cheaper than a feed adapter and stays inside the existing posting owner.
 
 Revisit feed adapters only if a later baseline shows a coverage or freshness deficit that the posting check cannot explain.
 

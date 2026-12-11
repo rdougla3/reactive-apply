@@ -6,19 +6,22 @@ import { ScheduleScreen } from "./schedules";
 
 const mockSave = jest.fn(async (_input: unknown, _options: unknown) => ({ id: "created-schedule" }));
 const mockBack = jest.fn();
+const mockParams = { id: "new" };
+const mockStatus = jest.fn(async () => ({ discoveryManaged: true, search: true }));
+const mockSchedules: unknown[] = [];
 jest.mock("expo-router", () => ({
-	useLocalSearchParams: () => ({ id: "new" }),
+	useLocalSearchParams: () => mockParams,
 	useRouter: () => ({ back: mockBack }),
 }));
 jest.mock("@/auth/session", () => ({ getAccountScope: () => "synthetic-account" }));
 jest.mock("@/api/client", () => ({
 	client: {
-		webAccess: { status: async () => ({ discoveryManaged: true }) },
+		webAccess: { status: () => mockStatus() },
 		career: { saveSchedule: (input: unknown, options: unknown) => mockSave(input, options) },
 	},
 }));
 jest.mock("@/data", () => ({
-	useCareerSchedules: () => ({ data: [] }),
+	useCareerSchedules: () => ({ data: mockSchedules }),
 	useAIProviders: () => ({ data: [] }),
 	useSettings: () => ({ data: { notificationCategories: {} }, save: async () => undefined }),
 	useDataBackend: () => ({ backend: { kind: "real" } }),
@@ -83,6 +86,89 @@ test("creates an approved managed discovery schedule without an AI connection", 
 		);
 		await waitFor(() => expect(mockBack).toHaveBeenCalled());
 	} finally {
+		cache.clear();
+	}
+});
+
+test("saves non-managed discovery schedules when server or personal web search is available", async () => {
+	mockSave.mockClear();
+	mockParams.id = "new";
+	mockStatus.mockResolvedValueOnce({ discoveryManaged: false, search: true });
+	i18n.loadAndActivate({ locale: "en-US", messages: {} });
+	const cache = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+	try {
+		const view = await render(
+			<I18nProvider i18n={i18n}>
+				<QueryClientProvider client={cache}>
+					<ScheduleScreen />
+				</QueryClientProvider>
+			</I18nProvider>,
+		);
+		await fireEvent.changeText(await view.findByLabelText("Look for"), "Systems engineer");
+		await waitFor(() => expect(view.getByLabelText("Save")).toBeEnabled());
+		await fireEvent.press(view.getByLabelText("Save"));
+		await waitFor(() =>
+			expect(mockSave).toHaveBeenCalledWith(
+				expect.not.objectContaining({ discoveryPolicy: "searxng-exa-v1" }),
+				expect.anything(),
+			),
+		);
+	} finally {
+		cache.clear();
+	}
+});
+
+test("offers review and resume for an existing schedule paused pending SearXNG and Exa approval", async () => {
+	mockSave.mockClear();
+	mockParams.id = "legacy-discovery";
+	mockStatus.mockResolvedValueOnce({ discoveryManaged: true, search: true });
+	mockSchedules.splice(0, mockSchedules.length, {
+		id: "legacy-discovery",
+		userId: "synthetic-account",
+		applicationId: null,
+		interviewId: null,
+		kind: "discovery",
+		query: "Backend engineer",
+		lead: null,
+		locale: "en-US",
+		timezone: "UTC",
+		enabled: false,
+		email: true,
+		nextRunAt: new Date("2026-12-11T08:00:00Z"),
+		lastQueuedAt: null,
+		intervalDays: 1,
+		aiProviderId: null,
+		discoveryPolicy: null,
+		createdAt: new Date("2026-11-01T00:00:00Z"),
+		updatedAt: new Date("2026-12-10T00:00:00Z"),
+	});
+	i18n.loadAndActivate({ locale: "en-US", messages: {} });
+	const cache = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+	try {
+		const view = await render(
+			<I18nProvider i18n={i18n}>
+				<QueryClientProvider client={cache}>
+					<ScheduleScreen />
+				</QueryClientProvider>
+			</I18nProvider>,
+		);
+		const button = await view.findByLabelText("Review and resume");
+		await waitFor(() => expect(button).toBeEnabled());
+		await fireEvent.press(button);
+		await waitFor(() =>
+			expect(mockSave).toHaveBeenCalledWith(
+				expect.objectContaining({
+					id: "legacy-discovery",
+					discoveryPolicy: "searxng-exa-v1",
+					enabled: true,
+					email: true,
+				}),
+				{ context: { scope: "synthetic-account" } },
+			),
+		);
+	} finally {
+		mockParams.id = "new";
+		mockSchedules.length = 0;
 		cache.clear();
 	}
 });

@@ -64,3 +64,27 @@ it("does not hide unknown pay while filtering a comparable range below the minim
 		true,
 	);
 });
+it("matches short role acronyms only on whole-word boundaries", () => {
+	const nurse = careerProfileDataSchema.parse({ targetRoles: ["Registered nurse"] });
+	expect(rankJobPosting({ ...job, title: "ICU RN" }, nurse, now).titleRelevance).toBe(32);
+	expect(rankJobPosting({ ...job, title: "Internal Auditor" }, nurse, now).titleRelevance).toBe(0);
+	expect(rankJobPosting({ ...job, title: "Software Intern" }, nurse, now).titleRelevance).toBe(0);
+	const qa = careerProfileDataSchema.parse({ targetRoles: ["Quality assurance"] });
+	expect(rankJobPosting({ ...job, title: "QA Engineer" }, qa, now).titleRelevance).toBe(32);
+	expect(rankJobPosting({ ...job, title: "Qatar Country Manager" }, qa, now).titleRelevance).toBe(0);
+});
+it("scores remote-only preferences without requiring city or country filters", () => {
+	const remoteOnly = careerProfileDataSchema.parse({
+		targetRoles: ["Platform engineer"],
+		searchRegions: [],
+		maxOfficeDays: 0,
+	});
+	expect(rankJobPosting(job, remoteOnly, now)).toMatchObject({
+		score: 100,
+		evidenceCoverage: 100,
+		uncertainties: [],
+	});
+	expect(rankJobPosting({ ...job, isRemote: false, workplace: "unknown" }, remoteOnly, now).uncertainties).toContain(
+		"location",
+	);
+});

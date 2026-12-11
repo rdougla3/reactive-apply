@@ -49,6 +49,7 @@ async function searchQuery(
 		),
 	);
 	const owner = structured ? null : userId;
+	const queryLocations = owner ? scope.locations : [];
 	const regions: (string | undefined)[] = scope.regions.length ? scope.regions : [undefined];
 	const outcomes = await Promise.allSettled(
 		regions.map((region) =>
@@ -57,7 +58,7 @@ async function searchQuery(
 					"discovery-search-v1",
 					normalized(query),
 					region,
-					scope.locations,
+					queryLocations,
 					owner,
 					env.WEB_SEARCH_SEARXNG_URL,
 					env.DISCOVERY_EXA_SEARCH_TYPE,
@@ -76,7 +77,7 @@ async function searchQuery(
 									userId,
 									connection: null,
 									signal: sharedSignal,
-									locations: scope.locations,
+									locations: queryLocations,
 									regions: region ? [region] : [],
 								});
 							});

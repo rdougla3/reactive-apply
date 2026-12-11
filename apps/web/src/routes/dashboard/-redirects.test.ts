@@ -3,6 +3,7 @@ import { isRedirect } from "@tanstack/react-router";
 
 // The pages behind these routes aren't under test: only where each old address is sent.
 vi.mock("@/features/career/today", () => ({ TodayPage: () => null }));
+vi.mock("@/features/career/career-page", () => ({ CareerPage: () => null }));
 vi.mock("@/features/career/hooks", () => ({ useOverlayHistory: () => ({}) }));
 vi.mock("@/features/career/shared", () => ({ useCareerTime: () => ({}), useNow: () => new Date() }));
 vi.mock("@/features/documents/documents-page", () => ({ DocumentsPage: () => null }));
@@ -12,6 +13,7 @@ vi.mock("@/components/layout/phone-header-actions", () => ({ PhoneHeaderActions:
 
 const routes = {
 	today: () => import("./index"),
+	career: () => import("./career/index"),
 	documents: () => import("./documents"),
 	resumes: () => import("./resumes/index"),
 	letters: () => import("./cover-letters"),
@@ -127,4 +129,13 @@ it("keeps the older settings addresses working", async () => {
 		hash: "security",
 		replace: true,
 	});
+});
+
+it("sends legacy /dashboard/career#new-roles links to Today's unified feed", async () => {
+	expect(await destination("career", { hash: "new-roles" })).toEqual({
+		to: "/dashboard",
+		hash: "new-roles",
+		replace: true,
+	});
+	expect(await destination("career")).toBeNull();
 });

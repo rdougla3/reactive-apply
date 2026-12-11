@@ -532,11 +532,7 @@ function CareerAside({
 			>
 				<Trans>Schedules</Trans>
 			</SectionHeading>
-			<ScheduleRows
-				schedules={schedules}
-				onOpen={onScheduleChange}
-				hide={noAi ? ["prepare", "discovery"] : undefined}
-			/>
+			<ScheduleRows schedules={schedules} onOpen={onScheduleChange} hide={noAi ? ["prepare"] : undefined} />
 			{noAi ? (
 				<p className="pt-2.5 text-[13px]/[18px] text-ink-3">
 					<Trans>Reminders need no AI. A briefing refresh does.</Trans>

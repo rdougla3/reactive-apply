@@ -146,7 +146,7 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 	const timeZone = schedules?.find((row) => row.id === shown)?.timezone ?? accountTimeZone;
 	const { data: profile } = useQuery(orpc.career.profile.queryOptions());
 	const { data: applications } = useQuery(applicationsListQueryOptions());
-	const { data: webAccess } = useQuery(orpc.webAccess.status.queryOptions());
+	const { data: webAccess, isPending: webAccessPending } = useQuery(orpc.webAccess.status.queryOptions());
 	// Only counted, for the line that says what a briefing sends.
 	const knowledge = useQuery(orpc.career.facts.queryOptions({ input: { applicationId: null, all: true } }));
 	const stories = useQuery(orpc.career.stories.queryOptions({ input: { applicationId: null } }));
@@ -164,7 +164,15 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 	const [form, setForm] = useState<Form | null>(null);
 	// A lead the person picked stays; until then it follows the chosen interview.
 	const [leadChosen, setLeadChosen] = useState(false);
-	if (shown && form?.target !== shown && schedules && profile && applications && !providersLoading) {
+	if (
+		shown &&
+		form?.target !== shown &&
+		schedules &&
+		profile &&
+		applications &&
+		!providersLoading &&
+		!webAccessPending
+	) {
 		const [head, kind, applicationId] = shown.split(":");
 		const existing = head === "new" ? null : (schedules.find((row) => row.id === shown) ?? null);
 		const at = existing
@@ -172,6 +180,9 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 				? rollForward(new Date(existing.nextRunAt), existing.intervalDays, timeZone, now)
 				: new Date(existing.nextRunAt)
 			: fromZoned(toZoned(new Date(now.getTime() + 86_400_000), timeZone).date, "08:00", timeZone);
+		const needsPolicyReview = Boolean(
+			existing?.kind === "discovery" && webAccess?.discoveryManaged && existing.discoveryPolicy !== "searxng-exa-v1",
+		);
 		const initial: Draft = {
 			kind: existing ? (existing.kind as Kind) : (KINDS.find((item) => item === kind) ?? "discovery"),
 			query:
@@ -183,7 +194,7 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 			lead: (existing?.lead as Lead | null) ?? firstLeadAhead(upcoming[0]?.start, timeZone, now),
 			aiProviderId: providers.find((provider) => provider.id === existing?.aiProviderId)?.id ?? providers[0]?.id ?? "",
 			applicationId: existing?.applicationId ?? applicationId ?? open[0]?.id ?? "",
-			enabled: existing?.enabled ?? true,
+			enabled: needsPolicyReview ? true : (existing?.enabled ?? true),
 			email: existing?.email ?? false,
 		};
 		setForm({ target: shown, existing, initial, draft: initial, touched: {}, submitted: false, discarding: false });
@@ -585,24 +596,33 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 								</div>
 							)}
 							{draft.kind === "discovery" && (
-								<p className="text-xs/4 text-ink-3">
-									{webAccess?.discoveryManaged ? (
-										<Trans>
-											Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting
-											URLs are shared. Matches appear in Today.
-										</Trans>
-									) : searchService ? (
-										<Trans>
-											Searches through {searchService}, which may charge. Your resume and Knowledge are not sent.
-											Results wait in Today; nothing is applied for or created.
-										</Trans>
-									) : (
-										<Trans>
-											Searches through your web search service, which may charge. Your resume and Knowledge are not
-											sent. Results wait in Today; nothing is applied for or created.
-										</Trans>
-									)}
-								</p>
+								<>
+									{form?.existing?.kind === "discovery" &&
+										webAccess?.discoveryManaged &&
+										form.existing.discoveryPolicy !== "searxng-exa-v1" && (
+											<p role="status" className="text-xs text-warn-text">
+												<Trans>Review SearXNG and Exa sharing below, then save to resume this schedule.</Trans>
+											</p>
+										)}
+									<p className="text-xs/4 text-ink-3">
+										{webAccess?.discoveryManaged ? (
+											<Trans>
+												Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting
+												URLs are shared. Matches appear in Today.
+											</Trans>
+										) : searchService ? (
+											<Trans>
+												Searches through {searchService}, which may charge. Your resume and Knowledge are not sent.
+												Results wait in Today; nothing is applied for or created.
+											</Trans>
+										) : (
+											<Trans>
+												Searches through your web search service, which may charge. Your resume and Knowledge are not
+												sent. Results wait in Today; nothing is applied for or created.
+											</Trans>
+										)}
+									</p>
+								</>
 							)}
 						</Swap>
 

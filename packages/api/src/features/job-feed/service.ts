@@ -9,12 +9,14 @@ import { canonicalOpportunityUrl } from "@reactive-resume/schema/applications/po
 import { careerProfileDataSchema } from "@reactive-resume/schema/career";
 import { rankJobPosting, postingEvidence, roleSynonyms } from "@reactive-resume/schema/job-feed-ranking";
 import { countryForTimeZone } from "@reactive-resume/utils/region";
+import { activeApplications } from "../applications/access";
 import { findTrackedPosting } from "../applications/duplicates";
 import { ensureApplicationPipeline } from "../applications/lanes";
 import { inspectPosting } from "../applications/posting";
 import { matchPosting } from "../career/matching";
 import { lockUser } from "../documents/ownership";
 import { cachedRequest } from "../web-access/shared";
+import { managedDiscoveryAvailable } from "./discovery";
 import { postingAliases } from "./postings";
 import { reconcileAccountPostings } from "./state";
 
@@ -93,7 +95,7 @@ async function loadRecommended(
 					db
 						.select({ id: tables.application.id })
 						.from(tables.application)
-						.where(and(eq(tables.application.userId, userId), eq(tables.application.sourceUrl, j.applyUrl))),
+						.where(and(activeApplications(userId), eq(tables.application.sourceUrl, j.applyUrl))),
 				),
 				(filters.remoteOnly ?? profile.maxOfficeDays === 0) ? eq(j.isRemote, true) : undefined,
 				levels.length ? or(isNull(j.experienceLevel), inArray(j.experienceLevel, levels)) : undefined,
@@ -118,22 +120,21 @@ async function loadRecommended(
 		.select()
 		.from(tables.careerOpportunity)
 		.where(eq(tables.careerOpportunity.userId, userId));
-	const hidden = new Set(
-		opportunities
-			.filter((row) => row.dismissedAt || row.trackedApplicationId)
-			.map((row) => canonicalOpportunityUrl(row.url)),
-	);
 	const applications = await db
-		.select({ url: tables.application.sourceUrl })
+		.select({ id: tables.application.id, url: tables.application.sourceUrl })
 		.from(tables.application)
-		.where(eq(tables.application.userId, userId));
+		.where(activeApplications(userId));
+	const activeApplicationIds = new Set(applications.map((app) => app.id));
+	const isHiddenOpportunity = (row: (typeof opportunities)[number]) =>
+		Boolean(row.dismissedAt || (row.trackedApplicationId && activeApplicationIds.has(row.trackedApplicationId)));
+	const hidden = new Set(opportunities.filter(isHiddenOpportunity).map((row) => canonicalOpportunityUrl(row.url)));
 	for (const app of applications) if (app.url) hidden.add(canonicalOpportunityUrl(app.url));
 	const hiddenKeys = [...hidden].filter((url): url is string => Boolean(url)).flatMap(postingAliases);
 	const hiddenAliases = hiddenKeys.length
 		? await db.select().from(tables.jobPostingAlias).where(inArray(tables.jobPostingAlias.key, hiddenKeys))
 		: [];
 	const hiddenIds = new Set([
-		...opportunities.filter((row) => row.dismissedAt || row.trackedApplicationId).map((row) => row.jobPostingId),
+		...opportunities.filter(isHiddenOpportunity).map((row) => row.jobPostingId),
 		...hiddenAliases.map((row) => row.postingId),
 	]);
 	const mapped = rows.map((row) => ({
@@ -215,9 +216,9 @@ export const jobFeedService = {
 		await reconcileAccountPostings(userId);
 		const profile = await profileFor(userId);
 		const version = await db.execute(sql`select
-   (select concat(max(ingested_at), ':', count(*), ':', count(*) filter (where availability = 'closed'), ':', count(*) filter (where availability = 'unknown')) from job_posting) as pool,
+   (select concat(max(ingested_at), ':', max(last_checked_at), ':', count(*), ':', count(*) filter (where availability = 'closed'), ':', count(*) filter (where availability = 'unknown')) from job_posting) as pool,
    (select concat(max(updated_at), ':', count(*)) from career_opportunity where user_id = ${userId}) as review,
-   (select concat(max(updated_at), ':', count(*)) from application where user_id = ${userId}) as applications,
+   (select concat(max(updated_at), ':', count(*) filter (where trashed_at is null)) from application where user_id = ${userId}) as applications,
    (select concat(max(created_at), ':', count(*)) from job_posting_dismissal where user_id = ${userId}) as dismissals`);
 		return cachedRequest(
 			["discovery-ranking-v1", userId, profile, filters, version.rows[0], new Date().toISOString().slice(0, 10)],
@@ -231,8 +232,25 @@ export const jobFeedService = {
 	async tailor(userId: string, jobPostingId: string): Promise<{ applicationId: string; created: boolean }> {
 		await reconcileAccountPostings(userId);
 		if (jobPostingId.startsWith("career:")) {
+			const opportunityId = jobPostingId.slice(7);
+			const [prior] = await db
+				.select({
+					trackedApplicationId: tables.careerOpportunity.trackedApplicationId,
+					url: tables.careerOpportunity.url,
+				})
+				.from(tables.careerOpportunity)
+				.where(and(eq(tables.careerOpportunity.userId, userId), eq(tables.careerOpportunity.id, opportunityId)));
+			const [activeTracked] = prior?.trackedApplicationId
+				? await db
+						.select({ id: tables.application.id })
+						.from(tables.application)
+						.where(and(eq(tables.application.id, prior.trackedApplicationId), activeApplications(userId)))
+				: [];
+			const alreadyTracked = Boolean(
+				activeTracked || (prior?.url && (await findTrackedPosting(db, userId, prior.url))),
+			);
 			const { careerService } = await import("../career/service");
-			return { ...(await careerService.trackOpportunity(userId, jobPostingId.slice(7))), created: false };
+			return { ...(await careerService.trackOpportunity(userId, opportunityId)), created: !alreadyTracked };
 		}
 		if (env.DISCOVERY_ENABLED) {
 			const [stale] = await db.select().from(j).where(eq(j.id, jobPostingId));
@@ -407,7 +425,7 @@ export const jobFeedService = {
 			.from(tables.discoveryCache)
 			.where(eq(tables.discoveryCache.key, `discovery-status:${userId}`));
 		return {
-			managed: (await import("@reactive-resume/env/server")).env.DISCOVERY_ENABLED,
+			managed: managedDiscoveryAvailable(),
 			retrieval: (row?.value as { status?: string } | null)?.status === "deferred" ? "deferred" : "ready",
 		};
 	},
