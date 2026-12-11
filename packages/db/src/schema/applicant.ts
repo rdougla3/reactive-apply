@@ -70,8 +70,9 @@ export const mailConnection = pg.pgTable(
 
 /**
  * Idempotent record of classified recruitment emails. Raw email bodies and attachments
- * are never stored; only a SHA-256 message hash, structured classification, and an
- * optional AES-256-GCM encrypted short action summary are persisted.
+ * are never stored; only a SHA-256 message hash, structured classification, optional
+ * AES-256-GCM encrypted short action summary, and encrypted inbox deep-link reference
+ * are persisted.
  */
 export const mailSyncEvent = pg.pgTable(
 	"mail_sync_event",
@@ -95,9 +96,13 @@ export const mailSyncEvent = pg.pgTable(
 		detectedCompany: pg.text("detected_company"),
 		detectedRole: pg.text("detected_role"),
 		encryptedSummary: pg.text("encrypted_summary"),
+		encryptedInboxRef: pg.text("encrypted_inbox_ref"),
+		scheduledAt: pg.timestamp("scheduled_at", { withTimezone: true }),
+		durationMinutes: pg.integer("duration_minutes"),
 		confidence: pg.integer("confidence").notNull().default(100),
 		requiresConfirmation: pg.boolean("requires_confirmation").notNull().default(false),
 		confirmedAt: pg.timestamp("confirmed_at", { withTimezone: true }),
+		handledAt: pg.timestamp("handled_at", { withTimezone: true }),
 		dismissedAt: pg.timestamp("dismissed_at", { withTimezone: true }),
 		emailReceivedAt: pg.timestamp("email_received_at", { withTimezone: true }).notNull(),
 		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

@@ -816,7 +816,7 @@ msgstr "新增面試以進行準備"
 msgid "Add an interview to prepare for it."
 msgstr "新增面試，即可為其做準備。"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Add as applied"
 msgstr ""
 
@@ -1169,8 +1169,13 @@ msgstr "申請筆記"
 msgid "Application profile"
 msgstr "求職資料"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Application receipt"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Application update"
 msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
@@ -1277,6 +1282,10 @@ msgstr "請向傳送連結的人索取新的連結。您留下的留言仍在對
 #: src/features/settings/FirstSendSheet.tsx
 msgid "Asks again if the connection changes"
 msgstr "連線變更時會再次詢問"
+
+#: src/features/today/mail.tsx
+msgid "Assessment"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 #: src/features/builder/design/DesignScreen.tsx
@@ -1877,7 +1886,8 @@ msgstr "教練"
 msgid "Code, 6 digits"
 msgstr "6 位數驗證碼"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Coding challenge"
 msgstr ""
 
@@ -1934,6 +1944,10 @@ msgstr "回覆前請與其他錄取通知比較。"
 msgid "Compare offers"
 msgstr "比較錄取通知"
 
+#: src/features/today/mail.tsx
+msgid "Complete assessment for {company}"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "壓縮或移除較大的圖片，以保持上傳速度。"
@@ -1942,6 +1956,10 @@ msgstr "壓縮或移除較大的圖片，以保持上傳速度。"
 #: src/features/builder/share/password-screen.tsx
 msgid "Confirm"
 msgstr "確認"
+
+#: src/features/today/mail.tsx
+msgid "Confirm application to {company}"
+msgstr ""
 
 #: src/features/settings/DeleteAccountDialog.tsx
 msgid "Confirm it's you"
@@ -2254,10 +2272,6 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't load mail. Try again."
-msgstr ""
-
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "無法載入或儲存履歷事實。請重試。"
@@ -2333,6 +2347,10 @@ msgstr "無法將文件移至垃圾箱。如果文件已鎖定，請先解鎖。
 #: src/features/public/ats.tsx
 msgid "Couldn't open that file. Try again."
 msgstr "無法開啟該檔案。請重試。"
+
+#: src/features/today/mail.tsx
+msgid "Couldn't open the email link on this device."
+msgstr ""
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't open the posting PDF. Try again."
@@ -2537,8 +2555,12 @@ msgstr "無法更新應徵紀錄。請再試一次。"
 msgid "Couldn't update this document. Try again."
 msgstr "無法更新文件。請重試。"
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't update this receipt. Refresh the mail list and try again."
+#: src/features/today/mail.tsx
+msgid "Couldn't update this email item. Try again."
+msgstr ""
+
+#: src/features/today/mail.tsx
+msgid "Couldn't update this receipt. Refresh and try again."
 msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
@@ -2873,7 +2895,7 @@ msgstr "職缺探索使用伺服器管理員設定的網頁搜尋連線。"
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Dismiss"
 msgstr "關閉"
 
@@ -2934,6 +2956,7 @@ msgstr "不按薪資篩選"
 #: src/features/career/stories.tsx
 #: src/features/documents/import.tsx
 #: src/features/documents/library.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Done"
 msgstr "完畢"
@@ -3138,6 +3161,10 @@ msgstr "電子郵件、電話、連結"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "匯出時嵌入所有字體，確保字元按您的預期顯示。"
+
+#: src/features/today/mail.tsx
+msgid "Employer"
+msgstr "雇主"
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3936,10 +3963,12 @@ msgid "interview"
 msgstr "面試"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 msgid "Interview"
 msgstr "面試"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Interview invite"
 msgstr ""
 
@@ -4469,12 +4498,12 @@ msgstr "Lumen 徵才資訊"
 msgid "Mail sync and push alerts"
 msgstr ""
 
-#: src/features/settings/PreferencesScreen.tsx
-msgid "Mail sync, Link Hub, and job discovery"
+#: src/features/today/mail.tsx
+msgid "Mail sync paused · sign in again to resume updates"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Mail to review"
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
 msgstr ""
 
 #: src/features/builder/design/LayoutScreen.tsx
@@ -4556,6 +4585,10 @@ msgstr "已標記為已申請。您寄出的版本已保留。"
 #: src/features/today/screen.tsx
 msgid "Marked done"
 msgstr "已標記完成"
+
+#: src/features/today/mail.tsx
+msgid "Marked handled"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Match"
@@ -5522,6 +5555,11 @@ msgstr "開啟應徵紀錄"
 msgid "Open briefing"
 msgstr "開啟簡報"
 
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Open email"
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Open feedback page"
 msgstr "開啟意見回饋頁面"
@@ -5880,7 +5918,8 @@ msgstr "練習此故事"
 msgid "Practise likely questions aloud"
 msgstr "大聲練習可能被問到的問題"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Pre-screen"
 msgstr ""
 
@@ -6204,6 +6243,14 @@ msgstr "讀起來乾淨"
 msgid "Ready"
 msgstr "準備好"
 
+#: src/features/today/mail.tsx
+msgid "Receipt dismissed"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Received emails"
+msgstr ""
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "最近搜尋"
@@ -6212,6 +6259,11 @@ msgstr "最近搜尋"
 #: src/features/letters/letter-screen.tsx
 msgid "Recipient"
 msgstr "收件人"
+
+#. placeholder {0}: conn.email
+#: src/features/today/mail.tsx
+msgid "Reconnect {0}"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Reconnect required"
@@ -6236,10 +6288,6 @@ msgstr "正在錄音。點一下以停止。"
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "錄音"
-
-#: src/features/job-feed/feed.tsx
-msgid "Recruiter inquiry"
-msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -6430,6 +6478,10 @@ msgstr "回覆已起草"
 #: src/features/today/screen.tsx
 msgid "Reply to {0}"
 msgstr "回覆{0}"
+
+#: src/features/today/mail.tsx
+msgid "Reply to {company}"
+msgstr "回覆 {company}"
 
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Reply to recruiter"
@@ -6843,6 +6895,10 @@ msgstr "趁記憶猶新，說說發生了什麼。教練會保留值得記住的
 msgid "Schedule"
 msgstr "排程"
 
+#: src/features/today/mail.tsx
+msgid "Schedule interview with {company}"
+msgstr ""
+
 #: src/features/applications/actions.ts
 msgid "Schedule it"
 msgstr "安排時間"
@@ -6865,6 +6921,7 @@ msgid "Screening"
 msgstr "初步篩選"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Screening call"
 msgstr "初篩電話"
@@ -8316,11 +8373,12 @@ msgstr "已解除封存「{0}」"
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "撤銷"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Unknown employer"
 msgstr ""
 

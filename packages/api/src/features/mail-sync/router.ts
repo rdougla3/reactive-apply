@@ -5,6 +5,13 @@ import { protectedProcedure } from "../../context";
 import { mailSyncService } from "./service";
 
 const lookbackDaysSchema = z.union([z.literal(7), z.literal(30), z.literal(90)]);
+const mailProviderSchema = z.enum(["gmail", "imap"]);
+
+const mailEventLinkFields = {
+	inboxUrl: z.string().nullable(),
+	messageId: z.string().nullable(),
+	provider: mailProviderSchema.nullable(),
+};
 
 export const mailSyncRouter = {
 	pushStatus: protectedProcedure
@@ -41,7 +48,7 @@ export const mailSyncRouter = {
 			path: "/mail-sync/inquiries",
 			tags: ["Mail Sync"],
 			operationId: "recentMailInquiries",
-			summary: "List recent recruitment inquiries",
+			summary: "List actionable recruitment inquiries",
 		})
 		.input(z.object({}).optional())
 		.output(
@@ -52,11 +59,92 @@ export const mailSyncRouter = {
 					classification: z.string(),
 					detectedCompany: z.string().nullable(),
 					detectedRole: z.string().nullable(),
+					summary: z.string().nullable(),
+					...mailEventLinkFields,
+					scheduledAt: z.string().nullable(),
+					durationMinutes: z.number().nullable(),
+					handledAt: z.string().nullable(),
 					emailReceivedAt: z.string(),
 				}),
 			),
 		)
 		.handler(({ context }) => mailSyncService.recentInquiries(context.user.id)),
+
+	upcomingEvents: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/mail-sync/upcoming-events",
+			tags: ["Mail Sync"],
+			operationId: "upcomingMailEvents",
+			summary: "List upcoming calendar-timed recruitment email events",
+		})
+		.input(z.object({}).optional())
+		.output(
+			z.array(
+				z.object({
+					id: z.string(),
+					applicationId: z.string().nullable(),
+					classification: z.string(),
+					detectedCompany: z.string().nullable(),
+					detectedRole: z.string().nullable(),
+					summary: z.string().nullable(),
+					...mailEventLinkFields,
+					scheduledAt: z.string(),
+					durationMinutes: z.number(),
+					emailReceivedAt: z.string(),
+				}),
+			),
+		)
+		.handler(({ context }) => mailSyncService.upcomingEvents(context.user.id)),
+
+	applicationEvents: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/mail-sync/applications/{applicationId}/events",
+			tags: ["Mail Sync"],
+			operationId: "applicationMailEvents",
+			summary: "List classified email events and inbox links for an application",
+		})
+		.input(z.object({ applicationId: z.string().min(1) }))
+		.output(
+			z.array(
+				z.object({
+					id: z.string(),
+					applicationId: z.string().nullable(),
+					classification: z.string(),
+					detectedCompany: z.string().nullable(),
+					detectedRole: z.string().nullable(),
+					summary: z.string().nullable(),
+					...mailEventLinkFields,
+					scheduledAt: z.string().nullable(),
+					durationMinutes: z.number().nullable(),
+					handledAt: z.string().nullable(),
+					confirmedAt: z.string().nullable(),
+					emailReceivedAt: z.string(),
+				}),
+			),
+		)
+		.handler(({ context, input }) =>
+			mailSyncService.applicationEvents({ userId: context.user.id, applicationId: input.applicationId }),
+		),
+
+	setEventHandled: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/mail-sync/events/{eventId}/handled",
+			tags: ["Mail Sync"],
+			operationId: "setMailEventHandled",
+			summary: "Mark or unmark a recruitment email event as handled",
+		})
+		.input(z.object({ eventId: z.string().min(1), handled: z.boolean() }))
+		.output(z.object({ id: z.string(), handledAt: z.string().nullable() }))
+		.handler(({ context, input }) =>
+			mailSyncService.setEventHandled({
+				userId: context.user.id,
+				eventId: input.eventId,
+				handled: input.handled,
+			}),
+		),
 	listConnections: protectedProcedure
 		.route({
 			method: "GET",
@@ -191,6 +279,7 @@ export const mailSyncRouter = {
 					detectedCompany: z.string().nullable(),
 					detectedRole: z.string().nullable(),
 					summary: z.string().nullable(),
+					...mailEventLinkFields,
 					emailReceivedAt: z.string(),
 				}),
 			),

@@ -2,7 +2,7 @@ import { fireEvent, render, waitFor } from "@testing-library/react-native";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { DiscoveryFeed, MailTriage } from "./feed";
+import { DiscoveryFeed } from "./feed";
 import { client } from "@/api/client";
 
 const mockPush = jest.fn();
@@ -88,16 +88,6 @@ test("native feed creates a Draft in the initiating account and opens Apply", as
 	await fireEvent.press(button);
 	await waitFor(() => expect(mockPush).toHaveBeenCalledWith("/applications/application/apply"));
 	expect(client.jobFeed.tailor).toHaveBeenCalledWith({ id: "job" }, { context: { scope: "synthetic-account" } });
-});
-test("native triage uses the track action and scoped receipt ID", async () => {
-	const view = await render(wrap(<MailTriage />));
-	await fireEvent.press(await view.findByLabelText("Add as applied"));
-	await waitFor(() =>
-		expect(client.mailSync.resolveConfirmation).toHaveBeenCalledWith(
-			{ eventId: "receipt", action: "track" },
-			{ context: { scope: "synthetic-account" } },
-		),
-	);
 });
 
 it("bulk saves selected jobs while keeping the review screen open", async () => {

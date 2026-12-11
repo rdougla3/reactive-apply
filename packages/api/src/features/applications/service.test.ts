@@ -66,6 +66,7 @@ vi.mock("../resume/service", () => ({
 vi.mock("../resume/version-history", () => ({ writeVersion: writeVersionMock }));
 vi.mock("../cover-letters/versions", () => ({ writeLetterVersion: vi.fn() }));
 vi.mock("../cover-letters/service", () => ({ coverLetterService: { getById: vi.fn(), recordSent: vi.fn() } }));
+vi.mock("../mail-sync/service", () => ({ acknowledgeApplicationInquiries: vi.fn() }));
 vi.mock("../storage/service", () => ({
 	getStorageService: () => ({ delete: storageDeleteMock }),
 	uploadFile: uploadFileMock,

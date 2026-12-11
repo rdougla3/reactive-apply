@@ -82,17 +82,17 @@ const TUTORIAL_STEPS: TutorialStep[] = [
 		stepNumber: "04",
 		icon: "envelope-simple",
 		navTitle: () => t`Automate inbox updates`,
-		whereInApp: () => t`Settings → Preferences → Mail sync · Today → Mail to review`,
+		whereInApp: () => t`Settings → Preferences → Mail sync · Today → Needs you & Coming up`,
 		heading: () => t`Connect read-only Gmail or IMAP so receipts, rejections, and interview invites update themselves`,
 		summary: () =>
-			t`Incremental Gmail OAuth (gmail.readonly, gated separately from Sign in with Google) and TLS IMAP connectors scan new messages in memory every ten minutes without storing raw email bodies.`,
+			t`Incremental Gmail OAuth (gmail.readonly, gated separately from Sign in with Google) and TLS IMAP connectors scan new messages in memory every ten minutes without storing raw email bodies, while saving a direct link back to each email in your inbox.`,
 		bullets: [
 			() =>
 				t`When an employer sends an application confirmation email, Reactive Apply matches it to your saved Draft and promotes it to Applied (Under Consideration) automatically.`,
 			() =>
-				t`Submitted a quick application on an external board without creating a draft first? Unmatched receipts appear in Today → Mail to review so you can add or dismiss them in one click.`,
+				t`Submitted a quick application on an external board without creating a draft first? Unmatched receipts appear in Today → Needs you so you can add or dismiss them in one click, or jump straight to the email in your inbox.`,
 			() =>
-				t`Rejection emails update application status automatically, while pre-screens, coding challenges, and interview invites surface at the top of Today and trigger optional Browser Web Push notifications.`,
+				t`Rejection emails update application status automatically, calendar-backed invites appear in Coming up, and pre-screens or coding challenges surface in Needs you with optional Browser Web Push alerts.`,
 		],
 	},
 	{
@@ -803,7 +803,7 @@ function TutorialStepVisual({ stepId }: { stepId: TutorialStepId }) {
 							</span>
 						</div>
 						<p className="mt-1 text-ink-3">
-							<Trans>Flagged in Today → Mail to review with a direct link to the application.</Trans>
+							<Trans>Surfaced in Today → Needs you with direct links to the application and source email.</Trans>
 						</p>
 					</div>
 					<div className="rounded-lg border border-line bg-surface p-3">

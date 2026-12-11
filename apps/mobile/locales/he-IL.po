@@ -816,7 +816,7 @@ msgstr "יש להוסיף ראיון כדי להתכונן"
 msgid "Add an interview to prepare for it."
 msgstr "יש להוסיף ראיון כדי להתכונן אליו."
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Add as applied"
 msgstr ""
 
@@ -1169,8 +1169,13 @@ msgstr "הערות למועמדות"
 msgid "Application profile"
 msgstr "פרופיל מועמדות"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Application receipt"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Application update"
 msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
@@ -1277,6 +1282,10 @@ msgstr "בקש קישור חדש מהאדם ששלח אותו. התגובות ש
 #: src/features/settings/FirstSendSheet.tsx
 msgid "Asks again if the connection changes"
 msgstr "מבקש שוב אם החיבור משתנה"
+
+#: src/features/today/mail.tsx
+msgid "Assessment"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 #: src/features/builder/design/DesignScreen.tsx
@@ -1877,7 +1886,8 @@ msgstr "מאמן"
 msgid "Code, 6 digits"
 msgstr "קוד, 6 ספרות"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Coding challenge"
 msgstr ""
 
@@ -1934,6 +1944,10 @@ msgstr "לפני התשובה, כדאי להשוות להצעות האחרות �
 msgid "Compare offers"
 msgstr "השווה הצעות"
 
+#: src/features/today/mail.tsx
+msgid "Complete assessment for {company}"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "דחוס או הסר תמונות גדולות כדי לשמור על העלאות מהירות."
@@ -1942,6 +1956,10 @@ msgstr "דחוס או הסר תמונות גדולות כדי לשמור על ה
 #: src/features/builder/share/password-screen.tsx
 msgid "Confirm"
 msgstr "אישור"
+
+#: src/features/today/mail.tsx
+msgid "Confirm application to {company}"
+msgstr ""
 
 #: src/features/settings/DeleteAccountDialog.tsx
 msgid "Confirm it's you"
@@ -2254,10 +2272,6 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't load mail. Try again."
-msgstr ""
-
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "לא ניתן לטעון או לשמור עובדות מקורות החיים. נסו שוב."
@@ -2333,6 +2347,10 @@ msgstr "לא ניתן היה להעביר את המסמך לאשפה. אם הו�
 #: src/features/public/ats.tsx
 msgid "Couldn't open that file. Try again."
 msgstr "לא ניתן לפתוח את הקובץ ההוא. יש לנסות שוב."
+
+#: src/features/today/mail.tsx
+msgid "Couldn't open the email link on this device."
+msgstr ""
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't open the posting PDF. Try again."
@@ -2537,8 +2555,12 @@ msgstr "לא ניתן היה לעדכן את המועמדות. נסה שוב."
 msgid "Couldn't update this document. Try again."
 msgstr "לא ניתן לעדכן את המסמך הזה. יש לנסות שוב."
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't update this receipt. Refresh the mail list and try again."
+#: src/features/today/mail.tsx
+msgid "Couldn't update this email item. Try again."
+msgstr ""
+
+#: src/features/today/mail.tsx
+msgid "Couldn't update this receipt. Refresh and try again."
 msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
@@ -2873,7 +2895,7 @@ msgstr "גילוי המשרות משתמש בחיבור לחיפוש ברשת ש
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Dismiss"
 msgstr "לְפַטֵר"
 
@@ -2934,6 +2956,7 @@ msgstr "ללא סינון לפי שכר"
 #: src/features/career/stories.tsx
 #: src/features/documents/import.tsx
 #: src/features/documents/library.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Done"
 msgstr "נַעֲשָׂה"
@@ -3138,6 +3161,10 @@ msgstr "דוא״ל, טלפון, קישורים"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "הטבע את כל הגופנים בעת הייצוא, כדי שהתווים יוצגו כפי שהתכוונת."
+
+#: src/features/today/mail.tsx
+msgid "Employer"
+msgstr "מעסיק"
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3936,10 +3963,12 @@ msgid "interview"
 msgstr "ראיון"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 msgid "Interview"
 msgstr "ראיון"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Interview invite"
 msgstr ""
 
@@ -4469,12 +4498,12 @@ msgstr "מודעת Lumen"
 msgid "Mail sync and push alerts"
 msgstr ""
 
-#: src/features/settings/PreferencesScreen.tsx
-msgid "Mail sync, Link Hub, and job discovery"
+#: src/features/today/mail.tsx
+msgid "Mail sync paused · sign in again to resume updates"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Mail to review"
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
 msgstr ""
 
 #: src/features/builder/design/LayoutScreen.tsx
@@ -4556,6 +4585,10 @@ msgstr "סומן כהוגש. הגרסאות ששלחת נשמרו."
 #: src/features/today/screen.tsx
 msgid "Marked done"
 msgstr "סומן כבוצע"
+
+#: src/features/today/mail.tsx
+msgid "Marked handled"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Match"
@@ -5522,6 +5555,11 @@ msgstr "פתח מועמדות"
 msgid "Open briefing"
 msgstr "פתח תדריך"
 
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Open email"
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Open feedback page"
 msgstr "פתיחת דף המשוב"
@@ -5880,7 +5918,8 @@ msgstr "לתרגל את הסיפור הזה"
 msgid "Practise likely questions aloud"
 msgstr "תרגול שאלות צפויות בקול"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Pre-screen"
 msgstr ""
 
@@ -6204,6 +6243,14 @@ msgstr "קורא בצורה נקייה"
 msgid "Ready"
 msgstr "מוּכָן"
 
+#: src/features/today/mail.tsx
+msgid "Receipt dismissed"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Received emails"
+msgstr ""
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "חיפושים אחרונים"
@@ -6212,6 +6259,11 @@ msgstr "חיפושים אחרונים"
 #: src/features/letters/letter-screen.tsx
 msgid "Recipient"
 msgstr "נמען"
+
+#. placeholder {0}: conn.email
+#: src/features/today/mail.tsx
+msgid "Reconnect {0}"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Reconnect required"
@@ -6236,10 +6288,6 @@ msgstr "בהקלטה. יש להקיש כדי לעצור."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "הקלטות"
-
-#: src/features/job-feed/feed.tsx
-msgid "Recruiter inquiry"
-msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -6430,6 +6478,10 @@ msgstr "נוסחה טיוטת תשובה"
 #: src/features/today/screen.tsx
 msgid "Reply to {0}"
 msgstr "תשובה ל־{0}"
+
+#: src/features/today/mail.tsx
+msgid "Reply to {company}"
+msgstr "להשיב ל־{company}"
 
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Reply to recruiter"
@@ -6843,6 +6895,10 @@ msgstr "כדאי לספר מה קרה כל עוד הזיכרון טרי. המא�
 msgid "Schedule"
 msgstr "תזמון"
 
+#: src/features/today/mail.tsx
+msgid "Schedule interview with {company}"
+msgstr ""
+
 #: src/features/applications/actions.ts
 msgid "Schedule it"
 msgstr "תזמן"
@@ -6865,6 +6921,7 @@ msgid "Screening"
 msgstr "סינון"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Screening call"
 msgstr "שיחת סינון"
@@ -8316,11 +8373,12 @@ msgstr "״{0}״ הוצא מהארכיון"
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "לְבַטֵל"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Unknown employer"
 msgstr ""
 

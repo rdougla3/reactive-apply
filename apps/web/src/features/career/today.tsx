@@ -25,7 +25,7 @@ import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
 import { isolate } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
 import { CareerLoadError } from "./load-state";
-import { useApplicationsNeedingAttention } from "./needs-you";
+import { useApplicationsNeedingAttention, useMailNeedsYou } from "./needs-you";
 import { rollForward, ScheduleSheet, scheduleKind } from "./schedule-sheet";
 import { CollapseRow, useCareerTime, useNow, withQueryUndo } from "./shared";
 import { DocumentThumb } from "@/components/calm/document-thumb";
@@ -44,7 +44,6 @@ import { formatEdited } from "@/features/documents/filter";
 import { useStartDocument } from "@/features/documents/use-start-document";
 import { RecommendedFeed } from "@/features/job-feed/recommended-feed";
 import { useShortcutsPage } from "@/features/keyboard-shortcuts/store";
-import { MailTriageBanner } from "@/features/mail-sync/triage-banner";
 import { useSaveTimezone } from "@/features/settings/use-save-timezone";
 import { getAccountGeneration } from "@/libs/auth/account-scope";
 import { toastError } from "@/libs/error-message";
@@ -89,6 +88,7 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 	const notifications = useQuery(orpc.career.notifications.queryOptions({ input: {} }));
 	const documents = useQuery(orpc.documents.list.queryOptions({ input: { sort: "edited", limit: 2 } }));
 	const applications = useQuery(applicationsListQueryOptions());
+	const mail = useMailNeedsYou();
 	const [showRead, setShowRead] = useState(false);
 	const [pending, setPending] = useState<string[]>([]);
 	// Deleted schedules stay hidden locally until the Undo toast closes; any mutation refetches every query.
@@ -145,8 +145,7 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 	if (documents.data.length === 0 && applications.data.length === 0 && notifications.data.length === 0)
 		return (
 			<>
-				<MailTriageBanner />
-				<FirstRun />
+				<FirstRun now={now} hasMailNeeds={mail.count > 0} />
 				<RecommendedFeed />
 				{sheet}
 			</>
@@ -156,7 +155,6 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 
 	return (
 		<>
-			<MailTriageBanner />
 			{!resultsLead && <InterviewHero now={now} />}
 			{resultsLead ? (
 				<Columns
@@ -250,9 +248,21 @@ function InterviewHero({ now }: { now: Date }) {
 	const ready = (id: string) => briefings.data?.some((item) => item.interviewId === id) ?? false;
 	// The interview you're ready for leads; otherwise the soonest one.
 	const next = interviews.find((event) => ready(event.interview.id)) ?? interviews[0];
+	const nextApplicationId = next?.application.id ?? "";
+	const nextMailEventId = next?.interview.mailEventId;
+	const mailEvents = useQuery({
+		...(orpc.mailSync?.applicationEvents?.queryOptions({ input: { applicationId: nextApplicationId } }) ?? {
+			queryKey: ["mailSync", "applicationEvents", nextApplicationId],
+			queryFn: (): Promise<RouterOutput["mailSync"]["applicationEvents"]> => Promise.resolve([]),
+		}),
+		enabled: Boolean(nextApplicationId && nextMailEventId && orpc.mailSync?.applicationEvents),
+	});
 	if (!next) return null;
 
 	const { application, interview, at } = next;
+	const heroMailUrl = nextMailEventId
+		? (mailEvents.data?.find((item) => item.id === nextMailEventId)?.inboxUrl ?? null)
+		: null;
 	const hasBriefing = ready(interview.id);
 	const days = distance(at, now);
 	const when = `${format(at, { weekday: "long", day: "numeric", month: "short" })}, ${plainTime(at)}`;
@@ -292,6 +302,18 @@ function InterviewHero({ now }: { now: Date }) {
 						<Icon name="calendar-plus" />
 						<Trans>Add to calendar</Trans>
 					</Button>
+					{heroMailUrl && (
+						<Button
+							size="lg"
+							variant="ghost"
+							className={LG}
+							nativeButton={false}
+							render={<a href={heroMailUrl} target="_blank" rel="noopener noreferrer" />}
+						>
+							<Icon name="envelope-simple" />
+							<Trans>Open email</Trans>
+						</Button>
+					)}
 				</>
 			}
 		>
@@ -348,11 +370,54 @@ type NeedsYouProps = {
 	onShowRead?: () => void;
 };
 
-/** The steps you owe on your applications: replies to offers and follow-ups. Interviews are in Coming up. */
-function NeedsYou({ now, compact = false, first = false, readCount = 0, onShowRead }: NeedsYouProps) {
+/** The steps you owe on your applications and inbox events: offers, follow-ups, receipts to confirm and employer requests. */
+export function NeedsYou({ now, compact = false, first = false, readCount = 0, onShowRead }: NeedsYouProps) {
+	const queryClient = useQueryClient();
+	const { when } = useCareerTime();
 	const { attention: owed } = useApplicationsNeedingAttention(now);
-	// Offers lead: they carry a deadline the other side set. The rest keep Applications' order.
-	const attention = owed.toSorted((a, b) => Number(b.step.kind === "offer") - Number(a.step.kind === "offer"));
+	const allApps = useQuery(applicationsListQueryOptions());
+	const mail = useMailNeedsYou();
+	const [hiddenMailIds, setHiddenMailIds] = useState<string[]>([]);
+
+	const resolveReceipt = useMutation({
+		...(orpc.mailSync?.resolveConfirmation?.mutationOptions() ?? {
+			mutationFn: (input: { eventId: string; action: "track" | "dismiss" }) =>
+				client.mailSync.resolveConfirmation(input),
+		}),
+		onSuccess: async () => {
+			await Promise.all([
+				queryClient.invalidateQueries({ queryKey: orpc.mailSync?.key?.() ?? ["mailSync"] }),
+				queryClient.invalidateQueries({ queryKey: orpc.applications.key() }),
+			]);
+		},
+		onError: (error) => toastError(error, t`Couldn't update this receipt. Refresh and try again.`),
+	});
+
+	const dismissWithUndo = (eventId: string, description: string) => {
+		withQueryUndo({
+			queryClient,
+			queryKey: orpc.mailSync.key(),
+			description,
+			errorMessage: t`Couldn't update this email item. Try again.`,
+			prepare: () => prepareRpc(client.mailSync.setEventHandled, { eventId, handled: true }),
+			hide: () => setHiddenMailIds((current) => [...current, eventId]),
+			restore: () => setHiddenMailIds((current) => current.filter((id) => id !== eventId)),
+		});
+	};
+
+	const visiblePending = (mail.pending.data ?? []).filter((event) => !hiddenMailIds.includes(event.id));
+	const visibleInquiries = (mail.inquiries.data ?? []).filter((event) => !hiddenMailIds.includes(event.id));
+	const inquiryAppIds = new Set(
+		visibleInquiries.flatMap((event) => (event.applicationId ? [event.applicationId] : [])),
+	);
+	const appsById = new Map((allApps.data ?? []).map((app) => [app.id, app]));
+
+	// Offers lead: they carry a deadline the other side set. Generic no-reply nudges yield when an active email inquiry exists for that job.
+	const attention = owed
+		.filter(({ application, step }) => !(step.kind === "no-reply" && inquiryAppIds.has(application.id)))
+		.toSorted((a, b) => Number(b.step.kind === "offer") - Number(a.step.kind === "offer"));
+
+	const totalCount = mail.reauth.length + visiblePending.length + visibleInquiries.length + attention.length;
 	const actions = useApplicationActions();
 	const line = useNeedLine();
 	// Phones keep the whole title and its line, one caret: the row opens Messages to draft a note, and Done stays on the application's row in Applications.
@@ -363,11 +428,11 @@ function NeedsYou({ now, compact = false, first = false, readCount = 0, onShowRe
 			<SectionHeading
 				id="needs-you"
 				className={first ? "pt-5" : undefined}
-				note={attention.length ? i18n.number(attention.length) : undefined}
+				note={totalCount ? i18n.number(totalCount) : undefined}
 			>
 				<Trans>Needs you</Trans>
 			</SectionHeading>
-			{attention.length === 0 ? (
+			{totalCount === 0 ? (
 				compact || !onShowRead ? (
 					<EmptyState variant="compact" title={<Trans>You're up to date</Trans>} />
 				) : (
@@ -385,6 +450,126 @@ function NeedsYou({ now, compact = false, first = false, readCount = 0, onShowRe
 				)
 			) : (
 				<List>
+					{mail.reauth.map((conn) => (
+						<ListRow
+							key={`reauth:${conn.id}`}
+							leading={
+								<IconTile>
+									<Icon name="warning-circle" size={20} />
+								</IconTile>
+							}
+							title={t`Reconnect ${isolate(conn.email)}`}
+							subtitle={t`Mail sync paused · sign in again to resume updates`}
+							caret
+							render={<Link to="/dashboard/settings/preferences" />}
+						/>
+					))}
+					{visiblePending.map((event) => {
+						const company = isolate(event.detectedCompany ?? t`Unknown employer`);
+						const role = event.detectedRole ? isolate(event.detectedRole) : t`Application receipt`;
+						return (
+							<ListRow
+								key={`receipt:${event.id}`}
+								leading={<StageDot status="applied">{null}</StageDot>}
+								title={t`Confirm application to ${company}`}
+								subtitle={`${role} · ${when(event.emailReceivedAt)}`}
+								trailing={
+									<div className="flex flex-wrap items-center gap-2">
+										{event.inboxUrl && (
+											<Button
+												size="sm"
+												variant="ghost"
+												nativeButton={false}
+												render={<a href={event.inboxUrl} target="_blank" rel="noopener noreferrer" />}
+											>
+												<Trans>Open email</Trans>
+											</Button>
+										)}
+										<Button
+											size="sm"
+											variant="ghost"
+											disabled={resolveReceipt.isPending}
+											onClick={() => dismissWithUndo(event.id, t`Receipt dismissed`)}
+										>
+											<Trans>Dismiss</Trans>
+										</Button>
+										<Button
+											size="sm"
+											variant="secondary"
+											disabled={resolveReceipt.isPending}
+											onClick={() => resolveReceipt.mutate({ eventId: event.id, action: "track" })}
+										>
+											<Trans>Add as applied</Trans>
+										</Button>
+									</div>
+								}
+							/>
+						);
+					})}
+					{visibleInquiries.map((event) => {
+						const linkedApp = event.applicationId ? appsById.get(event.applicationId) : undefined;
+						const company = isolate(event.detectedCompany ?? linkedApp?.company ?? t`Employer`);
+						const status =
+							linkedApp?.status ?? (event.classification === "interview_invite" ? "interview" : "screening");
+						const title =
+							event.classification === "coding_challenge"
+								? t`Complete assessment for ${company}`
+								: event.classification === "interview_invite"
+									? t`Schedule interview with ${company}`
+									: t`Reply to ${company}`;
+						const kindLabel =
+							event.classification === "coding_challenge"
+								? t`Coding challenge`
+								: event.classification === "pre_screen"
+									? t`Pre-screen`
+									: t`Interview invite`;
+						const roleText = event.detectedRole ?? linkedApp?.role;
+						const subtitle = [kindLabel, roleText ? isolate(roleText) : null, when(event.emailReceivedAt)]
+							.filter(Boolean)
+							.join(" · ");
+
+						return (
+							<ListRow
+								key={`inquiry:${event.id}`}
+								interactive={Boolean(event.applicationId)}
+								leading={<StageDot status={status}>{null}</StageDot>}
+							>
+								<span className="flex min-w-0 flex-1 flex-col gap-px">
+									{event.applicationId ? (
+										<Link
+											to="/dashboard/applications/$applicationId/{-$tab}"
+											params={{
+												applicationId: event.applicationId,
+												tab: event.classification === "interview_invite" ? undefined : "messages",
+											}}
+											search={event.classification === "interview_invite" ? { edit: "interview" } : undefined}
+											className={cn("truncate t-row-title", rowLinkClassName)}
+										>
+											{title}
+										</Link>
+									) : (
+										<span className="truncate t-row-title">{title}</span>
+									)}
+									<span className="truncate text-[13px]/[18px] text-ink-3">{subtitle}</span>
+								</span>
+								<div className="relative z-10 flex shrink-0 items-center gap-2">
+									{event.inboxUrl && (
+										<Button
+											size="sm"
+											variant="ghost"
+											nativeButton={false}
+											render={<a href={event.inboxUrl} target="_blank" rel="noopener noreferrer" />}
+										>
+											<Trans>Open email</Trans>
+										</Button>
+									)}
+									<Button size="sm" variant="ghost" onClick={() => dismissWithUndo(event.id, t`Marked handled`)}>
+										<Trans>Done</Trans>
+									</Button>
+								</div>
+							</ListRow>
+						);
+					})}
 					{attention.map(({ application, step }) => {
 						const { title, subtitle } = line(application, step, compact);
 						const leading = <StageDot status={application.status}>{null}</StageDot>;
@@ -658,18 +843,45 @@ function PickUp({ documents }: { documents: DocumentSummary[] }) {
 
 // ---- Coming up ----
 
-function ComingUp({ now }: { now: Date }) {
+export function ComingUp({ now }: { now: Date }) {
 	const { format, plainTime, timeZone } = useCareerTime();
 	const applications = useQuery(applicationsListQueryOptions());
 	const offers = useQuery(savedOffersQueryOptions());
-	const events = upcomingApplicationEvents(
+	const upcomingMail = useQuery(
+		orpc.mailSync?.upcomingEvents?.queryOptions({ input: {} }) ?? {
+			queryKey: ["mailSync", "upcomingEvents"],
+			queryFn: (): Promise<RouterOutput["mailSync"]["upcomingEvents"]> => Promise.resolve([]),
+			enabled: false,
+		},
+	);
+	const appEvents = upcomingApplicationEvents(
 		applications.data ?? [],
 		offers.data ? latestOfferHints(offers.data) : undefined,
 		now,
 		timeZone,
 	)
 		// Follow-ups that are due already sit in Needs you; the agenda holds calls, interviews and offer deadlines.
-		.filter((event) => event.kind !== "follow-up")
+		.filter((event) => event.kind !== "follow-up");
+
+	type AgendaItem =
+		| { source: "app"; key: string; at: Date; event: (typeof appEvents)[number] }
+		| {
+				source: "mail";
+				key: string;
+				at: Date;
+				mail: NonNullable<typeof upcomingMail.data>[number];
+		  };
+
+	const combined: AgendaItem[] = [
+		...appEvents.map((event) => ({ source: "app" as const, key: event.key, at: event.at, event })),
+		...(upcomingMail.data ?? []).map((mail) => ({
+			source: "mail" as const,
+			key: `mail:${mail.id}`,
+			at: new Date(mail.scheduledAt),
+			mail,
+		})),
+	]
+		.sort((a, b) => a.at.getTime() - b.at.getTime() || a.key.localeCompare(b.key))
 		.slice(0, 4);
 
 	return (
@@ -677,7 +889,7 @@ function ComingUp({ now }: { now: Date }) {
 			<SectionHeading
 				id="coming-up"
 				action={
-					events.length > 0 && (
+					combined.length > 0 && (
 						<Link to="/dashboard/applications" search={{ view: "calendar" }} className="inline-block hover:underline">
 							<Trans>Calendar</Trans>
 						</Link>
@@ -686,14 +898,62 @@ function ComingUp({ now }: { now: Date }) {
 			>
 				<Trans>Coming up</Trans>
 			</SectionHeading>
-			{events.length === 0 ? (
+			{combined.length === 0 ? (
 				<p className="max-w-[36ch] pt-1 text-[13px]/[18px] text-ink-3">
 					<Trans>Interviews, follow-ups and offer deadlines appear here once you save a job.</Trans>
 				</p>
 			) : (
 				<List>
-					{events.map((event) => {
-						const clock = plainTime(event.at);
+					{combined.map((item) => {
+						const clock = plainTime(item.at);
+						const leading = (
+							<DateColumn day={format(item.at, { day: "numeric" })} label={format(item.at, { weekday: "short" })} />
+						);
+						if (item.source === "mail") {
+							const { mail } = item;
+							const kindLabel =
+								mail.classification === "coding_challenge"
+									? t`Assessment`
+									: mail.classification === "pre_screen"
+										? t`Screening call`
+										: t`Interview`;
+							const company = isolate(mail.detectedCompany ?? t`Employer`);
+							return (
+								<ListRow
+									key={item.key}
+									interactive={Boolean(mail.applicationId)}
+									leading={leading}
+									trailing={
+										mail.inboxUrl ? (
+											<Button
+												size="sm"
+												variant="ghost"
+												nativeButton={false}
+												render={<a href={mail.inboxUrl} target="_blank" rel="noopener noreferrer" />}
+											>
+												<Trans>Open email</Trans>
+											</Button>
+										) : undefined
+									}
+								>
+									<span className="flex min-w-0 flex-1 flex-col gap-px">
+										{mail.applicationId ? (
+											<Link
+												to="/dashboard/applications/$applicationId/{-$tab}"
+												params={{ applicationId: mail.applicationId, tab: undefined }}
+												className={cn("truncate t-row-title", rowLinkClassName)}
+											>
+												{company}
+											</Link>
+										) : (
+											<span className="truncate t-row-title">{company}</span>
+										)}
+										<span className="truncate text-[13px]/[18px] text-ink-3">{`${kindLabel} · ${clock}`}</span>
+									</span>
+								</ListRow>
+							);
+						}
+						const { event } = item;
 						const subtitle =
 							event.kind === "interview"
 								? `${interviewStepTitle(event.interview.kind)} · ${clock}`
@@ -704,12 +964,7 @@ function ComingUp({ now }: { now: Date }) {
 							<ListRow
 								key={event.key}
 								// calm: request to lead — DateColumn draws the day over the label; the boards put the weekday on top.
-								leading={
-									<DateColumn
-										day={format(event.at, { day: "numeric" })}
-										label={format(event.at, { weekday: "short" })}
-									/>
-								}
+								leading={leading}
 								title={isolate(event.application.company)}
 								subtitle={subtitle}
 								render={
@@ -904,7 +1159,7 @@ function SchedulesPanel({ deleted, onOpenSchedule }: SchedulesPanelProps) {
 // ---- First run ----
 
 /** A new account: import leads, Start blank is its peer, the sample a quiet third; then where to go next. */
-function FirstRun() {
+function FirstRun({ now, hasMailNeeds }: { now: Date; hasMailNeeds: boolean }) {
 	const { startBlank, trySample, creating } = useStartDocument();
 	const next: { icon: IconName; title: ReactNode; subtitle: ReactNode; link: ReactElement }[] = [
 		{
@@ -974,18 +1229,8 @@ function FirstRun() {
 					</Trans>
 				</span>
 			</HeroCard>
-			<Columns
-				aside={
-					<section aria-labelledby="coming-up">
-						<SectionHeading id="coming-up">
-							<Trans>Coming up</Trans>
-						</SectionHeading>
-						<p className="max-w-[36ch] pt-1 text-[13px]/[18px] text-ink-3">
-							<Trans>Interviews, follow-ups and offer deadlines appear here once you save a job.</Trans>
-						</p>
-					</section>
-				}
-			>
+			<Columns aside={<ComingUp now={now} />}>
+				{hasMailNeeds && <NeedsYou now={now} />}
 				<section aria-labelledby="when-ready">
 					<SectionHeading id="when-ready">
 						<Trans>When you're ready</Trans>

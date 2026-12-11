@@ -172,10 +172,14 @@ export const applicationTimelineEntrySchema = z.discriminatedUnion("type", [
 		followedUp: z
 			.object({ stageEntryId: z.string().min(1).nullable(), kind: z.literal("reply").optional() })
 			.optional(),
+		/** Optional link to the `mail_sync_event` that produced this note so timeline views can open the source email. */
+		mailEventId: z.string().min(1).optional(),
 	}),
 	timelineBaseSchema.extend({
 		type: z.literal("interview"),
 		...interviewDetailsSchema.shape,
+		/** Optional link to the `mail_sync_event` (e.g. `.ics` invite) that produced this interview round. */
+		mailEventId: z.string().min(1).optional(),
 	}),
 ]);
 

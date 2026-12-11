@@ -12,6 +12,7 @@ import { applicationLaneService } from "../applications/lanes";
 import { careerService } from "../career/service";
 import { coverLetterService } from "../cover-letters/service";
 import { feedbackService } from "../feedback/service";
+import { mailSyncService } from "../mail-sync/service";
 import { reportStorageCleanupSummary, runStorageCleanup } from "../storage/cleanup";
 import { revokeAppleAuthorization } from "./apple-revocation";
 import { exportAccountUploads } from "./export-uploads";
@@ -187,6 +188,7 @@ export const authService = {
 			},
 			applicationProfile: await applicationProfileService.get(input.userId),
 			feedback: await feedbackService.exportData(input.userId),
+			mailSync: await mailSyncService.exportData(input.userId),
 		};
 		return {
 			...result,

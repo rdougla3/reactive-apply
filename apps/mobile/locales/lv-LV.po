@@ -816,7 +816,7 @@ msgstr "Pievienojiet interviju, lai sagatavotos"
 msgid "Add an interview to prepare for it."
 msgstr "Pievienojiet interviju, lai tai sagatavotos."
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Add as applied"
 msgstr ""
 
@@ -1169,8 +1169,13 @@ msgstr "Pieteikuma piezīmes"
 msgid "Application profile"
 msgstr "Pieteikšanās profils"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Application receipt"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Application update"
 msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
@@ -1277,6 +1282,10 @@ msgstr "Lūdziet nosūtītājam jaunu saiti. Jūsu atstātie komentāri joprojā
 #: src/features/settings/FirstSendSheet.tsx
 msgid "Asks again if the connection changes"
 msgstr "Jautā vēlreiz, ja savienojums mainās"
+
+#: src/features/today/mail.tsx
+msgid "Assessment"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 #: src/features/builder/design/DesignScreen.tsx
@@ -1877,7 +1886,8 @@ msgstr "Konsultants"
 msgid "Code, 6 digits"
 msgstr "6 ciparu kods"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Coding challenge"
 msgstr ""
 
@@ -1934,6 +1944,10 @@ msgstr "Pirms atbildes salīdziniet ar citiem piedāvājumiem."
 msgid "Compare offers"
 msgstr "Salīdzināt piedāvājumus"
 
+#: src/features/today/mail.tsx
+msgid "Complete assessment for {company}"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "Saspiediet vai noņemiet lielus attēlus, lai augšupielāde būtu ātra."
@@ -1942,6 +1956,10 @@ msgstr "Saspiediet vai noņemiet lielus attēlus, lai augšupielāde būtu ātra
 #: src/features/builder/share/password-screen.tsx
 msgid "Confirm"
 msgstr "Apstiprināt"
+
+#: src/features/today/mail.tsx
+msgid "Confirm application to {company}"
+msgstr ""
 
 #: src/features/settings/DeleteAccountDialog.tsx
 msgid "Confirm it's you"
@@ -2254,10 +2272,6 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't load mail. Try again."
-msgstr ""
-
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "Neizdevās ielādēt vai saglabāt CV faktus. Mēģiniet vēlreiz."
@@ -2333,6 +2347,10 @@ msgstr "Neizdevās pārvietot dokumentu uz miskasti. Ja tas ir bloķēts, vispir
 #: src/features/public/ats.tsx
 msgid "Couldn't open that file. Try again."
 msgstr "Neizdevās atvērt failu. Mēģiniet vēlreiz."
+
+#: src/features/today/mail.tsx
+msgid "Couldn't open the email link on this device."
+msgstr ""
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't open the posting PDF. Try again."
@@ -2537,8 +2555,12 @@ msgstr "Nevarēja atjaunināt pieteikumu. Mēģiniet vēlreiz."
 msgid "Couldn't update this document. Try again."
 msgstr "Neizdevās atjaunināt dokumentu. Mēģiniet vēlreiz."
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't update this receipt. Refresh the mail list and try again."
+#: src/features/today/mail.tsx
+msgid "Couldn't update this email item. Try again."
+msgstr ""
+
+#: src/features/today/mail.tsx
+msgid "Couldn't update this receipt. Refresh and try again."
 msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
@@ -2873,7 +2895,7 @@ msgstr "Automātiskā meklēšana izmanto servera administratora iestatīto tīm
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Dismiss"
 msgstr "Noraidīt"
 
@@ -2934,6 +2956,7 @@ msgstr "Nefiltrēt pēc atalgojuma"
 #: src/features/career/stories.tsx
 #: src/features/documents/import.tsx
 #: src/features/documents/library.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Done"
 msgstr "Gatavs"
@@ -3138,6 +3161,10 @@ msgstr "E-pasts, tālrunis, saites"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "Eksportējot iegultiet visus fontus, lai rakstzīmes tiktu attēlotas tā, kā iecerēts."
+
+#: src/features/today/mail.tsx
+msgid "Employer"
+msgstr "Darba devējs"
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3936,10 +3963,12 @@ msgid "interview"
 msgstr "intervija"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 msgid "Interview"
 msgstr "Intervija"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Interview invite"
 msgstr ""
 
@@ -4469,12 +4498,12 @@ msgstr "Lumen sludinājums"
 msgid "Mail sync and push alerts"
 msgstr ""
 
-#: src/features/settings/PreferencesScreen.tsx
-msgid "Mail sync, Link Hub, and job discovery"
+#: src/features/today/mail.tsx
+msgid "Mail sync paused · sign in again to resume updates"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Mail to review"
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
 msgstr ""
 
 #: src/features/builder/design/LayoutScreen.tsx
@@ -4556,6 +4585,10 @@ msgstr "Atzīmēts kā pieteikts. Nosūtītās versijas ir saglabātas."
 #: src/features/today/screen.tsx
 msgid "Marked done"
 msgstr "Atzīmēts kā pabeigts"
+
+#: src/features/today/mail.tsx
+msgid "Marked handled"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Match"
@@ -5522,6 +5555,11 @@ msgstr "Atvērt pieteikumu"
 msgid "Open briefing"
 msgstr "Atvērt atgādni"
 
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Open email"
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Open feedback page"
 msgstr "Atvērt atsauksmju lapu"
@@ -5880,7 +5918,8 @@ msgstr "Vingrināties ar šo stāstu"
 msgid "Practise likely questions aloud"
 msgstr "Trenējiet iespējamos jautājumus skaļi"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Pre-screen"
 msgstr ""
 
@@ -6204,6 +6243,14 @@ msgstr "Lasa tīri"
 msgid "Ready"
 msgstr "Gatavs"
 
+#: src/features/today/mail.tsx
+msgid "Receipt dismissed"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Received emails"
+msgstr ""
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Nesenie meklējumi"
@@ -6212,6 +6259,11 @@ msgstr "Nesenie meklējumi"
 #: src/features/letters/letter-screen.tsx
 msgid "Recipient"
 msgstr "Saņēmējs"
+
+#. placeholder {0}: conn.email
+#: src/features/today/mail.tsx
+msgid "Reconnect {0}"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Reconnect required"
@@ -6236,10 +6288,6 @@ msgstr "Notiek ieraksts. Pieskarieties, lai apturētu."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "ieraksti"
-
-#: src/features/job-feed/feed.tsx
-msgid "Recruiter inquiry"
-msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -6430,6 +6478,10 @@ msgstr "Atbilde sagatavota"
 #: src/features/today/screen.tsx
 msgid "Reply to {0}"
 msgstr "Atbildēt {0}"
+
+#: src/features/today/mail.tsx
+msgid "Reply to {company}"
+msgstr "Atbildēt uzņēmumam {company}"
 
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Reply to recruiter"
@@ -6843,6 +6895,10 @@ msgstr "Pastāstiet, kas notika, kamēr vēl labi atceraties. Treneris saglabā 
 msgid "Schedule"
 msgstr "Grafiks"
 
+#: src/features/today/mail.tsx
+msgid "Schedule interview with {company}"
+msgstr ""
+
 #: src/features/applications/actions.ts
 msgid "Schedule it"
 msgstr "Ieplānot to"
@@ -6865,6 +6921,7 @@ msgid "Screening"
 msgstr "Skrīnings"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Screening call"
 msgstr "Atlases zvans"
@@ -8316,11 +8373,12 @@ msgstr "“{0}” atjaunots no arhīva"
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "Atsaukt"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Unknown employer"
 msgstr ""
 

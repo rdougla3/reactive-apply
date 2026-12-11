@@ -411,6 +411,43 @@ export const authRouter = {
 						events: z.array(createSelectSchema(schema.feedbackEvent).omit({ userId: true })),
 					})
 					.optional(),
+				mailSync: z
+					.object({
+						connections: z.array(
+							z.object({
+								id: z.string(),
+								provider: z.enum(["gmail", "imap"]),
+								email: z.string(),
+								status: z.enum(["active", "reauth_required", "paused"]),
+								lookbackDays: z.number(),
+								backfillRequestedDays: z.number().nullable(),
+								lastSyncedAt: z.string().nullable(),
+								lastError: z.string().nullable(),
+							}),
+						),
+						events: z.array(
+							z.object({
+								id: z.string(),
+								mailConnectionId: z.string(),
+								applicationId: z.string().nullable(),
+								classification: z.string(),
+								detectedCompany: z.string().nullable(),
+								detectedRole: z.string().nullable(),
+								summary: z.string().nullable(),
+								inboxUrl: z.string().nullable(),
+								messageId: z.string().nullable(),
+								provider: z.enum(["gmail", "imap"]).nullable(),
+								scheduledAt: z.string().nullable(),
+								durationMinutes: z.number().nullable(),
+								requiresConfirmation: z.boolean(),
+								confirmedAt: z.string().nullable(),
+								handledAt: z.string().nullable(),
+								dismissedAt: z.string().nullable(),
+								emailReceivedAt: z.string(),
+							}),
+						),
+					})
+					.optional(),
 			}),
 		)
 		.handler(({ context, input, signal }) => {

@@ -816,7 +816,7 @@ msgstr "Lägg till en intervju att förbereda"
 msgid "Add an interview to prepare for it."
 msgstr "Lägg till en intervju för att förbereda dig."
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Add as applied"
 msgstr ""
 
@@ -1169,8 +1169,13 @@ msgstr "Ansökningsanteckningar"
 msgid "Application profile"
 msgstr "Ansökningsprofil"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Application receipt"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Application update"
 msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
@@ -1277,6 +1282,10 @@ msgstr "Be personen som skickade den om en ny länk. Kommentarerna du lämnade f
 #: src/features/settings/FirstSendSheet.tsx
 msgid "Asks again if the connection changes"
 msgstr "Frågar igen om anslutningen ändras"
+
+#: src/features/today/mail.tsx
+msgid "Assessment"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 #: src/features/builder/design/DesignScreen.tsx
@@ -1877,7 +1886,8 @@ msgstr "Coach"
 msgid "Code, 6 digits"
 msgstr "Kod, 6 siffror"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Coding challenge"
 msgstr ""
 
@@ -1934,6 +1944,10 @@ msgstr "Jämför med andra erbjudanden innan du svarar."
 msgid "Compare offers"
 msgstr "Jämför erbjudanden"
 
+#: src/features/today/mail.tsx
+msgid "Complete assessment for {company}"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "Komprimera eller ta bort stora bilder för att hålla uppladdningar snabba."
@@ -1942,6 +1956,10 @@ msgstr "Komprimera eller ta bort stora bilder för att hålla uppladdningar snab
 #: src/features/builder/share/password-screen.tsx
 msgid "Confirm"
 msgstr "Bekräfta"
+
+#: src/features/today/mail.tsx
+msgid "Confirm application to {company}"
+msgstr ""
 
 #: src/features/settings/DeleteAccountDialog.tsx
 msgid "Confirm it's you"
@@ -2254,10 +2272,6 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't load mail. Try again."
-msgstr ""
-
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "Kunde inte läsa in eller spara CV-fakta. Försök igen."
@@ -2333,6 +2347,10 @@ msgstr "Det gick inte att flytta dokumentet till papperskorgen. Lås upp det fö
 #: src/features/public/ats.tsx
 msgid "Couldn't open that file. Try again."
 msgstr "Kunde inte öppna filen. Försök igen."
+
+#: src/features/today/mail.tsx
+msgid "Couldn't open the email link on this device."
+msgstr ""
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't open the posting PDF. Try again."
@@ -2537,8 +2555,12 @@ msgstr "Det gick inte att uppdatera ansökan. Försök igen."
 msgid "Couldn't update this document. Try again."
 msgstr "Kunde inte uppdatera dokumentet. Försök igen."
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't update this receipt. Refresh the mail list and try again."
+#: src/features/today/mail.tsx
+msgid "Couldn't update this email item. Try again."
+msgstr ""
+
+#: src/features/today/mail.tsx
+msgid "Couldn't update this receipt. Refresh and try again."
 msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
@@ -2873,7 +2895,7 @@ msgstr "Upptäck använder webbsökanslutningen som serveradministratören har s
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Dismiss"
 msgstr "Avfärda"
 
@@ -2934,6 +2956,7 @@ msgstr "Filtrera inte på lön"
 #: src/features/career/stories.tsx
 #: src/features/documents/import.tsx
 #: src/features/documents/library.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Done"
 msgstr "Gjort"
@@ -3138,6 +3161,10 @@ msgstr "E-post, telefon, länkar"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "Bädda in alla typsnitt vid export, så att tecknen visas som du avsett."
+
+#: src/features/today/mail.tsx
+msgid "Employer"
+msgstr "Arbetsgivare"
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3936,10 +3963,12 @@ msgid "interview"
 msgstr "intervju"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 msgid "Interview"
 msgstr "Intervju"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Interview invite"
 msgstr ""
 
@@ -4469,12 +4498,12 @@ msgstr "Lumen-annons"
 msgid "Mail sync and push alerts"
 msgstr ""
 
-#: src/features/settings/PreferencesScreen.tsx
-msgid "Mail sync, Link Hub, and job discovery"
+#: src/features/today/mail.tsx
+msgid "Mail sync paused · sign in again to resume updates"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Mail to review"
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
 msgstr ""
 
 #: src/features/builder/design/LayoutScreen.tsx
@@ -4556,6 +4585,10 @@ msgstr "Markerad som ansökt. Versionerna du skickade sparas."
 #: src/features/today/screen.tsx
 msgid "Marked done"
 msgstr "Markerat som klart"
+
+#: src/features/today/mail.tsx
+msgid "Marked handled"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Match"
@@ -5522,6 +5555,11 @@ msgstr "Öppna ansökan"
 msgid "Open briefing"
 msgstr "Öppna genomgången"
 
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Open email"
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Open feedback page"
 msgstr "Öppna sidan för återkoppling"
@@ -5880,7 +5918,8 @@ msgstr "Öva på den här berättelsen"
 msgid "Practise likely questions aloud"
 msgstr "Öva på troliga frågor högt"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Pre-screen"
 msgstr ""
 
@@ -6204,6 +6243,14 @@ msgstr "Läser rent"
 msgid "Ready"
 msgstr "Redo"
 
+#: src/features/today/mail.tsx
+msgid "Receipt dismissed"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Received emails"
+msgstr ""
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Senaste sökningar"
@@ -6212,6 +6259,11 @@ msgstr "Senaste sökningar"
 #: src/features/letters/letter-screen.tsx
 msgid "Recipient"
 msgstr "Mottagare"
+
+#. placeholder {0}: conn.email
+#: src/features/today/mail.tsx
+msgid "Reconnect {0}"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Reconnect required"
@@ -6236,10 +6288,6 @@ msgstr "Spelar in. Tryck för att stoppa."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "inspelningar"
-
-#: src/features/job-feed/feed.tsx
-msgid "Recruiter inquiry"
-msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -6430,6 +6478,10 @@ msgstr "Svarsutkast klart"
 #: src/features/today/screen.tsx
 msgid "Reply to {0}"
 msgstr "Svara {0}"
+
+#: src/features/today/mail.tsx
+msgid "Reply to {company}"
+msgstr "Svara {company}"
 
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Reply to recruiter"
@@ -6843,6 +6895,10 @@ msgstr "Berätta vad som hände medan du minns det. Coachen sparar fakta och ber
 msgid "Schedule"
 msgstr "Schema"
 
+#: src/features/today/mail.tsx
+msgid "Schedule interview with {company}"
+msgstr ""
+
 #: src/features/applications/actions.ts
 msgid "Schedule it"
 msgstr "Schemalägg den"
@@ -6865,6 +6921,7 @@ msgid "Screening"
 msgstr "Inledande intervju"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Screening call"
 msgstr "Inledande samtal"
@@ -8316,11 +8373,12 @@ msgstr "”{0}” har återställts från arkivet"
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "Ångra"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Unknown employer"
 msgstr ""
 

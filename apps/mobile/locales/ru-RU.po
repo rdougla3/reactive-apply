@@ -816,7 +816,7 @@ msgstr "Добавьте собеседование для подготовки"
 msgid "Add an interview to prepare for it."
 msgstr "Добавьте собеседование, чтобы подготовиться к нему."
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Add as applied"
 msgstr ""
 
@@ -1169,8 +1169,13 @@ msgstr "Заметки об отклике"
 msgid "Application profile"
 msgstr "Профиль для откликов"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Application receipt"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Application update"
 msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
@@ -1277,6 +1282,10 @@ msgstr "Попросите отправителя прислать новую с
 #: src/features/settings/FirstSendSheet.tsx
 msgid "Asks again if the connection changes"
 msgstr "Запросит снова при смене подключения"
+
+#: src/features/today/mail.tsx
+msgid "Assessment"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 #: src/features/builder/design/DesignScreen.tsx
@@ -1877,7 +1886,8 @@ msgstr "Коуч"
 msgid "Code, 6 digits"
 msgstr "Код из 6 цифр"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Coding challenge"
 msgstr ""
 
@@ -1934,6 +1944,10 @@ msgstr "Сравните с другими предложениями перед
 msgid "Compare offers"
 msgstr "Сравнить предложения"
 
+#: src/features/today/mail.tsx
+msgid "Complete assessment for {company}"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "Сожмите или удалите крупные изображения, чтобы загрузка была быстрой."
@@ -1942,6 +1956,10 @@ msgstr "Сожмите или удалите крупные изображени
 #: src/features/builder/share/password-screen.tsx
 msgid "Confirm"
 msgstr "Подтвердить"
+
+#: src/features/today/mail.tsx
+msgid "Confirm application to {company}"
+msgstr ""
 
 #: src/features/settings/DeleteAccountDialog.tsx
 msgid "Confirm it's you"
@@ -2254,10 +2272,6 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't load mail. Try again."
-msgstr ""
-
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "Не удалось загрузить или сохранить факты из резюме. Попробуйте ещё раз."
@@ -2333,6 +2347,10 @@ msgstr "Не удалось отправить документ в корзин�
 #: src/features/public/ats.tsx
 msgid "Couldn't open that file. Try again."
 msgstr "Не удалось открыть файл. Повторите попытку."
+
+#: src/features/today/mail.tsx
+msgid "Couldn't open the email link on this device."
+msgstr ""
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't open the posting PDF. Try again."
@@ -2537,8 +2555,12 @@ msgstr "Не удалось обновить заявку. Попробуйте 
 msgid "Couldn't update this document. Try again."
 msgstr "Не удалось обновить документ. Повторите попытку."
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't update this receipt. Refresh the mail list and try again."
+#: src/features/today/mail.tsx
+msgid "Couldn't update this email item. Try again."
+msgstr ""
+
+#: src/features/today/mail.tsx
+msgid "Couldn't update this receipt. Refresh and try again."
 msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
@@ -2873,7 +2895,7 @@ msgstr "Поиск использует веб-подключение, наст�
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Dismiss"
 msgstr "Закрыть"
 
@@ -2934,6 +2956,7 @@ msgstr "Не фильтровать по зарплате"
 #: src/features/career/stories.tsx
 #: src/features/documents/import.tsx
 #: src/features/documents/library.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Done"
 msgstr "Сделанный"
@@ -3138,6 +3161,10 @@ msgstr "Эл. почта, телефон, ссылки"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "Встраивайте все шрифты при экспорте, чтобы символы отображались так, как задумано."
+
+#: src/features/today/mail.tsx
+msgid "Employer"
+msgstr "Работодатель"
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3936,10 +3963,12 @@ msgid "interview"
 msgstr "собеседование"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 msgid "Interview"
 msgstr "Собеседование"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Interview invite"
 msgstr ""
 
@@ -4469,12 +4498,12 @@ msgstr "Вакансия Lumen"
 msgid "Mail sync and push alerts"
 msgstr ""
 
-#: src/features/settings/PreferencesScreen.tsx
-msgid "Mail sync, Link Hub, and job discovery"
+#: src/features/today/mail.tsx
+msgid "Mail sync paused · sign in again to resume updates"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Mail to review"
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
 msgstr ""
 
 #: src/features/builder/design/LayoutScreen.tsx
@@ -4556,6 +4585,10 @@ msgstr "Отклик отмечен отправленным. Отправлен
 #: src/features/today/screen.tsx
 msgid "Marked done"
 msgstr "Отмечено выполненным"
+
+#: src/features/today/mail.tsx
+msgid "Marked handled"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Match"
@@ -5522,6 +5555,11 @@ msgstr "Открыть заявку"
 msgid "Open briefing"
 msgstr "Открыть брифинг"
 
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Open email"
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Open feedback page"
 msgstr "Открыть страницу отзывов"
@@ -5880,7 +5918,8 @@ msgstr "Отработать эту историю"
 msgid "Practise likely questions aloud"
 msgstr "Отрепетируйте вероятные вопросы вслух"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Pre-screen"
 msgstr ""
 
@@ -6204,6 +6243,14 @@ msgstr "Читает чисто"
 msgid "Ready"
 msgstr "Готовый"
 
+#: src/features/today/mail.tsx
+msgid "Receipt dismissed"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Received emails"
+msgstr ""
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Недавние поиски"
@@ -6212,6 +6259,11 @@ msgstr "Недавние поиски"
 #: src/features/letters/letter-screen.tsx
 msgid "Recipient"
 msgstr "Получатель"
+
+#. placeholder {0}: conn.email
+#: src/features/today/mail.tsx
+msgid "Reconnect {0}"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Reconnect required"
@@ -6236,10 +6288,6 @@ msgstr "Идёт запись. Нажмите для остановки."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "записи"
-
-#: src/features/job-feed/feed.tsx
-msgid "Recruiter inquiry"
-msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -6430,6 +6478,10 @@ msgstr "Ответ составлен"
 #: src/features/today/screen.tsx
 msgid "Reply to {0}"
 msgstr "Ответить {0}"
+
+#: src/features/today/mail.tsx
+msgid "Reply to {company}"
+msgstr "Ответить {company}"
 
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Reply to recruiter"
@@ -6843,6 +6895,10 @@ msgstr "Расскажите о случившемся, пока воспоми�
 msgid "Schedule"
 msgstr "Расписание"
 
+#: src/features/today/mail.tsx
+msgid "Schedule interview with {company}"
+msgstr ""
+
 #: src/features/applications/actions.ts
 msgid "Schedule it"
 msgstr "Запланировать"
@@ -6865,6 +6921,7 @@ msgid "Screening"
 msgstr "Скрининг"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Screening call"
 msgstr "Предварительный звонок"
@@ -8316,11 +8373,12 @@ msgstr "«{0}» возвращён из архива"
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "Отменить"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Unknown employer"
 msgstr ""
 

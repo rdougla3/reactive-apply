@@ -816,7 +816,7 @@ msgstr "برای آماده‌سازی، مصاحبه‌ای اضافه کنید
 msgid "Add an interview to prepare for it."
 msgstr "برای آمادگی مصاحبه، آن را اضافه کنید."
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Add as applied"
 msgstr ""
 
@@ -1169,8 +1169,13 @@ msgstr "یادداشت‌های درخواست شغلی"
 msgid "Application profile"
 msgstr "نمایه درخواست شغلی"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Application receipt"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Application update"
 msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
@@ -1277,6 +1282,10 @@ msgstr "از کسی که لینک را فرستاده، لینک جدید بگی
 #: src/features/settings/FirstSendSheet.tsx
 msgid "Asks again if the connection changes"
 msgstr "اگر اتصال تغییر کند دوباره می‌پرسد"
+
+#: src/features/today/mail.tsx
+msgid "Assessment"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 #: src/features/builder/design/DesignScreen.tsx
@@ -1877,7 +1886,8 @@ msgstr "مربی"
 msgid "Code, 6 digits"
 msgstr "کد ۶ رقمی"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Coding challenge"
 msgstr ""
 
@@ -1934,6 +1944,10 @@ msgstr "پیش از پاسخ، آن را با پیشنهادهای دیگرتا�
 msgid "Compare offers"
 msgstr "مقایسهٔ پیشنهادها"
 
+#: src/features/today/mail.tsx
+msgid "Complete assessment for {company}"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "برای سریع نگه داشتن آپلود، تصاویر بزرگ را فشرده یا حذف کنید."
@@ -1942,6 +1956,10 @@ msgstr "برای سریع نگه داشتن آپلود، تصاویر بزرگ �
 #: src/features/builder/share/password-screen.tsx
 msgid "Confirm"
 msgstr "تأیید"
+
+#: src/features/today/mail.tsx
+msgid "Confirm application to {company}"
+msgstr ""
 
 #: src/features/settings/DeleteAccountDialog.tsx
 msgid "Confirm it's you"
@@ -2254,10 +2272,6 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't load mail. Try again."
-msgstr ""
-
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "بارگیری یا ذخیره اطلاعات رزومه ممکن نشد. دوباره تلاش کنید."
@@ -2333,6 +2347,10 @@ msgstr "انتقال سند به سطل زباله ممکن نشد. اگر سن�
 #: src/features/public/ats.tsx
 msgid "Couldn't open that file. Try again."
 msgstr "باز کردن آن فایل ممکن نشد. دوباره امتحان کنید."
+
+#: src/features/today/mail.tsx
+msgid "Couldn't open the email link on this device."
+msgstr ""
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't open the posting PDF. Try again."
@@ -2537,8 +2555,12 @@ msgstr "به‌روزرسانی درخواست ممکن نشد. دوباره ا�
 msgid "Couldn't update this document. Try again."
 msgstr "به‌روزرسانی این سند ممکن نشد. دوباره امتحان کنید."
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't update this receipt. Refresh the mail list and try again."
+#: src/features/today/mail.tsx
+msgid "Couldn't update this email item. Try again."
+msgstr ""
+
+#: src/features/today/mail.tsx
+msgid "Couldn't update this receipt. Refresh and try again."
 msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
@@ -2873,7 +2895,7 @@ msgstr "کشف فرصت‌ها از اتصال جست‌وجوی وب پیکرب
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Dismiss"
 msgstr "رد کردن"
 
@@ -2934,6 +2956,7 @@ msgstr "فیلتر نکردن بر اساس حقوق"
 #: src/features/career/stories.tsx
 #: src/features/documents/import.tsx
 #: src/features/documents/library.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Done"
 msgstr "انجام شد"
@@ -3138,6 +3161,10 @@ msgstr "ایمیل، تلفن، پیوندها"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "هنگام خروجی گرفتن همهٔ فونت‌ها را جاسازی کنید تا نویسه‌ها همان‌طور که می‌خواهید نمایش داده شوند."
+
+#: src/features/today/mail.tsx
+msgid "Employer"
+msgstr "کارفرما"
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3936,10 +3963,12 @@ msgid "interview"
 msgstr "مصاحبه"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 msgid "Interview"
 msgstr "مصاحبه"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Interview invite"
 msgstr ""
 
@@ -4469,12 +4498,12 @@ msgstr "آگهی Lumen"
 msgid "Mail sync and push alerts"
 msgstr ""
 
-#: src/features/settings/PreferencesScreen.tsx
-msgid "Mail sync, Link Hub, and job discovery"
+#: src/features/today/mail.tsx
+msgid "Mail sync paused · sign in again to resume updates"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Mail to review"
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
 msgstr ""
 
 #: src/features/builder/design/LayoutScreen.tsx
@@ -4556,6 +4585,10 @@ msgstr "به‌عنوان ارسال‌شده علامت خورد. نسخه‌ه
 #: src/features/today/screen.tsx
 msgid "Marked done"
 msgstr "انجام‌شده علامت خورد"
+
+#: src/features/today/mail.tsx
+msgid "Marked handled"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Match"
@@ -5522,6 +5555,11 @@ msgstr "درخواست کار را باز کنید"
 msgid "Open briefing"
 msgstr "باز کردن گزارش توجیهی"
 
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Open email"
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Open feedback page"
 msgstr "باز کردن صفحهٔ بازخورد"
@@ -5880,7 +5918,8 @@ msgstr "تمرین این داستان"
 msgid "Practise likely questions aloud"
 msgstr "تمرین پرسش‌های احتمالی با صدای بلند"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Pre-screen"
 msgstr ""
 
@@ -6204,6 +6243,14 @@ msgstr "تمیز می خواند"
 msgid "Ready"
 msgstr "آماده است"
 
+#: src/features/today/mail.tsx
+msgid "Receipt dismissed"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Received emails"
+msgstr ""
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "جست‌وجوهای اخیر"
@@ -6212,6 +6259,11 @@ msgstr "جست‌وجوهای اخیر"
 #: src/features/letters/letter-screen.tsx
 msgid "Recipient"
 msgstr "گیرنده"
+
+#. placeholder {0}: conn.email
+#: src/features/today/mail.tsx
+msgid "Reconnect {0}"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Reconnect required"
@@ -6236,10 +6288,6 @@ msgstr "در حال ضبط. برای توقف بزنید."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "ضبط‌ها"
-
-#: src/features/job-feed/feed.tsx
-msgid "Recruiter inquiry"
-msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -6430,6 +6478,10 @@ msgstr "پیش‌نویس پاسخ آماده شد"
 #: src/features/today/screen.tsx
 msgid "Reply to {0}"
 msgstr "پاسخ به {0}"
+
+#: src/features/today/mail.tsx
+msgid "Reply to {company}"
+msgstr "پاسخ به {company}"
 
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Reply to recruiter"
@@ -6843,6 +6895,10 @@ msgstr "تا خاطره‌اش تازه است بگویید چه اتفاقی ا
 msgid "Schedule"
 msgstr "زمان‌بندی"
 
+#: src/features/today/mail.tsx
+msgid "Schedule interview with {company}"
+msgstr ""
+
 #: src/features/applications/actions.ts
 msgid "Schedule it"
 msgstr "زمان‌بندی‌اش کنید"
@@ -6865,6 +6921,7 @@ msgid "Screening"
 msgstr "غربالگری"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Screening call"
 msgstr "تماس ارزیابی اولیه"
@@ -8316,11 +8373,12 @@ msgstr "«{0}» از بایگانی خارج شد"
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "لغو"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Unknown employer"
 msgstr ""
 

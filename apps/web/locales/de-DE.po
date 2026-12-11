@@ -2720,7 +2720,7 @@ msgstr "Bewerbung hinzufügen"
 msgid "Add as a new stage"
 msgstr "Als neue Phase hinzufügen"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
 msgid "Add as applied"
 msgstr ""
 
@@ -3466,8 +3466,13 @@ msgstr "Bewerbungsprofil"
 msgid "Application progress"
 msgstr "Bewerbungsfortschritt"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
 msgid "Application receipt"
+msgstr ""
+
+#: src/features/career/workspace/messages.tsx
+msgid "Application update"
 msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
@@ -3791,6 +3796,10 @@ msgstr "Bittet Sie, die Antworten und Dokumente zu bestätigen, zeichnet sie dan
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Aspect ratio"
 msgstr "Seitenverhältnis"
+
+#: src/features/career/today.tsx
+msgid "Assessment"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 #: src/features/assistant/assistant-panel.tsx
@@ -5236,7 +5245,8 @@ msgstr "Coach"
 msgid "Code"
 msgstr "Code"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
 msgid "Coding challenge"
 msgstr ""
 
@@ -5408,6 +5418,10 @@ msgstr "Gleicht Ihren Lebenslauf mit der Stellenausschreibung ab"
 msgid "Complete {0} before saving."
 msgstr "Vervollständige {0} vor dem Speichern."
 
+#: src/features/career/today.tsx
+msgid "Complete assessment for {company}"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "Komprimieren oder entfernen Sie große Bilder, damit Uploads schnell bleiben."
@@ -5423,6 +5437,10 @@ msgstr "Bedingungen nicht angegeben"
 #: src/hooks/use-confirm.tsx
 msgid "Confirm"
 msgstr "Bestätigen"
+
+#: src/features/career/today.tsx
+msgid "Confirm application to {company}"
+msgstr ""
 
 #: src/features/auth/email-text.ts
 msgid "Confirm email"
@@ -6728,12 +6746,16 @@ msgstr "Die Vorschau konnte nicht aktualisiert werden. Die letzte funktionierend
 msgid "Couldn't update the timeline. Try again."
 msgstr "Die Zeitleiste konnte nicht aktualisiert werden. Versuchen Sie es erneut."
 
+#: src/features/career/today.tsx
+msgid "Couldn't update this email item. Try again."
+msgstr ""
+
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "Couldn't update this letter's versions. Try again."
 msgstr "Die Versionen dieses Anschreibens konnten nicht aktualisiert werden. Versuchen Sie es erneut."
 
-#: src/features/mail-sync/triage-banner.tsx
-msgid "Couldn't update this receipt. Refresh the mail list and try again."
+#: src/features/career/today.tsx
+msgid "Couldn't update this receipt. Refresh and try again."
 msgstr ""
 
 #: src/features/resume/editor/write/picture-settings.tsx
@@ -7580,8 +7602,8 @@ msgid "Discovery preferences saved"
 msgstr ""
 
 #: src/features/career/shared.tsx
+#: src/features/career/today.tsx
 #: src/features/career/workspace/messages.tsx
-#: src/features/mail-sync/triage-banner.tsx
 #: src/features/resume/editor/write/write-panel.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -8298,6 +8320,7 @@ msgstr "Senden Sie eine E-Mail an den Personalvermittler"
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "Betten Sie beim Export alle Schriftarten ein, damit Zeichen wie beabsichtigt dargestellt werden."
 
+#: src/features/career/today.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Employer"
 msgstr "Arbeitgeber"
@@ -9048,10 +9071,6 @@ msgstr "Korrigieren Sie diese im Editor"
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Fix these in the file, or leave their columns out"
 msgstr "Beheben Sie dies in der Datei oder lassen Sie die Spalten weg"
-
-#: src/features/homepage/page.tsx
-msgid "Flagged in Today → Mail to review with a direct link to the application."
-msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
@@ -10321,7 +10340,7 @@ msgid "Increase line spacing so two lines are not merged into one."
 msgstr "Erhöhen Sie den Zeilenabstand, damit zwei Zeilen nicht zu einer verschmelzen."
 
 #: src/features/homepage/page.tsx
-msgid "Incremental Gmail OAuth (gmail.readonly, gated separately from Sign in with Google) and TLS IMAP connectors scan new messages in memory every ten minutes without storing raw email bodies."
+msgid "Incremental Gmail OAuth (gmail.readonly, gated separately from Sign in with Google) and TLS IMAP connectors scan new messages in memory every ten minutes without storing raw email bodies, while saving a direct link back to each email in your inbox."
 msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
@@ -10388,6 +10407,7 @@ msgstr "Praktikum"
 
 #: src/features/applications/stages.ts
 #: src/features/career/schedule-sheet.tsx
+#: src/features/career/today.tsx
 #: src/features/career/workspace/overview.tsx
 msgid "Interview"
 msgstr "Interview"
@@ -10415,7 +10435,8 @@ msgstr ""
 msgid "Interview deleted"
 msgstr "Interview gelöscht"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
 msgid "Interview invite"
 msgstr ""
 
@@ -11843,8 +11864,8 @@ msgstr "Magenta-Akzent"
 msgid "Mail sync and push alerts"
 msgstr ""
 
-#: src/features/mail-sync/triage-banner.tsx
-msgid "Mail to review"
+#: src/features/career/today.tsx
+msgid "Mail sync paused · sign in again to resume updates"
 msgstr ""
 
 #. Layout editor column label for the primary content area
@@ -12039,6 +12060,10 @@ msgstr "Als beworben markiert. Die gesendeten Versionen bleiben erhalten."
 #: src/features/career/today.tsx
 msgid "Marked as read"
 msgstr "Als gelesen markiert"
+
+#: src/features/career/today.tsx
+msgid "Marked handled"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -14093,7 +14118,6 @@ msgid "Open any application workspace to run Reactive Resume's Fit analysis, gen
 msgstr ""
 
 #: src/features/career/offers.tsx
-#: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
 msgstr "Bewerbung öffnen"
 
@@ -14102,6 +14126,12 @@ msgstr "Bewerbung öffnen"
 #: src/features/career/workspace/saved.tsx
 msgid "Open briefing"
 msgstr "Briefing öffnen"
+
+#: src/features/applications/components/detail/activity.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
+msgid "Open email"
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Open Fit"
@@ -15154,7 +15184,8 @@ msgstr "Sie üben Ihre Geschichte „{0}“. Die Frage ist simuliert, nicht von 
 msgid "Practicing your story “{0}”. The question is simulated."
 msgstr "Sie üben Ihre Geschichte „{0}“. Die Frage ist simuliert."
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
 msgid "Pre-screen"
 msgstr ""
 
@@ -15970,6 +16001,14 @@ msgstr "Grund"
 msgid "Recalled"
 msgstr "Aus dem Interview"
 
+#: src/features/career/today.tsx
+msgid "Receipt dismissed"
+msgstr ""
+
+#: src/features/career/workspace/messages.tsx
+msgid "Received emails"
+msgstr ""
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "Neueste"
@@ -15993,6 +16032,11 @@ msgstr ""
 #: src/features/settings/ai/provider-model.tsx
 msgid "Recommended"
 msgstr "Empfohlen"
+
+#. placeholder {0}: isolate(conn.email)
+#: src/features/career/today.tsx
+msgid "Reconnect {0}"
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Reconnect required"
@@ -16050,10 +16094,6 @@ msgstr "Personalvermittler"
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Recruiter inquiries on this browser."
-msgstr ""
-
-#: src/features/mail-sync/triage-banner.tsx
-msgid "Recruiter inquiry"
 msgstr ""
 
 #: src/features/resume/share/download-menu.tsx
@@ -16177,7 +16217,7 @@ msgid "Rejected"
 msgstr "Abgelehnt"
 
 #: src/features/homepage/page.tsx
-msgid "Rejection emails update application status automatically, while pre-screens, coding challenges, and interview invites surface at the top of Today and trigger optional Browser Web Push notifications."
+msgid "Rejection emails update application status automatically, calendar-backed invites appear in Coming up, and pre-screens or coding challenges surface in Needs you with optional Browser Web Push alerts."
 msgstr ""
 
 #: src/features/settings/profile.tsx
@@ -17698,6 +17738,10 @@ msgstr "Zeitplan gelöscht"
 msgid "Schedule interview"
 msgstr "Vorstellungsgespräch vereinbaren"
 
+#: src/features/career/today.tsx
+msgid "Schedule interview with {company}"
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "Schedule it"
 msgstr "Einplanen"
@@ -17749,6 +17793,7 @@ msgstr "Vorgespräch {time}"
 
 #: src/features/applications/next-step.ts
 #: src/features/career/schedule-sheet.tsx
+#: src/features/career/today.tsx
 msgid "Screening call"
 msgstr "Telefonisches Vorgespräch"
 
@@ -18357,7 +18402,7 @@ msgid "Settings"
 msgstr "Einstellungen"
 
 #: src/features/homepage/page.tsx
-msgid "Settings → Preferences → Mail sync · Today → Mail to review"
+msgid "Settings → Preferences → Mail sync · Today → Needs you & Coming up"
 msgstr ""
 
 #: src/routes/dashboard/settings/route.tsx
@@ -19457,7 +19502,7 @@ msgid "Submit through the employer's application page yourself."
 msgstr "Reichen Sie die Bewerbung selbst über die Bewerbungsseite des Arbeitgebers ein."
 
 #: src/features/homepage/page.tsx
-msgid "Submitted a quick application on an external board without creating a draft first? Unmatched receipts appear in Today → Mail to review so you can add or dismiss them in one click."
+msgid "Submitted a quick application on an external board without creating a draft first? Unmatched receipts appear in Today → Needs you so you can add or dismiss them in one click, or jump straight to the email in your inbox."
 msgstr ""
 
 #. placeholder {0}: application.coverLetterName ?? "PDF"
@@ -19538,6 +19583,10 @@ msgstr "Belegt"
 #: src/features/career/workspace/answer-library.tsx
 msgid "Supporting Knowledge facts and stories"
 msgstr "Unterstützende Wissensfakten und -geschichten"
+
+#: src/features/homepage/page.tsx
+msgid "Surfaced in Today → Needs you with direct links to the application and source email."
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -21765,7 +21814,7 @@ msgstr "Unbekannt"
 msgid "Unknown device"
 msgstr "Unbekanntes Gerät"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
 msgid "Unknown employer"
 msgstr ""
 

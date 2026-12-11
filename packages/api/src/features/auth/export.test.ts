@@ -51,6 +51,9 @@ vi.mock("../application-profile/service", () => ({ applicationProfileService: { 
 vi.mock("../feedback/service", () => ({
 	feedbackService: { exportData: vi.fn().mockResolvedValue({ links: [], comments: [], events: [] }) },
 }));
+vi.mock("../mail-sync/service", () => ({
+	mailSyncService: { exportData: vi.fn().mockResolvedValue({ connections: [], events: [] }) },
+}));
 const { authService } = await import("./service");
 
 describe("account backup", () => {

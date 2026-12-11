@@ -1,4 +1,9 @@
-export { mailSyncService, encodeGmailOAuthState, decodeGmailOAuthState } from "./service";
+export {
+	acknowledgeApplicationInquiries,
+	mailSyncService,
+	encodeGmailOAuthState,
+	decodeGmailOAuthState,
+} from "./service";
 export {
 	computeApplicationTransition,
 	ingestDaemonMailEvents,
@@ -6,6 +11,8 @@ export {
 	listDueMailboxesForDaemon,
 	matchEmailToApplication,
 	normalizeCompanySlug,
+	sanitizeInboxUrl,
+	sanitizeRfcMessageId,
 } from "./internal-sync";
 
 export { sendInquiryPush } from "./push";

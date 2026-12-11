@@ -1,0 +1,176 @@
+// @vitest-environment happy-dom
+import type { ReactNode } from "react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+const mocks = vi.hoisted(() => ({
+	pending: vi.fn(),
+	inquiries: vi.fn(),
+	connections: vi.fn(),
+	upcomingMail: vi.fn(),
+	resolve: vi.fn(),
+	setHandled: vi.fn(),
+	withQueryUndo: vi.fn(),
+}));
+
+vi.mock("@reactive-resume/ui/hooks/use-breakpoint", () => ({ useBreakpoint: () => "desktop" }));
+vi.mock("@/features/documents/documents-page", () => ({
+	DropToImport: ({ children }: { children: ReactNode }) => <>{children}</>,
+}));
+vi.mock("@tanstack/react-router", () => ({
+	Link: ({ children, className }: { children?: ReactNode; className?: string }) => (
+		<a href="/application" className={className}>
+			{children}
+		</a>
+	),
+	useRouteContext: () => ({ session: { user: { id: "user-1" } } }),
+	useRouter: () => ({ navigate: vi.fn() }),
+}));
+vi.mock("./shared", () => ({
+	CollapseRow: ({ children }: { children: ReactNode }) => <>{children}</>,
+	useCareerTime: () => ({
+		timeZone: "UTC",
+		deviceTimeZone: null,
+		locale: "en-US",
+		when: (value: string) => value,
+		format: (_value: Date | string, _opts: Intl.DateTimeFormatOptions) => "Mon",
+		plainTime: () => "14:30",
+		time: () => "14:30",
+		day: () => "Mon 15 Dec",
+	}),
+	useNow: () => new Date("2026-12-10T12:00:00Z"),
+	withQueryUndo: (opts: { hide: () => void; prepare: () => { commit: () => Promise<unknown> } }) => {
+		mocks.withQueryUndo(opts);
+		opts.hide();
+		void opts.prepare().commit();
+	},
+}));
+vi.mock("@/features/applications/queries", () => ({
+	applicationsListQueryOptions: () => ({ queryKey: ["applications"], queryFn: () => Promise.resolve([]) }),
+	savedOffersQueryOptions: () => ({ queryKey: ["offers"], queryFn: () => Promise.resolve([]) }),
+	useOfferHints: () => new Map(),
+	offerHintFor: () => undefined,
+}));
+vi.mock("@/features/applications/use-application-actions", () => ({
+	useApplicationActions: () => ({ logFollowUp: { isPending: false, mutate: vi.fn() } }),
+}));
+vi.mock("@/libs/orpc/client", () => ({
+	client: {
+		mailSync: {
+			setEventHandled: mocks.setHandled,
+		},
+	},
+	prepareRpc: <TInput, TOutput>(fn: (input: TInput) => Promise<TOutput>, input: TInput) => ({
+		commit: () => fn(input),
+	}),
+	orpc: {
+		applications: { key: () => ["applications"] },
+		career: {
+			schedules: { key: () => ["schedules"] },
+		},
+		mailSync: {
+			key: () => ["mail"],
+			pendingConfirmations: { queryOptions: () => ({ queryKey: ["mail", "pending"], queryFn: mocks.pending }) },
+			recentInquiries: { queryOptions: () => ({ queryKey: ["mail", "inquiries"], queryFn: mocks.inquiries }) },
+			listConnections: { queryOptions: () => ({ queryKey: ["mail", "connections"], queryFn: mocks.connections }) },
+			upcomingEvents: { queryOptions: () => ({ queryKey: ["mail", "upcoming"], queryFn: mocks.upcomingMail }) },
+			resolveConfirmation: { mutationOptions: () => ({ mutationFn: mocks.resolve }) },
+		},
+	},
+}));
+
+import { ComingUp, NeedsYou } from "./today";
+
+beforeEach(() => {
+	i18n.loadAndActivate({ locale: "en-US", messages: {} });
+	mocks.connections.mockReset().mockResolvedValue([]);
+	mocks.pending.mockReset().mockResolvedValue([
+		{
+			id: "receipt-1",
+			classification: "unmatched_receipt",
+			detectedCompany: "Sample Labs",
+			detectedRole: "Systems Engineer",
+			summary: null,
+			inboxUrl: "https://mail.google.com/mail/?authuser=me%40gmail.com#all/thread-1",
+			messageId: "msg-1@gmail.com",
+			provider: "gmail",
+			emailReceivedAt: "2026-12-10T10:00:00Z",
+		},
+	]);
+	mocks.inquiries.mockReset().mockResolvedValue([
+		{
+			id: "inquiry-1",
+			applicationId: "app-1",
+			classification: "coding_challenge",
+			detectedCompany: "Other Labs",
+			detectedRole: "Backend Engineer",
+			summary: "Complete online challenge",
+			inboxUrl: "https://mail.google.com/mail/?authuser=me%40gmail.com#all/thread-2",
+			messageId: "msg-2@gmail.com",
+			provider: "gmail",
+			scheduledAt: null,
+			durationMinutes: null,
+			handledAt: null,
+			emailReceivedAt: "2026-12-10T11:00:00Z",
+		},
+	]);
+	mocks.upcomingMail.mockReset().mockResolvedValue([
+		{
+			id: "cal-1",
+			applicationId: null,
+			classification: "interview_invite",
+			detectedCompany: "Oxide",
+			detectedRole: "Kernel Engineer",
+			summary: "Technical interview",
+			inboxUrl: "https://app.fastmail.com/mail/search:msgid%3Acal-1%40oxide.computer",
+			messageId: "cal-1@oxide.computer",
+			provider: "imap",
+			scheduledAt: "2026-12-15T14:30:00Z",
+			durationMinutes: 45,
+			emailReceivedAt: "2026-12-10T09:00:00Z",
+		},
+	]);
+	mocks.resolve.mockReset().mockResolvedValue({ action: "tracked", applicationId: "app-new" });
+	mocks.setHandled.mockReset().mockResolvedValue({ id: "inquiry-1", handledAt: "2026-12-10T12:00:00Z" });
+	mocks.withQueryUndo.mockClear();
+});
+
+afterEach(cleanup);
+
+function mount() {
+	const now = new Date("2026-12-10T12:00:00Z");
+	render(
+		<I18nProvider i18n={i18n}>
+			<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+				<NeedsYou now={now} />
+				<ComingUp now={now} />
+			</QueryClientProvider>
+		</I18nProvider>,
+	);
+}
+
+it("folds unmatched receipts, inquiries, calendar invites, and direct inbox links into Needs you and Coming up", async () => {
+	mount();
+
+	expect(await screen.findByText(/Confirm application to/)).toBeTruthy();
+	expect(screen.getByText(/Complete assessment for/)).toBeTruthy();
+	expect(screen.queryByRole("region", { name: "Mail to review" })).toBeNull();
+
+	const emailLinks = await screen.findAllByRole("link", { name: "Open email" });
+	expect(emailLinks.map((el) => el.getAttribute("href"))).toEqual([
+		"https://mail.google.com/mail/?authuser=me%40gmail.com#all/thread-1",
+		"https://mail.google.com/mail/?authuser=me%40gmail.com#all/thread-2",
+		"https://app.fastmail.com/mail/search:msgid%3Acal-1%40oxide.computer",
+	]);
+
+	fireEvent.click(screen.getByRole("button", { name: "Add as applied" }));
+	await waitFor(() =>
+		expect(mocks.resolve).toHaveBeenCalledWith({ eventId: "receipt-1", action: "track" }, expect.anything()),
+	);
+
+	fireEvent.click(screen.getByRole("button", { name: "Done" }));
+	await waitFor(() => expect(mocks.setHandled).toHaveBeenCalledWith({ eventId: "inquiry-1", handled: true }));
+});

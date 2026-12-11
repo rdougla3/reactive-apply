@@ -5,6 +5,7 @@ import { View } from "react-native";
 import Animated from "react-native-reanimated";
 import { AccountAvatar, CollectionState, DocumentPlaceholders, useOpenDocument } from "../documents/shared";
 import { zoneCity } from "../settings/PreferencesScreen";
+import { TodayMailNeedsRows, TodayMailUpcomingRow, useTodayMail } from "./mail";
 import { chooseHero, todaySteps } from "./model";
 import { useSession } from "@/auth/session";
 import {
@@ -20,7 +21,7 @@ import {
 	useTravelNotice,
 } from "@/data";
 import { STORYBOARD } from "@/dev/storyboard/harness";
-import { DiscoveryFeed, MailTriage } from "@/features/job-feed/feed";
+import { DiscoveryFeed } from "@/features/job-feed/feed";
 import {
 	Button,
 	SwipeRow,
@@ -77,6 +78,7 @@ export function TodayScreen() {
 	const router = useRouter();
 	const openDocument = useOpenDocument();
 	const fake = backend.kind === "fake";
+	const mail = useTodayMail(!fake && session.status === "signed-in");
 	// Storyboard flows reach T1's states: `preset=up-to-date`, `discovery-off`, `discovery-paused` or `offline`.
 	const { preset: presetParam } = useLocalSearchParams<{ preset?: string }>();
 	const preset = STORYBOARD ? presetParam : undefined;
@@ -136,12 +138,37 @@ export function TodayScreen() {
 		: fake
 			? (steps.find((item) => item.application.id === "lumen") ?? chooseHero(steps, today.now))
 			: today.model.hero;
-	const needs = upToDate
-		? []
-		: fake
-			? steps.filter((item) => item !== hero && item.step.kind !== "interview")
-			: today.model.needsYou;
+	const inquiryAppIds = new Set(mail.inquiries.flatMap((event) => (event.applicationId ? [event.applicationId] : [])));
+	const needs = (
+		upToDate
+			? []
+			: fake
+				? steps.filter((item) => item !== hero && item.step.kind !== "interview")
+				: today.model.needsYou
+	).filter(({ application, step }) => !(step.kind === "no-reply" && inquiryAppIds.has(application.id)));
 	const upcoming = upToDate ? [] : fake ? steps.filter((item) => item.step.kind === "interview") : today.model.comingUp;
+	const combinedUpcoming = [
+		...upcoming.flatMap((entry) =>
+			entry.step.kind === "interview"
+				? [
+						{
+							kind: "app" as const,
+							key: `app:${entry.application.id}:${entry.step.interview.id}`,
+							at: entry.step.at,
+							entry,
+						},
+					]
+				: [],
+		),
+		...(upToDate
+			? []
+			: mail.upcoming.map((event) => ({
+					kind: "mail" as const,
+					key: `mail:${event.id}`,
+					at: new Date(event.scheduledAt),
+					event,
+				}))),
+	].sort((a, b) => a.at.getTime() - b.at.getTime() || a.key.localeCompare(b.key));
 	const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
 		date.toLocaleDateString("en-GB", { ...options, timeZone: today.timeZone });
 	const time = (date: Date) =>
@@ -152,6 +179,7 @@ export function TodayScreen() {
 		void today.offers.refetch();
 		void today.opportunities.refetch();
 		void documents.refetch();
+		mail.refetch();
 	};
 	const savedDiscovery = schedules.data?.find((schedule) => schedule.kind === "discovery");
 	const discovery =
@@ -195,7 +223,6 @@ export function TodayScreen() {
 				refreshing={today.applications.isRefetching && !today.applications.isPlaceholderData}
 				onRefresh={refresh}
 			>
-				{!fake && session.status === "signed-in" && <MailTriage timeZone={today.timeZone} />}
 				{today.connectivity.offline || preset === "offline" ? (
 					<View style={{ padding: 24 }}>
 						<Text variant="body">{t`Offline. Edits are saved on this device and sync when you reconnect.`}</Text>
@@ -263,6 +290,26 @@ export function TodayScreen() {
 								</View>
 							</HeroCard>
 						</FirstRunPart>
+						{mail.hasNeedsYou ? (
+							<>
+								<SectionHeading title={t`Needs you`} />
+								<TodayMailNeedsRows mail={mail} hasFollowingRows={false} timeZone={today.timeZone} />
+							</>
+						) : null}
+						{mail.upcoming.length ? (
+							<>
+								<SectionHeading title={t`Coming up`} />
+								{mail.upcoming.map((event, index) => (
+									<TodayMailUpcomingRow
+										key={event.id}
+										event={event}
+										format={format}
+										time={time}
+										last={index === mail.upcoming.length - 1}
+									/>
+								))}
+							</>
+						) : null}
 						<FirstRunPart index={2}>
 							<SectionHeading title={t`How it works`} />
 							<ListRow
@@ -351,9 +398,16 @@ export function TodayScreen() {
 								message={t`You're up to date. Matched jobs, reminders and finished briefings appear here.`}
 							/>
 						)}
-						{needs.length || notifications.length ? (
+						{needs.length || notifications.length || (!upToDate && mail.hasNeedsYou) ? (
 							<>
 								<SectionHeading title={t`Needs you`} />
+								{!upToDate && mail.hasNeedsYou ? (
+									<TodayMailNeedsRows
+										mail={mail}
+										hasFollowingRows={Boolean(needs.length || notifications.length)}
+										timeZone={today.timeZone}
+									/>
+								) : null}
 								{needs.map(({ application, step }, index) => (
 									<SwipeRow
 										key={application.id}
@@ -435,30 +489,38 @@ export function TodayScreen() {
 								))}
 							</>
 						) : null}
-						{upcoming.length ? (
+						{combinedUpcoming.length ? (
 							<>
 								<SectionHeading
 									title={t`Coming up`}
 									action={t`Calendar`}
 									onAction={() => router.push("/applications?view=calendar")}
 								/>
-								{upcoming.map(({ application, step }, index) =>
-									step.kind === "interview" ? (
+								{combinedUpcoming.map((item, index) =>
+									item.kind === "mail" ? (
+										<TodayMailUpcomingRow
+											key={item.key}
+											event={item.event}
+											format={format}
+											time={time}
+											last={index === combinedUpcoming.length - 1}
+										/>
+									) : item.entry.step.kind === "interview" ? (
 										<ListRow
 											wrapTitle
 											wrapSecondary
-											key={application.id}
-											title={application.company}
-											secondary={`${step.interview.kind === "screening" ? t`Screening call` : t`Technical interview`} · ${time(step.at)}`}
+											key={item.key}
+											title={item.entry.application.company}
+											secondary={`${item.entry.step.interview.kind === "screening" ? t`Screening call` : t`Technical interview`} · ${time(item.entry.step.at)}`}
 											leading={
 												<RowDate
-													day={format(step.at, { weekday: "short" })}
-													date={format(step.at, { day: "numeric" })}
+													day={format(item.entry.step.at, { weekday: "short" })}
+													date={format(item.entry.step.at, { day: "numeric" })}
 												/>
 											}
 											trailing="caret"
-											last={index === upcoming.length - 1}
-											onPress={() => router.push(`/applications/${application.id}`)}
+											last={index === combinedUpcoming.length - 1}
+											onPress={() => router.push(`/applications/${item.entry.application.id}`)}
 										/>
 									) : null,
 								)}

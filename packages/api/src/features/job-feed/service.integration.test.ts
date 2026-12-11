@@ -426,9 +426,9 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 		try {
 			const root = new URL("../../../../../migrations/", import.meta.url);
 			const directories = (await readdir(root)).filter((name) => /^\d+_/.test(name)).sort();
-			const latest = directories.pop();
-			if (!latest) throw new Error("Migration fixture missing");
-			for (const directory of directories)
+			const upgradeIndex = directories.indexOf("20261210224059_lovely_stark_industries");
+			if (upgradeIndex < 0) throw new Error("Migration fixture missing");
+			for (const directory of directories.slice(0, upgradeIndex))
 				await legacy.query(
 					(await readFile(new URL(`${directory}/migration.sql`, root), "utf8")).replaceAll('"public".', ""),
 				);
@@ -442,9 +442,10 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 				`insert into career_opportunity (id, user_id, url, snippet, description, dismissed_at) values ('private', 'legacy', 'https://example.test/public', 'Private snippet', 'Private historical text', now())`,
 			);
 			await legacy.query(`insert into job_posting_dismissal (user_id, job_posting_id) values ('legacy', 'public')`);
-			await legacy.query(
-				(await readFile(new URL(`${latest}/migration.sql`, root), "utf8")).replaceAll('"public".', ""),
-			);
+			for (const directory of directories.slice(upgradeIndex))
+				await legacy.query(
+					(await readFile(new URL(`${directory}/migration.sql`, root), "utf8")).replaceAll('"public".', ""),
+				);
 			expect(
 				(await legacy.query(`select description, first_seen_at, publication_known from job_posting`)).rows[0],
 			).toMatchObject({

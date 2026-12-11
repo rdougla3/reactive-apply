@@ -1,9 +1,10 @@
 import type { Application } from "../../types";
+import type { RouterOutput } from "@/libs/orpc/client";
 import type { ApplicationTimelineEntry, InterviewTimelineEntry } from "@reactive-resume/schema/applications/data";
 import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useId, useState } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
 import {
@@ -105,6 +106,28 @@ export function Activity({
 		onSuccess: () => invalidate(application.id),
 		onError,
 	});
+	const mailEvents = useQuery(
+		orpc.mailSync?.applicationEvents?.queryOptions({ input: { applicationId: application.id } }) ?? {
+			queryKey: ["mailSync", "applicationEvents", application.id],
+			queryFn: (): Promise<RouterOutput["mailSync"]["applicationEvents"]> => Promise.resolve([]),
+			enabled: false,
+		},
+	);
+	const mailById = new Map((mailEvents.data ?? []).map((event) => [event.id, event]));
+
+	const inboxUrlForEntry = (entry: ApplicationTimelineEntry): string | null => {
+		if ((entry.type === "note" || entry.type === "interview") && entry.mailEventId) {
+			return mailById.get(entry.mailEventId)?.inboxUrl ?? null;
+		}
+		if (entry.type === "note" && mailEvents.data?.length) {
+			const entryMs = new Date(entry.at).getTime();
+			const byTime = mailEvents.data.find(
+				(event) => event.inboxUrl && Math.abs(new Date(event.emailReceivedAt).getTime() - entryMs) <= 60_000,
+			);
+			return byTime?.inboxUrl ?? null;
+		}
+		return null;
+	};
 
 	const sorted = [...application.activity].sort(byNewest);
 	const anchorId = sorted.find((entry) => isCurrentLaneEvent(entry, application))?.id;
@@ -211,6 +234,7 @@ export function Activity({
 			<ol className="grid">
 				{sorted.map((entry) => {
 					const { dot, text } = describe(entry);
+					const entryInboxUrl = inboxUrlForEntry(entry);
 					const dateOptions =
 						entry.type === "interview" || (entry.type === "note" && entry.followedUp) ? {} : { timeZone: "UTC" };
 					return (
@@ -242,15 +266,42 @@ export function Activity({
 							)}
 							<span aria-hidden="true" className="size-2 rounded-full" style={{ background: dot }} />
 							{entry.type === "interview" ? (
-								<button
-									type="button"
-									onClick={() => onOpenInterview(entry)}
-									className="min-w-0 truncate text-start hover:underline"
-								>
-									{text}
-								</button>
+								<span className="flex min-w-0 flex-wrap items-center gap-x-2">
+									<button
+										type="button"
+										onClick={() => onOpenInterview(entry)}
+										className="min-w-0 truncate text-start hover:underline"
+									>
+										{text}
+									</button>
+									{entryInboxUrl && (
+										<a
+											href={entryInboxUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="shrink-0 font-medium text-accent-text hover:underline"
+										>
+											<Trans>Open email</Trans>
+										</a>
+									)}
+								</span>
 							) : (
-								<span className="min-w-0 break-words whitespace-pre-wrap">{text}</span>
+								<span className="min-w-0 break-words whitespace-pre-wrap">
+									{text}
+									{entryInboxUrl && (
+										<>
+											{" · "}
+											<a
+												href={entryInboxUrl}
+												target="_blank"
+												rel="noopener noreferrer"
+												className="font-medium text-accent-text hover:underline"
+											>
+												<Trans>Open email</Trans>
+											</a>
+										</>
+									)}
+								</span>
 							)}
 							<DropdownMenu>
 								<DropdownMenuTrigger
@@ -266,6 +317,12 @@ export function Activity({
 									<Icon name="dots-three" size={16} />
 								</DropdownMenuTrigger>
 								<DropdownMenuContent align="end">
+									{entryInboxUrl && (
+										<DropdownMenuItem render={<a href={entryInboxUrl} target="_blank" rel="noopener noreferrer" />}>
+											<Icon name="envelope-simple" />
+											<Trans>Open email</Trans>
+										</DropdownMenuItem>
+									)}
 									{entry.type === "interview" ? (
 										<DropdownMenuItem onClick={() => onOpenInterview(entry)}>
 											<Icon name="pencil-simple" />
