@@ -18,9 +18,198 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from classifier import ClassificationResult, classify_recruitment_email
 from hmac_client import WorkerSyncClient
+
+WINDOWS_TZ_ALIASES: dict[str, str] = {
+    "utc": "UTC",
+    "gmt": "UTC",
+    "gmtstandardtime": "Europe/London",
+    "easternstandardtime": "America/New_York",
+    "easterndaylighttime": "America/New_York",
+    "centralstandardtime": "America/Chicago",
+    "centraldaylighttime": "America/Chicago",
+    "mountainstandardtime": "America/Denver",
+    "mountaindaylighttime": "America/Denver",
+    "usmountainstandardtime": "America/Phoenix",
+    "pacificstandardtime": "America/Los_Angeles",
+    "pacificdaylighttime": "America/Los_Angeles",
+    "w.europestandardtime": "Europe/Berlin",
+    "centraleuropeanstandardtime": "Europe/Warsaw",
+    "romancestandardtime": "Europe/Paris",
+    "indiastandardtime": "Asia/Kolkata",
+    "tokyostandardtime": "Asia/Tokyo",
+    "auseasternstandardtime": "Australia/Sydney",
+}
+
+
+def normalize_rfc_message_id(raw_value: str | None) -> str | None:
+    decoded = _decode_mime_header(raw_value)
+    if not decoded:
+        return None
+    bracket_match = re.search(r"<([^<>\s]+)>", decoded)
+    candidate = bracket_match.group(1) if bracket_match else decoded.strip().strip("<>")
+    cleaned = re.sub(r"[\x00-\x20\x7f]+", "", candidate)
+    if not cleaned or len(cleaned) > 250:
+        return None
+    return cleaned
+
+
+def build_gmail_inbox_url(
+    mailbox_email: str | None,
+    thread_id: str | None,
+    message_id: str | None,
+    rfc_message_id: str | None = None,
+) -> str | None:
+    clean_thread = (thread_id or message_id or "").strip()
+    if clean_thread and re.fullmatch(r"[A-Za-z0-9_-]+", clean_thread):
+        fragment = f"#all/{urllib.parse.quote(clean_thread, safe='')}"
+    elif rfc_message_id:
+        fragment = f"#search/rfc822msgid%3A{urllib.parse.quote(rfc_message_id, safe='')}"
+    else:
+        return None
+
+    clean_email = (mailbox_email or "").strip()
+    if clean_email:
+        return f"https://mail.google.com/mail/?authuser={urllib.parse.quote(clean_email, safe='')}{fragment}"
+    return f"https://mail.google.com/mail/u/0/{fragment}"
+
+
+def build_imap_inbox_url(
+    imap_host: str | None,
+    mailbox_email: str | None,
+    rfc_message_id: str | None,
+) -> str | None:
+    if not rfc_message_id:
+        return None
+    host = (imap_host or "").strip().lower()
+    encoded_msgid = urllib.parse.quote(rfc_message_id, safe="")
+    clean_email = (mailbox_email or "").strip()
+
+    if host == "imap.gmail.com" or host.endswith(".gmail.com") or host.endswith(".googlemail.com"):
+        if clean_email:
+            return (
+                f"https://mail.google.com/mail/?authuser={urllib.parse.quote(clean_email, safe='')}"
+                f"#search/rfc822msgid%3A{encoded_msgid}"
+            )
+        return f"https://mail.google.com/mail/u/0/#search/rfc822msgid%3A{encoded_msgid}"
+
+    if host == "imap.fastmail.com" or host.endswith(".fastmail.com"):
+        return f"https://app.fastmail.com/mail/search:msgid%3A{encoded_msgid}"
+
+    return f"message:%3C{encoded_msgid}%3E"
+
+
+def _resolve_ics_tz(tzid: str | None) -> dt.tzinfo:
+    if not tzid:
+        return dt.timezone.utc
+    cleaned = tzid.strip().strip('"')
+    compact_key = re.sub(r"\s+", "", cleaned.lower())
+    alias = WINDOWS_TZ_ALIASES.get(compact_key, cleaned)
+    try:
+        return ZoneInfo(alias)
+    except Exception:
+        return dt.timezone.utc
+
+
+def _parse_ics_datetime(raw_val: str, params: str) -> dt.datetime | None:
+    val = raw_val.strip()
+    # Skip date-only all-day values so we never invent an interview clock time.
+    match = re.fullmatch(r"(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z)?", val)
+    if not match:
+        return None
+    year, month, day, hour, minute, second, is_utc = match.groups()
+    tzid_match = re.search(r"(?:^|;)TZID=([^;:]+)", params, flags=re.I)
+    tz: dt.tzinfo = dt.timezone.utc if is_utc else _resolve_ics_tz(tzid_match.group(1) if tzid_match else None)
+    try:
+        parsed = dt.datetime(int(year), int(month), int(day), int(hour), int(minute), int(second), tzinfo=tz)
+    except ValueError:
+        return None
+    return parsed.astimezone(dt.timezone.utc)
+
+
+def _parse_ics_duration_minutes(raw_val: str) -> int | None:
+    match = re.fullmatch(r"P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?", raw_val.strip(), flags=re.I)
+    if not match:
+        return None
+    days, hours, minutes, seconds = (int(g or 0) for g in match.groups())
+    total = days * 1440 + hours * 60 + minutes + (1 if seconds >= 30 else 0)
+    return max(5, min(1440, total)) if total > 0 else None
+
+
+def parse_ics_vevent(ics_text: str) -> dict[str, Any] | None:
+    if not ics_text:
+        return None
+    unfolded = re.sub(r"\r?\n[ \t]", "", ics_text)
+    if re.search(r"^METHOD\s*:\s*CANCEL\s*$", unfolded, flags=re.I | re.M):
+        return None
+    vevent_match = re.search(r"BEGIN:VEVENT\r?\n(.*?)\r?\nEND:VEVENT", unfolded, flags=re.I | re.S)
+    if not vevent_match:
+        return None
+    block = vevent_match.group(1)
+
+    dtstart: dt.datetime | None = None
+    dtend: dt.datetime | None = None
+    duration_minutes: int | None = None
+    summary_text = ""
+
+    for line in block.splitlines():
+        if ":" not in line:
+            continue
+        left, value = line.split(":", 1)
+        prop_parts = left.split(";", 1)
+        prop = prop_parts[0].strip().upper()
+        params = prop_parts[1] if len(prop_parts) > 1 else ""
+        if prop == "STATUS" and value.strip().upper() == "CANCELLED":
+            return None
+        if prop == "DTSTART" and dtstart is None:
+            dtstart = _parse_ics_datetime(value, params)
+        elif prop == "DTEND" and dtend is None:
+            dtend = _parse_ics_datetime(value, params)
+        elif prop == "DURATION" and duration_minutes is None:
+            duration_minutes = _parse_ics_duration_minutes(value)
+        elif prop == "SUMMARY" and not summary_text:
+            summary_text = value.replace("\\,", ",").replace("\\;", ";").replace("\\n", " ").strip()[:200]
+
+    if dtstart is None:
+        return None
+
+    if dtend is not None and dtend > dtstart:
+        computed = round((dtend - dtstart).total_seconds() / 60)
+        duration_minutes = max(5, min(1440, computed))
+    elif duration_minutes is None:
+        duration_minutes = 60
+
+    return {
+        "scheduledAtIso": dtstart.isoformat(),
+        "durationMinutes": duration_minutes,
+        "summaryText": summary_text,
+    }
+
+
+def _extract_gmail_calendar_event(payload: dict[str, Any]) -> dict[str, Any] | None:
+    mime_type = (payload.get("mimeType") or "").lower()
+    filename = (payload.get("filename") or "").lower()
+    body_data = (payload.get("body") or {}).get("data")
+    if isinstance(body_data, str) and body_data and (
+        mime_type.startswith("text/calendar")
+        or mime_type.startswith("application/ics")
+        or filename.endswith(".ics")
+    ):
+        padded = body_data + "=" * ((4 - len(body_data) % 4) % 4)
+        ics_raw = base64.urlsafe_b64decode(padded).decode("utf-8", errors="replace")
+        parsed_event = parse_ics_vevent(ics_raw)
+        del ics_raw
+        if parsed_event:
+            return parsed_event
+
+    for part in payload.get("parts") or []:
+        found = _extract_gmail_calendar_event(part)
+        if found:
+            return found
+    return None
 
 GMAIL_RECRUITMENT_QUERY = (
     "(application OR applied OR interview OR assessment OR challenge OR candidacy "
@@ -153,6 +342,7 @@ def sync_gmail_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient)
 
     auth_headers = {"Authorization": f"Bearer {access_token}", "Accept": "application/json"}
     known_companies = [t["company"] for t in (mailbox.get("knownTargets") or []) if t.get("company")]
+    mailbox_email = str(mailbox.get("email") or "").strip() or None
     lookback_days = int(mailbox.get("lookbackDays") or 7)
     is_backfill = bool(mailbox.get("isBackfill"))
     sync_cursor = mailbox.get("syncCursor")
@@ -213,10 +403,16 @@ def sync_gmail_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient)
         header_map = {str(h.get("name", "")).lower(): str(h.get("value", "")) for h in headers_list}
         subject = header_map.get("subject", "")
         from_hdr = header_map.get("from", "")
+        rfc_message_id = normalize_rfc_message_id(header_map.get("message-id"))
+        thread_id = str(msg_json.get("threadId") or "").strip() or None
+        inbox_url = build_gmail_inbox_url(mailbox_email, thread_id, msg_id, rfc_message_id)
         internal_ms = int(msg_json.get("internalDate") or int(dt.datetime.now(dt.timezone.utc).timestamp() * 1000))
         received_iso = dt.datetime.fromtimestamp(internal_ms / 1000.0, tz=dt.timezone.utc).isoformat()
 
+        calendar_event = _extract_gmail_calendar_event(msg_json.get("payload") or {})
         body_text = _extract_gmail_body(msg_json.get("payload") or {}) or str(msg_json.get("snippet") or "")
+        if calendar_event and calendar_event.get("summaryText") and calendar_event["summaryText"] not in body_text:
+            body_text = f"{body_text}\n{calendar_event['summaryText']}".strip()
         classified = classify_recruitment_email(
             from_header=from_hdr,
             subject=subject,
@@ -235,19 +431,24 @@ def sync_gmail_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient)
         del msg_json
 
         if classified.classification != "ignore":
-            events.append(
-                {
-                    "mailConnectionId": conn_id,
-                    "providerMessageId": msg_id,
-                    "classification": classified.classification,
-                    "detectedCompany": classified.detected_company,
-                    "detectedRole": classified.detected_role,
-                    "senderDomain": classified.sender_domain,
-                    "summary": classified.summary,
-                    "confidence": classified.confidence,
-                    "receivedAtIso": received_iso,
-                }
-            )
+            event_payload: dict[str, Any] = {
+                "mailConnectionId": conn_id,
+                "providerMessageId": msg_id,
+                "classification": classified.classification,
+                "detectedCompany": classified.detected_company,
+                "detectedRole": classified.detected_role,
+                "senderDomain": classified.sender_domain,
+                "summary": classified.summary,
+                "confidence": classified.confidence,
+                "receivedAtIso": received_iso,
+                "inboxUrl": inbox_url,
+                "rfcMessageId": rfc_message_id,
+            }
+            if calendar_event and classified.classification in ("interview_invite", "pre_screen", "coding_challenge"):
+                event_payload["scheduledAtIso"] = calendar_event["scheduledAtIso"]
+                event_payload["durationMinutes"] = calendar_event["durationMinutes"]
+            events.append(event_payload)
+        del calendar_event
 
     return {
         "connectionId": conn_id,
@@ -264,6 +465,7 @@ def sync_imap_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient) 
     port = int(creds.get("port") or 993)
     username = str(creds.get("username") or "")
     password = str(creds.get("password") or "")
+    mailbox_email = str(mailbox.get("email") or "").strip() or None
     known_companies = [t["company"] for t in (mailbox.get("knownTargets") or []) if t.get("company")]
     lookback_days = int(mailbox.get("lookbackDays") or 7)
     is_backfill = bool(mailbox.get("isBackfill"))
@@ -296,6 +498,8 @@ def sync_imap_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient) 
             parsed = email.message_from_bytes(raw_bytes)
             subject = _decode_mime_header(parsed.get("Subject"))
             from_hdr = _decode_mime_header(parsed.get("From"))
+            rfc_message_id = normalize_rfc_message_id(parsed.get("Message-ID"))
+            inbox_url = build_imap_inbox_url(host, mailbox_email, rfc_message_id)
             date_tuple = email.utils.parsedate_to_datetime(parsed.get("Date") or "") if parsed.get("Date") else None
             if date_tuple is None:
                 received_dt = dt.datetime.now(dt.timezone.utc)
@@ -305,23 +509,38 @@ def sync_imap_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient) 
                 received_dt = date_tuple.astimezone(dt.timezone.utc)
 
             body_text = ""
+            calendar_event: dict[str, Any] | None = None
             if parsed.is_multipart():
                 for part in parsed.walk():
-                    ctype = part.get_content_type()
-                    if ctype == "text/plain":
+                    ctype = part.get_content_type().lower()
+                    fname = (part.get_filename() or "").lower()
+                    if (ctype in ("text/calendar", "application/ics") or fname.endswith(".ics")) and calendar_event is None:
+                        ics_payload = part.get_payload(decode=True)
+                        if isinstance(ics_payload, bytes):
+                            ics_str = ics_payload.decode(part.get_content_charset() or "utf-8", errors="replace")
+                            calendar_event = parse_ics_vevent(ics_str)
+                            del ics_str
+                    elif ctype == "text/plain" and not body_text:
                         payload = part.get_payload(decode=True)
                         if isinstance(payload, bytes):
                             body_text = payload.decode(part.get_content_charset() or "utf-8", errors="replace")
-                            break
                     elif ctype == "text/html" and not body_text:
                         payload = part.get_payload(decode=True)
                         if isinstance(payload, bytes):
                             body_text = _strip_html(payload.decode(part.get_content_charset() or "utf-8", errors="replace"))
             else:
+                ctype = parsed.get_content_type().lower()
                 payload = parsed.get_payload(decode=True)
                 if isinstance(payload, bytes):
                     raw_str = payload.decode(parsed.get_content_charset() or "utf-8", errors="replace")
-                    body_text = _strip_html(raw_str) if parsed.get_content_type() == "text/html" else raw_str
+                    if ctype in ("text/calendar", "application/ics"):
+                        calendar_event = parse_ics_vevent(raw_str)
+                    else:
+                        body_text = _strip_html(raw_str) if ctype == "text/html" else raw_str
+                    del raw_str
+
+            if calendar_event and calendar_event.get("summaryText") and calendar_event["summaryText"] not in body_text:
+                body_text = f"{body_text}\n{calendar_event['summaryText']}".strip()
 
             classified = classify_recruitment_email(
                 from_header=from_hdr,
@@ -341,19 +560,24 @@ def sync_imap_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient) 
             del parsed
 
             if classified.classification != "ignore":
-                events.append(
-                    {
-                        "mailConnectionId": conn_id,
-                        "providerMessageId": f"imap-uid-{uid}",
-                        "classification": classified.classification,
-                        "detectedCompany": classified.detected_company,
-                        "detectedRole": classified.detected_role,
-                        "senderDomain": classified.sender_domain,
-                        "summary": classified.summary,
-                        "confidence": classified.confidence,
-                        "receivedAtIso": received_dt.isoformat(),
-                    }
-                )
+                event_payload = {
+                    "mailConnectionId": conn_id,
+                    "providerMessageId": f"imap-uid-{uid}",
+                    "classification": classified.classification,
+                    "detectedCompany": classified.detected_company,
+                    "detectedRole": classified.detected_role,
+                    "senderDomain": classified.sender_domain,
+                    "summary": classified.summary,
+                    "confidence": classified.confidence,
+                    "receivedAtIso": received_dt.isoformat(),
+                    "inboxUrl": inbox_url,
+                    "rfcMessageId": rfc_message_id,
+                }
+                if calendar_event and classified.classification in ("interview_invite", "pre_screen", "coding_challenge"):
+                    event_payload["scheduledAtIso"] = calendar_event["scheduledAtIso"]
+                    event_payload["durationMinutes"] = calendar_event["durationMinutes"]
+                events.append(event_payload)
+            del calendar_event
 
     return {
         "connectionId": conn_id,

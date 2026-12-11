@@ -27,6 +27,7 @@ import { coverLetterService, linkLetterToApplication } from "../cover-letters/se
 import { writeLetterVersion } from "../cover-letters/versions";
 import { isLive } from "../documents/live";
 import { isRetriedCreate, lockUser, recordCreateRequest } from "../documents/ownership";
+import { acknowledgeApplicationInquiries } from "../mail-sync/service";
 import { resumeService } from "../resume/service";
 import { writeVersion } from "../resume/version-history";
 import { getStorageService, uploadFile } from "../storage/service";
@@ -1095,6 +1096,9 @@ export const applicationService = {
 					.returning();
 
 				if (!updated) throw new ORPCError("NOT_FOUND");
+				if (transition.changed && updated.status !== current.status) {
+					await acknowledgeApplicationInquiries(tx, { userId, applicationId: id });
+				}
 				if (
 					fields.followUpAt !== undefined ||
 					fields.followUpNote !== undefined ||
@@ -1272,6 +1276,7 @@ export const applicationService = {
 				.returning();
 			if (!updated) throw new ORPCError("NOT_FOUND");
 			if (input.reply) await syncFollowUp(tx, updated);
+			await acknowledgeApplicationInquiries(tx, { userId: input.userId, applicationId: input.id });
 			return applicationView(updated);
 		}),
 
@@ -1286,6 +1291,11 @@ export const applicationService = {
 			.returning();
 
 		if (!updated) throw new ORPCError("NOT_FOUND");
+		await acknowledgeApplicationInquiries(db, {
+			userId,
+			applicationId: id,
+			classifications: ["interview_invite", "pre_screen"],
+		});
 		return applicationView(updated);
 	},
 
@@ -1325,6 +1335,11 @@ export const applicationService = {
 				.returning();
 
 			if (!updated) throw new ORPCError("NOT_FOUND");
+			await acknowledgeApplicationInquiries(tx, {
+				userId,
+				applicationId: id,
+				classifications: ["interview_invite", "pre_screen"],
+			});
 			// Only a new time moves briefings; re-saving the same time would cancel a briefing that's running.
 			const moved = at !== undefined && interviewAt(at).getTime() !== new Date(target.at).getTime();
 			if (moved) await followInterviewSchedules(tx, userId, id, entryId, interviewAt(at));
@@ -1605,6 +1620,9 @@ export const applicationService = {
 					.where(and(eq(schema.application.id, row.id), activeApplications(input.userId)))
 					.returning();
 				saved(written ?? row);
+				if (written && transition.changed && written.status !== row.status) {
+					await acknowledgeApplicationInquiries(tx, { userId: input.userId, applicationId: row.id });
+				}
 				if (written && transition.canonicalTransition && !hasSubmitted(row)) await recordSentResume(written, tx);
 			}
 			return { updated, stages };

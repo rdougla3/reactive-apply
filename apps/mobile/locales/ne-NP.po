@@ -816,7 +816,7 @@ msgstr "तयारीका लागि अन्तर्वार्ता 
 msgid "Add an interview to prepare for it."
 msgstr "तयारीका लागि अन्तर्वार्ता थप्नुहोस्।"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Add as applied"
 msgstr ""
 
@@ -1169,8 +1169,13 @@ msgstr "आवेदनका टिपोट"
 msgid "Application profile"
 msgstr "आवेदन प्रोफाइल"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Application receipt"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Application update"
 msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
@@ -1277,6 +1282,10 @@ msgstr "पठाउने व्यक्तिलाई नयाँ लिङ
 #: src/features/settings/FirstSendSheet.tsx
 msgid "Asks again if the connection changes"
 msgstr "जडान बदलिए फेरि सोध्छ"
+
+#: src/features/today/mail.tsx
+msgid "Assessment"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 #: src/features/builder/design/DesignScreen.tsx
@@ -1877,7 +1886,8 @@ msgstr "कोच"
 msgid "Code, 6 digits"
 msgstr "कोड, 6 अङ्क"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Coding challenge"
 msgstr ""
 
@@ -1934,6 +1944,10 @@ msgstr "जवाफअघि अरू प्रस्तावसँग तु
 msgid "Compare offers"
 msgstr "प्रस्तावहरू तुलना गर्नुहोस्"
 
+#: src/features/today/mail.tsx
+msgid "Complete assessment for {company}"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "अपलोड छिटो राख्न ठूला तस्बिरहरू कम्प्रेस गर्नुहोस् वा हटाउनुहोस्।"
@@ -1942,6 +1956,10 @@ msgstr "अपलोड छिटो राख्न ठूला तस्ब�
 #: src/features/builder/share/password-screen.tsx
 msgid "Confirm"
 msgstr "यकिन गर्नुहोस्"
+
+#: src/features/today/mail.tsx
+msgid "Confirm application to {company}"
+msgstr ""
 
 #: src/features/settings/DeleteAccountDialog.tsx
 msgid "Confirm it's you"
@@ -2254,10 +2272,6 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't load mail. Try again."
-msgstr ""
-
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "बायोडाटाका तथ्यहरू लोड वा सुरक्षित गर्न सकिएन। फेरि प्रयास गर्नुहोस्।"
@@ -2333,6 +2347,10 @@ msgstr "कागजात रद्दीटोकरीमा सार्न 
 #: src/features/public/ats.tsx
 msgid "Couldn't open that file. Try again."
 msgstr "त्यो फाइल खुलेन। फेरि प्रयास गर्नुहोस्।"
+
+#: src/features/today/mail.tsx
+msgid "Couldn't open the email link on this device."
+msgstr ""
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't open the posting PDF. Try again."
@@ -2537,8 +2555,12 @@ msgstr "आवेदन अद्यावधिक गर्न सकिएन
 msgid "Couldn't update this document. Try again."
 msgstr "कागजात अद्यावधिक भएन। फेरि प्रयास गर्नुहोस्।"
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't update this receipt. Refresh the mail list and try again."
+#: src/features/today/mail.tsx
+msgid "Couldn't update this email item. Try again."
+msgstr ""
+
+#: src/features/today/mail.tsx
+msgid "Couldn't update this receipt. Refresh and try again."
 msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
@@ -2873,7 +2895,7 @@ msgstr "सर्भर प्रशासकले मिलाएको वे
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Dismiss"
 msgstr "खारेज गर्नुहोस्"
 
@@ -2934,6 +2956,7 @@ msgstr "तलबले नछान्नुहोस्"
 #: src/features/career/stories.tsx
 #: src/features/documents/import.tsx
 #: src/features/documents/library.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Done"
 msgstr "सकियो"
@@ -3138,6 +3161,10 @@ msgstr "इमेल, फोन, लिङ्क"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "निर्यात गर्दा सबै फन्ट एम्बेड गर्नुहोस्, ताकि अक्षरहरू तपाईंले चाहेजस्तै देखियोस्।"
+
+#: src/features/today/mail.tsx
+msgid "Employer"
+msgstr "नियोक्ता"
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3936,10 +3963,12 @@ msgid "interview"
 msgstr "अन्तर्वार्ता"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 msgid "Interview"
 msgstr "अन्तर्वार्ता"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Interview invite"
 msgstr ""
 
@@ -4469,12 +4498,12 @@ msgstr "Lumen विज्ञापन"
 msgid "Mail sync and push alerts"
 msgstr ""
 
-#: src/features/settings/PreferencesScreen.tsx
-msgid "Mail sync, Link Hub, and job discovery"
+#: src/features/today/mail.tsx
+msgid "Mail sync paused · sign in again to resume updates"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Mail to review"
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
 msgstr ""
 
 #: src/features/builder/design/LayoutScreen.tsx
@@ -4556,6 +4585,10 @@ msgstr "आवेदन गरिएको भनी चिन्ह लगा�
 #: src/features/today/screen.tsx
 msgid "Marked done"
 msgstr "पूरा चिनो लगाइयो"
+
+#: src/features/today/mail.tsx
+msgid "Marked handled"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Match"
@@ -5522,6 +5555,11 @@ msgstr "आवेदन खोल्नुहोस्"
 msgid "Open briefing"
 msgstr "ब्रिफिङ खोल्नुहोस्"
 
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Open email"
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Open feedback page"
 msgstr "प्रतिक्रिया पृष्ठ खोल्नुहोस्"
@@ -5880,7 +5918,8 @@ msgstr "यो कथाको अभ्यास गर्नुहोस्"
 msgid "Practise likely questions aloud"
 msgstr "सम्भावित प्रश्न ठूलो स्वरमा अभ्यास गर्नुहोस्"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Pre-screen"
 msgstr ""
 
@@ -6204,6 +6243,14 @@ msgstr "सफासँग पढ्छन्"
 msgid "Ready"
 msgstr "तयार"
 
+#: src/features/today/mail.tsx
+msgid "Receipt dismissed"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Received emails"
+msgstr ""
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "हालका खोज"
@@ -6212,6 +6259,11 @@ msgstr "हालका खोज"
 #: src/features/letters/letter-screen.tsx
 msgid "Recipient"
 msgstr "प्राप्तकर्ता"
+
+#. placeholder {0}: conn.email
+#: src/features/today/mail.tsx
+msgid "Reconnect {0}"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Reconnect required"
@@ -6236,10 +6288,6 @@ msgstr "रेकर्ड हुँदैछ। रोक्न थिच्न
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "रेकर्डिङहरू"
-
-#: src/features/job-feed/feed.tsx
-msgid "Recruiter inquiry"
-msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -6430,6 +6478,10 @@ msgstr "जवाफको मस्यौदा बन्यो"
 #: src/features/today/screen.tsx
 msgid "Reply to {0}"
 msgstr "{0} लाई जवाफ दिनुहोस्"
+
+#: src/features/today/mail.tsx
+msgid "Reply to {company}"
+msgstr "{company} लाई जवाफ दिनुहोस्"
 
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Reply to recruiter"
@@ -6843,6 +6895,10 @@ msgstr "याद ताजै हुँदा के भयो भन्नु�
 msgid "Schedule"
 msgstr "तालिका"
 
+#: src/features/today/mail.tsx
+msgid "Schedule interview with {company}"
+msgstr ""
+
 #: src/features/applications/actions.ts
 msgid "Schedule it"
 msgstr "तालिकाबद्ध गर्नुहोस्"
@@ -6865,6 +6921,7 @@ msgid "Screening"
 msgstr "स्क्रिनिङ"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Screening call"
 msgstr "प्रारम्भिक अन्तर्वार्ता कल"
@@ -8316,11 +8373,12 @@ msgstr "“{0}” अभिलेखबाट निकालियो"
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "पूर्ववत गर्नुहोस्"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Unknown employer"
 msgstr ""
 

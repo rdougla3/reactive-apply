@@ -1,4 +1,5 @@
 import { t } from "@lingui/core/macro";
+import { useQuery } from "@tanstack/react-query";
 // W5 · Messages: pick a kind, get a draft, send it from your own mail app (the app never sends email). The draft is
 // plain text on the background, edited in place. Sparkle redrafts (the body crossfades, d2). Copy and Open in Mail
 // both offer Log follow-up. Debrief and Library use this layout (DebriefScreen, LibraryScreen).
@@ -7,10 +8,13 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { Linking, TextInput, View } from "react-native";
 import { STEPS, useAIRun, useWorkspace, Working } from "./shared";
-import { useAccount } from "@/data";
+import { client } from "@/api/client";
+import { getAccountScope } from "@/auth/session";
+import { useAccount, useDataBackend } from "@/data";
 import { dayMonth, stageDate } from "@/features/applications/model";
 import { ChoiceSheet, FadeIn, useBarMenu } from "@/features/applications/parts";
 import { storyboard } from "@/features/applications/storyboard";
+import { openInboxUrl } from "@/features/today/mail";
 import {
 	Button,
 	FooterBar,
@@ -21,9 +25,11 @@ import {
 	MenuItem,
 	PageSubtitle,
 	PushScreen,
+	SectionHeading,
 	showToast,
 	Text,
 	TextBlock,
+	TextLink,
 	Touch,
 	type as typeScale,
 	useTheme,
@@ -46,6 +52,13 @@ export function MessagesScreen() {
 	const { colors } = useTheme();
 	const ws = useWorkspace(id);
 	const account = useAccount();
+	const { backend } = useDataBackend();
+	const scope = getAccountScope();
+	const mailEvents = useQuery({
+		queryKey: ["mail-application-events", scope, id],
+		queryFn: () => client.mailSync.applicationEvents({ applicationId: id }, { context: { scope: scope ?? undefined } }),
+		enabled: backend.kind !== "fake" && Boolean(scope && id),
+	});
 	const ai = useAIRun(ws.connection);
 	const more = useBarMenu();
 	const [kind, setKind] = useState<Kind>("follow-up");
@@ -154,6 +167,41 @@ export function MessagesScreen() {
 					/>
 					<ListRow title={t`Subject`} secondary={subject} last />
 				</View>
+				{mailEvents.data?.length ? (
+					<>
+						<SectionHeading title={t`Received emails`} />
+						{mailEvents.data.map((event, idx) => {
+							const label =
+								event.classification === "application_received"
+									? t`Application receipt`
+									: event.classification === "rejection"
+										? t`Application update`
+										: event.classification === "coding_challenge"
+											? t`Coding challenge`
+											: event.classification === "pre_screen"
+												? t`Pre-screen`
+												: t`Interview invite`;
+							const receivedLabel = dayMonth(new Date(event.emailReceivedAt), ws.zone);
+							const inboxUrl = event.inboxUrl;
+							return (
+								<ListRow
+									key={event.id}
+									wrapTitle
+									wrapSecondary
+									title={label}
+									secondary={[event.summary, receivedLabel].filter(Boolean).join(" · ")}
+									trailing={
+										inboxUrl ? (
+											<TextLink label={t`Open email`} onPress={() => void openInboxUrl(inboxUrl)} />
+										) : undefined
+									}
+									last={idx === mailEvents.data.length - 1}
+									onPress={inboxUrl ? () => void openInboxUrl(inboxUrl) : undefined}
+								/>
+							);
+						})}
+					</>
+				) : null}
 				{ai.running ? <Working steps={STEPS.draft()} onStop={ai.stop} /> : null}
 				{ai.failed ? (
 					<View style={{ paddingTop: 12, paddingHorizontal: layout.screenMargin }}>

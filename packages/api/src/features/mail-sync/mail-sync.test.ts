@@ -13,7 +13,13 @@ vi.mock("@reactive-resume/env/server", () => ({
 	},
 }));
 
-import { computeApplicationTransition, matchEmailToApplication, normalizeCompanySlug } from "./internal-sync";
+import {
+	computeApplicationTransition,
+	matchEmailToApplication,
+	normalizeCompanySlug,
+	sanitizeInboxUrl,
+	sanitizeRfcMessageId,
+} from "./internal-sync";
 import { decodeGmailOAuthState, encodeGmailOAuthState, mailSyncService } from "./service";
 
 describe("mailSyncService & Draft->Applied transition engine", () => {
@@ -141,5 +147,18 @@ describe("mailSyncService & Draft->Applied transition engine", () => {
 			closedReason: "not-selected",
 			isInquiryAlert: false,
 		});
+	});
+
+	it("accepts only HTTPS and RFC-2392 message: inbox links and strips unsafe schemes", () => {
+		expect(sanitizeRfcMessageId(" <CAB123+xyz@mail.gmail.com> ")).toBe("CAB123+xyz@mail.gmail.com");
+		expect(sanitizeInboxUrl("https://mail.google.com/mail/?authuser=me%40gmail.com#all/193b4f")).toBe(
+			"https://mail.google.com/mail/?authuser=me%40gmail.com#all/193b4f",
+		);
+		expect(sanitizeInboxUrl("message:%3Cmsg-42%40private-domain.test%3E")).toBe(
+			"message:%3Cmsg-42%40private-domain.test%3E",
+		);
+		expect(sanitizeInboxUrl("javascript:alert(1)")).toBeNull();
+		expect(sanitizeInboxUrl("http://mail.example.com/msg/1")).toBeNull();
+		expect(sanitizeInboxUrl("https://user:pass@mail.example.com/msg/1")).toBeNull();
 	});
 });

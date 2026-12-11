@@ -816,7 +816,7 @@ msgstr "Voeg 'n onderhoud by om voor te berei"
 msgid "Add an interview to prepare for it."
 msgstr "Voeg 'n onderhoud by om daarvoor voor te berei."
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Add as applied"
 msgstr ""
 
@@ -1169,8 +1169,13 @@ msgstr "Aansoeknotas"
 msgid "Application profile"
 msgstr "Aansoekprofiel"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Application receipt"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Application update"
 msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
@@ -1277,6 +1282,10 @@ msgstr "Vra die persoon wat dit gestuur het om ’n nuwe skakel. Opmerkings wat 
 #: src/features/settings/FirstSendSheet.tsx
 msgid "Asks again if the connection changes"
 msgstr "Vra weer as die verbinding verander"
+
+#: src/features/today/mail.tsx
+msgid "Assessment"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 #: src/features/builder/design/DesignScreen.tsx
@@ -1877,7 +1886,8 @@ msgstr "Afrigter"
 msgid "Code, 6 digits"
 msgstr "Kode, 6 syfers"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Coding challenge"
 msgstr ""
 
@@ -1934,6 +1944,10 @@ msgstr "Vergelyk dit met jou ander aanbiedinge voordat jy antwoord."
 msgid "Compare offers"
 msgstr "Vergelyk aanbiedinge"
 
+#: src/features/today/mail.tsx
+msgid "Complete assessment for {company}"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "Kompakteer of verwyder groot beelde om oplaaie vinnig te hou."
@@ -1942,6 +1956,10 @@ msgstr "Kompakteer of verwyder groot beelde om oplaaie vinnig te hou."
 #: src/features/builder/share/password-screen.tsx
 msgid "Confirm"
 msgstr "Bevestig"
+
+#: src/features/today/mail.tsx
+msgid "Confirm application to {company}"
+msgstr ""
 
 #: src/features/settings/DeleteAccountDialog.tsx
 msgid "Confirm it's you"
@@ -2254,10 +2272,6 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't load mail. Try again."
-msgstr ""
-
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "Kon nie CV-feite laai of stoor nie. Probeer weer."
@@ -2333,6 +2347,10 @@ msgstr "Kon nie die dokument na die asblik skuif nie. Ontsluit dit eers as dit g
 #: src/features/public/ats.tsx
 msgid "Couldn't open that file. Try again."
 msgstr "Daardie lêer kon nie oopgemaak word nie. Probeer weer."
+
+#: src/features/today/mail.tsx
+msgid "Couldn't open the email link on this device."
+msgstr ""
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't open the posting PDF. Try again."
@@ -2537,8 +2555,12 @@ msgstr "Kon nie die aansoek bywerk nie. Probeer weer."
 msgid "Couldn't update this document. Try again."
 msgstr "Hierdie dokument kon nie bygewerk word nie. Probeer weer."
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't update this receipt. Refresh the mail list and try again."
+#: src/features/today/mail.tsx
+msgid "Couldn't update this email item. Try again."
+msgstr ""
+
+#: src/features/today/mail.tsx
+msgid "Couldn't update this receipt. Refresh and try again."
 msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
@@ -2873,7 +2895,7 @@ msgstr "Ontdekking gebruik die websoekverbinding wat jou bedieneradministrateur 
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Dismiss"
 msgstr "Maak toe"
 
@@ -2934,6 +2956,7 @@ msgstr "Moenie volgens salaris filtreer nie"
 #: src/features/career/stories.tsx
 #: src/features/documents/import.tsx
 #: src/features/documents/library.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Done"
 msgstr "Klaar"
@@ -3138,6 +3161,10 @@ msgstr "E-pos, foon, skakels"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "Bed alle lettertipes in wanneer jy uitvoer, sodat karakters die manier karteer wat jy bedoel het."
+
+#: src/features/today/mail.tsx
+msgid "Employer"
+msgstr "Werkgewer"
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3936,10 +3963,12 @@ msgid "interview"
 msgstr "onderhoud"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 msgid "Interview"
 msgstr "Onderhoud"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Interview invite"
 msgstr ""
 
@@ -4469,12 +4498,12 @@ msgstr "Lumen-posadvertensie"
 msgid "Mail sync and push alerts"
 msgstr ""
 
-#: src/features/settings/PreferencesScreen.tsx
-msgid "Mail sync, Link Hub, and job discovery"
+#: src/features/today/mail.tsx
+msgid "Mail sync paused · sign in again to resume updates"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Mail to review"
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
 msgstr ""
 
 #: src/features/builder/design/LayoutScreen.tsx
@@ -4556,6 +4585,10 @@ msgstr "As aansoek gedoen gemerk. Die weergawes wat jy gestuur het, word gehou."
 #: src/features/today/screen.tsx
 msgid "Marked done"
 msgstr "As klaar gemerk"
+
+#: src/features/today/mail.tsx
+msgid "Marked handled"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Match"
@@ -5522,6 +5555,11 @@ msgstr "Oop aansoek"
 msgid "Open briefing"
 msgstr "Maak oorsig oop"
 
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Open email"
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Open feedback page"
 msgstr "Maak terugvoerblad oop"
@@ -5880,7 +5918,8 @@ msgstr "Oefen hierdie storie"
 msgid "Practise likely questions aloud"
 msgstr "Oefen waarskynlike vrae hardop"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Pre-screen"
 msgstr ""
 
@@ -6204,6 +6243,14 @@ msgstr "Lees skoon"
 msgid "Ready"
 msgstr "Gereed"
 
+#: src/features/today/mail.tsx
+msgid "Receipt dismissed"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Received emails"
+msgstr ""
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Onlangse soektogte"
@@ -6212,6 +6259,11 @@ msgstr "Onlangse soektogte"
 #: src/features/letters/letter-screen.tsx
 msgid "Recipient"
 msgstr "Ontvanger"
+
+#. placeholder {0}: conn.email
+#: src/features/today/mail.tsx
+msgid "Reconnect {0}"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Reconnect required"
@@ -6236,10 +6288,6 @@ msgstr "Besig om op te neem. Tik om te stop."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "opnames"
-
-#: src/features/job-feed/feed.tsx
-msgid "Recruiter inquiry"
-msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -6430,6 +6478,10 @@ msgstr "Antwoord opgestel"
 #: src/features/today/screen.tsx
 msgid "Reply to {0}"
 msgstr "Antwoord vir {0}"
+
+#: src/features/today/mail.tsx
+msgid "Reply to {company}"
+msgstr "Antwoord {company}"
 
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Reply to recruiter"
@@ -6843,6 +6895,10 @@ msgstr "Vertel wat gebeur het terwyl dit nog vars is. Die afrigter bewaar feite 
 msgid "Schedule"
 msgstr "Skedule"
 
+#: src/features/today/mail.tsx
+msgid "Schedule interview with {company}"
+msgstr ""
+
 #: src/features/applications/actions.ts
 msgid "Schedule it"
 msgstr "Skeduleer dit"
@@ -6865,6 +6921,7 @@ msgid "Screening"
 msgstr "Sifting"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Screening call"
 msgstr "Keuringsgesprek"
@@ -8316,11 +8373,12 @@ msgstr "“{0}” is uit die argief gehaal"
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "Ongedaan maak"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Unknown employer"
 msgstr ""
 

@@ -1,14 +1,65 @@
 import type { GmailEncryptedCredentials, ImapEncryptedCredentials } from "./service";
-import type { MailClassification } from "@reactive-resume/db/schema";
-import type { ApplicationStatus, ApplicationTimelineEntry } from "@reactive-resume/schema/applications/data";
+import type { MailClassification, MailProvider } from "@reactive-resume/db/schema";
+import type {
+	ApplicationStatus,
+	ApplicationTimelineEntry,
+	InterviewTimelineEntry,
+} from "@reactive-resume/schema/applications/data";
 import { createHash } from "node:crypto";
 import { and, eq, isNull } from "drizzle-orm";
 import z from "zod";
 import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
 import { env } from "@reactive-resume/env/server";
-import { decryptField, decryptJsonField, encryptField } from "@reactive-resume/utils/field-crypto";
+import { interviewTimezoneSchema, nextInterviewKind } from "@reactive-resume/schema/applications/data";
+import { decryptField, decryptJsonField, encryptField, encryptJsonField } from "@reactive-resume/utils/field-crypto";
 import { generateId } from "@reactive-resume/utils/string";
+
+export type MailInboxReference = {
+	url: string | null;
+	messageId: string | null;
+	provider: MailProvider;
+};
+
+function hasAsciiControlOrSpace(value: string): boolean {
+	for (let i = 0; i < value.length; i++) {
+		const code = value.charCodeAt(i);
+		if (code <= 0x20 || code === 0x7f) return true;
+	}
+	return false;
+}
+
+export function sanitizeRfcMessageId(raw: string | null | undefined): string | null {
+	if (!raw) return null;
+	const trimmed = raw.trim().replace(/^<+|>+$/g, "");
+	let cleaned = "";
+	for (let i = 0; i < trimmed.length; i++) {
+		const ch = trimmed[i];
+		const code = trimmed.charCodeAt(i);
+		if (!ch || code <= 0x20 || code === 0x7f || ch === "<" || ch === ">" || ch === "'" || ch === '"' || ch === "`") {
+			continue;
+		}
+		cleaned += ch;
+	}
+	if (!cleaned || cleaned.length > 250) return null;
+	return cleaned;
+}
+
+export function sanitizeInboxUrl(raw: string | null | undefined): string | null {
+	if (!raw) return null;
+	const trimmed = raw.trim();
+	if (!trimmed || trimmed.length > 2048 || hasAsciiControlOrSpace(trimmed)) return null;
+	if (/^message:/i.test(trimmed)) {
+		return /^message:%3C[A-Za-z0-9._%+~:@!$&'()*+,;=-]+%3E$/i.test(trimmed) ? trimmed : null;
+	}
+	try {
+		const parsed = new URL(trimmed);
+		if (parsed.protocol !== "https:" || parsed.username || parsed.password) return null;
+		return parsed.toString();
+	} catch {
+		return null;
+	}
+}
 
 const COMPANY_SUFFIXES =
 	/\b(?:inc|incorporated|llc|ltd|limited|corp|corporation|co|company|technologies|labs|group|holdings)\b/gi;
@@ -40,6 +91,10 @@ export type IncomingClassifiedMailEvent = {
 	summary?: string | null | undefined;
 	confidence: number;
 	receivedAtIso: string;
+	inboxUrl?: string | null | undefined;
+	rfcMessageId?: string | null | undefined;
+	scheduledAtIso?: string | null | undefined;
+	durationMinutes?: number | null | undefined;
 };
 
 /**
@@ -246,6 +301,10 @@ export const internalMailEventsBatchSchema = z.object({
 				summary: z.string().max(400).nullish(),
 				confidence: z.number().int().min(0).max(100).default(90),
 				receivedAtIso: z.iso.datetime({ offset: true }),
+				inboxUrl: z.string().max(2048).nullish(),
+				rfcMessageId: z.string().max(300).nullish(),
+				scheduledAtIso: z.iso.datetime({ offset: true }).nullish(),
+				durationMinutes: z.number().int().min(5).max(1440).nullish(),
 			}),
 		)
 		.max(100),
@@ -326,6 +385,14 @@ export async function ingestDaemonMailEvents(input: z.infer<typeof internalMailE
 	}
 
 	const secret = env.ENCRYPTION_SECRET?.trim() ?? "";
+	const [ownerRow] = await db
+		.select({ timezone: tables.user.timezone })
+		.from(tables.user)
+		.where(eq(tables.user.id, conn.userId))
+		.limit(1);
+	const ownerTimezone =
+		ownerRow?.timezone && interviewTimezoneSchema.safeParse(ownerRow.timezone).success ? ownerRow.timezone : "UTC";
+
 	const userApps = await db
 		.select({
 			id: tables.application.id,
@@ -355,12 +422,24 @@ export async function ingestDaemonMailEvents(input: z.infer<typeof internalMailE
 			.limit(1);
 		if (alreadySeen) continue;
 
+		const mailEventId = generateId();
 		const matched = matchEmailToApplication(userApps, event);
 		const plan = computeApplicationTransition(matched, event);
 		const receivedAt = new Date(event.receivedAtIso);
+		const scheduledAt = event.scheduledAtIso ? new Date(event.scheduledAtIso) : null;
+		const durationMinutes = scheduledAt ? (event.durationMinutes ?? 60) : null;
+		const safeInboxUrl = sanitizeInboxUrl(event.inboxUrl);
+		const safeMessageId = sanitizeRfcMessageId(event.rfcMessageId);
+		const eventAad = `mail_sync_event:${conn.userId}`;
 		const encryptedSummary =
-			event.summary?.trim() && secret
-				? await encryptField(event.summary.trim(), secret, `mail_sync_event:${conn.userId}`)
+			event.summary?.trim() && secret ? await encryptField(event.summary.trim(), secret, eventAad) : null;
+		const encryptedInboxRef =
+			(safeInboxUrl || safeMessageId) && secret
+				? await encryptJsonField<MailInboxReference>(
+						{ url: safeInboxUrl, messageId: safeMessageId, provider: conn.provider },
+						secret,
+						eventAad,
+					)
 				: null;
 
 		if (plan.kind === "update_application" && matched) {
@@ -381,7 +460,42 @@ export async function ingestDaemonMailEvents(input: z.infer<typeof internalMailE
 				type: "note",
 				at: receivedAt,
 				text: plan.timelineNote,
+				mailEventId,
 			});
+
+			let autoHandledAt: Date | null = null;
+			if (scheduledAt && (event.classification === "interview_invite" || event.classification === "pre_screen")) {
+				const existingInterviews = nextActivity.filter(
+					(entry): entry is InterviewTimelineEntry => entry.type === "interview",
+				);
+				const duplicateSlot = existingInterviews.some(
+					(entry) => Math.abs(new Date(entry.at).getTime() - scheduledAt.getTime()) <= 5 * 60_000,
+				);
+				if (!duplicateSlot) {
+					const roundKind =
+						event.classification === "pre_screen"
+							? "screening"
+							: nextInterviewKind(
+									existingInterviews.map((entry) => entry.kind),
+									plan.nextStatus === "interview",
+								);
+					nextActivity.push({
+						id: generateId(),
+						type: "interview",
+						at: scheduledAt,
+						kind: roundKind,
+						durationMinutes: durationMinutes ?? 60,
+						location: "",
+						notes: event.summary?.trim() ?? "",
+						participants: [],
+						audience: event.classification === "pre_screen" ? "recruiter" : "other",
+						timezone: ownerTimezone,
+						mailEventId,
+					});
+				}
+				// Calendar-backed invites already sit on the application's schedule (`Coming up`), so don't double-prompt in `Needs you`.
+				autoHandledAt = now;
+			}
 
 			await db.transaction(async (tx) => {
 				await tx
@@ -398,6 +512,7 @@ export async function ingestDaemonMailEvents(input: z.infer<typeof internalMailE
 					.where(eq(tables.application.id, matched.id));
 
 				await tx.insert(tables.mailSyncEvent).values({
+					id: mailEventId,
 					userId: conn.userId,
 					mailConnectionId: conn.id,
 					applicationId: matched.id,
@@ -406,8 +521,12 @@ export async function ingestDaemonMailEvents(input: z.infer<typeof internalMailE
 					detectedCompany: event.detectedCompany ?? matched.company,
 					detectedRole: event.detectedRole ?? matched.role,
 					encryptedSummary,
+					encryptedInboxRef,
+					scheduledAt,
+					durationMinutes,
 					confidence: event.confidence,
 					requiresConfirmation: false,
+					handledAt: autoHandledAt,
 					emailReceivedAt: receivedAt,
 				});
 			});
@@ -428,6 +547,7 @@ export async function ingestDaemonMailEvents(input: z.infer<typeof internalMailE
 			processed++;
 		} else if (plan.kind === "unmatched_receipt") {
 			await db.insert(tables.mailSyncEvent).values({
+				id: mailEventId,
 				userId: conn.userId,
 				mailConnectionId: conn.id,
 				applicationId: null,
@@ -436,6 +556,9 @@ export async function ingestDaemonMailEvents(input: z.infer<typeof internalMailE
 				detectedCompany: event.detectedCompany ?? null,
 				detectedRole: event.detectedRole ?? null,
 				encryptedSummary,
+				encryptedInboxRef,
+				scheduledAt,
+				durationMinutes,
 				confidence: event.confidence,
 				requiresConfirmation: true,
 				emailReceivedAt: receivedAt,
@@ -443,6 +566,7 @@ export async function ingestDaemonMailEvents(input: z.infer<typeof internalMailE
 			processed++;
 		} else {
 			await db.insert(tables.mailSyncEvent).values({
+				id: mailEventId,
 				userId: conn.userId,
 				mailConnectionId: conn.id,
 				applicationId: matched?.id ?? null,
@@ -451,6 +575,9 @@ export async function ingestDaemonMailEvents(input: z.infer<typeof internalMailE
 				detectedCompany: event.detectedCompany ?? null,
 				detectedRole: event.detectedRole ?? null,
 				encryptedSummary,
+				encryptedInboxRef,
+				scheduledAt,
+				durationMinutes,
 				confidence: event.confidence,
 				requiresConfirmation: false,
 				emailReceivedAt: receivedAt,

@@ -816,7 +816,7 @@ msgstr "Añadir una entrevista para prepararla"
 msgid "Add an interview to prepare for it."
 msgstr "Añadir una entrevista para prepararla."
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Add as applied"
 msgstr ""
 
@@ -1169,8 +1169,13 @@ msgstr "Notas de la candidatura"
 msgid "Application profile"
 msgstr "Perfil de candidatura"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Application receipt"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Application update"
 msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
@@ -1277,6 +1282,10 @@ msgstr "Pide un enlace nuevo a la persona que lo envió. Los comentarios que dej
 #: src/features/settings/FirstSendSheet.tsx
 msgid "Asks again if the connection changes"
 msgstr "Vuelve a preguntar si cambia la conexión"
+
+#: src/features/today/mail.tsx
+msgid "Assessment"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 #: src/features/builder/design/DesignScreen.tsx
@@ -1877,7 +1886,8 @@ msgstr "Coach"
 msgid "Code, 6 digits"
 msgstr "Código de 6 dígitos"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Coding challenge"
 msgstr ""
 
@@ -1934,6 +1944,10 @@ msgstr "Compararla con tus otras ofertas antes de responder."
 msgid "Compare offers"
 msgstr "Comparar ofertas"
 
+#: src/features/today/mail.tsx
+msgid "Complete assessment for {company}"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "Comprima o elimine las imágenes grandes para que la subida sea rápida."
@@ -1942,6 +1956,10 @@ msgstr "Comprima o elimine las imágenes grandes para que la subida sea rápida.
 #: src/features/builder/share/password-screen.tsx
 msgid "Confirm"
 msgstr "Confirmar"
+
+#: src/features/today/mail.tsx
+msgid "Confirm application to {company}"
+msgstr ""
 
 #: src/features/settings/DeleteAccountDialog.tsx
 msgid "Confirm it's you"
@@ -2254,10 +2272,6 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't load mail. Try again."
-msgstr ""
-
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "No se pudieron cargar o guardar los hechos del currículum. Inténtalo de nuevo."
@@ -2333,6 +2347,10 @@ msgstr "No se ha podido mover el documento a la papelera. Si está bloqueado, de
 #: src/features/public/ats.tsx
 msgid "Couldn't open that file. Try again."
 msgstr "No se ha podido abrir ese archivo. Volver a intentarlo."
+
+#: src/features/today/mail.tsx
+msgid "Couldn't open the email link on this device."
+msgstr ""
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't open the posting PDF. Try again."
@@ -2537,8 +2555,12 @@ msgstr "No se pudo actualizar la candidatura. Inténtalo de nuevo."
 msgid "Couldn't update this document. Try again."
 msgstr "No se ha podido actualizar este documento. Volver a intentarlo."
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't update this receipt. Refresh the mail list and try again."
+#: src/features/today/mail.tsx
+msgid "Couldn't update this email item. Try again."
+msgstr ""
+
+#: src/features/today/mail.tsx
+msgid "Couldn't update this receipt. Refresh and try again."
 msgstr ""
 
 #: src/features/builder/basics/BasicsScreen.tsx
@@ -2873,7 +2895,7 @@ msgstr "El descubrimiento usa la conexión de búsqueda web configurada por la a
 #: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Dismiss"
 msgstr "Descartar"
 
@@ -2934,6 +2956,7 @@ msgstr "No filtrar por sueldo"
 #: src/features/career/stories.tsx
 #: src/features/documents/import.tsx
 #: src/features/documents/library.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Done"
 msgstr "Hecho"
@@ -3138,6 +3161,10 @@ msgstr "Correo, teléfono, enlaces"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "Incruste todas las fuentes al exportar, para que los caracteres se representen como pretende."
+
+#: src/features/today/mail.tsx
+msgid "Employer"
+msgstr "Empleador"
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3936,10 +3963,12 @@ msgid "interview"
 msgstr "entrevista"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 msgid "Interview"
 msgstr "Entrevista"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Interview invite"
 msgstr ""
 
@@ -4469,12 +4498,12 @@ msgstr "Oferta de Lumen"
 msgid "Mail sync and push alerts"
 msgstr ""
 
-#: src/features/settings/PreferencesScreen.tsx
-msgid "Mail sync, Link Hub, and job discovery"
+#: src/features/today/mail.tsx
+msgid "Mail sync paused · sign in again to resume updates"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Mail to review"
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync, Link Hub, and job discovery"
 msgstr ""
 
 #: src/features/builder/design/LayoutScreen.tsx
@@ -4556,6 +4585,10 @@ msgstr "Marcada como enviada. Se conservan las versiones que enviaste."
 #: src/features/today/screen.tsx
 msgid "Marked done"
 msgstr "Marcado como hecho"
+
+#: src/features/today/mail.tsx
+msgid "Marked handled"
+msgstr ""
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Match"
@@ -5522,6 +5555,11 @@ msgstr "Abrir candidatura"
 msgid "Open briefing"
 msgstr "Abrir informe"
 
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Open email"
+msgstr ""
+
 #: src/features/public/feedback.tsx
 msgid "Open feedback page"
 msgstr "Abrir página de comentarios"
@@ -5880,7 +5918,8 @@ msgstr "Practicar esta historia"
 msgid "Practise likely questions aloud"
 msgstr "Practicar en voz alta las preguntas probables"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
+#: src/features/workspace/MessagesScreen.tsx
 msgid "Pre-screen"
 msgstr ""
 
@@ -6204,6 +6243,14 @@ msgstr "Lee limpiamente"
 msgid "Ready"
 msgstr "Listo"
 
+#: src/features/today/mail.tsx
+msgid "Receipt dismissed"
+msgstr ""
+
+#: src/features/workspace/MessagesScreen.tsx
+msgid "Received emails"
+msgstr ""
+
 #: src/features/documents/search.tsx
 msgid "Recent searches"
 msgstr "Búsquedas recientes"
@@ -6212,6 +6259,11 @@ msgstr "Búsquedas recientes"
 #: src/features/letters/letter-screen.tsx
 msgid "Recipient"
 msgstr "Destinatario"
+
+#. placeholder {0}: conn.email
+#: src/features/today/mail.tsx
+msgid "Reconnect {0}"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Reconnect required"
@@ -6236,10 +6288,6 @@ msgstr "Grabando. Tocar para detener."
 #: src/features/settings/first-send.ts
 msgid "recordings"
 msgstr "grabaciones"
-
-#: src/features/job-feed/feed.tsx
-msgid "Recruiter inquiry"
-msgstr ""
 
 #: src/features/builder/shared/document.tsx
 msgid "Redo"
@@ -6430,6 +6478,10 @@ msgstr "Respuesta redactada"
 #: src/features/today/screen.tsx
 msgid "Reply to {0}"
 msgstr "Responder a {0}"
+
+#: src/features/today/mail.tsx
+msgid "Reply to {company}"
+msgstr "Responder a {company}"
 
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Reply to recruiter"
@@ -6843,6 +6895,10 @@ msgstr "Cuenta lo que ha pasado mientras lo tienes fresco. El orientador conserv
 msgid "Schedule"
 msgstr "Programación"
 
+#: src/features/today/mail.tsx
+msgid "Schedule interview with {company}"
+msgstr ""
+
 #: src/features/applications/actions.ts
 msgid "Schedule it"
 msgstr "Programarla"
@@ -6865,6 +6921,7 @@ msgid "Screening"
 msgstr "Cribado"
 
 #: src/features/applications/model.ts
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Screening call"
 msgstr "Llamada de preselección"
@@ -8316,11 +8373,12 @@ msgstr "Se ha desarchivado «{0}»"
 #: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
 msgstr "Deshacer"
 
-#: src/features/job-feed/feed.tsx
+#: src/features/today/mail.tsx
 msgid "Unknown employer"
 msgstr ""
 

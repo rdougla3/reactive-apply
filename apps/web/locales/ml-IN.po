@@ -2720,7 +2720,7 @@ msgstr "അപേക്ഷ ചേർക്കുക"
 msgid "Add as a new stage"
 msgstr "പുതിയ ഘട്ടമായി ചേർക്കുക"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
 msgid "Add as applied"
 msgstr ""
 
@@ -3466,8 +3466,13 @@ msgstr "അപേക്ഷാ പ്രൊഫൈൽ"
 msgid "Application progress"
 msgstr "അപേക്ഷയുടെ പുരോഗതി"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
 msgid "Application receipt"
+msgstr ""
+
+#: src/features/career/workspace/messages.tsx
+msgid "Application update"
 msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
@@ -3791,6 +3796,10 @@ msgstr "ഉത്തരങ്ങളും പ്രമാണങ്ങളും �
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Aspect ratio"
 msgstr "ആസ്പെക്ട് റേഷ്യോ"
+
+#: src/features/career/today.tsx
+msgid "Assessment"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 #: src/features/assistant/assistant-panel.tsx
@@ -5236,7 +5245,8 @@ msgstr "കോച്ച്"
 msgid "Code"
 msgstr "കോഡ്"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
 msgid "Coding challenge"
 msgstr ""
 
@@ -5408,6 +5418,10 @@ msgstr "ജോലി പോസ്റ്റിംഗുമായി നിങ്�
 msgid "Complete {0} before saving."
 msgstr "സേവ് ചെയ്യുന്നതിനുമുമ്പ് {0} പൂർത്തിയാക്കുക."
 
+#: src/features/career/today.tsx
+msgid "Complete assessment for {company}"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "അപ്‌ലോഡുകൾ വേഗത്തിലാക്കാൻ വലിയ ചിത്രങ്ങൾ കംപ്രസ് ചെയ്യുകയോ നീക്കം ചെയ്യുകയോ ചെയ്യുക."
@@ -5423,6 +5437,10 @@ msgstr "വ്യവസ്ഥകൾ പറഞ്ഞിട്ടില്ല"
 #: src/hooks/use-confirm.tsx
 msgid "Confirm"
 msgstr "സ്ഥിരീകരിക്കുക"
+
+#: src/features/career/today.tsx
+msgid "Confirm application to {company}"
+msgstr ""
 
 #: src/features/auth/email-text.ts
 msgid "Confirm email"
@@ -6728,12 +6746,16 @@ msgstr "പ്രിവ്യൂ അപ്‌ഡേറ്റ് ചെയ്യ�
 msgid "Couldn't update the timeline. Try again."
 msgstr "ടൈംലൈൻ അപ്ഡേറ്റ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
 
+#: src/features/career/today.tsx
+msgid "Couldn't update this email item. Try again."
+msgstr ""
+
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "Couldn't update this letter's versions. Try again."
 msgstr "ഈ കത്തിന്റെ പതിപ്പുകൾ അപ്‌ഡേറ്റ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
 
-#: src/features/mail-sync/triage-banner.tsx
-msgid "Couldn't update this receipt. Refresh the mail list and try again."
+#: src/features/career/today.tsx
+msgid "Couldn't update this receipt. Refresh and try again."
 msgstr ""
 
 #: src/features/resume/editor/write/picture-settings.tsx
@@ -7580,8 +7602,8 @@ msgid "Discovery preferences saved"
 msgstr ""
 
 #: src/features/career/shared.tsx
+#: src/features/career/today.tsx
 #: src/features/career/workspace/messages.tsx
-#: src/features/mail-sync/triage-banner.tsx
 #: src/features/resume/editor/write/write-panel.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -8298,6 +8320,7 @@ msgstr "റിക്രൂട്ടർക്ക് ഇമെയിൽ ചെയ�
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "എക്സ്പോർട്ട് ചെയ്യുമ്പോൾ എല്ലാ ഫോണ്ടുകളും എംബെഡ് ചെയ്യുക, അങ്ങനെ അക്ഷരങ്ങൾ നിങ്ങൾ ഉദ്ദേശിച്ച രീതിയിൽ ദൃശ്യമാകും."
 
+#: src/features/career/today.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Employer"
 msgstr "തൊഴിലുടമ"
@@ -9048,10 +9071,6 @@ msgstr "എഡിറ്ററിൽ ഇവ പരിഹരിക്കുക"
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Fix these in the file, or leave their columns out"
 msgstr "ഇവ ഫയലിൽ ശരിയാക്കുക, അല്ലെങ്കിൽ അവയുടെ കോളങ്ങൾ ഒഴിവാക്കുക"
-
-#: src/features/homepage/page.tsx
-msgid "Flagged in Today → Mail to review with a direct link to the application."
-msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
@@ -10321,7 +10340,7 @@ msgid "Increase line spacing so two lines are not merged into one."
 msgstr "രണ്ട് വരികൾ ഒന്നായി ലയിക്കാതിരിക്കാൻ വരി അകലം കൂട്ടുക."
 
 #: src/features/homepage/page.tsx
-msgid "Incremental Gmail OAuth (gmail.readonly, gated separately from Sign in with Google) and TLS IMAP connectors scan new messages in memory every ten minutes without storing raw email bodies."
+msgid "Incremental Gmail OAuth (gmail.readonly, gated separately from Sign in with Google) and TLS IMAP connectors scan new messages in memory every ten minutes without storing raw email bodies, while saving a direct link back to each email in your inbox."
 msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
@@ -10388,6 +10407,7 @@ msgstr "ഇന്റേൺഷിപ്പ്"
 
 #: src/features/applications/stages.ts
 #: src/features/career/schedule-sheet.tsx
+#: src/features/career/today.tsx
 #: src/features/career/workspace/overview.tsx
 msgid "Interview"
 msgstr "അഭിമുഖം"
@@ -10415,7 +10435,8 @@ msgstr ""
 msgid "Interview deleted"
 msgstr "അഭിമുഖം ഡിലീറ്റ് ചെയ്തു"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
 msgid "Interview invite"
 msgstr ""
 
@@ -11843,8 +11864,8 @@ msgstr "മജന്ത ആക്സന്റ്"
 msgid "Mail sync and push alerts"
 msgstr ""
 
-#: src/features/mail-sync/triage-banner.tsx
-msgid "Mail to review"
+#: src/features/career/today.tsx
+msgid "Mail sync paused · sign in again to resume updates"
 msgstr ""
 
 #. Layout editor column label for the primary content area
@@ -12039,6 +12060,10 @@ msgstr "അപേക്ഷിച്ചതായി അടയാളപ്പെ�
 #: src/features/career/today.tsx
 msgid "Marked as read"
 msgstr "വായിച്ചതായി അടയാളപ്പെടുത്തി"
+
+#: src/features/career/today.tsx
+msgid "Marked handled"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -14093,7 +14118,6 @@ msgid "Open any application workspace to run Reactive Resume's Fit analysis, gen
 msgstr ""
 
 #: src/features/career/offers.tsx
-#: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
 msgstr "ഈ തൊഴിൽ അപേക്ഷ തുറക്കുക"
 
@@ -14102,6 +14126,12 @@ msgstr "ഈ തൊഴിൽ അപേക്ഷ തുറക്കുക"
 #: src/features/career/workspace/saved.tsx
 msgid "Open briefing"
 msgstr "ബ്രീഫിംഗ് തുറക്കുക"
+
+#: src/features/applications/components/detail/activity.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
+msgid "Open email"
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Open Fit"
@@ -15154,7 +15184,8 @@ msgstr "“{0}” എന്ന നിങ്ങളുടെ കഥ പരിശ�
 msgid "Practicing your story “{0}”. The question is simulated."
 msgstr "“{0}” എന്ന നിങ്ങളുടെ കഥ പരിശീലിക്കുന്നു. ചോദ്യം സിമുലേറ്റ് ചെയ്തതാണ്."
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
 msgid "Pre-screen"
 msgstr ""
 
@@ -15970,6 +16001,14 @@ msgstr "കാരണം"
 msgid "Recalled"
 msgstr "ഓർത്തെടുത്തത്"
 
+#: src/features/career/today.tsx
+msgid "Receipt dismissed"
+msgstr ""
+
+#: src/features/career/workspace/messages.tsx
+msgid "Received emails"
+msgstr ""
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "സമീപകാലം"
@@ -15993,6 +16032,11 @@ msgstr ""
 #: src/features/settings/ai/provider-model.tsx
 msgid "Recommended"
 msgstr "ശുപാർശ ചെയ്യുന്നവ"
+
+#. placeholder {0}: isolate(conn.email)
+#: src/features/career/today.tsx
+msgid "Reconnect {0}"
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Reconnect required"
@@ -16050,10 +16094,6 @@ msgstr "റിക്രൂട്ടർ"
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Recruiter inquiries on this browser."
-msgstr ""
-
-#: src/features/mail-sync/triage-banner.tsx
-msgid "Recruiter inquiry"
 msgstr ""
 
 #: src/features/resume/share/download-menu.tsx
@@ -16177,7 +16217,7 @@ msgid "Rejected"
 msgstr "നിരസിച്ചു"
 
 #: src/features/homepage/page.tsx
-msgid "Rejection emails update application status automatically, while pre-screens, coding challenges, and interview invites surface at the top of Today and trigger optional Browser Web Push notifications."
+msgid "Rejection emails update application status automatically, calendar-backed invites appear in Coming up, and pre-screens or coding challenges surface in Needs you with optional Browser Web Push alerts."
 msgstr ""
 
 #: src/features/settings/profile.tsx
@@ -17698,6 +17738,10 @@ msgstr "ഷെഡ്യൂൾ ഡിലീറ്റ് ചെയ്തു"
 msgid "Schedule interview"
 msgstr "അഭിമുഖം ഷെഡ്യൂൾ ചെയ്യുക"
 
+#: src/features/career/today.tsx
+msgid "Schedule interview with {company}"
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "Schedule it"
 msgstr "അത് ഷെഡ്യൂൾ ചെയ്യുക"
@@ -17749,6 +17793,7 @@ msgstr "സ്ക്രീനിംഗ് {time}"
 
 #: src/features/applications/next-step.ts
 #: src/features/career/schedule-sheet.tsx
+#: src/features/career/today.tsx
 msgid "Screening call"
 msgstr "സ്ക്രീനിംഗ് കോൾ"
 
@@ -18357,7 +18402,7 @@ msgid "Settings"
 msgstr "സെറ്റിംഗ്സ്"
 
 #: src/features/homepage/page.tsx
-msgid "Settings → Preferences → Mail sync · Today → Mail to review"
+msgid "Settings → Preferences → Mail sync · Today → Needs you & Coming up"
 msgstr ""
 
 #: src/routes/dashboard/settings/route.tsx
@@ -19457,7 +19502,7 @@ msgid "Submit through the employer's application page yourself."
 msgstr "തൊഴിലുടമയുടെ അപേക്ഷാ പേജ് വഴി നിങ്ങൾ തന്നെ സമർപ്പിക്കുക."
 
 #: src/features/homepage/page.tsx
-msgid "Submitted a quick application on an external board without creating a draft first? Unmatched receipts appear in Today → Mail to review so you can add or dismiss them in one click."
+msgid "Submitted a quick application on an external board without creating a draft first? Unmatched receipts appear in Today → Needs you so you can add or dismiss them in one click, or jump straight to the email in your inbox."
 msgstr ""
 
 #. placeholder {0}: application.coverLetterName ?? "PDF"
@@ -19538,6 +19583,10 @@ msgstr "പിന്തുണയുണ്ട്"
 #: src/features/career/workspace/answer-library.tsx
 msgid "Supporting Knowledge facts and stories"
 msgstr "പിന്തുണയ്ക്കുന്ന അറിവിലെ വസ്തുതകളും കഥകളും"
+
+#: src/features/homepage/page.tsx
+msgid "Surfaced in Today → Needs you with direct links to the application and source email."
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -21765,7 +21814,7 @@ msgstr "അജ്ഞാതം"
 msgid "Unknown device"
 msgstr "അജ്ഞാത ഉപകരണം"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
 msgid "Unknown employer"
 msgstr ""
 

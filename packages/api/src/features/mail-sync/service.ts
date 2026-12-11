@@ -1,7 +1,10 @@
+import type { MailInboxReference } from "./internal-sync";
+import type { MailClassification, MailProvider } from "@reactive-resume/db/schema";
+import type { ApplicationTimelineEntry, InterviewTimelineEntry } from "@reactive-resume/schema/applications/data";
 import { createHash } from "node:crypto";
 import { isIP } from "node:net";
 import { ORPCError } from "@orpc/server";
-import { and, desc, eq, gt, inArray, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, isNotNull, isNull } from "drizzle-orm";
 import { evaluateGmailConnectGate } from "@reactive-resume/auth/gmail-gate";
 import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
@@ -15,7 +18,9 @@ import {
 	signInternalSyncRequest,
 	verifyInternalSyncRequest,
 } from "@reactive-resume/utils/field-crypto";
+import { generateId } from "@reactive-resume/utils/string";
 import { lockUser } from "../documents/ownership";
+import { sanitizeInboxUrl, sanitizeRfcMessageId } from "./internal-sync";
 
 const GMAIL_READONLY_SCOPE = "openid email https://www.googleapis.com/auth/gmail.readonly";
 const OAUTH_STATE_TTL_MS = 10 * 60 * 1000;
@@ -107,6 +112,110 @@ export async function decodeGmailOAuthState(encoded: string, nowMs: number = Dat
 		throw new ORPCError("BAD_REQUEST", { message: "Invalid OAuth state payload." });
 	}
 	return parsed;
+}
+
+type DbLike = Pick<typeof db, "update">;
+
+export async function acknowledgeApplicationInquiries(
+	executor: DbLike,
+	options: {
+		userId: string;
+		applicationId: string;
+		classifications?: readonly MailClassification[] | undefined;
+	},
+): Promise<void> {
+	// Partial schema mocks in isolated unit tests omit `mailSyncEvent`.
+	if (!("mailSyncEvent" in tables)) return;
+	const kinds = options.classifications ?? ["pre_screen", "coding_challenge", "interview_invite"];
+	await executor
+		.update(tables.mailSyncEvent)
+		.set({ handledAt: new Date() })
+		.where(
+			and(
+				eq(tables.mailSyncEvent.userId, options.userId),
+				eq(tables.mailSyncEvent.applicationId, options.applicationId),
+				inArray(tables.mailSyncEvent.classification, [...kinds]),
+				isNull(tables.mailSyncEvent.handledAt),
+				isNull(tables.mailSyncEvent.dismissedAt),
+			),
+		);
+}
+
+async function decryptMailEventFields(
+	row: { encryptedSummary: string | null; encryptedInboxRef: string | null },
+	userId: string,
+	secret: string | undefined,
+): Promise<{
+	summary: string | null;
+	inboxUrl: string | null;
+	messageId: string | null;
+	provider: MailProvider | null;
+}> {
+	const aad = `mail_sync_event:${userId}`;
+	let summary: string | null = null;
+	let inboxUrl: string | null = null;
+	let messageId: string | null = null;
+	let provider: MailProvider | null = null;
+
+	if (secret && row.encryptedSummary) {
+		try {
+			summary = await decryptField(row.encryptedSummary, secret, aad);
+		} catch {
+			summary = null;
+		}
+	}
+	if (secret && row.encryptedInboxRef) {
+		try {
+			const parsed = await decryptJsonField<Partial<MailInboxReference>>(row.encryptedInboxRef, secret, aad);
+			inboxUrl = sanitizeInboxUrl(parsed.url);
+			messageId = sanitizeRfcMessageId(parsed.messageId);
+			provider = parsed.provider === "gmail" || parsed.provider === "imap" ? parsed.provider : null;
+		} catch {
+			inboxUrl = null;
+			messageId = null;
+			provider = null;
+		}
+	}
+
+	return { summary, inboxUrl, messageId, provider };
+}
+
+function isInquiryAutomaticallyResolved(
+	event: {
+		id: string;
+		classification: MailClassification;
+		emailReceivedAt: Date;
+	},
+	app:
+		| {
+				status: string;
+				trashedAt: Date | null;
+				activity: readonly ApplicationTimelineEntry[];
+		  }
+		| undefined,
+	now: Date,
+): boolean {
+	if (!app) return false;
+	if (app.trashedAt !== null || app.status === "closed") return true;
+	const receivedMs = event.emailReceivedAt.getTime();
+
+	if (event.classification === "interview_invite" || event.classification === "pre_screen") {
+		const hasScheduledRound = app.activity.some((entry) => {
+			if (entry.type !== "interview") return false;
+			if (entry.mailEventId === event.id) return true;
+			const startMs = new Date(entry.at).getTime();
+			const endMs = startMs + entry.durationMinutes * 60_000;
+			return endMs >= now.getTime() || startMs >= receivedMs;
+		});
+		if (hasScheduledRound) return true;
+	}
+
+	return app.activity.some((entry) => {
+		const entryMs = new Date(entry.at).getTime();
+		if (entry.type === "note" && entry.followedUp && entryMs > receivedMs) return true;
+		if (entry.type === "stage" && entry.canonicalTransition !== false && entryMs > receivedMs + 1_000) return true;
+		return false;
+	});
 }
 
 export const mailSyncService = {
@@ -443,26 +552,206 @@ export const mailSyncService = {
 	},
 
 	async recentInquiries(userId: string) {
+		const secret = env.ENCRYPTION_SECRET?.trim();
+		const now = new Date();
 		const rows = await db
-			.select({
-				id: tables.mailSyncEvent.id,
-				applicationId: tables.mailSyncEvent.applicationId,
-				classification: tables.mailSyncEvent.classification,
-				detectedCompany: tables.mailSyncEvent.detectedCompany,
-				detectedRole: tables.mailSyncEvent.detectedRole,
-				emailReceivedAt: tables.mailSyncEvent.emailReceivedAt,
-			})
+			.select()
 			.from(tables.mailSyncEvent)
 			.where(
 				and(
 					eq(tables.mailSyncEvent.userId, userId),
 					inArray(tables.mailSyncEvent.classification, ["pre_screen", "coding_challenge", "interview_invite"]),
-					gt(tables.mailSyncEvent.emailReceivedAt, new Date(Date.now() - 7 * 86_400_000)),
+					isNull(tables.mailSyncEvent.handledAt),
+					isNull(tables.mailSyncEvent.dismissedAt),
+					gt(tables.mailSyncEvent.emailReceivedAt, new Date(now.getTime() - 30 * 86_400_000)),
 				),
 			)
 			.orderBy(desc(tables.mailSyncEvent.emailReceivedAt))
-			.limit(10);
-		return rows.map((row) => ({ ...row, emailReceivedAt: row.emailReceivedAt.toISOString() }));
+			.limit(25);
+
+		const appIds = [...new Set(rows.flatMap((row) => (row.applicationId ? [row.applicationId] : [])))];
+		const appRows =
+			appIds.length > 0
+				? await db
+						.select({
+							id: tables.application.id,
+							status: tables.application.status,
+							trashedAt: tables.application.trashedAt,
+							activity: tables.application.activity,
+						})
+						.from(tables.application)
+						.where(and(eq(tables.application.userId, userId), inArray(tables.application.id, appIds)))
+				: [];
+		const appsById = new Map(appRows.map((app) => [app.id, app]));
+
+		const actionable = rows
+			.filter((row) => {
+				// Calendar-timed invites already appear on the agenda in `Coming up`, so don't duplicate them in `Needs you`.
+				if (
+					row.scheduledAt &&
+					row.scheduledAt.getTime() + (row.durationMinutes ?? 60) * 60_000 >= now.getTime() &&
+					(row.classification === "interview_invite" || row.classification === "pre_screen")
+				) {
+					return false;
+				}
+				return !isInquiryAutomaticallyResolved(
+					row,
+					row.applicationId ? appsById.get(row.applicationId) : undefined,
+					now,
+				);
+			})
+			.slice(0, 15);
+
+		return await Promise.all(
+			actionable.map(async (row) => {
+				const decrypted = await decryptMailEventFields(row, userId, secret);
+				return {
+					id: row.id,
+					applicationId: row.applicationId,
+					classification: row.classification,
+					detectedCompany: row.detectedCompany,
+					detectedRole: row.detectedRole,
+					summary: decrypted.summary,
+					inboxUrl: decrypted.inboxUrl,
+					messageId: decrypted.messageId,
+					provider: decrypted.provider,
+					scheduledAt: row.scheduledAt?.toISOString() ?? null,
+					durationMinutes: row.durationMinutes,
+					handledAt: row.handledAt?.toISOString() ?? null,
+					emailReceivedAt: row.emailReceivedAt.toISOString(),
+				};
+			}),
+		);
+	},
+
+	async upcomingEvents(userId: string) {
+		const secret = env.ENCRYPTION_SECRET?.trim();
+		const now = new Date();
+		const rows = await db
+			.select()
+			.from(tables.mailSyncEvent)
+			.where(
+				and(
+					eq(tables.mailSyncEvent.userId, userId),
+					isNotNull(tables.mailSyncEvent.scheduledAt),
+					isNull(tables.mailSyncEvent.dismissedAt),
+					gt(tables.mailSyncEvent.scheduledAt, new Date(now.getTime() - 2 * 3_600_000)),
+				),
+			)
+			.orderBy(asc(tables.mailSyncEvent.scheduledAt))
+			.limit(20);
+
+		const appIds = [...new Set(rows.flatMap((row) => (row.applicationId ? [row.applicationId] : [])))];
+		const appRows =
+			appIds.length > 0
+				? await db
+						.select({
+							id: tables.application.id,
+							status: tables.application.status,
+							trashedAt: tables.application.trashedAt,
+							activity: tables.application.activity,
+						})
+						.from(tables.application)
+						.where(and(eq(tables.application.userId, userId), inArray(tables.application.id, appIds)))
+				: [];
+		const appsById = new Map(appRows.map((app) => [app.id, app]));
+
+		const standalone = rows.filter((row): row is typeof row & { scheduledAt: Date } => {
+			const scheduledAt = row.scheduledAt;
+			if (!scheduledAt) return false;
+			const endMs = scheduledAt.getTime() + (row.durationMinutes ?? 60) * 60_000;
+			if (endMs < now.getTime()) return false;
+			if (!row.applicationId) return true;
+			const app = appsById.get(row.applicationId);
+			if (!app) return true;
+			if (app.trashedAt !== null || app.status === "closed") return false;
+			const representedByInterview = app.activity.some(
+				(entry): entry is InterviewTimelineEntry =>
+					entry.type === "interview" &&
+					(entry.mailEventId === row.id ||
+						Math.abs(new Date(entry.at).getTime() - scheduledAt.getTime()) <= 5 * 60_000),
+			);
+			return !representedByInterview;
+		});
+
+		return await Promise.all(
+			standalone.map(async (row) => {
+				const decrypted = await decryptMailEventFields(row, userId, secret);
+				return {
+					id: row.id,
+					applicationId: row.applicationId,
+					classification: row.classification,
+					detectedCompany: row.detectedCompany,
+					detectedRole: row.detectedRole,
+					summary: decrypted.summary,
+					inboxUrl: decrypted.inboxUrl,
+					messageId: decrypted.messageId,
+					provider: decrypted.provider,
+					scheduledAt: row.scheduledAt.toISOString(),
+					durationMinutes: row.durationMinutes ?? 60,
+					emailReceivedAt: row.emailReceivedAt.toISOString(),
+				};
+			}),
+		);
+	},
+
+	async applicationEvents(options: { userId: string; applicationId: string }) {
+		const secret = env.ENCRYPTION_SECRET?.trim();
+		const rows = await db
+			.select()
+			.from(tables.mailSyncEvent)
+			.where(
+				and(
+					eq(tables.mailSyncEvent.userId, options.userId),
+					eq(tables.mailSyncEvent.applicationId, options.applicationId),
+					isNull(tables.mailSyncEvent.dismissedAt),
+				),
+			)
+			.orderBy(desc(tables.mailSyncEvent.emailReceivedAt))
+			.limit(50);
+
+		return await Promise.all(
+			rows.map(async (row) => {
+				const decrypted = await decryptMailEventFields(row, options.userId, secret);
+				return {
+					id: row.id,
+					applicationId: row.applicationId,
+					classification: row.classification,
+					detectedCompany: row.detectedCompany,
+					detectedRole: row.detectedRole,
+					summary: decrypted.summary,
+					inboxUrl: decrypted.inboxUrl,
+					messageId: decrypted.messageId,
+					provider: decrypted.provider,
+					scheduledAt: row.scheduledAt?.toISOString() ?? null,
+					durationMinutes: row.durationMinutes,
+					handledAt: row.handledAt?.toISOString() ?? null,
+					confirmedAt: row.confirmedAt?.toISOString() ?? null,
+					emailReceivedAt: row.emailReceivedAt.toISOString(),
+				};
+			}),
+		);
+	},
+
+	async setEventHandled(options: { userId: string; eventId: string; handled: boolean }) {
+		return await db.transaction(async (tx) => {
+			await lockUser(tx, options.userId);
+			const [event] = await tx
+				.select()
+				.from(tables.mailSyncEvent)
+				.where(and(eq(tables.mailSyncEvent.id, options.eventId), eq(tables.mailSyncEvent.userId, options.userId)))
+				.for("update");
+			if (!event) throw new ORPCError("NOT_FOUND", { message: "Mail event unavailable." });
+
+			const nextStamp = options.handled ? new Date() : null;
+			const updateValues =
+				event.requiresConfirmation && !event.confirmedAt
+					? { handledAt: nextStamp, dismissedAt: nextStamp }
+					: { handledAt: nextStamp };
+
+			await tx.update(tables.mailSyncEvent).set(updateValues).where(eq(tables.mailSyncEvent.id, event.id));
+			return { id: event.id, handledAt: nextStamp?.toISOString() ?? null };
+		});
 	},
 
 	async listPendingConfirmations(userId: string) {
@@ -484,20 +773,16 @@ export const mailSyncService = {
 		const active = rows.filter((row) => !row.confirmedAt && !row.dismissedAt);
 		return await Promise.all(
 			active.map(async (row) => {
-				let summary: string | null = null;
-				if (row.encryptedSummary && secret) {
-					try {
-						summary = await decryptField(row.encryptedSummary, secret, `mail_sync_event:${userId}`);
-					} catch {
-						summary = null;
-					}
-				}
+				const decrypted = await decryptMailEventFields(row, userId, secret);
 				return {
 					id: row.id,
 					classification: row.classification,
 					detectedCompany: row.detectedCompany,
 					detectedRole: row.detectedRole,
-					summary,
+					summary: decrypted.summary,
+					inboxUrl: decrypted.inboxUrl,
+					messageId: decrypted.messageId,
+					provider: decrypted.provider,
 					emailReceivedAt: row.emailReceivedAt.toISOString(),
 				};
 			}),
@@ -518,9 +803,29 @@ export const mailSyncService = {
 			if (event.dismissedAt) return { action: "dismissed" as const, applicationId: null };
 			const now = new Date();
 			if (options.action === "dismiss") {
-				await tx.update(tables.mailSyncEvent).set({ dismissedAt: now }).where(eq(tables.mailSyncEvent.id, event.id));
+				await tx
+					.update(tables.mailSyncEvent)
+					.set({ dismissedAt: now, handledAt: now })
+					.where(eq(tables.mailSyncEvent.id, event.id));
 				return { action: "dismissed" as const, applicationId: null };
 			}
+
+			const initialActivity: ApplicationTimelineEntry[] = [
+				{
+					id: generateId(),
+					type: "stage",
+					at: event.emailReceivedAt,
+					stage: "applied",
+					canonicalTransition: true,
+				},
+				{
+					id: generateId(),
+					type: "note",
+					at: event.emailReceivedAt,
+					text: "Application receipt confirmed via email",
+					mailEventId: event.id,
+				},
+			];
 
 			const [created] = await tx
 				.insert(tables.application)
@@ -532,16 +837,54 @@ export const mailSyncService = {
 					source: "Email receipt",
 					appliedAt: event.emailReceivedAt,
 					submittedAt: event.emailReceivedAt,
+					activity: initialActivity,
 				})
 				.returning({ id: tables.application.id });
 			if (!created) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Failed to create application." });
 
 			await tx
 				.update(tables.mailSyncEvent)
-				.set({ confirmedAt: now, applicationId: created.id })
+				.set({ confirmedAt: now, handledAt: now, applicationId: created.id })
 				.where(eq(tables.mailSyncEvent.id, event.id));
 
 			return { action: "tracked" as const, applicationId: created.id };
 		});
+	},
+
+	async exportData(userId: string) {
+		const secret = env.ENCRYPTION_SECRET?.trim();
+		const connections = await this.listConnections(userId);
+		const rawEvents = await db
+			.select()
+			.from(tables.mailSyncEvent)
+			.where(eq(tables.mailSyncEvent.userId, userId))
+			.orderBy(desc(tables.mailSyncEvent.emailReceivedAt));
+
+		const events = await Promise.all(
+			rawEvents.map(async (row) => {
+				const decrypted = await decryptMailEventFields(row, userId, secret);
+				return {
+					id: row.id,
+					mailConnectionId: row.mailConnectionId,
+					applicationId: row.applicationId,
+					classification: row.classification,
+					detectedCompany: row.detectedCompany,
+					detectedRole: row.detectedRole,
+					summary: decrypted.summary,
+					inboxUrl: decrypted.inboxUrl,
+					messageId: decrypted.messageId,
+					provider: decrypted.provider,
+					scheduledAt: row.scheduledAt?.toISOString() ?? null,
+					durationMinutes: row.durationMinutes,
+					requiresConfirmation: row.requiresConfirmation,
+					confirmedAt: row.confirmedAt?.toISOString() ?? null,
+					handledAt: row.handledAt?.toISOString() ?? null,
+					dismissedAt: row.dismissedAt?.toISOString() ?? null,
+					emailReceivedAt: row.emailReceivedAt.toISOString(),
+				};
+			}),
+		);
+
+		return { connections, events };
 	},
 };

@@ -4,7 +4,7 @@ import { plural, t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { ORPCError } from "@orpc/client";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { replyPlaceholders } from "@reactive-resume/schema/applications/reply";
@@ -85,6 +85,13 @@ export function MessagesTab({ application, version, now, offerForm }: WorkspaceT
 	const time = useCareerTime();
 	const saved = useSavedItems(application.id);
 	const workspace = useWorkspace(application.id);
+	const mailEvents = useQuery(
+		orpc.mailSync?.applicationEvents?.queryOptions({ input: { applicationId: application.id } }) ?? {
+			queryKey: ["mailSync", "applicationEvents", application.id],
+			queryFn: (): Promise<Awaited<ReturnType<typeof client.mailSync.applicationEvents>>> => Promise.resolve([]),
+			enabled: false,
+		},
+	);
 	const readOnly = version?.data.kind === "reply";
 	const reply = (readOnly ? version : latest(saved.data, "reply")) as ReplyItem | undefined;
 	const [hidden, setHidden] = useState<string[]>([]);
@@ -156,6 +163,47 @@ export function MessagesTab({ application, version, now, offerForm }: WorkspaceT
 					needs={<Trans>Reading a message and drafting a reply need AI.</Trans>}
 					works={<Trans>Saving, writing, copying and logging work without it.</Trans>}
 				/>
+			)}
+			{(mailEvents.data?.length ?? 0) > 0 && (
+				<section aria-label={t`Received emails`} className="mb-6">
+					<SectionHeading>
+						<Trans>Received emails</Trans>
+					</SectionHeading>
+					<List tight>
+						{mailEvents.data?.map((event) => {
+							const label =
+								event.classification === "application_received"
+									? t`Application receipt`
+									: event.classification === "rejection"
+										? t`Application update`
+										: event.classification === "coding_challenge"
+											? t`Coding challenge`
+											: event.classification === "pre_screen"
+												? t`Pre-screen`
+												: t`Interview invite`;
+							return (
+								<ListRow
+									key={event.id}
+									title={label}
+									subtitle={[event.summary, time.when(event.emailReceivedAt)].filter(Boolean).join(" · ")}
+									trailing={
+										event.inboxUrl ? (
+											<Button
+												size="sm"
+												variant="ghost"
+												nativeButton={false}
+												render={<a href={event.inboxUrl} target="_blank" rel="noopener noreferrer" />}
+											>
+												<Icon name="envelope-simple" />
+												<Trans>Open email</Trans>
+											</Button>
+										) : undefined
+									}
+								/>
+							);
+						})}
+					</List>
+				</section>
 			)}
 			<div
 				className={cn(

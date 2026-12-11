@@ -2720,7 +2720,7 @@ msgstr "Ariza qo'shish"
 msgid "Add as a new stage"
 msgstr "Yangi bosqich sifatida qo‘shish"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
 msgid "Add as applied"
 msgstr ""
 
@@ -3466,8 +3466,13 @@ msgstr "Ariza profili"
 msgid "Application progress"
 msgstr "Ariza jarayoni"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
 msgid "Application receipt"
+msgstr ""
+
+#: src/features/career/workspace/messages.tsx
+msgid "Application update"
 msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
@@ -3791,6 +3796,10 @@ msgstr "Javoblar va hujjatlarni tasdiqlashni so'raydi, so'ngra ularni yuborilgan
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Aspect ratio"
 msgstr "Tomonlar nisbati"
+
+#: src/features/career/today.tsx
+msgid "Assessment"
+msgstr ""
 
 #: src/features/ai/usage.tsx
 #: src/features/assistant/assistant-panel.tsx
@@ -5236,7 +5245,8 @@ msgstr "Murabbiy"
 msgid "Code"
 msgstr "Kod"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
 msgid "Coding challenge"
 msgstr ""
 
@@ -5408,6 +5418,10 @@ msgstr "Sizning rezyumeingizni ish e'loni bilan solishtiradi"
 msgid "Complete {0} before saving."
 msgstr "Saqlashdan oldin {0} qismini to‘ldiring."
 
+#: src/features/career/today.tsx
+msgid "Complete assessment for {company}"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Compress or remove large images to keep uploads quick."
 msgstr "Yuklashni tez saqlash uchun katta rasmlarni siqing yoki olib tashlang."
@@ -5423,6 +5437,10 @@ msgstr "Shartlar ko'rsatilmagan"
 #: src/hooks/use-confirm.tsx
 msgid "Confirm"
 msgstr "Tasdiqlash"
+
+#: src/features/career/today.tsx
+msgid "Confirm application to {company}"
+msgstr ""
 
 #: src/features/auth/email-text.ts
 msgid "Confirm email"
@@ -6728,12 +6746,16 @@ msgstr "Oldindan ko'rishni yangilab bo'lmadi. Oxirgi ishlaydigan versiya hali ha
 msgid "Couldn't update the timeline. Try again."
 msgstr "Yilnomani yangilab bo‘lmadi. Qayta urinib ko'ring."
 
+#: src/features/career/today.tsx
+msgid "Couldn't update this email item. Try again."
+msgstr ""
+
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "Couldn't update this letter's versions. Try again."
 msgstr "Bu xat versiyalarini yangilab bo'lmadi. Qayta urinib ko'ring."
 
-#: src/features/mail-sync/triage-banner.tsx
-msgid "Couldn't update this receipt. Refresh the mail list and try again."
+#: src/features/career/today.tsx
+msgid "Couldn't update this receipt. Refresh and try again."
 msgstr ""
 
 #: src/features/resume/editor/write/picture-settings.tsx
@@ -7580,8 +7602,8 @@ msgid "Discovery preferences saved"
 msgstr ""
 
 #: src/features/career/shared.tsx
+#: src/features/career/today.tsx
 #: src/features/career/workspace/messages.tsx
-#: src/features/mail-sync/triage-banner.tsx
 #: src/features/resume/editor/write/write-panel.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -8298,6 +8320,7 @@ msgstr "Ish beruvchiga elektron pochta xabarini yuboring"
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "Belgilar moʻljallaganingizdek koʻrinishi uchun eksport qilishda barcha shriftlarni ichiga joylashtiring."
 
+#: src/features/career/today.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Employer"
 msgstr "Ish beruvchi"
@@ -9048,10 +9071,6 @@ msgstr "Bularni muharrirda tuzating"
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Fix these in the file, or leave their columns out"
 msgstr "Bularni faylda tuzating yoki ularning ustunlarini chiqarib tashlang"
-
-#: src/features/homepage/page.tsx
-msgid "Flagged in Today → Mail to review with a direct link to the application."
-msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Flatten the form so the text is part of the page."
@@ -10321,7 +10340,7 @@ msgid "Increase line spacing so two lines are not merged into one."
 msgstr "Ikki qator birlashib ketmasligi uchun qatorlar oraligʻini oshiring."
 
 #: src/features/homepage/page.tsx
-msgid "Incremental Gmail OAuth (gmail.readonly, gated separately from Sign in with Google) and TLS IMAP connectors scan new messages in memory every ten minutes without storing raw email bodies."
+msgid "Incremental Gmail OAuth (gmail.readonly, gated separately from Sign in with Google) and TLS IMAP connectors scan new messages in memory every ten minutes without storing raw email bodies, while saving a direct link back to each email in your inbox."
 msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
@@ -10388,6 +10407,7 @@ msgstr "Amaliyot"
 
 #: src/features/applications/stages.ts
 #: src/features/career/schedule-sheet.tsx
+#: src/features/career/today.tsx
 #: src/features/career/workspace/overview.tsx
 msgid "Interview"
 msgstr "Intervyu bosqichi"
@@ -10415,7 +10435,8 @@ msgstr ""
 msgid "Interview deleted"
 msgstr "Intervyu o'chirildi"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
 msgid "Interview invite"
 msgstr ""
 
@@ -11843,8 +11864,8 @@ msgstr "Magenta urg‘u"
 msgid "Mail sync and push alerts"
 msgstr ""
 
-#: src/features/mail-sync/triage-banner.tsx
-msgid "Mail to review"
+#: src/features/career/today.tsx
+msgid "Mail sync paused · sign in again to resume updates"
 msgstr ""
 
 #. Layout editor column label for the primary content area
@@ -12039,6 +12060,10 @@ msgstr "Topshirildi deb belgilandi. Yuborgan versiyalaringiz saqlandi."
 #: src/features/career/today.tsx
 msgid "Marked as read"
 msgstr "O'qilgan deb belgilandi"
+
+#: src/features/career/today.tsx
+msgid "Marked handled"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -14093,7 +14118,6 @@ msgid "Open any application workspace to run Reactive Resume's Fit analysis, gen
 msgstr ""
 
 #: src/features/career/offers.tsx
-#: src/features/mail-sync/triage-banner.tsx
 msgid "Open application"
 msgstr "Ochiq ish uchun ariza"
 
@@ -14102,6 +14126,12 @@ msgstr "Ochiq ish uchun ariza"
 #: src/features/career/workspace/saved.tsx
 msgid "Open briefing"
 msgstr "Brifingni ochish"
+
+#: src/features/applications/components/detail/activity.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
+msgid "Open email"
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Open Fit"
@@ -15154,7 +15184,8 @@ msgstr "“{0}” hikoyangiz mashq qilinmoqda. Savol taxminiy, {1} tomonidan ber
 msgid "Practicing your story “{0}”. The question is simulated."
 msgstr "“{0}” hikoyangiz mashq qilinmoqda. Savol taxminiy."
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/messages.tsx
 msgid "Pre-screen"
 msgstr ""
 
@@ -15970,6 +16001,14 @@ msgstr "Sabab"
 msgid "Recalled"
 msgstr "Esga olingan"
 
+#: src/features/career/today.tsx
+msgid "Receipt dismissed"
+msgstr ""
+
+#: src/features/career/workspace/messages.tsx
+msgid "Received emails"
+msgstr ""
+
 #: src/features/command-palette/content.tsx
 msgid "Recent"
 msgstr "So'nggi"
@@ -15993,6 +16032,11 @@ msgstr ""
 #: src/features/settings/ai/provider-model.tsx
 msgid "Recommended"
 msgstr "Tavsiya etilganlar"
+
+#. placeholder {0}: isolate(conn.email)
+#: src/features/career/today.tsx
+msgid "Reconnect {0}"
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Reconnect required"
@@ -16050,10 +16094,6 @@ msgstr "Ishga qabul qiluvchi"
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Recruiter inquiries on this browser."
-msgstr ""
-
-#: src/features/mail-sync/triage-banner.tsx
-msgid "Recruiter inquiry"
 msgstr ""
 
 #: src/features/resume/share/download-menu.tsx
@@ -16177,7 +16217,7 @@ msgid "Rejected"
 msgstr "Rad etilgan"
 
 #: src/features/homepage/page.tsx
-msgid "Rejection emails update application status automatically, while pre-screens, coding challenges, and interview invites surface at the top of Today and trigger optional Browser Web Push notifications."
+msgid "Rejection emails update application status automatically, calendar-backed invites appear in Coming up, and pre-screens or coding challenges surface in Needs you with optional Browser Web Push alerts."
 msgstr ""
 
 #: src/features/settings/profile.tsx
@@ -17698,6 +17738,10 @@ msgstr "Jadval o'chirildi"
 msgid "Schedule interview"
 msgstr "Suhbatni rejalashtirish"
 
+#: src/features/career/today.tsx
+msgid "Schedule interview with {company}"
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "Schedule it"
 msgstr "Rejalashtirish"
@@ -17749,6 +17793,7 @@ msgstr "Skrining: {time}"
 
 #: src/features/applications/next-step.ts
 #: src/features/career/schedule-sheet.tsx
+#: src/features/career/today.tsx
 msgid "Screening call"
 msgstr "Skrining qo'ng'irog'i"
 
@@ -18357,7 +18402,7 @@ msgid "Settings"
 msgstr "Sozlamalar"
 
 #: src/features/homepage/page.tsx
-msgid "Settings → Preferences → Mail sync · Today → Mail to review"
+msgid "Settings → Preferences → Mail sync · Today → Needs you & Coming up"
 msgstr ""
 
 #: src/routes/dashboard/settings/route.tsx
@@ -19457,7 +19502,7 @@ msgid "Submit through the employer's application page yourself."
 msgstr "Ish beruvchining ariza sahifasi orqali o'zingiz topshiring."
 
 #: src/features/homepage/page.tsx
-msgid "Submitted a quick application on an external board without creating a draft first? Unmatched receipts appear in Today → Mail to review so you can add or dismiss them in one click."
+msgid "Submitted a quick application on an external board without creating a draft first? Unmatched receipts appear in Today → Needs you so you can add or dismiss them in one click, or jump straight to the email in your inbox."
 msgstr ""
 
 #. placeholder {0}: application.coverLetterName ?? "PDF"
@@ -19538,6 +19583,10 @@ msgstr "Tasdiqlangan"
 #: src/features/career/workspace/answer-library.tsx
 msgid "Supporting Knowledge facts and stories"
 msgstr "Qo'llovchi Bilimlar faktlari va hikoyalari"
+
+#: src/features/homepage/page.tsx
+msgid "Surfaced in Today → Needs you with direct links to the application and source email."
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -21765,7 +21814,7 @@ msgstr "Noma'lum"
 msgid "Unknown device"
 msgstr "Noma'lum qurilma"
 
-#: src/features/mail-sync/triage-banner.tsx
+#: src/features/career/today.tsx
 msgid "Unknown employer"
 msgstr ""
 
