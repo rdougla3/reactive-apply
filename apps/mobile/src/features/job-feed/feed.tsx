@@ -2,21 +2,35 @@ import type { JobFeedFilters } from "@reactive-resume/schema/job-feed";
 import { t } from "@lingui/core/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Linking, View } from "react-native";
+import { buildOpportunityRationale, formatJobSource } from "./format";
 import { client } from "@/api/client";
 import { getAccountScope } from "@/auth/session";
 import { Button, ListRow, SectionHeading, TextField, Switch, Text, showToast, Chip } from "@/ui";
 
-export function DiscoveryFeed() {
+export type DiscoveryFeedProps = {
+	focusedJobId?: string | undefined;
+	defaultExpanded?: boolean | undefined;
+};
+
+export function DiscoveryFeed({ focusedJobId, defaultExpanded = false }: DiscoveryFeedProps = {}) {
 	const scope = getAccountScope();
 	const profile = useQuery({
 		queryKey: ["applicant-profile", scope],
 		queryFn: () => client.career.profile(undefined, { context: { scope: scope ?? undefined } }),
 		enabled: Boolean(scope),
 	});
-	const [open, setOpen] = useState<string | null>(null);
-	const [expanded, setExpanded] = useState(false);
+	const [open, setOpen] = useState<string | null>(focusedJobId ?? null);
+	const [expanded, setExpanded] = useState(Boolean(defaultExpanded || focusedJobId));
+	const [lastFocusedJobId, setLastFocusedJobId] = useState(focusedJobId);
+	if (focusedJobId !== lastFocusedJobId) {
+		setLastFocusedJobId(focusedJobId);
+		if (focusedJobId) {
+			setOpen(focusedJobId);
+			setExpanded(true);
+		}
+	}
 	const [selected, setSelected] = useState<string[]>([]);
 	const [bulkPending, setBulkPending] = useState(false);
 	const [search, setSearch] = useState("");
@@ -30,7 +44,7 @@ export function DiscoveryFeed() {
 		queryFn: () =>
 			client.jobFeed.recommended(
 				{
-					limit: 20,
+					limit: 25,
 					...(query ? { query } : {}),
 					...(remoteOnly === undefined ? {} : { remoteOnly }),
 					...(experienceLevel ? { experienceLevel } : {}),
@@ -47,6 +61,15 @@ export function DiscoveryFeed() {
 	const refresh = async () => {
 		await cache.invalidateQueries({ queryKey: ["discovery", scope] });
 	};
+
+	useEffect(() => {
+		if (!focusedJobId || !scope) return;
+		void client.jobFeed
+			.markSeen({ ids: [focusedJobId] }, { context: { scope } })
+			.then(() => cache.invalidateQueries({ queryKey: ["discovery", scope] }))
+			.catch(() => undefined);
+	}, [cache, focusedJobId, scope]);
+
 	const tailor = useMutation({
 		mutationFn: (id: string) => client.jobFeed.tailor({ id }, { context: { scope: scope ?? undefined } }),
 		onSuccess: async ({ applicationId }) => {
@@ -109,18 +132,17 @@ export function DiscoveryFeed() {
 		["internship", t`Internship`],
 		["executive", t`Executive`],
 	] as const;
+
+	const unseenNewCount = jobs.data?.filter((job) => job.unseen && job.newToday).length ?? 0;
+	const visibleJobs = jobs.data ? (expanded ? jobs.data : jobs.data.slice(0, 3)) : [];
+
 	return (
 		<>
-			<SectionHeading
-				title={t`Matched jobs`}
-				count={
-					jobs.data?.filter((job) => job.unseen && job.newToday).length
-						? t`${jobs.data.filter((job) => job.unseen && job.newToday).length} new`
-						: undefined
-				}
-			/>
+			<SectionHeading title={t`Matched jobs`} count={unseenNewCount ? t`${unseenNewCount} new` : undefined} />
 			{status.data?.retrieval === "deferred" && (
-				<Text>{t`Web discovery is deferred. Collected jobs remain available.`}</Text>
+				<View style={{ paddingHorizontal: 24, paddingBottom: 8 }}>
+					<Text color="ink3">{t`Web discovery is deferred. Collected jobs remain available.`}</Text>
+				</View>
 			)}
 			<View style={{ paddingHorizontal: 24, gap: 12 }}>
 				<TextField
@@ -131,7 +153,19 @@ export function DiscoveryFeed() {
 					returnKeyType="search"
 					onSubmitEditing={() => setQuery(search.trim())}
 				/>
-				<Button label={t`Search`} onPress={() => setQuery(search.trim())} />
+				<View style={{ flexDirection: "row", gap: 8 }}>
+					<Button label={t`Search`} onPress={() => setQuery(search.trim())} />
+					{query ? (
+						<Button
+							label={t`Clear`}
+							tone="ghost"
+							onPress={() => {
+								setSearch("");
+								setQuery("");
+							}}
+						/>
+					) : null}
+				</View>
 				<ListRow
 					title={t`Remote only`}
 					trailing={<Switch value={remoteOnly ?? profile.data?.maxOfficeDays === 0} onValueChange={setRemoteOnly} />}
@@ -142,77 +176,101 @@ export function DiscoveryFeed() {
 						<Chip key={level} label={label} on={experienceLevel === level} onPress={() => setLevel(level)} />
 					))}
 				</View>
+				{selected.length > 0 && (
+					<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+						<Button label={t`Save selected jobs`} disabled={bulkPending} onPress={() => void bulk("save")} />
+						<Button
+							label={t`Dismiss selected jobs`}
+							tone="ghost"
+							disabled={bulkPending}
+							onPress={() => void bulk("dismiss")}
+						/>
+					</View>
+				)}
 				{jobs.isError ? (
 					<>
 						<Text>{t`Couldn't load jobs. Try again.`}</Text>
 						<Button label={t`Retry`} onPress={() => void jobs.refetch()} />
 					</>
 				) : jobs.isPending ? (
-					<Text>{t`Loading jobs…`}</Text>
+					<Text color="ink3">{t`Loading jobs…`}</Text>
 				) : jobs.data.length === 0 ? (
-					<Text>{t`No matching jobs yet. Update your preferences or check back after the next discovery scan.`}</Text>
+					<Text color="ink3">
+						{t`No matching jobs yet. Update your preferences or check back after the next discovery scan.`}
+					</Text>
 				) : (
-					(expanded ? jobs.data : jobs.data.slice(0, 3)).map((job) => (
+					visibleJobs.map((job) => (
 						<View key={job.id} style={{ gap: 8, paddingVertical: 12 }}>
 							<Text variant="rowTitle">{job.title}</Text>
-							<Text>{[job.company, job.location, job.source].filter(Boolean).join(" · ")}</Text>
+							<Text color="ink3">
+								{[job.company, job.location, formatJobSource(job.source)].filter(Boolean).join(" · ")}
+							</Text>
 							{job.currency && (job.salaryMin !== null || job.salaryMax !== null) && (
-								<Text>{t`${job.currency} ${job.salaryMin ?? "?"}–${job.salaryMax ?? "?"} / year`}</Text>
+								<Text color="ink2">{t`${job.currency} ${job.salaryMin ?? "?"}–${job.salaryMax ?? "?"} / year`}</Text>
 							)}
-							<Button
-								label={t`Why this job?`}
-								tone="ghost"
-								onPress={() => {
-									setOpen(open === job.id ? null : job.id);
-									void client.jobFeed
-										.markSeen({ ids: [job.id] }, { context: { scope: scope ?? undefined } })
-										.then(refresh)
-										.catch(() => undefined);
-								}}
-							/>
-							<Chip
-								label={t`Select ${job.title}`}
-								on={selected.includes(job.id)}
-								onPress={() =>
-									setSelected((ids) => (ids.includes(job.id) ? ids.filter((id) => id !== job.id) : [...ids, job.id]))
-								}
-							/>
+							<Text variant="small" color="ink2">
+								{buildOpportunityRationale(job)}
+							</Text>
+							<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+								<Button
+									label={t`Why this job?`}
+									size="sm"
+									tone="ghost"
+									onPress={() => {
+										setOpen(open === job.id ? null : job.id);
+										void client.jobFeed
+											.markSeen({ ids: [job.id] }, { context: { scope: scope ?? undefined } })
+											.then(refresh)
+											.catch(() => undefined);
+									}}
+								/>
+								<Chip
+									label={t`Select ${job.title}`}
+									on={selected.includes(job.id)}
+									onPress={() =>
+										setSelected((ids) => (ids.includes(job.id) ? ids.filter((id) => id !== job.id) : [...ids, job.id]))
+									}
+								/>
+							</View>
 							{open === job.id && (
-								<>
-									{job.availability === "unknown" && <Text>{t`Availability not confirmed`}</Text>}
-									{job.discoveredVia && <Text>{t`Found through ${job.discoveredVia}`}</Text>}
+								<View style={{ gap: 4 }}>
+									{job.description ? (
+										<Text variant="small" color="ink2" numberOfLines={4}>
+											{job.description}
+										</Text>
+									) : null}
+									{job.availability === "unknown" && <Text color="ink3">{t`Availability not confirmed`}</Text>}
+									{job.discoveredVia && <Text color="ink3">{t`Found through ${job.discoveredVia}`}</Text>}
 									{job.lastCheckedAt && (
-										<Text>{t`Posting checked ${new Date(job.lastCheckedAt).toLocaleDateString()}`}</Text>
+										<Text color="ink3">{t`Posting checked ${new Date(job.lastCheckedAt).toLocaleDateString()}`}</Text>
 									)}
-									{job.unknowns?.includes("salary") && <Text>{t`Salary not listed`}</Text>}
-									{job.unknowns?.includes("office") && <Text>{t`Workplace not stated`}</Text>}
-									{job.matches.length > 0 && <Text>{t`Matches: ${job.matches.join(" · ")}`}</Text>}
-								</>
+									{job.unknowns?.includes("salary") && <Text color="ink3">{t`Salary not listed`}</Text>}
+									{job.unknowns?.includes("office") && <Text color="ink3">{t`Workplace not stated`}</Text>}
+									{job.matches.length > 0 && <Text color="accentText">{t`Matches: ${job.matches.join(" · ")}`}</Text>}
+								</View>
 							)}
-							<Button
-								label={t`Save job`}
-								tone="primary"
-								disabled={tailor.isPending}
-								onPress={() => tailor.mutate(job.id)}
-							/>
-							<Button label={t`Read posting`} onPress={() => void Linking.openURL(job.applyUrl)} />
-							<Button
-								label={t`Not for me`}
-								tone="ghost"
-								disabled={dismiss.isPending}
-								onPress={() => dismiss.mutate(job.id)}
-							/>
+							<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+								<Button
+									label={t`Save job`}
+									size="sm"
+									tone="primary"
+									disabled={tailor.isPending}
+									onPress={() => tailor.mutate(job.id)}
+								/>
+								<Button label={t`Read posting`} size="sm" onPress={() => void Linking.openURL(job.applyUrl)} />
+								<Button
+									label={t`Not for me`}
+									size="sm"
+									tone="ghost"
+									disabled={dismiss.isPending}
+									onPress={() => dismiss.mutate(job.id)}
+								/>
+							</View>
 						</View>
 					))
 				)}
-				{jobs.data && jobs.data.length > 3 && (
+				{!defaultExpanded && jobs.data && jobs.data.length > 3 && (
 					<Button label={expanded ? t`Show fewer` : t`See all`} tone="ghost" onPress={() => setExpanded(!expanded)} />
-				)}
-				{selected.length > 0 && (
-					<>
-						<Button label={t`Save selected jobs`} disabled={bulkPending} onPress={() => void bulk("save")} />
-						<Button label={t`Dismiss selected jobs`} disabled={bulkPending} onPress={() => void bulk("dismiss")} />
-					</>
 				)}
 			</View>
 		</>

@@ -1,11 +1,10 @@
-import type { Kind, Lead, Schedule } from "./schedule-sheet";
 import type { ApplicationSummary } from "@/features/applications/types";
 import type { RouterOutput } from "@/libs/orpc/client";
 import type { NextStep } from "@reactive-resume/schema/applications/next-step";
 import type { IconName } from "@reactive-resume/ui/components/icon";
 import type { ReactElement, ReactNode } from "react";
 import { i18n } from "@lingui/core";
-import { ph, plural, t } from "@lingui/core/macro";
+import { plural, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useRouteContext, useRouter } from "@tanstack/react-router";
@@ -19,19 +18,16 @@ import { EmptyState } from "@reactive-resume/ui/components/empty-state";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { IconButton } from "@reactive-resume/ui/components/icon-button";
 import { Skeleton } from "@reactive-resume/ui/components/skeleton";
-import { Switch } from "@reactive-resume/ui/components/switch";
-import { toast } from "@reactive-resume/ui/components/toast";
 import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
 import { isolate } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
 import { CareerLoadError } from "./load-state";
 import { useApplicationsNeedingAttention, useMailNeedsYou } from "./needs-you";
-import { rollForward, ScheduleSheet, scheduleKind } from "./schedule-sheet";
+import { ScheduleSheet } from "./schedule-sheet";
 import { CollapseRow, useCareerTime, useNow, withQueryUndo } from "./shared";
 import { DocumentThumb } from "@/components/calm/document-thumb";
 import { HeroCard } from "@/components/calm/hero-card";
 import { DateColumn, IconTile, List, ListRow, rowLinkClassName } from "@/components/calm/list-row";
-import { Columns } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { StageDot } from "@/components/calm/stage-dot";
 import { interviewCalendarAction } from "@/features/applications/calendar";
@@ -42,7 +38,7 @@ import { DocumentStatusBadge } from "@/features/documents/document-status";
 import { DropToImport } from "@/features/documents/documents-page";
 import { formatEdited } from "@/features/documents/filter";
 import { useStartDocument } from "@/features/documents/use-start-document";
-import { RecommendedFeed } from "@/features/job-feed/recommended-feed";
+import { OpportunitiesSection } from "@/features/job-feed/opportunities-section";
 import { useShortcutsPage } from "@/features/keyboard-shortcuts/store";
 import { useSaveTimezone } from "@/features/settings/use-save-timezone";
 import { getAccountGeneration } from "@/libs/auth/account-scope";
@@ -50,13 +46,23 @@ import { toastError } from "@/libs/error-message";
 import { client, orpc, prepareRpc } from "@/libs/orpc/client";
 
 type Notification = RouterOutput["career"]["notifications"][number];
+type DocumentSummary = RouterOutput["documents"]["list"][number];
 
 type TodayPageProps = { schedule: string | undefined; onScheduleChange: (schedule: string | undefined) => void };
+
+const SETUP_DISMISSED_KEY = "rx:today-setup-dismissed";
+
+function readSetupDismissed(): boolean {
+	try {
+		return globalThis.localStorage?.getItem(SETUP_DISMISSED_KEY) === "1";
+	} catch {
+		return false;
+	}
+}
 
 /** Calendar days from `now` to `value` in the account's timezone: 0 today, 1 tomorrow, -1 yesterday. */
 function useDayDistance() {
 	const { timeZone } = useCareerTime();
-	// en-CA writes the calendar date as YYYY-MM-DD, which parses as that day's UTC midnight.
 	const ymd = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
 	return (value: Date | string, now: Date) => {
 		const key = (date: Date | string) => Date.parse(ymd.format(new Date(date)));
@@ -76,9 +82,10 @@ function useStamp() {
 }
 
 /**
- * Today, the home page. Resting (T1): the next interview leads as the hero; Needs you, New roles and the last documents
- * on the left, Coming up on the right. When schedules have produced something unread (C11), those results lead
- * instead, with Needs you and the schedules beside them. A new account (E1) gets the first-run hero.
+ * Today, the tile-based dashboard home:
+ * 1. Today: Progressive initial setup tile + imminent interview hero + Needs you & Coming up tiles.
+ * 2. Opportunities for you: Curated editorial role cards linking to Discover.
+ * 3. In progress: Active applications stage breakdown tile + recent documents tile.
  */
 export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 	useShortcutsPage(t`Today`);
@@ -87,12 +94,25 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 	const queryClient = useQueryClient();
 	const notifications = useQuery(orpc.career.notifications.queryOptions({ input: {} }));
 	const documents = useQuery(orpc.documents.list.queryOptions({ input: { sort: "edited", limit: 2 } }));
+	const documentCounts = useQuery(
+		orpc.documents?.counts?.queryOptions?.() ?? {
+			queryKey: ["documents", "counts"],
+			queryFn: () => Promise.resolve(null),
+			enabled: false,
+		},
+	);
+	const profile = useQuery(
+		orpc.career?.profile?.queryOptions?.() ?? {
+			queryKey: ["career", "profile"],
+			queryFn: () => Promise.resolve(null),
+			enabled: false,
+		},
+	);
 	const applications = useQuery(applicationsListQueryOptions());
 	const mail = useMailNeedsYou();
 	const [showRead, setShowRead] = useState(false);
 	const [pending, setPending] = useState<string[]>([]);
-	// Deleted schedules stay hidden locally until the Undo toast closes; any mutation refetches every query.
-	const [deleted, setDeleted] = useState<string[]>([]);
+	const [deletedSchedules, setDeletedSchedules] = useState<string[]>([]);
 
 	const deleteSchedule = (id: string) => {
 		withQueryUndo({
@@ -101,8 +121,8 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 			description: t`Schedule deleted`,
 			errorMessage: t`Couldn't delete this schedule. Try again.`,
 			prepare: () => prepareRpc(client.career.deleteSchedule, { id }),
-			hide: () => setDeleted((current) => [...current, id]),
-			restore: () => setDeleted((current) => current.filter((item) => item !== id)),
+			hide: () => setDeletedSchedules((current) => [...current, id]),
+			restore: () => setDeletedSchedules((current) => current.filter((item) => item !== id)),
 		});
 	};
 
@@ -130,69 +150,86 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 		);
 	if (!notifications.data || !documents.data || !applications.data)
 		return (
-			<div className="flex flex-col gap-4 pt-5">
-				<Skeleton className="h-50 rounded-xl" />
-				<Skeleton className="h-64 rounded-xl xl:me-[408px]" />
+			<div className="flex flex-col gap-5 pt-5">
+				<Skeleton className="h-44 rounded-xl" />
+				<div className="grid gap-5 lg:grid-cols-12">
+					<Skeleton className="h-56 rounded-xl lg:col-span-7" />
+					<Skeleton className="h-56 rounded-xl lg:col-span-5" />
+				</div>
 				{sheet}
 			</div>
 		);
 
 	const isUnread = (row: Notification) => !row.readAt && !pending.includes(row.id);
 	const unread = notifications.data.filter(isUnread);
-	const results = showRead ? notifications.data.filter((row) => !pending.includes(row.id)) : unread;
+	const visibleNotices = showRead ? notifications.data.filter((row) => !pending.includes(row.id)) : unread;
 	const readCount = notifications.data.length - unread.length;
 
-	if (documents.data.length === 0 && applications.data.length === 0 && notifications.data.length === 0)
-		return (
-			<>
-				<FirstRun now={now} hasMailNeeds={mail.count > 0} />
-				<RecommendedFeed />
-				{sheet}
-			</>
-		);
-
-	const resultsLead = results.length > 0;
+	const resumeCount = documentCounts.data?.resume ?? documents.data.filter((doc) => doc.type === "resume").length;
+	const hasMailConnected = (mail.connections.data?.length ?? 0) > 0;
+	const hasSavedJob = applications.data.length > 0;
+	const hasPreferences = Boolean(
+		profile.data &&
+		(profile.data.targetRoles.length > 0 ||
+			profile.data.locations.length > 0 ||
+			profile.data.maxOfficeDays !== null ||
+			profile.data.minBase.amount !== null),
+	);
+	const showInProgress = applications.data.length > 0 || documents.data.length > 0;
 
 	return (
 		<>
-			{!resultsLead && <InterviewHero now={now} />}
-			{resultsLead ? (
-				<Columns
-					className="mt-1"
-					aside={
-						<>
-							<NeedsYou now={now} compact first />
-							<SchedulesPanel deleted={deleted} onOpenSchedule={onScheduleChange} />
-						</>
-					}
-				>
-					<ScheduleResults
-						rows={results}
-						unread={unread.length}
+			<InitialSetupTile
+				resumeCount={resumeCount}
+				hasMailConnected={hasMailConnected}
+				hasSavedJob={hasSavedJob}
+				hasPreferences={hasPreferences}
+			/>
+
+			<InterviewHero now={now} />
+
+			<div className="mt-5 grid items-stretch gap-5 lg:grid-cols-12">
+				<div className="min-w-0 lg:col-span-7">
+					<NeedsYou
+						now={now}
+						tile
+						deletedSchedules={deletedSchedules}
+						notifications={visibleNotices}
+						unreadNotifications={unread.length}
 						readCount={readCount}
 						showRead={showRead}
 						onShowRead={setShowRead}
 						isUnread={isUnread}
-						now={now}
-						onHide={(id) => setPending((current) => [...current, id])}
-						onRestore={(id) => setPending((current) => current.filter((item) => item !== id))}
+						onHideNotification={(id) => setPending((current) => [...current, id])}
+						onRestoreNotification={(id) => setPending((current) => current.filter((item) => item !== id))}
 					/>
-					<RecommendedFeed />
-				</Columns>
-			) : (
-				<div className="grid items-start gap-x-12 xl:grid-cols-[minmax(0,1fr)_360px]">
-					<div className="min-w-0">
-						<NeedsYou now={now} readCount={readCount} onShowRead={() => setShowRead(true)} />
-					</div>
-					<aside className="min-w-0 xl:col-start-2 xl:row-span-2 xl:row-start-1">
-						<ComingUp now={now} />
-					</aside>
-					<div className="min-w-0 xl:col-start-1">
-						<RecommendedFeed />
-						<PickUp documents={documents.data} />
-					</div>
 				</div>
+				<aside className="min-w-0 lg:col-span-5">
+					<ComingUp now={now} tile />
+				</aside>
+			</div>
+
+			<OpportunitiesSection />
+
+			{showInProgress && (
+				<section aria-labelledby="in-progress-heading">
+					<SectionHeading id="in-progress-heading">
+						<Trans>In progress</Trans>
+					</SectionHeading>
+					<p className="-mt-1 pb-4 text-sm text-ink-3">
+						<Trans>Active applications across your pipeline and the documents you edited most recently.</Trans>
+					</p>
+					<div className="grid items-stretch gap-5 lg:grid-cols-12">
+						<div className="min-w-0 lg:col-span-5">
+							<ApplicationsPipelineTile applications={applications.data} />
+						</div>
+						<div className="min-w-0 lg:col-span-7">
+							<PickUpTile documents={documents.data} />
+						</div>
+					</div>
+				</section>
 			)}
+
 			{sheet}
 		</>
 	);
@@ -228,10 +265,262 @@ export function TodayTimezoneNote() {
 	);
 }
 
-// ---- Hero: the next interview ----
+// ---- Progressive Combined Initial Setup Tile ----
 
-// calm: request to lead — Button size="lg" sets no line height; the boards draw its label on a 20px line.
 const LG = "leading-5";
+
+export type InitialSetupTileProps = {
+	resumeCount: number;
+	hasMailConnected: boolean;
+	hasSavedJob: boolean;
+	hasPreferences: boolean;
+};
+
+export function InitialSetupTile({
+	resumeCount,
+	hasMailConnected,
+	hasSavedJob,
+	hasPreferences,
+}: InitialSetupTileProps) {
+	const { startBlank, trySample, creating } = useStartDocument();
+	const [dismissed, setDismissed] = useState(readSetupDismissed);
+
+	const setupItems: {
+		key: string;
+		icon: IconName;
+		done: boolean;
+		title: ReactNode;
+		shortTitle: ReactNode;
+		subtitle: ReactNode;
+		link: ReactElement;
+		compactLink: ReactElement;
+	}[] = [
+		{
+			key: "mail",
+			icon: "envelope-simple",
+			done: hasMailConnected,
+			title: <Trans>Connect your email</Trans>,
+			shortTitle: <Trans>Connect email</Trans>,
+			subtitle: <Trans>Track application updates and requests from employers in one place.</Trans>,
+			link: <Link to="/dashboard/settings/preferences" hash="mail-sync" />,
+			compactLink: (
+				<Link
+					key="mail"
+					to="/dashboard/settings/preferences"
+					hash="mail-sync"
+					className="inline-flex items-center gap-1.5 rounded-sm border border-line bg-bg px-2.5 py-1 text-xs font-medium text-ink-2 transition-colors duration-quick hover:border-line-2 hover:text-ink"
+				>
+					<Icon name="envelope-simple" size={14} />
+					<Trans>Connect your email</Trans>
+				</Link>
+			),
+		},
+		{
+			key: "job",
+			icon: "briefcase",
+			done: hasSavedJob,
+			title: <Trans>Save a job</Trans>,
+			shortTitle: <Trans>Save a job</Trans>,
+			subtitle: (
+				<Trans>Paste a job link. The posting is kept, so Check, the assistant and your letter can use it.</Trans>
+			),
+			link: <Link to="/dashboard/applications" search={{ create: true }} />,
+			compactLink: (
+				<Link
+					key="job"
+					to="/dashboard/applications"
+					search={{ create: true }}
+					className="inline-flex items-center gap-1.5 rounded-sm border border-line bg-bg px-2.5 py-1 text-xs font-medium text-ink-2 transition-colors duration-quick hover:border-line-2 hover:text-ink"
+				>
+					<Icon name="briefcase" size={14} />
+					<Trans>Save a job</Trans>
+				</Link>
+			),
+		},
+		{
+			key: "preferences",
+			icon: "target",
+			done: hasPreferences,
+			title: <Trans>Set your preferences</Trans>,
+			shortTitle: <Trans>Set preferences</Trans>,
+			subtitle: <Trans>Roles, places and what matters to you. New roles are matched against them.</Trans>,
+			link: <Link to="/dashboard/career/knowledge/preferences" />,
+			compactLink: (
+				<Link
+					key="preferences"
+					to="/dashboard/career/knowledge/preferences"
+					className="inline-flex items-center gap-1.5 rounded-sm border border-line bg-bg px-2.5 py-1 text-xs font-medium text-ink-2 transition-colors duration-quick hover:border-line-2 hover:text-ink"
+				>
+					<Icon name="target" size={14} />
+					<Trans>Set your preferences</Trans>
+				</Link>
+			),
+		},
+		{
+			key: "facts",
+			icon: "books",
+			done: false,
+			title: <Trans>Add facts about your work</Trans>,
+			shortTitle: <Trans>Add facts</Trans>,
+			subtitle: <Trans>What you've done, with numbers when you have them. The coach draws on them.</Trans>,
+			link: <Link to="/dashboard/career/knowledge/facts" />,
+			compactLink: (
+				<Link
+					key="facts"
+					to="/dashboard/career/knowledge/facts"
+					className="inline-flex items-center gap-1.5 rounded-sm border border-line bg-bg px-2.5 py-1 text-xs font-medium text-ink-2 transition-colors duration-quick hover:border-line-2 hover:text-ink"
+				>
+					<Icon name="books" size={14} />
+					<Trans>Add facts</Trans>
+				</Link>
+			),
+		},
+		{
+			key: "coach",
+			icon: "compass",
+			done: false,
+			title: <Trans>Ask the coach</Trans>,
+			shortTitle: <Trans>Ask the coach</Trans>,
+			subtitle: <Trans>Bring a question about your search. Needs an AI connection.</Trans>,
+			link: <Link to="/dashboard/career/coach/{-$conversationId}" params={{ conversationId: undefined }} />,
+			compactLink: (
+				<Link
+					key="coach"
+					to="/dashboard/career/coach/{-$conversationId}"
+					params={{ conversationId: undefined }}
+					className="inline-flex items-center gap-1.5 rounded-sm border border-line bg-bg px-2.5 py-1 text-xs font-medium text-ink-2 transition-colors duration-quick hover:border-line-2 hover:text-ink"
+				>
+					<Icon name="compass" size={14} />
+					<Trans>Ask the coach</Trans>
+				</Link>
+			),
+		},
+	];
+
+	if (resumeCount === 0) {
+		return (
+			<>
+				<DropToImport />
+				<div
+					data-testid="initial-setup-expanded"
+					className="mt-5 rounded-xl border border-line bg-surface p-5 shadow-e1 sm:p-6"
+				>
+					<div className="grid gap-6 lg:grid-cols-12">
+						<div className="flex flex-col justify-between gap-5 lg:col-span-6">
+							<div>
+								<h2 className="t-section-title text-ink">
+									<Trans>Start with your resume</Trans>
+								</h2>
+								<p className="mt-2 text-[15px]/[24px] text-ink-2">
+									<span className="block pointer-coarse:hidden">
+										<Trans>
+											Import the one you have and every section is laid out for you to refine, or start from a blank
+											page. You can also drop a PDF, Word or JSON file anywhere in this window.
+										</Trans>
+									</span>
+									<span className="hidden pointer-coarse:block">
+										<Trans>
+											Import the one you have and every section is laid out for you to refine, or start from a blank
+											page.
+										</Trans>
+									</span>
+								</p>
+							</div>
+							<div className="flex flex-wrap items-center gap-2.5">
+								<Button
+									size="lg"
+									className={LG}
+									nativeButton={false}
+									render={<Link to="/dashboard/documents/import" />}
+								>
+									<Icon name="file-arrow-up" />
+									<Trans>Choose a file</Trans>
+								</Button>
+								<Button
+									size="lg"
+									variant="secondary"
+									className={LG}
+									disabled={creating}
+									onClick={() => void startBlank()}
+								>
+									<Trans>Start blank</Trans>
+								</Button>
+								<Button size="lg" variant="ghost" className={LG} disabled={creating} onClick={() => void trySample()}>
+									<Trans>Try a sample</Trans>
+								</Button>
+							</div>
+						</div>
+
+						<section
+							aria-labelledby="when-ready"
+							className="border-t border-line pt-5 lg:col-span-6 lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0"
+						>
+							<h3 id="when-ready" className="pb-1 t-section-heading text-ink">
+								<Trans>When you're ready</Trans>
+							</h3>
+							<List>
+								{setupItems.map((item) => (
+									<ListRow
+										key={item.key}
+										leading={
+											<IconTile>
+												<Icon
+													name={item.done ? "check-circle" : item.icon}
+													size={20}
+													className={item.done ? "text-accent-text" : undefined}
+												/>
+											</IconTile>
+										}
+										title={item.title}
+										subtitle={item.subtitle}
+										caret
+										render={item.link}
+									/>
+								))}
+							</List>
+						</section>
+					</div>
+				</div>
+			</>
+		);
+	}
+
+	const remainingCore = setupItems.filter(
+		(item) => (item.key === "mail" || item.key === "preferences" || item.key === "job") && !item.done,
+	);
+	if (dismissed || remainingCore.length === 0) return null;
+
+	const dismiss = () => {
+		setDismissed(true);
+		try {
+			globalThis.localStorage?.setItem(SETUP_DISMISSED_KEY, "1");
+		} catch {
+			// Ignore storage errors in restricted browsing modes.
+		}
+	};
+
+	return (
+		<section
+			aria-label={t`Finish setup`}
+			data-testid="initial-setup-compact"
+			className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3"
+		>
+			<div className="flex flex-wrap items-center gap-2">
+				<span className="inline-flex items-center gap-1.5 text-sm font-medium text-ink">
+					<Icon name="check-circle" size={18} className="text-accent-text" />
+					<Trans>Resume ready</Trans>
+				</span>
+				<span className="text-xs text-ink-3">
+					<Trans>· When you're ready:</Trans>
+				</span>
+				<div className="flex flex-wrap items-center gap-1.5">{remainingCore.map((item) => item.compactLink)}</div>
+			</div>
+			<IconButton icon="x" size="icon-sm" variant="ghost" label={t`Dismiss setup`} onClick={dismiss} />
+		</section>
+	);
+}
+
+// ---- Hero: the next interview ----
 
 function InterviewHero({ now }: { now: Date }) {
 	const { format, plainTime, locale, timeZone } = useCareerTime();
@@ -246,7 +535,6 @@ function InterviewHero({ now }: { now: Date }) {
 		timeZone,
 	).flatMap((event) => (event.kind === "interview" && distance(event.at, now) <= 7 ? [event] : []));
 	const ready = (id: string) => briefings.data?.some((item) => item.interviewId === id) ?? false;
-	// The interview you're ready for leads; otherwise the soonest one.
 	const next = interviews.find((event) => ready(event.interview.id)) ?? interviews[0];
 	const nextApplicationId = next?.application.id ?? "";
 	const nextMailEventId = next?.interview.mailEventId;
@@ -268,7 +556,6 @@ function InterviewHero({ now }: { now: Date }) {
 	const when = `${format(at, { weekday: "long", day: "numeric", month: "short" })}, ${plainTime(at)}`;
 	const inDays = new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(days, "day");
 	const calendar = interviewCalendarAction(application, interview, "PUBLISH", getAccountGeneration());
-	// Isolated, so a name keeps its own direction and punctuation inside a translated sentence (Arabic: "Parcel & Co.").
 	const company = isolate(application.company);
 	const kind = interviewStepTitle(interview.kind);
 
@@ -285,7 +572,6 @@ function InterviewHero({ now }: { now: Date }) {
 				<>
 					<Button
 						size="lg"
-						// The actions share a line while they fit and wrap when they don't (German, M4).
 						className={LG}
 						nativeButton={false}
 						render={
@@ -326,9 +612,8 @@ function InterviewHero({ now }: { now: Date }) {
 	);
 }
 
-// ---- Needs you ----
+// ---- Needs you Tile (with integrated schedule notices & automation heartbeat footer) ----
 
-/** What the next step asks of you, in Today's words: "Reply to Parcel & Co." / "Offer · by Friday 13 Nov". */
 function useNeedLine() {
 	const { format } = useCareerTime();
 	return (application: ApplicationSummary, step: NextStep, compact: boolean) => {
@@ -361,22 +646,61 @@ function useNeedLine() {
 	};
 }
 
+const COLLAPSE_ROW = "-mx-3 px-3 [&:last-child>*]:border-b-0 [&:not(:last-child)>*:last-child]:border-b";
+
+const resultKind = (kind: Notification["notice"]["type"]): { icon: IconName; source: string; action: string } => {
+	if (kind === "opportunities") return { icon: "compass", source: t`Role discovery`, action: t`Review` };
+	if (kind === "followup") return { icon: "envelope-simple", source: t`Follow-up reminder`, action: t`Review draft` };
+	if (kind === "briefing")
+		return { icon: "clipboard-text", source: t`Interview preparation`, action: t`Open briefing` };
+	return { icon: "warning-circle", source: t`Schedules`, action: t`Open` };
+};
+
 type NeedsYouProps = {
 	now: Date;
 	compact?: boolean;
 	first?: boolean;
-	/** Resting Today with nothing owed and nothing new: the caught-up block offers the read results back. */
+	tile?: boolean;
+	deletedSchedules?: string[];
+	notifications?: Notification[];
+	unreadNotifications?: number;
 	readCount?: number;
-	onShowRead?: () => void;
+	showRead?: boolean;
+	onShowRead?: (show: boolean) => void;
+	isUnread?: (row: Notification) => boolean;
+	onHideNotification?: (id: string) => void;
+	onRestoreNotification?: (id: string) => void;
 };
 
-/** The steps you owe on your applications and inbox events: offers, follow-ups, receipts to confirm and employer requests. */
-export function NeedsYou({ now, compact = false, first = false, readCount = 0, onShowRead }: NeedsYouProps) {
+/** The steps you owe on your applications and inbox events, plus schedule results and a quiet automation footer. */
+export function NeedsYou({
+	now,
+	compact = false,
+	first = false,
+	tile = false,
+	deletedSchedules = [],
+	notifications = [],
+	readCount = 0,
+	showRead = false,
+	onShowRead,
+	isUnread = (row) => !row.readAt,
+	onHideNotification,
+	onRestoreNotification,
+}: NeedsYouProps) {
 	const queryClient = useQueryClient();
+	const router = useRouter();
+	const stamp = useStamp();
 	const { when } = useCareerTime();
 	const { attention: owed } = useApplicationsNeedingAttention(now);
 	const allApps = useQuery(applicationsListQueryOptions());
 	const mail = useMailNeedsYou();
+	const schedules = useQuery(
+		orpc.career?.schedules?.queryOptions?.({ input: {} }) ?? {
+			queryKey: ["career", "schedules"],
+			queryFn: () => Promise.resolve([]),
+			enabled: false,
+		},
+	);
 	const [hiddenMailIds, setHiddenMailIds] = useState<string[]>([]);
 
 	const resolveReceipt = useMutation({
@@ -405,6 +729,49 @@ export function NeedsYou({ now, compact = false, first = false, readCount = 0, o
 		});
 	};
 
+	const markNotificationRead = (row: Notification) => {
+		const notificationsKey = orpc.career?.notifications?.queryKey?.({ input: {} });
+		withQueryUndo({
+			queryClient,
+			queryKey: orpc.career?.notifications?.key?.() ?? ["career", "notifications"],
+			description: t`Marked as read`,
+			errorMessage: t`Couldn't mark this as read. Try again.`,
+			prepare: () => prepareRpc(client.career.markNotificationRead, { id: row.id }),
+			hide: () => {
+				onHideNotification?.(row.id);
+				if (notificationsKey) {
+					queryClient.setQueryData(notificationsKey, (current) =>
+						current?.map((item) => (item.id === row.id ? { ...item, readAt: new Date() } : item)),
+					);
+				}
+			},
+			restore: () => onRestoreNotification?.(row.id),
+		});
+	};
+
+	const noticeTitle = (row: Notification) => {
+		const notice = row.notice;
+		if (notice.type === "opportunities")
+			return plural(notice.count, { one: "# new role found", other: "# new roles found" });
+		if (notice.type === "briefing") return t`Briefing ready for ${isolate(notice.company)}`;
+		if (notice.type === "followup") return t`Time to follow up with ${isolate(notice.company)}`;
+		return row.title;
+	};
+	const noticeDetail = (row: Notification) => {
+		const notice = row.notice;
+		if (notice.type === "opportunities") return t`for “${notice.query}”`;
+		if (notice.type === "followup") return notice.note ? `“${notice.note}”` : null;
+		if (notice.type === "briefing") return notice.role;
+		return row.body || null;
+	};
+	const openNotice = (row: Notification) => {
+		if (row.notice.type === "opportunities") {
+			void router.navigate?.({ to: "/dashboard/discover" });
+			return;
+		}
+		if (row.url) router.history?.push(row.url);
+	};
+
 	const visiblePending = (mail.pending.data ?? []).filter((event) => !hiddenMailIds.includes(event.id));
 	const visibleInquiries = (mail.inquiries.data ?? []).filter((event) => !hiddenMailIds.includes(event.id));
 	const inquiryAppIds = new Set(
@@ -412,69 +779,172 @@ export function NeedsYou({ now, compact = false, first = false, readCount = 0, o
 	);
 	const appsById = new Map((allApps.data ?? []).map((app) => [app.id, app]));
 
-	// Offers lead: they carry a deadline the other side set. Generic no-reply nudges yield when an active email inquiry exists for that job.
 	const attention = owed
 		.filter(({ application, step }) => !(step.kind === "no-reply" && inquiryAppIds.has(application.id)))
 		.toSorted((a, b) => Number(b.step.kind === "offer") - Number(a.step.kind === "offer"));
 
-	const totalCount = mail.reauth.length + visiblePending.length + visibleInquiries.length + attention.length;
+	const owedCount = mail.reauth.length + visiblePending.length + visibleInquiries.length + attention.length;
+	const totalVisibleRows = owedCount + notifications.length;
 	const actions = useApplicationActions();
 	const line = useNeedLine();
-	// Phones keep the whole title and its line, one caret: the row opens Messages to draft a note, and Done stays on the application's row in Applications.
 	const phone = useBreakpoint() === "mobile";
 
+	const activeSchedules = (schedules.data ?? []).filter((item) => !deletedSchedules.includes(item.id) && item.enabled);
+	const failedSchedules = (schedules.data ?? []).filter(
+		(item) => !deletedSchedules.includes(item.id) && item.lastRun?.status === "failed",
+	);
+	const mailConnectedCount = mail.connections.data?.length ?? 0;
+
+	const mailSummary =
+		mail.reauth.length > 0
+			? t`Mail sync paused`
+			: mailConnectedCount > 0
+				? t`Mail sync active`
+				: t`Email not connected`;
+
+	const scheduleSummary =
+		failedSchedules.length > 0
+			? t`Schedule needs attention`
+			: activeSchedules.length > 0
+				? plural(activeSchedules.length, { one: "# schedule active", other: "# schedules active" })
+				: t`No active schedules`;
+
 	return (
-		<section aria-labelledby="needs-you">
-			<SectionHeading
-				id="needs-you"
-				className={first ? "pt-5" : undefined}
-				note={totalCount ? i18n.number(totalCount) : undefined}
-			>
-				<Trans>Needs you</Trans>
-			</SectionHeading>
-			{totalCount === 0 ? (
-				compact || !onShowRead ? (
-					<EmptyState variant="compact" title={<Trans>You're up to date</Trans>} />
-				) : (
+		<section
+			aria-labelledby="needs-you"
+			className={cn(tile && "flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-5")}
+		>
+			<div>
+				<SectionHeading
+					id="needs-you"
+					first={tile}
+					className={cn(tile && "pt-0", !tile && first && "pt-5")}
+					note={owedCount ? i18n.number(owedCount) : undefined}
+					action={
+						readCount > 0 &&
+						onShowRead && (
+							<button type="button" className="hover:underline" onClick={() => onShowRead(!showRead)}>
+								{showRead ? <Trans>Hide read</Trans> : <Trans>Show {i18n.number(readCount)} read</Trans>}
+							</button>
+						)
+					}
+				>
+					<Trans>Needs you</Trans>
+				</SectionHeading>
+
+				{totalVisibleRows === 0 ? (
 					<EmptyState
+						variant="compact"
 						title={<Trans>You're up to date</Trans>}
-						description={<Trans>New roles, reminders and finished briefings appear here.</Trans>}
-						action={
-							readCount > 0 && (
-								<Button variant="ghost" onClick={onShowRead}>
-									<Trans>Show {i18n.number(readCount)} read</Trans>
-								</Button>
-							)
+						description={
+							compact ? undefined : <Trans>Employer replies, follow-ups, and schedule results appear here.</Trans>
 						}
 					/>
-				)
-			) : (
-				<List>
-					{mail.reauth.map((conn) => (
-						<ListRow
-							key={`reauth:${conn.id}`}
-							leading={
-								<IconTile>
-									<Icon name="warning-circle" size={20} />
-								</IconTile>
-							}
-							title={t`Reconnect ${isolate(conn.email)}`}
-							subtitle={t`Mail sync paused · sign in again to resume updates`}
-							caret
-							render={<Link to="/dashboard/settings/preferences" />}
-						/>
-					))}
-					{visiblePending.map((event) => {
-						const company = isolate(event.detectedCompany ?? t`Unknown employer`);
-						const role = event.detectedRole ? isolate(event.detectedRole) : t`Application receipt`;
-						return (
+				) : (
+					<List>
+						{mail.reauth.map((conn) => (
 							<ListRow
-								key={`receipt:${event.id}`}
-								leading={<StageDot status="applied">{null}</StageDot>}
-								title={t`Confirm application to ${company}`}
-								subtitle={`${role} · ${when(event.emailReceivedAt)}`}
-								trailing={
-									<div className="flex flex-wrap items-center gap-2">
+								key={`reauth:${conn.id}`}
+								leading={
+									<IconTile>
+										<Icon name="warning-circle" size={20} />
+									</IconTile>
+								}
+								title={t`Reconnect ${isolate(conn.email)}`}
+								subtitle={t`Mail sync paused · sign in again to resume updates`}
+								caret
+								render={<Link to="/dashboard/settings/preferences" />}
+							/>
+						))}
+						{visiblePending.map((event) => {
+							const company = isolate(event.detectedCompany ?? t`Unknown employer`);
+							const role = event.detectedRole ? isolate(event.detectedRole) : t`Application receipt`;
+							return (
+								<ListRow
+									key={`receipt:${event.id}`}
+									leading={<StageDot status="applied">{null}</StageDot>}
+									title={t`Confirm application to ${company}`}
+									subtitle={`${role} · ${when(event.emailReceivedAt)}`}
+									trailing={
+										<div className="flex flex-wrap items-center gap-2">
+											{event.inboxUrl && (
+												<Button
+													size="sm"
+													variant="ghost"
+													nativeButton={false}
+													render={<a href={event.inboxUrl} target="_blank" rel="noopener noreferrer" />}
+												>
+													<Trans>Open email</Trans>
+												</Button>
+											)}
+											<Button
+												size="sm"
+												variant="ghost"
+												disabled={resolveReceipt.isPending}
+												onClick={() => dismissWithUndo(event.id, t`Receipt dismissed`)}
+											>
+												<Trans>Dismiss</Trans>
+											</Button>
+											<Button
+												size="sm"
+												variant="secondary"
+												disabled={resolveReceipt.isPending}
+												onClick={() => resolveReceipt.mutate({ eventId: event.id, action: "track" })}
+											>
+												<Trans>Add as applied</Trans>
+											</Button>
+										</div>
+									}
+								/>
+							);
+						})}
+						{visibleInquiries.map((event) => {
+							const linkedApp = event.applicationId ? appsById.get(event.applicationId) : undefined;
+							const company = isolate(event.detectedCompany ?? linkedApp?.company ?? t`Employer`);
+							const status =
+								linkedApp?.status ?? (event.classification === "interview_invite" ? "interview" : "screening");
+							const title =
+								event.classification === "coding_challenge"
+									? t`Complete assessment for ${company}`
+									: event.classification === "interview_invite"
+										? t`Schedule interview with ${company}`
+										: t`Reply to ${company}`;
+							const kindLabel =
+								event.classification === "coding_challenge"
+									? t`Coding challenge`
+									: event.classification === "pre_screen"
+										? t`Pre-screen`
+										: t`Interview invite`;
+							const roleText = event.detectedRole ?? linkedApp?.role;
+							const subtitle = [kindLabel, roleText ? isolate(roleText) : null, when(event.emailReceivedAt)]
+								.filter(Boolean)
+								.join(" · ");
+
+							return (
+								<ListRow
+									key={`inquiry:${event.id}`}
+									interactive={Boolean(event.applicationId)}
+									leading={<StageDot status={status}>{null}</StageDot>}
+								>
+									<span className="flex min-w-0 flex-1 flex-col gap-px">
+										{event.applicationId ? (
+											<Link
+												to="/dashboard/applications/$applicationId/{-$tab}"
+												params={{
+													applicationId: event.applicationId,
+													tab: event.classification === "interview_invite" ? undefined : "messages",
+												}}
+												search={event.classification === "interview_invite" ? { edit: "interview" } : undefined}
+												className={cn("truncate t-row-title", rowLinkClassName)}
+											>
+												{title}
+											</Link>
+										) : (
+											<span className="truncate t-row-title">{title}</span>
+										)}
+										<span className="truncate text-[13px]/[18px] text-ink-3">{subtitle}</span>
+									</span>
+									<div className="relative z-10 flex shrink-0 items-center gap-2">
 										{event.inboxUrl && (
 											<Button
 												size="sm"
@@ -485,154 +955,151 @@ export function NeedsYou({ now, compact = false, first = false, readCount = 0, o
 												<Trans>Open email</Trans>
 											</Button>
 										)}
-										<Button
-											size="sm"
-											variant="ghost"
-											disabled={resolveReceipt.isPending}
-											onClick={() => dismissWithUndo(event.id, t`Receipt dismissed`)}
-										>
-											<Trans>Dismiss</Trans>
-										</Button>
-										<Button
-											size="sm"
-											variant="secondary"
-											disabled={resolveReceipt.isPending}
-											onClick={() => resolveReceipt.mutate({ eventId: event.id, action: "track" })}
-										>
-											<Trans>Add as applied</Trans>
+										<Button size="sm" variant="ghost" onClick={() => dismissWithUndo(event.id, t`Marked handled`)}>
+											<Trans>Done</Trans>
 										</Button>
 									</div>
-								}
-							/>
-						);
-					})}
-					{visibleInquiries.map((event) => {
-						const linkedApp = event.applicationId ? appsById.get(event.applicationId) : undefined;
-						const company = isolate(event.detectedCompany ?? linkedApp?.company ?? t`Employer`);
-						const status =
-							linkedApp?.status ?? (event.classification === "interview_invite" ? "interview" : "screening");
-						const title =
-							event.classification === "coding_challenge"
-								? t`Complete assessment for ${company}`
-								: event.classification === "interview_invite"
-									? t`Schedule interview with ${company}`
-									: t`Reply to ${company}`;
-						const kindLabel =
-							event.classification === "coding_challenge"
-								? t`Coding challenge`
-								: event.classification === "pre_screen"
-									? t`Pre-screen`
-									: t`Interview invite`;
-						const roleText = event.detectedRole ?? linkedApp?.role;
-						const subtitle = [kindLabel, roleText ? isolate(roleText) : null, when(event.emailReceivedAt)]
-							.filter(Boolean)
-							.join(" · ");
-
-						return (
-							<ListRow
-								key={`inquiry:${event.id}`}
-								interactive={Boolean(event.applicationId)}
-								leading={<StageDot status={status}>{null}</StageDot>}
-							>
-								<span className="flex min-w-0 flex-1 flex-col gap-px">
-									{event.applicationId ? (
+								</ListRow>
+							);
+						})}
+						{attention.map(({ application, step }) => {
+							const { title, subtitle } = line(application, step, compact);
+							const leading = <StageDot status={application.status}>{null}</StageDot>;
+							if (step.kind === "offer" || compact || phone)
+								return (
+									<ListRow
+										key={application.id}
+										leading={leading}
+										title={title}
+										subtitle={subtitle}
+										caret
+										render={
+											step.kind === "offer" ? (
+												<Link to="/dashboard/career/offers" />
+											) : (
+												<Link
+													to="/dashboard/applications/$applicationId/{-$tab}"
+													params={{ applicationId: application.id, tab: "messages" }}
+												/>
+											)
+										}
+									/>
+								);
+							return (
+								<ListRow key={application.id} interactive leading={leading}>
+									<span className="flex min-w-0 flex-1 flex-col gap-px">
 										<Link
 											to="/dashboard/applications/$applicationId/{-$tab}"
-											params={{
-												applicationId: event.applicationId,
-												tab: event.classification === "interview_invite" ? undefined : "messages",
-											}}
-											search={event.classification === "interview_invite" ? { edit: "interview" } : undefined}
+											params={{ applicationId: application.id, tab: "messages" }}
 											className={cn("truncate t-row-title", rowLinkClassName)}
 										>
 											{title}
 										</Link>
-									) : (
-										<span className="truncate t-row-title">{title}</span>
-									)}
-									<span className="truncate text-[13px]/[18px] text-ink-3">{subtitle}</span>
-								</span>
-								<div className="relative z-10 flex shrink-0 items-center gap-2">
-									{event.inboxUrl && (
+										<span className="truncate text-[13px]/[18px] text-ink-3">{subtitle}</span>
+									</span>
+									<HoverActions>
 										<Button
 											size="sm"
 											variant="ghost"
-											nativeButton={false}
-											render={<a href={event.inboxUrl} target="_blank" rel="noopener noreferrer" />}
+											disabled={actions.logFollowUp.isPending}
+											onClick={() => actions.logFollowUp.mutate({ id: application.id })}
 										>
-											<Trans>Open email</Trans>
+											<Trans>Done</Trans>
 										</Button>
-									)}
-									<Button size="sm" variant="ghost" onClick={() => dismissWithUndo(event.id, t`Marked handled`)}>
-										<Trans>Done</Trans>
-									</Button>
-								</div>
-							</ListRow>
-						);
-					})}
-					{attention.map(({ application, step }) => {
-						const { title, subtitle } = line(application, step, compact);
-						const leading = <StageDot status={application.status}>{null}</StageDot>;
-						if (step.kind === "offer" || compact || phone)
-							return (
-								<ListRow
-									key={application.id}
-									leading={leading}
-									title={title}
-									subtitle={subtitle}
-									caret
-									render={
-										step.kind === "offer" ? (
-											<Link to="/dashboard/career/offers" />
-										) : (
-											<Link
-												to="/dashboard/applications/$applicationId/{-$tab}"
-												params={{ applicationId: application.id, tab: "messages" }}
-											/>
-										)
-									}
-								/>
+										<Button
+											size="sm"
+											variant="secondary"
+											nativeButton={false}
+											render={
+												<Link
+													to="/dashboard/applications/$applicationId/{-$tab}"
+													params={{ applicationId: application.id, tab: "messages" }}
+												/>
+											}
+										>
+											<Trans>Draft a note</Trans>
+										</Button>
+									</HoverActions>
+									<RowCaret />
+								</ListRow>
 							);
-						return (
-							<ListRow key={application.id} interactive leading={leading}>
-								<span className="flex min-w-0 flex-1 flex-col gap-px">
-									<Link
-										to="/dashboard/applications/$applicationId/{-$tab}"
-										params={{ applicationId: application.id, tab: "messages" }}
-										className={cn("truncate t-row-title", rowLinkClassName)}
-									>
-										{title}
-									</Link>
-									<span className="truncate text-[13px]/[18px] text-ink-3">{subtitle}</span>
-								</span>
-								<HoverActions>
-									<Button
-										size="sm"
-										variant="ghost"
-										disabled={actions.logFollowUp.isPending}
-										onClick={() => actions.logFollowUp.mutate({ id: application.id })}
-									>
-										<Trans>Done</Trans>
-									</Button>
-									<Button
-										size="sm"
-										variant="secondary"
-										nativeButton={false}
-										render={
-											<Link
-												to="/dashboard/applications/$applicationId/{-$tab}"
-												params={{ applicationId: application.id, tab: "messages" }}
-											/>
-										}
-									>
-										<Trans>Draft a note</Trans>
-									</Button>
-								</HoverActions>
-								<RowCaret />
-							</ListRow>
-						);
-					})}
-				</List>
+						})}
+						<AnimatePresence initial={false}>
+							{notifications.map((row) => {
+								const kind = resultKind(row.notice.type);
+								const actionable = row.notice.type === "opportunities" || /^\/(?!\/)/.test(row.url ?? "");
+								return (
+									<CollapseRow key={`notice:${row.id}`} className={COLLAPSE_ROW}>
+										<ListRow
+											leading={
+												<IconTile className="bg-hover">
+													<Icon name={kind.icon} size={20} />
+												</IconTile>
+											}
+											title={noticeTitle(row)}
+											subtitle={[kind.source, stamp(row.createdAt, now), noticeDetail(row)].filter(Boolean).join(" · ")}
+											variant={isUnread(row) ? "default" : "dim"}
+											trailing={
+												<span className="flex items-center gap-2.5">
+													{actionable && (
+														<Button size="sm" variant="secondary" onClick={() => openNotice(row)}>
+															{kind.action}
+														</Button>
+													)}
+													{isUnread(row) && (
+														<IconButton
+															icon="check"
+															label={t`Mark as read`}
+															size="icon-sm"
+															variant="ghost"
+															className="text-ink-2"
+															onClick={() => markNotificationRead(row)}
+														/>
+													)}
+												</span>
+											}
+										/>
+									</CollapseRow>
+								);
+							})}
+						</AnimatePresence>
+					</List>
+				)}
+			</div>
+
+			{tile && (
+				<footer className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-line pt-3 text-xs text-ink-3">
+					<span className="flex flex-wrap items-center gap-1.5">
+						<span
+							aria-hidden="true"
+							className={cn(
+								"size-1.5 rounded-full",
+								mail.reauth.length > 0 || failedSchedules.length > 0
+									? "bg-warn"
+									: mailConnectedCount > 0 || activeSchedules.length > 0
+										? "bg-accent"
+										: "bg-line-2",
+							)}
+						/>
+						<span>{mailSummary}</span>
+						<span aria-hidden="true">·</span>
+						<span>{scheduleSummary}</span>
+					</span>
+					<span className="flex items-center gap-3">
+						{mailConnectedCount === 0 && (
+							<Link
+								to="/dashboard/settings/preferences"
+								hash="mail-sync"
+								className="font-medium text-accent-text hover:underline"
+							>
+								<Trans>Connect email</Trans>
+							</Link>
+						)}
+						<Link to="/dashboard/career/schedules" className="font-medium text-accent-text hover:underline">
+							<Trans>Schedules</Trans>
+						</Link>
+					</span>
+				</footer>
 			)}
 		</section>
 	);
@@ -657,193 +1124,9 @@ function RowCaret() {
 	);
 }
 
-/**
- * A list row in its own animated wrapper is that wrapper's last child, so the row's own `last:` rule would drop every
- * hairline: the wrapper puts it back between rows and keeps it off the list's last row.
- */
-const COLLAPSE_ROW = "-mx-3 px-3 [&:last-child>*]:border-b-0 [&:not(:last-child)>*:last-child]:border-b";
+// ---- Coming up Tile ----
 
-// ---- From your schedules ----
-
-const resultKind = (kind: Notification["notice"]["type"]): { icon: IconName; source: string; action: string } => {
-	if (kind === "opportunities") return { icon: "globe-simple", source: t`Role discovery`, action: t`Review` };
-	if (kind === "followup") return { icon: "envelope-simple", source: t`Follow-up reminder`, action: t`Review draft` };
-	if (kind === "briefing")
-		return { icon: "clipboard-text", source: t`Interview preparation`, action: t`Open briefing` };
-	return { icon: "warning-circle", source: t`Schedules`, action: t`Open` };
-};
-
-type ScheduleResultsProps = {
-	rows: Notification[];
-	unread: number;
-	readCount: number;
-	showRead: boolean;
-	onShowRead: (show: boolean) => void;
-	isUnread: (row: Notification) => boolean;
-	now: Date;
-	onHide: (id: string) => void;
-	onRestore: (id: string) => void;
-};
-
-/** Each finished run is one row: what it made, which schedule and when, and one way in. The tick marks it read. */
-function ScheduleResults({
-	rows,
-	unread,
-	readCount,
-	showRead,
-	onShowRead,
-	isUnread,
-	now,
-	onHide,
-	onRestore,
-}: ScheduleResultsProps) {
-	const queryClient = useQueryClient();
-	const router = useRouter();
-	const stamp = useStamp();
-	const queryKey = orpc.career.notifications.queryKey({ input: {} });
-
-	// Hidden at once; the server hears about it when the toast closes.
-	const markRead = (row: Notification) => {
-		withQueryUndo({
-			queryClient,
-			queryKey: orpc.career.notifications.key(),
-			description: t`Marked as read`,
-			errorMessage: t`Couldn't mark this as read. Try again.`,
-			prepare: () => prepareRpc(client.career.markNotificationRead, { id: row.id }),
-			hide: () => {
-				onHide(row.id);
-				queryClient.setQueryData(queryKey, (current) =>
-					current?.map((item) => (item.id === row.id ? { ...item, readAt: new Date() } : item)),
-				);
-			},
-			restore: () => onRestore(row.id),
-		});
-	};
-
-	// Written here, not taken from the server's English title and body, so they follow the interface language.
-	const title = (row: Notification) => {
-		const notice = row.notice;
-		if (notice.type === "opportunities")
-			return plural(notice.count, { one: "# new role found", other: "# new roles found" });
-		if (notice.type === "briefing") return t`Briefing ready for ${isolate(notice.company)}`;
-		if (notice.type === "followup") return t`Time to follow up with ${isolate(notice.company)}`;
-		return row.title;
-	};
-	const detail = (row: Notification) => {
-		const notice = row.notice;
-		if (notice.type === "opportunities") return t`for “${notice.query}”`;
-		if (notice.type === "followup") return notice.note ? `“${notice.note}”` : null;
-		if (notice.type === "briefing") return notice.role;
-		return row.body || null;
-	};
-	const open = (row: Notification) => {
-		if (row.notice.type === "opportunities")
-			return document.getElementById("new-roles")?.scrollIntoView({ block: "start", behavior: "smooth" });
-		if (row.url) router.history.push(row.url);
-	};
-
-	return (
-		<section aria-labelledby="from-schedules">
-			<SectionHeading
-				id="from-schedules"
-				className="pt-5"
-				note={unread ? t`${i18n.number(unread)} new` : undefined}
-				action={
-					readCount > 0 && (
-						<button type="button" className="hover:underline" onClick={() => onShowRead(!showRead)}>
-							{showRead ? <Trans>Hide read</Trans> : <Trans>Show {i18n.number(readCount)} read</Trans>}
-						</button>
-					)
-				}
-			>
-				<Trans>From your schedules</Trans>
-			</SectionHeading>
-			<List>
-				<AnimatePresence initial={false}>
-					{rows.map((row) => {
-						const kind = resultKind(row.notice.type);
-						// Only in-app paths: notifications link into the app, never elsewhere.
-						const actionable = row.notice.type === "opportunities" || /^\/(?!\/)/.test(row.url ?? "");
-						return (
-							<CollapseRow key={row.id} className={COLLAPSE_ROW}>
-								<ListRow
-									leading={
-										<IconTile className="bg-hover">
-											<Icon name={kind.icon} size={20} />
-										</IconTile>
-									}
-									title={title(row)}
-									subtitle={[kind.source, stamp(row.createdAt, now), detail(row)].filter(Boolean).join(" · ")}
-									variant={isUnread(row) ? "default" : "dim"}
-									trailing={
-										<span className="flex items-center gap-3.5">
-											{actionable && (
-												<Button size="sm" variant="secondary" onClick={() => open(row)}>
-													{kind.action}
-												</Button>
-											)}
-											{isUnread(row) && (
-												<IconButton
-													icon="check"
-													label={t`Mark as read`}
-													size="icon-sm"
-													variant="ghost"
-													className="text-ink-2"
-													onClick={() => markRead(row)}
-												/>
-											)}
-										</span>
-									}
-								/>
-							</CollapseRow>
-						);
-					})}
-				</AnimatePresence>
-			</List>
-		</section>
-	);
-}
-
-// ---- Pick up where you left off ----
-
-type DocumentSummary = RouterOutput["documents"]["list"][number];
-
-function PickUp({ documents }: { documents: DocumentSummary[] }) {
-	if (documents.length === 0) return null;
-	return (
-		<section aria-labelledby="pick-up">
-			<SectionHeading id="pick-up">
-				<Trans>Pick up where you left off</Trans>
-			</SectionHeading>
-			<List>
-				{documents.map((document) => {
-					const edited = formatEdited(document.editedAt, i18n.locale);
-					return (
-						<ListRow
-							key={`${document.type}:${document.id}`}
-							leading={<DocumentThumb kind={document.type} />}
-							title={isolate(document.name)}
-							subtitle={document.type === "resume" ? t`Resume · edited ${edited}` : t`Cover letter · edited ${edited}`}
-							value={<DocumentStatusBadge document={document} />}
-							caret
-							render={
-								document.type === "resume" ? (
-									<Link to="/builder/$resumeId" params={{ resumeId: document.id }} />
-								) : (
-									<Link to="/builder/letter/$coverLetterId" params={{ coverLetterId: document.id }} />
-								)
-							}
-						/>
-					);
-				})}
-			</List>
-		</section>
-	);
-}
-
-// ---- Coming up ----
-
-export function ComingUp({ now }: { now: Date }) {
+export function ComingUp({ now, tile = false }: { now: Date; tile?: boolean }) {
 	const { format, plainTime, timeZone } = useCareerTime();
 	const applications = useQuery(applicationsListQueryOptions());
 	const offers = useQuery(savedOffersQueryOptions());
@@ -859,9 +1142,7 @@ export function ComingUp({ now }: { now: Date }) {
 		offers.data ? latestOfferHints(offers.data) : undefined,
 		now,
 		timeZone,
-	)
-		// Follow-ups that are due already sit in Needs you; the agenda holds calls, interviews and offer deadlines.
-		.filter((event) => event.kind !== "follow-up");
+	).filter((event) => event.kind !== "follow-up");
 
 	type AgendaItem =
 		| { source: "app"; key: string; at: Date; event: (typeof appEvents)[number] }
@@ -885,9 +1166,14 @@ export function ComingUp({ now }: { now: Date }) {
 		.slice(0, 4);
 
 	return (
-		<section aria-labelledby="coming-up">
+		<section
+			aria-labelledby="coming-up"
+			className={cn(tile && "flex h-full flex-col rounded-xl border border-line bg-surface p-5")}
+		>
 			<SectionHeading
 				id="coming-up"
+				first={tile}
+				className={cn(tile && "pt-0")}
 				action={
 					combined.length > 0 && (
 						<Link to="/dashboard/applications" search={{ view: "calendar" }} className="inline-block hover:underline">
@@ -963,7 +1249,6 @@ export function ComingUp({ now }: { now: Date }) {
 						return (
 							<ListRow
 								key={event.key}
-								// calm: request to lead — DateColumn draws the day over the label; the boards put the weekday on top.
 								leading={leading}
 								title={isolate(event.application.company)}
 								subtitle={subtitle}
@@ -987,272 +1272,115 @@ export function ComingUp({ now }: { now: Date }) {
 	);
 }
 
-// ---- Schedules, beside the results ----
+// ---- In progress Chapter: Applications Pipeline Tile + Recent Documents Tile ----
 
-type SchedulesPanelProps = { deleted: string[]; onOpenSchedule: (schedule: string) => void };
+type ApplicationStatus = ApplicationSummary["status"];
 
-const KIND_ORDER = ["discovery", "prepare", "follow-up"];
+const ACTIVE_STAGES: { status: Exclude<ApplicationStatus, "closed">; label: () => string }[] = [
+	{ status: "saved", label: () => t`Saved` },
+	{ status: "applied", label: () => t`Applied` },
+	{ status: "screening", label: () => t`Screening` },
+	{ status: "interview", label: () => t`Interview` },
+	{ status: "offer", label: () => t`Offer` },
+];
 
-function SchedulesPanel({ deleted, onOpenSchedule }: SchedulesPanelProps) {
-	const queryClient = useQueryClient();
-	const { day, time, when } = useCareerTime();
-	const queryKey = orpc.career.schedules.queryKey({ input: {} });
-	const { data: schedules, isError, refetch } = useQuery(orpc.career.schedules.queryOptions({ input: {} }));
-	const { data: webAccess } = useQuery(orpc.webAccess.status.queryOptions());
-	const save = useMutation({
-		...orpc.career.saveSchedule.mutationOptions(),
-		onMutate: (input) => {
-			const previous = queryClient.getQueryData(queryKey)?.find((item) => item.id === input.id);
-			queryClient.setQueryData(queryKey, (current) =>
-				current?.map((item) =>
-					item.id === input.id
-						? {
-								...item,
-								enabled: input.enabled ?? item.enabled,
-								nextRunAt: input.nextRunAt instanceof Date ? input.nextRunAt : item.nextRunAt,
-							}
-						: item,
-				),
-			);
-			return { previous };
-		},
-		onSuccess: (saved, input) => {
-			const { title } = scheduleKind(input.kind);
-			toast.add({
-				description: input.enabled ? t`${title} is on · next ${when(saved.nextRunAt)}` : t`${title} paused`,
-			});
-		},
-		onError: (error, _input, context) => {
-			const previous = context?.previous;
-			if (previous)
-				queryClient.setQueryData(queryKey, (current) =>
-					current?.map((item) => (item.id === previous.id ? previous : item)),
-				);
-			toastError(error, t`Couldn't change this schedule. Try again.`, { allowServerMessage: true });
-		},
-	});
-	// A stable order (kind, then newest): an update must not reshuffle rows that share a creation time.
-	const rows = schedules
-		?.filter((row) => !deleted.includes(row.id))
-		.sort(
-			(a, b) =>
-				KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) ||
-				new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime() ||
-				a.id.localeCompare(b.id),
-		);
-
-	const status = (row: Schedule) => {
-		// A one-off's queued run goes by its outcome: still running or retrying, failed after its last try, or done.
-		if (!row.intervalDays && row.lastQueuedAt) {
-			const run = row.lastRun?.status;
-			if (run === "failed") return t`Failed · ${day(row.nextRunAt)} · open to check it`;
-			if (run === "queued" || run === "running") return t`Running · ${day(row.nextRunAt)}`;
-			if (row.kind === "prepare") return t`Ran ${day(row.nextRunAt)} · done for this interview`;
-			return t`Done · ${day(row.nextRunAt)}`;
-		}
-		if (row.lastRun?.status === "failed") return t`Last run failed · open to check it`;
-		let line = when(row.nextRunAt);
-		if (row.kind === "discovery") {
-			const clock = time(row.nextRunAt);
-			const next = day(row.nextRunAt);
-			const days = row.intervalDays ?? 1;
-			line =
-				days === 1
-					? t`Daily at ${clock} · next ${next}`
-					: days === 7
-						? t`Weekly at ${clock} · next ${next}`
-						: t`Every ${ph({ days: i18n.number(days) })} days at ${clock} · next ${next}`;
-		} else if (row.kind === "prepare") {
-			const lead = row.lead === "2h" ? t`2 hours before` : row.lead === "morning" ? t`Morning of` : t`24 hours before`;
-			line = `${lead} · ${line}`;
-		}
-		return row.enabled ? line : t`Paused · ${line}`;
-	};
-
-	const toggle = (row: Schedule, enabled: boolean) => {
-		if (enabled && row.kind === "discovery" && webAccess?.discoveryManaged && row.discoveryPolicy !== "searxng-exa-v1")
-			return onOpenSchedule(row.id);
-		// Turning a repeating schedule back on starts from its next future run, at the same time of day.
-		const nextRunAt =
-			enabled && row.intervalDays
-				? rollForward(new Date(row.nextRunAt), row.intervalDays, row.timezone)
-				: new Date(row.nextRunAt);
-		save.mutate({
-			id: row.id,
-			kind: row.kind as Kind,
-			...(row.discoveryPolicy === "searxng-exa-v1" ? { discoveryPolicy: "searxng-exa-v1" as const } : {}),
-			applicationId: row.applicationId,
-			query: row.query,
-			interviewId: row.interviewId,
-			lead: row.lead as Lead | null,
-			enabled,
-			email: row.email,
-			nextRunAt,
-			timezone: row.timezone,
-			intervalDays: row.intervalDays,
-			aiProviderId: row.aiProviderId,
-		});
-	};
+function ApplicationsPipelineTile({ applications }: { applications: ApplicationSummary[] }) {
+	const counts = new Map<ApplicationStatus, number>();
+	for (const app of applications) {
+		counts.set(app.status, (counts.get(app.status) ?? 0) + 1);
+	}
+	const activeTotal = ACTIVE_STAGES.reduce((sum, stage) => sum + (counts.get(stage.status) ?? 0), 0);
 
 	return (
-		<section aria-labelledby="schedules">
-			<SectionHeading
-				id="schedules"
-				action={
-					<Link to="/dashboard/career/schedules" className="inline-block hover:underline">
-						<Trans>Manage</Trans>
+		<section
+			aria-labelledby="applications-tile-heading"
+			className="flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-5"
+		>
+			<div>
+				<div className="flex items-baseline justify-between gap-2">
+					<h3 id="applications-tile-heading" className="t-section-heading text-ink">
+						<Trans>Applications</Trans>
+					</h3>
+					<Link to="/dashboard/applications" className="text-sm font-medium text-accent-text hover:underline">
+						<Trans>Open board</Trans>
 					</Link>
-				}
-			>
-				<Trans>Schedules</Trans>
-			</SectionHeading>
-			{isError ? (
-				<CareerLoadError onRetry={() => void refetch()} />
-			) : !rows ? (
-				<Skeleton className="h-24" />
-			) : rows.length === 0 ? (
-				<EmptyState variant="compact" title={<Trans>Nothing scheduled yet.</Trans>} />
-			) : (
-				<List>
-					{rows.map((row) => {
-						const { title } = scheduleKind(row.kind);
-						// A finished one-off has nothing left to run: it opens to pick a new time.
-						const finished = !row.intervalDays && Boolean(row.lastQueuedAt);
-						return (
-							<ListRow
-								key={row.id}
-								interactive
-								trailing={
-									!finished && (
-										<Switch
-											aria-label={row.enabled ? t`${title} is on` : t`${title} is off`}
-											checked={row.enabled}
-											onCheckedChange={(enabled) => toggle(row, enabled)}
-										/>
-									)
-								}
-							>
-								<button
-									type="button"
-									onClick={() => onOpenSchedule(row.id)}
-									className={cn("flex min-w-0 flex-1 flex-col gap-px text-start", rowLinkClassName)}
-								>
-									<span className="truncate text-sm/[22px] font-medium">{title}</span>
-									<span
-										className={cn(
-											"truncate text-[13px]/[18px]",
-											row.lastRun?.status === "failed" ? "text-danger-text" : "text-ink-3",
-										)}
-									>
-										{status(row)}
-									</span>
-								</button>
-							</ListRow>
-						);
-					})}
-				</List>
-			)}
+				</div>
+
+				<div className="mt-3 flex items-baseline gap-2">
+					<span className="t-big-number text-ink">{i18n.number(activeTotal)}</span>
+					<span className="text-sm text-ink-3">
+						<Trans>active in pipeline</Trans>
+					</span>
+				</div>
+			</div>
+
+			<div className="mt-4 flex flex-wrap gap-1.5">
+				{ACTIVE_STAGES.map(({ status, label }) => {
+					const stageCount = counts.get(status) ?? 0;
+					return (
+						<Link
+							key={status}
+							to="/dashboard/applications"
+							className="inline-flex items-center gap-1.5 rounded-sm border border-line bg-bg px-2.5 py-1 text-xs text-ink-2 transition-colors duration-quick hover:border-line-2 hover:text-ink"
+						>
+							<StageDot status={status}>{null}</StageDot>
+							<span>{label()}</span>
+							<span className="font-mono text-ink-3">{i18n.number(stageCount)}</span>
+						</Link>
+					);
+				})}
+			</div>
 		</section>
 	);
 }
 
-// ---- First run ----
-
-/** A new account: import leads, Start blank is its peer, the sample a quiet third; then where to go next. */
-function FirstRun({ now, hasMailNeeds }: { now: Date; hasMailNeeds: boolean }) {
-	const { startBlank, trySample, creating } = useStartDocument();
-	const next: { icon: IconName; title: ReactNode; subtitle: ReactNode; link: ReactElement }[] = [
-		{
-			icon: "envelope-simple",
-			title: <Trans>Connect your email</Trans>,
-			subtitle: <Trans>Track application updates and requests from employers in one place.</Trans>,
-			link: <Link to="/dashboard/settings/preferences" hash="mail-sync" />,
-		},
-		{
-			icon: "briefcase",
-			title: <Trans>Save a job</Trans>,
-			subtitle: (
-				<Trans>Paste a job link. The posting is kept, so Check, the assistant and your letter can use it.</Trans>
-			),
-			link: <Link to="/dashboard/applications" search={{ create: true }} />,
-		},
-		{
-			icon: "target",
-			title: <Trans>Set your preferences</Trans>,
-			subtitle: <Trans>Roles, places and what matters to you. New roles are matched against them.</Trans>,
-			link: <Link to="/dashboard/career/knowledge/preferences" />,
-		},
-		{
-			icon: "books",
-			title: <Trans>Add facts about your work</Trans>,
-			subtitle: <Trans>What you've done, with numbers when you have them. The coach draws on them.</Trans>,
-			link: <Link to="/dashboard/career/knowledge/facts" />,
-		},
-		{
-			icon: "compass",
-			title: <Trans>Ask the coach</Trans>,
-			subtitle: <Trans>Bring a question about your search. Needs an AI connection.</Trans>,
-			link: <Link to="/dashboard/career/coach/{-$conversationId}" params={{ conversationId: undefined }} />,
-		},
-	];
-
+function PickUpTile({ documents }: { documents: DocumentSummary[] }) {
 	return (
-		<>
-			<DropToImport />
-			<HeroCard
-				className="mt-5"
-				title={<Trans>Start with your resume</Trans>}
-				actions={
-					<>
-						<Button size="lg" className={LG} nativeButton={false} render={<Link to="/dashboard/documents/import" />}>
-							<Icon name="file-arrow-up" />
-							<Trans>Choose a file</Trans>
-						</Button>
-						<Button size="lg" variant="secondary" className={LG} disabled={creating} onClick={() => void startBlank()}>
-							<Trans>Start blank</Trans>
-						</Button>
-						<Button size="lg" variant="ghost" className={LG} disabled={creating} onClick={() => void trySample()}>
-							<Trans>Try a sample</Trans>
-						</Button>
-					</>
-				}
-			>
-				<span className="block pointer-coarse:hidden">
-					<Trans>
-						Import the one you have and every section is laid out for you to refine, or start from a blank page. You can
-						also drop a PDF, Word or JSON file anywhere in this window.
-					</Trans>
-				</span>
-				<span className="hidden pointer-coarse:block">
-					<Trans>
-						Import the one you have and every section is laid out for you to refine, or start from a blank page.
-					</Trans>
-				</span>
-			</HeroCard>
-			<Columns aside={<ComingUp now={now} />}>
-				{hasMailNeeds && <NeedsYou now={now} />}
-				<section aria-labelledby="when-ready">
-					<SectionHeading id="when-ready">
-						<Trans>When you're ready</Trans>
-					</SectionHeading>
+		<section
+			aria-labelledby="pick-up"
+			className="flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-5"
+		>
+			<div>
+				<div className="flex items-baseline justify-between gap-2 pb-2">
+					<h3 id="pick-up" className="t-section-heading text-ink">
+						<Trans>Pick up where you left off</Trans>
+					</h3>
+					<Link to="/dashboard/documents" className="text-sm font-medium text-accent-text hover:underline">
+						<Trans>All documents</Trans>
+					</Link>
+				</div>
+
+				{documents.length === 0 ? (
+					<p className="pt-2 text-sm text-ink-3">
+						<Trans>Your most recently edited resumes and cover letters appear here.</Trans>
+					</p>
+				) : (
 					<List>
-						{next.map((item) => (
-							<ListRow
-								key={item.icon}
-								leading={
-									<IconTile>
-										<Icon name={item.icon} size={20} />
-									</IconTile>
-								}
-								title={item.title}
-								subtitle={item.subtitle}
-								caret
-								render={item.link}
-							/>
-						))}
+						{documents.map((document) => {
+							const edited = formatEdited(document.editedAt, i18n.locale);
+							return (
+								<ListRow
+									key={`${document.type}:${document.id}`}
+									leading={<DocumentThumb kind={document.type} />}
+									title={isolate(document.name)}
+									subtitle={
+										document.type === "resume" ? t`Resume · edited ${edited}` : t`Cover letter · edited ${edited}`
+									}
+									value={<DocumentStatusBadge document={document} />}
+									caret
+									render={
+										document.type === "resume" ? (
+											<Link to="/builder/$resumeId" params={{ resumeId: document.id }} />
+										) : (
+											<Link to="/builder/letter/$coverLetterId" params={{ coverLetterId: document.id }} />
+										)
+									}
+								/>
+							);
+						})}
 					</List>
-				</section>
-			</Columns>
-		</>
+				)}
+			</div>
+		</section>
 	);
 }

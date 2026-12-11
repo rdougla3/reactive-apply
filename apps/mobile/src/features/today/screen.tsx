@@ -1,4 +1,4 @@
-import { t } from "@lingui/core/macro";
+import { plural, t } from "@lingui/core/macro";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { View } from "react-native";
@@ -14,6 +14,7 @@ import {
 	undoStep,
 	usePlatformActions,
 	useAccount,
+	useCareerPreferences,
 	useCareerSchedules,
 	useDataBackend,
 	useDocuments,
@@ -21,12 +22,13 @@ import {
 	useTravelNotice,
 } from "@/data";
 import { STORYBOARD } from "@/dev/storyboard/harness";
-import { DiscoveryFeed } from "@/features/job-feed/feed";
+import { OpportunitiesSection } from "@/features/job-feed/OpportunitiesSection";
 import {
 	Button,
 	SwipeRow,
 	BottomSheet,
 	Checkbox,
+	Chip,
 	showToast,
 	Card,
 	DocThumb,
@@ -43,6 +45,7 @@ import {
 	TextLink,
 	motion,
 	useFadeUp,
+	useTheme,
 } from "@/ui";
 import { curve } from "@/ui/motion";
 
@@ -63,15 +66,20 @@ function FirstRunPart({ index, children }: FirstRunPartProps) {
 	return <Animated.View style={style}>{children}</Animated.View>;
 }
 
+const ACTIVE_STAGES = ["saved", "applied", "screening", "interview", "offer"] as const;
+
 export function TodayScreen() {
+	const { colors } = useTheme();
 	const today = useToday();
 	const actions = usePlatformActions();
 	const [selectingRoles, setSelectingRoles] = useState(false);
 	const [selectedRoles, setSelectedRoles] = useState<string[]>([]);
 	const [roleId, setRoleId] = useState<string>();
+	const [setupDismissed, setSetupDismissed] = useState(false);
 	const selectedRole = today.model.newRoles.find((role) => role.id === roleId);
 	const documents = useDocuments();
 	const account = useAccount();
+	const preferences = useCareerPreferences();
 	const schedules = useCareerSchedules();
 	const session = useSession();
 	const { backend } = useDataBackend();
@@ -96,7 +104,6 @@ export function TodayScreen() {
 	const applications = (today.applications.data ?? []).map((app) =>
 		fake && app.id === "fieldnote" ? { ...app, appliedAt: new Date("2026-10-28T08:00:00Z") } : app,
 	);
-	// Swiping a Needs-you row hides its step on this device (completeStep); the revision re-reads that local state.
 	const [, setStepRevision] = useState(0);
 	const steps = todaySteps(applications, today.offers.data ?? [], today.now, today.timeZone).filter(
 		(item) => !isStepComplete({ applicationId: item.application.id, kind: item.step.kind }),
@@ -125,6 +132,13 @@ export function TodayScreen() {
 	};
 	const notifications = today.model.notifications;
 	const hasResume = !!documents.data?.some((document) => document.type === "resume");
+	const hasPreferences = Boolean(
+		preferences.data &&
+		(preferences.data.targetRoles.length > 0 ||
+			preferences.data.locations.length > 0 ||
+			preferences.data.maxOfficeDays !== null ||
+			preferences.data.minBase.amount !== null),
+	);
 	const firstRun =
 		!today.applications.isPending &&
 		!documents.isPending &&
@@ -205,6 +219,57 @@ export function TodayScreen() {
 			setFailure(true);
 		}
 	};
+
+	const activeSchedulesCount = (schedules.data ?? []).filter((item) => item.enabled).length;
+	const mailSummary =
+		mail.reauth.length > 0
+			? t`Mail sync paused`
+			: mail.connectedCount > 0
+				? t`Mail sync active`
+				: t`Email not connected`;
+	const scheduleSummary =
+		activeSchedulesCount > 0
+			? plural(activeSchedulesCount, { one: "# schedule active", other: "# schedules active" })
+			: t`No active schedules`;
+
+	const stageCounts = new Map<string, number>();
+	for (const app of applications) {
+		stageCounts.set(app.status, (stageCounts.get(app.status) ?? 0) + 1);
+	}
+	const activePipelineTotal = ACTIVE_STAGES.reduce((sum, stage) => sum + (stageCounts.get(stage) ?? 0), 0);
+	const stageLabel = (stage: (typeof ACTIVE_STAGES)[number]) => {
+		switch (stage) {
+			case "saved":
+				return t`Saved`;
+			case "applied":
+				return t`Applied`;
+			case "screening":
+				return t`Screening`;
+			case "interview":
+				return t`Interview`;
+			case "offer":
+				return t`Offer`;
+		}
+	};
+
+	const remainingSetupSteps = [
+		...(mail.connectedCount === 0
+			? [{ key: "mail", label: t`Connect your email`, onPress: () => router.push("/settings/applicant") }]
+			: []),
+		...(!hasPreferences
+			? [
+					{
+						key: "prefs",
+						label: t`Set your preferences`,
+						onPress: () => router.push("/career/knowledge/preferences"),
+					},
+				]
+			: []),
+		...(applications.length === 0
+			? [{ key: "job", label: t`Save a job`, onPress: () => router.push("/applications/new") }]
+			: []),
+	];
+
 	return (
 		<>
 			<TabScreen
@@ -252,10 +317,9 @@ export function TodayScreen() {
 				{guest ? (
 					<Card style={{ marginHorizontal: 24, marginTop: 20 }}>
 						<Text variant="label">{t`You're using a guest account`}</Text>
-						<Text
-							variant="body"
-							color="ink2"
-						>{t`Your work is lost when you sign out or the session ends. Create an account or sign in to keep your resumes, cover letters and applications.`}</Text>
+						<Text variant="body" color="ink2">
+							{t`Your work is lost when you sign out or the session ends. Create an account or sign in to keep your resumes, cover letters and applications.`}
+						</Text>
 						<Button label={t`Create account`} onPress={() => router.push("/register")} />
 						<TextLink label={t`Sign in`} onPress={() => router.push("/sign-in")} />
 					</Card>
@@ -273,22 +337,71 @@ export function TodayScreen() {
 				) : firstRun ? (
 					<>
 						<FirstRunPart index={1}>
-							<HeroCard
-								keyLine={t`Start here`}
-								title={t`Bring in your resume`}
-								body={t`Import a PDF or Word file and we'll fill in every section. You can check each one after.`}
-							>
-								<Button
-									label={t`Import a resume`}
-									size="lg"
-									tone="primary"
-									block
-									onPress={() => router.push("/import")}
-								/>
-								<View style={{ flexDirection: "row", justifyContent: "center", paddingTop: 12 }}>
-									<TextLink label={t`Start from a template instead`} onPress={() => router.push("/new?kind=resume")} />
+							<Card style={{ marginHorizontal: 24, marginTop: 20 }} gap={14}>
+								<View style={{ gap: 8 }}>
+									<Text variant="keyLine" color="ink3">
+										{t`Start here`}
+									</Text>
+									<Text variant="heading" accessibilityRole="header">
+										{t`Bring in your resume`}
+									</Text>
+									<Text variant="body" color="ink2">
+										{t`Import a PDF or Word file and we'll fill in every section. You can check each one after.`}
+									</Text>
+									<Button
+										label={t`Import a resume`}
+										size="lg"
+										tone="primary"
+										block
+										onPress={() => router.push("/import")}
+									/>
+									<View style={{ flexDirection: "row", justifyContent: "center", paddingTop: 4 }}>
+										<TextLink
+											label={t`Start from a template instead`}
+											onPress={() => router.push("/new?kind=resume")}
+										/>
+									</View>
 								</View>
-							</HeroCard>
+
+								<View style={{ borderTopWidth: 1, borderTopColor: colors.line, paddingTop: 12, gap: 4 }}>
+									<Text variant="label">{t`When you're ready`}</Text>
+									<ListRow
+										wrapTitle
+										wrapSecondary
+										title={t`Connect your email`}
+										secondary={t`Track application updates and requests from employers in one place.`}
+										leading={
+											<Icon
+												name={mail.connectedCount > 0 ? "check-circle" : "envelope-simple"}
+												color={mail.connectedCount > 0 ? "accentText" : "ink2"}
+											/>
+										}
+										onPress={() => router.push("/settings/applicant")}
+									/>
+									<ListRow
+										wrapTitle
+										wrapSecondary
+										title={t`Set your preferences`}
+										secondary={t`Roles, places and what matters to you. New roles are matched against them.`}
+										leading={
+											<Icon
+												name={hasPreferences ? "check-circle" : "target"}
+												color={hasPreferences ? "accentText" : "ink2"}
+											/>
+										}
+										onPress={() => router.push("/career/knowledge/preferences")}
+									/>
+									<ListRow
+										wrapTitle
+										wrapSecondary
+										title={t`Save a job you want`}
+										secondary={t`Paste a link or share it from the browser`}
+										leading={<Icon name="briefcase" />}
+										onPress={() => router.push("/applications/new")}
+										last
+									/>
+								</View>
+							</Card>
 						</FirstRunPart>
 						{mail.hasNeedsYou ? (
 							<>
@@ -310,54 +423,30 @@ export function TodayScreen() {
 								))}
 							</>
 						) : null}
-						<FirstRunPart index={2}>
-							<SectionHeading title={t`How it works`} />
-							<ListRow
-								wrapTitle
-								wrapSecondary
-								title={t`Bring your resume`}
-								secondary={t`Import a file or start from a template`}
-								leading={
-									hasResume ? (
-										<Icon name="check-circle" size={40} color="accentText" />
-									) : (
-										<Monogram letters="1" numeral />
-									)
-								}
-							/>
-							<ListRow
-								wrapTitle
-								wrapSecondary
-								title={t`Save a job you want`}
-								secondary={t`Paste a link or share it from the browser`}
-								leading={<Monogram letters="2" numeral />}
-								onPress={hasResume ? () => router.push("/applications/new") : undefined}
-							/>
-							<ListRow
-								wrapTitle
-								wrapSecondary
-								title={t`Tailor and apply`}
-								secondary={t`Match the resume, write the letter, track it`}
-								leading={<Monogram letters="3" numeral />}
-								onPress={applications.length ? () => router.push("/applications") : undefined}
-								last
-							/>
-						</FirstRunPart>
-						<FirstRunPart index={3}>
-							<SectionHeading title={t`When you're ready`} />
-							<ListRow
-								wrapTitle
-								wrapSecondary
-								title={t`Connect your email`}
-								secondary={t`Track application updates and requests from employers in one place.`}
-								leading={<Icon name="envelope-simple" />}
-								onPress={() => router.push("/settings/applicant")}
-								last
-							/>
-						</FirstRunPart>
+						{!fake && session.status === "signed-in" && <OpportunitiesSection />}
 					</>
 				) : (
 					<>
+						{!fake && hasResume && !setupDismissed && remainingSetupSteps.length > 0 ? (
+							<Card style={{ marginHorizontal: 24, marginTop: 16 }} padding={16} gap={8}>
+								<View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+									<View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+										<Icon name="check-circle" size={18} color="accentText" />
+										<Text variant="label">{t`Resume ready`}</Text>
+										<Text variant="caption" color="ink3">
+											{t`· When you're ready`}
+										</Text>
+									</View>
+									<IconButton icon="x" size={36} label={t`Dismiss setup`} onPress={() => setSetupDismissed(true)} />
+								</View>
+								<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+									{remainingSetupSteps.map((step) => (
+										<Chip key={step.key} label={step.label} onPress={step.onPress} />
+									))}
+								</View>
+							</Card>
+						) : null}
+
 						{hero ? (
 							<HeroCard
 								keyLine={
@@ -398,6 +487,7 @@ export function TodayScreen() {
 								message={t`You're up to date. Matched jobs, reminders and finished briefings appear here.`}
 							/>
 						)}
+
 						{needs.length || notifications.length || (!upToDate && mail.hasNeedsYou) ? (
 							<>
 								<SectionHeading title={t`Needs you`} />
@@ -482,13 +572,40 @@ export function TodayScreen() {
 													router.push(`/career/schedules/${decodeURIComponent(scheduleMatch[1])}`);
 													return;
 												}
-												if (notice.notice.type !== "opportunities") router.push("/career");
+												if (notice.notice.type === "opportunities") {
+													router.push("/discover");
+													return;
+												}
+												router.push("/career");
 											}}
 										/>
 									</SwipeRow>
 								))}
 							</>
 						) : null}
+
+						{!fake && session.status === "signed-in" ? (
+							<View
+								style={{
+									marginHorizontal: 24,
+									marginTop: 8,
+									paddingTop: 10,
+									borderTopWidth: 1,
+									borderTopColor: colors.line,
+									flexDirection: "row",
+									alignItems: "center",
+									justifyContent: "space-between",
+									flexWrap: "wrap",
+									gap: 8,
+								}}
+							>
+								<Text variant="caption" color="ink3">
+									{`${mailSummary} · ${scheduleSummary}`}
+								</Text>
+								<TextLink label={t`Schedules`} variant="linkSmall" onPress={() => router.push("/career")} />
+							</View>
+						) : null}
+
 						{combinedUpcoming.length ? (
 							<>
 								<SectionHeading
@@ -526,14 +643,14 @@ export function TodayScreen() {
 								)}
 							</>
 						) : null}
-						{fake && (
+
+						{fake ? (
 							<>
 								<SectionHeading
 									title={t`Matched jobs`}
 									count={fake && roles.length ? t`4 today` : String(roles.length)}
 									action={selectingRoles ? t`Done` : t`Select`}
 									onAction={() => {
-										// Done ends the selection; Select starts an empty one.
 										setSelectedRoles([]);
 										setSelectingRoles(!selectingRoles);
 									}}
@@ -603,9 +720,39 @@ export function TodayScreen() {
 									</View>
 								) : null}
 							</>
-						)}
+						) : session.status === "signed-in" ? (
+							<OpportunitiesSection />
+						) : null}
+
+						{!fake && (applications.length > 0 || (documents.data?.length ?? 0) > 0) ? (
+							<>
+								<SectionHeading title={t`In progress`} />
+								<Card style={{ marginHorizontal: 24, marginTop: 4 }} gap={10}>
+									<View style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between" }}>
+										<Text variant="label">{t`Applications`}</Text>
+										<TextLink label={t`Open board`} variant="linkSmall" onPress={() => router.push("/applications")} />
+									</View>
+									<View style={{ flexDirection: "row", alignItems: "baseline", gap: 8 }}>
+										<Text variant="bigNumber">{String(activePipelineTotal)}</Text>
+										<Text variant="small" color="ink3">
+											{t`active in pipeline`}
+										</Text>
+									</View>
+									<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+										{ACTIVE_STAGES.map((stage) => (
+											<Chip
+												key={stage}
+												label={`${stageLabel(stage)} ${stageCounts.get(stage) ?? 0}`}
+												onPress={() => router.push("/applications")}
+											/>
+										))}
+									</View>
+								</Card>
+							</>
+						) : null}
+
 						<SectionHeading title={t`Pick up where you left off`} />
-						{documents.data?.slice(0, 3).map((doc, index) => (
+						{documents.data?.slice(0, 3).map((doc, index, list) => (
 							<ListRow
 								wrapTitle
 								wrapSecondary
@@ -613,7 +760,7 @@ export function TodayScreen() {
 								title={doc.name}
 								leading={<DocThumb letter={doc.type === "letter"} />}
 								trailing="caret"
-								last={index === 2}
+								last={index === list.length - 1}
 								onPress={() => {
 									void openDocument(doc);
 								}}
@@ -631,7 +778,6 @@ export function TodayScreen() {
 							trailing={<TextLink label={t`Undo`} onPress={() => undo(notice.id)} />}
 						/>
 					))}
-				{!fake && session.status === "signed-in" && <DiscoveryFeed />}
 			</TabScreen>
 			{selectedRole ? (
 				<BottomSheet title={selectedRole.role} height={480} onClose={() => setRoleId(undefined)}>

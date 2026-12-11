@@ -24,6 +24,10 @@ msgstr " dan "
 msgid "· {0} time"
 msgstr "· waktu {0}"
 
+#: src/features/today/screen.tsx
+msgid "· When you're ready"
+msgstr ""
+
 #. placeholder {0}: document.name
 #: src/features/documents/shared.tsx
 msgid "“{0}” archived"
@@ -254,11 +258,6 @@ msgstr "{0} kunci"
 msgid "{0} may charge your account for this"
 msgstr "{0} mungkin membebankan biaya ini ke akun Anda"
 
-#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
-#: src/features/job-feed/feed.tsx
-msgid "{0} new"
-msgstr "{0} baru"
-
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -364,6 +363,10 @@ msgstr "{0}{1} · pertanyaan {2} dari {3}"
 msgid "{access} · last used {used}"
 msgstr "{access} · terakhir digunakan {used}"
 
+#: src/features/today/screen.tsx
+msgid "{activeSchedulesCount, plural, one {# schedule active} other {# schedules active}}"
+msgstr ""
+
 #: src/features/workspace/ApplyScreen.tsx
 msgid "{answerCount} answers saved"
 msgstr "{answerCount} jawaban disimpan"
@@ -457,6 +460,10 @@ msgstr "{length} mnt"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · pembaruan berikutnya 24 jam sebelumnya"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
+msgstr ""
+
 #: src/features/builder/section/SectionScreen.tsx
 msgid "{n, plural, one {# column} other {# columns}}"
 msgstr "{n, plural, other {# kolom}}"
@@ -501,6 +508,10 @@ msgstr "{name} menggunakan satu kolom"
 msgid "{names} come last in the text. Most systems still find them; some don't."
 msgstr "{names} berada terakhir dalam teks. Kebanyakan sistem masih menemukannya; beberapa tidak."
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "{newCount} new"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 msgid "{notes} notes"
 msgstr "{notes} catatan"
@@ -528,6 +539,10 @@ msgstr "{requirementCount} persyaratan dibaca dari lowongan"
 #: src/features/settings/sign-out-copy.ts
 msgid "{total, plural, one {# change hasn't synced} other {# changes haven't synced}}"
 msgstr "{total, plural, other {# perubahan belum disinkronkan}}"
+
+#: src/features/job-feed/feed.tsx
+msgid "{unseenNewCount} new"
+msgstr ""
 
 #. placeholder {0}: requirements.length
 #: src/features/workspace/FitScreen.tsx
@@ -739,6 +754,10 @@ msgstr "Tindakan"
 msgid "Actions for {0}"
 msgstr "Tindakan untuk {0}"
 
+#: src/features/today/screen.tsx
+msgid "active in pipeline"
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 msgid "Activity"
 msgstr "Aktivitas"
@@ -924,6 +943,10 @@ msgstr "Tambah ringkasan"
 msgid "Add tag"
 msgstr "Tambah tag"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Add terms"
 msgstr "Tambah ketentuan"
@@ -1021,6 +1044,11 @@ msgstr "Penyedia AI tidak dapat dimuat. Muat ulang untuk mencoba lagi."
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · Desainer produk · Lisbon"
+
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Aligns with {0} in your profile."
+msgstr ""
 
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "All"
@@ -1182,6 +1210,7 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "Lamaran"
 
@@ -1191,6 +1220,7 @@ msgstr "dilamar"
 
 #: src/features/applications/model.ts
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/today/screen.tsx
 msgid "Applied"
 msgstr "Dilamar"
 
@@ -1509,10 +1539,6 @@ msgstr "Briefing siap"
 msgid "Bring in your resume"
 msgstr "Impor CV Anda"
 
-#: src/features/today/screen.tsx
-msgid "Bring your resume"
-msgstr "Bawa CV Anda"
-
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Browser push alerts"
 msgstr ""
@@ -1811,6 +1837,10 @@ msgstr "Claude dan 1 lainnya"
 #: src/features/builder/design/presets.ts
 msgid "Clean"
 msgstr "Bersih"
+
+#: src/features/job-feed/feed.tsx
+msgid "Clear"
+msgstr "Bersihkan"
 
 #: src/features/documents/library.tsx
 msgid "Clear filters"
@@ -2272,6 +2302,10 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Couldn't load opportunities right now."
+msgstr ""
+
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "Tidak dapat memuat atau menyimpan fakta CV. Coba lagi."
@@ -2457,6 +2491,7 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "Tidak dapat menyimpan zona waktu. Coba lagi."
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
 
@@ -2621,6 +2656,18 @@ msgstr ""
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "Membuat CV"
+
+#: src/features/job-feed/format.ts
+msgid "Curated from {source} for your role discovery feed."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Curated roles matched to your preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Curated roles that match your experience, goals, and preferences."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Currency"
@@ -2865,11 +2912,20 @@ msgstr "Putuskan koneksi “{name}”?"
 msgid "Disconnected “{0}”."
 msgstr "“{0}” diputus."
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Discover"
+msgstr ""
+
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "Pencarian lowongan"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Discovery filters"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
@@ -2901,6 +2957,10 @@ msgstr "Tutup"
 
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss selected jobs"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Dismiss setup"
 msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
@@ -3070,6 +3130,10 @@ msgstr "Edit detail"
 msgid "Edit interview"
 msgstr "Sunting wawancara"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Edit preferences"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Edit terms"
 msgstr "Edit ketentuan"
@@ -3149,6 +3213,10 @@ msgstr "Alamat email"
 #: src/features/builder/check/issues.ts
 msgid "Email address won't be recognized"
 msgstr "Alamat email tidak akan dikenali"
+
+#: src/features/today/screen.tsx
+msgid "Email not connected"
+msgstr ""
 
 #: src/features/auth/SignInScreen.tsx
 msgid "Email or username"
@@ -3577,6 +3645,11 @@ msgstr "Posisi dan perusahaan ditemukan. Tinjau sebelum menyimpan."
 msgid "Found through {0}"
 msgstr ""
 
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/format.ts
+msgid "Found through {0}."
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
 msgstr "Bentuk bebas"
@@ -3602,6 +3675,10 @@ msgstr "Dari {0}"
 #: src/features/career/preferences.tsx
 msgid "From {0} a {1}"
 msgstr "Mulai {0} per {1}"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "From {source}"
+msgstr ""
 
 #: src/features/career/model.ts
 msgid "From a debrief"
@@ -3787,10 +3864,6 @@ msgstr "Bagaimana hasilnya?"
 msgid "How far they got"
 msgstr "Sejauh mana prosesnya"
 
-#: src/features/today/screen.tsx
-msgid "How it works"
-msgstr "Cara kerja"
-
 #: src/features/documents/import.tsx
 msgid "How to read it"
 msgstr "Cara membacanya"
@@ -3872,10 +3945,6 @@ msgid "Import"
 msgstr "Impor"
 
 #: src/features/today/screen.tsx
-msgid "Import a file or start from a template"
-msgstr "Impor file atau mulai dari templat"
-
-#: src/features/today/screen.tsx
 msgid "Import a PDF or Word file and we'll fill in every section. You can check each one after."
 msgstr "Impor file PDF atau Word dan setiap bagian akan diisi. Setelahnya, Anda dapat memeriksa masing-masing bagian."
 
@@ -3927,6 +3996,10 @@ msgstr "Meningkatkan…"
 msgid "in {days} days"
 msgstr "dalam {days} hari"
 
+#: src/features/today/screen.tsx
+msgid "In progress"
+msgstr "Sedang berlangsung"
+
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "Di tahap Penawaran, ketentuan belum ditambahkan"
@@ -3964,6 +4037,7 @@ msgstr "wawancara"
 
 #: src/features/applications/model.ts
 #: src/features/today/mail.tsx
+#: src/features/today/screen.tsx
 msgid "Interview"
 msgstr "Wawancara"
 
@@ -4436,6 +4510,7 @@ msgid "Loading connection request…"
 msgstr "Memuat permintaan koneksi…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
 
@@ -4494,8 +4569,16 @@ msgstr "Surat lamaran Lumen"
 msgid "Lumen posting"
 msgstr "Lowongan Lumen"
 
+#: src/features/today/screen.tsx
+msgid "Mail sync active"
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Mail sync paused"
 msgstr ""
 
 #: src/features/today/mail.tsx
@@ -4598,13 +4681,25 @@ msgstr "Kecocokan"
 msgid "Match my resume"
 msgstr "Cocokkan CV saya"
 
-#: src/features/today/screen.tsx
-msgid "Match the resume, write the letter, track it"
-msgstr "Cocokkan CV, tulis surat, lacak lamaran"
+#: src/features/job-feed/format.ts
+msgid "Matched"
+msgstr ""
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 2).join(", ")
+#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {0}, with overlap on {1}."
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches your preferences for {0}."
 msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
@@ -4906,6 +5001,7 @@ msgstr "Tidak pernah"
 
 #: src/features/documents/library.tsx
 #: src/features/documents/new.tsx
+#: src/features/job-feed/format.ts
 msgid "New"
 msgstr "Baru"
 
@@ -5045,6 +5141,10 @@ msgstr "Nilai tambah"
 msgid "No"
 msgstr "Tidak"
 
+#: src/features/today/screen.tsx
+msgid "No active schedules"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "Tidak ada koneksi AI"
@@ -5137,8 +5237,16 @@ msgstr "Tidak ada hasil untuk “{debounced}”. Coba kata lain."
 msgid "No matching documents"
 msgstr "Tidak ada dokumen yang cocok"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "No matching jobs yet"
+msgstr ""
+
 #: src/features/job-feed/feed.tsx
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "No matching roles for this filter."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5418,6 +5526,7 @@ msgid "Off"
 msgstr "Mati"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Offer"
 msgstr "Penawaran"
 
@@ -5538,6 +5647,7 @@ msgstr "Onyx · Biru tinta · Tipografi klasik"
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open"
 msgstr "Buka"
 
@@ -5549,11 +5659,19 @@ msgstr "Buka CV yang tidak terkunci terlebih dahulu."
 msgid "Open application"
 msgstr "Buka lamaran pekerjaan"
 
+#: src/features/today/screen.tsx
+msgid "Open board"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Open briefing"
 msgstr "Buka briefing"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Discover"
+msgstr ""
 
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -5567,6 +5685,10 @@ msgstr "Buka halaman masukan"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "Buka di Mail"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open saved job"
+msgstr ""
 
 #: src/features/workspace/Recorder.tsx
 msgid "Open Settings"
@@ -5607,6 +5729,10 @@ msgstr "Membuka file"
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Opens this app's settings, where the phone sets its language"
 msgstr "Membuka pengaturan aplikasi ini, tempat ponsel menentukan bahasanya"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Opportunities for you"
+msgstr ""
 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Optional"
@@ -6363,9 +6489,18 @@ msgstr "Ingatkan sehari sebelumnya"
 msgid "Reminder"
 msgstr "Pengingat"
 
+#: src/features/job-feed/format.ts
+msgid "Remote"
+msgstr "Jarak jauh"
+
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Remote only"
 msgstr "Hanya jarak jauh"
+
+#: src/features/job-feed/format.ts
+msgid "Remote role from {source} matching your discovery filters."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
@@ -6589,6 +6724,10 @@ msgstr "CV berubah. Tinjau usulan kembali."
 msgid "Resume language"
 msgstr "Bahasa resume"
 
+#: src/features/today/screen.tsx
+msgid "Resume ready"
+msgstr ""
+
 #. placeholder {0}: dayMonth(sentOn, zone)
 #: src/features/applications/DetailScreen.tsx
 msgid "Resume sent {0}"
@@ -6610,6 +6749,7 @@ msgstr "CV"
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 #: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
@@ -6691,6 +6831,10 @@ msgstr "Benar"
 msgid "Role"
 msgstr "Posisi"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Role preferences"
+msgstr ""
+
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "Posisi"
@@ -6698,6 +6842,10 @@ msgstr "Posisi"
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
 msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Roles, places and what matters to you. New roles are matched against them."
+msgstr "Posisi, tempat, dan hal yang penting bagi Anda. Posisi baru dicocokkan dengannya."
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6757,6 +6905,11 @@ msgstr "Gaji, tanggal lamaran, dokumen yang dikirim"
 msgid "Save"
 msgstr "Simpan"
 
+#. placeholder {0}: job.title
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Save {0}"
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 #: src/features/applications/parts.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -6764,6 +6917,7 @@ msgstr "Simpan"
 #: src/features/documents/new.tsx
 #: src/features/documents/search.tsx
 #: src/features/system/content.ts
+#: src/features/today/screen.tsx
 msgid "Save a job"
 msgstr "Simpan pekerjaan"
 
@@ -6837,6 +6991,7 @@ msgstr "Simpan redaksi"
 #: src/features/applications/SaveJobScreen.tsx
 #: src/features/builder/entry/EntryScreen.tsx
 #: src/features/builder/shared/document.tsx
+#: src/features/today/screen.tsx
 msgid "Saved"
 msgstr "Tersimpan"
 
@@ -6859,6 +7014,10 @@ msgstr "Ringkasan, hasil kecocokan, dan draf tersimpan"
 
 #: src/features/job-feed/feed.tsx
 msgid "Saved experience preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Saved to Applications"
 msgstr ""
 
 #: src/features/documents/library.tsx
@@ -6895,6 +7054,10 @@ msgstr "Ceritakan yang terjadi selagi masih segar dalam ingatan. Pelatih menyimp
 msgid "Schedule"
 msgstr "Jadwal"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Schedule active"
+msgstr ""
+
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -6907,6 +7070,11 @@ msgstr "Jadwalkan"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "Pekerjaan terjadwal tidak tersedia di server ini. Minta administrator server Anda untuk mengonfigurasinya."
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/today/screen.tsx
+msgid "Schedules"
+msgstr "Jadwal"
+
 #: src/features/builder/shared/model.ts
 msgid "School"
 msgstr "Sekolah"
@@ -6917,6 +7085,7 @@ msgstr "penyaringan"
 
 #. Application stage: the first recruiter screen after applying.
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Screening"
 msgstr "Penyaringan"
 
@@ -6945,6 +7114,7 @@ msgstr "Cari semuanya"
 msgid "Search facts"
 msgstr "Cari fakta"
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Search jobs"
 msgstr ""
@@ -7086,6 +7256,11 @@ msgstr "Server: {0} ·"
 msgid "Set password"
 msgstr "Atur kata sandi"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set preferences"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Set the document language when exporting."
 msgstr "Atur bahasa dokumen saat mengekspor."
@@ -7106,6 +7281,14 @@ msgstr "Siapkan AI untuk mencocokkan setiap persyaratan dengan CV dan Pengetahua
 #: src/api/ai-consent.ts
 msgid "Set up web search in Settings before enabling discovery. AI is not required."
 msgstr "Siapkan penelusuran web di Pengaturan sebelum mengaktifkan penemuan. AI tidak diperlukan."
+
+#: src/features/today/screen.tsx
+msgid "Set your preferences"
+msgstr "Atur preferensi Anda"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
 msgid "Sets section titles, date words and text direction. Your content isn't translated."
@@ -7256,6 +7439,7 @@ msgstr "Sidebar sering kali dibaca terakhir, atau digabungkan ke dalam kolom uta
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "Masuk"
@@ -7283,6 +7467,10 @@ msgstr "Masuk dari klien AI Anda, atau gunakan kunci API"
 #: src/features/auth/SignInScreen.tsx
 msgid "Sign in now"
 msgstr "Masuk sekarang"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
+msgstr ""
 
 #: src/features/settings/SettingsScreen.tsx
 msgid "Sign out"
@@ -7490,6 +7678,10 @@ msgstr "Cerita yang digunakan: {story} · Situasi, Tugas, Tindakan, Hasil, Refle
 msgid "Stress JS"
 msgstr "Uji beban JS"
 
+#: src/features/job-feed/format.ts
+msgid "Strong match"
+msgstr ""
+
 #: src/features/builder/description/improve.ts
 msgid "stronger verb"
 msgstr "kata kerja lebih kuat"
@@ -7607,9 +7799,9 @@ msgstr "Tag, pisahkan dengan koma"
 msgid "Tags…"
 msgstr "Tag…"
 
-#: src/features/today/screen.tsx
-msgid "Tailor and apply"
-msgstr "Sesuaikan dan lamar"
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Tailor for a job…"
@@ -8661,6 +8853,10 @@ msgstr "Panggilan video"
 msgid "View"
 msgstr "Melihat"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "View posting"
+msgstr ""
+
 #. placeholder {0}: totals.data.downloads
 #: src/features/builder/share/activity-screen.tsx
 msgid "views in the last 30 days · {0} downloads"
@@ -8696,6 +8892,10 @@ msgstr "Relawan"
 #: src/features/settings/AIScreen.tsx
 msgid "Web access"
 msgstr "Akses web"
+
+#: src/features/job-feed/format.ts
+msgid "Web discovery"
+msgstr ""
 
 #: src/features/job-feed/feed.tsx
 msgid "Web discovery is deferred. Collected jobs remain available."
@@ -8796,6 +8996,10 @@ msgstr "Yang Anda katakan"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "What you sent"
 msgstr "Apa yang Anda kirimkan"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "What you're looking for"
+msgstr "Yang Anda cari"
 
 #: src/features/today/screen.tsx
 msgid "When you're ready"
@@ -8921,6 +9125,7 @@ msgid "Working…"
 msgstr "Bekerja…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/format.ts
 msgid "Workplace not stated"
 msgstr ""
 

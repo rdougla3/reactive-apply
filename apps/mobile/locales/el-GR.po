@@ -24,6 +24,10 @@ msgstr " και "
 msgid "· {0} time"
 msgstr "· ώρα {0}"
 
+#: src/features/today/screen.tsx
+msgid "· When you're ready"
+msgstr ""
+
 #. placeholder {0}: document.name
 #: src/features/documents/shared.tsx
 msgid "“{0}” archived"
@@ -254,11 +258,6 @@ msgstr "{0} κλειδιά"
 msgid "{0} may charge your account for this"
 msgstr "Η {0} μπορεί να χρεώσει τον λογαριασμό σας γι’ αυτό"
 
-#. placeholder {0}: jobs.data.filter((job) => job.unseen && job.newToday).length
-#: src/features/job-feed/feed.tsx
-msgid "{0} new"
-msgstr "{0} νέα"
-
 #. placeholder {0}: index + 1
 #. placeholder {0}: result.found.length
 #. placeholder {0}: row.replied
@@ -364,6 +363,10 @@ msgstr "{0}{1} · ερώτηση {2} από {3}"
 msgid "{access} · last used {used}"
 msgstr "{access} · τελευταία χρήση {used}"
 
+#: src/features/today/screen.tsx
+msgid "{activeSchedulesCount, plural, one {# schedule active} other {# schedules active}}"
+msgstr ""
+
 #: src/features/workspace/ApplyScreen.tsx
 msgid "{answerCount} answers saved"
 msgstr "Αποθηκεύτηκαν {answerCount} απαντήσεις"
@@ -457,6 +460,10 @@ msgstr "{length} λεπτά"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · επόμενη ανανέωση 24 ώρες πριν"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
+msgstr ""
+
 #: src/features/builder/section/SectionScreen.tsx
 msgid "{n, plural, one {# column} other {# columns}}"
 msgstr "{n, plural, one {# στήλη} other {# στήλες}}"
@@ -501,6 +508,10 @@ msgstr "Το {name} χρησιμοποιεί μία στήλη"
 msgid "{names} come last in the text. Most systems still find them; some don't."
 msgstr "Το {names} έρχεται τελευταίο στο κείμενο. Τα περισσότερα συστήματα εξακολουθούν να τα βρίσκουν. κάποιοι όχι."
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "{newCount} new"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 msgid "{notes} notes"
 msgstr "{notes} σημειώσεις"
@@ -528,6 +539,10 @@ msgstr "Διαβάστηκαν {requirementCount} απαιτήσεις από τ
 #: src/features/settings/sign-out-copy.ts
 msgid "{total, plural, one {# change hasn't synced} other {# changes haven't synced}}"
 msgstr "{total, plural, one {# αλλαγή δεν συγχρονίστηκε} other {# αλλαγές δεν συγχρονίστηκαν}}"
+
+#: src/features/job-feed/feed.tsx
+msgid "{unseenNewCount} new"
+msgstr ""
 
 #. placeholder {0}: requirements.length
 #: src/features/workspace/FitScreen.tsx
@@ -739,6 +754,10 @@ msgstr "Δράσεις"
 msgid "Actions for {0}"
 msgstr "Ενέργειες για {0}"
 
+#: src/features/today/screen.tsx
+msgid "active in pipeline"
+msgstr ""
+
 #: src/features/builder/share/share-screen.tsx
 msgid "Activity"
 msgstr "Δραστηριότητα"
@@ -924,6 +943,10 @@ msgstr "Προσθήκη περίληψης"
 msgid "Add tag"
 msgstr "Προσθήκη ετικέτας"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Add terms"
 msgstr "Προσθήκη όρων"
@@ -1021,6 +1044,11 @@ msgstr "Δεν ήταν δυνατή η φόρτωση των παρόχων τ�
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · Σχεδιαστής προϊόντων · Lisbon"
+
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Aligns with {0} in your profile."
+msgstr ""
 
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "All"
@@ -1182,6 +1210,7 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
+#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "Αιτήσεις"
 
@@ -1191,6 +1220,7 @@ msgstr "υποβλήθηκε"
 
 #: src/features/applications/model.ts
 #: src/features/applications/SaveJobScreen.tsx
+#: src/features/today/screen.tsx
 msgid "Applied"
 msgstr "Υποβλήθηκε"
 
@@ -1509,10 +1539,6 @@ msgstr "Το ενημερωτικό είναι έτοιμο"
 msgid "Bring in your resume"
 msgstr "Εισαγωγή του βιογραφικού σας"
 
-#: src/features/today/screen.tsx
-msgid "Bring your resume"
-msgstr "Φέρτε το βιογραφικό σας"
-
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Browser push alerts"
 msgstr ""
@@ -1811,6 +1837,10 @@ msgstr "Claude και 1 ακόμη"
 #: src/features/builder/design/presets.ts
 msgid "Clean"
 msgstr "Καθαρό"
+
+#: src/features/job-feed/feed.tsx
+msgid "Clear"
+msgstr "Εκκαθάριση"
 
 #: src/features/documents/library.tsx
 msgid "Clear filters"
@@ -2272,6 +2302,10 @@ msgstr ""
 msgid "Couldn't load jobs. Try again."
 msgstr ""
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Couldn't load opportunities right now."
+msgstr ""
+
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "Δεν ήταν δυνατή η φόρτωση ή αποθήκευση των στοιχείων του βιογραφικού. Δοκιμάστε ξανά."
@@ -2457,6 +2491,7 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "Δεν ήταν δυνατή η αποθήκευση της ζώνης ώρας. Προσπαθήστε ξανά."
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
 
@@ -2621,6 +2656,18 @@ msgstr ""
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "Δημιουργία βιογραφικού"
+
+#: src/features/job-feed/format.ts
+msgid "Curated from {source} for your role discovery feed."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Curated roles matched to your preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Curated roles that match your experience, goals, and preferences."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Currency"
@@ -2865,11 +2912,20 @@ msgstr "Αποσύνδεση του «{name}»;"
 msgid "Disconnected “{0}”."
 msgstr "Αποσυνδέθηκε το «{0}»."
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Discover"
+msgstr ""
+
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "Εύρεση θέσεων"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Discovery filters"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
@@ -2901,6 +2957,10 @@ msgstr "Απολύω"
 
 #: src/features/job-feed/feed.tsx
 msgid "Dismiss selected jobs"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Dismiss setup"
 msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
@@ -3070,6 +3130,10 @@ msgstr "Επεξεργασία στοιχείων"
 msgid "Edit interview"
 msgstr "Επεξεργασία συνέντευξης"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Edit preferences"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Edit terms"
 msgstr "Επεξεργασία όρων"
@@ -3149,6 +3213,10 @@ msgstr "Διεύθυνση email"
 #: src/features/builder/check/issues.ts
 msgid "Email address won't be recognized"
 msgstr "Η διεύθυνση email δεν θα αναγνωριστεί"
+
+#: src/features/today/screen.tsx
+msgid "Email not connected"
+msgstr ""
 
 #: src/features/auth/SignInScreen.tsx
 msgid "Email or username"
@@ -3577,6 +3645,11 @@ msgstr "Βρέθηκαν η θέση και η εταιρεία. Ελέγξτε 
 msgid "Found through {0}"
 msgstr ""
 
+#. placeholder {0}: job.discoveredVia
+#: src/features/job-feed/format.ts
+msgid "Found through {0}."
+msgstr ""
+
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
 msgstr "Ελεύθερη μορφή"
@@ -3602,6 +3675,10 @@ msgstr "Από {0}"
 #: src/features/career/preferences.tsx
 msgid "From {0} a {1}"
 msgstr "Από {0} ανά {1}"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "From {source}"
+msgstr ""
 
 #: src/features/career/model.ts
 msgid "From a debrief"
@@ -3787,10 +3864,6 @@ msgstr "Πώς τελείωσε;"
 msgid "How far they got"
 msgstr "Πόσο προχώρησαν"
 
-#: src/features/today/screen.tsx
-msgid "How it works"
-msgstr "Πώς λειτουργεί"
-
 #: src/features/documents/import.tsx
 msgid "How to read it"
 msgstr "Πώς διαβάζεται"
@@ -3872,10 +3945,6 @@ msgid "Import"
 msgstr "Εισαγωγή"
 
 #: src/features/today/screen.tsx
-msgid "Import a file or start from a template"
-msgstr "Εισαγάγετε αρχείο ή ξεκινήστε από πρότυπο"
-
-#: src/features/today/screen.tsx
 msgid "Import a PDF or Word file and we'll fill in every section. You can check each one after."
 msgstr "Εισαγάγετε PDF ή Word και θα συμπληρωθούν όλες οι ενότητες. Μπορείτε να τις ελέγξετε μετά."
 
@@ -3927,6 +3996,10 @@ msgstr "Βελτίωση…"
 msgid "in {days} days"
 msgstr "σε {days} ημέρες"
 
+#: src/features/today/screen.tsx
+msgid "In progress"
+msgstr "Σε εξέλιξη"
+
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "Στο στάδιο Προσφοράς, οι όροι δεν προστέθηκαν"
@@ -3964,6 +4037,7 @@ msgstr "συνέντευξη"
 
 #: src/features/applications/model.ts
 #: src/features/today/mail.tsx
+#: src/features/today/screen.tsx
 msgid "Interview"
 msgstr "Συνέντευξη"
 
@@ -4436,6 +4510,7 @@ msgid "Loading connection request…"
 msgstr "Φόρτωση αιτήματος σύνδεσης…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
 
@@ -4494,8 +4569,16 @@ msgstr "Συνοδευτική επιστολή Lumen"
 msgid "Lumen posting"
 msgstr "Αγγελία Lumen"
 
+#: src/features/today/screen.tsx
+msgid "Mail sync active"
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mail sync and push alerts"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Mail sync paused"
 msgstr ""
 
 #: src/features/today/mail.tsx
@@ -4598,13 +4681,25 @@ msgstr "Αντιστοίχιση"
 msgid "Match my resume"
 msgstr "Αντιστοίχιση βιογραφικού μου"
 
-#: src/features/today/screen.tsx
-msgid "Match the resume, write the letter, track it"
-msgstr "Προσαρμόστε το βιογραφικό, γράψτε την επιστολή, παρακολουθήστε την αίτηση"
+#: src/features/job-feed/format.ts
+msgid "Matched"
+msgstr ""
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 2).join(", ")
+#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {0}, with overlap on {1}."
+msgstr ""
+
+#. placeholder {0}: matches.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches your preferences for {0}."
 msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
@@ -4906,6 +5001,7 @@ msgstr "Ποτέ"
 
 #: src/features/documents/library.tsx
 #: src/features/documents/new.tsx
+#: src/features/job-feed/format.ts
 msgid "New"
 msgstr "Νέος"
 
@@ -5045,6 +5141,10 @@ msgstr "Επιθυμητά"
 msgid "No"
 msgstr "Όχι"
 
+#: src/features/today/screen.tsx
+msgid "No active schedules"
+msgstr ""
+
 #: src/features/career/coach.tsx
 msgid "No AI connection"
 msgstr "Χωρίς σύνδεση AI"
@@ -5137,8 +5237,16 @@ msgstr "Δεν βρέθηκε το «{debounced}». Δοκιμάστε άλλε�
 msgid "No matching documents"
 msgstr "Δεν βρέθηκαν έγγραφα"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "No matching jobs yet"
+msgstr ""
+
 #: src/features/job-feed/feed.tsx
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgstr ""
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "No matching roles for this filter."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5418,6 +5526,7 @@ msgid "Off"
 msgstr "Μακριά από"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Offer"
 msgstr "Προσφορά"
 
@@ -5538,6 +5647,7 @@ msgstr "Onyx · Μπλε μελανιού · Κλασική τυπογραφία
 
 #: src/features/documents/actions.tsx
 #: src/features/documents/trash.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open"
 msgstr "Άνοιγμα"
 
@@ -5549,11 +5659,19 @@ msgstr "Ανοίξτε πρώτα ένα ξεκλείδωτο βιογραφικ
 msgid "Open application"
 msgstr "Άνοιγμα αίτησης"
 
+#: src/features/today/screen.tsx
+msgid "Open board"
+msgstr ""
+
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
 msgid "Open briefing"
 msgstr "Άνοιγμα ενημερωτικού"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Discover"
+msgstr ""
 
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -5567,6 +5685,10 @@ msgstr "Άνοιγμα σελίδας σχολίων"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "Άνοιγμα στο Mail"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open saved job"
+msgstr ""
 
 #: src/features/workspace/Recorder.tsx
 msgid "Open Settings"
@@ -5607,6 +5729,10 @@ msgstr "Άνοιγμα του αρχείου"
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Opens this app's settings, where the phone sets its language"
 msgstr "Ανοίγει τις ρυθμίσεις της εφαρμογής, όπου το τηλέφωνο ορίζει τη γλώσσα της"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Opportunities for you"
+msgstr ""
 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Optional"
@@ -6363,9 +6489,18 @@ msgstr "Υπενθύμιση την προηγουμένη"
 msgid "Reminder"
 msgstr "Υπενθύμιση"
 
+#: src/features/job-feed/format.ts
+msgid "Remote"
+msgstr "Εξ αποστάσεως"
+
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Remote only"
 msgstr "Μόνο εξ αποστάσεως"
+
+#: src/features/job-feed/format.ts
+msgid "Remote role from {source} matching your discovery filters."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
@@ -6589,6 +6724,10 @@ msgstr "Το βιογραφικό άλλαξε. Ελέγξτε ξανά τις �
 msgid "Resume language"
 msgstr "Γλώσσα βιογραφικού"
 
+#: src/features/today/screen.tsx
+msgid "Resume ready"
+msgstr ""
+
 #. placeholder {0}: dayMonth(sentOn, zone)
 #: src/features/applications/DetailScreen.tsx
 msgid "Resume sent {0}"
@@ -6610,6 +6749,7 @@ msgstr "Βιογραφικά σημειώματα"
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
 #: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
@@ -6691,6 +6831,10 @@ msgstr "Δικαίωμα"
 msgid "Role"
 msgstr "Θέση εργασίας"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Role preferences"
+msgstr ""
+
 #: src/features/career/preferences.tsx
 msgid "Roles"
 msgstr "Θέσεις"
@@ -6698,6 +6842,10 @@ msgstr "Θέσεις"
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
 msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Roles, places and what matters to you. New roles are matched against them."
+msgstr "Θέσεις, τοποθεσίες και ό,τι σας ενδιαφέρει. Οι νέες θέσεις αντιστοιχίζονται με βάση αυτά."
 
 #: src/features/builder/design/presets.ts
 msgid "Roomy"
@@ -6757,6 +6905,11 @@ msgstr "Μισθός, ημερομηνία αίτησης, απεσταλμέν�
 msgid "Save"
 msgstr "Αποθήκευση"
 
+#. placeholder {0}: job.title
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Save {0}"
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 #: src/features/applications/parts.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -6764,6 +6917,7 @@ msgstr "Αποθήκευση"
 #: src/features/documents/new.tsx
 #: src/features/documents/search.tsx
 #: src/features/system/content.ts
+#: src/features/today/screen.tsx
 msgid "Save a job"
 msgstr "Αποθήκευσε μια δουλειά"
 
@@ -6837,6 +6991,7 @@ msgstr "Αποθήκευση διατύπωσης"
 #: src/features/applications/SaveJobScreen.tsx
 #: src/features/builder/entry/EntryScreen.tsx
 #: src/features/builder/shared/document.tsx
+#: src/features/today/screen.tsx
 msgid "Saved"
 msgstr "Αποθηκεύτηκε"
 
@@ -6859,6 +7014,10 @@ msgstr "Αποθηκευμένες ενημερώσεις, αποτελέσμα�
 
 #: src/features/job-feed/feed.tsx
 msgid "Saved experience preferences"
+msgstr ""
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Saved to Applications"
 msgstr ""
 
 #: src/features/documents/library.tsx
@@ -6895,6 +7054,10 @@ msgstr "Περιγράψτε τι συνέβη όσο το θυμάστε καθ
 msgid "Schedule"
 msgstr "Πρόγραμμα"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Schedule active"
+msgstr ""
+
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -6907,6 +7070,11 @@ msgstr "Προγραμματίστε το"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "Η προγραμματισμένη εργασία δεν είναι διαθέσιμη σε αυτόν τον διακομιστή. Ζητήστε από τον διαχειριστή του διακομιστή να τη ρυθμίσει."
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/today/screen.tsx
+msgid "Schedules"
+msgstr "Προγράμματα"
+
 #: src/features/builder/shared/model.ts
 msgid "School"
 msgstr "Σχολείο"
@@ -6917,6 +7085,7 @@ msgstr "αρχική αξιολόγηση"
 
 #. Application stage: the first recruiter screen after applying.
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Screening"
 msgstr "Προκαταρκτική αξιολόγηση"
 
@@ -6945,6 +7114,7 @@ msgstr "Αναζήτηση παντού"
 msgid "Search facts"
 msgstr "Αναζήτηση γεγονότων"
 
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
 msgid "Search jobs"
 msgstr ""
@@ -7086,6 +7256,11 @@ msgstr "Διακομιστής: {0} ·"
 msgid "Set password"
 msgstr "Ορισμός κωδικού πρόσβασης"
 
+#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set preferences"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Set the document language when exporting."
 msgstr "Ορίστε τη γλώσσα του εγγράφου κατά την εξαγωγή."
@@ -7106,6 +7281,14 @@ msgstr "Ρυθμίστε το AI για αντιστοίχιση κάθε απα
 #: src/api/ai-consent.ts
 msgid "Set up web search in Settings before enabling discovery. AI is not required."
 msgstr "Ρυθμίστε τη διαδικτυακή αναζήτηση στις Ρυθμίσεις πριν ενεργοποιήσετε τον εντοπισμό. Το AI δεν είναι απαραίτητο."
+
+#: src/features/today/screen.tsx
+msgid "Set your preferences"
+msgstr "Ορίστε τις προτιμήσεις σας"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
 msgid "Sets section titles, date words and text direction. Your content isn't translated."
@@ -7256,6 +7439,7 @@ msgstr "Οι πλευρικές γραμμές συχνά διαβάζονται
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
+#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "Σύνδεση"
@@ -7283,6 +7467,10 @@ msgstr "Συνδεθείτε από τον πελάτη AI ή χρησιμοπο
 #: src/features/auth/SignInScreen.tsx
 msgid "Sign in now"
 msgstr "Συνδεθείτε τώρα"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
+msgstr ""
 
 #: src/features/settings/SettingsScreen.tsx
 msgid "Sign out"
@@ -7490,6 +7678,10 @@ msgstr "Ιστορία για χρήση: {story} · Κατάσταση, Καθ�
 msgid "Stress JS"
 msgstr "Δοκιμή φόρτου JS"
 
+#: src/features/job-feed/format.ts
+msgid "Strong match"
+msgstr ""
+
 #: src/features/builder/description/improve.ts
 msgid "stronger verb"
 msgstr "ισχυρότερο ρήμα"
@@ -7607,9 +7799,9 @@ msgstr "Ετικέτες, χωρισμένες με κόμματα"
 msgid "Tags…"
 msgstr "Ετικέτες…"
 
-#: src/features/today/screen.tsx
-msgid "Tailor and apply"
-msgstr "Προσαρμογή και αίτηση"
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Tailor & draft"
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Tailor for a job…"
@@ -8661,6 +8853,10 @@ msgstr "Βιντεοκλήση"
 msgid "View"
 msgstr "Θέα"
 
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "View posting"
+msgstr ""
+
 #. placeholder {0}: totals.data.downloads
 #: src/features/builder/share/activity-screen.tsx
 msgid "views in the last 30 days · {0} downloads"
@@ -8696,6 +8892,10 @@ msgstr "Εθελοντική εργασία"
 #: src/features/settings/AIScreen.tsx
 msgid "Web access"
 msgstr "Πρόσβαση στον Ιστό"
+
+#: src/features/job-feed/format.ts
+msgid "Web discovery"
+msgstr ""
 
 #: src/features/job-feed/feed.tsx
 msgid "Web discovery is deferred. Collected jobs remain available."
@@ -8796,6 +8996,10 @@ msgstr "Τι είπατε"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "What you sent"
 msgstr "Αυτό που στείλατε"
+
+#: src/features/job-feed/DiscoverScreen.tsx
+msgid "What you're looking for"
+msgstr "Τι αναζητάτε"
 
 #: src/features/today/screen.tsx
 msgid "When you're ready"
@@ -8921,6 +9125,7 @@ msgid "Working…"
 msgstr "Λειτουργεί…"
 
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/format.ts
 msgid "Workplace not stated"
 msgstr ""
 
