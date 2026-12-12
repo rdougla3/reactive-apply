@@ -460,7 +460,7 @@ msgstr "{length} perc"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · következő frissítés 24 órával előtte"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
 msgstr ""
 
@@ -943,8 +943,8 @@ msgstr "Összefoglaló hozzáadása"
 msgid "Add tag"
 msgstr "Címke hozzáadása"
 
-#: src/features/job-feed/DiscoverScreen.tsx
-msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Roles ranks the best matches first."
 msgstr ""
 
 #: src/features/career/offers.tsx
@@ -2661,7 +2661,7 @@ msgstr "Önéletrajz létrehozása"
 msgid "Curated from {source} for your role discovery feed."
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Curated roles matched to your preferences"
 msgstr ""
 
@@ -2912,18 +2912,13 @@ msgstr "Leválasztod: „{name}”?"
 msgid "Disconnected “{0}”."
 msgstr "„{0}” leválasztva."
 
-#: src/features/job-feed/DiscoverScreen.tsx
-#: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Discover"
-msgstr ""
-
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "Álláskereső"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Discovery filters"
 msgstr ""
 
@@ -3130,7 +3125,7 @@ msgstr "Adatok szerkesztése"
 msgid "Edit interview"
 msgstr "Interjú szerkesztése"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Edit preferences"
 msgstr ""
 
@@ -4685,8 +4680,8 @@ msgstr "Önéletrajzom hozzáigazítása"
 msgid "Matched"
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
@@ -5245,7 +5240,7 @@ msgstr ""
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "No matching roles for this filter."
 msgstr ""
 
@@ -5669,10 +5664,6 @@ msgstr ""
 msgid "Open briefing"
 msgstr "Eligazítás megnyitása"
 
-#: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Open Discover"
-msgstr ""
-
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open email"
@@ -5685,6 +5676,10 @@ msgstr "Visszajelzési oldal megnyitása"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "Megnyitás a Mailben"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Roles"
+msgstr ""
 
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open saved job"
@@ -6493,8 +6488,8 @@ msgstr "Emlékeztető"
 msgid "Remote"
 msgstr "Távmunka"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Remote only"
 msgstr "Csak távmunka"
 
@@ -6831,11 +6826,13 @@ msgstr "Jobbra"
 msgid "Role"
 msgstr "Pozíció"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
 msgstr ""
 
 #: src/features/career/preferences.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "Pozíciók"
 
@@ -7054,7 +7051,7 @@ msgstr "Mondd el, mi történt, amíg friss az emlék. A tanácsadó megőrzi a 
 msgid "Schedule"
 msgstr "Ütemezés"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Schedule active"
 msgstr ""
 
@@ -7070,7 +7067,7 @@ msgstr "Ütemezés"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "Az ütemezett munka nem érhető el ezen a szerveren. Kérd meg a szerver rendszergazdáját, hogy állítsa be."
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "Ütemezések"
@@ -7114,8 +7111,8 @@ msgstr "Keresés mindenben"
 msgid "Search facts"
 msgstr "Tények keresése"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Search jobs"
 msgstr ""
 
@@ -7256,8 +7253,8 @@ msgstr "Kiszolgáló: {0} ·"
 msgid "Set password"
 msgstr "Jelszó beállítása"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Set preferences"
 msgstr ""
 
@@ -7287,7 +7284,7 @@ msgid "Set your preferences"
 msgstr "Állítsd be a preferenciáidat"
 
 #: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgid "Set your target roles and preferences, or explore incoming postings in Roles."
 msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
@@ -7439,7 +7436,7 @@ msgstr "Az oldalsávokat gyakran utoljára olvassák be, vagy keverik a fő oszl
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "Bejelentkezés"
@@ -7468,7 +7465,7 @@ msgstr "Jelentkezz be az MI-kliensedből, vagy használj API-kulcsot"
 msgid "Sign in now"
 msgstr "Jelentkezzen be most"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
 msgstr ""
 
@@ -8997,7 +8994,7 @@ msgstr "Mit mondtál"
 msgid "What you sent"
 msgstr "Amit küldtél"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "What you're looking for"
 msgstr "Amit keresel"
 

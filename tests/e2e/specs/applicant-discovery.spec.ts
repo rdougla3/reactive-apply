@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { Client } from "pg";
 import { expect, test } from "../fixtures/test";
 
-test("new accounts can triage mail on Today, explore postings in Discover, and open a Draft in Apply", async ({
+test("new accounts can triage mail on Today, explore postings in Roles, and open a Draft in Apply", async ({
 	authPage: page,
 	account,
 }, info) => {
@@ -46,10 +46,10 @@ test("new accounts can triage mail on Today, explore postings in Discover, and o
 			),
 		).toBeVisible();
 
-		// Verify 5-item navigation order: Today, Documents, Applications, Discover (4th), Career (5th).
+		// Verify 5-item navigation order: Today, Documents, Applications, Roles (4th), Career (5th).
 		const nav = page.getByRole("navigation", { name: "Main" });
 		const navLinks = nav.getByRole("link");
-		await expect(navLinks.filter({ hasText: "Discover" })).toHaveAttribute("href", "/dashboard/discover");
+		await expect(navLinks.filter({ hasText: "Roles" })).toHaveAttribute("href", "/dashboard/roles");
 		await expect(navLinks.filter({ hasText: "Career" })).toHaveAttribute("href", "/dashboard/career");
 
 		const ready = page.getByRole("region", { name: "When you're ready", exact: true });
@@ -105,10 +105,10 @@ test("new accounts can triage mail on Today, explore postings in Discover, and o
 		await expect(page.getByRole("button", { name: "Add as applied" })).toHaveCount(0);
 		await expect(page.getByRole("region", { name: "In progress" })).toBeVisible();
 
-		// View posting from Today's Opportunity Card navigates to Discover with the job focused & expanded.
+		// View posting from Today's Opportunity Card navigates to Roles with the job focused & expanded.
 		await opportunities.getByRole("link", { name: "View posting" }).first().click();
-		await page.waitForURL(`**/dashboard/discover?job=${jobId}`);
-		await expect(page.getByRole("heading", { level: 1, name: "Discover" })).toBeVisible();
+		await page.waitForURL(`**/dashboard/roles?job=${jobId}`);
+		await expect(page.getByRole("heading", { level: 1, name: "Roles" })).toBeVisible();
 		await expect(
 			page.getByRole("region", { name: "What you're looking for" }).getByRole("link", { name: /preferences/i }),
 		).toHaveAttribute("href", "/dashboard/career/knowledge/preferences");

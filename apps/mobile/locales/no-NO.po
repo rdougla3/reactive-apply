@@ -460,7 +460,7 @@ msgstr "{length} min"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · neste oppdatering 24 t før"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
 msgstr ""
 
@@ -943,8 +943,8 @@ msgstr "Legg til sammendrag"
 msgid "Add tag"
 msgstr "Legg til etikett"
 
-#: src/features/job-feed/DiscoverScreen.tsx
-msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Roles ranks the best matches first."
 msgstr ""
 
 #: src/features/career/offers.tsx
@@ -2661,7 +2661,7 @@ msgstr "Oppretter CV"
 msgid "Curated from {source} for your role discovery feed."
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Curated roles matched to your preferences"
 msgstr ""
 
@@ -2912,18 +2912,13 @@ msgstr "Koble fra «{name}»?"
 msgid "Disconnected “{0}”."
 msgstr "Koblet fra «{0}»."
 
-#: src/features/job-feed/DiscoverScreen.tsx
-#: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Discover"
-msgstr ""
-
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "Jobbsøk"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Discovery filters"
 msgstr ""
 
@@ -3130,7 +3125,7 @@ msgstr "Rediger detaljer"
 msgid "Edit interview"
 msgstr "Rediger intervju"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Edit preferences"
 msgstr ""
 
@@ -4685,8 +4680,8 @@ msgstr "Sammenlign CV-en min"
 msgid "Matched"
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
@@ -5245,7 +5240,7 @@ msgstr ""
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "No matching roles for this filter."
 msgstr ""
 
@@ -5669,10 +5664,6 @@ msgstr ""
 msgid "Open briefing"
 msgstr "Åpne brifing"
 
-#: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Open Discover"
-msgstr ""
-
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open email"
@@ -5685,6 +5676,10 @@ msgstr "Åpne tilbakemeldingssiden"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "Åpne i Mail"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Roles"
+msgstr ""
 
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open saved job"
@@ -6493,8 +6488,8 @@ msgstr "Påminnelse"
 msgid "Remote"
 msgstr "Fjernarbeid"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Remote only"
 msgstr "Bare fjernarbeid"
 
@@ -6831,11 +6826,13 @@ msgstr "Høyre"
 msgid "Role"
 msgstr "Stilling"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
 msgstr ""
 
 #: src/features/career/preferences.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "Roller"
 
@@ -7054,7 +7051,7 @@ msgstr "Fortell hva som skjedde mens du husker det godt. Veilederen beholder fak
 msgid "Schedule"
 msgstr "Tidsplan"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Schedule active"
 msgstr ""
 
@@ -7070,7 +7067,7 @@ msgstr "Planlegg den"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "Planlagt arbeid er ikke tilgjengelig på denne serveren. Be serveradministratoren om å konfigurere det."
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "Tidsplaner"
@@ -7114,8 +7111,8 @@ msgstr "Søk i alt"
 msgid "Search facts"
 msgstr "Søk i fakta"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Search jobs"
 msgstr ""
 
@@ -7256,8 +7253,8 @@ msgstr "Server: {0} ·"
 msgid "Set password"
 msgstr "Angi passord"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Set preferences"
 msgstr ""
 
@@ -7287,7 +7284,7 @@ msgid "Set your preferences"
 msgstr "Angi preferansene dine"
 
 #: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgid "Set your target roles and preferences, or explore incoming postings in Roles."
 msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
@@ -7439,7 +7436,7 @@ msgstr "Sidefelt leses ofte sist, eller blandes inn i hovedkolonnen."
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "Logg inn"
@@ -7468,7 +7465,7 @@ msgstr "Logg inn fra KI-klienten din, eller bruk en API-nøkkel"
 msgid "Sign in now"
 msgstr "Logg inn nå"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
 msgstr ""
 
@@ -8997,7 +8994,7 @@ msgstr "Hva du sa"
 msgid "What you sent"
 msgstr "Det du sendte"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "What you're looking for"
 msgstr "Det du ser etter"
 

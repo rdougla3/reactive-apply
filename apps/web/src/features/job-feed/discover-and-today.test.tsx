@@ -96,8 +96,8 @@ vi.mock("@/libs/orpc/client", () => ({
 	},
 }));
 
-import { DiscoverPage } from "./discover-page";
 import { OpportunitiesSection } from "./opportunities-section";
+import { RolesPage } from "./roles-page";
 import { InitialSetupTile } from "@/features/career/today";
 
 beforeEach(() => {
@@ -169,10 +169,10 @@ it("shrinks the combined initial setup tile once a resume exists and allows dism
 	expect(screen.queryByTestId("initial-setup-compact")).toBeNull();
 });
 
-it("renders Opportunity Cards on Today with View posting link to Discover and Calm bookmark action", async () => {
+it("renders Opportunity Cards on Today with View posting link to Roles and Calm bookmark action", async () => {
 	wrap(<OpportunitiesSection />);
 	expect(await screen.findByRole("heading", { name: "Senior Platform Engineer" })).toBeTruthy();
-	expect(screen.getByRole("link", { name: "View posting" })).toHaveAttribute("href", "/dashboard/discover?job=job-1");
+	expect(screen.getByRole("link", { name: "View posting" })).toHaveAttribute("href", "/dashboard/roles?job=job-1");
 
 	fireEvent.click(screen.getByRole("button", { name: "Save Senior Platform Engineer" }));
 	await waitFor(() => expect(mocks.tailor).toHaveBeenCalledWith({ id: "job-1" }, expect.anything()));
@@ -180,8 +180,8 @@ it("renders Opportunity Cards on Today with View posting link to Discover and Ca
 	expect(mocks.toast).toHaveBeenCalled();
 });
 
-it("unifies Career role preferences on Discover and auto-expands a focused posting", async () => {
-	wrap(<DiscoverPage job="job-1" />);
+it("unifies Career role preferences on Roles and auto-expands a focused posting", async () => {
+	wrap(<RolesPage job="job-1" />);
 	expect(await screen.findByText("Platform Engineer")).toBeTruthy();
 	expect(screen.getByRole("link", { name: "Edit preferences" })).toHaveAttribute(
 		"href",

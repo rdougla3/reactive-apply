@@ -460,7 +460,7 @@ msgstr "{length} min"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · următoarea actualizare cu 24 h înainte"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
 msgstr ""
 
@@ -943,8 +943,8 @@ msgstr "Adaugă rezumat"
 msgid "Add tag"
 msgstr "Adaugă etichetă"
 
-#: src/features/job-feed/DiscoverScreen.tsx
-msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Roles ranks the best matches first."
 msgstr ""
 
 #: src/features/career/offers.tsx
@@ -2661,7 +2661,7 @@ msgstr "Se creează CV-ul"
 msgid "Curated from {source} for your role discovery feed."
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Curated roles matched to your preferences"
 msgstr ""
 
@@ -2912,18 +2912,13 @@ msgstr "Deconectați „{name}”?"
 msgid "Disconnected “{0}”."
 msgstr "„{0}” a fost deconectat."
 
-#: src/features/job-feed/DiscoverScreen.tsx
-#: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Discover"
-msgstr ""
-
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "Descoperire"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Discovery filters"
 msgstr ""
 
@@ -3130,7 +3125,7 @@ msgstr "Editează detaliile"
 msgid "Edit interview"
 msgstr "Editați interviul"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Edit preferences"
 msgstr ""
 
@@ -4685,8 +4680,8 @@ msgstr "Compară CV-ul meu"
 msgid "Matched"
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
@@ -5245,7 +5240,7 @@ msgstr ""
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "No matching roles for this filter."
 msgstr ""
 
@@ -5669,10 +5664,6 @@ msgstr ""
 msgid "Open briefing"
 msgstr "Deschideți briefingul"
 
-#: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Open Discover"
-msgstr ""
-
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open email"
@@ -5685,6 +5676,10 @@ msgstr "Deschide pagina de feedback"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "Deschide în Mail"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Roles"
+msgstr ""
 
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open saved job"
@@ -6493,8 +6488,8 @@ msgstr "Memento"
 msgid "Remote"
 msgstr "La distanță"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Remote only"
 msgstr "Doar la distanță"
 
@@ -6831,11 +6826,13 @@ msgstr "Corect"
 msgid "Role"
 msgstr "Post"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
 msgstr ""
 
 #: src/features/career/preferences.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "Posturi"
 
@@ -7054,7 +7051,7 @@ msgstr "Povestește ce s-a întâmplat cât încă îți amintești. Consilierul
 msgid "Schedule"
 msgstr "Programare"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Schedule active"
 msgstr ""
 
@@ -7070,7 +7067,7 @@ msgstr "Programați-l"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "Activitatea programată nu este disponibilă pe acest server. Cere administratorului serverului să o configureze."
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "Programări"
@@ -7114,8 +7111,8 @@ msgstr "Caută peste tot"
 msgid "Search facts"
 msgstr "Căutați fapte"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Search jobs"
 msgstr ""
 
@@ -7256,8 +7253,8 @@ msgstr "Server: {0} ·"
 msgid "Set password"
 msgstr "Setează parola"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Set preferences"
 msgstr ""
 
@@ -7287,7 +7284,7 @@ msgid "Set your preferences"
 msgstr "Setați-vă preferințele"
 
 #: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgid "Set your target roles and preferences, or explore incoming postings in Roles."
 msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
@@ -7439,7 +7436,7 @@ msgstr "Barele laterale sunt adesea citite ultimele sau amestecate în coloana p
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "Autentificare"
@@ -7468,7 +7465,7 @@ msgstr "Conectează-te din clientul IA sau folosește o cheie API"
 msgid "Sign in now"
 msgstr "Conectați-vă acum"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
 msgstr ""
 
@@ -8997,7 +8994,7 @@ msgstr "Ce ai spus"
 msgid "What you sent"
 msgstr "Ce ai trimis"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "What you're looking for"
 msgstr "Ce căutați"
 

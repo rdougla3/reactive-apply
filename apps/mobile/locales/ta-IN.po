@@ -460,7 +460,7 @@ msgstr "{length} நிமி"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · அடுத்த புதுப்பிப்பு 24 மணி நேரத்திற்கு முன்"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
 msgstr ""
 
@@ -943,8 +943,8 @@ msgstr "சுருக்கத்தைச் சேர்க்கவும�
 msgid "Add tag"
 msgstr "குறிச்சொல்லைச் சேர்"
 
-#: src/features/job-feed/DiscoverScreen.tsx
-msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Roles ranks the best matches first."
 msgstr ""
 
 #: src/features/career/offers.tsx
@@ -2661,7 +2661,7 @@ msgstr "சுயவிவரம் உருவாகிறது"
 msgid "Curated from {source} for your role discovery feed."
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Curated roles matched to your preferences"
 msgstr ""
 
@@ -2912,18 +2912,13 @@ msgstr "“{name}” இணைப்பை நீக்கவா?"
 msgid "Disconnected “{0}”."
 msgstr "“{0}” இணைப்பு துண்டிக்கப்பட்டது."
 
-#: src/features/job-feed/DiscoverScreen.tsx
-#: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Discover"
-msgstr ""
-
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "கண்டறிதல்"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Discovery filters"
 msgstr ""
 
@@ -3130,7 +3125,7 @@ msgstr "விவரங்களைத் திருத்து"
 msgid "Edit interview"
 msgstr "நேர்காணலைத் திருத்தவும்"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Edit preferences"
 msgstr ""
 
@@ -4685,8 +4680,8 @@ msgstr "என் சுயவிவரத்தை ஒப்பிடவும�
 msgid "Matched"
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
@@ -5245,7 +5240,7 @@ msgstr ""
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "No matching roles for this filter."
 msgstr ""
 
@@ -5669,10 +5664,6 @@ msgstr ""
 msgid "Open briefing"
 msgstr "சுருக்கக் குறிப்பைத் திற"
 
-#: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Open Discover"
-msgstr ""
-
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open email"
@@ -5685,6 +5676,10 @@ msgstr "கருத்துப் பக்கத்தைத் திற"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "Mail இல் திறக்கவும்"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Roles"
+msgstr ""
 
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open saved job"
@@ -6493,8 +6488,8 @@ msgstr "நினைவூட்டல்"
 msgid "Remote"
 msgstr "தொலைதூரப் பணி"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Remote only"
 msgstr "தொலைதூரம் மட்டும்"
 
@@ -6831,11 +6826,13 @@ msgstr "சரி"
 msgid "Role"
 msgstr "பதவி"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
 msgstr ""
 
 #: src/features/career/preferences.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "பதவிகள்"
 
@@ -7054,7 +7051,7 @@ msgstr "நினைவில் இருக்கும்போதே நட�
 msgid "Schedule"
 msgstr "அட்டவணை"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Schedule active"
 msgstr ""
 
@@ -7070,7 +7067,7 @@ msgstr "அதை அட்டவணைப்படுத்து"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "இந்தச் சேவையகத்தில் திட்டமிடப்பட்ட பணி கிடைக்கவில்லை. அதை அமைக்க உங்கள் சேவையக நிர்வாகியிடம் கேளுங்கள்."
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "அட்டவணைகள்"
@@ -7114,8 +7111,8 @@ msgstr "அனைத்தையும் தேடவும்"
 msgid "Search facts"
 msgstr "உண்மைகளைத் தேடு"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Search jobs"
 msgstr ""
 
@@ -7256,8 +7253,8 @@ msgstr "சேவையகம்: {0} ·"
 msgid "Set password"
 msgstr "கடவுச்சொல்லை அமை"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Set preferences"
 msgstr ""
 
@@ -7287,7 +7284,7 @@ msgid "Set your preferences"
 msgstr "உங்கள் விருப்பத்தேர்வுகளை அமைக்கவும்"
 
 #: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgid "Set your target roles and preferences, or explore incoming postings in Roles."
 msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
@@ -7439,7 +7436,7 @@ msgstr "பக்கப்பட்டிகள் பெரும்பால�
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "உள்நுழைக"
@@ -7468,7 +7465,7 @@ msgstr "உங்கள் AI செயலியிலிருந்து உ�
 msgid "Sign in now"
 msgstr "இப்போது உள்நுழையவும்"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
 msgstr ""
 
@@ -8997,7 +8994,7 @@ msgstr "நீங்கள் சொன்னவை"
 msgid "What you sent"
 msgstr "நீங்கள் அனுப்பியது"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "What you're looking for"
 msgstr "நீங்கள் தேடுவது"
 

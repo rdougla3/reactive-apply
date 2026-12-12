@@ -29,9 +29,9 @@ Saving waits while the automatic note is loading. If loading fails without any s
 
 ## Review the server discovery feed
 
-On Applicant installations with the home daemon enabled, **Discover** (`/dashboard/discover` on web and the **Discover** tab on mobile) is the shared feed from employer ATS boards and Remotive, plus optional JobSpy sources. **Today → Opportunities for you** highlights top curated matches and links **View posting** directly to that posting in **Discover**. It works without an AI or web-search connection. The daemon checks for a due scan at startup and every four hours; a persisted lease prevents duplicate scans after restarts. Scheduled web discoveries appear in the same list when managed discovery is enabled. Source failures can delay results.
+On Applicant installations with the home daemon enabled, **Roles** (`/dashboard/roles` on web and the **Roles** tab on mobile) is the shared feed from employer ATS boards and Remotive, plus optional JobSpy sources. **Today → Opportunities for you** highlights top curated matches and links **View posting** directly to that posting in **Roles**. It works without an AI or web-search connection. The daemon checks for a due scan at startup and every four hours; a persisted lease prevents duplicate scans after restarts. Scheduled web discoveries appear in the same list when managed discovery is enabled. Source failures can delay results.
 
-At the top of **Discover**, **What you're looking for** summarizes your active role criteria and links directly to **Career → Knowledge → Preferences** so you can adjust target roles, locations, office days, and minimum pay without hunting through menus. Use **Search**, **Remote only**, or **Experience** to narrow results. Empty search and **Saved experience preferences** use your saved career preferences. Remote starts from your saved office-days preference. Locations affect ranking; read the posting's geographic restrictions even for remote jobs. Unknown experience and pay remain visible. Known pay is annualized; different currencies are shown without conversion.
+At the top of **Roles**, **What you're looking for** summarizes your active role criteria and links directly to **Career → Knowledge → Preferences** so you can adjust target roles, locations, office days, and minimum pay without hunting through menus. Use **Search**, **Remote only**, or **Experience** to narrow results. Empty search and **Saved experience preferences** use your saved career preferences. Remote starts from your saved office-days preference. Locations affect ranking; read the posting's geographic restrictions even for remote jobs. Unknown experience and pay remain visible. Known pay is annualized; different currencies are shown without conversion.
 
 Choose **Save job** to save an application and open **Apply**. Generate or edit documents there before submitting them yourself. Repeated presses return the same application. **Read posting** opens the source; **Not for me** hides the job for your account, with **Undo** in the confirmation toast.
 
@@ -118,9 +118,9 @@ On other installations, if search still needs a connection, choose **Set up web 
 
 The Node backend runs schedules while your browser is closed, checking for due work every minute. Queries and search countries go to SearXNG and its search engines; Exa receives fallback queries and may read public posting URLs when direct reading fails. Resumes and Knowledge are not sent. The server funds managed discovery within its configured limits. Repeating schedules retain local wall-clock time across clock changes. Missed occurrences combine into one run. See [Schedule controls](/guides/career-workspace-reference#schedules) for delivery and email options.
 
-## Review roles across Today and Discover
+## Review roles across Today and Roles
 
-Review curated matches under **Opportunities for you** on **Today**, or open **Discover** in the navigation for the full list, search, and filters. Search and filters read the existing pool without triggering a paid search.
+Review curated matches under **Opportunities for you** on **Today**, or open **Roles** in the navigation for the full list, search, and filters. Search and filters read the existing pool without triggering a paid search.
 
 Open a job title, or **Why this job?** on native, for matched preferences, source, discovery provider and posting-check date. Missing pay, workplace details or availability stay marked unknown. Check dates describe past checks; they do not guarantee the employer is still accepting applications. Remote work does not imply worldwide eligibility. Known publication dates stay distinct from discovery dates.
 

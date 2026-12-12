@@ -74,8 +74,8 @@ export function OpportunitiesSection() {
 			<SectionHeading
 				title={t`Opportunities for you`}
 				count={newCount > 0 ? t`${newCount} new` : undefined}
-				action={t`Discover`}
-				onAction={() => router.push("/discover")}
+				action={t`Roles`}
+				onAction={() => router.push("/roles")}
 			/>
 			<View style={{ paddingHorizontal: 24, paddingBottom: 8 }}>
 				<Text variant="small" color="ink3">
@@ -100,11 +100,11 @@ export function OpportunitiesSection() {
 				<Card style={{ marginHorizontal: 24, marginTop: 4 }}>
 					<Text variant="label">{t`No matching jobs yet`}</Text>
 					<Text variant="small" color="ink2">
-						{t`Set your target roles and preferences, or explore incoming roles in Discover.`}
+						{t`Set your target roles and preferences, or explore incoming postings in Roles.`}
 					</Text>
 					<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 4 }}>
 						<Button label={t`Set preferences`} size="sm" onPress={() => router.push("/career/knowledge/preferences")} />
-						<Button label={t`Open Discover`} size="sm" tone="ghost" onPress={() => router.push("/discover")} />
+						<Button label={t`Open Roles`} size="sm" tone="ghost" onPress={() => router.push("/roles")} />
 					</View>
 				</Card>
 			) : (
@@ -165,7 +165,7 @@ export function OpportunitiesSection() {
 										grow
 										onPress={() => {
 											void refresh();
-											router.push({ pathname: "/discover", params: { job: job.id } });
+											router.push({ pathname: "/roles", params: { job: job.id } });
 										}}
 									/>
 									<Button

@@ -5,6 +5,8 @@ it.each([
 	["/documents", "/dashboard/documents"],
 	["/Documents/", "/dashboard/documents"],
 	["/today", "/dashboard"],
+	["/roles", "/dashboard/roles"],
+	["/discover", "/dashboard/roles"],
 	["/letters", "/dashboard/cover-letters"],
 	["/trash", "/dashboard/trash"],
 	["/settings/developer", "/dashboard/settings/developer"],

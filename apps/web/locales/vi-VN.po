@@ -1164,7 +1164,7 @@ msgstr "{automaticNames} lấy từ múi giờ của bạn. Tìm kiếm trên we
 msgid "{base} (copy)"
 msgstr "{base} (bản sao)"
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "{boardsCount, plural, one {# tracked board} other {# tracked boards}}"
 msgstr ""
 
@@ -1433,7 +1433,7 @@ msgstr "{entry} không có ngày tháng và đọc như một câu bị cắt ra
 msgid "{entry} names the role but not what you did, so it adds no keywords."
 msgstr "{entry} đặt tên cho vai trò chứ không phải tên bạn đã làm nên không thêm từ khóa nào."
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "{excludedCount, plural, one {# excluded keyword} other {# excluded keywords}}"
 msgstr ""
 
@@ -1573,7 +1573,7 @@ msgstr "{made, plural, other {Đã đặt # thành riêng tư}}"
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, other {Đã đặt # thành công khai}}"
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
 msgstr ""
 
@@ -2855,8 +2855,8 @@ msgstr "Thêm khoảng trắng giữa các phần để người đọc có th�
 msgid "Add stage"
 msgstr "Thêm giai đoạn"
 
-#: src/features/job-feed/discover-page.tsx
-msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+#: src/features/job-feed/roles-page.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Roles ranks the best matches first."
 msgstr ""
 
 #: src/features/applications/next-step.ts
@@ -7638,9 +7638,6 @@ msgid "Disconnecting your {providerName} account…"
 msgstr "Đang ngắt kết nối tài khoản {providerName} của bạn…"
 
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/job-feed/discover-page.tsx
-#: src/routes/dashboard/-components/app-shell.tsx
-#: src/routes/dashboard/discover.tsx
 msgid "Discover"
 msgstr ""
 
@@ -7656,7 +7653,7 @@ msgstr ""
 msgid "Discovery"
 msgstr ""
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "Discovery filters"
 msgstr ""
 
@@ -8211,7 +8208,7 @@ msgstr "Chỉnh sửa điều khoản lời đề nghị"
 msgid "Edit posting"
 msgstr "Chỉnh sửa tin tuyển dụng"
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "Edit preferences"
 msgstr ""
 
@@ -8765,7 +8762,7 @@ msgid "expires {0}"
 msgstr "hết hạn {0}"
 
 #: src/features/job-feed/opportunities-section.tsx
-msgid "Explore in Discover"
+msgid "Explore in Roles"
 msgstr ""
 
 #: src/features/homepage/page.tsx
@@ -14248,10 +14245,6 @@ msgstr ""
 msgid "Open briefing"
 msgstr "Mở bản tóm tắt"
 
-#: src/features/job-feed/opportunities-section.tsx
-msgid "Open Discover"
-msgstr ""
-
 #: src/features/applications/components/detail/activity.tsx
 #: src/features/career/today.tsx
 #: src/features/career/workspace/messages.tsx
@@ -14314,6 +14307,10 @@ msgstr "Câu hỏi còn bỏ ngỏ"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open resume"
 msgstr "Mở sơ yếu lý lịch"
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Open Roles"
+msgstr ""
 
 #: src/features/job-feed/opportunities-section.tsx
 msgid "Open saved job"
@@ -16457,8 +16454,8 @@ msgstr "chỉ từ xa"
 
 #: src/features/career/offers.tsx
 #: src/features/homepage/page.tsx
-#: src/features/job-feed/discover-page.tsx
 #: src/features/job-feed/recommended-feed.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "Remote only"
 msgstr "Chỉ từ xa"
 
@@ -17304,7 +17301,7 @@ msgstr "Tìm vị trí"
 msgid "Role of person {0}"
 msgstr "Vai trò của người {0}"
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "Role preferences"
 msgstr ""
 
@@ -17321,11 +17318,15 @@ msgid "Role, company, or keyword…"
 msgstr ""
 
 #: src/features/career/coach-chat.tsx
+#: src/features/command-palette/pages/navigation.tsx
+#: src/features/job-feed/roles-page.tsx
 #: src/features/resume/editor/write/entries.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/roles.tsx
 msgid "Roles"
 msgstr "Vị trí"
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "Roles collected from tracked boards and scheduled web discovery, matched to your preferences."
 msgstr ""
 
@@ -17882,7 +17883,7 @@ msgstr "Quét mã QR bằng ứng dụng xác thực của bạn, hoặc sao ch�
 msgid "Scan this with your authenticator app."
 msgstr "Quét mã này bằng ứng dụng xác thực."
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "Schedule active"
 msgstr ""
 
@@ -17940,7 +17941,7 @@ msgstr "Máy chủ này không hỗ trợ tác vụ theo lịch."
 #: src/features/career/career-page.tsx
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 #: src/routes/dashboard/career/schedules.tsx
 msgid "Schedules"
 msgstr "Lịch trình"
@@ -18509,8 +18510,8 @@ msgid "Set password"
 msgstr "Đặt mật khẩu"
 
 #: src/features/career/today.tsx
-#: src/features/job-feed/discover-page.tsx
 #: src/features/job-feed/opportunities-section.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "Set preferences"
 msgstr ""
 
@@ -18556,7 +18557,7 @@ msgid "Set your preferences"
 msgstr "Đặt tùy chọn của bạn"
 
 #: src/features/job-feed/opportunities-section.tsx
-msgid "Set your target roles and preferences, or browse incoming roles in Discover."
+msgid "Set your target roles and preferences, or browse incoming postings in Roles."
 msgstr ""
 
 #: src/features/documents/new-document-dialog.tsx
@@ -23137,7 +23138,7 @@ msgid "What you'll send"
 msgstr "Những gì bạn sẽ gửi"
 
 #: src/features/career/knowledge/preferences.tsx
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "What you're looking for"
 msgstr "Bạn đang tìm gì"
 

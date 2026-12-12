@@ -36,7 +36,7 @@ type NavItem = {
 		| "/dashboard"
 		| "/dashboard/documents"
 		| "/dashboard/applications"
-		| "/dashboard/discover"
+		| "/dashboard/roles"
 		| "/dashboard/career"
 		| "/dashboard/archive"
 		| "/dashboard/trash";
@@ -76,8 +76,8 @@ function useNavItems() {
 					}
 				: {}),
 		},
-		{ to: "/dashboard/discover", icon: "compass", label: t`Discover` },
-		{ to: "/dashboard/career", icon: "stairs", label: t`Career` },
+		{ to: "/dashboard/roles", icon: "target", label: t`Roles` },
+		{ to: "/dashboard/career", icon: "compass", label: t`Career` },
 	];
 	// Always shown; documents and applications share it.
 	const trash: NavItem = {
@@ -484,7 +484,7 @@ function RailTip({ label, icon, filled = false, count: value, waiting, children 
 	);
 }
 
-/** Phones: Today · Documents · Applications · Discover · Career. Search and the account are in each page's header. */
+/** Phones: Today · Documents · Applications · Roles · Career. Search and the account are in each page's header. */
 function MobileTabs() {
 	const { t } = useLingui();
 	const { items } = useNavItems();

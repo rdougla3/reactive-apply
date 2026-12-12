@@ -94,8 +94,8 @@ export function OpportunitiesSection() {
 				id="opportunities-heading"
 				note={newCount > 0 ? t`${i18n.number(newCount)} new` : undefined}
 				action={
-					<Link to="/dashboard/discover" className="inline-flex items-center gap-1 hover:underline">
-						<Trans>Explore in Discover</Trans>
+					<Link to="/dashboard/roles" className="inline-flex items-center gap-1 hover:underline">
+						<Trans>Explore in Roles</Trans>
 						<Icon name="arrow-right" size={15} />
 					</Link>
 				}
@@ -119,7 +119,7 @@ export function OpportunitiesSection() {
 					<EmptyState
 						variant="compact"
 						title={<Trans>No matching jobs yet</Trans>}
-						description={<Trans>Set your target roles and preferences, or browse incoming roles in Discover.</Trans>}
+						description={<Trans>Set your target roles and preferences, or browse incoming postings in Roles.</Trans>}
 						action={
 							<div className="flex flex-wrap items-center gap-2">
 								<Button
@@ -130,8 +130,8 @@ export function OpportunitiesSection() {
 								>
 									<Trans>Set preferences</Trans>
 								</Button>
-								<Button size="sm" variant="ghost" nativeButton={false} render={<Link to="/dashboard/discover" />}>
-									<Trans>Open Discover</Trans>
+								<Button size="sm" variant="ghost" nativeButton={false} render={<Link to="/dashboard/roles" />}>
+									<Trans>Open Roles</Trans>
 								</Button>
 							</div>
 						}
@@ -216,7 +216,7 @@ export function OpportunitiesSection() {
 										variant="secondary"
 										className="flex-1"
 										nativeButton={false}
-										render={<Link to="/dashboard/discover" search={{ job: job.id }} />}
+										render={<Link to="/dashboard/roles" search={{ job: job.id }} />}
 									>
 										<Trans>View posting</Trans>
 									</Button>
