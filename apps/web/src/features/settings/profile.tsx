@@ -5,7 +5,7 @@ import { plural, t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRouteContext } from "@tanstack/react-router";
+import { Link, useRouteContext } from "@tanstack/react-router";
 import { useId, useState } from "react";
 import { applicationProfileDataSchema } from "@reactive-resume/schema/application-profile";
 import {
@@ -267,6 +267,7 @@ function ApplicationProfile({ record }: ApplicationProfileProps) {
 					note={moreLinks > 0 && plural(moreLinks, { one: "and # more", other: "and # more" })}
 					onEdit={() => setEditing("links")}
 				/>
+				<ProfileLinkHubBridge linkCount={data.links.length} />
 			</List>
 
 			<SectionHeading className="pt-7">
@@ -894,5 +895,48 @@ function ProfileSelect({ label, value, options, onChange }: ProfileSelectProps) 
 				))}
 			</NativeSelect>
 		</div>
+	);
+}
+
+function ProfileLinkHubBridge({ linkCount }: { linkCount: number }) {
+	if (!orpc.linkHub) return null;
+	return <ProfileLinkHubBridgeInner linkCount={linkCount} />;
+}
+
+function ProfileLinkHubBridgeInner({ linkCount }: { linkCount: number }) {
+	const hub = useQuery(orpc.linkHub.getMine.queryOptions({ input: {} }));
+	if (!hub.isSuccess) return null;
+
+	const active = Boolean(hub.data?.enabled);
+	const shortUrl = hub.data?.publicUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+	return (
+		<ListRow
+			wrap
+			title={t`Link Hub`}
+			subtitle={
+				active && shortUrl ? (
+					<>
+						<span dir="ltr" className="font-mono text-xs text-ink-2">
+							{shortUrl}
+						</span>{" "}
+						· <Trans>Tracking recruiter visits per application</Trans>
+					</>
+				) : linkCount > 0 ? (
+					<Trans>Use your saved links in a per-application Link Hub to see when recruiters visit</Trans>
+				) : (
+					<Trans>Set up a per-application Link Hub to see when recruiters visit your portfolio</Trans>
+				)
+			}
+			trailing={
+				<Link
+					to="/dashboard/settings/preferences"
+					hash="link-hub"
+					className="touch-target relative text-sm/5 font-medium text-accent-text hover:underline"
+				>
+					{active ? <Trans>Manage</Trans> : <Trans>Set up Link Hub</Trans>}
+				</Link>
+			}
+		/>
 	);
 }

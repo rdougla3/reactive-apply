@@ -143,10 +143,6 @@ msgstr "\"{value}\" இன்றிலிருந்து தொடங்க�
 msgid "“{written}” added to Skills"
 msgstr "\"{written}\" திறன்களில் சேர்க்கப்பட்டது"
 
-#: src/features/homepage/page.tsx
-msgid "“Thank you for applying to Cedar Labs” receipt detected via Gmail sync; promoted Draft → Applied."
-msgstr ""
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "(no header)"
 msgstr "(தலைப்பு இல்லை)"
@@ -154,10 +150,6 @@ msgstr "(தலைப்பு இல்லை)"
 #: src/features/career/knowledge/stories.tsx
 msgid "(optional)"
 msgstr "(விருப்பத்தேர்வு)"
-
-#: src/features/homepage/page.tsx
-msgid "[Add as applied] [Dismiss]"
-msgstr ""
 
 #. placeholder {0}: applied.length
 #: src/features/resume/editor/proposals/proposals.ts
@@ -306,6 +298,11 @@ msgstr "{0, plural, one {# புலம் எடிட்டரில் வி
 msgid "{0, plural, one {# hidden} other {# hidden}}"
 msgstr "{0, plural, one {# மறைக்கப்பட்டது} other {# மறைக்கப்பட்டன}}"
 
+#. placeholder {0}: ref.openCount
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "{0, plural, one {# human open} other {# human opens}}"
+msgstr ""
+
 #. placeholder {0}: report.ignored.length
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "{0, plural, one {# issue is ignored} other {# issues are ignored}}"
@@ -315,6 +312,11 @@ msgstr "{0, plural, one {# சிக்கல் புறக்கணிக்�
 #: src/features/documents/import/import-page.tsx
 msgid "{0, plural, one {# line wasn't placed in any section} other {# lines weren't placed in any section}}"
 msgstr "{0, plural, one {# வரி எந்தப் பகுதியிலும் வைக்கப்படவில்லை} other {# வரிகள் எந்தப் பகுதியிலும் வைக்கப்படவில்லை}}"
+
+#. placeholder {0}: ref.clickCount
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "{0, plural, one {# link click} other {# link clicks}}"
+msgstr ""
 
 #. placeholder {0}: undone.length
 #: src/features/documents/document-actions.tsx
@@ -1834,10 +1836,6 @@ msgstr "{supported, plural, one {# ஆதரிக்கப்படுகிற
 msgid "{supported} of {count} requirements have evidence"
 msgstr "{count}-இல் {supported} தேவைகளுக்கு ஆதாரம் உள்ளது"
 
-#: src/features/homepage/design.tsx
-msgid "{templateCount} free resume templates."
-msgstr "{templateCount} இலவச CV டெம்ப்ளேட்டுகள்."
-
 #: src/features/resume/editor/write/section-view.tsx
 msgid "{title} cleared"
 msgstr "{title} அழிக்கப்பட்டது"
@@ -2003,14 +2001,6 @@ msgstr "≈ ஆண்டுக்கு {yearly} ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 அதை மறைக்கும்"
 
-#: src/features/homepage/page.tsx
-msgid "0 matching tags · Omitted to prevent 2-page overflow"
-msgstr ""
-
-#: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2017 – 2021"
-
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
 msgstr "1 கருத்து, முடிந்தது"
@@ -2020,11 +2010,7 @@ msgid "1 passkey · {first}"
 msgstr "1 பாஸ் கீ · {first}"
 
 #: src/features/homepage/page.tsx
-msgid "1-Page Fit"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "1. Matched in Discovery Feed"
+msgid "1. Matched in Roles"
 msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
@@ -2057,15 +2043,15 @@ msgid "2 hours before"
 msgstr "2 மணி நேரத்திற்கு முன்"
 
 #: src/features/homepage/page.tsx
-msgid "2 pages · Forme WASM"
+msgid "2 human opens and 1 portfolio click recorded (automated scanners filtered out)."
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "2 verified human opens · 1 GitHub repository click (automated link scanners ignored)."
+msgid "2 opens · 1 click"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "2-Page Cover Letter + Resume PDF"
+msgid "2 pages"
 msgstr ""
 
 #: src/features/resume/editor/write/summary-editor.tsx
@@ -2073,20 +2059,8 @@ msgid "2–3 sentences reads best"
 msgstr "2-3 வாக்கியங்கள் சிறப்பாகப் படிக்கின்றன"
 
 #: src/features/homepage/page.tsx
-msgid "2. Submission Packet Exported"
+msgid "2. Two-page packet exported"
 msgstr ""
-
-#: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
-
-#: src/features/homepage/sheet.tsx
-msgid "2017 – 2021"
-msgstr "2017 – 2021"
-
-#: src/features/homepage/sheet.tsx
-msgid "2021 – Present"
-msgstr "2021 - தற்போது"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2094,11 +2068,7 @@ msgid "24 hours before"
 msgstr "24 மணி நேரத்திற்கு முன்"
 
 #: src/features/homepage/page.tsx
-msgid "3-Stage In-Memory Email Triage (Zero Raw Bodies Stored)"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "3. Per-Application Link Hub"
+msgid "3. Recruiter visited your Link Hub"
 msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
@@ -2107,7 +2077,7 @@ msgid "30 days"
 msgstr "30 நாட்கள்"
 
 #: src/features/homepage/page.tsx
-msgid "4. Read-Only Inbox Sync"
+msgid "4. Reply tracked from email"
 msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
@@ -2122,10 +2092,6 @@ msgstr "90 நாட்கள்"
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
 msgstr "மையப்படுத்தப்பட்ட திருத்தத்தை A ஏற்றுக்கொள்கிறது மற்றும் R நிராகரிக்கிறது. ↑ மற்றும் ↓ திருத்தங்களுக்கு இடையே நகர்த்தவும்."
-
-#: src/features/homepage/page.tsx
-msgid "A background daemon polls Greenhouse, Lever, Ashby, and Remotive every four hours (with an optional JobSpy worker for LinkedIn, Indeed, Glassdoor, and ZipRecruiter) and ranks postings with PostgreSQL full-text search against your target roles, salary floor, and excluded keywords."
-msgstr ""
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "A backup of this letter. Imports back into Reactive Apply as a letter."
@@ -2493,10 +2459,6 @@ msgstr "அணுகல் வழங்கப்படுகிறது <0>{des
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "API மூலம் உங்கள் கணக்கை அணுகுதல், உங்கள் ஆவணங்களையும் விண்ணப்பங்களையும் படித்தல், மாற்றுதல், நீக்குதல் உட்பட."
 
-#: src/features/homepage/sheet.tsx
-msgid "Accessibility"
-msgstr "அணுகல்தன்மை"
-
 #: src/features/career/knowledge/fact-categories.ts
 msgid "Accomplishment"
 msgstr "சாதனை"
@@ -2852,6 +2814,10 @@ msgstr "நிலையைச் சேர்க்கவும்"
 msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Roles ranks the best matches first."
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Add target titles, locations, and minimum pay in Career → Preferences, then set up your Link Hub in Settings → Preferences to see when recruiters visit (and connect Gmail or IMAP to track replies)."
+msgstr ""
+
 #: src/features/applications/next-step.ts
 msgid "Add the date when you have it"
 msgstr "தேதி கிடைக்கும்போது அதைச் சேர்க்கவும்"
@@ -2987,10 +2953,6 @@ msgstr "இதற்குப் பின் சேர்க்கப்பட�
 msgid "Advice for the person reading it. None of this affects the score."
 msgstr "இதைப் படிப்பவருக்கான ஆலோசனை. இவை எதுவும் மதிப்பெண்ணை பாதிக்காது."
 
-#: src/features/homepage/page.tsx
-msgid "AES-256-GCM Crypto & Web Push"
-msgstr ""
-
 #: src/libs/locale.ts
 msgid "Afrikaans"
 msgstr "ஆஃப்ரிகான்ஸ்"
@@ -3112,10 +3074,6 @@ msgstr "AI உதவியுடன் உருவான ஆவண வரைவ
 #: src/libs/locale.ts
 msgid "Albanian"
 msgstr "அல்பேனியன்"
-
-#: src/features/homepage/sheet.tsx
-msgid "Alex Morgan"
-msgstr "Alex Morgan"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Align center"
@@ -3254,10 +3212,6 @@ msgstr "உள்ளடக்க வரி உயரத்தையும் அ
 #: src/features/resume/editor/design/style-groups.tsx
 msgid "Also shows the icons on skills, profiles and interests."
 msgstr "திறன்கள், சுயவிவரங்கள் மற்றும் ஆர்வங்கள் பற்றிய ஐகான்களையும் காட்டுகிறது."
-
-#: src/features/homepage/page.tsx
-msgid "Also works on external job boards:"
-msgstr ""
 
 #: src/features/settings/preferences.tsx
 msgid "Always dark"
@@ -3445,7 +3399,7 @@ msgid "Application · {0} · was at {stage}"
 msgstr "விண்ணப்பம் · {0} · {stage}-இல் இருந்தது"
 
 #: src/features/homepage/page.tsx
-msgid "Application → Apply · Settings → Preferences → Hosted Link Hub"
+msgid "Application → Apply · Resume editor"
 msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
@@ -3488,6 +3442,10 @@ msgstr "விண்ணப்பத் தயாரிப்பு"
 msgid "Application profile"
 msgstr "விண்ணப்பச் சுயவிவரம்"
 
+#: src/features/homepage/page.tsx
+msgid "Application profile ready: contact links, work authorization, and 3 references saved."
+msgstr ""
+
 #: src/features/feedback/review-page.tsx
 msgid "Application progress"
 msgstr "விண்ணப்ப முன்னேற்றம்"
@@ -3529,11 +3487,15 @@ msgid "Applications"
 msgstr "விண்ணப்பங்கள்"
 
 #: src/features/homepage/page.tsx
-msgid "Applications · Application workspace → Fit, Prepare, Practise & Offers"
+msgid "Applications · Active stages"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Applications Board · Default Filter: Under Consideration"
+msgid "Applications · Application workspace · Career → Offers"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Applications focuses on active stages (Applied, Screening, Interview, Offer) by default while keeping drafts and closed roles one filter away."
 msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
@@ -3556,6 +3518,7 @@ msgstr "ஏற்றுமதிக்கான விண்ணப்பங்�
 #: src/features/applications/stages.ts
 #: src/features/career/today.tsx
 #: src/features/homepage/email-preview.tsx
+#: src/features/homepage/page.tsx
 msgid "Applied"
 msgstr "விண்ணப்பிக்கப்பட்டது"
 
@@ -3941,14 +3904,6 @@ msgstr "இங்கு பணிபுரிய அனுமதி உண்ட
 msgid "Authorized to work in {name}"
 msgstr "{name}-இல் பணிபுரிய அனுமதி உண்டு"
 
-#: src/features/homepage/page.tsx
-msgid "Auto-promoted"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Automate inbox updates"
-msgstr ""
-
 #: src/features/career/coach.tsx
 #: src/features/career/knowledge/facts.tsx
 #: src/features/settings/ai/page.tsx
@@ -3986,10 +3941,6 @@ msgstr "விருதுகள்"
 #: src/libs/locale.ts
 msgid "Azerbaijani"
 msgstr "அசர்பைஜானி"
-
-#: src/features/homepage/sheet.tsx
-msgid "BA, Communication Design"
-msgstr "பி.ஏ., கம்யூனிகேஷன் டிசைன்"
 
 #. Command palette: return from a second step to the first list
 #: src/features/command-palette/content.tsx
@@ -4093,10 +4044,6 @@ msgstr "பின்னணிப் பட்டை"
 msgid "Band accent"
 msgstr "பட்டைச் சிறப்பூட்டல்"
 
-#: src/features/homepage/sheet.tsx
-msgid "Banner"
-msgstr "பேனர்"
-
 #: src/features/resume/editor/design/entries-group.tsx
 msgctxt "Entry header accent: a bar beside the header"
 msgid "Bar"
@@ -4119,14 +4066,6 @@ msgstr "அடிப்படை அதற்கு {gap} மேலே"
 #: src/features/career/offers.tsx
 msgid "Base is {gap} below it"
 msgstr "அடிப்படை அதற்கு {gap} கீழே"
-
-#: src/features/homepage/header.tsx
-msgid "Base platform"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Base platform included"
-msgstr ""
 
 #: src/features/career/offer-entry.tsx
 #: src/features/career/offers.tsx
@@ -4348,10 +4287,6 @@ msgstr "சுருக்கக் குறிப்புப் புது�
 msgid "Bring a question about your search. Needs an AI connection."
 msgstr "உங்கள் வேலைத் தேடல் பற்றிய கேள்வியைக் கொண்டு வாருங்கள். AI இணைப்பு தேவை."
 
-#: src/features/homepage/page.tsx
-msgid "Bring Your Own AI & Open Data"
-msgstr ""
-
 #: src/features/ats-checker/checker.tsx
 msgid "Brings this file into a free resume and opens Check."
 msgstr "இந்தக் கோப்பை இலவச ரெஸ்யூமாகக் கொண்டு வந்து சரிபார்ப்பைத் திறக்கும்."
@@ -4364,6 +4299,10 @@ msgstr "இலவச CV டெம்ப்ளேட்களை உலாவவ�
 msgid "Browse resume templates"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Browser ATS readability checker"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Browser push alerts"
 msgstr ""
@@ -4372,9 +4311,13 @@ msgstr ""
 msgid "Build your resume"
 msgstr "உங்கள் விண்ணப்பத்தை உருவாக்கவும்"
 
-#: src/features/homepage/sheet.tsx
-msgid "Built a shared design system used by six product teams, cutting UI review time by 40%."
-msgstr "ஆறு தயாரிப்புக் குழுக்கள் பயன்படுத்தும் பகிரப்பட்ட வடிவமைப்பு அமைப்பை உருவாக்கியது, UI மதிப்பாய்வு நேரத்தை 40% குறைக்கிறது."
+#: src/features/homepage/page.tsx
+msgid "Build your resume & facts"
+msgstr ""
+
+#: src/features/homepage/footer.tsx
+msgid "Built on <0>Reactive Resume</0> by <1>Amruth Pillai</1> and its open-source contributors."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "built-in reader"
@@ -4561,6 +4504,10 @@ msgstr "பிடித்தல் AI-ஐப் பயன்படுத்த�
 msgid "Career"
 msgstr "தொழில் வாழ்க்கை"
 
+#: src/features/homepage/page.tsx
+msgid "Career → Knowledge"
+msgstr ""
+
 #: src/features/ai/usage.tsx
 msgid "Career chat"
 msgstr "தொழில் உரையாடல்"
@@ -4569,17 +4516,9 @@ msgstr "தொழில் உரையாடல்"
 msgid "Career coach"
 msgstr "தொழில் வாழ்க்கை ஆலோசகர்"
 
-#: src/features/homepage/page.tsx
-msgid "Career Knowledge Vault"
-msgstr ""
-
 #: src/libs/locale.ts
 msgid "Catalan"
 msgstr "கட்டலான்"
-
-#: src/features/homepage/page.tsx
-msgid "Cedar Labs · Staff Systems Engineer"
-msgstr ""
 
 #: src/libs/resume/section.tsx
 msgid "Certifications"
@@ -4718,6 +4657,10 @@ msgstr "சரிபார்ப்பு"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Check a PDF"
 msgstr "PDF ஐச் சரிபார்க்கவும்"
+
+#: src/features/homepage/page.tsx
+msgid "Check a resume PDF in your browser"
+msgstr ""
 
 #: src/features/career/workspace/fit.tsx
 msgid "Check again"
@@ -5045,14 +4988,9 @@ msgstr "ஏற்கனவே காட்டப்பட்டதாக மே�
 msgid "City"
 msgstr "நகரம்"
 
-#: src/features/homepage/sheet.tsx
 #: src/features/resume/editor/design/presets.ts
 msgid "Classic"
 msgstr "கிளாசிக்"
-
-#: src/features/homepage/page.tsx
-msgid "Classifies receipts, rejections, pre-screens, coding challenges, and interview invites in memory using ATS rules + local CPU scoring without storing raw email bodies."
-msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Claude Desktop"
@@ -5128,14 +5066,6 @@ msgstr "திருத்த, பக்கத்தில் உள்ள எ�
 msgid "Click anything on the page to style it. The rule you're in is outlined on the page."
 msgstr "ஸ்டைல் ​​செய்ய பக்கத்தில் உள்ள எதையும் கிளிக் செய்யவும். நீங்கள் இருக்கும் விதி பக்கத்தில் கோடிட்டுக் காட்டப்பட்டுள்ளது."
 
-#: src/features/homepage/page.tsx
-msgid "Click Tailor & draft on any posting to create a pre-filled Draft application with the full job description attached."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Click the Companion MV3 Extension on LinkedIn, Indeed, or Workday to clip the clean job description straight into a new Draft without copying navigation clutter."
-msgstr ""
-
 #: src/features/auth/pages/consent.tsx
 msgid "Client ID"
 msgstr "வாடிக்கையாளர் ஐடி"
@@ -5144,14 +5074,6 @@ msgstr "வாடிக்கையாளர் ஐடி"
 msgctxt "Template style tag"
 msgid "Client-facing"
 msgstr "வாடிக்கையாளர் தொடர்பு"
-
-#: src/features/homepage/page.tsx
-msgid "Clip external roles from LinkedIn, Indeed, Workday, Greenhouse, Lever, or Ashby using the Manifest V3 browser extension, paste an ATS URL to resolve its JSON API directly, or share a link from your phone."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Clips clean job descriptions from LinkedIn, Indeed, Workday, Greenhouse, Lever, and Ashby in a browser side panel, or resolves pasted ATS URLs and mobile shares."
-msgstr ""
 
 #. Command palette key hint: Escape closes the palette
 #: src/features/command-palette/content.tsx
@@ -5283,10 +5205,6 @@ msgstr "குறியீடு"
 msgid "Coding challenge"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Coding Challenge · Harbor AI"
-msgstr ""
-
 #: src/components/calm/category-strip.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -5322,10 +5240,6 @@ msgstr "நெடுவரிசைகள், 1 முதல் 6"
 #: src/features/ats-checker/checker.tsx
 msgid "Columns, tables and text boxes can scramble the reading order. Each problem is marked on your page."
 msgstr "நெடுவரிசைகள், அட்டவணைகள், உரைப் பெட்டிகள் படிக்கும் வரிசையைக் குழப்பலாம். ஒவ்வொரு சிக்கலும் உங்கள் பக்கத்தில் குறிக்கப்படும்."
-
-#: src/features/homepage/page.tsx
-msgid "Combined 2-Page PDF + Injected Link Hub Header"
-msgstr ""
 
 #: src/features/applications/components/calendar-view.tsx
 #: src/features/career/today.tsx
@@ -5510,6 +5424,10 @@ msgstr "உங்கள் புதிய மின்னஞ்சலை உற
 msgid "Confirm your new email address"
 msgstr "உங்கள் புதிய மின்னஞ்சல் முகவரியை உறுதிப்படுத்தவும்"
 
+#: src/features/homepage/page.tsx
+msgid "Confirmation receipt matched in your inbox and linked directly on the timeline."
+msgstr ""
+
 #: src/features/resume/share/custom-domain-field.tsx
 #: src/features/settings/account/security.tsx
 msgid "Connect"
@@ -5565,11 +5483,7 @@ msgid "Connect IMAP"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Connect OpenAI, Anthropic, Gemini, Groq, Mistral, Ollama, or any compatible endpoint with explicit disclosure controls—or use every manual builder and sync tool without AI."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Connect read-only Gmail or IMAP so receipts, rejections, and interview invites update themselves"
+msgid "Connect read-only Gmail or IMAP (zero raw email bodies stored) so confirmation receipts match saved drafts and move them to Applied automatically."
 msgstr ""
 
 #: src/features/career/today.tsx
@@ -5591,6 +5505,10 @@ msgstr "{0} இணைக்கப்பட்டது"
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Connected applications"
 msgstr "இணைக்கப்பட்ட பயன்பாடுகள்"
+
+#: src/features/homepage/page.tsx
+msgid "Connected mailbox and AI credentials are encrypted at rest with per-account keys, inbox sync runs read-only without storing raw email bodies, and you can export or permanently delete your data at any time."
+msgstr ""
 
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "Connected. Your domain opens your primary resume."
@@ -5752,7 +5670,6 @@ msgstr "உரையாடலின் பெயர்"
 msgid "Conversations"
 msgstr "உரையாடல்கள்"
 
-#: src/features/homepage/share.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
 #: src/features/settings/ai/api-keys.tsx
@@ -5840,7 +5757,7 @@ msgstr "ஒரு வேலைக்காக நகலெடு"
 msgid "Copy it now. For your security, it won't be shown again."
 msgstr "இப்போது அதை நகலெடுக்கவும். உங்கள் பாதுகாப்பிற்காக, இது மீண்டும் காட்டப்படாது."
 
-#: src/features/homepage/share.tsx
+#: src/features/career/workspace/application-link-hub.tsx
 #: src/features/resume/share/copy-link-button.tsx
 msgid "Copy link"
 msgstr "இணைப்பை நகலெடுக்கவும்"
@@ -5884,10 +5801,6 @@ msgstr "ஏற்றுமதி செய்யப்பட்ட கோப்�
 #: src/features/assistant/conversation.tsx
 msgid "Copy transcript"
 msgstr "டிரான்ஸ்கிரிப்டை நகலெடுக்கவும்"
-
-#: src/features/homepage/page.tsx
-msgid "Core Experience — Distributed Queue Migration"
-msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -6034,6 +5947,7 @@ msgstr "டிரான்ஸ்கிரிப்டை நகலெடுக�
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/application-link-hub.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -6042,6 +5956,10 @@ msgstr "டிரான்ஸ்கிரிப்டை நகலெடுக�
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't copy to the clipboard. Try again."
 msgstr "கிளிப்போர்டுக்கு நகலெடுக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "Couldn't create Link Hub address. Try again."
+msgstr ""
 
 #: src/features/documents/use-start-document.ts
 msgid "Couldn't create the document. Try again."
@@ -6997,6 +6915,10 @@ msgstr "மொழி நகலை உருவாக்கு"
 msgid "Create letter"
 msgstr "கடிதத்தை உருவாக்கு"
 
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "Create link"
+msgstr ""
+
 #: src/features/auth/email-text.ts
 msgid "Create new password"
 msgstr "புதிய கடவுச்சொல்லை உருவாக்கு"
@@ -7044,10 +6966,6 @@ msgstr "செதுக்கிப் பதிவேற்று"
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Crop photo"
 msgstr "புகைப்படத்தைச் செதுக்கு"
-
-#: src/features/homepage/sheet.tsx
-msgid "Cross-functional leadership"
-msgstr "குறுக்கு-செயல்பாட்டு தலைமை"
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "CSV data"
@@ -7148,6 +7066,10 @@ msgstr "தனிப்பயன் பாணிகள் பயன்படு�
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Custom text"
 msgstr "தனிப்பயன் உரை"
+
+#: src/features/homepage/page.tsx
+msgid "Cut p99 job latency by 38% across 14 regional workers without adding instance cost."
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Czech"
@@ -7491,7 +7413,6 @@ msgstr "{0} பங்கு பற்றிய விளக்கம்"
 msgid "Deselect new facts"
 msgstr "புதிய தகவல்களின் தேர்வை நீக்கு"
 
-#: src/features/homepage/design.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -7510,14 +7431,6 @@ msgstr "வடிவமைப்பு வகைகள்"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Design reset to defaults"
 msgstr "வடிவமைப்பு இயல்புநிலைக்கு மீட்டமைக்கப்பட்டது"
-
-#: src/features/homepage/page.tsx
-msgid "Design single-column and two-column resumes and cover letters with live PDF preview, custom typography, color palettes, PDF/DOCX import, and Word or JSON export."
-msgstr ""
-
-#: src/features/homepage/sheet.tsx
-msgid "Design systems"
-msgstr "வடிவமைப்பு அமைப்புகள்"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -7589,10 +7502,6 @@ msgstr "வேறு ஊதியக் காலம், ஒப்பிடப�
 msgid "Digit {position} of {total}"
 msgstr "{total}-இல் {position}-ஆம் இலக்கம்"
 
-#: src/features/homepage/page.tsx
-msgid "Direct ATS & JobSpy Feed"
-msgstr ""
-
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/prepare-review.tsx
 msgid "Discard"
@@ -7636,16 +7545,8 @@ msgstr "உங்கள் {providerName} கணக்கின் இணைப�
 msgid "Discover"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Discover & clip roles"
-msgstr ""
-
 #: src/features/auth/layout.tsx
 msgid "Discover roles, prepare your materials, and review employer responses in one place."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Discovery"
 msgstr ""
 
 #: src/features/job-feed/roles-page.tsx
@@ -7677,10 +7578,6 @@ msgstr ""
 msgid "Display name"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Displays active applications (Applied, Screening, Interview, Offer) by default while keeping unsubmitted drafts and closed roles behind one-click filter chips."
-msgstr ""
-
 #: src/features/resume/editor/chrome.tsx
 msgid "Document menu: {name}"
 msgstr "ஆவண மெனு: {name}"
@@ -7700,7 +7597,7 @@ msgid "Documents"
 msgstr "ஆவணங்கள்"
 
 #: src/features/homepage/page.tsx
-msgid "Documents → Resume editor · Application → Apply"
+msgid "Documents · Career → Knowledge"
 msgstr ""
 
 #: src/features/trash/trash-page.tsx
@@ -7798,6 +7695,10 @@ msgstr "{name} மாதிரி PDF ஐப் பதிவிறக்கவ�
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Download & history"
 msgstr "பதிவிறக்கம் & வரலாறு"
+
+#: src/features/homepage/page.tsx
+msgid "Download a combined two-page PDF (cover letter + resume), separate PDFs, or Word—with your application's tracked Link Hub address placed in the header automatically when enabled."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 msgid "Download and history"
@@ -7914,10 +7815,6 @@ msgstr "குறிப்பை வரைவு செய்"
 msgid "Draft a summary"
 msgstr "ஒரு சுருக்கத்தை உருவாக்கவும்"
 
-#: src/features/homepage/page.tsx
-msgid "Draft a tailored cover letter using your own AI provider key (stored encrypted on your account or kept strictly in your browser), edit every paragraph freely, and export a submission-ready PDF."
-msgstr ""
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Draft from the posting"
 msgstr "வேலை இடுகையிலிருந்து வரைவு"
@@ -7959,6 +7856,10 @@ msgstr "வரைவு நிறுத்தப்பட்டது: {0} ப�
 msgid "Drafting stopped. Nothing on the page changed."
 msgstr "வரைவு நிறுத்தப்பட்டது. பக்கத்தில் எதுவும் மாறவில்லை."
 
+#: src/features/homepage/page.tsx
+msgid "Drafts (2)"
+msgstr ""
+
 #. placeholder {0}: application.company
 #. placeholder {1}: application.role
 #. placeholder {2}: [connection?.label, connection?.model].filter(Boolean).join(" · ")
@@ -7993,6 +7894,10 @@ msgstr "அளவை மாற்ற இழுக்கவும். மீட�
 #: src/features/documents/import/import-page.tsx
 msgid "Drop a file here"
 msgstr "கோப்பை இங்கே விடவும்"
+
+#: src/features/homepage/page.tsx
+msgid "Drop a PDF, Word, or JSON file onto Today—or pick a template—and tag optional bullets you want tailored per role."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
@@ -8047,6 +7952,10 @@ msgstr "டச்சு"
 #: src/features/career/workspace/practise.tsx
 msgid "Each answer you get feedback on is kept here, newest first."
 msgstr "நீங்கள் கருத்து பெறும் ஒவ்வொரு பதிலும் இங்கே வைக்கப்படும், புதியவை முதலில்."
+
+#: src/features/homepage/page.tsx
+msgid "Each application packs your highest-matching tagged bullets onto one page and pairs it with an editable cover letter in the same typography."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Each copies its questions and opens that application's Messages. Nothing is sent until you send it."
@@ -8253,7 +8162,7 @@ msgid "Edit this interview…"
 msgstr "இந்த நேர்காணலை திருத்தவும்..."
 
 #: src/features/homepage/page.tsx
-msgid "Editable cover letter body grounded in your verified Knowledge facts and role prompt…"
+msgid "Editable letter grounded in your saved facts and tailored to the posting…"
 msgstr ""
 
 #: src/features/documents/documents-page.tsx
@@ -8302,10 +8211,6 @@ msgstr "எடிட்டர் பயன்முறை"
 msgid "Editor views"
 msgstr "எடிட்டர் பார்வைகள்"
 
-#: src/features/homepage/sheet.tsx
-msgid "Editorial"
-msgstr "தலையங்கம்"
-
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Editorial"
@@ -8315,7 +8220,6 @@ msgstr "இதழியல் பாணி"
 msgid "Edits go to a copy, never to this resume."
 msgstr "திருத்தங்கள் ஒரு நகலுக்குச் செல்லும், இந்த ரெஸ்யூமுக்கு ஒருபோதும் அல்ல."
 
-#: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "கல்வி"
@@ -8374,10 +8278,6 @@ msgstr "மின்னஞ்சல் அல்லது பயனர்பெ�
 msgid "email saved"
 msgstr "மின்னஞ்சல் சேமிக்கப்பட்டது"
 
-#: src/features/homepage/page.tsx
-msgid "Email Sync"
-msgstr ""
-
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Email the recruiter"
 msgstr "ஆட்சேர்ப்பு செய்பவருக்கு மின்னஞ்சல் அனுப்புங்கள்"
@@ -8423,12 +8323,8 @@ msgstr ""
 msgid "End"
 msgstr "முடிவு"
 
-#: src/features/homepage/footer.tsx
-msgid "End-to-end job discovery, one-page resume fitting, combined cover letter packets, referral link tracking, and automated inbox pipeline updates."
-msgstr ""
-
 #: src/features/homepage/page.tsx
-msgid "Engagement"
+msgid "End-to-end job search and application workspace"
 msgstr ""
 
 #: src/dialogs/resume/template/data.ts
@@ -8439,10 +8335,6 @@ msgstr "பொறியியல்"
 #: src/libs/locale.ts
 msgid "English"
 msgstr "ஆங்கிலம்"
-
-#: src/features/homepage/sheet.tsx
-msgid "English (native)"
-msgstr "ஆங்கிலம் (சொந்த)"
 
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
@@ -8640,13 +8532,13 @@ msgstr "ஒவ்வொரு {days} நாட்களுக்கும் {cl
 msgid "Every 3 days"
 msgstr "ஒவ்வொரு 3 நாட்களுக்கும்"
 
-#: src/features/homepage/page.tsx
-msgid "Every core Reactive Resume capability"
-msgstr ""
-
 #: src/features/career/schedule-sheet.tsx
 msgid "Every day"
 msgstr "ஒவ்வொரு நாளும்"
+
+#: src/features/homepage/page.tsx
+msgid "Every editor, fitting, and inbox feature works without AI. Connect OpenAI, Anthropic Claude, Google Gemini, Ollama, or a compatible provider when you want proposed edits and coaching."
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Every entry has dates in a form systems read, in order, and none in the future."
@@ -8727,7 +8619,6 @@ msgid "Expected"
 msgstr "எதிர்பார்க்கப்பட்டது"
 
 #: src/features/career/knowledge/fact-categories.ts
-#: src/features/homepage/sheet.tsx
 #: src/features/job-feed/recommended-feed.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
@@ -8764,20 +8655,11 @@ msgstr ""
 msgid "Explore templates"
 msgstr ""
 
-#: src/features/homepage/page.tsx
 #: src/features/settings/profile.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
 msgid "Export"
 msgstr "ஏற்றுமதி"
-
-#: src/features/homepage/page.tsx
-msgid "Export 2-page packet & Link Hub"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Export a combined 2-page PDF (Page 1 Cover Letter + Page 2 fitted 1-page Resume with matching typography and header styling) or download either document individually as a 1-page PDF."
-msgstr ""
 
 #: src/features/applications/components/export-applications-sheet.tsx
 msgid "Export applications"
@@ -8818,10 +8700,6 @@ msgstr "சேமித்த பதில்களை ஏற்றுமதி 
 #: src/features/ats-checker/messages.ts
 msgid "Export the resume as a text PDF rather than as an image or a scan."
 msgstr "ரெஸ்யூமை படமாகவோ ஸ்கேனாகவோ அல்லாமல், உரை PDF ஆக ஏற்றுமதி செய்யவும்."
-
-#: src/features/homepage/page.tsx
-msgid "Export your complete account archive as JSON or delete your account and stored tokens permanently at any time."
-msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Exported PDF checked: {problems} more to look at."
@@ -8959,22 +8837,10 @@ msgstr ""
 msgid "Fictional Cedar Labs · Recruiting"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Fictional Cedar Labs · Remote (US) · Ashby ATS"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Fictional Pine Systems · Remote · USD 165,000–190,000 / year · greenhouse"
-msgstr ""
-
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
 msgid "Field {0}"
 msgstr "புலம் {0}"
-
-#: src/features/homepage/sheet.tsx
-msgid "Figma, HTML and CSS"
-msgstr "Figma, HTML மற்றும் CSS"
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgctxt "A number or metric stated in a resume"
@@ -9052,7 +8918,11 @@ msgid "Finance"
 msgstr "நிதி"
 
 #: src/libs/seo.ts
-msgid "Find ATS roles, fit modular 1-page resumes and 2-page cover letter packets, track referral link opens, and automate status updates via Gmail or IMAP."
+msgid "Find matching roles, fit one-page resumes and cover letters, share tracked portfolio links, and keep applications updated from your email."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Find or save roles"
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -9091,10 +8961,6 @@ msgstr ""
 msgid "Finnish"
 msgstr "ஃபின்னிஷ்"
 
-#: src/features/homepage/page.tsx
-msgid "First five minutes after sign-in"
-msgstr ""
-
 #: src/features/career/schedule-sheet.tsx
 msgid "First run"
 msgstr "முதல் இயக்கம்"
@@ -9113,7 +8979,7 @@ msgid "Fit"
 msgstr "பொருத்தம்"
 
 #: src/features/homepage/page.tsx
-msgid "Fit a 1-page resume"
+msgid "Fit a one-page resume and pair it with a matching cover letter"
 msgstr ""
 
 #: src/features/career/workspace/saved.tsx
@@ -9166,10 +9032,6 @@ msgstr "உரை பக்கத்தின் ஒரு பகுதியா
 msgid "Fluency"
 msgstr "வழக்காற்றுத் திறன்"
 
-#: src/features/homepage/page.tsx
-msgid "Focus & prep interviews"
-msgstr ""
-
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Focus mode"
 msgstr "கவன முறை"
@@ -9178,9 +9040,17 @@ msgstr "கவன முறை"
 msgid "Focus, experience, why this role"
 msgstr "கவனம், அனுபவம், ஏன் இந்தப் பதவி"
 
+#: src/features/homepage/page.tsx
+msgid "Follow company job boards in Settings → Preferences or run recurring searches on a schedule in Career → Schedules."
+msgstr ""
+
 #: src/routes/dashboard/applications/index.tsx
 msgid "Follow each job from saved to offer"
 msgstr "சேமித்ததிலிருந்து சலுகை வரை ஒவ்வொரு வேலையையும் பின்தொடருங்கள்"
+
+#: src/features/homepage/page.tsx
+msgid "Follow the five stages below to see what each tool does and where to find it once you sign in."
+msgstr ""
 
 #: src/features/applications/next-step.ts
 #: src/features/career/workspace/overview.tsx
@@ -9254,6 +9124,10 @@ msgstr "எழுத்துரு இணைத்தல்"
 #: src/libs/error-message.ts
 msgid "Fonts could not be loaded. Try again."
 msgstr "எழுத்துருக்களை ஏற்ற முடியவில்லை. மீண்டும் முயலவும்."
+
+#: src/features/homepage/footer.tsx
+msgid "Footer"
+msgstr ""
 
 #. placeholder {0}: notice.query
 #: src/features/career/today.tsx
@@ -9415,6 +9289,10 @@ msgstr "கண்டறியப்பட்டது"
 msgid "Found {0, plural, one {# section} other {# sections}} and {1, plural, one {# entry} other {# entries}}."
 msgstr "{0, plural, one {# பிரிவு} other {# பிரிவுகள்}} மற்றும் {1, plural, one {# பதிவு} other {# பதிவுகள்}} கண்டறியப்பட்டன."
 
+#: src/features/homepage/page.tsx
+msgid "Found an opening elsewhere?"
+msgstr ""
+
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Apply and the sites being read."
 msgstr "கண்டறியப்பட்ட அறிவிப்பு இணைப்புகள், Reactive Apply மற்றும் படிக்கப்படும் தளங்களால் படிக்கப்படுகின்றன."
@@ -9435,10 +9313,6 @@ msgstr ""
 #. placeholder {0}: job.discoveredVia
 #: src/features/job-feed/format.ts
 msgid "Found via {0}"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Free and open-source · No credit card or AI key required to start"
 msgstr ""
 
 #: src/libs/seo.ts
@@ -9603,10 +9477,6 @@ msgstr "முழு அகல நிலைகள்"
 msgid "General question"
 msgstr "பொதுக் கேள்வி"
 
-#: src/features/homepage/page.tsx
-msgid "Generate an editable cover letter, inject a tracked Link Hub URL, and export a unified PDF"
-msgstr ""
-
 #: src/features/settings/account/backup-codes.tsx
 msgid "Generate new codes"
 msgstr "புதிய கோடுகளை உருவாக்கு"
@@ -9651,6 +9521,10 @@ msgstr "Discord-இல் உங்கள் ரெஸ்யூமேக்க�
 msgid "Getting long. Try “Shorter”, or cut the least specific paragraph."
 msgstr "நீளமாகிறது. \"குறுகிய\" என்பதை முயற்சிக்கவும் அல்லது குறைந்தபட்சம் குறிப்பிட்ட பத்தியை வெட்டுங்கள்."
 
+#: src/features/homepage/header.tsx
+msgid "Getting started"
+msgstr ""
+
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "Ghosted"
 msgstr "பதில் இல்லை"
@@ -9661,6 +9535,10 @@ msgstr "பதில் இல்லை"
 #: src/features/settings/account/auth-hooks.ts
 msgid "GitHub"
 msgstr "கிட்ஹப்"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Give each application its own portfolio link and see when recruiters visit."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Give every role a period, such as \"Jan 2020 - Present\", so your timeline can be reconstructed."
@@ -9765,10 +9643,6 @@ msgstr "விருந்தினர் மற்றும் கணக்க�
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Handle"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Harbor AI · Principal Platform Engineer"
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -10015,10 +9889,6 @@ msgstr "கிடைமட்டக் கோடு"
 msgid "Hosted Link Hub"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Hosted Link Hub & Open Signals"
-msgstr ""
-
 #: src/features/settings/profile.tsx
 msgid "Hour"
 msgstr "மணி"
@@ -10026,10 +9896,6 @@ msgstr "மணி"
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "how a skill or language level is drawn"
 msgstr "திறன் அல்லது மொழி நிலை எப்படி வரையப்படுகிறது"
-
-#: src/features/homepage/page.tsx
-msgid "How an application moves from job posting to interview"
-msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "How did it go?"
@@ -10046,6 +9912,11 @@ msgstr "வேலை விண்ணப்பங்கள் எவ்வளவ�
 #: src/features/career/offers.tsx
 msgid "How is the bonus decided, and how much of it was paid out last year?"
 msgstr "போனஸ் எப்படித் தீர்மானிக்கப்படுகிறது, கடந்த ஆண்டு அதில் எவ்வளவு வழங்கப்பட்டது?"
+
+#: src/features/homepage/footer.tsx
+#: src/features/homepage/header.tsx
+msgid "How it works"
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "How it's used"
@@ -10087,10 +9958,18 @@ msgstr "கோப்பை எவ்வாறு காண்பிப்பத�
 msgid "How well do I fit this role?"
 msgstr "இந்த பாத்திரத்திற்கு நான் எவ்வளவு பொருத்தமாக இருக்கிறேன்?"
 
+#: src/features/homepage/page.tsx
+msgid "How your search flows from master resume to offer"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "மனிதவளம்"
+
+#: src/features/homepage/page.tsx
+msgid "Human visit recorded on /u/alex/k7m9x2p4 (automated link scanners ignored)."
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -10266,6 +10145,10 @@ msgstr "இறக்குமதி செய்"
 msgid "Import a PDF, Word or JSON file"
 msgstr "PDF, Word அல்லது JSON கோப்பை இறக்குமதி செய்"
 
+#: src/features/homepage/page.tsx
+msgid "Import a PDF, Word, or JSON resume—or start from a print template—and keep reusable accomplishments and stories ready for future applications."
+msgstr ""
+
 #: src/features/documents/import/import-page.tsx
 #: src/routes/dashboard/documents_.import.tsx
 msgid "Import a resume"
@@ -10274,10 +10157,6 @@ msgstr "ரெஸ்யூமேயை இறக்குமதி செய்�
 #: src/features/ats-checker/checker.tsx
 msgid "Import a Word file instead"
 msgstr "அதற்குப் பதிலாக ஒரு Word கோப்பை இறக்குமதி செய்"
-
-#: src/features/homepage/page.tsx
-msgid "Import an existing PDF, Word (.docx), or JSON resume to populate your master sections without retyping."
-msgstr ""
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Import CSV…"
@@ -10292,10 +10171,18 @@ msgstr "இறக்குமதி தோல்வியடைந்தது. 
 msgid "Import from CSV"
 msgstr "CSV இலிருந்து இறக்குமதி செய்யவும்"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Import links from Application profile"
+msgstr ""
+
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/settings/ai/next-steps.tsx
 msgid "Import or create a resume"
 msgstr "ரெஸ்யூமை இறக்குமதி செய்யவும் அல்லது உருவாக்கவும்"
+
+#: src/features/homepage/page.tsx
+msgid "Import or start your master resume"
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Import past 30 days"
@@ -10329,10 +10216,6 @@ msgstr "உங்களிடம் உள்ள ரெஸ்யூமை இற
 msgid "Import the resume you have and every section is laid out for you to refine, or start from a blank page. Drop a PDF, Word or JSON file anywhere here."
 msgstr "உங்களிடம் உள்ள ரெஸ்யூமை இறக்குமதி செய்தால், ஒவ்வொரு பகுதியும் நீங்கள் மெருகேற்றத் தயாராக அமைக்கப்படும், அல்லது காலிப் பக்கத்திலிருந்து தொடங்குங்கள். இங்கே எங்கும் PDF, Word அல்லது JSON கோப்பை விடுங்கள்."
 
-#: src/features/homepage/page.tsx
-msgid "Import your current resume PDF or DOCX (and tag optional bullets with skill keywords if you want automatic 1-page fitting)."
-msgstr ""
-
 #: src/features/applications/components/detail/activity.tsx
 #: src/features/documents/import/import-page.tsx
 #: src/features/resume/share/format.ts
@@ -10342,6 +10225,10 @@ msgstr "இறக்குமதி செய்யப்பட்டது"
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "Imported from {imported}."
 msgstr "{imported} இலிருந்து இறக்குமதி செய்யப்பட்டது."
+
+#: src/features/homepage/page.tsx
+msgid "Imported from PDF"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Importing"
@@ -10424,17 +10311,9 @@ msgstr "Word-இல்: File › Save as › PDF. உண்மையான உ�
 msgid "In your resume"
 msgstr "உங்கள் ரெஸ்யூமில்"
 
-#: src/features/homepage/page.tsx
-msgid "Included"
-msgstr ""
-
 #: src/features/ats-checker/messages.ts
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "இரண்டு வரிகள் ஒன்றாக இணையாமல் இருக்க வரி இடைவெளியை அதிகரிக்கவும்."
-
-#: src/features/homepage/page.tsx
-msgid "Incremental Gmail OAuth (gmail.readonly, gated separately from Sign in with Google) and TLS IMAP connectors scan new messages in memory every ten minutes without storing raw email bodies, while saving a direct link back to each email in your inbox."
-msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Indent"
@@ -10465,20 +10344,12 @@ msgid "Insights"
 msgstr "நுண்ணறிவு"
 
 #: src/features/homepage/page.tsx
-msgid "Instead of duplicating and hand-trimming separate resume files for every employer, mark core entries as required and tag optional bullets, roles, and projects with skill keywords."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Intake"
+msgid "Inspect how recruiting software parses your PDF layout, dates, and contact details directly in your browser without uploading the file."
 msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Integrations"
 msgstr "ஒருங்கிணைப்புகள்"
-
-#: src/features/homepage/page.tsx
-msgid "Interactive workflow tutorial"
-msgstr ""
 
 #: src/libs/resume/section.tsx
 msgid "Interests"
@@ -10519,10 +10390,6 @@ msgstr "நேர்காணல் · {when} · {inDays}"
 msgid "Interview {time}"
 msgstr "நேர்காணல் {time}"
 
-#: src/features/homepage/page.tsx
-msgid "Interview Briefings, Practice & Offers"
-msgstr ""
-
 #: src/features/applications/calendar.ts
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview deleted"
@@ -10531,6 +10398,10 @@ msgstr "நேர்காணல் நீக்கப்பட்டது"
 #: src/features/career/today.tsx
 #: src/features/career/workspace/messages.tsx
 msgid "Interview invite"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Interview invites show up in Today → Coming up, assessments and unmatched receipts surface in Needs you with a direct link to the email, and rejection notices close the role."
 msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
@@ -10556,10 +10427,6 @@ msgstr "நேர்காணல் தயாரிப்பு · சரிப�
 msgid "Interview preparation"
 msgstr "நேர்காணலுக்கான தயாரிப்பு"
 
-#: src/features/homepage/page.tsx
-msgid "Interview round scheduled · 2 Link Hub opens · Briefing ready"
-msgstr ""
-
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview saved"
 msgstr "நேர்காணல் சேமிக்கப்பட்டது"
@@ -10568,6 +10435,10 @@ msgstr "நேர்காணல் சேமிக்கப்பட்டத�
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview saved · briefing moves to {0}"
 msgstr "நேர்காணல் சேமிக்கப்பட்டது · சுருக்கக் குறிப்பு {0}-க்கு மாறுகிறது"
+
+#: src/features/homepage/page.tsx
+msgid "Interview scheduled · 2 Link Hub opens · Briefing ready"
+msgstr ""
 
 #: src/features/settings/preferences.tsx
 msgid "Interview times, reminders and schedules use it."
@@ -10766,8 +10637,12 @@ msgstr "வேலை விளக்கம்"
 msgid "Job discovery filters"
 msgstr ""
 
+#: src/features/homepage/footer.tsx
+msgid "Job discovery, one-page application packets, inbox tracking, and interview preparation in one workspace."
+msgstr ""
+
 #: src/libs/seo.ts
-msgid "Job discovery, 1-page resume fitting, and inbox tracking"
+msgid "Job discovery, one-page resumes, and inbox tracking"
 msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
@@ -10934,7 +10809,7 @@ msgid "Keep on one page"
 msgstr "ஒரு பக்கத்தில் வைத்திருங்கள்"
 
 #: src/features/homepage/page.tsx
-msgid "Keep one master resume and automatically pack the best-matching excerpts onto a single page"
+msgid "Keep one master resume and career facts, discover roles that match your preferences, and export a fitted one-page resume with a tailored cover letter. Connect read-only email when you want receipts, invites, and status changes tracked for you."
 msgstr ""
 
 #: src/features/settings/account/security.tsx
@@ -10980,10 +10855,6 @@ msgstr "பயனர்பெயரை வைத்திரு"
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
 msgid "Keep with it"
 msgstr "இதனுடன் வைத்திருப்பவை"
-
-#: src/features/homepage/page.tsx
-msgid "Keep your board focused on active applications and prepare for every interview round"
-msgstr ""
 
 #. Title on the registration page for a guest, who is here to keep what they made
 #: src/features/auth/pages/register.tsx
@@ -11154,7 +11025,6 @@ msgstr "மொழி மற்றும் நேரம்"
 msgid "Language: {language}"
 msgstr "மொழி: {language}"
 
-#: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Languages"
 msgstr "மொழிகள்"
@@ -11254,9 +11124,9 @@ msgstr "லேயவுட்"
 msgid "Lead"
 msgstr ""
 
-#: src/features/homepage/sheet.tsx
-msgid "Lead Product Designer"
-msgstr "முன்னணி தயாரிப்பு வடிவமைப்பாளர்"
+#: src/features/homepage/page.tsx
+msgid "Lead Systems Engineer · Northwind Labs"
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Leads with why you fit"
@@ -11306,10 +11176,6 @@ msgstr "அசல் தலைப்பைப் பயன்படுத்த 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Leave out"
 msgstr "வெளியே விடுங்கள்"
-
-#: src/features/homepage/sheet.tsx
-msgid "Led <0>user research</0> for the onboarding redesign; activation rose from 31% to 44%."
-msgstr "புதிய பயனர்களின் தொடக்க அனுபவத்தை மறுவடிவமைக்க <0>பயனர் ஆராய்ச்சிக்கு</0> தலைமை தாங்கினேன்; செயல்படுத்தல் விகிதம் 31% இலிருந்து 44% ஆக உயர்ந்தது."
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Left"
@@ -11557,6 +11423,7 @@ msgstr "வேலை விண்ணப்பத்தை இணைக்கவ�
 msgid "Link an existing letter"
 msgstr "ஏற்கனவே உள்ள ஒரு கடிதத்தை இணை"
 
+#: src/features/career/workspace/application-link-hub.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/web-page-text.ts
@@ -11570,6 +11437,14 @@ msgstr "இணைப்பு காலாவதியானது"
 #: src/features/resume/share/feedback-links.tsx
 msgid "Link expires"
 msgstr "இணைப்பு காலாவதி"
+
+#: src/features/settings/profile.tsx
+msgid "Link Hub"
+msgstr ""
+
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "Link Hub is active—create this application's unique address to track recruiter visits"
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Link Hub saved"
@@ -11675,10 +11550,6 @@ msgstr "இணைப்புகள்"
 #: src/features/settings/account/profile.tsx
 msgid "Links you've already shared keep working for 30 days, then stop. Share the new ones before then."
 msgstr "நீங்கள் ஏற்கனவே பகிர்ந்த இணைப்புகள் 30 நாட்கள் வேலை செய்து பின் நின்றுவிடும். அதற்கு முன் புதியவற்றைப் பகிருங்கள்."
-
-#: src/features/homepage/sheet.tsx
-msgid "Lisbon, Portugal"
-msgstr "Lisbon, Portugal"
 
 #: src/features/documents/documents-page.tsx
 #: src/routes/dashboard/applications/index.tsx
@@ -11842,7 +11713,6 @@ msgid "locked"
 msgstr "பூட்டப்பட்டது"
 
 #: src/features/documents/document-card.tsx
-#: src/features/homepage/page.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
 msgid "Locked"
@@ -11987,10 +11857,6 @@ msgstr "கோடுகளைத் தீர்த்துவிட்டா�
 msgid "Make another"
 msgstr "இன்னொன்றை உருவாக்கு"
 
-#: src/features/homepage/design.tsx
-msgid "Make any of them yours."
-msgstr "அவற்றில் ஏதேனும் ஒன்றை உங்களுடையதாக ஆக்குங்கள்."
-
 #: src/features/settings/ai/providers.tsx
 msgid "Make default"
 msgstr "இயல்புநிலையாக்கு"
@@ -12048,8 +11914,10 @@ msgstr "மலாய்"
 msgid "Malayalam"
 msgstr "மலையாளம்"
 
+#: src/features/career/workspace/application-link-hub.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/account/sessions.tsx
+#: src/features/settings/profile.tsx
 msgid "Manage"
 msgstr "நிர்வகி"
 
@@ -12140,6 +12008,10 @@ msgstr "மீண்டும் தொடர்புகொண்டதாக�
 msgid "Mark as read"
 msgstr "படித்ததாகக் குறி"
 
+#: src/features/homepage/page.tsx
+msgid "Mark core roles as required and tag optional bullets or projects with skills so each application can pick what fits best."
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Markdown (.md)"
 msgstr "Markdown (.md)"
@@ -12164,6 +12036,10 @@ msgstr ""
 msgctxt "Template style tag"
 msgid "Marketing"
 msgstr "மார்க்கெட்டிங்"
+
+#: src/features/homepage/page.tsx
+msgid "Master resume & Career Knowledge"
+msgstr ""
 
 #. placeholder {0}: resume?.name ?? t`the resume`
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -12205,15 +12081,11 @@ msgid "Matched on this device against <0>{0}</0>{1} · not scored"
 msgstr "இந்தச் சாதனத்தில் <0>{0}</0>{1} உடன் பொருத்தப்பட்டது · மதிப்பெண் இல்லை"
 
 #: src/features/homepage/page.tsx
-msgid "Matched Receipt · Cedar Labs"
+msgid "Matched receipt · Northwind Labs"
 msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Matched roles"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
 #. placeholder {0}: matches.slice(0, 3).join(" · ")
@@ -12244,7 +12116,7 @@ msgid "Matches: Backend Engineer · Remote · Go · PostgreSQL"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Matching template typography, vector links, and 1-page Forme-fitted excerpts…"
+msgid "Matching template type, clickable links, and top-scoring bullets packed cleanly…"
 msgstr ""
 
 #: src/features/career/shared.tsx
@@ -12303,10 +12175,6 @@ msgstr "முந்தைய உள்ளீட்டில் ஒன்றி�
 msgid "Merged into the entry above"
 msgstr "மேலே உள்ள உள்ளீட்டில் ஒன்றிணைக்கப்பட்டது"
 
-#: src/features/homepage/page.tsx
-msgid "Merges your edited 1-page cover letter and fitted 1-page resume losslessly with pdf-lib, preserving vector text, embedded fonts, and clickable links."
-msgstr ""
-
 #: src/features/career/workspace/messages.tsx
 msgid "Message saved with this application"
 msgstr "இந்த விண்ணப்பத்துடன் செய்தி சேமிக்கப்பட்டது"
@@ -12351,17 +12219,9 @@ msgstr "மினிமல்"
 msgid "Minimum base salary"
 msgstr "குறைந்தபட்ச அடிப்படைச் சம்பளம்"
 
-#: src/features/homepage/page.tsx
-msgid "Mints an opaque /u/handle/token referral URL per application, injects it into your PDF headers, and counts human opens and clicks while filtering bots."
-msgstr ""
-
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
 msgstr "எம்ஐடி உரிமம்"
-
-#: src/features/homepage/page.tsx
-msgid "MIT licensed · AES-256-GCM encrypted credentials"
-msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
 msgid "Mixed"
@@ -12379,22 +12239,6 @@ msgstr "{label}-க்கான மாதிரி"
 msgctxt "Template style tag"
 msgid "Modern"
 msgstr "நவீன"
-
-#: src/features/homepage/page.tsx
-msgid "Modular Excerpt 1-Page Budget Fitter"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Modular Excerpt Budget Fitter"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Monitor long-term funnel conversion, stage progression, and per-application Link Hub engagement signals in one place."
-msgstr ""
-
-#: src/features/homepage/sheet.tsx
-msgid "Mono"
-msgstr "மோனோ"
 
 #: src/features/settings/profile.tsx
 msgid "Month"
@@ -12640,6 +12484,10 @@ msgstr "{label} நிலைக்கு நகர்த்தப்பட்ட
 msgid "Moved to {stage}"
 msgstr "{stage} நிலைக்கு நகர்த்தப்பட்டது"
 
+#: src/features/homepage/page.tsx
+msgid "Moved to Applied automatically and linked to the source message."
+msgstr ""
+
 #: src/features/applications/use-application-actions.ts
 msgid "Moved to Trash"
 msgstr "குப்பைக்கு நகர்த்தப்பட்டது"
@@ -12661,10 +12509,6 @@ msgstr "{item} நகர்த்துதல் ரத்துசெய்ய�
 msgctxt "Template style tag"
 msgid "Muted sidebar"
 msgstr "மங்கிய சைட்பார்"
-
-#: src/features/homepage/page.tsx
-msgid "MV3 Extension, ATS URLs & Share Sheet"
-msgstr ""
 
 #. Label for full name input on registration form
 #: src/dialogs/resume/index.tsx
@@ -13320,6 +13164,10 @@ msgstr "முடிவெடுக்கும் முன் கேட்க 
 msgid "No recorded answers are available."
 msgstr "பதிவு செய்யப்பட்ட பதில்கள் எதுவும் கிடைக்கவில்லை."
 
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "No recruiter visits yet"
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "No replies yet"
 msgstr "இன்னும் பதில்கள் இல்லை"
@@ -13445,10 +13293,6 @@ msgstr "பணி அனுபவம் இல்லை"
 msgid "No work-experience section was found."
 msgstr "பணி அனுபவப் பிரிவு எதுவும் காணப்படவில்லை."
 
-#: src/features/homepage/design.tsx
-msgid "No. {number} · {name}"
-msgstr "எண். {number} · {name}"
-
 #: src/features/assistant/tool-approvals.tsx
 msgid "none"
 msgstr "எதுவும் இல்லை"
@@ -13493,10 +13337,6 @@ msgstr "சாதாரண அடர்த்தி"
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "normal margins"
 msgstr "சாதாரண விளிம்புகள்"
-
-#: src/features/homepage/sheet.tsx
-msgid "Northwind Labs · Lisbon"
-msgstr "Northwind Labs · Lisbon"
 
 #: src/libs/locale.ts
 msgid "Norwegian"
@@ -13950,6 +13790,10 @@ msgstr "சலுகைக் கெடு · நாள் முடிவு"
 msgid "Offer deleted"
 msgstr "ஆஃபர் நீக்கப்பட்டது"
 
+#: src/features/homepage/page.tsx
+msgid "Offer received · Compare base, equity, and remote terms"
+msgstr ""
+
 #: src/features/career/offer-entry.tsx
 msgid "Offer saved"
 msgstr "வேலைவாய்ப்புச் சலுகை சேமிக்கப்பட்டது"
@@ -13972,6 +13816,7 @@ msgstr "வேலைவாய்ப்புச் சலுகையின் �
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/offers.tsx
 #: src/features/command-palette/pages/navigation.tsx
+#: src/features/homepage/page.tsx
 #: src/routes/dashboard/career/offers.tsx
 msgid "Offers"
 msgstr "சலுகைகள்"
@@ -14111,6 +13956,10 @@ msgstr "நீங்கள் செய்த ஒன்று, எண் இர�
 msgid "One-line headers"
 msgstr "ஒரு வரித் தலைப்புகள்"
 
+#: src/features/homepage/page.tsx
+msgid "One-page fitting keeps required experience locked and includes top-matching optional bullets without spilling onto page two."
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "Only a connection that passes its test can be turned on."
 msgstr "சோதனையில் வெற்றி பெற்ற இணைப்பை மட்டுமே இயக்க முடியும்."
@@ -14244,7 +14093,11 @@ msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "இதனுடன் ஒப்பிட்டு என்ன மேம்பட்டது எனப் பார்க்க ஒரு முயற்சியைத் திறக்கவும்."
 
 #: src/features/homepage/page.tsx
-msgid "Open any application workspace to run Reactive Resume's Fit analysis, generate interview briefings from your Knowledge facts and STAR stories, practise Q&A, log debrief notes, and compare offers side by side."
+msgid "Open an opening from Roles or paste any job link into Save a job, review your fitted resume and cover letter in Apply, and download your PDF."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Open any application workspace to check role fit, generate round briefings, rehearse answers in Practise, and capture Debrief notes."
 msgstr ""
 
 #: src/features/career/offers.tsx
@@ -14384,14 +14237,6 @@ msgstr "குப்பையைத் திற"
 msgid "Open web page"
 msgstr "வலைப்பக்கத்தைத் திற"
 
-#: src/features/homepage/page.tsx
-msgid "Open workspace"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Open-source job application workstation · Built on Reactive Resume"
-msgstr ""
-
 #: src/features/settings/ai/providers.tsx
 msgid "OpenAI, Anthropic, Gemini, Ollama and more"
 msgstr "OpenAI, Anthropic, Gemini, Ollama மற்றும் பல"
@@ -14404,10 +14249,6 @@ msgstr "திறக்கப்பட்டது"
 #: src/features/resume/share/feedback-links.tsx
 msgid "Opened {0}"
 msgstr "{0} திறக்கப்பட்டது"
-
-#: src/features/homepage/page.tsx
-msgid "Opening that referral link shows your curated portfolio links while recording employer opens and outbound clicks with bot, scanner, and self-view filtering (and zero visitor IP logging)."
-msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "Opening the file"
@@ -14446,11 +14287,7 @@ msgid "Optional"
 msgstr "விருப்பத்தேர்வு"
 
 #: src/features/homepage/page.tsx
-msgid "Optional Excerpt — Legacy iOS Prototype (2021)"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Optional Excerpt — PostgreSQL Query Planner Tuning"
+msgid "Optional bring-your-own AI"
 msgstr ""
 
 #: src/components/ui/combobox.tsx
@@ -14687,7 +14524,7 @@ msgid "Page 1"
 msgstr "பக்கம் 1"
 
 #: src/features/homepage/page.tsx
-msgid "PAGE 1 · COVER LETTER"
+msgid "Page 1 · Cover letter"
 msgstr ""
 
 #: src/routes/builder/letter/-components/letter-page.tsx
@@ -14699,20 +14536,16 @@ msgid "Page 1 of {pages} · {formatLabel} · read-only"
 msgstr "பக்கம் 1 / {pages} · {formatLabel} · படிக்க மட்டும்"
 
 #: src/features/homepage/page.tsx
-msgid "Page 1 tailored cover letter + Page 2 one-page resume (6 of 9 modular excerpts fitted cleanly)."
+msgid "Page 1 tailored cover letter paired with Page 2 one-page fitted resume (6 of 9 bullets)."
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "PAGE 2 · 1-PAGE RESUME"
+msgid "Page 2 · Fitted resume"
 msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/pages.tsx
 msgid "Page added"
 msgstr "பக்கம் சேர்க்கப்பட்டது"
-
-#: src/features/homepage/page.tsx
-msgid "Page budget: 1.0 / 1 page"
-msgstr ""
 
 #. placeholder {0}: fit.data.before
 #. placeholder {1}: fit.data.after
@@ -14758,10 +14591,6 @@ msgstr "பத்தி"
 msgid "paragraph {n}"
 msgstr "பத்தி {n}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Parcel & Co. · Porto"
-msgstr "Parcel & Co. · Porto"
-
 #: src/features/settings/account/profile.tsx
 msgid "Part of every public link. Old links keep working for 30 days after a change."
 msgstr "ஒவ்வொரு பொது இணைப்பின் ஒரு பகுதி. மாற்றத்திற்குப் பின் பழைய இணைப்புகள் 30 நாட்கள் வேலை செய்யும்."
@@ -14792,7 +14621,6 @@ msgstr "பாஸ் கீகளுக்கு உறுதிப்படு�
 #: src/features/auth/pages/login.tsx
 #: src/features/auth/pages/register.tsx
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/homepage/share.tsx
 #: src/features/resume/builder/password-dialog.tsx
 #: src/features/resume/share/web-page-text.ts
 #: src/features/settings/account/auth-hooks.ts
@@ -14846,6 +14674,10 @@ msgstr "செய்தியை ஒட்டு"
 #: src/features/career/workspace/messages.tsx
 msgid "Paste a message from {0}"
 msgstr "{0}-இடமிருந்து வந்த செய்தியை ஒட்டவும்"
+
+#: src/features/homepage/page.tsx
+msgid "Paste any job link into Save a job, clip the page from the browser extension, or share it from mobile to capture the clean posting."
+msgstr ""
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Paste rows instead"
@@ -15040,7 +14872,7 @@ msgid "Pick a color from the screen"
 msgstr "திரையிலிருந்து ஒரு நிறத்தைத் தேர்ந்தெடு"
 
 #: src/features/homepage/page.tsx
-msgid "Pick a role from Roles (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
+msgid "Pick a role and export your packet"
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -15050,10 +14882,6 @@ msgstr "இப்போதைக்குப் பிறகான நேரத�
 #: src/components/input/icon-picker.tsx
 msgid "Pick an icon"
 msgstr "ஒரு சின்னத்தைத் தேர்ந்தெடுக்கவும்"
-
-#: src/features/homepage/design.tsx
-msgid "Pick from {templateCount} templates, then set the type, color and spacing. The words stay put, so try as many looks as you like."
-msgstr "{templateCount} டெம்ப்ளேட்களில் இருந்து தேர்வு செய்து, எழுத்துருக்கள், நிறம் மற்றும் இடைவெளியை அமைக்கவும். உங்கள் உரை அப்படியே இருக்கும், எனவே நீங்கள் விரும்பும் பல வடிவமைப்புகளை முயற்சிக்கவும்."
 
 #: src/features/ats-checker/messages.ts
 msgid "Pick one format and use it everywhere."
@@ -15144,10 +14972,6 @@ msgctxt "Template style tag"
 msgid "Polished"
 msgstr "மெருகூட்டப்பட்ட"
 
-#: src/features/homepage/page.tsx
-msgid "Polls Greenhouse, Lever, Ashby, and Remotive JSON boards (plus optional JobSpy multi-board scraping) into a weighted PostgreSQL GIN full-text index."
-msgstr ""
-
 #: src/features/settings/applicant-integrations.tsx
 msgid "Port"
 msgstr ""
@@ -15160,10 +14984,6 @@ msgstr "செங்குத்துப் படம்"
 #: src/libs/locale.ts
 msgid "Portuguese (Brazil)"
 msgstr "போர்ச்சுகீஸ் (பிரேஸில்)"
-
-#: src/features/homepage/sheet.tsx
-msgid "Portuguese (native)"
-msgstr "போர்த்துகீசியம் (பூர்வீகம்)"
 
 #: src/libs/locale.ts
 msgid "Portuguese (Portugal)"
@@ -15190,6 +15010,10 @@ msgstr "பதவி முதலில்"
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Position first"
 msgstr "பதவி முதலில்"
+
+#: src/features/homepage/page.tsx
+msgid "Post-submission signals · Link Hub & read-only email"
+msgstr ""
 
 #: src/features/settings/profile.tsx
 msgid "Postal code"
@@ -15370,6 +15194,10 @@ msgstr "விருப்பங்கள் · நீங்கள் தேட�
 msgid "Prepare"
 msgstr "தயாரிப்பு"
 
+#: src/features/homepage/page.tsx
+msgid "Prepare & compare offers"
+msgstr ""
+
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Prepare a resume"
 msgstr "ரெஸ்யூமே தயார் செய்யவும்"
@@ -15390,10 +15218,6 @@ msgstr "வரைவுகளைத் தயார் செய்"
 #: src/features/career/career-page.tsx
 msgid "Prepare for {day}'s interview at {0}"
 msgstr "{0}-இல் {day} நேர்காணலுக்குத் தயாராகுங்கள்"
-
-#: src/features/homepage/page.tsx
-msgid "Prepare for upcoming rounds with role-specific briefings, interactive Q&A practice, post-interview debrief transcripts, and structured multi-currency offer comparisons."
-msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Prepare me for the interview"
@@ -15534,13 +15358,13 @@ msgstr "அச்சிடுக"
 msgid "Print or export the form to a flat PDF before sending it."
 msgstr "அனுப்புவதற்கு முன் படிவத்தை ஒரு தட்டையான PDF ஆக அச்சிடவும் அல்லது ஏற்றுமதி செய்யவும்."
 
+#: src/features/homepage/page.tsx
+msgid "Print templates and Word export"
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Privacy"
 msgstr "தனியுரிமை"
-
-#: src/features/homepage/page.tsx
-msgid "Privacy & Push"
-msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Privacy and downloads"
@@ -15549,10 +15373,6 @@ msgstr "தனியுரிமை மற்றும் பதிவிறக�
 #: src/features/homepage/footer.tsx
 msgid "Privacy policy"
 msgstr "தனியுரிமைக் கொள்கை"
-
-#: src/features/homepage/share.tsx
-msgid "Private"
-msgstr "தனிப்பட்டது"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "Private notes about this resume. Nobody else can see them."
@@ -15565,14 +15385,6 @@ msgstr "இந்த விண்ணப்பத்துக்கு மட்�
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Private. Only you can see it."
 msgstr "தனியார். உங்களால் மட்டுமே பார்க்க முடியும்."
-
-#: src/features/homepage/sheet.tsx
-msgid "Product Designer"
-msgstr "தயாரிப்பு வடிவமைப்பாளர்"
-
-#: src/features/homepage/sheet.tsx
-msgid "Product designer with nine years of experience building <0>design systems</0> and research-led products for B2B teams."
-msgstr "B2B குழுக்களுக்காக <0>வடிவமைப்பு அமைப்புகளையும்</0> ஆராய்ச்சி சார்ந்த தயாரிப்புகளையும் உருவாக்குவதில் ஒன்பது ஆண்டுகள் அனுபவமுள்ள தயாரிப்பு வடிவமைப்பாளர்."
 
 #: src/features/resume/editor/design/presets.ts
 msgid "Professional"
@@ -15588,7 +15400,6 @@ msgid "Proficiency"
 msgstr "திறமைத் தரம்"
 
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/homepage/sheet.tsx
 #: src/routes/dashboard/settings/profile.tsx
 msgid "Profile"
 msgstr "சுயவிவரம்"
@@ -15626,10 +15437,6 @@ msgstr "முன்னேற்றப் பட்டை நிலைகள்"
 msgid "Projects"
 msgstr "திட்டங்கள்"
 
-#: src/features/homepage/page.tsx
-msgid "Promoted automatically to Under Consideration."
-msgstr ""
-
 #: src/features/career/workspace/fit.tsx
 msgid "Propose a resume bullet"
 msgstr "சுயவிவரக் குறிப்பைப் பரிந்துரை"
@@ -15654,14 +15461,6 @@ msgstr "ஒரு வரைவை முன்மொழியும். நீ�
 msgid "Protect your resume with a password"
 msgstr "உங்கள் ரெஸ்யூமை கடவுச்சொல்லால் பாதுகாக்கவும்"
 
-#: src/features/homepage/page.tsx
-msgid "Protects mailbox credentials and push endpoints with HKDF-derived per-user AES-256-GCM keys and delivers VAPID Browser Web Push alerts on recruiter replies."
-msgstr ""
-
-#: src/features/homepage/sheet.tsx
-msgid "Prototyping"
-msgstr "மாதிரி உருவாக்கம்"
-
 #: src/features/settings/ai/web-access.tsx
 msgid "Provided by your server: {connectedProvider}. Ask your administrator about changes."
 msgstr "உங்கள் சர்வர் வழங்குகிறது: {connectedProvider}. மாற்றங்களுக்கு உங்கள் நிர்வாகியிடம் கேளுங்கள்."
@@ -15682,7 +15481,6 @@ msgstr "வழங்குநர் சோதனை"
 
 #: src/features/documents/document-status.tsx
 #: src/features/documents/documents-page.tsx
-#: src/features/homepage/share.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Public"
@@ -15736,10 +15534,6 @@ msgstr "என் சுயவிவரத்திலிருந்து த�
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Pull from my resume"
 msgstr "என் ரெஸ்யூமிலிருந்து எடு"
-
-#: src/features/homepage/page.tsx
-msgid "Pull structured postings from employer ATS boards or clip any role in one click"
-msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Purple"
@@ -15831,6 +15625,10 @@ msgstr "வடிவமைப்பு தாளை உயர்த்தவு�
 msgid "Ran {0} · done for this interview"
 msgstr "{0} அன்று இயக்கப்பட்டது · இந்த நேர்காணலுக்காக முடிந்தது"
 
+#: src/features/homepage/page.tsx
+msgid "Ranked for your Systems Engineer title, remote workplace filter, and minimum pay."
+msgstr ""
+
 #: src/features/career/career-page.tsx
 msgid "Ranks follow-ups and deadlines"
 msgstr "மீண்டும் தொடர்புகொள்ளுதல்களையும் கெடுக்களையும் வரிசைப்படுத்தும்"
@@ -15869,36 +15667,12 @@ msgstr "எழுத்துருக்கள் உட்பொதிக்�
 msgid "Reactive Apply {__APP_VERSION__} · MIT"
 msgstr "Reactive Apply {__APP_VERSION__} · MIT"
 
-#: src/features/homepage/page.tsx
-msgid "Reactive Apply combines Reactive Resume’s document builder and career workspace with automated ATS job discovery, Forme WebAssembly one-page resume fitting, combined two-page Cover Letter + Resume PDFs, per-application referral link tracking, and read-only Gmail or IMAP pipeline updates."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Reactive Apply enhancements"
-msgstr ""
-
-#: src/features/homepage/header.tsx
-msgid "Reactive Apply features"
-msgstr ""
-
-#: src/features/homepage/footer.tsx
-msgid "Reactive Apply is an independent fork of <0>Reactive Resume</0>, created by <1>Amruth Pillai</1> and developed with its open-source contributors."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Reactive Apply is built directly on Reactive Resume v6, preserving its full resume studio, template library, career knowledge vault, interview coaching tools, and native mobile support."
-msgstr ""
-
 #: src/features/settings/preferences.tsx
 msgid "Reactive Apply is translated by volunteers."
 msgstr "Reactive Apply தன்னார்வலர்களால் மொழிபெயர்க்கப்படுகிறது."
 
 #: src/features/homepage/footer.tsx
 msgid "Reactive Apply source"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Reactive Resume handles document design and interview preparation; Reactive Apply closes the operational gaps around finding postings, fitting strict page budgets, bundling cover letters, and keeping your tracker accurate without manual data entry."
 msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
@@ -16021,10 +15795,6 @@ msgstr "ஏற்றுமதிகள் மற்றும் ஆலோசன�
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Read your whole account, including exports and coaching conversations."
 msgstr "ஏற்றுமதிகள் மற்றும் ஆலோசனை உரையாடல்கள் உட்பட உங்கள் முழு கணக்கையும் படிக்கும்."
-
-#: src/features/homepage/page.tsx
-msgid "Read-Only Gmail & IMAP Automation"
-msgstr ""
 
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Read, change and delete documents and applications (legacy connection)."
@@ -16198,6 +15968,10 @@ msgstr "மீண்டும் பதிவு செய்"
 msgid "Record application"
 msgstr "பதிவு வேலை விண்ணப்பம்"
 
+#: src/features/homepage/page.tsx
+msgid "Record compensation terms and compare offers side by side in Career → Offers."
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Record your answer"
 msgstr "உங்கள் பதிலைப் பதிவு செய்யுங்கள்"
@@ -16242,6 +16016,10 @@ msgstr "பணியமர்த்துபவர்"
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Recruiter inquiries on this browser."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Recruiter visit · Northwind Labs"
 msgstr ""
 
 #: src/features/resume/share/download-menu.tsx
@@ -16364,10 +16142,6 @@ msgstr "நிராகரிக்கப்பட்டது"
 msgid "Rejected"
 msgstr "நிராகரிக்கப்பட்டது"
 
-#: src/features/homepage/page.tsx
-msgid "Rejection emails update application status automatically, calendar-backed invites appear in Coming up, and pre-screens or coding challenges surface in Needs you with optional Browser Web Push alerts."
-msgstr ""
-
 #: src/features/settings/profile.tsx
 msgid "Relationship"
 msgstr "உறவு"
@@ -16454,9 +16228,14 @@ msgstr "தொலைதூரம்"
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/offers.tsx
+#: src/features/homepage/page.tsx
 #: src/features/job-feed/format.ts
 msgid "Remote"
 msgstr "தொலைதூரப் பணி"
+
+#: src/features/homepage/page.tsx
+msgid "Remote · USD 165,000–190,000"
+msgstr ""
 
 #: src/features/career/offer-entry.tsx
 msgid "Remote (0)"
@@ -16819,7 +16598,11 @@ msgid "Require a password"
 msgstr "கடவுச்சொல் தேவை"
 
 #: src/features/homepage/page.tsx
-msgid "Required item · Always included"
+msgid "Required"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Required role · 2 core bullets, 3 skill-tagged bullets"
 msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
@@ -17214,6 +16997,10 @@ msgstr "திருத்தங்களை மதிப்பாய்வு �
 msgid "Review included content"
 msgstr "சேர்க்கப்பட்ட உள்ளடக்கத்தை மதிப்பாய்வு செய்"
 
+#: src/features/homepage/page.tsx
+msgid "Review matched openings or save any job posting in one step"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "Review my answer"
 msgstr "என் பதிலை மதிப்பாய்வு செய்"
@@ -17342,11 +17129,11 @@ msgid "Roles"
 msgstr "பதவிகள்"
 
 #: src/features/homepage/page.tsx
-msgid "Roles → Matched roles · Browser extension · Mobile Share Sheet"
+msgid "Roles · Applications → Save a job"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Roles → Matched roles (PostgreSQL GIN ranked)"
+msgid "Roles · What you're looking for"
 msgstr ""
 
 #: src/features/job-feed/roles-page.tsx
@@ -17431,10 +17218,6 @@ msgstr "கோடிட்ட தலைப்புகள்"
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "Run again"
 msgstr "மீண்டும் இயக்கு"
-
-#: src/features/homepage/page.tsx
-msgid "Run free browser ATS checker"
-msgstr ""
 
 #. placeholder {0}: day(row.nextRunAt)
 #: src/features/career/schedules.tsx
@@ -17567,6 +17350,10 @@ msgstr "திருத்தத்தைச் சேமி"
 msgid "Save discovery filters"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Save external postings from any board with the browser extension, paste a link into Save a job, or share a URL from your phone."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 msgid "Save for other applications"
@@ -17692,6 +17479,10 @@ msgstr "குறிப்புகளில் சேமி"
 msgid "Save to the application"
 msgstr "வேலை விண்ணப்பத்தில் சேமிக்கவும்"
 
+#: src/features/homepage/page.tsx
+msgid "Save verified numbers, achievements, and interview stories in Career → Knowledge so letters and prep draw only on real work."
+msgstr ""
+
 #: src/features/resume/share/history-tab.tsx
 msgid "Save version"
 msgstr "பதிப்பைச் சேமி"
@@ -17799,10 +17590,6 @@ msgstr "சேமித்த நகல்"
 #: src/features/assistant/save-posting.tsx
 msgid "Saved description"
 msgstr "சேமிக்கப்பட்ட விளக்கம்"
-
-#: src/features/homepage/page.tsx
-msgid "Saved drafts (2)"
-msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Saved experience preferences"
@@ -17968,20 +17755,12 @@ msgstr "அட்டவணைகள்"
 msgid "School"
 msgstr "பள்ளி"
 
-#: src/features/homepage/page.tsx
-msgid "Scores skill-tagged bullets and projects against the job description and packs optional items greedily via Forme WASM so your resume never spills onto page two."
-msgstr ""
-
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
 #: src/features/applications/stages.ts
 #: src/features/career/today.tsx
 msgid "Screening"
 msgstr "முதற்கட்டத் தேர்வு"
-
-#: src/features/homepage/page.tsx
-msgid "Screening · Technical assessment due Friday"
-msgstr ""
 
 #: src/features/applications/components/calendar-view.tsx
 msgid "Screening {time}"
@@ -18240,14 +18019,26 @@ msgstr "பகுதிகள் தளவமைப்பிலிருந்�
 msgid "Sections use headings systems recognize, and work experience shows."
 msgstr "பிரிவுகள் அமைப்புகள் அங்கீகரிக்கும் தலைப்புகளைப் பயன்படுத்துகின்றன, பணி அனுபவமும் தெரிகிறது."
 
+#: src/features/homepage/page.tsx
+msgid "Security and privacy by default"
+msgstr ""
+
 #: src/features/career/career-page.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "See all"
 msgstr "அனைத்தையும் பார்"
 
+#: src/features/homepage/page.tsx
+msgid "See how it works"
+msgstr ""
+
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"
 msgstr "பாகுபடுத்தி என்ன படிக்கிறது எனப் பார்"
+
+#: src/features/homepage/page.tsx
+msgid "See when recruiters visit your links and let email replies organize themselves"
+msgstr ""
 
 #: src/features/applications/components/list-view.tsx
 #: src/features/documents/document-actions.tsx
@@ -18286,13 +18077,13 @@ msgstr "தெரியும் அனைத்து விண்ணப்ப�
 msgid "Select an AI provider"
 msgstr "ஒரு AI வழங்குநரைத் தேர்ந்தெடுக்கவும்"
 
-#: src/features/homepage/page.tsx
-msgid "Select each stage below to see how Reactive Apply connects job intake, document fitting, referral link tracking, and inbox automation—and exactly where each tool lives once you sign in."
-msgstr ""
-
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Select new facts"
 msgstr "புதிய தகவல்களைத் தேர்ந்தெடு"
+
+#: src/features/homepage/page.tsx
+msgid "Select Tailor & draft on any opening in Roles to start an application with the full posting already attached."
+msgstr ""
 
 #: src/features/documents/documents-page.tsx
 msgid "Select this page"
@@ -18408,7 +18199,6 @@ msgstr "PDF-ஐ உங்கள் அச்சுப்பொறிக்கு
 msgid "Sends the posting, your linked resume and Knowledge that's switched on to {0}. Your provider may charge."
 msgstr "வேலை அறிவிப்பு, இணைத்த ரெஸ்யூம் மற்றும் இயக்கத்தில் உள்ள அறிவுத் தளத்தை {0}-க்கு அனுப்பும். உங்கள் வழங்குநர் கட்டணம் வசூலிக்கலாம்."
 
-#: src/features/homepage/page.tsx
 #: src/features/job-feed/recommended-feed.tsx
 #: src/features/settings/applicant-integrations.tsx
 msgid "Senior"
@@ -18422,10 +18212,6 @@ msgstr "சீனியர்"
 #: src/features/homepage/page.tsx
 msgid "Senior Backend Engineer"
 msgstr ""
-
-#: src/features/homepage/sheet.tsx
-msgid "Senior Product Designer"
-msgstr "மூத்த தயாரிப்பு வடிவமைப்பாளர்"
 
 #: src/features/applications/components/list-view.tsx
 #: src/features/resume/share/format.ts
@@ -18537,7 +18323,11 @@ msgid "Set preferences"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Set target roles and salary/remote requirements in Career → Preferences, and optionally enable Gmail, IMAP, or Hosted Link Hub in Settings → Preferences."
+msgid "Set preferences, Link Hub, and optional email sync"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Set target titles, locations, workplace limits, and minimum pay in Career → Preferences so Roles surfaces relevant openings first."
 msgstr ""
 
 #: src/features/ats-checker/messages.ts
@@ -18550,11 +18340,20 @@ msgstr "ஏற்றுமதி செய்யும்போது ஆவண 
 msgid "Set up"
 msgstr "அமை"
 
+#: src/features/settings/profile.tsx
+msgid "Set up a per-application Link Hub to see when recruiters visit your portfolio"
+msgstr ""
+
 #: src/components/calm/set-up-ai-line.tsx
 #: src/features/ai/set-up-ai.tsx
 #: src/features/assistant/provider-setup.tsx
 msgid "Set up AI"
 msgstr "AI-ஐ அமைக்கவும்"
+
+#: src/features/career/workspace/application-link-hub.tsx
+#: src/features/settings/profile.tsx
+msgid "Set up Link Hub"
+msgstr ""
 
 #: src/features/settings/account/security.tsx
 msgid "Set up two-step verification"
@@ -18571,6 +18370,18 @@ msgstr "கண்டுபிடிப்பை இயக்கும் மு�
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Set up your authenticator app"
 msgstr "உங்கள் அங்கீகாரச் செயலியை அமைக்கவும்"
+
+#: src/features/homepage/page.tsx
+msgid "Set up your Link Hub and optional read-only email once in Settings → Preferences to get clear signals after submitting—without manual status entry."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Set up your Link Hub to give each application its own portfolio address (/u/handle/token) and see when a human opens your work or clicks through, with email scanners and self-views filtered out."
+msgstr ""
+
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "Set up your Link Hub to include a unique portfolio link and see when recruiters visit"
+msgstr ""
 
 #: src/features/career/career-page.tsx
 #: src/features/career/today.tsx
@@ -18612,7 +18423,7 @@ msgid "Settings"
 msgstr "அமைப்புகள்"
 
 #: src/features/homepage/page.tsx
-msgid "Settings → Preferences → Mail sync · Today → Needs you & Coming up"
+msgid "Settings → Preferences · Application → Apply · Today"
 msgstr ""
 
 #: src/routes/dashboard/settings/route.tsx
@@ -18632,7 +18443,6 @@ msgid "Shadow width"
 msgstr "நிழல் அகலம்"
 
 #: src/features/documents/document-actions.tsx
-#: src/features/homepage/share.tsx
 #: src/features/resume/share/share-panel.tsx
 #: src/features/resume/share/web-page-text.ts
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -18640,10 +18450,6 @@ msgstr "நிழல் அகலம்"
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 msgid "Share"
 msgstr "பகிரவும்"
-
-#: src/features/homepage/share.tsx
-msgid "Share a public link, add a password or keep it private. Choose from 3 visibility options. Export to PDF or Word, or take all your data with you as JSON."
-msgstr "பொது இணைப்பைப் பகிரவும், கடவுச்சொல்லைச் சேர்க்கவும் அல்லது தனிப்பட்டதாக வைக்கவும். 3 தெரிவுநிலை விருப்பங்களிலிருந்து தேர்வு செய்யவும். PDF அல்லது Word க்கு ஏற்றுமதி செய்யவும் அல்லது உங்கள் எல்லா தரவையும் JSON ஆக எடுத்துச் செல்லவும்."
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "Share application progress (optional)"
@@ -18687,10 +18493,6 @@ msgstr "பகிர்வு"
 #: src/features/career/shared.tsx
 msgid "Sharpening the opening"
 msgstr "தொடக்க உரையைக் கூர்மையாக்குகிறது"
-
-#: src/features/homepage/sheet.tsx
-msgid "Shipped <0>accessible</0> checkout flows for web and iOS, meeting WCAG 2.1 AA."
-msgstr "WCAG 2.1 AA தரநிலையைப் பூர்த்தி செய்யும் வகையில், இணையம் மற்றும் iOS தளங்களுக்கு <0>அணுகல்தன்மை கொண்ட</0> கட்டணச் செயல்முறைகளை வெளியிட்டேன்."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Short and direct. Fine if the posting asks for brevity."
@@ -18899,7 +18701,6 @@ msgid "Side"
 msgstr "பக்கம்"
 
 #. Layout editor column label for the secondary sidebar area
-#: src/features/homepage/sheet.tsx
 #: src/features/resume/editor/write/outline.tsx
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/index.tsx
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/pages.tsx
@@ -19047,6 +18848,10 @@ msgstr "{0} முதல்"
 msgid "Since today"
 msgstr "இன்றிலிருந்து"
 
+#: src/features/homepage/page.tsx
+msgid "Single-column and two-column layouts with live preview, custom fonts and colours, and PDF, Word, or JSON downloads."
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or applications in Japan."
 msgstr "ஜப்பானிய ரிரெகிஷோ ரெஸ்யூமால் ஈர்க்கப்பட்ட ஒற்றை-நெடுவரிசை வடிவம்: எல்லைக்குட்பட்ட புலங்களால் செய்யப்பட்ட தலைப்பு, மேலும் ஒவ்வொரு பகுதியும் திடமான தலைப்புப் பட்டியுடன் அட்டவணையாக வழங்கப்படுகிறது. ஜப்பானில் உள்ள பொறியியல் வேலைகள், செயல்பாட்டு வேலைகள் அல்லது வேலை விண்ணப்பங்களுக்கு ஏற்றது மற்றும் ஸ்கேன் செய்ய எளிதானது."
@@ -19112,11 +18917,6 @@ msgstr "அளவு"
 msgid "Skill"
 msgstr "திறன்"
 
-#: src/features/homepage/page.tsx
-msgid "Skill tags matched: postgresql, indexing, latency (+94 fit)"
-msgstr ""
-
-#: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "திறன்கள்"
@@ -19284,10 +19084,6 @@ msgstr "ஆதாரங்கள்"
 msgid "Spanish"
 msgstr "ஸ்பானிஷ்"
 
-#: src/features/homepage/sheet.tsx
-msgid "Spanish (B2)"
-msgstr "ஸ்பானிஷ் (B2)"
-
 #: src/features/career/workspace/practise.tsx
 msgid "Speak"
 msgstr "பேசு"
@@ -19418,6 +19214,10 @@ msgstr "நிலைகள் மற்றும் தேதிகள் மட
 msgid "Stages, in order"
 msgstr "நிலைகள், வரிசைப்படி"
 
+#: src/features/homepage/page.tsx
+msgid "Standalone tools and privacy defaults"
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Standard answers"
 msgstr "நிலையான பதில்கள்"
@@ -19459,6 +19259,10 @@ msgstr "இருந்து தொடங்குங்கள்"
 #: src/features/documents/new-document-dialog.tsx
 msgid "Start from an earlier letter"
 msgstr "முந்தைய கடிதத்திலிருந்து தொடங்கு"
+
+#: src/features/homepage/page.tsx
+msgid "Start from your existing resume and record key facts once"
+msgstr ""
 
 #. Layout editor toggle that forces a section to begin on a new page
 #: src/features/resume/editor/write/section-view.tsx
@@ -19554,6 +19358,10 @@ msgstr "மாநிலம் அல்லது பகுதி"
 msgid "Statistics"
 msgstr "புள்ளிவிபரங்கள்"
 
+#: src/features/homepage/page.tsx
+msgid "Stay focused on active applications through every interview round"
+msgstr ""
+
 #: src/features/documents/import/import-page.tsx
 msgid "Stay here"
 msgstr "இங்கேயே இரு"
@@ -19622,13 +19430,13 @@ msgstr "முடிவுக்கு முன் நிறுத்தப்�
 msgid "Stopped. No edits were proposed."
 msgstr "நிறுத்தப்பட்டது. திருத்தங்கள் எதுவும் முன்மொழியப்படவில்லை."
 
+#: src/features/homepage/page.tsx
+msgid "Store contact details, portfolio links, work authorization, and references once in Settings → Application profile."
+msgstr ""
+
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Store these backup codes somewhere safe. Each one signs you in once if you lose your device, and they won't be shown again."
 msgstr "இந்தக் காப்புக் குறியீடுகளைப் பாதுகாப்பான இடத்தில் சேமியுங்கள். உங்கள் சாதனத்தை இழந்தால் ஒவ்வொன்றும் ஒருமுறை உள்நுழைய உதவும், அவை மீண்டும் காட்டப்படாது."
-
-#: src/features/homepage/page.tsx
-msgid "Store verified career facts, quantified accomplishments, STAR interview stories, and reusable application answers once so tailoring never invents unsupported claims."
-msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Stored encrypted and used only for your requests. The service may charge."
@@ -19694,10 +19502,6 @@ msgctxt "Template style tag"
 msgid "Structured"
 msgstr "கட்டமைக்கப்பட்ட"
 
-#: src/features/homepage/page.tsx
-msgid "Structured Editor & Print Templates"
-msgstr ""
-
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Stylesheet editor"
 msgstr "ஸ்டைல்ஷீட் எடிட்டர்"
@@ -19714,10 +19518,6 @@ msgstr "{0}-இன் விண்ணப்பப் பக்கத்தில
 #: src/features/career/workspace/apply.tsx
 msgid "Submit through the employer's application page yourself."
 msgstr "பணி வழங்குநரின் விண்ணப்பப் பக்கம் வழியாக நீங்களே சமர்ப்பிக்கவும்."
-
-#: src/features/homepage/page.tsx
-msgid "Submitted a quick application on an external board without creating a draft first? Unmatched receipts appear in Today → Needs you so you can add or dismiss them in one click, or jump straight to the email in your inbox."
-msgstr ""
 
 #. placeholder {0}: application.coverLetterName ?? "PDF"
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -19798,10 +19598,6 @@ msgstr "சான்று உள்ளது"
 msgid "Supporting Knowledge facts and stories"
 msgstr "ஆதரவளிக்கும் அறிவுத் தள உண்மைகளும் கதைகளும்"
 
-#: src/features/homepage/page.tsx
-msgid "Surfaced in Today → Needs you with direct links to the application and source email."
-msgstr ""
-
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Sustainability"
@@ -19820,12 +19616,20 @@ msgid "Swedish"
 msgstr "ஸ்வீடிஷ்"
 
 #: src/features/homepage/page.tsx
-msgid "Switch any resume to Whole-resume header-only mode whenever you want all entries kept intact while still tailoring your headline and header links for the target role."
+msgid "Switch between list, board, calendar, and insights views to spot overdue follow-ups and stage progression."
 msgstr ""
 
 #: src/features/assistant/conversation.tsx
 msgid "Switch model"
 msgstr "ஸ்விட்ச் மாடல்"
+
+#: src/features/homepage/ui.tsx
+msgid "Switch to dark theme"
+msgstr ""
+
+#: src/features/homepage/ui.tsx
+msgid "Switch to light theme"
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Switch to one column"
@@ -19905,6 +19709,10 @@ msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft selected"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Tailor & export packet"
 msgstr ""
 
 #. placeholder {0}: application.company
@@ -19989,6 +19797,10 @@ msgctxt "Template style tag"
 msgid "Technical"
 msgstr "தொழில்நுட்ப"
 
+#: src/features/homepage/page.tsx
+msgid "Technical exercise · Fieldnote"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Technical PM"
@@ -20040,7 +19852,6 @@ msgstr "டெம்ப்ளேட் முன்னோட்டம்"
 msgid "Template, type and colors follow the resume, so the pair always matches."
 msgstr "டெம்ப்ளேட், வகை மற்றும் வண்ணங்கள் ரெஸ்யூமைப் பின்பற்றுகின்றன, எனவே ஜோடி எப்போதும் பொருந்தும்."
 
-#: src/features/homepage/design.tsx
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
 #: src/features/homepage/marketing-layout.tsx
@@ -20065,7 +19876,7 @@ msgid "Test"
 msgstr "சோதனை"
 
 #: src/features/homepage/page.tsx
-msgid "Test a PDF in ATS checker"
+msgid "Test a PDF"
 msgstr ""
 
 #: src/features/settings/ai/providers.tsx
@@ -20465,10 +20276,6 @@ msgstr "முதல் இணைப்பே இயல்புநிலை. �
 msgid "The form's exact address"
 msgstr "படிவத்தின் சரியான முகவரி"
 
-#: src/features/homepage/page.tsx
-msgid "The Forme WebAssembly layout engine measures real rendered page height, locks required sections, and greedily enables your highest-scoring optional excerpts while keeping the output strictly on one page."
-msgstr ""
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "The greeting follows the name."
 msgstr "வாழ்த்து பெயரைப் பின்பற்றுகிறது."
@@ -20794,10 +20601,6 @@ msgstr "{0} தொடக்கம்"
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "The steps your applications move through. Each one counts as a standard step, so reminders and Insights keep working."
 msgstr "உங்கள் விண்ணப்பங்கள் கடந்து செல்லும் படிகள். ஒவ்வொன்றும் ஒரு நிலையான படியாகக் கணக்கிடப்படும், எனவே நினைவூட்டல்களும் நுண்ணறிவுகளும் தொடர்ந்து வேலை செய்யும்."
-
-#: src/features/homepage/footer.tsx
-msgid "The structured resume builder, print templates, ATS readability checker, and interview workspace come from their foundation. Reactive Apply extends that platform with ATS and JobSpy discovery feeds, Forme WASM one-page excerpt fitting, two-page submission PDFs, Hosted Link Hub open tracking, browser extension clipping, and read-only Gmail or IMAP pipeline automation."
-msgstr ""
 
 #: src/features/settings/ai/providers.tsx
 msgid "The test didn't run. Try again."
@@ -21371,10 +21174,6 @@ msgstr "த்ரெட்டுகள்"
 msgid "Three general questions for {0}'s {1} interview. They are simulated, not from {2}."
 msgstr "{0} {1} நேர்காணலுக்கான மூன்று பொதுக் கேள்விகள். இவை உருவகப்படுத்தப்பட்டவை, {2}-இடமிருந்து அல்ல."
 
-#: src/features/homepage/page.tsx
-msgid "Three steps to set up your workspace"
-msgstr ""
-
 #: src/features/career/workspace/overview.tsx
 msgid "three stories"
 msgstr "மூன்று கதைகள்"
@@ -21523,6 +21322,14 @@ msgstr "இன்று {0}"
 msgid "Today {time}"
 msgstr "இன்று {time}"
 
+#: src/features/homepage/page.tsx
+msgid "Today → Needs you"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Today guides you through setup step by step—start with your resume and add automation only where you want it."
+msgstr ""
+
 #: src/features/career/today.tsx
 msgid "Today status"
 msgstr ""
@@ -21591,16 +21398,28 @@ msgstr "நீங்கள் விண்ணப்பிக்கும் வ�
 msgid "Track application updates and requests from employers in one place."
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Track visits & replies"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "Tracked Link Hub address created"
+msgstr ""
+
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "Tracked portfolio link"
 msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Tracked using Reactive Apply"
 msgstr "Reactive Apply மூலம் கண்காணிக்கப்பட்டது"
 
-#: src/features/homepage/page.tsx
-msgid "Tracker"
+#: src/features/settings/profile.tsx
+msgid "Tracking recruiter visits per application"
 msgstr ""
 
 #: src/features/resume/editor/design/presets.ts
@@ -21661,10 +21480,6 @@ msgstr "குப்பை காலியாக உள்ளது"
 #: src/features/documents/document-actions.tsx
 msgid "Trash was already empty"
 msgstr "குப்பை ஏற்கனவே காலியாக இருந்தது"
-
-#: src/features/homepage/page.tsx
-msgid "Trimmed"
-msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Trimming words"
@@ -21891,6 +21706,10 @@ msgstr "இளஞ்சாம்பல் சைட்பாரும் மெ�
 msgid "Two-factor authentication"
 msgstr "இருபடி அங்கீகாரம்"
 
+#: src/features/homepage/page.tsx
+msgid "Two-page packet · 1.0 / 1 page resume fit"
+msgstr ""
+
 #: src/features/auth/pages/verify-2fa.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/account/security.tsx
@@ -21959,14 +21778,6 @@ msgstr "{0} ஆவணங்களில் {unarchived} காப்பகத்
 msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
 msgstr "{0} ஆவணங்களில் {unarchived} காப்பகத்திலிருந்து மீட்டெடுக்கப்பட்டன. பக்கத்தைப் புதுப்பித்து, காப்பகத்தில் மீதமுள்ளவற்றை மீட்டெடுக்க மீண்டும் முயற்சிக்கவும்."
 
-#: src/features/homepage/page.tsx
-msgid "Under Consideration · Applied"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Under Consideration Default View"
-msgstr ""
-
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"
 msgstr "அடிக்கோடு"
@@ -22017,10 +21828,6 @@ msgstr "பின்னர் செயல்தவிர்க்கும் �
 msgid "Undo resume change"
 msgstr "ரெஸ்யூம் மாற்றத்தை செயல்தவிர்க்கவும்"
 
-#: src/features/homepage/sheet.tsx
-msgid "University of Porto"
-msgstr "University of Porto"
-
 #: src/features/career/offer-entry.tsx
 #: src/features/settings/profile.tsx
 msgid "Unknown"
@@ -22057,10 +21864,6 @@ msgstr "பூட்டை திற"
 #: src/routes/builder/letter/-components/letter-bar.tsx
 msgid "Unlock editing"
 msgstr "எடிட்டிங் திறக்கும்"
-
-#: src/features/homepage/page.tsx
-msgid "Unmatched Quick-Apply Receipt · Northwind"
-msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "unnamed key"
@@ -22181,7 +21984,7 @@ msgid "Usage"
 msgstr "பயன்பாடு"
 
 #: src/features/homepage/page.tsx
-msgid "USD 175k–205k / yr"
+msgid "USD 175k–205k"
 msgstr ""
 
 #. placeholder {0}: fallback.label
@@ -22360,6 +22163,10 @@ msgstr "மாதிரியைப் பயன்படுத்தவும�
 msgid "Use saved version"
 msgstr "சேமித்த பதிப்பைப் பயன்படுத்து"
 
+#: src/features/homepage/page.tsx
+msgid "Use the public tools without an account, keep full manual control, and export your data whenever you like."
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Use the standard heading"
 msgstr "நிலையான தலைப்பைப் பயன்படுத்தவும்"
@@ -22409,6 +22216,10 @@ msgstr "பிசகான எழுத்துருக் குறியீ�
 msgid "Use your LinkedIn export"
 msgstr "உங்கள் LinkedIn ஏற்றுமதியைப் பயன்படுத்து"
 
+#: src/features/settings/profile.tsx
+msgid "Use your saved links in a per-application Link Hub to see when recruiters visit"
+msgstr ""
+
 #: src/features/assistant/conversation.tsx
 msgid "Used"
 msgstr "பயன்படுத்தியவை"
@@ -22444,10 +22255,6 @@ msgstr "முதலாளிப் படிவத் தொகுப்பி�
 #: src/features/settings/ai/web-access.tsx
 msgid "Used when {connectedProvider} can't read a page · no account needed"
 msgstr "{connectedProvider} ஒரு பக்கத்தைப் படிக்க முடியாதபோது பயன்படும் · கணக்கு தேவையில்லை"
-
-#: src/features/homepage/sheet.tsx
-msgid "User research"
-msgstr "பயனர் ஆய்வு"
 
 #. Label for username input on registration form
 #: src/features/auth/pages/register.tsx
@@ -22542,6 +22349,10 @@ msgstr "சரிபார்ப்பு குறியீடு"
 #: src/features/settings/account/profile.tsx
 msgid "Verified"
 msgstr "சரிபார்க்கப்பட்டது"
+
+#: src/features/homepage/page.tsx
+msgid "Verified fact · Queue migration"
+msgstr ""
 
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
@@ -22659,10 +22470,6 @@ msgstr "கடந்த 30 நாட்களில் பார்வைகள�
 msgid "Views per day, {firstLabel} to today. The busiest day had {0}."
 msgstr "{firstLabel} முதல் இன்று வரை நாள்தோறும் பார்வைகள். அதிகபட்ச நாளில் {0} இருந்தன."
 
-#: src/features/homepage/share.tsx
-msgid "Visibility"
-msgstr "தெரிவுநிலை"
-
 #: src/features/resume/share/share-panel.tsx
 msgid "Visitors"
 msgstr "பார்வையாளர்கள்"
@@ -22711,10 +22518,6 @@ msgstr "நேர்காணல் பதிலுக்காகக் கா�
 #: src/features/applications/next-step.ts
 msgid "Waiting to hear back"
 msgstr "பதில் கேட்க காத்திருக்கிறேன்"
-
-#: src/features/homepage/page.tsx
-msgid "Walk through the 5-step tutorial"
-msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "Warmer"
@@ -22805,10 +22608,6 @@ msgstr "வலைப்பக்க முன்னோட்டம்"
 #: src/features/resume/share/share-panel.tsx
 msgid "Web page settings"
 msgstr "வலைப்பக்க அமைப்புகள்"
-
-#: src/features/homepage/page.tsx
-msgid "Web Push sent"
-msgstr ""
 
 #: src/features/ai/usage.tsx
 #: src/features/career/coach-thread.tsx
@@ -23015,10 +22814,6 @@ msgstr "முக்கியமானவை"
 msgid "What matters to you"
 msgstr "உங்களுக்கு முக்கியமானவை"
 
-#: src/features/homepage/page.tsx
-msgid "What Reactive Apply adds on top of Reactive Resume"
-msgstr ""
-
 #: src/features/resume/editor/write/improve.tsx
 msgid "What should change?"
 msgstr "எதை மாற்ற வேண்டும்?"
@@ -23182,17 +22977,9 @@ msgstr "உங்கள் வேலைத் தேடல் பற்றி �
 msgid "What's working"
 msgstr "என்ன வேலை செய்கிறது"
 
-#: src/features/homepage/page.tsx
-msgid "When an employer sends an application confirmation email, Reactive Apply matches it to your saved Draft and promotes it to Applied (Under Consideration) automatically."
-msgstr ""
-
 #: src/features/career/offers.tsx
 msgid "When do they need your answer?"
 msgstr "அவர்களுக்கு உங்கள் பதில் எப்போது தேவை?"
-
-#: src/features/homepage/page.tsx
-msgid "When Hosted Link Hub is enabled, Reactive Apply mints an opaque per-application URL (/u/handle/token) and places it in your PDF headers—either consolidating your profile links or sitting alongside them."
-msgstr ""
 
 #: src/features/career/workspace/coach-starters.ts
 msgid "When should I follow up, and what should I say?"
@@ -23386,11 +23173,6 @@ msgstr "இதில் பணியாற்று"
 msgid "Work that runs on a timer. Results wait in <0>Today</0>; nothing is sent or created for you."
 msgstr "நேரப்படி இயங்கும் பணி. முடிவுகள் <0>இன்று</0> பகுதியில் காத்திருக்கும்; உங்களுக்காக எதுவும் அனுப்பப்படாது, உருவாக்கப்படாது."
 
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
-msgid "Workflow tutorial"
-msgstr ""
-
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
 msgid "Working on a copy made for {0}: the resume it came from is unchanged."
@@ -23418,7 +23200,7 @@ msgid "Workplace not stated"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."
+msgid "Works out of the box—no AI key required to start"
 msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
@@ -23522,6 +23304,10 @@ msgstr "நீங்கள் செய்ததை எழுதுங்கள�
 #: src/features/career/workspace/apply.tsx
 msgid "Write your answer, or draft one from your Knowledge."
 msgstr "உங்கள் பதிலை எழுதுங்கள், அல்லது உங்கள் அறிவுத் தளத்திலிருந்து ஒன்றை வரைவு செய்யுங்கள்."
+
+#: src/features/homepage/page.tsx
+msgid "Write your cover letter by hand or draft with your own AI connection—every suggestion arrives as a numbered proposal you accept, edit, or reject."
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -23763,10 +23549,6 @@ msgstr "உங்கள் விண்ணப்பச் சுயவிவர�
 msgid "Your application tracker"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Your Applications tracker defaults to roles currently Under Consideration (Applied, Screening, Interview, Offer), tucking unsubmitted drafts and closed roles behind quick filter chips."
-msgstr ""
-
 #: src/features/auth/layout.tsx
 msgid "Your applications, connected to your inbox."
 msgstr ""
@@ -23902,6 +23684,10 @@ msgstr "உங்கள் அனுபவம், ஒரு பக்கத்�
 #: src/features/ats-checker/checker.tsx
 msgid "Your file"
 msgstr "உங்கள் கோப்பு"
+
+#: src/features/homepage/page.tsx
+msgid "Your first five minutes after signing in"
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Your focus"
@@ -24067,10 +23853,6 @@ msgstr "உங்கள் ரெஸ்யூம் உரை, தேர்ந�
 msgid "Your resume uses \"I\" and \"my\"."
 msgstr "உங்கள் ரெஸ்யூம் \"I\" மற்றும் \"my\" ஆகியவற்றைப் பயன்படுத்துகிறது."
 
-#: src/features/homepage/share.tsx
-msgid "Your resume, live at"
-msgstr "உங்கள் ரெஸ்யூம், லைவ்"
-
 #: src/features/documents/documents-page.tsx
 msgid "Your resumes and cover letters live here"
 msgstr "உங்கள் ரெஸ்யூம்களும் கவர் கடிதங்களும் இங்கே இருக்கும்"
@@ -24180,11 +23962,6 @@ msgstr "your-api-key"
 #: src/features/resume/editor/write/improve.tsx
 msgid "Yours"
 msgstr "உங்களுடையது"
-
-#. placeholder {0}: templateNames[step] ?? ""
-#: src/features/homepage/design.tsx
-msgid "Yours · {0}"
-msgstr "உங்களுடையது · {0}"
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Zoom"

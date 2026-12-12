@@ -7,12 +7,14 @@ import { Linking, View } from "react-native";
 import { parseDiscoverySettings } from "@reactive-resume/schema/job-feed";
 import { client } from "@/api/client";
 import { getAccountScope, useSession } from "@/auth/session";
+import { useAccount, useProfile } from "@/data";
 import { Button, Chip, ListRow, PushScreen, SectionHeading, Switch, Text, TextField, showToast } from "@/ui";
 
 export function ApplicantSettingsScreen() {
 	const scope = getAccountScope();
 	const cache = useQueryClient();
 	const session = useSession();
+	const appProfile = useProfile();
 	const profile = useQuery({
 		queryKey: ["applicant-profile", scope],
 		queryFn: () => client.career.profile(undefined, { context: { scope: scope ?? undefined } }),
@@ -157,7 +159,9 @@ export function ApplicantSettingsScreen() {
 				/>
 				<Text>{t`Manage browser push alerts in the browser where you want to receive them.`}</Text>
 			</View>
-			{hub.data !== undefined && <NativeLinkHub initial={hub.data} />}
+			{hub.data !== undefined && !(hub.data === null && appProfile.isLoading) && (
+				<NativeLinkHub initial={hub.data} appProfile={appProfile.data ?? null} />
+			)}
 			{profile.data && <NativeDiscovery initial={profile.data} />}
 		</PushScreen>
 	);
@@ -234,17 +238,49 @@ function NativeDiscovery({ initial }: NativeDiscoveryProps) {
 	);
 }
 
-type NativeLinkHubProps = { initial: RouterOutput["linkHub"]["getMine"] };
-function NativeLinkHub({ initial }: NativeLinkHubProps) {
+function suggestHandle(raw?: string | null): string {
+	if (!raw) return "";
+	const cleaned = raw
+		.trim()
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-+|-+$/g, "")
+		.slice(0, 30)
+		.replace(/-+$/, "");
+	return cleaned.length >= 3 ? cleaned : "";
+}
+
+type NativeLinkHubProps = {
+	initial: RouterOutput["linkHub"]["getMine"];
+	appProfile: ReturnType<typeof useProfile>["data"];
+};
+function NativeLinkHub({ initial, appProfile }: NativeLinkHubProps) {
 	const scope = getAccountScope();
+	const account = useAccount();
 	const cache = useQueryClient();
-	const [handle, setHandle] = useState(initial?.handle ?? "");
-	const [name, setName] = useState(initial?.displayName ?? "");
+	const profileData = appProfile?.data;
+	const profileName = [profileData?.givenName, profileData?.familyName].filter(Boolean).join(" ").trim();
+	const profileLinks = profileData?.links ?? [];
+	const [handle, setHandle] = useState(
+		() => initial?.handle || suggestHandle(account.data?.username) || suggestHandle(profileName || account.data?.name),
+	);
+	const [name, setName] = useState(() => initial?.displayName || profileName || account.data?.name?.trim() || "");
 	const [headline, setHeadline] = useState(initial?.headline ?? "");
 	const [enabled, setEnabled] = useState(initial?.enabled ?? false);
 	const [mode, setMode] = useState<"alongside" | "consolidate">(initial?.headerMode ?? "alongside");
-	const [items, setItems] = useState(
-		initial?.items.map(({ id, label, url, skillTags, icon }) => ({ id, label, url, skillTags, icon })) ?? [],
+	const [items, setItems] = useState(() =>
+		initial
+			? initial.items.map(({ id, label, url, skillTags, icon }) => ({ id, label, url, skillTags, icon }))
+			: profileLinks.slice(0, 25).map((link, index) => ({
+					id: `${Date.now()}-${index}`,
+					label: link.label,
+					url: link.url,
+					skillTags: [] as string[],
+					icon: null as string | null,
+				})),
+	);
+	const unimportedLinks = profileLinks.filter(
+		(candidate) => !items.some((existing) => existing.url.trim().toLowerCase() === candidate.url.trim().toLowerCase()),
 	);
 	const save = useMutation({
 		mutationFn: () =>
@@ -293,6 +329,23 @@ function NativeLinkHub({ initial }: NativeLinkHubProps) {
 						setItems([...items, { id: String(Date.now()), label: "", url: "", skillTags: [], icon: null }])
 					}
 				/>
+				{unimportedLinks.length > 0 && items.length < 25 && (
+					<Button
+						label={t`Import links from Application profile`}
+						onPress={() =>
+							setItems([
+								...items,
+								...unimportedLinks.slice(0, 25 - items.length).map((link, index) => ({
+									id: `${Date.now()}-${index}`,
+									label: link.label,
+									url: link.url,
+									skillTags: [] as string[],
+									icon: null as string | null,
+								})),
+							])
+						}
+					/>
+				)}
 				<Button label={t`Save Link Hub`} tone="primary" disabled={save.isPending} onPress={() => save.mutate()} />
 				{initial?.publicUrl && (
 					<Button label={t`Preview Link Hub`} onPress={() => void Linking.openURL(initial.publicUrl)} />

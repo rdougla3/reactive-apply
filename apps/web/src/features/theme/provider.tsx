@@ -75,6 +75,10 @@ export function ThemeProvider({ children, theme }: Props) {
 	return <ThemeContext value={{ theme, resolvedTheme, setTheme, toggleTheme }}>{children}</ThemeContext>;
 }
 
+export function useOptionalTheme() {
+	return use(ThemeContext);
+}
+
 export function useTheme() {
 	const value = use(ThemeContext);
 

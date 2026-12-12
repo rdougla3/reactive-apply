@@ -110,10 +110,20 @@ msgstr "{0, plural, one {# เอกสาร} other {# เอกสาร}}"
 msgid "{0, plural, one {# entry} other {# entries}}"
 msgstr "{0, plural, one {# รายการ} other {# รายการ}}"
 
+#. placeholder {0}: ref.openCount
+#: src/features/workspace/ApplyScreen.tsx
+msgid "{0, plural, one {# human open} other {# human opens}}"
+msgstr ""
+
 #. placeholder {0}: counts.letters
 #: src/features/settings/sign-out-copy.ts
 msgid "{0, plural, one {# letter} other {# letters}}"
 msgstr "{0, plural, other {จดหมาย # ฉบับ}}"
+
+#. placeholder {0}: ref.clickCount
+#: src/features/workspace/ApplyScreen.tsx
+msgid "{0, plural, one {# link click} other {# link clicks}}"
+msgstr ""
 
 #. placeholder {0}: link.openCommentCount
 #: src/features/builder/share/activity-model.ts
@@ -2231,6 +2241,10 @@ msgstr "คัดลอกลิงก์สาธารณะไม่ได้
 msgid "Couldn't copy the resume. Try again."
 msgstr "คัดลอกประวัติย่อไม่ได้ ลองอีกครั้ง"
 
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Couldn't create Link Hub address. Try again."
+msgstr ""
+
 #: src/features/documents/new.tsx
 msgid "Couldn't create the document. Try again."
 msgstr "สร้างเอกสารไม่ได้ ลองอีกครั้ง"
@@ -2661,6 +2675,10 @@ msgstr ""
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "กำลังสร้างเรซูเม่"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Creating tracked link…"
+msgstr ""
 
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Curated roles matched to your preferences"
@@ -3967,6 +3985,10 @@ msgstr "ยกเลิกการนำเข้าแล้ว ไฟล์�
 msgid "Import from CSV"
 msgstr "นำเข้าจาก CSV"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import links from Application profile"
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "นำเข้าหรือสร้างเรซูเม่"
@@ -4464,6 +4486,10 @@ msgstr "คัดลอกลิงก์ไปยังคลิปบอร์
 #: src/features/builder/share/activity-screen.tsx
 msgid "Link expires"
 msgstr "ลิงก์หมดอายุ"
+
+#: src/features/settings/ProfileScreen.tsx
+msgid "Link Hub"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Link Hub saved"
@@ -5287,6 +5313,10 @@ msgstr "ยังไม่มีข้อเสนอแก้ไข"
 #: src/auth/messages.ts
 msgid "No Reactive Apply server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
 msgstr "ไม่มีเซิร์ฟเวอร์ Reactive Apply ตอบตามที่อยู่นี้ ตรวจสอบการสะกดหรือถามผู้ดูแลระบบของคุณว่าเซิร์ฟเวอร์อนุญาตให้ลงชื่อเข้าใช้แอปหรือไม่"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "No recruiter visits yet"
+msgstr ""
 
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
@@ -7298,9 +7328,17 @@ msgstr "ตั้งค่า AI ในการตั้งค่าเพื�
 msgid "Set up AI to match each requirement to your resume and Knowledge."
 msgstr "ตั้งค่า AI เพื่อเทียบแต่ละข้อกำหนดกับเรซูเม่และคลังความรู้"
 
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Set up Link Hub to see when recruiters visit"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "Set up web search in Settings before enabling discovery. AI is not required."
 msgstr "ตั้งค่าการค้นหาเว็บในการตั้งค่าก่อนเปิดใช้งานการค้นพบ ไม่จำเป็นต้องใช้ AI"
+
+#: src/features/settings/ProfileScreen.tsx
+msgid "Set up with your profile links to see recruiter visits"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Set your preferences"
@@ -7856,6 +7894,10 @@ msgstr "ถ่ายภาพ"
 #: src/features/workspace/PrepScreen.tsx
 msgid "Tap to copy"
 msgstr "แตะเพื่อคัดลอก"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Tap to create this application's Link Hub address"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Target roles, separated by commas"
@@ -8454,6 +8496,18 @@ msgstr "ติดตามงานแรกของคุณ"
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Tracked Link Hub address created"
+msgstr ""
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Tracked portfolio link"
+msgstr ""
+
+#: src/features/settings/ProfileScreen.tsx
+msgid "Tracking recruiter visits per application"
 msgstr ""
 
 #: src/features/builder/design/presets.ts

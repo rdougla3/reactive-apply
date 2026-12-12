@@ -110,10 +110,20 @@ msgstr "{0, plural, one {# ଡକ୍ୟୁମେଣ୍ଟ୍} other {# ଡକ୍
 msgid "{0, plural, one {# entry} other {# entries}}"
 msgstr "{0, plural, one {# ଏଣ୍ଟ୍ରି} other {# ଏଣ୍ଟ୍ରି}}"
 
+#. placeholder {0}: ref.openCount
+#: src/features/workspace/ApplyScreen.tsx
+msgid "{0, plural, one {# human open} other {# human opens}}"
+msgstr ""
+
 #. placeholder {0}: counts.letters
 #: src/features/settings/sign-out-copy.ts
 msgid "{0, plural, one {# letter} other {# letters}}"
 msgstr "{0, plural, one {# ପତ୍ର} other {# ପତ୍ର}}"
+
+#. placeholder {0}: ref.clickCount
+#: src/features/workspace/ApplyScreen.tsx
+msgid "{0, plural, one {# link click} other {# link clicks}}"
+msgstr ""
 
 #. placeholder {0}: link.openCommentCount
 #: src/features/builder/share/activity-model.ts
@@ -2234,6 +2244,10 @@ msgstr "ସାର୍ବଜନୀନ ଲିଙ୍କ କପି ହେଲା ନ�
 msgid "Couldn't copy the resume. Try again."
 msgstr "ରେଜ୍ୟୁମେ କପି କରିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
 
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Couldn't create Link Hub address. Try again."
+msgstr ""
+
 #: src/features/documents/new.tsx
 msgid "Couldn't create the document. Try again."
 msgstr "ଡକ୍ୟୁମେଣ୍ଟ୍ ସୃଷ୍ଟି କରିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
@@ -2664,6 +2678,10 @@ msgstr ""
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "ରେଜ୍ୟୁମେ ତିଆରି ହେଉଛି"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Creating tracked link…"
+msgstr ""
 
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Curated roles matched to your preferences"
@@ -3974,6 +3992,10 @@ msgstr "ଆମଦାନି ବାତିଲ୍। ଫାଇଲ୍ ସୁରକ୍
 msgid "Import from CSV"
 msgstr "CSV ରୁ ଆମଦାନି କରନ୍ତୁ |"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import links from Application profile"
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "ଏକ ରେଜୁମ୍ ଆମଦାନୀ କରନ୍ତୁ କିମ୍ବା ସୃଷ୍ଟି କରନ୍ତୁ |"
@@ -4471,6 +4493,10 @@ msgstr "ଲିଙ୍କ କ୍ଲିପବୋର୍ଡକୁ କପି ହେଲ
 #: src/features/builder/share/activity-screen.tsx
 msgid "Link expires"
 msgstr "ଲିଙ୍କ୍ ଅବଧି"
+
+#: src/features/settings/ProfileScreen.tsx
+msgid "Link Hub"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Link Hub saved"
@@ -5295,6 +5321,10 @@ msgstr "ଏଯାଏଁ ପ୍ରସ୍ତାବିତ ସମ୍ପାଦନ ନ
 #: src/auth/messages.ts
 msgid "No Reactive Apply server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
 msgstr "ଏହି ଠିକଣାରେ କୌଣସି Reactive Apply ସର୍ଭର୍ ଉତ୍ତର ଦେଲାନାହିଁ। ବନାନ ଯାଞ୍ଚ କରନ୍ତୁ କିମ୍ବା ଆପ୍‌ରୁ ସାଇନ୍ ଇନ୍ ଅନୁମତି ବିଷୟରେ ପ୍ରଶାସକଙ୍କୁ ପଚାରନ୍ତୁ।"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "No recruiter visits yet"
+msgstr ""
 
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
@@ -7307,9 +7337,17 @@ msgstr "ପ୍ରସ୍ତୁତି ପାଇଁ ସେଟିଂସରେ AI ସ
 msgid "Set up AI to match each requirement to your resume and Knowledge."
 msgstr "ଆବଶ୍ୟକତା ରେଜ୍ୟୁମେ ଓ ଜ୍ଞାନ ସହ ମେଳାଇବାକୁ AI ସଜାଡ଼ନ୍ତୁ।"
 
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Set up Link Hub to see when recruiters visit"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "Set up web search in Settings before enabling discovery. AI is not required."
 msgstr "ଆବିଷ୍କାର ଚାଲୁ କରିବା ପୂର୍ବରୁ ସେଟିଂସ୍‌ରେ ୱେବ୍ ସନ୍ଧାନ ସେଟଅପ୍ କରନ୍ତୁ। AI ଆବଶ୍ୟକ ନାହିଁ।"
+
+#: src/features/settings/ProfileScreen.tsx
+msgid "Set up with your profile links to see recruiter visits"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Set your preferences"
@@ -7867,6 +7905,10 @@ msgstr "ଫଟୋ ଉଠାନ୍ତୁ"
 #: src/features/workspace/PrepScreen.tsx
 msgid "Tap to copy"
 msgstr "କପି ପାଇଁ ଟ୍ୟାପ୍"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Tap to create this application's Link Hub address"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Target roles, separated by commas"
@@ -8466,6 +8508,18 @@ msgstr "ତୁମର ପ୍ରଥମ କାମ ଟ୍ରାକ୍ କର |"
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Tracked Link Hub address created"
+msgstr ""
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Tracked portfolio link"
+msgstr ""
+
+#: src/features/settings/ProfileScreen.tsx
+msgid "Tracking recruiter visits per application"
 msgstr ""
 
 #: src/features/builder/design/presets.ts

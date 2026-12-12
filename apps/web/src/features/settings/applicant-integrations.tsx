@@ -3,6 +3,7 @@ import type { CareerProfileData } from "@reactive-resume/schema/career";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouteContext } from "@tanstack/react-router";
 import { useEffect, useId, useState } from "react";
 import { parseDiscoverySettings } from "@reactive-resume/schema/job-feed";
 import { Button } from "@reactive-resume/ui/components/button";
@@ -17,20 +18,32 @@ import { toastError } from "@/libs/error-message";
 import { client, orpc } from "@/libs/orpc/client";
 
 export function ApplicantIntegrations() {
+	const { session } = useRouteContext({ from: "/dashboard" });
 	const profile = useQuery(orpc.career.profile.queryOptions());
+	const appProfile = useQuery(
+		orpc.applicationProfile?.get?.queryOptions?.() ?? {
+			queryKey: ["applicationProfile", "get"],
+			queryFn: () => Promise.resolve(null),
+			enabled: false,
+		},
+	);
 	const hub = useQuery(orpc.linkHub.getMine.queryOptions({ input: {} }));
 	return (
 		<>
 			<MailSettings />
-			<SettingsSection title={<Trans>Hosted Link Hub</Trans>}>
+			<SettingsSection
+				id="link-hub"
+				title={<Trans>Hosted Link Hub</Trans>}
+				description={<Trans>Give each application its own portfolio link and see when recruiters visit.</Trans>}
+			>
 				{hub.isError ? (
 					<CareerLoadError onRetry={() => void hub.refetch()} />
-				) : hub.isPending ? (
+				) : hub.isPending || (hub.data === null && appProfile.isLoading) ? (
 					<p>
 						<Trans>Loading…</Trans>
 					</p>
 				) : (
-					<LinkHubForm initial={hub.data} />
+					<LinkHubForm initial={hub.data} appProfile={appProfile.data ?? null} user={session?.user} />
 				)}
 			</SettingsSection>
 			<SettingsSection title={<Trans>Job discovery filters</Trans>}>
@@ -136,16 +149,48 @@ function DiscoverySettingsForm({ initial }: DiscoverySettingsFormProps) {
 	);
 }
 
-type LinkHubFormProps = { initial: RouterOutput["linkHub"]["getMine"] };
-function LinkHubForm({ initial }: LinkHubFormProps) {
+function suggestHandle(raw?: string | null): string {
+	if (!raw) return "";
+	const cleaned = raw
+		.trim()
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-+|-+$/g, "")
+		.slice(0, 30)
+		.replace(/-+$/, "");
+	return cleaned.length >= 3 ? cleaned : "";
+}
+
+type LinkHubFormProps = {
+	initial: RouterOutput["linkHub"]["getMine"];
+	appProfile?: RouterOutput["applicationProfile"]["get"] | null | undefined;
+	user?: { name?: string | null; username?: string | null } | null | undefined;
+};
+function LinkHubForm({ initial, appProfile, user }: LinkHubFormProps) {
 	const id = useId();
-	const [handle, setHandle] = useState(initial?.handle ?? "");
-	const [displayName, setDisplayName] = useState(initial?.displayName ?? "");
+	const profileName = [appProfile?.data.givenName, appProfile?.data.familyName].filter(Boolean).join(" ").trim();
+	const profileLinks = appProfile?.data.links ?? [];
+	const [handle, setHandle] = useState(
+		() => initial?.handle || suggestHandle(user?.username) || suggestHandle(profileName || user?.name),
+	);
+	const [displayName, setDisplayName] = useState(() => initial?.displayName || profileName || user?.name?.trim() || "");
 	const [headline, setHeadline] = useState(initial?.headline ?? "");
 	const [enabled, setEnabled] = useState(initial?.enabled ?? false);
 	const [headerMode, setHeaderMode] = useState<"consolidate" | "alongside">(initial?.headerMode ?? "alongside");
-	const [items, setItems] = useState(
-		initial?.items.map(({ id, label, url, skillTags, icon }) => ({ id, label, url, skillTags, icon })) ?? [],
+	const [items, setItems] = useState(() =>
+		initial
+			? initial.items.map(({ id, label, url, skillTags, icon }) => ({ id, label, url, skillTags, icon }))
+			: profileLinks.slice(0, 25).map((link) => ({
+					id: crypto.randomUUID(),
+					label: link.label,
+					url: link.url,
+					skillTags: [] as string[],
+					icon: null as string | null,
+				})),
+	);
+
+	const unimportedLinks = profileLinks.filter(
+		(candidate) => !items.some((existing) => existing.url.trim().toLowerCase() === candidate.url.trim().toLowerCase()),
 	);
 	const cache = useQueryClient();
 	const save = useMutation({
@@ -231,14 +276,36 @@ function LinkHubForm({ initial }: LinkHubFormProps) {
 					</Button>
 				</div>
 			))}
-			<Button
-				variant="secondary"
-				className="justify-self-start"
-				disabled={items.length >= 25}
-				onClick={() => setItems([...items, { id: crypto.randomUUID(), label: "", url: "", skillTags: [], icon: null }])}
-			>
-				<Trans>Add link</Trans>
-			</Button>
+			<div className="flex flex-wrap items-center gap-2">
+				<Button
+					variant="secondary"
+					disabled={items.length >= 25}
+					onClick={() =>
+						setItems([...items, { id: crypto.randomUUID(), label: "", url: "", skillTags: [], icon: null }])
+					}
+				>
+					<Trans>Add link</Trans>
+				</Button>
+				{unimportedLinks.length > 0 && items.length < 25 && (
+					<Button
+						variant="secondary"
+						onClick={() =>
+							setItems([
+								...items,
+								...unimportedLinks.slice(0, 25 - items.length).map((link) => ({
+									id: crypto.randomUUID(),
+									label: link.label,
+									url: link.url,
+									skillTags: [] as string[],
+									icon: null as string | null,
+								})),
+							])
+						}
+					>
+						<Trans>Import links from Application profile</Trans>
+					</Button>
+				)}
+			</div>
 			<Button type="submit" className="justify-self-start" disabled={save.isPending}>
 				<Trans>Save Link Hub</Trans>
 			</Button>

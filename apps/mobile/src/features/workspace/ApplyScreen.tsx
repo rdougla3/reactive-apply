@@ -1,12 +1,15 @@
-import { t } from "@lingui/core/macro";
+import { plural, t } from "@lingui/core/macro";
 // W2 · Apply. Before applying: a checklist (Resume, Letter, Answers, Where to apply) with Open the form and Mark as
 // applied, which opens the same "What did you send?" step as J7. After: exactly what was sent, frozen as versions.
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Clipboard from "expo-clipboard";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { openBrowserAsync } from "expo-web-browser";
 import { useState } from "react";
 import { View } from "react-native";
 import { useWorkspace } from "./shared";
+import { client } from "@/api/client";
+import { getAccountScope } from "@/auth/session";
 import { useApplicationWorkspace, useLetter, useResumeVersions } from "@/data";
 import { sentStepHref } from "@/features/applications/actions";
 import { LinkDocumentSheet } from "@/features/applications/detail-sheets";
@@ -174,9 +177,9 @@ export function ApplyScreen() {
 					secondary={where ? host(where) : t`Add the application link`}
 					leading={<IconTile icon="globe-simple" />}
 					trailing="external"
-					last
 					onPress={where ? () => void openBrowserAsync(where) : undefined}
 				/>
+				<MobileLinkHubRow applicationId={app.id} onCopy={copy} />
 				{sent && followUp ? (
 					<>
 						<SectionHeading title={t`Next`} />
@@ -226,5 +229,80 @@ export function ApplyScreen() {
 				</BottomSheet>
 			) : null}
 		</>
+	);
+}
+
+function MobileLinkHubRow({
+	applicationId,
+	onCopy,
+}: {
+	applicationId: string;
+	onCopy: (text: string) => Promise<void>;
+}) {
+	const router = useRouter();
+	const scope = getAccountScope();
+	const cache = useQueryClient();
+	const live = Boolean(scope && !storyboard);
+	const hub = useQuery({
+		queryKey: ["applicant-hub", scope],
+		queryFn: () => client.linkHub.getMine({}, { context: { scope: scope ?? undefined } }),
+		enabled: live,
+	});
+	const enabled = Boolean(hub.data?.enabled);
+	const engagement = useQuery({
+		queryKey: ["applicant-hub-engagement", scope, applicationId],
+		queryFn: () => client.linkHub.applicationEngagement({ applicationId }, { context: { scope: scope ?? undefined } }),
+		enabled: live && enabled,
+	});
+	const mint = useMutation({
+		mutationFn: () => client.linkHub.mintApplicationRef({ applicationId }, { context: { scope: scope ?? undefined } }),
+		onSuccess: async () => {
+			await cache.invalidateQueries({ queryKey: ["applicant-hub-engagement", scope, applicationId] });
+			showToast({ message: t`Tracked Link Hub address created` });
+		},
+		onError: () => showToast({ message: t`Couldn't create Link Hub address. Try again.` }),
+	});
+
+	if (!live || !hub.isSuccess || !enabled) {
+		return (
+			<ListRow
+				title={t`Tracked portfolio link`}
+				secondary={t`Set up Link Hub to see when recruiters visit`}
+				leading={<IconTile icon="link-simple" />}
+				trailing="caret"
+				last
+				onPress={() => router.push("/settings/applicant")}
+			/>
+		);
+	}
+
+	const ref = engagement.data;
+	if (!ref) {
+		return (
+			<ListRow
+				title={t`Tracked portfolio link`}
+				secondary={mint.isPending ? t`Creating tracked link…` : t`Tap to create this application's Link Hub address`}
+				leading={<IconTile icon="link-simple" />}
+				trailing="caret"
+				last
+				onPress={mint.isPending ? undefined : () => mint.mutate()}
+			/>
+		);
+	}
+
+	const visits =
+		ref.openCount === 0 && ref.clickCount === 0
+			? t`No recruiter visits yet`
+			: `${plural(ref.openCount, { one: "# human open", other: "# human opens" })} · ${plural(ref.clickCount, { one: "# link click", other: "# link clicks" })}`;
+
+	return (
+		<ListRow
+			title={t`Tracked portfolio link`}
+			secondary={`${visits} · ${host(ref.url)}`}
+			leading={<IconTile icon="link-simple" />}
+			last
+			onPress={() => router.push("/settings/applicant")}
+			trailing={<Button label={t`Copy`} icon="copy" tone="secondary" size="sm" onPress={() => void onCopy(ref.url)} />}
+		/>
 	);
 }
