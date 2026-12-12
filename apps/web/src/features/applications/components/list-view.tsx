@@ -215,13 +215,14 @@ export function ApplicationList({ applications, showClosed, onTagSelect, footer 
 		</DataTableHeaderCell>
 	);
 
+	const wide = breakpoint === "wide";
 	const row = (application: ApplicationSummary) => (
 		<ApplicationRow
 			key={application.id}
 			application={application}
 			lane={getDisplayLane(lanes, application)}
 			phone={phone}
-			wide={breakpoint === "desktop" || breakpoint === "wide"}
+			wide={wide}
 			selecting={selecting}
 			checked={checked.has(application.id)}
 			onCheck={toggleRow}
@@ -255,11 +256,7 @@ export function ApplicationList({ applications, showClosed, onTagSelect, footer 
 					)}
 				</>
 			) : (
-				<DataTable
-					aria-label={t`Applications`}
-					columns={breakpoint === "tablet" ? COLUMNS.narrow : COLUMNS.full}
-					className="mt-3"
-				>
+				<DataTable aria-label={t`Applications`} columns={wide ? COLUMNS.full : COLUMNS.narrow} className="mt-3">
 					<DataTableHead>
 						<DataTableRow variant="header" className="group/row">
 							<DataTableHeaderCell className="justify-center">
@@ -279,7 +276,7 @@ export function ApplicationList({ applications, showClosed, onTagSelect, footer 
 								<Trans>Stage</Trans>
 							</DataTableHeaderCell>
 							{header("next", t`Next step`)}
-							{breakpoint !== "tablet" && (
+							{wide && (
 								<>
 									<DataTableHeaderCell>
 										<Trans>Sent</Trans>

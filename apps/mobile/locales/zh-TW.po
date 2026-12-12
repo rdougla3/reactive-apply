@@ -174,13 +174,6 @@ msgstr "{0}（副本）"
 msgid "{0} (mine)"
 msgstr "{0}(我的)"
 
-#. placeholder {0}: job.currency
-#. placeholder {1}: job.salaryMin ?? "?"
-#. placeholder {2}: job.salaryMax ?? "?"
-#: src/features/job-feed/feed.tsx
-msgid "{0} {1}–{2} / year"
-msgstr ""
-
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -1749,6 +1742,11 @@ msgstr "選擇連線"
 msgid "Choose a connection before sending."
 msgstr "傳送前請選取連線。"
 
+#: src/features/applications/detail-sheets.tsx
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Choose a cover letter"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Choose a file"
 msgstr "選擇一個文件"
@@ -1776,6 +1774,11 @@ msgstr "選取 PDF、Word、JSON 或 LinkedIn ZIP 檔案。你的檔案會保留
 #: src/data/builder.ts
 msgid "Choose a photo up to 10 MB."
 msgstr "請選取不超過 10 MB 的照片。"
+
+#: src/features/applications/detail-sheets.tsx
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Choose a resume"
+msgstr "選擇履歷"
 
 #: src/api/ai-consent.ts
 msgid "Choose a tested AI provider before sharing data."
@@ -2241,12 +2244,16 @@ msgid "Couldn't delete this provider. Try again."
 msgstr "無法刪除此供應商。請重試。"
 
 #: src/features/job-feed/feed.tsx
-msgid "Couldn't dismiss this job. Try again."
+msgid "Couldn't dismiss this role. Try again."
 msgstr ""
 
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "無法下載全部文件。已完成的檔案會保留。請重試。"
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't draft this role. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -2297,10 +2304,6 @@ msgstr "無法載入已連接的應用程式。請重試。"
 msgid "Couldn't load integrations. Try again."
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't load jobs. Try again."
-msgstr ""
-
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't load opportunities right now."
 msgstr ""
@@ -2308,6 +2311,10 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "無法載入或儲存履歷事實。請重試。"
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load roles. Try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Couldn't load the document. Try again."
@@ -2449,7 +2456,7 @@ msgid "Couldn't restore the item. Try again."
 msgstr "無法還原項目。請重試。"
 
 #: src/features/job-feed/feed.tsx
-msgid "Couldn't restore this job. Try again."
+msgid "Couldn't restore this role. Try again."
 msgstr ""
 
 #: src/features/builder/preview/preview-screen.tsx
@@ -2489,7 +2496,6 @@ msgstr "無法儲存錄取通知。請檢查條款後重試。"
 msgid "Couldn't save the timezone. Try again."
 msgstr "無法儲存時區。請再試一次。"
 
-#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
@@ -2946,7 +2952,7 @@ msgid "Dismiss"
 msgstr "關閉"
 
 #: src/features/job-feed/feed.tsx
-msgid "Dismiss selected jobs"
+msgid "Dismiss selected"
 msgstr ""
 
 #: src/features/today/screen.tsx
@@ -2964,6 +2970,10 @@ msgstr "文件"
 #: src/features/documents/actions.tsx
 msgid "Document actions"
 msgstr "文件操作"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Document options"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
@@ -4146,10 +4156,6 @@ msgstr "求職網站和 12 家公司網站"
 msgid "Job discovery filters"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Job dismissed"
-msgstr ""
-
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
 msgstr "職位連結或職位發布文本"
@@ -4504,7 +4510,6 @@ msgstr "列出您使用的工具和技術。招募人員搜尋技能的頻率高
 msgid "Loading connection request…"
 msgstr "正在載入連線請求…"
 
-#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
@@ -4512,6 +4517,10 @@ msgstr ""
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "傳送前正在載入知識庫…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading roles…"
+msgstr ""
 
 #: src/features/applications/detail-sheets.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -4687,7 +4696,7 @@ msgstr ""
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
-msgid "Matched jobs"
+msgid "Matched roles"
 msgstr ""
 
 #. placeholder {0}: matches.slice(0, 3).join(" · ")
@@ -4980,14 +4989,6 @@ msgstr "更窄"
 msgid "Native, fluent, conversational…"
 msgstr "母語、流利、日常交流…"
 
-#: src/features/workspace/ApplyScreen.tsx
-msgid "Needs work · link a letter"
-msgstr "需要完善 · 關聯求職信"
-
-#: src/features/workspace/ApplyScreen.tsx
-msgid "Needs work · link a resume"
-msgstr "需要完善 · 關聯履歷"
-
 #: src/features/today/screen.tsx
 msgid "Needs you"
 msgstr "需要您處理"
@@ -5075,6 +5076,10 @@ msgstr "新推薦人"
 #: src/features/system/content.ts
 msgid "New resume"
 msgstr "新履歷"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "New resume or letter"
+msgstr ""
 
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
@@ -5243,12 +5248,12 @@ msgstr "沒有相符的文件"
 msgid "No matching jobs yet"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
-msgstr ""
-
 #: src/features/job-feed/RolesScreen.tsx
 msgid "No matching roles for this filter."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "No matching roles yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5350,6 +5355,14 @@ msgstr "沒有工作經驗顯示"
 #: src/features/public/ats-messages.ts
 msgid "No work-experience section was found."
 msgstr "未找到工作經歷部分。"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "None selected · optional"
+msgstr ""
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "None selected · tap to choose"
+msgstr ""
 
 #: src/features/workspace/PracticeScreen.tsx
 msgid "None yet"
@@ -6837,6 +6850,10 @@ msgstr "正確的"
 msgid "Role"
 msgstr "職位"
 
+#: src/features/job-feed/feed.tsx
+msgid "Role dismissed"
+msgstr ""
+
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
 msgstr ""
@@ -6959,7 +6976,6 @@ msgstr "儲存面試"
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
-#: src/features/job-feed/feed.tsx
 msgid "Save job"
 msgstr "保存工作"
 
@@ -6970,10 +6986,6 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
 msgstr "儲存所選事實"
-
-#: src/features/job-feed/feed.tsx
-msgid "Save selected jobs"
-msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
@@ -7122,14 +7134,14 @@ msgstr "搜尋所有內容"
 msgid "Search facts"
 msgstr "搜尋事實"
 
-#: src/features/job-feed/feed.tsx
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Search jobs"
-msgstr ""
-
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
 msgstr "搜尋徵才資訊"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Search roles"
+msgstr ""
 
 #: src/features/settings/TimezoneScreen.tsx
 msgid "Search timezones"
@@ -7542,10 +7554,6 @@ msgstr "有些字形脫離這份檔案後就沒有意義了。"
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "部分職缺資訊無法讀取。請填寫職位和公司，或貼上單一職缺的公告文字。"
 
-#: src/features/job-feed/feed.tsx
-msgid "Some jobs couldn't be updated. Try the selected jobs again."
-msgstr ""
-
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "有些行的儲存順序和閱讀順序不一致。"
@@ -7553,6 +7561,10 @@ msgstr "有些行的儲存順序和閱讀順序不一致。"
 #: src/features/career/resume-facts.tsx
 msgid "Some resume text was left out; add other facts yourself."
 msgstr "部分履歷文字已略過；其他事實請自行新增。"
+
+#: src/features/job-feed/feed.tsx
+msgid "Some roles couldn't be updated. Try the selected roles again."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
@@ -7807,8 +7819,13 @@ msgstr "標籤，以逗號分隔"
 msgid "Tags…"
 msgstr "標籤..."
 
+#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Tailor & draft"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft selected"
 msgstr ""
 
 #: src/features/documents/actions.tsx
@@ -8901,7 +8918,7 @@ msgid "Web discovery"
 msgstr ""
 
 #: src/features/job-feed/feed.tsx
-msgid "Web discovery is deferred. Collected jobs remain available."
+msgid "Web discovery is deferred. Collected roles remain available."
 msgstr ""
 
 #: src/features/builder/share/share-screen.tsx
@@ -9048,7 +9065,7 @@ msgid "Why do you want this role at {company}?"
 msgstr "您為什麼想在 {company} 擔任這個職位？"
 
 #: src/features/job-feed/feed.tsx
-msgid "Why this job?"
+msgid "Why this role?"
 msgstr ""
 
 #: src/features/builder/design/presets.ts
@@ -9219,7 +9236,7 @@ msgid "You're offline. Your changes are kept on this device."
 msgstr "你已離線。變更保留在此裝置上。"
 
 #: src/features/today/screen.tsx
-msgid "You're up to date. Matched jobs, reminders and finished briefings appear here."
+msgid "You're up to date. Matched roles, reminders and finished briefings appear here."
 msgstr ""
 
 #: src/features/today/screen.tsx
@@ -9274,6 +9291,7 @@ msgstr "您的數據"
 msgid "Your dates are written several different ways."
 msgstr "您的日期寫法不統一，用了好幾種不同的方式。"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/today/mail.tsx
 msgid "your email account"
 msgstr ""

@@ -758,13 +758,6 @@ msgstr "{0} (പകർപ്പ്)"
 msgid "{0} (mine)"
 msgstr "{0} (എൻ്റേത്)"
 
-#. placeholder {0}: job.currency
-#. placeholder {1}: job.salaryMin ?? "?"
-#. placeholder {2}: job.salaryMax ?? "?"
-#: src/features/job-feed/recommended-feed.tsx
-msgid "{0} {1}–{2} / year"
-msgstr ""
-
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2230,10 +2223,6 @@ msgstr "പിന്നീട് നിങ്ങൾ മറന്ന ഒരു �
 #: src/features/documents/import/import-page.tsx
 msgid "A file exported from this app, version 4 included. Comes in exactly as it is."
 msgstr "ഈ ആപ്പിൽ നിന്ന് എക്സ്പോർട്ട് ചെയ്ത ഫയൽ, പതിപ്പ് 4 ഉൾപ്പെടെ. അതേപടി വരും."
-
-#: src/features/career/workspace/preparation.tsx
-msgid "A file is a PDF up to 10 MB that you wrote elsewhere."
-msgstr "നിങ്ങൾ മറ്റെവിടെയോ എഴുതിയ 10 MB വരെയുള്ള PDF ആണ് ഫയൽ."
 
 #: src/features/career/workspace/fit-local.tsx
 #: src/features/career/workspace/fit.tsx
@@ -3906,6 +3895,10 @@ msgstr "ഒരു ഫയൽ അറ്റാച്ചുചെയ്യുക"
 #: src/features/assistant/conversation.tsx
 msgid "Attach a file instead"
 msgstr "പകരം ഒരു ഫയൽ അറ്റാച്ചുചെയ്യുക"
+
+#: src/features/career/workspace/preparation.tsx
+msgid "Attach a PDF file"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Attach a resume file (PDF, up to 10 MB)"
@@ -5796,6 +5789,10 @@ msgid "Copy {value}"
 msgstr "{value} പകർത്തുക"
 
 #: src/features/career/workspace/preparation.tsx
+msgid "Copy a base letter for this job"
+msgstr ""
+
+#: src/features/career/workspace/preparation.tsx
 msgid "Copy a base resume for this job"
 msgstr "ഈ ജോലിക്കായി ഒരു അടിസ്ഥാന റെസ്യൂമെ പകർത്തുക"
 
@@ -6112,7 +6109,11 @@ msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "നിങ്ങളുടെ {providerName} അക്കൗണ്ട് വിച്ഛേദിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Couldn't dismiss this job. Try again."
+msgid "Couldn't dismiss this role. Try again."
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't draft this role. Refresh the feed and try again."
 msgstr ""
 
 #: src/features/documents/document-actions.tsx
@@ -6452,7 +6453,7 @@ msgid "Couldn't restore them. Try again."
 msgstr "അവ പുനഃസ്ഥാപിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Couldn't restore this job. Try again."
+msgid "Couldn't restore this role. Try again."
 msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
@@ -6557,7 +6558,6 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "സമയമേഖല സേവ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
 
 #: src/features/job-feed/opportunities-section.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
 
@@ -7666,7 +7666,7 @@ msgid "Dismiss"
 msgstr "നിരസിക്കുക"
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Dismiss selected jobs"
+msgid "Dismiss selected"
 msgstr ""
 
 #: src/features/career/today.tsx
@@ -8207,7 +8207,7 @@ msgstr "പോസ്റ്റിംഗ് തിരുത്തുക"
 msgid "Edit preferences"
 msgstr ""
 
-#: src/features/career/workspace/apply.tsx
+#: src/features/career/workspace/application-packet.tsx
 msgid "Edit profile"
 msgstr "പ്രൊഫൈൽ തിരുത്തുക"
 
@@ -10770,10 +10770,6 @@ msgstr ""
 msgid "Job discovery, 1-page resume fitting, and inbox tracking"
 msgstr ""
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Job dismissed"
-msgstr ""
-
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
 msgstr "ജോലി ലിങ്ക്"
@@ -11756,10 +11752,6 @@ msgstr "പ്രമാണങ്ങൾ ലോഡ് ചെയ്യുന്ന�
 msgid "Loading interviews…"
 msgstr "അഭിമുഖങ്ങൾ ലോഡ് ചെയ്യുന്നു…"
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Loading jobs…"
-msgstr ""
-
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "അയയ്ക്കുന്നതിന് മുമ്പ് അറിവ് ലോഡ് ചെയ്യുന്നു…"
@@ -11784,6 +11776,10 @@ msgstr "റെസ്യൂമെ പേജ് {pageNumber} ലോഡ് ചെ�
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Loading resumes…"
 msgstr "റെസ്യൂമെകൾ ലോഡ് ചെയ്യുന്നു…"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading roles…"
+msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/application-packet.tsx
@@ -12199,7 +12195,6 @@ msgid "Matched from {source}"
 msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Matched jobs"
 msgstr ""
 
@@ -12211,6 +12206,10 @@ msgstr "ഈ ഉപകരണത്തിൽ <0>{0}</0>{1}-മായി ഒത്�
 
 #: src/features/homepage/page.tsx
 msgid "Matched Receipt · Cedar Labs"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched roles"
 msgstr ""
 
 #: src/features/homepage/page.tsx
@@ -13126,10 +13125,6 @@ msgstr "രാജ്യങ്ങളൊന്നും കണ്ടെത്ത�
 msgid "No cover letter selected"
 msgstr "ആമുഖക്കത്ത് തിരഞ്ഞെടുത്തിട്ടില്ല"
 
-#: src/features/career/workspace/preparation.tsx
-msgid "No cover letter yet"
-msgstr "ഇതുവരെ കവർ ലെറ്റർ ഇല്ല"
-
 #: src/features/documents/documents-page.tsx
 msgid "No cover letters yet"
 msgstr "ഇതുവരെ കവർ ലെറ്ററുകളില്ല"
@@ -13269,7 +13264,7 @@ msgid "No matching jobs yet"
 msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgid "No matching roles yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
@@ -14450,10 +14445,6 @@ msgstr "നിർബന്ധമല്ല"
 msgid "Optional"
 msgstr "നിർബന്ധമല്ല"
 
-#: src/features/career/workspace/preparation.tsx
-msgid "Optional · none selected"
-msgstr "ഓപ്ഷണൽ · ഒന്നും തിരഞ്ഞെടുത്തിട്ടില്ല"
-
 #: src/features/homepage/page.tsx
 msgid "Optional Excerpt — Legacy iOS Prototype (2021)"
 msgstr ""
@@ -15049,7 +15040,7 @@ msgid "Pick a color from the screen"
 msgstr "സ്ക്രീനിൽ നിന്ന് ഒരു നിറം എടുക്കുക"
 
 #: src/features/homepage/page.tsx
-msgid "Pick a role from Today → Matched jobs (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
+msgid "Pick a role from Roles (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -16464,7 +16455,6 @@ msgstr "റിമോട്ട്"
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/offers.tsx
 #: src/features/job-feed/format.ts
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote"
 msgstr "റിമോട്ട്"
 
@@ -17321,14 +17311,14 @@ msgstr "റോൾ {0}"
 msgid "Role discovery"
 msgstr "തസ്തിക കണ്ടെത്തൽ"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Role dismissed"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
 msgstr "വ്യക്തി {0}-ന്റെ റോൾ"
-
-#: src/features/job-feed/roles-page.tsx
-msgid "Role preferences"
-msgstr ""
 
 #: src/features/ai/usage.tsx
 msgid "Role suggestions"
@@ -17350,6 +17340,14 @@ msgstr ""
 #: src/routes/dashboard/roles.tsx
 msgid "Roles"
 msgstr "റോളുകൾ"
+
+#: src/features/homepage/page.tsx
+msgid "Roles → Matched roles · Browser extension · Mobile Share Sheet"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Roles → Matched roles (PostgreSQL GIN ranked)"
+msgstr ""
 
 #: src/features/job-feed/roles-page.tsx
 msgid "Roles collected from tracked boards and scheduled web discovery, matched to your preferences."
@@ -17585,7 +17583,6 @@ msgstr "ഇത് PDF ആയി സേവ് ചെയ്ത്, ആ PDF തി�
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "ജോലി സംരക്ഷിക്കുക"
 
@@ -17636,10 +17633,6 @@ msgstr "അവലോകനം ചെയ്ത ഉത്തരം സേവ് �
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "ഷെഡ്യൂൾ സേവ് ചെയ്യുക"
-
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Save selected jobs"
-msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -18076,7 +18069,6 @@ msgid "Search for an icon"
 msgstr "ഒരു ഐക്കൺ തിരയുക"
 
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Search jobs"
 msgstr ""
 
@@ -18101,6 +18093,10 @@ msgstr "തിരയൽ പ്രൊവൈഡർ"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Search resumes"
 msgstr "റെസ്യൂമെകൾ തിരയുക"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search roles"
+msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "Search saved answers"
@@ -19205,10 +19201,6 @@ msgstr "ചില ഗ്ലിഫുകൾക്ക് ഈ ഫയലിന് �
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "ചില ജോലി വിശദാംശങ്ങൾ വായിക്കാനായില്ല. റോളും കമ്പനിയും പൂരിപ്പിക്കുക, അല്ലെങ്കിൽ ഒരു ജോലിയുടെ പോസ്റ്റിംഗ് ടെക്സ്റ്റ് ഒട്ടിക്കുക."
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Some jobs couldn't be updated. Try the selected jobs again."
-msgstr ""
-
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "ചില വരികൾ വായനാ ക്രമത്തിന് പുറത്താണ് സംഭരിച്ചിരിക്കുന്നത്."
@@ -19216,6 +19208,10 @@ msgstr "ചില വരികൾ വായനാ ക്രമത്തിന്
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Some resume text was left out; add other facts yourself."
 msgstr "റെസ്യൂമെയിലെ ചില ടെക്സ്റ്റ് ഒഴിവാക്കി; മറ്റ് വസ്തുതകൾ സ്വയം ചേർക്കുക."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some roles couldn't be updated. Try the selected roles again."
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
@@ -19903,7 +19899,12 @@ msgstr "ടാഗുകൾ…"
 
 #: src/features/homepage/page.tsx
 #: src/features/job-feed/opportunities-section.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft selected"
 msgstr ""
 
 #. placeholder {0}: application.company
@@ -21522,14 +21523,6 @@ msgstr "ഇന്ന് {0}"
 msgid "Today {time}"
 msgstr "ഇന്ന് {time}"
 
-#: src/features/homepage/page.tsx
-msgid "Today → Matched jobs · Browser extension · Mobile Share Sheet"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Today → Matched jobs (PostgreSQL GIN ranked)"
-msgstr ""
-
 #: src/features/career/today.tsx
 msgid "Today status"
 msgstr ""
@@ -22281,16 +22274,6 @@ msgstr "ക്രമത്തിൽ വായിക്കേണ്ട എന്�
 msgid "Use A4 or US Letter so the layout survives being re-rendered."
 msgstr "ലേഔട്ട് വീണ്ടും റെൻഡർ ചെയ്യുമ്പോഴും നിലനിൽക്കാൻ A4 അല്ലെങ്കിൽ US Letter ഉപയോഗിക്കുക."
 
-#: src/features/applications/components/detail/sent-documents.tsx
-#: src/features/career/workspace/preparation.tsx
-msgid "Use an existing letter"
-msgstr "നിലവിലുള്ള ഒരു ലെറ്റർ ഉപയോഗിക്കുക"
-
-#: src/features/applications/components/detail/sent-documents.tsx
-#: src/features/career/workspace/preparation.tsx
-msgid "Use an existing letter…"
-msgstr "നിലവിലുള്ള ഒരു ലെറ്റർ ഉപയോഗിക്കുക…"
-
 #: src/features/auth/pages/error.tsx
 msgid "Use another sign-in method."
 msgstr "മറ്റൊരു സൈൻ ഇൻ രീതി ഉപയോഗിക്കുക."
@@ -22808,7 +22791,7 @@ msgid "Web discovery"
 msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Web discovery is deferred. Collected jobs remain available."
+msgid "Web discovery is deferred. Collected roles remain available."
 msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
@@ -23475,6 +23458,10 @@ msgstr "ഒരു കത്ത് എഴുതുക"
 msgid "Write a letter…"
 msgstr "ഒരു ലെറ്റർ എഴുതുക…"
 
+#: src/features/career/workspace/preparation.tsx
+msgid "Write a new letter"
+msgstr ""
+
 #: src/features/career/workspace/messages.tsx
 msgid "Write a new reply in {languageName}"
 msgstr "{languageName}-ൽ ഒരു പുതിയ മറുപടി എഴുതുക"
@@ -23888,6 +23875,7 @@ msgid "Your edits will be kept as a separate resume in Documents before loading 
 msgstr "സേവ് ചെയ്ത പതിപ്പ് ലോഡ് ചെയ്യും മുമ്പ് നിങ്ങളുടെ തിരുത്തലുകൾ പ്രമാണങ്ങളിൽ ഒരു പ്രത്യേക റെസ്യൂമെയായി സൂക്ഷിക്കപ്പെടും."
 
 #: src/features/career/today.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "your email account"
 msgstr ""
 

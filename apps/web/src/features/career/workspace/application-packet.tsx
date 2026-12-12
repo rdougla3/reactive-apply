@@ -25,6 +25,7 @@ export function ApplicationPacketPanel({ application }: ApplicationPacketPanelPr
 	return (
 		<>
 			<ListRow
+				wrap
 				title={t`Employer-form packet`}
 				subtitle={t`Documents, contact details and answers for one form`}
 				leading={
@@ -33,9 +34,21 @@ export function ApplicationPacketPanel({ application }: ApplicationPacketPanelPr
 					</IconTile>
 				}
 				trailing={
-					<Button variant="link" className="h-auto p-0 text-sm/5 text-accent-text" onClick={() => setOpen(true)}>
-						<Trans>Review packet</Trans>
-					</Button>
+					<div className="flex flex-wrap items-center gap-3">
+						<Link
+							to="/dashboard/settings/profile"
+							className="touch-target relative text-[13px] text-ink-3 hover:text-ink hover:underline"
+						>
+							<Trans>Edit profile</Trans>
+						</Link>
+						<Button
+							variant="link"
+							className="touch-target relative h-auto p-0 text-sm/5 text-accent-text"
+							onClick={() => setOpen(true)}
+						>
+							<Trans>Review packet</Trans>
+						</Button>
+					</div>
 				}
 			/>
 			<Dialog open={open} onOpenChange={setOpen}>

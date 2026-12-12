@@ -758,13 +758,6 @@ msgstr "{0} (நகல்)"
 msgid "{0} (mine)"
 msgstr "{0} (என்னுடையது)"
 
-#. placeholder {0}: job.currency
-#. placeholder {1}: job.salaryMin ?? "?"
-#. placeholder {2}: job.salaryMax ?? "?"
-#: src/features/job-feed/recommended-feed.tsx
-msgid "{0} {1}–{2} / year"
-msgstr ""
-
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2230,10 +2223,6 @@ msgstr "பின்னர் நீங்கள் மறக்கச் செ
 #: src/features/documents/import/import-page.tsx
 msgid "A file exported from this app, version 4 included. Comes in exactly as it is."
 msgstr "இந்த ஆப்பிலிருந்து ஏற்றுமதி செய்த கோப்பு, பதிப்பு 4 உட்பட. அப்படியே இறக்குமதியாகும்."
-
-#: src/features/career/workspace/preparation.tsx
-msgid "A file is a PDF up to 10 MB that you wrote elsewhere."
-msgstr "கோப்பு என்பது நீங்கள் வேறு இடத்தில் எழுதிய 10 MB வரையிலான PDF."
 
 #: src/features/career/workspace/fit-local.tsx
 #: src/features/career/workspace/fit.tsx
@@ -3906,6 +3895,10 @@ msgstr "ஒரு கோப்பை இணைக்கவும்"
 #: src/features/assistant/conversation.tsx
 msgid "Attach a file instead"
 msgstr "அதற்கு பதிலாக ஒரு கோப்பை இணைக்கவும்"
+
+#: src/features/career/workspace/preparation.tsx
+msgid "Attach a PDF file"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Attach a resume file (PDF, up to 10 MB)"
@@ -5796,6 +5789,10 @@ msgid "Copy {value}"
 msgstr "{value}-ஐ நகலெடு"
 
 #: src/features/career/workspace/preparation.tsx
+msgid "Copy a base letter for this job"
+msgstr ""
+
+#: src/features/career/workspace/preparation.tsx
 msgid "Copy a base resume for this job"
 msgstr "இந்த வேலைக்காக ஒரு அடிப்படை ரெஸ்யூமை நகலெடுக்கவும்"
 
@@ -6112,7 +6109,11 @@ msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "உங்கள் {providerName} கணக்கின் இணைப்பைத் துண்டிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Couldn't dismiss this job. Try again."
+msgid "Couldn't dismiss this role. Try again."
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't draft this role. Refresh the feed and try again."
 msgstr ""
 
 #: src/features/documents/document-actions.tsx
@@ -6452,7 +6453,7 @@ msgid "Couldn't restore them. Try again."
 msgstr "அவற்றை மீட்டமைக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Couldn't restore this job. Try again."
+msgid "Couldn't restore this role. Try again."
 msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
@@ -6557,7 +6558,6 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "நேர மண்டலத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
 
 #: src/features/job-feed/opportunities-section.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
 
@@ -7666,7 +7666,7 @@ msgid "Dismiss"
 msgstr "நிராகரி"
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Dismiss selected jobs"
+msgid "Dismiss selected"
 msgstr ""
 
 #: src/features/career/today.tsx
@@ -8207,7 +8207,7 @@ msgstr "அறிவிப்பைத் திருத்து"
 msgid "Edit preferences"
 msgstr ""
 
-#: src/features/career/workspace/apply.tsx
+#: src/features/career/workspace/application-packet.tsx
 msgid "Edit profile"
 msgstr "சுயவிவரத்தைத் திருத்து"
 
@@ -10770,10 +10770,6 @@ msgstr ""
 msgid "Job discovery, 1-page resume fitting, and inbox tracking"
 msgstr ""
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Job dismissed"
-msgstr ""
-
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
 msgstr "வேலை இணைப்பு"
@@ -11756,10 +11752,6 @@ msgstr "ஆவணங்களை ஏற்றுகிறது…"
 msgid "Loading interviews…"
 msgstr "நேர்காணல்களை ஏற்றுகிறது…"
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Loading jobs…"
-msgstr ""
-
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "அனுப்பும் முன் அறிவுத் தளத்தை ஏற்றுகிறது…"
@@ -11784,6 +11776,10 @@ msgstr "சுயவிவரப் பக்கம் {pageNumber} ஏற்ற
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Loading resumes…"
 msgstr "ஏற்றுதல் மீண்டும் தொடங்குகிறது…"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading roles…"
+msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/application-packet.tsx
@@ -12199,7 +12195,6 @@ msgid "Matched from {source}"
 msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Matched jobs"
 msgstr ""
 
@@ -12211,6 +12206,10 @@ msgstr "இந்தச் சாதனத்தில் <0>{0}</0>{1} உட�
 
 #: src/features/homepage/page.tsx
 msgid "Matched Receipt · Cedar Labs"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched roles"
 msgstr ""
 
 #: src/features/homepage/page.tsx
@@ -13126,10 +13125,6 @@ msgstr "எந்த நாடுகளும் இல்லை."
 msgid "No cover letter selected"
 msgstr "முகப்புக் கடிதம் தேர்ந்தெடுக்கப்படவில்லை"
 
-#: src/features/career/workspace/preparation.tsx
-msgid "No cover letter yet"
-msgstr "இன்னும் கவர் கடிதம் இல்லை"
-
 #: src/features/documents/documents-page.tsx
 msgid "No cover letters yet"
 msgstr "இன்னும் கவர் கடிதங்கள் இல்லை"
@@ -13269,7 +13264,7 @@ msgid "No matching jobs yet"
 msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgid "No matching roles yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
@@ -14450,10 +14445,6 @@ msgstr "விருப்பத்தேர்வு"
 msgid "Optional"
 msgstr "விருப்பத்தேர்வு"
 
-#: src/features/career/workspace/preparation.tsx
-msgid "Optional · none selected"
-msgstr "விருப்பம் · எதுவும் தேர்ந்தெடுக்கப்படவில்லை"
-
 #: src/features/homepage/page.tsx
 msgid "Optional Excerpt — Legacy iOS Prototype (2021)"
 msgstr ""
@@ -15049,7 +15040,7 @@ msgid "Pick a color from the screen"
 msgstr "திரையிலிருந்து ஒரு நிறத்தைத் தேர்ந்தெடு"
 
 #: src/features/homepage/page.tsx
-msgid "Pick a role from Today → Matched jobs (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
+msgid "Pick a role from Roles (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -16464,7 +16455,6 @@ msgstr "தொலைதூரம்"
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/offers.tsx
 #: src/features/job-feed/format.ts
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote"
 msgstr "தொலைதூரப் பணி"
 
@@ -17321,14 +17311,14 @@ msgstr "பங்கு {0}"
 msgid "Role discovery"
 msgstr "பதவி கண்டறிதல்"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Role dismissed"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
 msgstr "நபர் {0}-இன் பணிப்பொறுப்பு"
-
-#: src/features/job-feed/roles-page.tsx
-msgid "Role preferences"
-msgstr ""
 
 #: src/features/ai/usage.tsx
 msgid "Role suggestions"
@@ -17350,6 +17340,14 @@ msgstr ""
 #: src/routes/dashboard/roles.tsx
 msgid "Roles"
 msgstr "பதவிகள்"
+
+#: src/features/homepage/page.tsx
+msgid "Roles → Matched roles · Browser extension · Mobile Share Sheet"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Roles → Matched roles (PostgreSQL GIN ranked)"
+msgstr ""
 
 #: src/features/job-feed/roles-page.tsx
 msgid "Roles collected from tracked boards and scheduled web discovery, matched to your preferences."
@@ -17585,7 +17583,6 @@ msgstr "அதை PDF ஆகச் சேமித்து, பின்னர�
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "வேலையை காப்பாற்றுங்கள்"
 
@@ -17636,10 +17633,6 @@ msgstr "மதிப்பாய்வித்த பதிலைச் சே�
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "அட்டவணையைச் சேமி"
-
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Save selected jobs"
-msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -18076,7 +18069,6 @@ msgid "Search for an icon"
 msgstr "ஒரு ஐகானைத் தேடுங்கள்"
 
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Search jobs"
 msgstr ""
 
@@ -18101,6 +18093,10 @@ msgstr "தேடல் வழங்குநர்"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Search resumes"
 msgstr "ரெஸ்யூம்களைத் தேடு"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search roles"
+msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "Search saved answers"
@@ -19205,10 +19201,6 @@ msgstr "சில எழுத்துருக் குறியீடுக�
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "சில வேலை விவரங்களைப் படிக்க முடியவில்லை. பதவியையும் நிறுவனத்தையும் நிரப்பவும், அல்லது ஒரு வேலையின் அறிவிப்பு உரையை ஒட்டவும்."
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Some jobs couldn't be updated. Try the selected jobs again."
-msgstr ""
-
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "சில வரிகள் படிக்கும் வரிசைக்கு மாறாக சேமிக்கப்பட்டுள்ளன."
@@ -19216,6 +19208,10 @@ msgstr "சில வரிகள் படிக்கும் வரிசை
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Some resume text was left out; add other facts yourself."
 msgstr "சில ரெஸ்யூம் உரை விடுபட்டது; பிற தகவல்களை நீங்களே சேர்க்கவும்."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some roles couldn't be updated. Try the selected roles again."
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
@@ -19903,7 +19899,12 @@ msgstr "குறிச்சொற்கள்…"
 
 #: src/features/homepage/page.tsx
 #: src/features/job-feed/opportunities-section.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft selected"
 msgstr ""
 
 #. placeholder {0}: application.company
@@ -21522,14 +21523,6 @@ msgstr "இன்று {0}"
 msgid "Today {time}"
 msgstr "இன்று {time}"
 
-#: src/features/homepage/page.tsx
-msgid "Today → Matched jobs · Browser extension · Mobile Share Sheet"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Today → Matched jobs (PostgreSQL GIN ranked)"
-msgstr ""
-
 #: src/features/career/today.tsx
 msgid "Today status"
 msgstr ""
@@ -22281,16 +22274,6 @@ msgstr "வரிசையாகப் படிக்க வேண்டிய 
 msgid "Use A4 or US Letter so the layout survives being re-rendered."
 msgstr "தளவமைப்பு மீண்டும் காட்டப்படும்போதும் மாறாமல் இருக்க A4 அல்லது US Letter அளவைப் பயன்படுத்தவும்."
 
-#: src/features/applications/components/detail/sent-documents.tsx
-#: src/features/career/workspace/preparation.tsx
-msgid "Use an existing letter"
-msgstr "ஏற்கனவே உள்ள ஒரு கடிதத்தைப் பயன்படுத்து"
-
-#: src/features/applications/components/detail/sent-documents.tsx
-#: src/features/career/workspace/preparation.tsx
-msgid "Use an existing letter…"
-msgstr "ஏற்கனவே உள்ள ஒரு கடிதத்தைப் பயன்படுத்து…"
-
 #: src/features/auth/pages/error.tsx
 msgid "Use another sign-in method."
 msgstr "வேறு உள்நுழைவு முறையைப் பயன்படுத்தவும்."
@@ -22808,7 +22791,7 @@ msgid "Web discovery"
 msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Web discovery is deferred. Collected jobs remain available."
+msgid "Web discovery is deferred. Collected roles remain available."
 msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
@@ -23475,6 +23458,10 @@ msgstr "ஒரு கடிதம் எழுதுங்கள்"
 msgid "Write a letter…"
 msgstr "ஒரு கடிதம் எழுது…"
 
+#: src/features/career/workspace/preparation.tsx
+msgid "Write a new letter"
+msgstr ""
+
 #: src/features/career/workspace/messages.tsx
 msgid "Write a new reply in {languageName}"
 msgstr "{languageName}-இல் ஒரு புதிய பதில் எழுது"
@@ -23888,6 +23875,7 @@ msgid "Your edits will be kept as a separate resume in Documents before loading 
 msgstr "சேமித்த பதிப்பை ஏற்றும் முன், உங்கள் திருத்தங்கள் ஆவணங்களில் ஒரு தனி ரெஸ்யூமாகப் பாதுகாக்கப்படும்."
 
 #: src/features/career/today.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "your email account"
 msgstr ""
 

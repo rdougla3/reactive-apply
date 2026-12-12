@@ -758,13 +758,6 @@ msgstr "{0} (কপি)"
 msgid "{0} (mine)"
 msgstr "{0} (আমার)"
 
-#. placeholder {0}: job.currency
-#. placeholder {1}: job.salaryMin ?? "?"
-#. placeholder {2}: job.salaryMax ?? "?"
-#: src/features/job-feed/recommended-feed.tsx
-msgid "{0} {1}–{2} / year"
-msgstr ""
-
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2230,10 +2223,6 @@ msgstr "এমন একটি তথ্য যা পরে ভুলে যা
 #: src/features/documents/import/import-page.tsx
 msgid "A file exported from this app, version 4 included. Comes in exactly as it is."
 msgstr "এই অ্যাপ থেকে এক্সপোর্ট করা ফাইল, সংস্করণ ৪ সহ। হুবহু যেমন আছে তেমনই আসে।"
-
-#: src/features/career/workspace/preparation.tsx
-msgid "A file is a PDF up to 10 MB that you wrote elsewhere."
-msgstr "ফাইল হলো অন্য কোথাও লেখা সর্বোচ্চ 10 MB-এর একটি PDF।"
 
 #: src/features/career/workspace/fit-local.tsx
 #: src/features/career/workspace/fit.tsx
@@ -3906,6 +3895,10 @@ msgstr "একটি ফাইল সংযুক্ত করুন"
 #: src/features/assistant/conversation.tsx
 msgid "Attach a file instead"
 msgstr "পরিবর্তে একটি ফাইল সংযুক্ত করুন"
+
+#: src/features/career/workspace/preparation.tsx
+msgid "Attach a PDF file"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Attach a resume file (PDF, up to 10 MB)"
@@ -5796,6 +5789,10 @@ msgid "Copy {value}"
 msgstr "{value} কপি করুন"
 
 #: src/features/career/workspace/preparation.tsx
+msgid "Copy a base letter for this job"
+msgstr ""
+
+#: src/features/career/workspace/preparation.tsx
 msgid "Copy a base resume for this job"
 msgstr "এই চাকরির জন্য একটি বেস জীবনবৃত্তান্ত কপি করুন"
 
@@ -6112,7 +6109,11 @@ msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "আপনার {providerName} অ্যাকাউন্টের সংযোগ বিচ্ছিন্ন করা যায়নি। আবার চেষ্টা করুন।"
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Couldn't dismiss this job. Try again."
+msgid "Couldn't dismiss this role. Try again."
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't draft this role. Refresh the feed and try again."
 msgstr ""
 
 #: src/features/documents/document-actions.tsx
@@ -6452,7 +6453,7 @@ msgid "Couldn't restore them. Try again."
 msgstr "এগুলো পুনরুদ্ধার করা যায়নি। আবার চেষ্টা করুন।"
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Couldn't restore this job. Try again."
+msgid "Couldn't restore this role. Try again."
 msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
@@ -6557,7 +6558,6 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "টাইমজোন সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"
 
 #: src/features/job-feed/opportunities-section.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
 
@@ -7666,7 +7666,7 @@ msgid "Dismiss"
 msgstr "খারিজ করুন"
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Dismiss selected jobs"
+msgid "Dismiss selected"
 msgstr ""
 
 #: src/features/career/today.tsx
@@ -8207,7 +8207,7 @@ msgstr "বিজ্ঞপ্তি সম্পাদনা করুন"
 msgid "Edit preferences"
 msgstr ""
 
-#: src/features/career/workspace/apply.tsx
+#: src/features/career/workspace/application-packet.tsx
 msgid "Edit profile"
 msgstr "প্রোফাইল সম্পাদনা করুন"
 
@@ -10770,10 +10770,6 @@ msgstr ""
 msgid "Job discovery, 1-page resume fitting, and inbox tracking"
 msgstr ""
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Job dismissed"
-msgstr ""
-
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
 msgstr "চাকরির লিঙ্ক"
@@ -11756,10 +11752,6 @@ msgstr "নথিপত্র লোড হচ্ছে…"
 msgid "Loading interviews…"
 msgstr "ইন্টারভিউ লোড হচ্ছে…"
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Loading jobs…"
-msgstr ""
-
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "পাঠানোর আগে জ্ঞানভান্ডার লোড হচ্ছে…"
@@ -11784,6 +11776,10 @@ msgstr "জীবনবৃত্তান্তের পৃষ্ঠা {pageNu
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Loading resumes…"
 msgstr "জীবনবৃত্তান্ত লোড হচ্ছে…"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading roles…"
+msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/application-packet.tsx
@@ -12199,7 +12195,6 @@ msgid "Matched from {source}"
 msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Matched jobs"
 msgstr ""
 
@@ -12211,6 +12206,10 @@ msgstr "এই ডিভাইসে <0>{0}</0>{1}-এর সাথে মেল
 
 #: src/features/homepage/page.tsx
 msgid "Matched Receipt · Cedar Labs"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched roles"
 msgstr ""
 
 #: src/features/homepage/page.tsx
@@ -13126,10 +13125,6 @@ msgstr "কোন দেশ খুঁজে পাওয়া যায়ন�
 msgid "No cover letter selected"
 msgstr "কোনো কভার লেটার বাছাই করা হয়নি"
 
-#: src/features/career/workspace/preparation.tsx
-msgid "No cover letter yet"
-msgstr "এখনো কোনো কভার লেটার নেই"
-
 #: src/features/documents/documents-page.tsx
 msgid "No cover letters yet"
 msgstr "এখনও কোনো কভার লেটার নেই"
@@ -13269,7 +13264,7 @@ msgid "No matching jobs yet"
 msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgid "No matching roles yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
@@ -14450,10 +14445,6 @@ msgstr "ঐচ্ছিক"
 msgid "Optional"
 msgstr "ঐচ্ছিক"
 
-#: src/features/career/workspace/preparation.tsx
-msgid "Optional · none selected"
-msgstr "ঐচ্ছিক · কিছুই নির্বাচিত হয়নি"
-
 #: src/features/homepage/page.tsx
 msgid "Optional Excerpt — Legacy iOS Prototype (2021)"
 msgstr ""
@@ -15049,7 +15040,7 @@ msgid "Pick a color from the screen"
 msgstr "স্ক্রিন থেকে একটি রং বেছে নিন"
 
 #: src/features/homepage/page.tsx
-msgid "Pick a role from Today → Matched jobs (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
+msgid "Pick a role from Roles (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -16464,7 +16455,6 @@ msgstr "রিমোট"
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/offers.tsx
 #: src/features/job-feed/format.ts
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote"
 msgstr "রিমোট"
 
@@ -17321,14 +17311,14 @@ msgstr "ভূমিকা {0}"
 msgid "Role discovery"
 msgstr "পদ খোঁজা"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Role dismissed"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
 msgstr "ব্যক্তি {0}-এর পদ"
-
-#: src/features/job-feed/roles-page.tsx
-msgid "Role preferences"
-msgstr ""
 
 #: src/features/ai/usage.tsx
 msgid "Role suggestions"
@@ -17350,6 +17340,14 @@ msgstr ""
 #: src/routes/dashboard/roles.tsx
 msgid "Roles"
 msgstr "পদ"
+
+#: src/features/homepage/page.tsx
+msgid "Roles → Matched roles · Browser extension · Mobile Share Sheet"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Roles → Matched roles (PostgreSQL GIN ranked)"
+msgstr ""
 
 #: src/features/job-feed/roles-page.tsx
 msgid "Roles collected from tracked boards and scheduled web discovery, matched to your preferences."
@@ -17585,7 +17583,6 @@ msgstr "এটি PDF হিসেবে সংরক্ষণ করুন, ত
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "চাকরি বাঁচান"
 
@@ -17636,10 +17633,6 @@ msgstr "পর্যালোচনা করা উত্তর সেভ ক�
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "সময়সূচি সংরক্ষণ করুন"
-
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Save selected jobs"
-msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -18076,7 +18069,6 @@ msgid "Search for an icon"
 msgstr "একটি আইকন খুঁজুন"
 
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Search jobs"
 msgstr ""
 
@@ -18101,6 +18093,10 @@ msgstr "অনুসন্ধান প্রদানকারী"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Search resumes"
 msgstr "জীবনবৃত্তান্ত অনুসন্ধান করুন"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search roles"
+msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "Search saved answers"
@@ -19205,10 +19201,6 @@ msgstr "কিছু গ্লিফের এই ফাইলের বাই�
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "চাকরির কিছু বিস্তারিত পড়া যায়নি। পদ ও কোম্পানি পূরণ করুন, অথবা একটি চাকরির বিজ্ঞপ্তির লেখা পেস্ট করুন।"
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Some jobs couldn't be updated. Try the selected jobs again."
-msgstr ""
-
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "কিছু লাইন পড়ার ক্রমের বাইরে সংরক্ষিত আছে।"
@@ -19216,6 +19208,10 @@ msgstr "কিছু লাইন পড়ার ক্রমের বাই�
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Some resume text was left out; add other facts yourself."
 msgstr "জীবনবৃত্তান্তের কিছু লেখা বাদ পড়েছে; অন্য তথ্যগুলো নিজে যোগ করুন।"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some roles couldn't be updated. Try the selected roles again."
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
@@ -19903,7 +19899,12 @@ msgstr "ট্যাগ..."
 
 #: src/features/homepage/page.tsx
 #: src/features/job-feed/opportunities-section.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft selected"
 msgstr ""
 
 #. placeholder {0}: application.company
@@ -21522,14 +21523,6 @@ msgstr "আজ {0}"
 msgid "Today {time}"
 msgstr "আজ {time}"
 
-#: src/features/homepage/page.tsx
-msgid "Today → Matched jobs · Browser extension · Mobile Share Sheet"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Today → Matched jobs (PostgreSQL GIN ranked)"
-msgstr ""
-
 #: src/features/career/today.tsx
 msgid "Today status"
 msgstr ""
@@ -22281,16 +22274,6 @@ msgstr "যা ক্রমানুসারে পড়তে হয় ত�
 msgid "Use A4 or US Letter so the layout survives being re-rendered."
 msgstr "A4 বা US Letter ব্যবহার করুন, যাতে পুনরায় রেন্ডার করা হলেও লেআউট অক্ষত থাকে।"
 
-#: src/features/applications/components/detail/sent-documents.tsx
-#: src/features/career/workspace/preparation.tsx
-msgid "Use an existing letter"
-msgstr "বিদ্যমান একটি লেটার ব্যবহার করুন"
-
-#: src/features/applications/components/detail/sent-documents.tsx
-#: src/features/career/workspace/preparation.tsx
-msgid "Use an existing letter…"
-msgstr "বিদ্যমান একটি লেটার ব্যবহার করুন…"
-
 #: src/features/auth/pages/error.tsx
 msgid "Use another sign-in method."
 msgstr "অন্য একটি সাইন-ইন পদ্ধতি ব্যবহার করুন।"
@@ -22808,7 +22791,7 @@ msgid "Web discovery"
 msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Web discovery is deferred. Collected jobs remain available."
+msgid "Web discovery is deferred. Collected roles remain available."
 msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
@@ -23475,6 +23458,10 @@ msgstr "একটি চিঠি লিখুন"
 msgid "Write a letter…"
 msgstr "একটি লেটার লিখুন…"
 
+#: src/features/career/workspace/preparation.tsx
+msgid "Write a new letter"
+msgstr ""
+
 #: src/features/career/workspace/messages.tsx
 msgid "Write a new reply in {languageName}"
 msgstr "{languageName} ভাষায় একটি নতুন উত্তর লিখুন"
@@ -23888,6 +23875,7 @@ msgid "Your edits will be kept as a separate resume in Documents before loading 
 msgstr "সেভ করা সংস্করণ লোডের আগে আপনার সম্পাদনাগুলো নথিপত্রে আলাদা একটি জীবনবৃত্তান্ত হিসেবে রাখা হবে।"
 
 #: src/features/career/today.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "your email account"
 msgstr ""
 

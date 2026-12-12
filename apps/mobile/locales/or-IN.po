@@ -174,13 +174,6 @@ msgstr "{0} (କପି)"
 msgid "{0} (mine)"
 msgstr "{0} (ମୋର)"
 
-#. placeholder {0}: job.currency
-#. placeholder {1}: job.salaryMin ?? "?"
-#. placeholder {2}: job.salaryMax ?? "?"
-#: src/features/job-feed/feed.tsx
-msgid "{0} {1}–{2} / year"
-msgstr ""
-
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -1751,6 +1744,11 @@ msgstr "ଏକ ସଂଯୋଗ ବାଛନ୍ତୁ"
 msgid "Choose a connection before sending."
 msgstr "ପଠାଇବା ପୂର୍ବରୁ ସଂଯୋଗ ବାଛନ୍ତୁ।"
 
+#: src/features/applications/detail-sheets.tsx
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Choose a cover letter"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Choose a file"
 msgstr "ଏକ ଫାଇଲ୍ ବାଛନ୍ତୁ |"
@@ -1778,6 +1776,11 @@ msgstr "PDF, Word, JSON ବା LinkedIn ZIP ବାଛନ୍ତୁ। ଫାଇ�
 #: src/data/builder.ts
 msgid "Choose a photo up to 10 MB."
 msgstr "10 MB ପର୍ଯ୍ୟନ୍ତ ଫଟୋ ବାଛନ୍ତୁ।"
+
+#: src/features/applications/detail-sheets.tsx
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Choose a resume"
+msgstr "ଏକ ଜୀବନବୃତ୍ତାନ୍ତ ବାଛନ୍ତୁ"
 
 #: src/api/ai-consent.ts
 msgid "Choose a tested AI provider before sharing data."
@@ -2244,12 +2247,16 @@ msgid "Couldn't delete this provider. Try again."
 msgstr "ପ୍ରଦାତା ବିଲୋପ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
 
 #: src/features/job-feed/feed.tsx
-msgid "Couldn't dismiss this job. Try again."
+msgid "Couldn't dismiss this role. Try again."
 msgstr ""
 
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "ସବୁ ଦସ୍ତାବିଜ୍ ଡାଉନଲୋଡ୍ ହେଲା ନାହିଁ। ସମ୍ପୂର୍ଣ୍ଣ ଫାଇଲ୍ ସୁରକ୍ଷିତ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't draft this role. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -2300,10 +2307,6 @@ msgstr "ସଂଯୁକ୍ତ ଆପ୍‌ଗୁଡ଼ିକ ଲୋଡ୍ ହେ
 msgid "Couldn't load integrations. Try again."
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't load jobs. Try again."
-msgstr ""
-
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't load opportunities right now."
 msgstr ""
@@ -2311,6 +2314,10 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "ଜୀବନବୃତ୍ତାନ୍ତର ତଥ୍ୟ ଲୋଡ୍ କିମ୍ବା ସଞ୍ଚୟ ହୋଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load roles. Try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Couldn't load the document. Try again."
@@ -2452,7 +2459,7 @@ msgid "Couldn't restore the item. Try again."
 msgstr "ଏଣ୍ଟ୍ରି ଫେରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
 
 #: src/features/job-feed/feed.tsx
-msgid "Couldn't restore this job. Try again."
+msgid "Couldn't restore this role. Try again."
 msgstr ""
 
 #: src/features/builder/preview/preview-screen.tsx
@@ -2492,7 +2499,6 @@ msgstr "ଅଫର ସଞ୍ଚିତ ହେଲା ନାହିଁ। ସର୍�
 msgid "Couldn't save the timezone. Try again."
 msgstr "ସମୟ ମଣ୍ଡଳ ସେଭ୍ କରିହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
 
-#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
@@ -2950,7 +2956,7 @@ msgid "Dismiss"
 msgstr "ଖାରଜ କରନ୍ତୁ"
 
 #: src/features/job-feed/feed.tsx
-msgid "Dismiss selected jobs"
+msgid "Dismiss selected"
 msgstr ""
 
 #: src/features/today/screen.tsx
@@ -2968,6 +2974,10 @@ msgstr "ଦସ୍ତାବିଜ୍"
 #: src/features/documents/actions.tsx
 msgid "Document actions"
 msgstr "ଦସ୍ତାବିଜ୍ କାର୍ଯ୍ୟ"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Document options"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
@@ -4153,10 +4163,6 @@ msgstr "ଚାକିରି ପୋର୍ଟାଲ୍ ଓ 12 କମ୍ପାନି
 msgid "Job discovery filters"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Job dismissed"
-msgstr ""
-
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
 msgstr "ଚାକିରି ଲିଙ୍କ୍ କିମ୍ବା ଚାକିରି ପୋଷ୍ଟିଂ ପାଠ |"
@@ -4511,7 +4517,6 @@ msgstr "ଆପଣ ବ୍ୟବହାର କରୁଥିବା ଉପକରଣ �
 msgid "Loading connection request…"
 msgstr "ସଂଯୋଗ ଅନୁରୋଧ ଲୋଡିଂ …"
 
-#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
@@ -4519,6 +4524,10 @@ msgstr ""
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "ପଠାଇବା ପୂର୍ବରୁ ଜ୍ଞାନ ଲୋଡ୍ ହେଉଛି…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading roles…"
+msgstr ""
 
 #: src/features/applications/detail-sheets.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -4694,7 +4703,7 @@ msgstr ""
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
-msgid "Matched jobs"
+msgid "Matched roles"
 msgstr ""
 
 #. placeholder {0}: matches.slice(0, 3).join(" · ")
@@ -4988,14 +4997,6 @@ msgstr "ସଂକୀର୍ଣ୍ଣ"
 msgid "Native, fluent, conversational…"
 msgstr "ମାତୃଭାଷା, ସାବଲୀଳ, କଥୋପକଥନ…"
 
-#: src/features/workspace/ApplyScreen.tsx
-msgid "Needs work · link a letter"
-msgstr "ସୁଧାର ଦରକାର · ପତ୍ର ଯୋଡ଼ନ୍ତୁ"
-
-#: src/features/workspace/ApplyScreen.tsx
-msgid "Needs work · link a resume"
-msgstr "ସୁଧାର ଦରକାର · ରେଜ୍ୟୁମେ ଯୋଡ଼ନ୍ତୁ"
-
 #: src/features/today/screen.tsx
 msgid "Needs you"
 msgstr "ଆପଣଙ୍କ ଅପେକ୍ଷାରେ"
@@ -5083,6 +5084,10 @@ msgstr "ନୂଆ ସନ୍ଦର୍ଭ"
 #: src/features/system/content.ts
 msgid "New resume"
 msgstr "ନୂତନ ରେଜ୍ୟୁମେ"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "New resume or letter"
+msgstr ""
 
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
@@ -5251,12 +5256,12 @@ msgstr "ମେଳ ଦସ୍ତାବିଜ୍ ନାହିଁ"
 msgid "No matching jobs yet"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
-msgstr ""
-
 #: src/features/job-feed/RolesScreen.tsx
 msgid "No matching roles for this filter."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "No matching roles yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5358,6 +5363,14 @@ msgstr "କ work ଣସି କାର୍ଯ୍ୟ ଅଭିଜ୍ଞତା ଦେ
 #: src/features/public/ats-messages.ts
 msgid "No work-experience section was found."
 msgstr "କୌଣସି କାର୍ଯ୍ୟ-ଅଭିଜ୍ଞତା ବିଭାଗ ମିଳିଲା ନାହିଁ।"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "None selected · optional"
+msgstr ""
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "None selected · tap to choose"
+msgstr ""
 
 #: src/features/workspace/PracticeScreen.tsx
 msgid "None yet"
@@ -6846,6 +6859,10 @@ msgstr "ଠିକ୍ |"
 msgid "Role"
 msgstr "ପଦବୀ"
 
+#: src/features/job-feed/feed.tsx
+msgid "Role dismissed"
+msgstr ""
+
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
 msgstr ""
@@ -6968,7 +6985,6 @@ msgstr "ସାକ୍ଷାତକାର ସେଭ୍ କରନ୍ତୁ"
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
-#: src/features/job-feed/feed.tsx
 msgid "Save job"
 msgstr "ଚାକିରି ସଞ୍ଚୟ କର |"
 
@@ -6979,10 +6995,6 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
 msgstr "ଚୟନିତ ତଥ୍ୟ ସେଭ୍ କରନ୍ତୁ"
-
-#: src/features/job-feed/feed.tsx
-msgid "Save selected jobs"
-msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
@@ -7131,14 +7143,14 @@ msgstr "ସବୁ ଖୋଜନ୍ତୁ"
 msgid "Search facts"
 msgstr "ତଥ୍ୟ ଖୋଜନ୍ତୁ"
 
-#: src/features/job-feed/feed.tsx
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Search jobs"
-msgstr ""
-
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
 msgstr "ବିଜ୍ଞାପନ ଖୋଜନ୍ତୁ"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Search roles"
+msgstr ""
 
 #: src/features/settings/TimezoneScreen.tsx
 msgid "Search timezones"
@@ -7553,10 +7565,6 @@ msgstr "କିଛି ଗ୍ଲିଫ୍ ଏହି ଫାଇଲ ବାହାର�
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "କିଛି ଚାକିରି ବିବରଣୀ ପଢ଼ିହେଲା ନାହିଁ। ଭୂମିକା ଓ କମ୍ପାନୀ ପୂରଣ କରନ୍ତୁ, କିମ୍ବା ଗୋଟିଏ ଚାକିରିର ବିଜ୍ଞାପନ ଟେକ୍ସଟ୍ ପେଷ୍ଟ କରନ୍ତୁ।"
 
-#: src/features/job-feed/feed.tsx
-msgid "Some jobs couldn't be updated. Try the selected jobs again."
-msgstr ""
-
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "କିଛି ଧାଡ଼ି ପଠନ କ୍ରମ ବାହାରେ ସଂରକ୍ଷିତ ଅଛି।"
@@ -7564,6 +7572,10 @@ msgstr "କିଛି ଧାଡ଼ି ପଠନ କ୍ରମ ବାହାରେ �
 #: src/features/career/resume-facts.tsx
 msgid "Some resume text was left out; add other facts yourself."
 msgstr "କିଛି ରେଜ୍ୟୁମେ ପାଠ ବାଦ୍ ପଡ଼ିଲା; ଅନ୍ୟ ତଥ୍ୟ ନିଜେ ଯୋଡନ୍ତୁ।"
+
+#: src/features/job-feed/feed.tsx
+msgid "Some roles couldn't be updated. Try the selected roles again."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
@@ -7818,8 +7830,13 @@ msgstr "କମା ଦ୍ୱାରା ଅଲଗା ଟ୍ୟାଗ୍"
 msgid "Tags…"
 msgstr "ଟ୍ୟାଗ୍ସ…"
 
+#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Tailor & draft"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft selected"
 msgstr ""
 
 #: src/features/documents/actions.tsx
@@ -8913,7 +8930,7 @@ msgid "Web discovery"
 msgstr ""
 
 #: src/features/job-feed/feed.tsx
-msgid "Web discovery is deferred. Collected jobs remain available."
+msgid "Web discovery is deferred. Collected roles remain available."
 msgstr ""
 
 #: src/features/builder/share/share-screen.tsx
@@ -9060,7 +9077,7 @@ msgid "Why do you want this role at {company}?"
 msgstr "ଆପଣ {company}ରେ ଏହି ଭୂମିକା କାହିଁକି ଚାହାଁନ୍ତି?"
 
 #: src/features/job-feed/feed.tsx
-msgid "Why this job?"
+msgid "Why this role?"
 msgstr ""
 
 #: src/features/builder/design/presets.ts
@@ -9231,7 +9248,7 @@ msgid "You're offline. Your changes are kept on this device."
 msgstr "ଅଫଲାଇନ୍ ଅଛନ୍ତି। ପରିବର୍ତ୍ତନ ଉପକରଣରେ ସୁରକ୍ଷିତ।"
 
 #: src/features/today/screen.tsx
-msgid "You're up to date. Matched jobs, reminders and finished briefings appear here."
+msgid "You're up to date. Matched roles, reminders and finished briefings appear here."
 msgstr ""
 
 #: src/features/today/screen.tsx
@@ -9286,6 +9303,7 @@ msgstr "ଆପଣଙ୍କର ତଥ୍ୟ"
 msgid "Your dates are written several different ways."
 msgstr "ଆପଣଙ୍କ ତାରିଖଗୁଡ଼ିକ ଅନେକ ଭିନ୍ନ ଢଙ୍ଗରେ ଲେଖାଯାଇଛି।"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/today/mail.tsx
 msgid "your email account"
 msgstr ""

@@ -5,7 +5,6 @@ import { i18n } from "@lingui/core";
 import { ph, plural, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { AnimatePresence } from "motion/react";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { answerLimit } from "@reactive-resume/schema/application-answers";
@@ -462,9 +461,6 @@ export function ApplyTab({ application, version, go }: WorkspaceTabProps) {
 					{!version && (
 						<div className="mt-5">
 							<ApplicationPacketPanel application={application} />
-							<Link to="/dashboard/settings/profile" className="mt-2 inline-block text-[13px] text-ink-3 underline">
-								<Trans>Edit profile</Trans>
-							</Link>
 						</div>
 					)}
 				</div>

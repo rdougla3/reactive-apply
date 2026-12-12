@@ -9,16 +9,20 @@ import { View } from "react-native";
 import { useWorkspace } from "./shared";
 import { useApplicationWorkspace, useLetter, useResumeVersions } from "@/data";
 import { sentStepHref } from "@/features/applications/actions";
+import { LinkDocumentSheet } from "@/features/applications/detail-sheets";
 import { clockTime, dayMonth, longDay, longWeekday, stageDate } from "@/features/applications/model";
+import { useBarMenu } from "@/features/applications/parts";
 import { storyboard } from "@/features/applications/storyboard";
 import {
 	BottomSheet,
 	Button,
 	DocThumb,
 	FooterBar,
+	IconButton,
 	IconTile,
 	layout,
 	ListRow,
+	MenuItem,
 	PageSubtitle,
 	PushScreen,
 	SectionHeading,
@@ -38,7 +42,9 @@ export function ApplyScreen() {
 	const app = ws.app;
 	const versions = useResumeVersions(app?.resumeId ?? "");
 	const letter = useLetter(app?.coverLetterId ?? "");
+	const more = useBarMenu();
 	const [answersOpen, setAnswersOpen] = useState(false);
+	const [picker, setPicker] = useState<"resume" | "letter" | null>(null);
 	const answers = workspace.data?.answers ?? [];
 	if (!app) return <PushScreen title={t`Apply`}>{null}</PushScreen>;
 
@@ -65,6 +71,42 @@ export function ApplyScreen() {
 					<PageSubtitle status>
 						{sent && sentOn ? t`Sent on ${longDay(sentOn, ws.zone)}` : t`Before you apply`}
 					</PageSubtitle>
+				}
+				barEnd={
+					sent ? undefined : more.wrap(<IconButton icon="dots-three" label={t`Document options`} onPress={more.open} />)
+				}
+				overlay={
+					<>
+						{more.menu(
+							<>
+								<MenuItem
+									label={t`Choose a resume`}
+									icon="file-text"
+									onPress={() => {
+										more.close();
+										setPicker("resume");
+									}}
+								/>
+								<MenuItem
+									label={t`Choose a cover letter`}
+									icon="envelope-simple"
+									onPress={() => {
+										more.close();
+										setPicker("letter");
+									}}
+								/>
+								<MenuItem
+									label={t`New resume or letter`}
+									icon="copy"
+									onPress={() => {
+										more.close();
+										router.push("/new");
+									}}
+								/>
+							</>,
+						)}
+						{picker ? <LinkDocumentSheet app={app} filterType={picker} onClose={() => setPicker(null)} /> : null}
+					</>
 				}
 				footer={
 					sent ? undefined : (
@@ -98,21 +140,27 @@ export function ApplyScreen() {
 								: t`No resume recorded`
 							: app.resumeId
 								? t`Ready`
-								: t`Needs work · link a resume`
+								: t`None selected · tap to choose`
 					}
 					leading={<DocThumb />}
 					trailing="caret"
 					// The board's edge: Versions (B15), where the sent version is kept by name.
-					onPress={app.resumeId ? () => router.push(`/builder/${app.resumeId}/versions`) : () => router.push("/new")}
+					onPress={app.resumeId ? () => router.push(`/builder/${app.resumeId}/versions`) : () => setPicker("resume")}
 				/>
 				<ListRow
 					title={t`Cover letter`}
 					secondary={
-						letter.data?.name ?? (app.coverLetterId ? "" : sent ? t`No letter sent` : t`Needs work · link a letter`)
+						letter.data?.name ?? (app.coverLetterId ? "" : sent ? t`No letter sent` : t`None selected · optional`)
 					}
 					leading={<DocThumb letter />}
 					trailing="caret"
-					onPress={app.coverLetterId ? () => router.push(`/letter/${app.coverLetterId}`) : undefined}
+					onPress={
+						app.coverLetterId
+							? () => router.push(`/letter/${app.coverLetterId}`)
+							: sent
+								? undefined
+								: () => setPicker("letter")
+					}
 				/>
 				<ListRow
 					title={t`Form answers`}

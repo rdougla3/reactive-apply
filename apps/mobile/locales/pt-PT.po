@@ -174,13 +174,6 @@ msgstr "{0} (cópia)"
 msgid "{0} (mine)"
 msgstr "{0} (meu)"
 
-#. placeholder {0}: job.currency
-#. placeholder {1}: job.salaryMin ?? "?"
-#. placeholder {2}: job.salaryMax ?? "?"
-#: src/features/job-feed/feed.tsx
-msgid "{0} {1}–{2} / year"
-msgstr ""
-
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -1749,6 +1742,11 @@ msgstr "Escolher uma ligação"
 msgid "Choose a connection before sending."
 msgstr "Escolher uma ligação antes de enviar."
 
+#: src/features/applications/detail-sheets.tsx
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Choose a cover letter"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Choose a file"
 msgstr "Escolha um ficheiro"
@@ -1776,6 +1774,11 @@ msgstr "Escolher um ficheiro PDF, Word, JSON ou ZIP do LinkedIn. O ficheiro é m
 #: src/data/builder.ts
 msgid "Choose a photo up to 10 MB."
 msgstr "Escolher uma foto de até 10 MB."
+
+#: src/features/applications/detail-sheets.tsx
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Choose a resume"
+msgstr "Escolha um currículo"
 
 #: src/api/ai-consent.ts
 msgid "Choose a tested AI provider before sharing data."
@@ -2241,12 +2244,16 @@ msgid "Couldn't delete this provider. Try again."
 msgstr "Não foi possível eliminar este fornecedor. Tentar novamente."
 
 #: src/features/job-feed/feed.tsx
-msgid "Couldn't dismiss this job. Try again."
+msgid "Couldn't dismiss this role. Try again."
 msgstr ""
 
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "Não foi possível transferir todos os documentos. Os ficheiros concluídos são mantidos. Tentar novamente."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't draft this role. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -2297,10 +2304,6 @@ msgstr "Não foi possível carregar as aplicações ligadas. Tente novamente."
 msgid "Couldn't load integrations. Try again."
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't load jobs. Try again."
-msgstr ""
-
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't load opportunities right now."
 msgstr ""
@@ -2308,6 +2311,10 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "Não foi possível carregar ou guardar os factos do currículo. Tente novamente."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load roles. Try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Couldn't load the document. Try again."
@@ -2449,7 +2456,7 @@ msgid "Couldn't restore the item. Try again."
 msgstr "Não foi possível restaurar o item. Tentar novamente."
 
 #: src/features/job-feed/feed.tsx
-msgid "Couldn't restore this job. Try again."
+msgid "Couldn't restore this role. Try again."
 msgstr ""
 
 #: src/features/builder/preview/preview-screen.tsx
@@ -2489,7 +2496,6 @@ msgstr "Não foi possível guardar a oferta. Verificar os termos e tentar novame
 msgid "Couldn't save the timezone. Try again."
 msgstr "Não foi possível guardar o fuso horário. Tente novamente."
 
-#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
@@ -2946,7 +2952,7 @@ msgid "Dismiss"
 msgstr "Dispensar"
 
 #: src/features/job-feed/feed.tsx
-msgid "Dismiss selected jobs"
+msgid "Dismiss selected"
 msgstr ""
 
 #: src/features/today/screen.tsx
@@ -2964,6 +2970,10 @@ msgstr "Documento"
 #: src/features/documents/actions.tsx
 msgid "Document actions"
 msgstr "Ações do documento"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Document options"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
@@ -4146,10 +4156,6 @@ msgstr "Portais de emprego e 12 sites de empresas"
 msgid "Job discovery filters"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Job dismissed"
-msgstr ""
-
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
 msgstr "Link de emprego ou texto de anúncio de emprego"
@@ -4504,7 +4510,6 @@ msgstr "Liste as ferramentas e tecnologias que usa. Os recrutadores procuram com
 msgid "Loading connection request…"
 msgstr "A carregar o pedido de ligação…"
 
-#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
@@ -4512,6 +4517,10 @@ msgstr ""
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "A carregar o Conhecimento antes de enviar…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading roles…"
+msgstr ""
 
 #: src/features/applications/detail-sheets.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -4687,7 +4696,7 @@ msgstr ""
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
-msgid "Matched jobs"
+msgid "Matched roles"
 msgstr ""
 
 #. placeholder {0}: matches.slice(0, 3).join(" · ")
@@ -4980,14 +4989,6 @@ msgstr "Mais estreito"
 msgid "Native, fluent, conversational…"
 msgstr "Nativo, fluente, conversação…"
 
-#: src/features/workspace/ApplyScreen.tsx
-msgid "Needs work · link a letter"
-msgstr "Precisa de ajustes · associar uma carta"
-
-#: src/features/workspace/ApplyScreen.tsx
-msgid "Needs work · link a resume"
-msgstr "Precisa de ajustes · associar um currículo"
-
 #: src/features/today/screen.tsx
 msgid "Needs you"
 msgstr "Precisa de si"
@@ -5075,6 +5076,10 @@ msgstr "Nova referência"
 #: src/features/system/content.ts
 msgid "New resume"
 msgstr "Novo currículo"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "New resume or letter"
+msgstr ""
 
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
@@ -5243,12 +5248,12 @@ msgstr "Nenhum documento correspondente"
 msgid "No matching jobs yet"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
-msgstr ""
-
 #: src/features/job-feed/RolesScreen.tsx
 msgid "No matching roles for this filter."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "No matching roles yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5350,6 +5355,14 @@ msgstr "Nenhuma experiência de trabalho mostra"
 #: src/features/public/ats-messages.ts
 msgid "No work-experience section was found."
 msgstr "Não foi encontrada nenhuma secção de experiência profissional."
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "None selected · optional"
+msgstr ""
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "None selected · tap to choose"
+msgstr ""
 
 #: src/features/workspace/PracticeScreen.tsx
 msgid "None yet"
@@ -6837,6 +6850,10 @@ msgstr "Certo"
 msgid "Role"
 msgstr "Cargo"
 
+#: src/features/job-feed/feed.tsx
+msgid "Role dismissed"
+msgstr ""
+
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
 msgstr ""
@@ -6959,7 +6976,6 @@ msgstr "Guardar entrevista"
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
-#: src/features/job-feed/feed.tsx
 msgid "Save job"
 msgstr "Guardar trabalho"
 
@@ -6970,10 +6986,6 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
 msgstr "Guardar os factos selecionados"
-
-#: src/features/job-feed/feed.tsx
-msgid "Save selected jobs"
-msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
@@ -7122,14 +7134,14 @@ msgstr "Pesquisar tudo"
 msgid "Search facts"
 msgstr "Pesquisar factos"
 
-#: src/features/job-feed/feed.tsx
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Search jobs"
-msgstr ""
-
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
 msgstr "Pesquisar anúncios"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Search roles"
+msgstr ""
 
 #: src/features/settings/TimezoneScreen.tsx
 msgid "Search timezones"
@@ -7542,10 +7554,6 @@ msgstr "Alguns glifos não têm significado fora deste ficheiro."
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Não foi possível ler alguns detalhes da vaga. Preencha o cargo e a empresa, ou cole o texto do anúncio de uma vaga."
 
-#: src/features/job-feed/feed.tsx
-msgid "Some jobs couldn't be updated. Try the selected jobs again."
-msgstr ""
-
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "Algumas linhas estão armazenadas fora da ordem de leitura."
@@ -7553,6 +7561,10 @@ msgstr "Algumas linhas estão armazenadas fora da ordem de leitura."
 #: src/features/career/resume-facts.tsx
 msgid "Some resume text was left out; add other facts yourself."
 msgstr "Parte do texto do currículo ficou de fora; adicione outros factos manualmente."
+
+#: src/features/job-feed/feed.tsx
+msgid "Some roles couldn't be updated. Try the selected roles again."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
@@ -7807,8 +7819,13 @@ msgstr "Etiquetas, separadas por vírgulas"
 msgid "Tags…"
 msgstr "Etiquetas…"
 
+#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Tailor & draft"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft selected"
 msgstr ""
 
 #: src/features/documents/actions.tsx
@@ -8901,7 +8918,7 @@ msgid "Web discovery"
 msgstr ""
 
 #: src/features/job-feed/feed.tsx
-msgid "Web discovery is deferred. Collected jobs remain available."
+msgid "Web discovery is deferred. Collected roles remain available."
 msgstr ""
 
 #: src/features/builder/share/share-screen.tsx
@@ -9048,7 +9065,7 @@ msgid "Why do you want this role at {company}?"
 msgstr "Porque quer esta função na {company}?"
 
 #: src/features/job-feed/feed.tsx
-msgid "Why this job?"
+msgid "Why this role?"
 msgstr ""
 
 #: src/features/builder/design/presets.ts
@@ -9219,7 +9236,7 @@ msgid "You're offline. Your changes are kept on this device."
 msgstr "Sem ligação. As alterações são mantidas neste dispositivo."
 
 #: src/features/today/screen.tsx
-msgid "You're up to date. Matched jobs, reminders and finished briefings appear here."
+msgid "You're up to date. Matched roles, reminders and finished briefings appear here."
 msgstr ""
 
 #: src/features/today/screen.tsx
@@ -9274,6 +9291,7 @@ msgstr "Os seus dados"
 msgid "Your dates are written several different ways."
 msgstr "As suas datas estão escritas de várias formas diferentes."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/today/mail.tsx
 msgid "your email account"
 msgstr ""

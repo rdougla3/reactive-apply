@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Linking, View } from "react-native";
-import { buildOpportunityRationale, formatJobSource } from "./format";
+import { buildOpportunityRationale, formatJobSource, formatSalaryShort } from "./format";
 import { client } from "@/api/client";
 import { getAccountScope } from "@/auth/session";
 import { Button, ListRow, SectionHeading, TextField, Switch, Text, showToast, Chip } from "@/ui";
@@ -78,19 +78,19 @@ export function DiscoveryFeed({ focusedJobId, defaultExpanded = false }: Discove
 			if (scope !== getAccountScope()) return;
 			router.push(`/applications/${applicationId}/apply`);
 		},
-		onError: () => showToast({ message: t`Couldn't save this job. Refresh the feed and try again.` }),
+		onError: () => showToast({ message: t`Couldn't draft this role. Refresh the feed and try again.` }),
 	});
 	const restore = useMutation({
 		mutationFn: (id: string) => client.jobFeed.undismiss({ id }, { context: { scope: scope ?? undefined } }),
 		onSuccess: refresh,
-		onError: () => showToast({ message: t`Couldn't restore this job. Try again.` }),
+		onError: () => showToast({ message: t`Couldn't restore this role. Try again.` }),
 	});
 	const dismiss = useMutation({
 		mutationFn: (id: string) => client.jobFeed.dismiss({ id }, { context: { scope: scope ?? undefined } }),
 		onSuccess: async (_result, id) => {
 			await refresh();
 			showToast({
-				message: t`Job dismissed`,
+				message: t`Role dismissed`,
 				action: {
 					label: t`Undo`,
 					onPress: () => {
@@ -99,7 +99,7 @@ export function DiscoveryFeed({ focusedJobId, defaultExpanded = false }: Discove
 				},
 			});
 		},
-		onError: () => showToast({ message: t`Couldn't dismiss this job. Try again.` }),
+		onError: () => showToast({ message: t`Couldn't dismiss this role. Try again.` }),
 	});
 
 	const bulk = async (kind: "save" | "dismiss") => {
@@ -121,7 +121,7 @@ export function DiscoveryFeed({ focusedJobId, defaultExpanded = false }: Discove
 		await cache.invalidateQueries();
 		if (scope !== getAccountScope()) return;
 		setBulkPending(false);
-		if (failed.length) showToast({ message: t`Some jobs couldn't be updated. Try the selected jobs again.` });
+		if (failed.length) showToast({ message: t`Some roles couldn't be updated. Try the selected roles again.` });
 	};
 	const levels = [
 		["entry", t`Entry`],
@@ -138,15 +138,15 @@ export function DiscoveryFeed({ focusedJobId, defaultExpanded = false }: Discove
 
 	return (
 		<>
-			<SectionHeading title={t`Matched jobs`} count={unseenNewCount ? t`${unseenNewCount} new` : undefined} />
+			<SectionHeading title={t`Matched roles`} count={unseenNewCount ? t`${unseenNewCount} new` : undefined} />
 			{status.data?.retrieval === "deferred" && (
 				<View style={{ paddingHorizontal: 24, paddingBottom: 8 }}>
-					<Text color="ink3">{t`Web discovery is deferred. Collected jobs remain available.`}</Text>
+					<Text color="ink3">{t`Web discovery is deferred. Collected roles remain available.`}</Text>
 				</View>
 			)}
 			<View style={{ paddingHorizontal: 24, gap: 12 }}>
 				<TextField
-					label={t`Search jobs`}
+					label={t`Search roles`}
 					value={search}
 					maxLength={300}
 					onChangeText={setSearch}
@@ -178,9 +178,9 @@ export function DiscoveryFeed({ focusedJobId, defaultExpanded = false }: Discove
 				</View>
 				{selected.length > 0 && (
 					<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-						<Button label={t`Save selected jobs`} disabled={bulkPending} onPress={() => void bulk("save")} />
+						<Button label={t`Tailor & draft selected`} disabled={bulkPending} onPress={() => void bulk("save")} />
 						<Button
-							label={t`Dismiss selected jobs`}
+							label={t`Dismiss selected`}
 							tone="ghost"
 							disabled={bulkPending}
 							onPress={() => void bulk("dismiss")}
@@ -189,85 +189,90 @@ export function DiscoveryFeed({ focusedJobId, defaultExpanded = false }: Discove
 				)}
 				{jobs.isError ? (
 					<>
-						<Text>{t`Couldn't load jobs. Try again.`}</Text>
+						<Text>{t`Couldn't load roles. Try again.`}</Text>
 						<Button label={t`Retry`} onPress={() => void jobs.refetch()} />
 					</>
 				) : jobs.isPending ? (
-					<Text color="ink3">{t`Loading jobs…`}</Text>
+					<Text color="ink3">{t`Loading roles…`}</Text>
 				) : jobs.data.length === 0 ? (
 					<Text color="ink3">
-						{t`No matching jobs yet. Update your preferences or check back after the next discovery scan.`}
+						{t`No matching roles yet. Update your preferences or check back after the next discovery scan.`}
 					</Text>
 				) : (
-					visibleJobs.map((job) => (
-						<View key={job.id} style={{ gap: 8, paddingVertical: 12 }}>
-							<Text variant="rowTitle">{job.title}</Text>
-							<Text color="ink3">
-								{[job.company, job.location, formatJobSource(job.source)].filter(Boolean).join(" · ")}
-							</Text>
-							{job.currency && (job.salaryMin !== null || job.salaryMax !== null) && (
-								<Text color="ink2">{t`${job.currency} ${job.salaryMin ?? "?"}–${job.salaryMax ?? "?"} / year`}</Text>
-							)}
-							<Text variant="small" color="ink2">
-								{buildOpportunityRationale(job)}
-							</Text>
-							<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-								<Button
-									label={t`Why this job?`}
-									size="sm"
-									tone="ghost"
-									onPress={() => {
-										setOpen(open === job.id ? null : job.id);
-										void client.jobFeed
-											.markSeen({ ids: [job.id] }, { context: { scope: scope ?? undefined } })
-											.then(refresh)
-											.catch(() => undefined);
-									}}
-								/>
-								<Chip
-									label={t`Select ${job.title}`}
-									on={selected.includes(job.id)}
-									onPress={() =>
-										setSelected((ids) => (ids.includes(job.id) ? ids.filter((id) => id !== job.id) : [...ids, job.id]))
-									}
-								/>
-							</View>
-							{open === job.id && (
-								<View style={{ gap: 4 }}>
-									{job.description ? (
-										<Text variant="small" color="ink2" numberOfLines={4}>
-											{job.description}
-										</Text>
-									) : null}
-									{job.availability === "unknown" && <Text color="ink3">{t`Availability not confirmed`}</Text>}
-									{job.discoveredVia && <Text color="ink3">{t`Found through ${job.discoveredVia}`}</Text>}
-									{job.lastCheckedAt && (
-										<Text color="ink3">{t`Posting checked ${new Date(job.lastCheckedAt).toLocaleDateString()}`}</Text>
-									)}
-									{job.unknowns?.includes("salary") && <Text color="ink3">{t`Salary not listed`}</Text>}
-									{job.unknowns?.includes("office") && <Text color="ink3">{t`Workplace not stated`}</Text>}
-									{job.matches.length > 0 && <Text color="accentText">{t`Matches: ${job.matches.join(" · ")}`}</Text>}
+					visibleJobs.map((job) => {
+						const salary = formatSalaryShort(job);
+						const showSalaryUnknown = Boolean(job.unknowns?.includes("salary") && !salary);
+						const showOfficeUnknown = Boolean(job.unknowns?.includes("office") && !job.isRemote && !job.location);
+						return (
+							<View key={job.id} style={{ gap: 8, paddingVertical: 12 }}>
+								<Text variant="rowTitle">{job.title}</Text>
+								<Text color="ink3">
+									{[job.company, job.location, salary, formatJobSource(job.source)].filter(Boolean).join(" · ")}
+								</Text>
+								<Text variant="small" color="ink2">
+									{buildOpportunityRationale(job)}
+								</Text>
+								<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+									<Button
+										label={t`Why this role?`}
+										size="sm"
+										tone="ghost"
+										onPress={() => {
+											setOpen(open === job.id ? null : job.id);
+											void client.jobFeed
+												.markSeen({ ids: [job.id] }, { context: { scope: scope ?? undefined } })
+												.then(refresh)
+												.catch(() => undefined);
+										}}
+									/>
+									<Chip
+										label={t`Select ${job.title}`}
+										on={selected.includes(job.id)}
+										onPress={() =>
+											setSelected((ids) =>
+												ids.includes(job.id) ? ids.filter((id) => id !== job.id) : [...ids, job.id],
+											)
+										}
+									/>
 								</View>
-							)}
-							<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-								<Button
-									label={t`Save job`}
-									size="sm"
-									tone="primary"
-									disabled={tailor.isPending}
-									onPress={() => tailor.mutate(job.id)}
-								/>
-								<Button label={t`Read posting`} size="sm" onPress={() => void Linking.openURL(job.applyUrl)} />
-								<Button
-									label={t`Not for me`}
-									size="sm"
-									tone="ghost"
-									disabled={dismiss.isPending}
-									onPress={() => dismiss.mutate(job.id)}
-								/>
+								{open === job.id && (
+									<View style={{ gap: 4 }}>
+										{job.description ? (
+											<Text variant="small" color="ink2" numberOfLines={4}>
+												{job.description}
+											</Text>
+										) : null}
+										{job.availability === "unknown" && <Text color="ink3">{t`Availability not confirmed`}</Text>}
+										{job.discoveredVia && <Text color="ink3">{t`Found through ${job.discoveredVia}`}</Text>}
+										{job.lastCheckedAt && (
+											<Text color="ink3">{t`Posting checked ${new Date(job.lastCheckedAt).toLocaleDateString()}`}</Text>
+										)}
+										{showSalaryUnknown && <Text color="ink3">{t`Salary not listed`}</Text>}
+										{showOfficeUnknown && <Text color="ink3">{t`Workplace not stated`}</Text>}
+										{job.matches.length > 0 && <Text color="accentText">{t`Matches: ${job.matches.join(" · ")}`}</Text>}
+									</View>
+								)}
+								<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+									<Button
+										label={t`Tailor & draft`}
+										size="sm"
+										tone="primary"
+										icon="pencil-simple"
+										disabled={tailor.isPending}
+										onPress={() => tailor.mutate(job.id)}
+									/>
+									<Button label={t`Read posting`} size="sm" onPress={() => void Linking.openURL(job.applyUrl)} />
+									<Button
+										label={t`Not for me`}
+										size="sm"
+										tone="ghost"
+										disabled={dismiss.isPending}
+										onPress={() => dismiss.mutate(job.id)}
+									/>
+								</View>
 							</View>
-						</View>
-					))
+						);
+					})
 				)}
 				{!defaultExpanded && jobs.data && jobs.data.length > 3 && (
 					<Button label={expanded ? t`Show fewer` : t`See all`} tone="ghost" onPress={() => setExpanded(!expanded)} />

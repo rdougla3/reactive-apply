@@ -113,8 +113,8 @@ export const Route = createFileRoute("/dashboard/applications/")({
 	},
 });
 
-// Each view's name at its own width, as drawn; on a phone the four share the row.
-const segment = "sm:flex-none";
+// Each view's name at its own width, as drawn; on a phone the four share one 4-column row.
+const segment = "sm:flex-none max-sm:min-w-0 max-sm:px-1.5 max-sm:text-xs";
 
 /** Search reads role, company, location, contacts and tags. */
 function matches(application: ApplicationSummary, query: string) {
@@ -323,6 +323,37 @@ function RouteComponent() {
 		</Button>
 	);
 
+	const moreMenu = (
+		<DropdownMenu>
+			<DropdownMenuTrigger
+				render={<Button size="icon" variant="secondary" className="max-sm:size-11" aria-label={t`More`} />}
+			>
+				<Icon name="dots-three" size={20} />
+			</DropdownMenuTrigger>
+			<DropdownMenuContent align="end" className="w-[212px]">
+				<HotkeysProvider scope={`${overlayScope}-more`} exclusive>
+					<DropdownMenuItem onClick={() => setImporting(true)}>
+						<Icon name="upload-simple" />
+						<Trans>Import CSV…</Trans>
+					</DropdownMenuItem>
+					<DropdownMenuItem disabled={empty || !applications || exportLoading} onClick={() => void openExport()}>
+						<Icon name="download-simple" />
+						<Trans>Export CSV…</Trans>
+					</DropdownMenuItem>
+					{!lanes.unsupported && (
+						<>
+							<DropdownMenuSeparator />
+							<DropdownMenuItem onClick={() => setManagingLanes(true)}>
+								<Icon name="sliders-horizontal" />
+								<Trans>Manage stages…</Trans>
+							</DropdownMenuItem>
+						</>
+					)}
+				</HotkeysProvider>
+			</DropdownMenuContent>
+		</DropdownMenu>
+	);
+
 	return (
 		<Page ref={pageRef} tabIndex={-1} className="pb-24 outline-none">
 			<PageBody className="pb-0">
@@ -331,39 +362,12 @@ function RouteComponent() {
 					actions={
 						<>
 							{/* One More menu beside the one accent action: icon-only buttons are for back, close and more. */}
-							<DropdownMenu>
-								<DropdownMenuTrigger
-									render={<Button size="icon" variant="secondary" className="max-sm:hidden" aria-label={t`More`} />}
-								>
-									<Icon name="dots-three" size={20} />
-								</DropdownMenuTrigger>
-								<DropdownMenuContent align="end" className="w-[212px]">
-									<HotkeysProvider scope={`${overlayScope}-more`} exclusive>
-										<DropdownMenuItem onClick={() => setImporting(true)}>
-											<Icon name="upload-simple" />
-											<Trans>Import CSV…</Trans>
-										</DropdownMenuItem>
-										<DropdownMenuItem
-											disabled={empty || !applications || exportLoading}
-											onClick={() => void openExport()}
-										>
-											<Icon name="download-simple" />
-											<Trans>Export CSV…</Trans>
-										</DropdownMenuItem>
-										{!lanes.unsupported && (
-											<>
-												<DropdownMenuSeparator />
-												<DropdownMenuItem onClick={() => setManagingLanes(true)}>
-													<Icon name="sliders-horizontal" />
-													<Trans>Manage stages…</Trans>
-												</DropdownMenuItem>
-											</>
-										)}
-									</HotkeysProvider>
-								</DropdownMenuContent>
-							</DropdownMenu>
+							{!phone && moreMenu}
 							{!empty && !phone && saveJobButton}
-							<PhoneHeaderActions>{!empty && phone && saveJobButton}</PhoneHeaderActions>
+							<PhoneHeaderActions>
+								{phone && moreMenu}
+								{!empty && phone && saveJobButton}
+							</PhoneHeaderActions>
 						</>
 					}
 				/>
@@ -377,22 +381,22 @@ function RouteComponent() {
 								setViewSwitched(true);
 								setSearch({ view: value as View });
 							}}
-							className="max-sm:w-full"
+							className="max-sm:grid max-sm:w-full max-sm:grid-cols-4"
 						>
 							<SegmentedControlItem value="list" className={segment}>
-								<Icon name="list" />
+								<Icon name="list" className="max-sm:hidden" />
 								<Trans>List</Trans>
 							</SegmentedControlItem>
 							<SegmentedControlItem value="board" className={segment}>
-								<Icon name="kanban" />
+								<Icon name="kanban" className="max-sm:hidden" />
 								<Trans>Board</Trans>
 							</SegmentedControlItem>
 							<SegmentedControlItem value="calendar" className={segment}>
-								<Icon name="calendar-blank" />
+								<Icon name="calendar-blank" className="max-sm:hidden" />
 								<Trans>Calendar</Trans>
 							</SegmentedControlItem>
 							<SegmentedControlItem value="insights" className={segment}>
-								<Icon name="chart-line-up" />
+								<Icon name="chart-line-up" className="max-sm:hidden" />
 								<Trans>Insights</Trans>
 							</SegmentedControlItem>
 						</SegmentedControl>
@@ -561,6 +565,7 @@ function RouteComponent() {
 								<ApplicationBoard
 									applications={filtered}
 									showClosed={showClosedRows}
+									showDrafts={drafts || stage === "saved" || Boolean(text)}
 									onSaveJob={() => setAdding(true)}
 								/>
 								{closedLine}

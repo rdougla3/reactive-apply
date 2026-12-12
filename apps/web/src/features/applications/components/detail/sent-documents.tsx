@@ -17,7 +17,6 @@ import {
 } from "@reactive-resume/ui/components/dropdown-menu";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { IconButton } from "@reactive-resume/ui/components/icon-button";
-import { NativeSelect } from "@reactive-resume/ui/components/native-select";
 import { useInvalidateApplications } from "../../use-application-actions";
 import { useDocumentDownload } from "../../use-document-download";
 import { FileAttachmentField } from "../file-attachment-field";
@@ -105,7 +104,7 @@ export function SentDocuments({ application, disabled, variant = "detail" }: Sen
 						icon="dots-three"
 						label={kind === "resume" ? t`Resume options` : t`Cover letter options`}
 						size="icon-xs"
-						className="text-ink-2"
+						className="touch-target relative text-ink-2"
 					/>
 				}
 			/>
@@ -141,7 +140,7 @@ export function SentDocuments({ application, disabled, variant = "detail" }: Sen
 	return (
 		<section aria-labelledby="application-sent" className="grid gap-2">
 			{workspace ? (
-				<div className="grid gap-1 pb-1">
+				<div className="grid gap-1 pt-5 pb-1">
 					<h2 id="application-sent" className="text-lg leading-6 font-semibold">
 						<Trans>What you sent</Trans>
 					</h2>
@@ -288,32 +287,6 @@ export function SentDocuments({ application, disabled, variant = "detail" }: Sen
 					</div>
 				)}
 
-			{application.status === "saved" && !application.sentCoverLetterVersionId && (
-				<NativeSelect
-					aria-label={t`Use an existing letter`}
-					value={application.coverLetterId ?? ""}
-					disabled={busy}
-					onChange={(event) => {
-						const id = event.target.value;
-						if (id) link.mutate({ type: "letter", id, applicationId: application.id });
-					}}
-				>
-					<option value="">{t`Use an existing letter…`}</option>
-					{documents
-						?.filter(
-							(item) =>
-								item.type === "letter" &&
-								!item.isLocked &&
-								(!item.application || item.application.id === application.id),
-						)
-						.map((item) => (
-							<option key={item.id} value={item.id}>
-								{item.name}
-							</option>
-						))}
-				</NativeSelect>
-			)}
-
 			{attaching ? (
 				<div className="grid gap-1.5">
 					<FileAttachmentField
@@ -352,7 +325,7 @@ export function SentDocuments({ application, disabled, variant = "detail" }: Sen
 					type="button"
 					disabled={busy}
 					onClick={() => setAttaching(true)}
-					className="w-fit text-xs text-ink-3 underline underline-offset-2 hover:text-ink-2"
+					className="touch-target relative w-fit text-xs text-ink-3 underline underline-offset-2 hover:text-ink-2"
 				>
 					<Trans>Attach a file instead</Trans>
 				</button>

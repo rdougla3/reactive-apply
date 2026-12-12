@@ -53,6 +53,10 @@ export type NewDocumentDialogData = {
 	destination?: "job-match";
 	/** Copy for a job: the resume to start from. A letter: the resume it goes with. */
 	sourceResumeId?: string;
+	/** Start a letter from an existing base letter instead of blank. */
+	letterFrom?: "blank" | "letter";
+	/** Pre-select a specific base letter when copying one for a job. */
+	sourceLetterId?: string;
 	/** The application the new document is for. */
 	applicationId?: string;
 	/** A file dropped on the page: it goes to the Import page, which waits for it to be confirmed. */
@@ -113,9 +117,9 @@ function NewDocument({ data, mobileSheet = false }: NewDocumentDialogProps) {
 	const [pageSize, setPageSize] = useState<PageSize>("a4");
 	const [jobId, setJobId] = useState(data?.applicationId ?? "");
 	const [letterResumeId, setLetterResumeId] = useState(data?.sourceResumeId ?? "");
-	const [letterFrom, setLetterFrom] = useState<"blank" | "letter">("blank");
-	const [letterSourceId, setLetterSourceId] = useState("");
-	const [choosingLetter, setChoosingLetter] = useState(false);
+	const [letterFrom, setLetterFrom] = useState<"blank" | "letter">(data?.letterFrom ?? "blank");
+	const [letterSourceId, setLetterSourceId] = useState(data?.sourceLetterId ?? "");
+	const [choosingLetter, setChoosingLetter] = useState(data?.letterFrom === "letter");
 
 	const { data: documents } = useQuery(orpc.documents.list.queryOptions({ input: { trashed: false } }));
 	const { data: applications } = useQuery(applicationsListQueryOptions());

@@ -85,7 +85,7 @@ function mount() {
 it("saves a Draft and navigates directly to its Apply workspace", async () => {
 	const cache = mount();
 	const invalidate = vi.spyOn(cache, "invalidateQueries");
-	fireEvent.click(await screen.findByRole("button", { name: "Save job" }));
+	fireEvent.click(await screen.findByRole("button", { name: "Tailor & draft" }));
 	await waitFor(() => expect(mocks.tailor).toHaveBeenCalledWith({ id: "job" }, expect.anything()));
 	await waitFor(() =>
 		expect(mocks.navigate).toHaveBeenCalledWith({
@@ -108,7 +108,7 @@ it("submits search and displays the saved remote preference", async () => {
 	mount();
 	await screen.findByRole("button", { name: "Software engineer" });
 	await waitFor(() => expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true"));
-	fireEvent.change(screen.getByRole("textbox", { name: "Search jobs" }), { target: { value: "systems" } });
+	fireEvent.change(screen.getByRole("textbox", { name: "Search roles" }), { target: { value: "systems" } });
 	fireEvent.click(screen.getByRole("button", { name: "Search" }));
 	await waitFor(() => expect(mocks.jobs).toHaveBeenCalledWith(expect.objectContaining({ query: "systems" })));
 });
@@ -121,15 +121,34 @@ it("shows a retry action when the job feed cannot load", async () => {
 it("bulk saves selected jobs without navigating away from review", async () => {
 	mount();
 	fireEvent.click(await screen.findByRole("checkbox", { name: "Select Software engineer" }));
-	fireEvent.click(screen.getByRole("button", { name: "Save selected jobs" }));
+	fireEvent.click(screen.getByRole("button", { name: "Tailor & draft selected" }));
 	await waitFor(() => expect(mocks.tailor).toHaveBeenCalledWith({ id: "job" }));
 	expect(mocks.navigate).not.toHaveBeenCalled();
 });
-it("expands provenance and check details on demand", async () => {
+it("expands provenance and check details on demand without contradicting structured salary", async () => {
+	mocks.jobs.mockResolvedValue([
+		{
+			id: "job",
+			company: "Sample Labs",
+			title: "Software engineer",
+			location: "Chicago",
+			isRemote: true,
+			source: "lever",
+			currency: "USD",
+			salaryMin: 190_000,
+			salaryMax: 230_000,
+			unknowns: ["salary", "office"],
+			matches: ["Software engineer"],
+			applyUrl: "https://example.test/job",
+		},
+	]);
 	mount();
 	const title = await screen.findByRole("button", { name: "Software engineer" });
+	expect(screen.getByText(/USD 190k–230k/)).toBeTruthy();
 	expect(title).toHaveAttribute("aria-expanded", "false");
 	fireEvent.click(title);
 	expect(title).toHaveAttribute("aria-expanded", "true");
 	expect(screen.getByText("Matches: Software engineer")).toBeTruthy();
+	expect(screen.queryByText("Salary not listed")).toBeNull();
+	expect(screen.queryByText("Workplace not stated")).toBeNull();
 });

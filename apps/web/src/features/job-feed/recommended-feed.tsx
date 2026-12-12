@@ -5,12 +5,13 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useId, useState } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
+import { Icon } from "@reactive-resume/ui/components/icon";
 import { Input } from "@reactive-resume/ui/components/input";
 import { Switch } from "@reactive-resume/ui/components/switch";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { getInitials } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
-import { buildOpportunityRationale, formatJobSource } from "./format";
+import { buildOpportunityRationale, formatJobSource, formatSalaryShort, formatWorkplaceLabel } from "./format";
 import { IconTile, List, ListRow } from "@/components/calm/list-row";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { CareerLoadError } from "@/features/career/load-state";
@@ -87,12 +88,12 @@ export function RecommendedFeed({
 			if (generation !== getAccountGeneration()) return;
 			await navigate({ to: "/dashboard/applications/$applicationId/{-$tab}", params: { applicationId, tab: "apply" } });
 		},
-		onError: (error) => toastError(error, t`Couldn't save this job. Refresh the feed and try again.`),
+		onError: (error) => toastError(error, t`Couldn't draft this role. Refresh the feed and try again.`),
 	});
 	const restore = useMutation({
 		...orpc.jobFeed.undismiss.mutationOptions(),
 		onSuccess: refresh,
-		onError: (error) => toastError(error, t`Couldn't restore this job. Try again.`),
+		onError: (error) => toastError(error, t`Couldn't restore this role. Try again.`),
 	});
 	const dismiss = useMutation({
 		...orpc.jobFeed.dismiss.mutationOptions(),
@@ -102,7 +103,7 @@ export function RecommendedFeed({
 			await refresh();
 			if (generation !== getAccountGeneration()) return;
 			toast.add({
-				description: t`Job dismissed`,
+				description: t`Role dismissed`,
 				actionProps: {
 					children: t`Undo`,
 					onClick: () => {
@@ -111,7 +112,7 @@ export function RecommendedFeed({
 				},
 			});
 		},
-		onError: (error) => toastError(error, t`Couldn't dismiss this job. Try again.`),
+		onError: (error) => toastError(error, t`Couldn't dismiss this role. Try again.`),
 	});
 
 	const bulk = async (kind: "save" | "dismiss") => {
@@ -135,21 +136,21 @@ export function RecommendedFeed({
 		if (generation !== getAccountGeneration()) return;
 		setBulkPending(false);
 		if (failed.length)
-			toast.add({ type: "error", description: t`Some jobs couldn't be updated. Try the selected jobs again.` });
+			toast.add({ type: "error", description: t`Some roles couldn't be updated. Try the selected roles again.` });
 	};
 
 	const visibleJobs = jobs.data ? (expanded ? jobs.data : jobs.data.slice(0, 3)) : [];
 	const unseenNewCount = jobs.data?.filter((job) => job.unseen && job.newToday).length ?? 0;
 
 	return (
-		<section id="new-roles" aria-label={t`Matched jobs`}>
+		<section id="new-roles" aria-label={t`Matched roles`}>
 			<SectionHeading>
-				<Trans>Matched jobs</Trans>
+				<Trans>Matched roles</Trans>
 				{unseenNewCount > 0 && <span className="ms-2 text-sm font-normal text-ink-3">{t`${unseenNewCount} new`}</span>}
 			</SectionHeading>
 			{status.data?.retrieval === "deferred" && (
 				<p className="mb-3 text-sm text-ink-3">
-					<Trans>Web discovery is deferred. Collected jobs remain available.</Trans>
+					<Trans>Web discovery is deferred. Collected roles remain available.</Trans>
 				</p>
 			)}
 			<form
@@ -160,12 +161,12 @@ export function RecommendedFeed({
 				}}
 			>
 				<Input
-					aria-label={t`Search jobs`}
+					aria-label={t`Search roles`}
 					placeholder={t`Role, company, or keyword…`}
 					value={query}
 					maxLength={300}
 					onChange={(event) => setQuery(event.target.value)}
-					className="w-64 max-w-full"
+					className="w-64 max-w-full max-sm:min-w-0 max-sm:flex-1"
 				/>
 				<Button type="submit" variant="secondary">
 					<Trans>Search</Trans>
@@ -228,10 +229,10 @@ export function RecommendedFeed({
 				<div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2">
 					<span className="me-1 text-xs font-medium text-ink-2">{t`${selected.length} selected`}</span>
 					<Button size="sm" disabled={bulkPending} onClick={() => void bulk("save")}>
-						<Trans>Save selected jobs</Trans>
+						<Trans>Tailor & draft selected</Trans>
 					</Button>
 					<Button size="sm" variant="ghost" disabled={bulkPending} onClick={() => void bulk("dismiss")}>
-						<Trans>Dismiss selected jobs</Trans>
+						<Trans>Dismiss selected</Trans>
 					</Button>
 				</div>
 			)}
@@ -239,37 +240,48 @@ export function RecommendedFeed({
 				<CareerLoadError onRetry={() => void jobs.refetch()} />
 			) : jobs.isPending ? (
 				<p className="text-sm text-ink-3">
-					<Trans>Loading jobs…</Trans>
+					<Trans>Loading roles…</Trans>
 				</p>
 			) : jobs.data.length === 0 ? (
 				<p className="text-sm text-ink-3">
-					<Trans>No matching jobs yet. Update your preferences or check back after the next discovery scan.</Trans>
+					<Trans>No matching roles yet. Update your preferences or check back after the next discovery scan.</Trans>
 				</p>
 			) : (
 				<List>
 					{visibleJobs.map((job) => {
 						const isFocused = focusedJobId === job.id;
 						const isOpen = open === job.id;
+						const salary = formatSalaryShort(job);
+						const workplace = job.location || (job.isRemote ? formatWorkplaceLabel(job) : null);
+						const showSalaryUnknown = Boolean(job.unknowns?.includes("salary") && !salary);
+						const showOfficeUnknown = Boolean(job.unknowns?.includes("office") && !job.isRemote && !job.location);
 						return (
 							<ListRow
 								key={job.id}
 								id={`discover-job-${job.id}`}
-								className={cn(isFocused && "rounded-lg bg-accent-soft/35 px-3")}
-								leading={<IconTile>{getInitials(job.company)}</IconTile>}
+								className={cn("sm:items-start", isFocused && "rounded-lg bg-accent-soft/35 px-3")}
+								leading={<IconTile className="mt-2 max-sm:hidden">{getInitials(job.company)}</IconTile>}
 							>
 								<div className="min-w-0 flex-1 py-2">
-									<div className="flex flex-wrap items-center gap-3">
+									<div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
 										<input
 											type="checkbox"
 											aria-label={t`Select ${job.title}`}
 											checked={selected.includes(job.id)}
+											className="size-4 shrink-0"
 											onChange={() =>
 												setSelected((ids) =>
 													ids.includes(job.id) ? ids.filter((id) => id !== job.id) : [...ids, job.id],
 												)
 											}
 										/>
-										<h3 className="font-medium text-ink">
+										<span
+											aria-hidden="true"
+											className="grid size-6 shrink-0 place-items-center rounded-xs bg-sunken font-mono text-[11px] font-medium text-ink-2 sm:hidden"
+										>
+											{getInitials(job.company)}
+										</span>
+										<h3 className="min-w-0 font-medium text-ink">
 											<button
 												type="button"
 												aria-expanded={isOpen}
@@ -292,16 +304,7 @@ export function RecommendedFeed({
 										) : null}
 									</div>
 									<p className="mt-0.5 text-sm text-ink-3">
-										{[
-											job.company,
-											job.location || (job.isRemote ? t`Remote` : null),
-											job.currency && (job.salaryMax ?? job.salaryMin) !== null
-												? t`${job.currency} ${job.salaryMin ?? "?"}–${job.salaryMax ?? "?"} / year`
-												: null,
-											formatJobSource(job.source),
-										]
-											.filter(Boolean)
-											.join(" · ")}
+										{[job.company, workplace, salary, formatJobSource(job.source)].filter(Boolean).join(" · ")}
 									</p>
 									<p className="mt-1 text-[13px]/[18px] text-ink-2">{buildOpportunityRationale(job)}</p>
 									{isOpen && (
@@ -320,12 +323,12 @@ export function RecommendedFeed({
 											{job.lastCheckedAt && (
 												<p className="text-sm text-ink-3">{t`Posting checked ${new Date(job.lastCheckedAt).toLocaleDateString()}`}</p>
 											)}
-											{job.unknowns?.includes("salary") && (
+											{showSalaryUnknown && (
 												<p className="text-sm text-ink-3">
 													<Trans>Salary not listed</Trans>
 												</p>
 											)}
-											{job.unknowns?.includes("office") && (
+											{showOfficeUnknown && (
 												<p className="text-sm text-ink-3">
 													<Trans>Workplace not stated</Trans>
 												</p>
@@ -339,7 +342,8 @@ export function RecommendedFeed({
 									)}
 									<div className="mt-2.5 flex flex-wrap gap-2">
 										<Button size="sm" disabled={tailor.isPending} onClick={() => tailor.mutate({ id: job.id })}>
-											<Trans>Save job</Trans>
+											<Icon name="pencil-simple" size={14} />
+											<Trans>Tailor & draft</Trans>
 										</Button>
 										<Button
 											size="sm"

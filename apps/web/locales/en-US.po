@@ -758,13 +758,6 @@ msgstr "{0} (copy)"
 msgid "{0} (mine)"
 msgstr "{0} (mine)"
 
-#. placeholder {0}: job.currency
-#. placeholder {1}: job.salaryMin ?? "?"
-#. placeholder {2}: job.salaryMax ?? "?"
-#: src/features/job-feed/recommended-feed.tsx
-msgid "{0} {1}–{2} / year"
-msgstr "{0} {1}–{2} / year"
-
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2230,10 +2223,6 @@ msgstr "A fact you've since forgotten"
 #: src/features/documents/import/import-page.tsx
 msgid "A file exported from this app, version 4 included. Comes in exactly as it is."
 msgstr "A file exported from this app, version 4 included. Comes in exactly as it is."
-
-#: src/features/career/workspace/preparation.tsx
-msgid "A file is a PDF up to 10 MB that you wrote elsewhere."
-msgstr "A file is a PDF up to 10 MB that you wrote elsewhere."
 
 #: src/features/career/workspace/fit-local.tsx
 #: src/features/career/workspace/fit.tsx
@@ -3906,6 +3895,10 @@ msgstr "Attach a file"
 #: src/features/assistant/conversation.tsx
 msgid "Attach a file instead"
 msgstr "Attach a file instead"
+
+#: src/features/career/workspace/preparation.tsx
+msgid "Attach a PDF file"
+msgstr "Attach a PDF file"
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Attach a resume file (PDF, up to 10 MB)"
@@ -5796,6 +5789,10 @@ msgid "Copy {value}"
 msgstr "Copy {value}"
 
 #: src/features/career/workspace/preparation.tsx
+msgid "Copy a base letter for this job"
+msgstr "Copy a base letter for this job"
+
+#: src/features/career/workspace/preparation.tsx
 msgid "Copy a base resume for this job"
 msgstr "Copy a base resume for this job"
 
@@ -6112,8 +6109,12 @@ msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "Couldn't disconnect your {providerName} account. Try again."
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Couldn't dismiss this job. Try again."
-msgstr "Couldn't dismiss this job. Try again."
+msgid "Couldn't dismiss this role. Try again."
+msgstr "Couldn't dismiss this role. Try again."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't draft this role. Refresh the feed and try again."
+msgstr "Couldn't draft this role. Refresh the feed and try again."
 
 #: src/features/documents/document-actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -6452,8 +6453,8 @@ msgid "Couldn't restore them. Try again."
 msgstr "Couldn't restore them. Try again."
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Couldn't restore this job. Try again."
-msgstr "Couldn't restore this job. Try again."
+msgid "Couldn't restore this role. Try again."
+msgstr "Couldn't restore this role. Try again."
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't revoke the key. Try again."
@@ -6557,7 +6558,6 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "Couldn't save the timezone. Try again."
 
 #: src/features/job-feed/opportunities-section.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr "Couldn't save this job. Refresh the feed and try again."
 
@@ -7666,8 +7666,8 @@ msgid "Dismiss"
 msgstr "Dismiss"
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Dismiss selected jobs"
-msgstr "Dismiss selected jobs"
+msgid "Dismiss selected"
+msgstr "Dismiss selected"
 
 #: src/features/career/today.tsx
 msgid "Dismiss setup"
@@ -8207,7 +8207,7 @@ msgstr "Edit posting"
 msgid "Edit preferences"
 msgstr "Edit preferences"
 
-#: src/features/career/workspace/apply.tsx
+#: src/features/career/workspace/application-packet.tsx
 msgid "Edit profile"
 msgstr "Edit profile"
 
@@ -10770,10 +10770,6 @@ msgstr "Job discovery filters"
 msgid "Job discovery, 1-page resume fitting, and inbox tracking"
 msgstr "Job discovery, 1-page resume fitting, and inbox tracking"
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Job dismissed"
-msgstr "Job dismissed"
-
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
 msgstr "Job link"
@@ -11756,10 +11752,6 @@ msgstr "Loading documents…"
 msgid "Loading interviews…"
 msgstr "Loading interviews…"
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Loading jobs…"
-msgstr "Loading jobs…"
-
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "Loading Knowledge before you send…"
@@ -11784,6 +11776,10 @@ msgstr "Loading resume page {pageNumber} of {pageCount}"
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Loading resumes…"
 msgstr "Loading resumes…"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading roles…"
+msgstr "Loading roles…"
 
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/application-packet.tsx
@@ -12199,7 +12195,6 @@ msgid "Matched from {source}"
 msgstr "Matched from {source}"
 
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Matched jobs"
 msgstr "Matched jobs"
 
@@ -12212,6 +12207,10 @@ msgstr "Matched on this device against <0>{0}</0>{1} · not scored"
 #: src/features/homepage/page.tsx
 msgid "Matched Receipt · Cedar Labs"
 msgstr "Matched Receipt · Cedar Labs"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched roles"
+msgstr "Matched roles"
 
 #: src/features/homepage/page.tsx
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
@@ -13126,10 +13125,6 @@ msgstr "No country matches."
 msgid "No cover letter selected"
 msgstr "No cover letter selected"
 
-#: src/features/career/workspace/preparation.tsx
-msgid "No cover letter yet"
-msgstr "No cover letter yet"
-
 #: src/features/documents/documents-page.tsx
 msgid "No cover letters yet"
 msgstr "No cover letters yet"
@@ -13269,8 +13264,8 @@ msgid "No matching jobs yet"
 msgstr "No matching jobs yet"
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
-msgstr "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgid "No matching roles yet. Update your preferences or check back after the next discovery scan."
+msgstr "No matching roles yet. Update your preferences or check back after the next discovery scan."
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "No matching saved answers. Clear the search to see all answers."
@@ -14450,10 +14445,6 @@ msgstr "optional"
 msgid "Optional"
 msgstr "Optional"
 
-#: src/features/career/workspace/preparation.tsx
-msgid "Optional · none selected"
-msgstr "Optional · none selected"
-
 #: src/features/homepage/page.tsx
 msgid "Optional Excerpt — Legacy iOS Prototype (2021)"
 msgstr "Optional Excerpt — Legacy iOS Prototype (2021)"
@@ -15049,8 +15040,8 @@ msgid "Pick a color from the screen"
 msgstr "Pick a color from the screen"
 
 #: src/features/homepage/page.tsx
-msgid "Pick a role from Today → Matched jobs (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
-msgstr "Pick a role from Today → Matched jobs (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
+msgid "Pick a role from Roles (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
+msgstr "Pick a role from Roles (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Pick a time after now."
@@ -16464,7 +16455,6 @@ msgstr "remote"
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/offers.tsx
 #: src/features/job-feed/format.ts
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote"
 msgstr "Remote"
 
@@ -17321,14 +17311,14 @@ msgstr "Role {0}"
 msgid "Role discovery"
 msgstr "Role discovery"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Role dismissed"
+msgstr "Role dismissed"
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
 msgstr "Role of person {0}"
-
-#: src/features/job-feed/roles-page.tsx
-msgid "Role preferences"
-msgstr "Role preferences"
 
 #: src/features/ai/usage.tsx
 msgid "Role suggestions"
@@ -17350,6 +17340,14 @@ msgstr "Role, company, or keyword…"
 #: src/routes/dashboard/roles.tsx
 msgid "Roles"
 msgstr "Roles"
+
+#: src/features/homepage/page.tsx
+msgid "Roles → Matched roles · Browser extension · Mobile Share Sheet"
+msgstr "Roles → Matched roles · Browser extension · Mobile Share Sheet"
+
+#: src/features/homepage/page.tsx
+msgid "Roles → Matched roles (PostgreSQL GIN ranked)"
+msgstr "Roles → Matched roles (PostgreSQL GIN ranked)"
 
 #: src/features/job-feed/roles-page.tsx
 msgid "Roles collected from tracked boards and scheduled web discovery, matched to your preferences."
@@ -17585,7 +17583,6 @@ msgstr "Save it as a PDF, then choose the PDF"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "Save job"
 
@@ -17636,10 +17633,6 @@ msgstr "Save reviewed answer"
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "Save schedule"
-
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Save selected jobs"
-msgstr "Save selected jobs"
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -18076,7 +18069,6 @@ msgid "Search for an icon"
 msgstr "Search for an icon"
 
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Search jobs"
 msgstr "Search jobs"
 
@@ -18101,6 +18093,10 @@ msgstr "Search provider"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Search resumes"
 msgstr "Search resumes"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search roles"
+msgstr "Search roles"
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "Search saved answers"
@@ -19205,10 +19201,6 @@ msgstr "Some glyphs have no meaning outside this file."
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Some jobs couldn't be updated. Try the selected jobs again."
-msgstr "Some jobs couldn't be updated. Try the selected jobs again."
-
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "Some lines are stored out of reading order."
@@ -19216,6 +19208,10 @@ msgstr "Some lines are stored out of reading order."
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Some resume text was left out; add other facts yourself."
 msgstr "Some resume text was left out; add other facts yourself."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some roles couldn't be updated. Try the selected roles again."
+msgstr "Some roles couldn't be updated. Try the selected roles again."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
@@ -19903,8 +19899,13 @@ msgstr "Tags…"
 
 #: src/features/homepage/page.tsx
 #: src/features/job-feed/opportunities-section.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
 msgstr "Tailor & draft"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft selected"
+msgstr "Tailor & draft selected"
 
 #. placeholder {0}: application.company
 #: src/features/resume/editor/check/job-match.tsx
@@ -21522,14 +21523,6 @@ msgstr "today {0}"
 msgid "Today {time}"
 msgstr "Today {time}"
 
-#: src/features/homepage/page.tsx
-msgid "Today → Matched jobs · Browser extension · Mobile Share Sheet"
-msgstr "Today → Matched jobs · Browser extension · Mobile Share Sheet"
-
-#: src/features/homepage/page.tsx
-msgid "Today → Matched jobs (PostgreSQL GIN ranked)"
-msgstr "Today → Matched jobs (PostgreSQL GIN ranked)"
-
 #: src/features/career/today.tsx
 msgid "Today status"
 msgstr "Today status"
@@ -22281,16 +22274,6 @@ msgstr "Use a single column for anything that has to be read in sequence."
 msgid "Use A4 or US Letter so the layout survives being re-rendered."
 msgstr "Use A4 or US Letter so the layout survives being re-rendered."
 
-#: src/features/applications/components/detail/sent-documents.tsx
-#: src/features/career/workspace/preparation.tsx
-msgid "Use an existing letter"
-msgstr "Use an existing letter"
-
-#: src/features/applications/components/detail/sent-documents.tsx
-#: src/features/career/workspace/preparation.tsx
-msgid "Use an existing letter…"
-msgstr "Use an existing letter…"
-
 #: src/features/auth/pages/error.tsx
 msgid "Use another sign-in method."
 msgstr "Use another sign-in method."
@@ -22808,8 +22791,8 @@ msgid "Web discovery"
 msgstr "Web discovery"
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Web discovery is deferred. Collected jobs remain available."
-msgstr "Web discovery is deferred. Collected jobs remain available."
+msgid "Web discovery is deferred. Collected roles remain available."
+msgstr "Web discovery is deferred. Collected roles remain available."
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Web page"
@@ -23475,6 +23458,10 @@ msgstr "Write a letter"
 msgid "Write a letter…"
 msgstr "Write a letter…"
 
+#: src/features/career/workspace/preparation.tsx
+msgid "Write a new letter"
+msgstr "Write a new letter"
+
 #: src/features/career/workspace/messages.tsx
 msgid "Write a new reply in {languageName}"
 msgstr "Write a new reply in {languageName}"
@@ -23888,6 +23875,7 @@ msgid "Your edits will be kept as a separate resume in Documents before loading 
 msgstr "Your edits will be kept as a separate resume in Documents before loading the saved version."
 
 #: src/features/career/today.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "your email account"
 msgstr "your email account"
 

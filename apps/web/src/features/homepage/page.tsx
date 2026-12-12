@@ -29,7 +29,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
 		stepNumber: "01",
 		icon: "compass",
 		navTitle: () => t`Discover & clip roles`,
-		whereInApp: () => t`Today → Matched jobs · Browser extension · Mobile Share Sheet`,
+		whereInApp: () => t`Roles → Matched roles · Browser extension · Mobile Share Sheet`,
 		heading: () => t`Pull structured postings from employer ATS boards or clip any role in one click`,
 		summary: () =>
 			t`A background daemon polls Greenhouse, Lever, Ashby, and Remotive every four hours (with an optional JobSpy worker for LinkedIn, Indeed, Glassdoor, and ZipRecruiter) and ranks postings with PostgreSQL full-text search against your target roles, salary floor, and excluded keywords.`,
@@ -490,8 +490,8 @@ export function Homepage() {
 										</span>
 										<span>
 											<Trans>
-												Pick a role from Today → Matched jobs (or clip one with the browser extension) and export your
-												combined 2-page Cover Letter + Resume PDF.
+												Pick a role from Roles (or clip one with the browser extension) and export your combined 2-page
+												Cover Letter + Resume PDF.
 											</Trans>
 										</span>
 									</li>
@@ -625,7 +625,7 @@ function TutorialStepVisual({ stepId }: { stepId: TutorialStepId }) {
 			<div className="rounded-xl border border-line bg-bg p-5">
 				<div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
 					<span className="text-xs font-semibold text-ink-2">
-						<Trans>Today → Matched jobs (PostgreSQL GIN ranked)</Trans>
+						<Trans>Roles → Matched roles (PostgreSQL GIN ranked)</Trans>
 					</span>
 					<div className="flex items-center gap-1.5 font-mono text-[11px] text-ink-3">
 						<span className="rounded bg-surface px-2 py-0.5">

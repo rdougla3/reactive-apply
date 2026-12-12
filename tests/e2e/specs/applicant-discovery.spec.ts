@@ -113,14 +113,14 @@ test("new accounts can triage mail on Today, explore postings in Roles, and open
 			page.getByRole("region", { name: "What you're looking for" }).getByRole("link", { name: /preferences/i }),
 		).toHaveAttribute("href", "/dashboard/career/knowledge/preferences");
 
-		const feed = page.getByRole("region", { name: "Matched jobs" });
+		const feed = page.getByRole("region", { name: "Matched roles" });
 		await expect(feed.getByRole("button", { name: "Platform engineer" })).toHaveAttribute("aria-expanded", "true");
 		await feed.getByRole("button", { name: "Not for me" }).click();
 		await expect(feed.getByRole("button", { name: "Platform engineer" })).toHaveCount(0);
 		await page.getByRole("button", { name: "Undo", exact: true }).click();
 		await expect(feed.getByRole("button", { name: "Platform engineer" })).toBeVisible();
 
-		await feed.getByRole("button", { name: "Save job" }).click();
+		await feed.getByRole("button", { name: "Tailor & draft" }).click();
 		await page.waitForURL(/\/dashboard\/applications\/[^/]+\/apply/);
 		const id = /applications\/([^/]+)/.exec(page.url())?.[1];
 		const response = await page.request.get(`/api/openapi/applications/${id}`);

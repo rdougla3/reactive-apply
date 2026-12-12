@@ -51,7 +51,9 @@ function RouteComponent() {
 
 	const matchesAccount =
 		!forAccount || (!error && forAccount === session.user.id && forAccount === browserSession?.user.id);
-	const isRoot = pathname.replace(/\/$/, "") === "/dashboard/settings";
+	const normalizedPath = pathname.replace(/\/$/, "");
+	const isRoot = normalizedPath === "/dashboard/settings";
+	const currentSection = SECTIONS.find((section) => normalizedPath === section.to);
 
 	return (
 		<Page>
@@ -82,14 +84,17 @@ function RouteComponent() {
 					{/* The column reaches the window's foot, so the about line sits there on a short page (`.about`). */}
 					<div className="flex min-w-0 flex-col sm:min-h-[calc(100svh-92px)]">
 						{!isRoot && (
-							<Link
-								to="/dashboard/settings"
-								viewTransition={popTransition}
-								className="mb-4 inline-flex h-9 items-center gap-1 text-sm text-ink-2 sm:hidden"
-							>
-								<Icon name="caret-left" size={20} />
-								<Trans>Settings</Trans>
-							</Link>
+							<div className="mb-4 grid gap-1 sm:hidden">
+								<Link
+									to="/dashboard/settings"
+									viewTransition={popTransition}
+									className="touch-target relative inline-flex h-9 w-fit items-center gap-1 text-sm text-ink-2"
+								>
+									<Icon name="caret-left" size={20} />
+									<Trans>Settings</Trans>
+								</Link>
+								{currentSection && <h1 className="t-page-title text-ink">{currentSection.label()}</h1>}
+							</div>
 						)}
 						<div className="grid max-w-[704px] gap-8 sm:mb-8">
 							{matchesAccount ? (

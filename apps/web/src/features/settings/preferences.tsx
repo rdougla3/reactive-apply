@@ -197,35 +197,35 @@ function ThemeTiles() {
 	const id = useId();
 
 	return (
-		<RadioGroup
-			aria-label={t`Theme`}
-			value={theme}
-			onValueChange={(value) => setTheme(value as Theme)}
-			className="grid grid-cols-3 gap-3"
-		>
-			{THEMES.map((option) => {
-				const checked = theme === option.value;
-				return (
-					<label
-						key={option.value}
-						htmlFor={`${id}-${option.value}`}
-						className={cn(
-							"flex min-w-0 cursor-pointer items-center gap-3 rounded-lg bg-raised py-3.5 ps-4 pe-3.5 shadow-[inset_0_0_0_1px_var(--line-2)] transition-[background-color,box-shadow] duration-quick hover:bg-hover has-focus-visible:outline-2 has-focus-visible:outline-accent max-sm:flex-wrap max-sm:gap-2 max-sm:p-3",
-							checked && "bg-accent-soft shadow-[inset_0_0_0_2px_var(--accent)] hover:bg-accent-soft",
-						)}
-					>
-						<Icon name={option.icon} size={22} className="text-ink-2" />
-						{/* Phones: icon and radio share the top row, the name gets the tile's full width below. */}
-						<span className="flex min-w-0 flex-1 flex-col max-sm:order-last max-sm:basis-full">
-							<span className="text-sm/5 font-semibold wrap-break-word hyphens-auto text-ink">
-								{i18n.t(themeMap[option.value])}
+		<div className="@container">
+			<RadioGroup
+				aria-label={t`Theme`}
+				value={theme}
+				onValueChange={(value) => setTheme(value as Theme)}
+				className="grid grid-cols-3 gap-2.5 @lg:gap-3"
+			>
+				{THEMES.map((option) => {
+					const checked = theme === option.value;
+					return (
+						<label
+							key={option.value}
+							htmlFor={`${id}-${option.value}`}
+							className={cn(
+								"flex min-w-0 cursor-pointer flex-wrap items-center gap-2 rounded-lg bg-raised p-3 shadow-[inset_0_0_0_1px_var(--line-2)] transition-[background-color,box-shadow] duration-quick hover:bg-hover has-focus-visible:outline-2 has-focus-visible:outline-accent @lg:flex-nowrap @lg:gap-3 @lg:py-3.5 @lg:ps-4 @lg:pe-3.5",
+								checked && "bg-accent-soft shadow-[inset_0_0_0_2px_var(--accent)] hover:bg-accent-soft",
+							)}
+						>
+							<Icon name={option.icon} size={22} className="shrink-0 text-ink-2" />
+							{/* Narrow containers (phones and 1024px with sidebar+rail): icon and radio share the top row, label spans full width below. */}
+							<span className="order-last flex min-w-0 basis-full flex-col @lg:order-none @lg:flex-1 @lg:basis-auto">
+								<span className="text-sm/5 font-semibold text-ink">{i18n.t(themeMap[option.value])}</span>
+								<span className="text-[13px]/[18px] text-ink-3 max-sm:hidden">{i18n.t(option.note)}</span>
 							</span>
-							<span className="text-[13px]/[18px] text-ink-3 max-sm:hidden">{i18n.t(option.note)}</span>
-						</span>
-						<RadioGroupItem id={`${id}-${option.value}`} value={option.value} className="max-sm:ms-auto" />
-					</label>
-				);
-			})}
-		</RadioGroup>
+							<RadioGroupItem id={`${id}-${option.value}`} value={option.value} className="ms-auto shrink-0 @lg:ms-0" />
+						</label>
+					);
+				})}
+			</RadioGroup>
+		</div>
 	);
 }

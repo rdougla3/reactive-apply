@@ -326,45 +326,56 @@ function MailSettings() {
 				/>
 			) : (
 				<>
-					{connections.data?.map((connection) => (
-						<div key={connection.id} className="flex flex-wrap items-center gap-3 border-b border-line py-3 text-sm">
-							<span className="min-w-0 flex-1">
-								{connection.provider} · {connection.email} ·{" "}
-								{connection.status === "active"
-									? t`Connected`
-									: connection.status === "reauth_required"
-										? t`Reconnect required`
-										: t`Paused`}
-								{connection.lastSyncedAt && (
-									<>
-										{" "}
-										· <Trans>Last synced {when(connection.lastSyncedAt)}</Trans>
-									</>
-								)}
-								{connection.lastError && (
-									<span className="block text-danger-text">
-										<Trans>Sync needs attention. Check mailbox credentials or reconnect.</Trans>
-									</span>
-								)}
-							</span>
-							<Button
-								size="sm"
-								variant="secondary"
-								disabled={backfill.isPending}
-								onClick={() => backfill.mutate({ connectionId: connection.id, days: 30 })}
+					{connections.data?.map((connection) => {
+						const mailboxLabel =
+							connection.email === "unreadable-mailbox" || connection.email === "encrypted-mailbox"
+								? t`your email account`
+								: connection.email;
+						return (
+							<div
+								key={connection.id}
+								className="flex flex-col gap-2.5 border-b border-line py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-3"
 							>
-								<Trans>Import past 30 days</Trans>
-							</Button>
-							<Button
-								size="sm"
-								variant="ghost"
-								disabled={disconnect.isPending}
-								onClick={() => disconnect.mutate({ connectionId: connection.id })}
-							>
-								<Trans>Disconnect</Trans>
-							</Button>
-						</div>
-					))}
+								<span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+									{connection.provider} · {mailboxLabel} ·{" "}
+									{connection.status === "active"
+										? t`Connected`
+										: connection.status === "reauth_required"
+											? t`Reconnect required`
+											: t`Paused`}
+									{connection.lastSyncedAt && (
+										<>
+											{" "}
+											· <Trans>Last synced {when(connection.lastSyncedAt)}</Trans>
+										</>
+									)}
+									{connection.lastError && (
+										<span className="mt-1 block text-danger-text">
+											<Trans>Sync needs attention. Check mailbox credentials or reconnect.</Trans>
+										</span>
+									)}
+								</span>
+								<div className="flex shrink-0 flex-wrap items-center gap-2">
+									<Button
+										size="sm"
+										variant="secondary"
+										disabled={backfill.isPending}
+										onClick={() => backfill.mutate({ connectionId: connection.id, days: 30 })}
+									>
+										<Trans>Import past 30 days</Trans>
+									</Button>
+									<Button
+										size="sm"
+										variant="ghost"
+										disabled={disconnect.isPending}
+										onClick={() => disconnect.mutate({ connectionId: connection.id })}
+									>
+										<Trans>Disconnect</Trans>
+									</Button>
+								</div>
+							</div>
+						);
+					})}
 					<div className="flex flex-wrap gap-3 py-3">
 						<Button
 							variant="secondary"

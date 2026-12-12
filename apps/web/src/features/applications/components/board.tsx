@@ -41,6 +41,7 @@ import { DRAG_SETTLE } from "@/libs/motion";
 type BoardProps = {
 	applications: ApplicationSummary[];
 	showClosed: boolean;
+	showDrafts?: boolean;
 	/** The + on the Saved column. */
 	onSaveJob?: (() => void) | undefined;
 };
@@ -57,7 +58,7 @@ const dropSideEffects = defaultDropAnimationSideEffects({
  * card's menu has Move to… for the keyboard. A drag shows both ends: a dashed slot where the card was and a tinted
  * one where it will land. Desktop and tablet only.
  */
-export function ApplicationBoard({ applications, showClosed, onSaveJob }: BoardProps) {
+export function ApplicationBoard({ applications, showClosed, showDrafts = true, onSaveJob }: BoardProps) {
 	const { moveTo, update } = useApplicationActions();
 	const { lanes, active: activeLanes } = useApplicationLanes();
 	const reduceMotion = useReducedMotion();
@@ -86,7 +87,9 @@ export function ApplicationBoard({ applications, showClosed, onSaveJob }: BoardP
 
 	// A small activation distance so a click still opens the application instead of starting a drag.
 	const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
-	const columns = activeLanes.filter((lane) => showClosed || lane.category !== "closed");
+	const columns = activeLanes.filter(
+		(lane) => (showClosed || lane.category !== "closed") && (showDrafts || lane.category !== "saved"),
+	);
 
 	const byLane = new Map<string, ApplicationSummary[]>(columns.map((lane) => [lane.id, []]));
 	for (const application of applications) byLane.get(laneOf(application))?.push(application);
