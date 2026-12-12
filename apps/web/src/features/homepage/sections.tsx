@@ -1,10 +1,9 @@
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { getLanguageName, isRTL, supportedLocales } from "@reactive-resume/utils/locale";
 import { cn } from "@reactive-resume/utils/style";
-import { prefersReducedMotion, SCENE, useLanding } from "./scroll";
 import { Doodle, labelClass } from "./ui";
 import { LocaleCombobox } from "@/features/locale/combobox";
 import { localeMap } from "@/libs/locale";
@@ -31,42 +30,57 @@ const words = [
 	{ word: "Curriculum", language: "Italiano", lang: "it" },
 ];
 
-/** 09 Languages. The word turns over every 1.9s while the section is near; it can be paused. */
+function prefersReducedMotion() {
+	return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/** Languages directory. The word turns over every 1.9s while the section is in view; it can be paused. */
 export function Languages() {
 	const { i18n } = useLingui();
 	const languageCount = i18n.number(supportedLocales.length);
-	const near = useLanding((state) => state.activeScene >= SCENE.numbers && state.activeScene <= SCENE.support);
-	const reducedMotion = useLanding((state) => state.reducedMotion);
+	const sectionRef = useRef<HTMLElement>(null);
+	const [inView, setInView] = useState(false);
 	const [index, setIndex] = useState(0);
 	const [paused, setPaused] = useState(false);
 	const current = words[index % words.length] ?? words[0];
 	const previous = words[(index - 1) % words.length];
 
 	useEffect(() => {
-		if (!near || paused || prefersReducedMotion()) return;
+		const element = sectionRef.current;
+		if (!element || typeof IntersectionObserver === "undefined") {
+			setInView(true);
+			return;
+		}
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries[0]) setInView(entries[0].isIntersecting);
+			},
+			{ rootMargin: "200px 0px" },
+		);
+		observer.observe(element);
+		return () => observer.disconnect();
+	}, []);
+
+	useEffect(() => {
+		if (!inView || paused || prefersReducedMotion()) return;
 		const timer = window.setInterval(() => setIndex((value) => value + 1), 1900);
 		return () => window.clearInterval(timer);
-	}, [near, paused, reducedMotion]);
+	}, [inView, paused]);
 
 	return (
 		<section
+			ref={sectionRef}
 			id="languages"
-			data-scene={SCENE.languages}
 			aria-labelledby="languages-title"
-			className="relative flex flex-col items-center gap-[22px] overflow-hidden px-(--gutter) py-[14vh] text-center"
+			className="relative flex flex-col items-center gap-5 overflow-hidden border-t border-line bg-bg px-5 py-16 text-center sm:px-8 sm:py-20"
 		>
-			<Doodle
-				name="globe"
-				wipe="clamp(0, (var(--p) - .25) / .2, 1)"
-				sizes="11vw"
-				className="start-[6vw] top-[10vh] w-[11vw] translate-y-[calc(var(--p)*-40px)] rotate-[-6deg] max-[900px]:hidden"
-			/>
+			<Doodle name="globe" sizes="10vw" className="start-[6vw] top-12 w-[9vw] -rotate-6 max-[900px]:hidden" />
 			<h2 id="languages-title" className={cn(labelClass, "text-ink-3")}>
 				{t`Speaks your language`}
 			</h2>
 			<div
 				aria-hidden="true"
-				className="font-anybody h-[1.25em] w-full overflow-hidden text-[clamp(48px,7.5vw,140px)] leading-[1.25] font-light tracking-[-.03em] text-ink"
+				className="h-[1.25em] w-full overflow-hidden font-display text-[clamp(44px,6.5vw,112px)] leading-[1.25] font-normal tracking-[-0.02em] text-ink"
 			>
 				<div
 					key={index}
@@ -83,10 +97,7 @@ export function Languages() {
 				</div>
 			</div>
 			<div className="flex items-center gap-2">
-				<span
-					lang={current?.lang}
-					className="font-martian text-[12px] leading-[1.4] font-medium tracking-[.1em] text-accent-text"
-				>
+				<span lang={current?.lang} className="font-ui text-xs leading-[1.4] font-medium text-accent-text">
 					{current?.language}
 				</span>
 				<button
@@ -98,7 +109,7 @@ export function Languages() {
 					<Icon name={paused ? "play" : "pause"} size={16} filled />
 				</button>
 			</div>
-			<p className="mt-3 flex max-w-[30em] flex-col font-display text-[clamp(17px,1.4vw,21px)] leading-normal text-pretty text-ink-2">
+			<p className="mt-1 flex max-w-[30em] flex-col font-display text-[clamp(17px,1.4vw,21px)] leading-normal text-pretty text-ink-2">
 				<span>{t`Translated into ${languageCount} languages.`}</span>{" "}
 				<a
 					href={crowdinUrl}
@@ -113,7 +124,7 @@ export function Languages() {
 }
 
 /**
- * The homepage in `locale`, back at the Languages scene, keeping the rest of the address. English is named too, so
+ * The homepage in `locale`, back at the Languages section, keeping the rest of the address. English is named too, so
  * it overrides a saved choice; the server points its canonical address at the plain one.
  */
 function languageHref(locale: string) {
@@ -124,7 +135,7 @@ function languageHref(locale: string) {
 
 type LanguageDoorwayProps = { className?: string; nameClassName?: string; story?: boolean };
 
-/** Home uses its Languages scene; standalone pages can change language even when a resume replaces the home. */
+/** Home uses its Languages section; standalone pages can change language even when a resume replaces the home. */
 export function LanguageDoorway({ className, nameClassName, story = true }: LanguageDoorwayProps) {
 	const { i18n } = useLingui();
 	const name = getLanguageName(i18n.locale, i18n.locale, false);
@@ -167,7 +178,7 @@ function LanguageIndex() {
 	const { i18n } = useLingui();
 
 	return (
-		<nav aria-labelledby="languages-title" className="max-w-[46em] min-[1280px]:max-w-[68em]">
+		<nav aria-labelledby="languages-title" className="max-w-[46em] min-[1280px]:max-w-[64em]">
 			<ul className="font-display text-[clamp(17px,1.4vw,21px)] leading-normal text-balance text-ink-2">
 				{supportedLocales.map((locale, index) => {
 					const name = getLanguageName(locale);

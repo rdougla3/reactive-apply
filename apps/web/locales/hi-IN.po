@@ -143,10 +143,6 @@ msgstr "\"{value}\" आज के बाद शुरू होगा। वर�
 msgid "“{written}” added to Skills"
 msgstr "कौशल में \"{written}\" जोड़ा गया"
 
-#: src/features/homepage/page.tsx
-msgid "“Thank you for applying to Cedar Labs” receipt detected via Gmail sync; promoted Draft → Applied."
-msgstr ""
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "(no header)"
 msgstr "(कोई रहनुमा नहीं)"
@@ -154,10 +150,6 @@ msgstr "(कोई रहनुमा नहीं)"
 #: src/features/career/knowledge/stories.tsx
 msgid "(optional)"
 msgstr "(वैकल्पिक)"
-
-#: src/features/homepage/page.tsx
-msgid "[Add as applied] [Dismiss]"
-msgstr ""
 
 #. placeholder {0}: applied.length
 #: src/features/resume/editor/proposals/proposals.ts
@@ -306,6 +298,11 @@ msgstr "{0, plural, one {# फ़ील्ड को संपादक मे�
 msgid "{0, plural, one {# hidden} other {# hidden}}"
 msgstr "{0, plural, one {# छिपा हुआ} other {# छिपे हुए}}"
 
+#. placeholder {0}: ref.openCount
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "{0, plural, one {# human open} other {# human opens}}"
+msgstr ""
+
 #. placeholder {0}: report.ignored.length
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "{0, plural, one {# issue is ignored} other {# issues are ignored}}"
@@ -315,6 +312,11 @@ msgstr "{0, plural, one {# समस्या अनदेखी की गई} 
 #: src/features/documents/import/import-page.tsx
 msgid "{0, plural, one {# line wasn't placed in any section} other {# lines weren't placed in any section}}"
 msgstr "{0, plural, one {# पंक्ति किसी सेक्शन में नहीं रखी गई} other {# पंक्तियाँ किसी सेक्शन में नहीं रखी गईं}}"
+
+#. placeholder {0}: ref.clickCount
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "{0, plural, one {# link click} other {# link clicks}}"
+msgstr ""
 
 #. placeholder {0}: undone.length
 #: src/features/documents/document-actions.tsx
@@ -1834,10 +1836,6 @@ msgstr "{supported, plural, one {# समर्थित} other {# समर्�
 msgid "{supported} of {count} requirements have evidence"
 msgstr "{count} में से {supported} ज़रूरतों के प्रमाण हैं"
 
-#: src/features/homepage/design.tsx
-msgid "{templateCount} free resume templates."
-msgstr "{templateCount} निःशुल्क सीवी टेम्प्लेट।"
-
 #: src/features/resume/editor/write/section-view.tsx
 msgid "{title} cleared"
 msgstr "{title} साफ़ हो गया"
@@ -2003,14 +2001,6 @@ msgstr "≈ सालाना {yearly} ({months} × {monthly})"
 msgid "0 hides it"
 msgstr "0 से यह छिप जाता है"
 
-#: src/features/homepage/page.tsx
-msgid "0 matching tags · Omitted to prevent 2-page overflow"
-msgstr ""
-
-#: src/features/homepage/sheet.tsx
-msgid "06/2017 – 2021"
-msgstr "06/2017 – 2021"
-
 #: src/features/resume/share/feedback-links.tsx
 msgid "1 comment, done"
 msgstr "1 टिप्पणी, पूरी"
@@ -2020,11 +2010,7 @@ msgid "1 passkey · {first}"
 msgstr "1 पासकी · {first}"
 
 #: src/features/homepage/page.tsx
-msgid "1-Page Fit"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "1. Matched in Discovery Feed"
+msgid "1. Matched in Roles"
 msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/typography.tsx
@@ -2057,15 +2043,15 @@ msgid "2 hours before"
 msgstr "2 घंटे पहले"
 
 #: src/features/homepage/page.tsx
-msgid "2 pages · Forme WASM"
+msgid "2 human opens and 1 portfolio click recorded (automated scanners filtered out)."
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "2 verified human opens · 1 GitHub repository click (automated link scanners ignored)."
+msgid "2 opens · 1 click"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "2-Page Cover Letter + Resume PDF"
+msgid "2 pages"
 msgstr ""
 
 #: src/features/resume/editor/write/summary-editor.tsx
@@ -2073,20 +2059,8 @@ msgid "2–3 sentences reads best"
 msgstr "2-3 वाक्य सबसे अच्छे से पढ़े जाते हैं"
 
 #: src/features/homepage/page.tsx
-msgid "2. Submission Packet Exported"
+msgid "2. Two-page packet exported"
 msgstr ""
-
-#: src/features/homepage/sheet.tsx
-msgid "2013 – 2017"
-msgstr "2013 – 2017"
-
-#: src/features/homepage/sheet.tsx
-msgid "2017 – 2021"
-msgstr "2017 – 2021"
-
-#: src/features/homepage/sheet.tsx
-msgid "2021 – Present"
-msgstr "2021 - वर्तमान"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/schedules.tsx
@@ -2094,11 +2068,7 @@ msgid "24 hours before"
 msgstr "24 घंटे पहले"
 
 #: src/features/homepage/page.tsx
-msgid "3-Stage In-Memory Email Triage (Zero Raw Bodies Stored)"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "3. Per-Application Link Hub"
+msgid "3. Recruiter visited your Link Hub"
 msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
@@ -2107,7 +2077,7 @@ msgid "30 days"
 msgstr "30 दिन"
 
 #: src/features/homepage/page.tsx
-msgid "4. Read-Only Inbox Sync"
+msgid "4. Reply tracked from email"
 msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
@@ -2122,10 +2092,6 @@ msgstr "90 दिन"
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "A accepts and R rejects the focused edit. ↑ and ↓ move between edits."
 msgstr "ए स्वीकार करता है और आर केंद्रित संपादन को अस्वीकार करता है। ↑ और ↓ संपादनों के बीच जाएँ।"
-
-#: src/features/homepage/page.tsx
-msgid "A background daemon polls Greenhouse, Lever, Ashby, and Remotive every four hours (with an optional JobSpy worker for LinkedIn, Indeed, Glassdoor, and ZipRecruiter) and ranks postings with PostgreSQL full-text search against your target roles, salary floor, and excluded keywords."
-msgstr ""
 
 #: src/routes/builder/letter/-components/download-sheet.tsx
 msgid "A backup of this letter. Imports back into Reactive Apply as a letter."
@@ -2493,10 +2459,6 @@ msgstr "पहुँच का प्राप्तकर्ता <0>{destinat
 msgid "Access your account through the API, including reading, changing and deleting your documents and applications."
 msgstr "API के ज़रिए आपके खाते तक पहुँच, जिसमें आपके दस्तावेज़ और आवेदन पढ़ना, बदलना और हटाना शामिल है।"
 
-#: src/features/homepage/sheet.tsx
-msgid "Accessibility"
-msgstr "सुलभता"
-
 #: src/features/career/knowledge/fact-categories.ts
 msgid "Accomplishment"
 msgstr "उपलब्धि"
@@ -2852,6 +2814,10 @@ msgstr "चरण जोड़ें"
 msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Roles ranks the best matches first."
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Add target titles, locations, and minimum pay in Career → Preferences, then set up your Link Hub in Settings → Preferences to see when recruiters visit (and connect Gmail or IMAP to track replies)."
+msgstr ""
+
 #: src/features/applications/next-step.ts
 msgid "Add the date when you have it"
 msgstr "तिथि पता चलने पर उसे जोड़ें"
@@ -2987,10 +2953,6 @@ msgstr "इसके बाद जोड़ता है: {0}"
 msgid "Advice for the person reading it. None of this affects the score."
 msgstr "इसे पढ़ने वाले व्यक्ति के लिए सलाह। इनमें से कुछ भी स्कोर को प्रभावित नहीं करता।"
 
-#: src/features/homepage/page.tsx
-msgid "AES-256-GCM Crypto & Web Push"
-msgstr ""
-
 #: src/libs/locale.ts
 msgid "Afrikaans"
 msgstr "अफ्रीकान्स"
@@ -3112,10 +3074,6 @@ msgstr "AI-सहायित ड्राफ़्ट"
 #: src/libs/locale.ts
 msgid "Albanian"
 msgstr "अल्बानियाई"
-
-#: src/features/homepage/sheet.tsx
-msgid "Alex Morgan"
-msgstr "Alex Morgan"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Align center"
@@ -3254,10 +3212,6 @@ msgstr "मुख्य टेक्स्ट की लाइन ऊँचा�
 #: src/features/resume/editor/design/style-groups.tsx
 msgid "Also shows the icons on skills, profiles and interests."
 msgstr "कौशल, प्रोफाइल और रुचियों पर आइकन भी दिखाता है।"
-
-#: src/features/homepage/page.tsx
-msgid "Also works on external job boards:"
-msgstr ""
 
 #: src/features/settings/preferences.tsx
 msgid "Always dark"
@@ -3445,7 +3399,7 @@ msgid "Application · {0} · was at {stage}"
 msgstr "आवेदन · {0} · {stage} पर था"
 
 #: src/features/homepage/page.tsx
-msgid "Application → Apply · Settings → Preferences → Hosted Link Hub"
+msgid "Application → Apply · Resume editor"
 msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
@@ -3488,6 +3442,10 @@ msgstr "आवेदन की तैयारी"
 msgid "Application profile"
 msgstr "आवेदन प्रोफ़ाइल"
 
+#: src/features/homepage/page.tsx
+msgid "Application profile ready: contact links, work authorization, and 3 references saved."
+msgstr ""
+
 #: src/features/feedback/review-page.tsx
 msgid "Application progress"
 msgstr "आवेदन की प्रगति"
@@ -3529,11 +3487,15 @@ msgid "Applications"
 msgstr "आवेदन"
 
 #: src/features/homepage/page.tsx
-msgid "Applications · Application workspace → Fit, Prepare, Practise & Offers"
+msgid "Applications · Active stages"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Applications Board · Default Filter: Under Consideration"
+msgid "Applications · Application workspace · Career → Offers"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Applications focuses on active stages (Applied, Screening, Interview, Offer) by default while keeping drafts and closed roles one filter away."
 msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
@@ -3556,6 +3518,7 @@ msgstr "निर्यात करने के लिए आवेदन"
 #: src/features/applications/stages.ts
 #: src/features/career/today.tsx
 #: src/features/homepage/email-preview.tsx
+#: src/features/homepage/page.tsx
 msgid "Applied"
 msgstr "आवेदन किया"
 
@@ -3941,14 +3904,6 @@ msgstr "यहाँ काम करने की अनुमति है"
 msgid "Authorized to work in {name}"
 msgstr "{name} में काम करने की अनुमति है"
 
-#: src/features/homepage/page.tsx
-msgid "Auto-promoted"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Automate inbox updates"
-msgstr ""
-
 #: src/features/career/coach.tsx
 #: src/features/career/knowledge/facts.tsx
 #: src/features/settings/ai/page.tsx
@@ -3986,10 +3941,6 @@ msgstr "पुरस्कार"
 #: src/libs/locale.ts
 msgid "Azerbaijani"
 msgstr "अज़रबैजानी"
-
-#: src/features/homepage/sheet.tsx
-msgid "BA, Communication Design"
-msgstr "बीए, संचार डिजाइन"
 
 #. Command palette: return from a second step to the first list
 #: src/features/command-palette/content.tsx
@@ -4093,10 +4044,6 @@ msgstr "पृष्ठभूमि पट्टी"
 msgid "Band accent"
 msgstr "बैंड हाइलाइट"
 
-#: src/features/homepage/sheet.tsx
-msgid "Banner"
-msgstr "बैनर"
-
 #: src/features/resume/editor/design/entries-group.tsx
 msgctxt "Entry header accent: a bar beside the header"
 msgid "Bar"
@@ -4119,14 +4066,6 @@ msgstr "मूल वेतन इससे {gap} ऊपर है"
 #: src/features/career/offers.tsx
 msgid "Base is {gap} below it"
 msgstr "मूल वेतन इससे {gap} नीचे है"
-
-#: src/features/homepage/header.tsx
-msgid "Base platform"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Base platform included"
-msgstr ""
 
 #: src/features/career/offer-entry.tsx
 #: src/features/career/offers.tsx
@@ -4348,10 +4287,6 @@ msgstr "ब्रीफ़िंग रीफ़्रेश रुका हु
 msgid "Bring a question about your search. Needs an AI connection."
 msgstr "अपनी खोज के बारे में सवाल लाएँ। AI कनेक्शन चाहिए।"
 
-#: src/features/homepage/page.tsx
-msgid "Bring Your Own AI & Open Data"
-msgstr ""
-
 #: src/features/ats-checker/checker.tsx
 msgid "Brings this file into a free resume and opens Check."
 msgstr "इस फ़ाइल को एक मुफ़्त रेज़्यूमे में लाता है और जाँच खोलता है।"
@@ -4364,6 +4299,10 @@ msgstr "निःशुल्क सीवी टेम्प्लेट ब्
 msgid "Browse resume templates"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Browser ATS readability checker"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Browser push alerts"
 msgstr ""
@@ -4372,9 +4311,13 @@ msgstr ""
 msgid "Build your resume"
 msgstr "अपना बायोडाटा बनाएं"
 
-#: src/features/homepage/sheet.tsx
-msgid "Built a shared design system used by six product teams, cutting UI review time by 40%."
-msgstr "छह उत्पाद टीमों द्वारा उपयोग की जाने वाली एक साझा डिज़ाइन प्रणाली का निर्माण किया गया, जिससे यूआई समीक्षा समय में 40% की कटौती हुई।"
+#: src/features/homepage/page.tsx
+msgid "Build your resume & facts"
+msgstr ""
+
+#: src/features/homepage/footer.tsx
+msgid "Built on <0>Reactive Resume</0> by <1>Amruth Pillai</1> and its open-source contributors."
+msgstr ""
 
 #: src/libs/orpc/ai-consent.ts
 msgid "built-in reader"
@@ -4561,6 +4504,10 @@ msgstr "कैप्चर AI का उपयोग नहीं करता�
 msgid "Career"
 msgstr "करियर"
 
+#: src/features/homepage/page.tsx
+msgid "Career → Knowledge"
+msgstr ""
+
 #: src/features/ai/usage.tsx
 msgid "Career chat"
 msgstr "करियर चैट"
@@ -4569,17 +4516,9 @@ msgstr "करियर चैट"
 msgid "Career coach"
 msgstr "करियर कोच"
 
-#: src/features/homepage/page.tsx
-msgid "Career Knowledge Vault"
-msgstr ""
-
 #: src/libs/locale.ts
 msgid "Catalan"
 msgstr "कातालान"
-
-#: src/features/homepage/page.tsx
-msgid "Cedar Labs · Staff Systems Engineer"
-msgstr ""
 
 #: src/libs/resume/section.tsx
 msgid "Certifications"
@@ -4718,6 +4657,10 @@ msgstr "जाँच"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Check a PDF"
 msgstr "एक PDF की जाँच करें"
+
+#: src/features/homepage/page.tsx
+msgid "Check a resume PDF in your browser"
+msgstr ""
 
 #: src/features/career/workspace/fit.tsx
 msgid "Check again"
@@ -5045,14 +4988,9 @@ msgstr "पहले दिखाए गए रूप में संदर्�
 msgid "City"
 msgstr "शहर"
 
-#: src/features/homepage/sheet.tsx
 #: src/features/resume/editor/design/presets.ts
 msgid "Classic"
 msgstr "क्लासिक"
-
-#: src/features/homepage/page.tsx
-msgid "Classifies receipts, rejections, pre-screens, coding challenges, and interview invites in memory using ATS rules + local CPU scoring without storing raw email bodies."
-msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "Claude Desktop"
@@ -5128,14 +5066,6 @@ msgstr "संपादित करने के लिए पेज पर क
 msgid "Click anything on the page to style it. The rule you're in is outlined on the page."
 msgstr "इसे स्टाइल करने के लिए पृष्ठ पर किसी भी चीज़ पर क्लिक करें। आप जिस नियम में हैं वह पृष्ठ पर उल्लिखित है।"
 
-#: src/features/homepage/page.tsx
-msgid "Click Tailor & draft on any posting to create a pre-filled Draft application with the full job description attached."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Click the Companion MV3 Extension on LinkedIn, Indeed, or Workday to clip the clean job description straight into a new Draft without copying navigation clutter."
-msgstr ""
-
 #: src/features/auth/pages/consent.tsx
 msgid "Client ID"
 msgstr "ग्राहक आईडी"
@@ -5144,14 +5074,6 @@ msgstr "ग्राहक आईडी"
 msgctxt "Template style tag"
 msgid "Client-facing"
 msgstr "क्लाइंट-संपर्क"
-
-#: src/features/homepage/page.tsx
-msgid "Clip external roles from LinkedIn, Indeed, Workday, Greenhouse, Lever, or Ashby using the Manifest V3 browser extension, paste an ATS URL to resolve its JSON API directly, or share a link from your phone."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Clips clean job descriptions from LinkedIn, Indeed, Workday, Greenhouse, Lever, and Ashby in a browser side panel, or resolves pasted ATS URLs and mobile shares."
-msgstr ""
 
 #. Command palette key hint: Escape closes the palette
 #: src/features/command-palette/content.tsx
@@ -5283,10 +5205,6 @@ msgstr "कोड"
 msgid "Coding challenge"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Coding Challenge · Harbor AI"
-msgstr ""
-
 #: src/components/calm/category-strip.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -5322,10 +5240,6 @@ msgstr "कॉलम, 1 से 6"
 #: src/features/ats-checker/checker.tsx
 msgid "Columns, tables and text boxes can scramble the reading order. Each problem is marked on your page."
 msgstr "कॉलम, तालिकाएँ और टेक्स्ट बॉक्स पढ़ने का क्रम बिगाड़ सकते हैं। हर समस्या आपके पेज पर चिह्नित है।"
-
-#: src/features/homepage/page.tsx
-msgid "Combined 2-Page PDF + Injected Link Hub Header"
-msgstr ""
 
 #: src/features/applications/components/calendar-view.tsx
 #: src/features/career/today.tsx
@@ -5510,6 +5424,10 @@ msgstr "अपना नया ईमेल पुष्ट करें"
 msgid "Confirm your new email address"
 msgstr "अपना नया ईमेल पता पुष्ट करें"
 
+#: src/features/homepage/page.tsx
+msgid "Confirmation receipt matched in your inbox and linked directly on the timeline."
+msgstr ""
+
 #: src/features/resume/share/custom-domain-field.tsx
 #: src/features/settings/account/security.tsx
 msgid "Connect"
@@ -5565,11 +5483,7 @@ msgid "Connect IMAP"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Connect OpenAI, Anthropic, Gemini, Groq, Mistral, Ollama, or any compatible endpoint with explicit disclosure controls—or use every manual builder and sync tool without AI."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Connect read-only Gmail or IMAP so receipts, rejections, and interview invites update themselves"
+msgid "Connect read-only Gmail or IMAP (zero raw email bodies stored) so confirmation receipts match saved drafts and move them to Applied automatically."
 msgstr ""
 
 #: src/features/career/today.tsx
@@ -5591,6 +5505,10 @@ msgstr "{0} को कनेक्ट हुआ"
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Connected applications"
 msgstr "कनेक्टेड एप्लिकेशन"
+
+#: src/features/homepage/page.tsx
+msgid "Connected mailbox and AI credentials are encrypted at rest with per-account keys, inbox sync runs read-only without storing raw email bodies, and you can export or permanently delete your data at any time."
+msgstr ""
 
 #: src/features/resume/share/custom-domain-field.tsx
 msgid "Connected. Your domain opens your primary resume."
@@ -5752,7 +5670,6 @@ msgstr "बातचीत का नाम"
 msgid "Conversations"
 msgstr "बात चिट"
 
-#: src/features/homepage/share.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
 #: src/features/settings/ai/api-keys.tsx
@@ -5840,7 +5757,7 @@ msgstr "किसी नौकरी के लिए इसकी कॉपी 
 msgid "Copy it now. For your security, it won't be shown again."
 msgstr "इसे अभी कॉपी करें. आपकी सुरक्षा के लिए, इसे दोबारा नहीं दिखाया जाएगा."
 
-#: src/features/homepage/share.tsx
+#: src/features/career/workspace/application-link-hub.tsx
 #: src/features/resume/share/copy-link-button.tsx
 msgid "Copy link"
 msgstr "लिंक की प्रतिलिपि करें"
@@ -5884,10 +5801,6 @@ msgstr "एक्सपोर्ट की गई फ़ाइल में स�
 #: src/features/assistant/conversation.tsx
 msgid "Copy transcript"
 msgstr "प्रतिलेख कॉपी करें"
-
-#: src/features/homepage/page.tsx
-msgid "Core Experience — Distributed Queue Migration"
-msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -6034,6 +5947,7 @@ msgstr "प्रतिलेख कॉपी नहीं किया जा �
 
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/application-link-hub.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
@@ -6042,6 +5956,10 @@ msgstr "प्रतिलेख कॉपी नहीं किया जा �
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't copy to the clipboard. Try again."
 msgstr "क्लिपबोर्ड पर कॉपी नहीं किया जा सका। पुनः प्रयास करें।"
+
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "Couldn't create Link Hub address. Try again."
+msgstr ""
 
 #: src/features/documents/use-start-document.ts
 msgid "Couldn't create the document. Try again."
@@ -6997,6 +6915,10 @@ msgstr "भाषा की प्रति बनाएँ"
 msgid "Create letter"
 msgstr "पत्र बनाएँ"
 
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "Create link"
+msgstr ""
+
 #: src/features/auth/email-text.ts
 msgid "Create new password"
 msgstr "नया पासवर्ड बनाएँ"
@@ -7044,10 +6966,6 @@ msgstr "कतरें और अपलोड करें"
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Crop photo"
 msgstr "फ़ोटो काटें"
-
-#: src/features/homepage/sheet.tsx
-msgid "Cross-functional leadership"
-msgstr "क्रॉस-फ़ंक्शनल नेतृत्व"
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "CSV data"
@@ -7148,6 +7066,10 @@ msgstr "कस्टम शैलियाँ लागू नहीं की �
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Custom text"
 msgstr "कस्टम टेक्स्ट"
+
+#: src/features/homepage/page.tsx
+msgid "Cut p99 job latency by 38% across 14 regional workers without adding instance cost."
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Czech"
@@ -7491,7 +7413,6 @@ msgstr "भूमिका का विवरण {0}"
 msgid "Deselect new facts"
 msgstr "नए तथ्यों का चयन हटाएँ"
 
-#: src/features/homepage/design.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -7510,14 +7431,6 @@ msgstr "डिज़ाइन श्रेणियाँ"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Design reset to defaults"
 msgstr "डिज़ाइन को डिफ़ॉल्ट पर रीसेट किया गया"
-
-#: src/features/homepage/page.tsx
-msgid "Design single-column and two-column resumes and cover letters with live PDF preview, custom typography, color palettes, PDF/DOCX import, and Word or JSON export."
-msgstr ""
-
-#: src/features/homepage/sheet.tsx
-msgid "Design systems"
-msgstr "डिज़ाइन सिस्टम"
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -7589,10 +7502,6 @@ msgstr "अलग भुगतान अवधि, तुलना नहीं 
 msgid "Digit {position} of {total}"
 msgstr "{total} में से अंक {position}"
 
-#: src/features/homepage/page.tsx
-msgid "Direct ATS & JobSpy Feed"
-msgstr ""
-
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/prepare-review.tsx
 msgid "Discard"
@@ -7636,16 +7545,8 @@ msgstr "आपका {providerName} खाता डिस्कनेक्ट 
 msgid "Discover"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Discover & clip roles"
-msgstr ""
-
 #: src/features/auth/layout.tsx
 msgid "Discover roles, prepare your materials, and review employer responses in one place."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Discovery"
 msgstr ""
 
 #: src/features/job-feed/roles-page.tsx
@@ -7677,10 +7578,6 @@ msgstr ""
 msgid "Display name"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Displays active applications (Applied, Screening, Interview, Offer) by default while keeping unsubmitted drafts and closed roles behind one-click filter chips."
-msgstr ""
-
 #: src/features/resume/editor/chrome.tsx
 msgid "Document menu: {name}"
 msgstr "दस्तावेज़ मेनू: {name}"
@@ -7700,7 +7597,7 @@ msgid "Documents"
 msgstr "दस्तावेज़"
 
 #: src/features/homepage/page.tsx
-msgid "Documents → Resume editor · Application → Apply"
+msgid "Documents · Career → Knowledge"
 msgstr ""
 
 #: src/features/trash/trash-page.tsx
@@ -7798,6 +7695,10 @@ msgstr "{name} नमूना PDF डाउनलोड करें"
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Download & history"
 msgstr "डाउनलोड और इतिहास"
+
+#: src/features/homepage/page.tsx
+msgid "Download a combined two-page PDF (cover letter + resume), separate PDFs, or Word—with your application's tracked Link Hub address placed in the header automatically when enabled."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 msgid "Download and history"
@@ -7914,10 +7815,6 @@ msgstr "नोट का मसौदा बनाएँ"
 msgid "Draft a summary"
 msgstr "एक सारांश ड्राफ़्ट करें"
 
-#: src/features/homepage/page.tsx
-msgid "Draft a tailored cover letter using your own AI provider key (stored encrypted on your account or kept strictly in your browser), edit every paragraph freely, and export a submission-ready PDF."
-msgstr ""
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Draft from the posting"
 msgstr "नौकरी पोस्टिंग से ड्राफ्ट"
@@ -7959,6 +7856,10 @@ msgstr "ड्राफ्टिंग रुक गई: {0} ने कोई �
 msgid "Drafting stopped. Nothing on the page changed."
 msgstr "मसौदा तैयार करना बंद कर दिया गया. पेज पर कुछ भी नहीं बदला."
 
+#: src/features/homepage/page.tsx
+msgid "Drafts (2)"
+msgstr ""
+
 #. placeholder {0}: application.company
 #. placeholder {1}: application.role
 #. placeholder {2}: [connection?.label, connection?.model].filter(Boolean).join(" · ")
@@ -7993,6 +7894,10 @@ msgstr "आकार बदलने के लिए खींचें। र�
 #: src/features/documents/import/import-page.tsx
 msgid "Drop a file here"
 msgstr "फ़ाइल यहाँ छोड़ें"
+
+#: src/features/homepage/page.tsx
+msgid "Drop a PDF, Word, or JSON file onto Today—or pick a template—and tag optional bullets you want tailored per role."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Drop the pronouns and start from the verb. That is the convention in most markets."
@@ -8047,6 +7952,10 @@ msgstr "डच"
 #: src/features/career/workspace/practise.tsx
 msgid "Each answer you get feedback on is kept here, newest first."
 msgstr "जिस भी जवाब पर आपको फ़ीडबैक मिलता है, वह यहाँ रखा जाता है, सबसे नया पहले।"
+
+#: src/features/homepage/page.tsx
+msgid "Each application packs your highest-matching tagged bullets onto one page and pairs it with an editable cover letter in the same typography."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Each copies its questions and opens that application's Messages. Nothing is sent until you send it."
@@ -8253,7 +8162,7 @@ msgid "Edit this interview…"
 msgstr "इस साक्षात्कार को संपादित करें..."
 
 #: src/features/homepage/page.tsx
-msgid "Editable cover letter body grounded in your verified Knowledge facts and role prompt…"
+msgid "Editable letter grounded in your saved facts and tailored to the posting…"
 msgstr ""
 
 #: src/features/documents/documents-page.tsx
@@ -8302,10 +8211,6 @@ msgstr "संपादक मोड"
 msgid "Editor views"
 msgstr "संपादक के विचार"
 
-#: src/features/homepage/sheet.tsx
-msgid "Editorial"
-msgstr "संपादकीय"
-
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Editorial"
@@ -8315,7 +8220,6 @@ msgstr "संपादकीय"
 msgid "Edits go to a copy, never to this resume."
 msgstr "बदलाव एक कॉपी में जाते हैं, इस रेज़्यूमे में कभी नहीं।"
 
-#: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Education"
 msgstr "शिक्षा"
@@ -8374,10 +8278,6 @@ msgstr "ईमेल या यूज़रनेम"
 msgid "email saved"
 msgstr "ईमेल सहेजा गया"
 
-#: src/features/homepage/page.tsx
-msgid "Email Sync"
-msgstr ""
-
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Email the recruiter"
 msgstr "भर्तीकर्ता को ईमेल करें"
@@ -8423,12 +8323,8 @@ msgstr ""
 msgid "End"
 msgstr "अंत"
 
-#: src/features/homepage/footer.tsx
-msgid "End-to-end job discovery, one-page resume fitting, combined cover letter packets, referral link tracking, and automated inbox pipeline updates."
-msgstr ""
-
 #: src/features/homepage/page.tsx
-msgid "Engagement"
+msgid "End-to-end job search and application workspace"
 msgstr ""
 
 #: src/dialogs/resume/template/data.ts
@@ -8439,10 +8335,6 @@ msgstr "इंजीनियरिंग"
 #: src/libs/locale.ts
 msgid "English"
 msgstr "अंग्रेज़ी"
-
-#: src/features/homepage/sheet.tsx
-msgid "English (native)"
-msgstr "अंग्रेजी (मूल)"
 
 #: src/libs/locale.ts
 msgid "English (United Kingdom)"
@@ -8640,13 +8532,13 @@ msgstr "हर {days} दिन {clock} बजे · अगला {next}"
 msgid "Every 3 days"
 msgstr "हर 3 दिन"
 
-#: src/features/homepage/page.tsx
-msgid "Every core Reactive Resume capability"
-msgstr ""
-
 #: src/features/career/schedule-sheet.tsx
 msgid "Every day"
 msgstr "हर दिन"
+
+#: src/features/homepage/page.tsx
+msgid "Every editor, fitting, and inbox feature works without AI. Connect OpenAI, Anthropic Claude, Google Gemini, Ollama, or a compatible provider when you want proposed edits and coaching."
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Every entry has dates in a form systems read, in order, and none in the future."
@@ -8727,7 +8619,6 @@ msgid "Expected"
 msgstr "अपेक्षित"
 
 #: src/features/career/knowledge/fact-categories.ts
-#: src/features/homepage/sheet.tsx
 #: src/features/job-feed/recommended-feed.tsx
 #: src/libs/resume/section.tsx
 msgid "Experience"
@@ -8764,20 +8655,11 @@ msgstr ""
 msgid "Explore templates"
 msgstr ""
 
-#: src/features/homepage/page.tsx
 #: src/features/settings/profile.tsx
 #: src/libs/resume/section.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
 msgid "Export"
 msgstr "निर्यात"
-
-#: src/features/homepage/page.tsx
-msgid "Export 2-page packet & Link Hub"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Export a combined 2-page PDF (Page 1 Cover Letter + Page 2 fitted 1-page Resume with matching typography and header styling) or download either document individually as a 1-page PDF."
-msgstr ""
 
 #: src/features/applications/components/export-applications-sheet.tsx
 msgid "Export applications"
@@ -8818,10 +8700,6 @@ msgstr "सहेजे गए उत्तर निर्यात करे�
 #: src/features/ats-checker/messages.ts
 msgid "Export the resume as a text PDF rather than as an image or a scan."
 msgstr "बायोडाटा को इमेज या स्कैन के बजाय टेक्स्ट PDF के रूप में एक्सपोर्ट करें।"
-
-#: src/features/homepage/page.tsx
-msgid "Export your complete account archive as JSON or delete your account and stored tokens permanently at any time."
-msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Exported PDF checked: {problems} more to look at."
@@ -8959,22 +8837,10 @@ msgstr ""
 msgid "Fictional Cedar Labs · Recruiting"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Fictional Cedar Labs · Remote (US) · Ashby ATS"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Fictional Pine Systems · Remote · USD 165,000–190,000 / year · greenhouse"
-msgstr ""
-
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
 msgid "Field {0}"
 msgstr "फ़ील्ड {0}"
-
-#: src/features/homepage/sheet.tsx
-msgid "Figma, HTML and CSS"
-msgstr "Figma, HTML और CSS"
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgctxt "A number or metric stated in a resume"
@@ -9052,7 +8918,11 @@ msgid "Finance"
 msgstr "वित्त"
 
 #: src/libs/seo.ts
-msgid "Find ATS roles, fit modular 1-page resumes and 2-page cover letter packets, track referral link opens, and automate status updates via Gmail or IMAP."
+msgid "Find matching roles, fit one-page resumes and cover letters, share tracked portfolio links, and keep applications updated from your email."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Find or save roles"
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -9091,10 +8961,6 @@ msgstr ""
 msgid "Finnish"
 msgstr "फिनिश"
 
-#: src/features/homepage/page.tsx
-msgid "First five minutes after sign-in"
-msgstr ""
-
 #: src/features/career/schedule-sheet.tsx
 msgid "First run"
 msgstr "पहला रन"
@@ -9113,7 +8979,7 @@ msgid "Fit"
 msgstr "उपयुक्तता"
 
 #: src/features/homepage/page.tsx
-msgid "Fit a 1-page resume"
+msgid "Fit a one-page resume and pair it with a matching cover letter"
 msgstr ""
 
 #: src/features/career/workspace/saved.tsx
@@ -9166,10 +9032,6 @@ msgstr "फ़ॉर्म को फ़्लैट करें ताकि �
 msgid "Fluency"
 msgstr "धाराप्रवाहता"
 
-#: src/features/homepage/page.tsx
-msgid "Focus & prep interviews"
-msgstr ""
-
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Focus mode"
 msgstr "फ़ोकस मोड"
@@ -9178,9 +9040,17 @@ msgstr "फ़ोकस मोड"
 msgid "Focus, experience, why this role"
 msgstr "फ़ोकस, अनुभव, यह पद क्यों"
 
+#: src/features/homepage/page.tsx
+msgid "Follow company job boards in Settings → Preferences or run recurring searches on a schedule in Career → Schedules."
+msgstr ""
+
 #: src/routes/dashboard/applications/index.tsx
 msgid "Follow each job from saved to offer"
 msgstr "हर नौकरी को सहेजने से ऑफ़र तक ट्रैक करें"
+
+#: src/features/homepage/page.tsx
+msgid "Follow the five stages below to see what each tool does and where to find it once you sign in."
+msgstr ""
 
 #: src/features/applications/next-step.ts
 #: src/features/career/workspace/overview.tsx
@@ -9254,6 +9124,10 @@ msgstr "फ़ॉन्ट युग्मन"
 #: src/libs/error-message.ts
 msgid "Fonts could not be loaded. Try again."
 msgstr "फ़ॉन्ट लोड नहीं हो सके। फिर से कोशिश करें।"
+
+#: src/features/homepage/footer.tsx
+msgid "Footer"
+msgstr ""
 
 #. placeholder {0}: notice.query
 #: src/features/career/today.tsx
@@ -9415,6 +9289,10 @@ msgstr "मिला"
 msgid "Found {0, plural, one {# section} other {# sections}} and {1, plural, one {# entry} other {# entries}}."
 msgstr "{0, plural, one {# अनुभाग} other {# अनुभाग}} और {1, plural, one {# प्रविष्टि} other {# प्रविष्टियाँ}} मिलीं।"
 
+#: src/features/homepage/page.tsx
+msgid "Found an opening elsewhere?"
+msgstr ""
+
 #: src/libs/orpc/ai-consent.ts
 msgid "Found posting links are read by Reactive Apply and the sites being read."
 msgstr "मिले विज्ञापन लिंक Reactive Apply द्वारा और जिन साइटों को पढ़ा जा रहा है उनके द्वारा पढ़े जाते हैं।"
@@ -9435,10 +9313,6 @@ msgstr ""
 #. placeholder {0}: job.discoveredVia
 #: src/features/job-feed/format.ts
 msgid "Found via {0}"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Free and open-source · No credit card or AI key required to start"
 msgstr ""
 
 #: src/libs/seo.ts
@@ -9603,10 +9477,6 @@ msgstr "पूरी चौड़ाई वाले स्तर"
 msgid "General question"
 msgstr "सामान्य सवाल"
 
-#: src/features/homepage/page.tsx
-msgid "Generate an editable cover letter, inject a tracked Link Hub URL, and export a unified PDF"
-msgstr ""
-
 #: src/features/settings/account/backup-codes.tsx
 msgid "Generate new codes"
 msgstr "नए कोड बनाएँ"
@@ -9651,6 +9521,10 @@ msgstr "Discord पर अपने रिज़्यूमे पर फ़ी
 msgid "Getting long. Try “Shorter”, or cut the least specific paragraph."
 msgstr "लम्बा हो रहा है. \"छोटा\" आज़माएं, या कम से कम विशिष्ट पैराग्राफ़ काटें।"
 
+#: src/features/homepage/header.tsx
+msgid "Getting started"
+msgstr ""
+
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "Ghosted"
 msgstr "संपर्क बंद"
@@ -9661,6 +9535,10 @@ msgstr "संपर्क बंद"
 #: src/features/settings/account/auth-hooks.ts
 msgid "GitHub"
 msgstr "गिटहब"
+
+#: src/features/settings/applicant-integrations.tsx
+msgid "Give each application its own portfolio link and see when recruiters visit."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Give every role a period, such as \"Jan 2020 - Present\", so your timeline can be reconstructed."
@@ -9765,10 +9643,6 @@ msgstr "अतिथि और खाते की करियर प्रा�
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Handle"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Harbor AI · Principal Platform Engineer"
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -10015,10 +9889,6 @@ msgstr "क्षैतिज रेखा"
 msgid "Hosted Link Hub"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Hosted Link Hub & Open Signals"
-msgstr ""
-
 #: src/features/settings/profile.tsx
 msgid "Hour"
 msgstr "घंटा"
@@ -10026,10 +9896,6 @@ msgstr "घंटा"
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "how a skill or language level is drawn"
 msgstr "कौशल या भाषा का स्तर कैसे दिखाया जाता है"
-
-#: src/features/homepage/page.tsx
-msgid "How an application moves from job posting to interview"
-msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "How did it go?"
@@ -10046,6 +9912,11 @@ msgstr "नौकरी के आवेदन कितनी दूर तक 
 #: src/features/career/offers.tsx
 msgid "How is the bonus decided, and how much of it was paid out last year?"
 msgstr "बोनस कैसे तय होता है, और पिछले साल उसका कितना हिस्सा दिया गया?"
+
+#: src/features/homepage/footer.tsx
+#: src/features/homepage/header.tsx
+msgid "How it works"
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "How it's used"
@@ -10087,10 +9958,18 @@ msgstr "फाइल कैसे दिखायें"
 msgid "How well do I fit this role?"
 msgstr "मैं इस भूमिका में कितना फिट बैठूंगा?"
 
+#: src/features/homepage/page.tsx
+msgid "How your search flows from master resume to offer"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "HR"
 msgstr "HR"
+
+#: src/features/homepage/page.tsx
+msgid "Human visit recorded on /u/alex/k7m9x2p4 (automated link scanners ignored)."
+msgstr ""
 
 #: src/libs/locale.ts
 msgid "Hungarian"
@@ -10266,6 +10145,10 @@ msgstr "आयात"
 msgid "Import a PDF, Word or JSON file"
 msgstr "PDF, Word या JSON फ़ाइल आयात करें"
 
+#: src/features/homepage/page.tsx
+msgid "Import a PDF, Word, or JSON resume—or start from a print template—and keep reusable accomplishments and stories ready for future applications."
+msgstr ""
+
 #: src/features/documents/import/import-page.tsx
 #: src/routes/dashboard/documents_.import.tsx
 msgid "Import a resume"
@@ -10274,10 +10157,6 @@ msgstr "एक बायोडाटा आयात करें"
 #: src/features/ats-checker/checker.tsx
 msgid "Import a Word file instead"
 msgstr "इसके बजाय Word फ़ाइल इंपोर्ट करें"
-
-#: src/features/homepage/page.tsx
-msgid "Import an existing PDF, Word (.docx), or JSON resume to populate your master sections without retyping."
-msgstr ""
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Import CSV…"
@@ -10292,10 +10171,18 @@ msgstr "आयात विफल रहा। CSV जाँचें और फ
 msgid "Import from CSV"
 msgstr "CSV से आयात करें"
 
+#: src/features/settings/applicant-integrations.tsx
+msgid "Import links from Application profile"
+msgstr ""
+
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/settings/ai/next-steps.tsx
 msgid "Import or create a resume"
 msgstr "एक बायोडाटा आयात करें या बनाएं"
+
+#: src/features/homepage/page.tsx
+msgid "Import or start your master resume"
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Import past 30 days"
@@ -10329,10 +10216,6 @@ msgstr "अपना मौजूदा रेज़्यूमे आयात
 msgid "Import the resume you have and every section is laid out for you to refine, or start from a blank page. Drop a PDF, Word or JSON file anywhere here."
 msgstr "अपना मौजूदा रेज़्यूमे आयात करें और हर सेक्शन आपके सुधारने के लिए तैयार हो जाएगा, या खाली पेज से शुरू करें। यहाँ कहीं भी PDF, Word या JSON फ़ाइल छोड़ें।"
 
-#: src/features/homepage/page.tsx
-msgid "Import your current resume PDF or DOCX (and tag optional bullets with skill keywords if you want automatic 1-page fitting)."
-msgstr ""
-
 #: src/features/applications/components/detail/activity.tsx
 #: src/features/documents/import/import-page.tsx
 #: src/features/resume/share/format.ts
@@ -10342,6 +10225,10 @@ msgstr "आयातित"
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "Imported from {imported}."
 msgstr "{imported} से आयातित।"
+
+#: src/features/homepage/page.tsx
+msgid "Imported from PDF"
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Importing"
@@ -10424,17 +10311,9 @@ msgstr "Word में: फ़ाइल › इस रूप में सहे
 msgid "In your resume"
 msgstr "आपके रेज़्यूमे में"
 
-#: src/features/homepage/page.tsx
-msgid "Included"
-msgstr ""
-
 #: src/features/ats-checker/messages.ts
 msgid "Increase line spacing so two lines are not merged into one."
 msgstr "लाइन स्पेसिंग बढ़ाएँ ताकि दो पंक्तियाँ एक में न मिलें।"
-
-#: src/features/homepage/page.tsx
-msgid "Incremental Gmail OAuth (gmail.readonly, gated separately from Sign in with Google) and TLS IMAP connectors scan new messages in memory every ten minutes without storing raw email bodies, while saving a direct link back to each email in your inbox."
-msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Indent"
@@ -10465,20 +10344,12 @@ msgid "Insights"
 msgstr "इनसाइट्स"
 
 #: src/features/homepage/page.tsx
-msgid "Instead of duplicating and hand-trimming separate resume files for every employer, mark core entries as required and tag optional bullets, roles, and projects with skill keywords."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Intake"
+msgid "Inspect how recruiting software parses your PDF layout, dates, and contact details directly in your browser without uploading the file."
 msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Integrations"
 msgstr "एकीकरण"
-
-#: src/features/homepage/page.tsx
-msgid "Interactive workflow tutorial"
-msgstr ""
 
 #: src/libs/resume/section.tsx
 msgid "Interests"
@@ -10519,10 +10390,6 @@ msgstr "साक्षात्कार · {when} · {inDays}"
 msgid "Interview {time}"
 msgstr "साक्षात्कार {time}"
 
-#: src/features/homepage/page.tsx
-msgid "Interview Briefings, Practice & Offers"
-msgstr ""
-
 #: src/features/applications/calendar.ts
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview deleted"
@@ -10531,6 +10398,10 @@ msgstr "साक्षात्कार हटाया गया"
 #: src/features/career/today.tsx
 #: src/features/career/workspace/messages.tsx
 msgid "Interview invite"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Interview invites show up in Today → Coming up, assessments and unmatched receipts surface in Needs you with a direct link to the email, and rejection notices close the role."
 msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
@@ -10556,10 +10427,6 @@ msgstr "साक्षात्कार की तैयारी · एक �
 msgid "Interview preparation"
 msgstr "साक्षात्कार की तैयारी"
 
-#: src/features/homepage/page.tsx
-msgid "Interview round scheduled · 2 Link Hub opens · Briefing ready"
-msgstr ""
-
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview saved"
 msgstr "साक्षात्कार सहेजा गया"
@@ -10568,6 +10435,10 @@ msgstr "साक्षात्कार सहेजा गया"
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview saved · briefing moves to {0}"
 msgstr "साक्षात्कार सहेजा गया · ब्रीफ़िंग अब {0} पर"
+
+#: src/features/homepage/page.tsx
+msgid "Interview scheduled · 2 Link Hub opens · Briefing ready"
+msgstr ""
 
 #: src/features/settings/preferences.tsx
 msgid "Interview times, reminders and schedules use it."
@@ -10766,8 +10637,12 @@ msgstr "नौकरी विवरण"
 msgid "Job discovery filters"
 msgstr ""
 
+#: src/features/homepage/footer.tsx
+msgid "Job discovery, one-page application packets, inbox tracking, and interview preparation in one workspace."
+msgstr ""
+
 #: src/libs/seo.ts
-msgid "Job discovery, 1-page resume fitting, and inbox tracking"
+msgid "Job discovery, one-page resumes, and inbox tracking"
 msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
@@ -10934,7 +10809,7 @@ msgid "Keep on one page"
 msgstr "एक पेज पर रखें"
 
 #: src/features/homepage/page.tsx
-msgid "Keep one master resume and automatically pack the best-matching excerpts onto a single page"
+msgid "Keep one master resume and career facts, discover roles that match your preferences, and export a fitted one-page resume with a tailored cover letter. Connect read-only email when you want receipts, invites, and status changes tracked for you."
 msgstr ""
 
 #: src/features/settings/account/security.tsx
@@ -10980,10 +10855,6 @@ msgstr "यूज़रनेम रखें"
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
 msgid "Keep with it"
 msgstr "इसके साथ रखें"
-
-#: src/features/homepage/page.tsx
-msgid "Keep your board focused on active applications and prepare for every interview round"
-msgstr ""
 
 #. Title on the registration page for a guest, who is here to keep what they made
 #: src/features/auth/pages/register.tsx
@@ -11154,7 +11025,6 @@ msgstr "भाषा और समय"
 msgid "Language: {language}"
 msgstr "भाषा: {language}"
 
-#: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Languages"
 msgstr "भाषाएँ"
@@ -11254,9 +11124,9 @@ msgstr "लेआउट"
 msgid "Lead"
 msgstr ""
 
-#: src/features/homepage/sheet.tsx
-msgid "Lead Product Designer"
-msgstr "प्रमुख उत्पाद डिजाइनर"
+#: src/features/homepage/page.tsx
+msgid "Lead Systems Engineer · Northwind Labs"
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Leads with why you fit"
@@ -11306,10 +11176,6 @@ msgstr "मूल शीर्षक इस्तेमाल करने क�
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Leave out"
 msgstr "चोर दिया"
-
-#: src/features/homepage/sheet.tsx
-msgid "Led <0>user research</0> for the onboarding redesign; activation rose from 31% to 44%."
-msgstr "नए उपयोगकर्ताओं के शुरुआती अनुभव को फिर से डिज़ाइन करने के लिए <0>उपयोगकर्ता शोध</0> का नेतृत्व किया; सक्रियण दर 31% से बढ़कर 44% हो गई।"
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Left"
@@ -11557,6 +11423,7 @@ msgstr "नौकरी आवेदन लिंक करें..."
 msgid "Link an existing letter"
 msgstr "कोई मौजूदा कवर लेटर लिंक करें"
 
+#: src/features/career/workspace/application-link-hub.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/web-page-text.ts
@@ -11570,6 +11437,14 @@ msgstr "लिंक की समय सीमा खत्म"
 #: src/features/resume/share/feedback-links.tsx
 msgid "Link expires"
 msgstr "लिंक समाप्ति"
+
+#: src/features/settings/profile.tsx
+msgid "Link Hub"
+msgstr ""
+
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "Link Hub is active—create this application's unique address to track recruiter visits"
+msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Link Hub saved"
@@ -11675,10 +11550,6 @@ msgstr "लिंक"
 #: src/features/settings/account/profile.tsx
 msgid "Links you've already shared keep working for 30 days, then stop. Share the new ones before then."
 msgstr "आपके साझा किए गए लिंक 30 दिन तक काम करते रहेंगे, फिर बंद हो जाएँगे। उससे पहले नए लिंक साझा करें।"
-
-#: src/features/homepage/sheet.tsx
-msgid "Lisbon, Portugal"
-msgstr "Lisbon, Portugal"
 
 #: src/features/documents/documents-page.tsx
 #: src/routes/dashboard/applications/index.tsx
@@ -11842,7 +11713,6 @@ msgid "locked"
 msgstr "लॉक"
 
 #: src/features/documents/document-card.tsx
-#: src/features/homepage/page.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
 msgid "Locked"
@@ -11987,10 +11857,6 @@ msgstr "यदि आप सभी कोड उपयोग कर चुके
 msgid "Make another"
 msgstr "एक और बनाएँ"
 
-#: src/features/homepage/design.tsx
-msgid "Make any of them yours."
-msgstr "उनमें से किसी एक को अपना बना लो."
-
 #: src/features/settings/ai/providers.tsx
 msgid "Make default"
 msgstr "डिफ़ॉल्ट बनाएँ"
@@ -12048,8 +11914,10 @@ msgstr "मलय"
 msgid "Malayalam"
 msgstr "मलयालम"
 
+#: src/features/career/workspace/application-link-hub.tsx
 #: src/features/settings/account/security.tsx
 #: src/features/settings/account/sessions.tsx
+#: src/features/settings/profile.tsx
 msgid "Manage"
 msgstr "प्रबंधित करें"
 
@@ -12140,6 +12008,10 @@ msgstr "फिर से संपर्क किया के रूप मे
 msgid "Mark as read"
 msgstr "पढ़ा हुआ चिह्नित करें"
 
+#: src/features/homepage/page.tsx
+msgid "Mark core roles as required and tag optional bullets or projects with skills so each application can pick what fits best."
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Markdown (.md)"
 msgstr "Markdown (.md)"
@@ -12164,6 +12036,10 @@ msgstr ""
 msgctxt "Template style tag"
 msgid "Marketing"
 msgstr "मार्केटिंग"
+
+#: src/features/homepage/page.tsx
+msgid "Master resume & Career Knowledge"
+msgstr ""
 
 #. placeholder {0}: resume?.name ?? t`the resume`
 #: src/routes/builder/letter/-components/design-panel.tsx
@@ -12205,15 +12081,11 @@ msgid "Matched on this device against <0>{0}</0>{1} · not scored"
 msgstr "इस डिवाइस पर <0>{0}</0>{1} से मिलाया गया · स्कोर नहीं किया गया"
 
 #: src/features/homepage/page.tsx
-msgid "Matched Receipt · Cedar Labs"
+msgid "Matched receipt · Northwind Labs"
 msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Matched roles"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
 #. placeholder {0}: matches.slice(0, 3).join(" · ")
@@ -12244,7 +12116,7 @@ msgid "Matches: Backend Engineer · Remote · Go · PostgreSQL"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Matching template typography, vector links, and 1-page Forme-fitted excerpts…"
+msgid "Matching template type, clickable links, and top-scoring bullets packed cleanly…"
 msgstr ""
 
 #: src/features/career/shared.tsx
@@ -12303,10 +12175,6 @@ msgstr "पिछली प्रविष्टि में मिलाएँ
 msgid "Merged into the entry above"
 msgstr "ऊपर की प्रविष्टि में मिला दिया गया"
 
-#: src/features/homepage/page.tsx
-msgid "Merges your edited 1-page cover letter and fitted 1-page resume losslessly with pdf-lib, preserving vector text, embedded fonts, and clickable links."
-msgstr ""
-
 #: src/features/career/workspace/messages.tsx
 msgid "Message saved with this application"
 msgstr "इस आवेदन के साथ संदेश सहेजा गया"
@@ -12351,17 +12219,9 @@ msgstr "न्यूनतम"
 msgid "Minimum base salary"
 msgstr "न्यूनतम मूल वेतन"
 
-#: src/features/homepage/page.tsx
-msgid "Mints an opaque /u/handle/token referral URL per application, injects it into your PDF headers, and counts human opens and clicks while filtering bots."
-msgstr ""
-
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
 msgstr "एमआईटी लाइसेंस"
-
-#: src/features/homepage/page.tsx
-msgid "MIT licensed · AES-256-GCM encrypted credentials"
-msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
 msgid "Mixed"
@@ -12379,22 +12239,6 @@ msgstr "{label} के लिए मॉडल"
 msgctxt "Template style tag"
 msgid "Modern"
 msgstr "आधुनिक"
-
-#: src/features/homepage/page.tsx
-msgid "Modular Excerpt 1-Page Budget Fitter"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Modular Excerpt Budget Fitter"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Monitor long-term funnel conversion, stage progression, and per-application Link Hub engagement signals in one place."
-msgstr ""
-
-#: src/features/homepage/sheet.tsx
-msgid "Mono"
-msgstr "मोनो"
 
 #: src/features/settings/profile.tsx
 msgid "Month"
@@ -12640,6 +12484,10 @@ msgstr "{label} में ले जाया गया"
 msgid "Moved to {stage}"
 msgstr "{stage} पर ले जाया गया"
 
+#: src/features/homepage/page.tsx
+msgid "Moved to Applied automatically and linked to the source message."
+msgstr ""
+
 #: src/features/applications/use-application-actions.ts
 msgid "Moved to Trash"
 msgstr "ट्रैश में भेजा गया"
@@ -12661,10 +12509,6 @@ msgstr "{item} को हिलाना रद्द किया गया। 
 msgctxt "Template style tag"
 msgid "Muted sidebar"
 msgstr "हल्का साइडबार"
-
-#: src/features/homepage/page.tsx
-msgid "MV3 Extension, ATS URLs & Share Sheet"
-msgstr ""
 
 #. Label for full name input on registration form
 #: src/dialogs/resume/index.tsx
@@ -13320,6 +13164,10 @@ msgstr "निर्णय से पहले पूछने के लिए 
 msgid "No recorded answers are available."
 msgstr "कोई रिकॉर्ड किया हुआ उत्तर उपलब्ध नहीं है।"
 
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "No recruiter visits yet"
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "No replies yet"
 msgstr "अभी कोई जवाब नहीं"
@@ -13445,10 +13293,6 @@ msgstr "कोई कार्य अनुभव नहीं दिखता"
 msgid "No work-experience section was found."
 msgstr "कोई कार्य-अनुभव सेक्शन नहीं मिला।"
 
-#: src/features/homepage/design.tsx
-msgid "No. {number} · {name}"
-msgstr "नंबर {number} · {name}"
-
 #: src/features/assistant/tool-approvals.tsx
 msgid "none"
 msgstr "कोई नहीं"
@@ -13493,10 +13337,6 @@ msgstr "सामान्य घनत्व"
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "normal margins"
 msgstr "सामान्य मार्जिन"
-
-#: src/features/homepage/sheet.tsx
-msgid "Northwind Labs · Lisbon"
-msgstr "Northwind Labs · Lisbon"
 
 #: src/libs/locale.ts
 msgid "Norwegian"
@@ -13950,6 +13790,10 @@ msgstr "ऑफ़र की समय सीमा · दिन का अंत
 msgid "Offer deleted"
 msgstr "ऑफ़र हटाया गया"
 
+#: src/features/homepage/page.tsx
+msgid "Offer received · Compare base, equity, and remote terms"
+msgstr ""
+
 #: src/features/career/offer-entry.tsx
 msgid "Offer saved"
 msgstr "नौकरी का ऑफ़र सहेजा गया"
@@ -13972,6 +13816,7 @@ msgstr "नौकरी के ऑफ़र का प्रकार"
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/offers.tsx
 #: src/features/command-palette/pages/navigation.tsx
+#: src/features/homepage/page.tsx
 #: src/routes/dashboard/career/offers.tsx
 msgid "Offers"
 msgstr "ऑफ़र"
@@ -14111,6 +13956,10 @@ msgstr "आपका किया एक काम, हो सके तो क�
 msgid "One-line headers"
 msgstr "एक-पंक्ति हेडर"
 
+#: src/features/homepage/page.tsx
+msgid "One-page fitting keeps required experience locked and includes top-matching optional bullets without spilling onto page two."
+msgstr ""
+
 #: src/features/settings/ai/providers.tsx
 msgid "Only a connection that passes its test can be turned on."
 msgstr "सिर्फ़ वही कनेक्शन चालू हो सकता है जो अपने टेस्ट में पास हो।"
@@ -14244,7 +14093,11 @@ msgid "Open an attempt to compare it with this one and see what improved."
 msgstr "किसी प्रयास को इससे तुलना करने और सुधार देखने के लिए खोलें।"
 
 #: src/features/homepage/page.tsx
-msgid "Open any application workspace to run Reactive Resume's Fit analysis, generate interview briefings from your Knowledge facts and STAR stories, practise Q&A, log debrief notes, and compare offers side by side."
+msgid "Open an opening from Roles or paste any job link into Save a job, review your fitted resume and cover letter in Apply, and download your PDF."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Open any application workspace to check role fit, generate round briefings, rehearse answers in Practise, and capture Debrief notes."
 msgstr ""
 
 #: src/features/career/offers.tsx
@@ -14384,14 +14237,6 @@ msgstr "ट्रैश खोलें"
 msgid "Open web page"
 msgstr "वेब पेज खोलें"
 
-#: src/features/homepage/page.tsx
-msgid "Open workspace"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Open-source job application workstation · Built on Reactive Resume"
-msgstr ""
-
 #: src/features/settings/ai/providers.tsx
 msgid "OpenAI, Anthropic, Gemini, Ollama and more"
 msgstr "OpenAI, Anthropic, Gemini, Ollama और अन्य"
@@ -14404,10 +14249,6 @@ msgstr "खोला गया"
 #: src/features/resume/share/feedback-links.tsx
 msgid "Opened {0}"
 msgstr "{0} को खोला गया"
-
-#: src/features/homepage/page.tsx
-msgid "Opening that referral link shows your curated portfolio links while recording employer opens and outbound clicks with bot, scanner, and self-view filtering (and zero visitor IP logging)."
-msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "Opening the file"
@@ -14446,11 +14287,7 @@ msgid "Optional"
 msgstr "वैकल्पिक"
 
 #: src/features/homepage/page.tsx
-msgid "Optional Excerpt — Legacy iOS Prototype (2021)"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Optional Excerpt — PostgreSQL Query Planner Tuning"
+msgid "Optional bring-your-own AI"
 msgstr ""
 
 #: src/components/ui/combobox.tsx
@@ -14687,7 +14524,7 @@ msgid "Page 1"
 msgstr "पृष्ठ 1"
 
 #: src/features/homepage/page.tsx
-msgid "PAGE 1 · COVER LETTER"
+msgid "Page 1 · Cover letter"
 msgstr ""
 
 #: src/routes/builder/letter/-components/letter-page.tsx
@@ -14699,20 +14536,16 @@ msgid "Page 1 of {pages} · {formatLabel} · read-only"
 msgstr "{pages} में से पेज 1 · {formatLabel} · केवल पढ़ने के लिए"
 
 #: src/features/homepage/page.tsx
-msgid "Page 1 tailored cover letter + Page 2 one-page resume (6 of 9 modular excerpts fitted cleanly)."
+msgid "Page 1 tailored cover letter paired with Page 2 one-page fitted resume (6 of 9 bullets)."
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "PAGE 2 · 1-PAGE RESUME"
+msgid "Page 2 · Fitted resume"
 msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/pages.tsx
 msgid "Page added"
 msgstr "पेज जोड़ा गया"
-
-#: src/features/homepage/page.tsx
-msgid "Page budget: 1.0 / 1 page"
-msgstr ""
 
 #. placeholder {0}: fit.data.before
 #. placeholder {1}: fit.data.after
@@ -14758,10 +14591,6 @@ msgstr "अनुच्छेद"
 msgid "paragraph {n}"
 msgstr "अनुच्छेद {n}"
 
-#: src/features/homepage/sheet.tsx
-msgid "Parcel & Co. · Porto"
-msgstr "Parcel & Co. · Porto"
-
 #: src/features/settings/account/profile.tsx
 msgid "Part of every public link. Old links keep working for 30 days after a change."
 msgstr "हर सार्वजनिक लिंक का हिस्सा। बदलाव के बाद पुराने लिंक 30 दिन तक काम करते रहते हैं।"
@@ -14792,7 +14621,6 @@ msgstr "पासकी के लिए सत्यापित ईमेल �
 #: src/features/auth/pages/login.tsx
 #: src/features/auth/pages/register.tsx
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/homepage/share.tsx
 #: src/features/resume/builder/password-dialog.tsx
 #: src/features/resume/share/web-page-text.ts
 #: src/features/settings/account/auth-hooks.ts
@@ -14846,6 +14674,10 @@ msgstr "संदेश पेस्ट करें"
 #: src/features/career/workspace/messages.tsx
 msgid "Paste a message from {0}"
 msgstr "{0} का संदेश पेस्ट करें"
+
+#: src/features/homepage/page.tsx
+msgid "Paste any job link into Save a job, clip the page from the browser extension, or share it from mobile to capture the clean posting."
+msgstr ""
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Paste rows instead"
@@ -15040,7 +14872,7 @@ msgid "Pick a color from the screen"
 msgstr "स्क्रीन से रंग चुनें"
 
 #: src/features/homepage/page.tsx
-msgid "Pick a role from Roles (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
+msgid "Pick a role and export your packet"
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -15050,10 +14882,6 @@ msgstr "अभी के बाद का समय चुनें।"
 #: src/components/input/icon-picker.tsx
 msgid "Pick an icon"
 msgstr "एक आइकन चुनें"
-
-#: src/features/homepage/design.tsx
-msgid "Pick from {templateCount} templates, then set the type, color and spacing. The words stay put, so try as many looks as you like."
-msgstr "{templateCount} टेम्प्लेट में से चुनें, फिर फ़ॉन्ट, रंग और रिक्ति सेट करें। आपका टेक्स्ट वही रहता है, इसलिए आप जितने चाहें उतने डिज़ाइन आज़माएँ।"
 
 #: src/features/ats-checker/messages.ts
 msgid "Pick one format and use it everywhere."
@@ -15144,10 +14972,6 @@ msgctxt "Template style tag"
 msgid "Polished"
 msgstr "परिष्कृत"
 
-#: src/features/homepage/page.tsx
-msgid "Polls Greenhouse, Lever, Ashby, and Remotive JSON boards (plus optional JobSpy multi-board scraping) into a weighted PostgreSQL GIN full-text index."
-msgstr ""
-
 #: src/features/settings/applicant-integrations.tsx
 msgid "Port"
 msgstr ""
@@ -15160,10 +14984,6 @@ msgstr "व्यक्तिचित्र"
 #: src/libs/locale.ts
 msgid "Portuguese (Brazil)"
 msgstr "पुर्तगाली (ब्राज़ील)"
-
-#: src/features/homepage/sheet.tsx
-msgid "Portuguese (native)"
-msgstr "पुर्तगाली (मूल)"
 
 #: src/libs/locale.ts
 msgid "Portuguese (Portugal)"
@@ -15190,6 +15010,10 @@ msgstr "पहले पद"
 #: src/features/resume/editor/design/entries-group.tsx
 msgid "Position first"
 msgstr "पहले पद"
+
+#: src/features/homepage/page.tsx
+msgid "Post-submission signals · Link Hub & read-only email"
+msgstr ""
 
 #: src/features/settings/profile.tsx
 msgid "Postal code"
@@ -15370,6 +15194,10 @@ msgstr "प्राथमिकताएँ · आप क्या ढूँढ
 msgid "Prepare"
 msgstr "तैयारी"
 
+#: src/features/homepage/page.tsx
+msgid "Prepare & compare offers"
+msgstr ""
+
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Prepare a resume"
 msgstr "एक बायोडाटा तैयार करें"
@@ -15390,10 +15218,6 @@ msgstr "मसौदे तैयार करें"
 #: src/features/career/career-page.tsx
 msgid "Prepare for {day}'s interview at {0}"
 msgstr "{0} में {day} के साक्षात्कार की तैयारी करें"
-
-#: src/features/homepage/page.tsx
-msgid "Prepare for upcoming rounds with role-specific briefings, interactive Q&A practice, post-interview debrief transcripts, and structured multi-currency offer comparisons."
-msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Prepare me for the interview"
@@ -15534,13 +15358,13 @@ msgstr "छाप"
 msgid "Print or export the form to a flat PDF before sending it."
 msgstr "भेजने से पहले फ़ॉर्म को प्रिंट करें या फ़्लैट PDF के रूप में एक्सपोर्ट करें।"
 
+#: src/features/homepage/page.tsx
+msgid "Print templates and Word export"
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Privacy"
 msgstr "गोपनीयता"
-
-#: src/features/homepage/page.tsx
-msgid "Privacy & Push"
-msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Privacy and downloads"
@@ -15549,10 +15373,6 @@ msgstr "गोपनीयता और डाउनलोड"
 #: src/features/homepage/footer.tsx
 msgid "Privacy policy"
 msgstr "गोपनीयता नीति"
-
-#: src/features/homepage/share.tsx
-msgid "Private"
-msgstr "निजी"
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "Private notes about this resume. Nobody else can see them."
@@ -15565,14 +15385,6 @@ msgstr "इस आवेदन तक सीमित"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Private. Only you can see it."
 msgstr "निजी। इसे केवल आप ही देख सकते हैं."
-
-#: src/features/homepage/sheet.tsx
-msgid "Product Designer"
-msgstr "उत्पाद डिज़ाइनर"
-
-#: src/features/homepage/sheet.tsx
-msgid "Product designer with nine years of experience building <0>design systems</0> and research-led products for B2B teams."
-msgstr "B2B टीमों के लिए <0>डिज़ाइन सिस्टम</0> और शोध-आधारित उत्पाद बनाने का नौ साल का अनुभव रखने वाला उत्पाद डिज़ाइनर।"
 
 #: src/features/resume/editor/design/presets.ts
 msgid "Professional"
@@ -15588,7 +15400,6 @@ msgid "Proficiency"
 msgstr "दक्षता"
 
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/homepage/sheet.tsx
 #: src/routes/dashboard/settings/profile.tsx
 msgid "Profile"
 msgstr "प्रोफ़ाइल"
@@ -15626,10 +15437,6 @@ msgstr "प्रगति पट्टी स्तर"
 msgid "Projects"
 msgstr "प्रोजेक्ट्स"
 
-#: src/features/homepage/page.tsx
-msgid "Promoted automatically to Under Consideration."
-msgstr ""
-
 #: src/features/career/workspace/fit.tsx
 msgid "Propose a resume bullet"
 msgstr "रेज़्यूमे का बुलेट सुझाएँ"
@@ -15654,14 +15461,6 @@ msgstr "एक मसौदा प्रस्तावित करता ह�
 msgid "Protect your resume with a password"
 msgstr "अपने रेज़्यूमे को पासवर्ड से सुरक्षित करें"
 
-#: src/features/homepage/page.tsx
-msgid "Protects mailbox credentials and push endpoints with HKDF-derived per-user AES-256-GCM keys and delivers VAPID Browser Web Push alerts on recruiter replies."
-msgstr ""
-
-#: src/features/homepage/sheet.tsx
-msgid "Prototyping"
-msgstr "प्रोटोटाइपिंग"
-
 #: src/features/settings/ai/web-access.tsx
 msgid "Provided by your server: {connectedProvider}. Ask your administrator about changes."
 msgstr "आपके सर्वर द्वारा उपलब्ध: {connectedProvider}। बदलावों के लिए अपने एडमिनिस्ट्रेटर से पूछें।"
@@ -15682,7 +15481,6 @@ msgstr "प्रदाता परीक्षण"
 
 #: src/features/documents/document-status.tsx
 #: src/features/documents/documents-page.tsx
-#: src/features/homepage/share.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Public"
@@ -15736,10 +15534,6 @@ msgstr "मेरे रिज्यूमे से तथ्य लें"
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Pull from my resume"
 msgstr "मेरे रेज़्यूमे से लें"
-
-#: src/features/homepage/page.tsx
-msgid "Pull structured postings from employer ATS boards or clip any role in one click"
-msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Purple"
@@ -15831,6 +15625,10 @@ msgstr "डिज़ाइन शीट उठाएँ"
 msgid "Ran {0} · done for this interview"
 msgstr "{0} को चला · इस साक्षात्कार के लिए पूरा हुआ"
 
+#: src/features/homepage/page.tsx
+msgid "Ranked for your Systems Engineer title, remote workplace filter, and minimum pay."
+msgstr ""
+
 #: src/features/career/career-page.tsx
 msgid "Ranks follow-ups and deadlines"
 msgstr "फ़ॉलो-अप और समय सीमाओं को क्रम देता है"
@@ -15869,36 +15667,12 @@ msgstr "फ़ॉन्ट एम्बेड करके दोबारा �
 msgid "Reactive Apply {__APP_VERSION__} · MIT"
 msgstr "Reactive Apply {__APP_VERSION__} · MIT"
 
-#: src/features/homepage/page.tsx
-msgid "Reactive Apply combines Reactive Resume’s document builder and career workspace with automated ATS job discovery, Forme WebAssembly one-page resume fitting, combined two-page Cover Letter + Resume PDFs, per-application referral link tracking, and read-only Gmail or IMAP pipeline updates."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Reactive Apply enhancements"
-msgstr ""
-
-#: src/features/homepage/header.tsx
-msgid "Reactive Apply features"
-msgstr ""
-
-#: src/features/homepage/footer.tsx
-msgid "Reactive Apply is an independent fork of <0>Reactive Resume</0>, created by <1>Amruth Pillai</1> and developed with its open-source contributors."
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Reactive Apply is built directly on Reactive Resume v6, preserving its full resume studio, template library, career knowledge vault, interview coaching tools, and native mobile support."
-msgstr ""
-
 #: src/features/settings/preferences.tsx
 msgid "Reactive Apply is translated by volunteers."
 msgstr "Reactive Apply का अनुवाद स्वयंसेवक करते हैं।"
 
 #: src/features/homepage/footer.tsx
 msgid "Reactive Apply source"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Reactive Resume handles document design and interview preparation; Reactive Apply closes the operational gaps around finding postings, fitting strict page budgets, bundling cover letters, and keeping your tracker accurate without manual data entry."
 msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
@@ -16021,10 +15795,6 @@ msgstr "आपका पूरा खाता पढ़ें, निर्य�
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Read your whole account, including exports and coaching conversations."
 msgstr "आपका पूरा खाता पढ़ें, एक्सपोर्ट और कोचिंग बातचीत सहित।"
-
-#: src/features/homepage/page.tsx
-msgid "Read-Only Gmail & IMAP Automation"
-msgstr ""
 
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Read, change and delete documents and applications (legacy connection)."
@@ -16198,6 +15968,10 @@ msgstr "फिर से रिकॉर्ड करें"
 msgid "Record application"
 msgstr "नौकरी आवेदन रिकॉर्ड करें"
 
+#: src/features/homepage/page.tsx
+msgid "Record compensation terms and compare offers side by side in Career → Offers."
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Record your answer"
 msgstr "अपना जवाब रिकॉर्ड करें"
@@ -16242,6 +16016,10 @@ msgstr "भर्ती"
 
 #: src/features/settings/applicant-integrations.tsx
 msgid "Recruiter inquiries on this browser."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Recruiter visit · Northwind Labs"
 msgstr ""
 
 #: src/features/resume/share/download-menu.tsx
@@ -16364,10 +16142,6 @@ msgstr "अस्वीकृत"
 msgid "Rejected"
 msgstr "अस्वीकार कर दिया"
 
-#: src/features/homepage/page.tsx
-msgid "Rejection emails update application status automatically, calendar-backed invites appear in Coming up, and pre-screens or coding challenges surface in Needs you with optional Browser Web Push alerts."
-msgstr ""
-
 #: src/features/settings/profile.tsx
 msgid "Relationship"
 msgstr "संबंध"
@@ -16454,9 +16228,14 @@ msgstr "रिमोट"
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/offers.tsx
+#: src/features/homepage/page.tsx
 #: src/features/job-feed/format.ts
 msgid "Remote"
 msgstr "रिमोट"
+
+#: src/features/homepage/page.tsx
+msgid "Remote · USD 165,000–190,000"
+msgstr ""
 
 #: src/features/career/offer-entry.tsx
 msgid "Remote (0)"
@@ -16819,7 +16598,11 @@ msgid "Require a password"
 msgstr "पासवर्ड की आवश्यकता है"
 
 #: src/features/homepage/page.tsx
-msgid "Required item · Always included"
+msgid "Required"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Required role · 2 core bullets, 3 skill-tagged bullets"
 msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
@@ -17214,6 +16997,10 @@ msgstr "बदलावों की समीक्षा करें"
 msgid "Review included content"
 msgstr "शामिल सामग्री की समीक्षा करें"
 
+#: src/features/homepage/page.tsx
+msgid "Review matched openings or save any job posting in one step"
+msgstr ""
+
 #: src/features/career/workspace/debrief.tsx
 msgid "Review my answer"
 msgstr "मेरे जवाब की समीक्षा करें"
@@ -17342,11 +17129,11 @@ msgid "Roles"
 msgstr "पद"
 
 #: src/features/homepage/page.tsx
-msgid "Roles → Matched roles · Browser extension · Mobile Share Sheet"
+msgid "Roles · Applications → Save a job"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Roles → Matched roles (PostgreSQL GIN ranked)"
+msgid "Roles · What you're looking for"
 msgstr ""
 
 #: src/features/job-feed/roles-page.tsx
@@ -17431,10 +17218,6 @@ msgstr "रेखांकित शीर्षक"
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "Run again"
 msgstr "फिर से चलाएँ"
-
-#: src/features/homepage/page.tsx
-msgid "Run free browser ATS checker"
-msgstr ""
 
 #. placeholder {0}: day(row.nextRunAt)
 #: src/features/career/schedules.tsx
@@ -17567,6 +17350,10 @@ msgstr "सुधार सहेजें"
 msgid "Save discovery filters"
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Save external postings from any board with the browser extension, paste a link into Save a job, or share a URL from your phone."
+msgstr ""
+
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/apply.tsx
 msgid "Save for other applications"
@@ -17692,6 +17479,10 @@ msgstr "टिप्पणियों में सहेजें"
 msgid "Save to the application"
 msgstr "नौकरी आवेदन में सहेजें"
 
+#: src/features/homepage/page.tsx
+msgid "Save verified numbers, achievements, and interview stories in Career → Knowledge so letters and prep draw only on real work."
+msgstr ""
+
 #: src/features/resume/share/history-tab.tsx
 msgid "Save version"
 msgstr "संस्करण सहेजें"
@@ -17799,10 +17590,6 @@ msgstr "सहेजी गई कॉपी"
 #: src/features/assistant/save-posting.tsx
 msgid "Saved description"
 msgstr "विवरण सहेजा गया"
-
-#: src/features/homepage/page.tsx
-msgid "Saved drafts (2)"
-msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Saved experience preferences"
@@ -17968,20 +17755,12 @@ msgstr "शेड्यूल"
 msgid "School"
 msgstr "स्कूल"
 
-#: src/features/homepage/page.tsx
-msgid "Scores skill-tagged bullets and projects against the job description and packs optional items greedily via Forme WASM so your resume never spills onto page two."
-msgstr ""
-
 #. Application stage: the first recruiter screen after applying. Not the resume builder's Check mode.
 #: src/features/applications/interviews.ts
 #: src/features/applications/stages.ts
 #: src/features/career/today.tsx
 msgid "Screening"
 msgstr "स्क्रीनिंग"
-
-#: src/features/homepage/page.tsx
-msgid "Screening · Technical assessment due Friday"
-msgstr ""
 
 #: src/features/applications/components/calendar-view.tsx
 msgid "Screening {time}"
@@ -18240,14 +18019,26 @@ msgstr "सेक्शन लेआउट से, या “यहाँ ले
 msgid "Sections use headings systems recognize, and work experience shows."
 msgstr "अनुभाग ऐसे शीर्षकों का उपयोग करते हैं जिन्हें सिस्टम पहचानते हैं, और कार्य अनुभव दिखाई देता है।"
 
+#: src/features/homepage/page.tsx
+msgid "Security and privacy by default"
+msgstr ""
+
 #: src/features/career/career-page.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "See all"
 msgstr "सभी देखें"
 
+#: src/features/homepage/page.tsx
+msgid "See how it works"
+msgstr ""
+
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "See what a parser reads"
 msgstr "देखें कि पार्सर क्या पढ़ता है"
+
+#: src/features/homepage/page.tsx
+msgid "See when recruiters visit your links and let email replies organize themselves"
+msgstr ""
 
 #: src/features/applications/components/list-view.tsx
 #: src/features/documents/document-actions.tsx
@@ -18286,13 +18077,13 @@ msgstr "सभी दिखाई देने वाले आवेदन च�
 msgid "Select an AI provider"
 msgstr "एक एआई प्रदाता का चयन करें"
 
-#: src/features/homepage/page.tsx
-msgid "Select each stage below to see how Reactive Apply connects job intake, document fitting, referral link tracking, and inbox automation—and exactly where each tool lives once you sign in."
-msgstr ""
-
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Select new facts"
 msgstr "नए तथ्य चुनें"
+
+#: src/features/homepage/page.tsx
+msgid "Select Tailor & draft on any opening in Roles to start an application with the full posting already attached."
+msgstr ""
 
 #: src/features/documents/documents-page.tsx
 msgid "Select this page"
@@ -18408,7 +18199,6 @@ msgstr "PDF को आपके प्रिंटर पर भेजता ह
 msgid "Sends the posting, your linked resume and Knowledge that's switched on to {0}. Your provider may charge."
 msgstr "नौकरी पोस्टिंग, आपका लिंक किया गया रेज़्यूमे और चालू ज्ञानकोश {0} को भेजता है। आपका प्रोवाइडर शुल्क ले सकता है।"
 
-#: src/features/homepage/page.tsx
 #: src/features/job-feed/recommended-feed.tsx
 #: src/features/settings/applicant-integrations.tsx
 msgid "Senior"
@@ -18422,10 +18212,6 @@ msgstr "सीनियर"
 #: src/features/homepage/page.tsx
 msgid "Senior Backend Engineer"
 msgstr ""
-
-#: src/features/homepage/sheet.tsx
-msgid "Senior Product Designer"
-msgstr "वरिष्ठ उत्पाद डिजाइनर"
 
 #: src/features/applications/components/list-view.tsx
 #: src/features/resume/share/format.ts
@@ -18537,7 +18323,11 @@ msgid "Set preferences"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Set target roles and salary/remote requirements in Career → Preferences, and optionally enable Gmail, IMAP, or Hosted Link Hub in Settings → Preferences."
+msgid "Set preferences, Link Hub, and optional email sync"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Set target titles, locations, workplace limits, and minimum pay in Career → Preferences so Roles surfaces relevant openings first."
 msgstr ""
 
 #: src/features/ats-checker/messages.ts
@@ -18550,11 +18340,20 @@ msgstr "एक्सपोर्ट करते समय दस्तावे
 msgid "Set up"
 msgstr "सेट अप करें"
 
+#: src/features/settings/profile.tsx
+msgid "Set up a per-application Link Hub to see when recruiters visit your portfolio"
+msgstr ""
+
 #: src/components/calm/set-up-ai-line.tsx
 #: src/features/ai/set-up-ai.tsx
 #: src/features/assistant/provider-setup.tsx
 msgid "Set up AI"
 msgstr "AI सेट अप करें"
+
+#: src/features/career/workspace/application-link-hub.tsx
+#: src/features/settings/profile.tsx
+msgid "Set up Link Hub"
+msgstr ""
 
 #: src/features/settings/account/security.tsx
 msgid "Set up two-step verification"
@@ -18571,6 +18370,18 @@ msgstr "डिस्कवरी सक्रिय करने से पह�
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Set up your authenticator app"
 msgstr "अपना ऑथेंटिकेटर ऐप सेट अप करें"
+
+#: src/features/homepage/page.tsx
+msgid "Set up your Link Hub and optional read-only email once in Settings → Preferences to get clear signals after submitting—without manual status entry."
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Set up your Link Hub to give each application its own portfolio address (/u/handle/token) and see when a human opens your work or clicks through, with email scanners and self-views filtered out."
+msgstr ""
+
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "Set up your Link Hub to include a unique portfolio link and see when recruiters visit"
+msgstr ""
 
 #: src/features/career/career-page.tsx
 #: src/features/career/today.tsx
@@ -18612,7 +18423,7 @@ msgid "Settings"
 msgstr "समायोजन"
 
 #: src/features/homepage/page.tsx
-msgid "Settings → Preferences → Mail sync · Today → Needs you & Coming up"
+msgid "Settings → Preferences · Application → Apply · Today"
 msgstr ""
 
 #: src/routes/dashboard/settings/route.tsx
@@ -18632,7 +18443,6 @@ msgid "Shadow width"
 msgstr "शैडो चौड़ाई"
 
 #: src/features/documents/document-actions.tsx
-#: src/features/homepage/share.tsx
 #: src/features/resume/share/share-panel.tsx
 #: src/features/resume/share/web-page-text.ts
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -18640,10 +18450,6 @@ msgstr "शैडो चौड़ाई"
 #: src/routes/builder/$resumeId/-components/use-editor-hotkeys.ts
 msgid "Share"
 msgstr "शेयर करना"
-
-#: src/features/homepage/share.tsx
-msgid "Share a public link, add a password or keep it private. Choose from 3 visibility options. Export to PDF or Word, or take all your data with you as JSON."
-msgstr "एक सार्वजनिक लिंक साझा करें, एक पासवर्ड जोड़ें या इसे निजी रखें। 3 दृश्यता विकल्पों में से चुनें. PDF या Word पर निर्यात करें, या अपना सारा डेटा JSON के रूप में अपने साथ ले जाएं।"
 
 #: src/features/resume/share/feedback-links.tsx
 msgid "Share application progress (optional)"
@@ -18687,10 +18493,6 @@ msgstr "साझा करना"
 #: src/features/career/shared.tsx
 msgid "Sharpening the opening"
 msgstr "शुरुआत को धार दे रहा है"
-
-#: src/features/homepage/sheet.tsx
-msgid "Shipped <0>accessible</0> checkout flows for web and iOS, meeting WCAG 2.1 AA."
-msgstr "WCAG 2.1 AA मानक पूरे करते हुए वेब और iOS के लिए <0>सभी के लिए सुलभ</0> भुगतान प्रक्रियाएँ जारी कीं।"
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Short and direct. Fine if the posting asks for brevity."
@@ -18899,7 +18701,6 @@ msgid "Side"
 msgstr "बगल में"
 
 #. Layout editor column label for the secondary sidebar area
-#: src/features/homepage/sheet.tsx
 #: src/features/resume/editor/write/outline.tsx
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/index.tsx
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/pages.tsx
@@ -19047,6 +18848,10 @@ msgstr "{0} से"
 msgid "Since today"
 msgstr "आज से"
 
+#: src/features/homepage/page.tsx
+msgid "Single-column and two-column layouts with live preview, custom fonts and colours, and PDF, Word, or JSON downloads."
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or applications in Japan."
 msgstr "जापानी रिरेकिशो बायोडाटा से प्रेरित एक सिंगल-कॉलम फॉर्म: बॉर्डर वाले फ़ील्ड से बना एक हेडर, और प्रत्येक अनुभाग को एक ठोस शीर्षक बार के साथ एक तालिका के रूप में प्रस्तुत किया जाता है। कॉम्पैक्ट और स्कैन करने में आसान, जापान में इंजीनियरिंग नौकरियों, संचालन नौकरियों या नौकरी आवेदनों के लिए उपयुक्त।"
@@ -19112,11 +18917,6 @@ msgstr "आकार"
 msgid "Skill"
 msgstr "कौशल"
 
-#: src/features/homepage/page.tsx
-msgid "Skill tags matched: postgresql, indexing, latency (+94 fit)"
-msgstr ""
-
-#: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "कौशल"
@@ -19284,10 +19084,6 @@ msgstr "स्रोत"
 msgid "Spanish"
 msgstr "स्पेनिश"
 
-#: src/features/homepage/sheet.tsx
-msgid "Spanish (B2)"
-msgstr "स्पैनिश (बी2)"
-
 #: src/features/career/workspace/practise.tsx
 msgid "Speak"
 msgstr "बोलें"
@@ -19418,6 +19214,10 @@ msgstr "केवल चरण और तिथियाँ। टिप्प�
 msgid "Stages, in order"
 msgstr "चरण, क्रम में"
 
+#: src/features/homepage/page.tsx
+msgid "Standalone tools and privacy defaults"
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Standard answers"
 msgstr "मानक जवाब"
@@ -19459,6 +19259,10 @@ msgstr "से शुरु करें"
 #: src/features/documents/new-document-dialog.tsx
 msgid "Start from an earlier letter"
 msgstr "किसी पुराने कवर लेटर से शुरू करें"
+
+#: src/features/homepage/page.tsx
+msgid "Start from your existing resume and record key facts once"
+msgstr ""
 
 #. Layout editor toggle that forces a section to begin on a new page
 #: src/features/resume/editor/write/section-view.tsx
@@ -19554,6 +19358,10 @@ msgstr "राज्य या क्षेत्र"
 msgid "Statistics"
 msgstr "आंकड़े"
 
+#: src/features/homepage/page.tsx
+msgid "Stay focused on active applications through every interview round"
+msgstr ""
+
 #: src/features/documents/import/import-page.tsx
 msgid "Stay here"
 msgstr "यहाँ रहें"
@@ -19622,13 +19430,13 @@ msgstr "अंत से पहले रुक गया। इसे स्व
 msgid "Stopped. No edits were proposed."
 msgstr "रुक गया. कोई संपादन प्रस्तावित नहीं किया गया."
 
+#: src/features/homepage/page.tsx
+msgid "Store contact details, portfolio links, work authorization, and references once in Settings → Application profile."
+msgstr ""
+
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Store these backup codes somewhere safe. Each one signs you in once if you lose your device, and they won't be shown again."
 msgstr "ये बैकअप कोड किसी सुरक्षित जगह रखें। अगर आपका डिवाइस खो जाए तो हर एक से एक बार साइन इन होता है, और ये फिर नहीं दिखाए जाएँगे।"
-
-#: src/features/homepage/page.tsx
-msgid "Store verified career facts, quantified accomplishments, STAR interview stories, and reusable application answers once so tailoring never invents unsupported claims."
-msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Stored encrypted and used only for your requests. The service may charge."
@@ -19694,10 +19502,6 @@ msgctxt "Template style tag"
 msgid "Structured"
 msgstr "संरचित"
 
-#: src/features/homepage/page.tsx
-msgid "Structured Editor & Print Templates"
-msgstr ""
-
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Stylesheet editor"
 msgstr "स्टाइलशीट संपादक"
@@ -19714,10 +19518,6 @@ msgstr "{0} के आवेदन पेज पर खुद सबमिट �
 #: src/features/career/workspace/apply.tsx
 msgid "Submit through the employer's application page yourself."
 msgstr "नियोक्ता के आवेदन पेज से खुद जमा करें।"
-
-#: src/features/homepage/page.tsx
-msgid "Submitted a quick application on an external board without creating a draft first? Unmatched receipts appear in Today → Needs you so you can add or dismiss them in one click, or jump straight to the email in your inbox."
-msgstr ""
 
 #. placeholder {0}: application.coverLetterName ?? "PDF"
 #: src/features/applications/components/application-detail-sheet.tsx
@@ -19798,10 +19598,6 @@ msgstr "समर्थित"
 msgid "Supporting Knowledge facts and stories"
 msgstr "समर्थन देने वाले ज्ञानकोश तथ्य और कहानियाँ"
 
-#: src/features/homepage/page.tsx
-msgid "Surfaced in Today → Needs you with direct links to the application and source email."
-msgstr ""
-
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Sustainability"
@@ -19820,12 +19616,20 @@ msgid "Swedish"
 msgstr "स्वीडिश"
 
 #: src/features/homepage/page.tsx
-msgid "Switch any resume to Whole-resume header-only mode whenever you want all entries kept intact while still tailoring your headline and header links for the target role."
+msgid "Switch between list, board, calendar, and insights views to spot overdue follow-ups and stage progression."
 msgstr ""
 
 #: src/features/assistant/conversation.tsx
 msgid "Switch model"
 msgstr "मॉडल स्विच करें"
+
+#: src/features/homepage/ui.tsx
+msgid "Switch to dark theme"
+msgstr ""
+
+#: src/features/homepage/ui.tsx
+msgid "Switch to light theme"
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Switch to one column"
@@ -19905,6 +19709,10 @@ msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft selected"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Tailor & export packet"
 msgstr ""
 
 #. placeholder {0}: application.company
@@ -19989,6 +19797,10 @@ msgctxt "Template style tag"
 msgid "Technical"
 msgstr "तकनीकी"
 
+#: src/features/homepage/page.tsx
+msgid "Technical exercise · Fieldnote"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Technical PM"
@@ -20040,7 +19852,6 @@ msgstr "खाके का पूर्वावलोकन"
 msgid "Template, type and colors follow the resume, so the pair always matches."
 msgstr "टेम्प्लेट, प्रकार और रंग बायोडाटा का अनुसरण करते हैं, इसलिए जोड़ी हमेशा मेल खाती है।"
 
-#: src/features/homepage/design.tsx
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
 #: src/features/homepage/marketing-layout.tsx
@@ -20065,7 +19876,7 @@ msgid "Test"
 msgstr "परीक्षा"
 
 #: src/features/homepage/page.tsx
-msgid "Test a PDF in ATS checker"
+msgid "Test a PDF"
 msgstr ""
 
 #: src/features/settings/ai/providers.tsx
@@ -20465,10 +20276,6 @@ msgstr "पहला कनेक्शन डिफ़ॉल्ट होता
 msgid "The form's exact address"
 msgstr "फ़ॉर्म का सटीक पता"
 
-#: src/features/homepage/page.tsx
-msgid "The Forme WebAssembly layout engine measures real rendered page height, locks required sections, and greedily enables your highest-scoring optional excerpts while keeping the output strictly on one page."
-msgstr ""
-
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "The greeting follows the name."
 msgstr "अभिवादन नाम के अनुसार होता है।"
@@ -20794,10 +20601,6 @@ msgstr "{0} की शुरुआत"
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "The steps your applications move through. Each one counts as a standard step, so reminders and Insights keep working."
 msgstr "वे चरण जिनसे आपके आवेदन गुज़रते हैं। हर एक किसी मानक चरण के रूप में गिना जाता है, ताकि रिमाइंडर और इनसाइट्स काम करते रहें।"
-
-#: src/features/homepage/footer.tsx
-msgid "The structured resume builder, print templates, ATS readability checker, and interview workspace come from their foundation. Reactive Apply extends that platform with ATS and JobSpy discovery feeds, Forme WASM one-page excerpt fitting, two-page submission PDFs, Hosted Link Hub open tracking, browser extension clipping, and read-only Gmail or IMAP pipeline automation."
-msgstr ""
 
 #: src/features/settings/ai/providers.tsx
 msgid "The test didn't run. Try again."
@@ -21371,10 +21174,6 @@ msgstr "थ्रेड्स"
 msgid "Three general questions for {0}'s {1} interview. They are simulated, not from {2}."
 msgstr "{0} के {1} साक्षात्कार के लिए तीन सामान्य सवाल। ये अनुमानित हैं, {2} से नहीं।"
 
-#: src/features/homepage/page.tsx
-msgid "Three steps to set up your workspace"
-msgstr ""
-
 #: src/features/career/workspace/overview.tsx
 msgid "three stories"
 msgstr "तीन कहानियाँ"
@@ -21523,6 +21322,14 @@ msgstr "आज {0}"
 msgid "Today {time}"
 msgstr "आज {time}"
 
+#: src/features/homepage/page.tsx
+msgid "Today → Needs you"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Today guides you through setup step by step—start with your resume and add automation only where you want it."
+msgstr ""
+
 #: src/features/career/today.tsx
 msgid "Today status"
 msgstr ""
@@ -21591,16 +21398,28 @@ msgstr "जिस नौकरी के लिए आप आवेदन कर
 msgid "Track application updates and requests from employers in one place."
 msgstr ""
 
+#: src/features/homepage/page.tsx
+msgid "Track visits & replies"
+msgstr ""
+
 #: src/features/settings/applicant-integrations.tsx
 msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "Tracked Link Hub address created"
+msgstr ""
+
+#: src/features/career/workspace/application-link-hub.tsx
+msgid "Tracked portfolio link"
 msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Tracked using Reactive Apply"
 msgstr "Reactive Apply से ट्रैक किया गया"
 
-#: src/features/homepage/page.tsx
-msgid "Tracker"
+#: src/features/settings/profile.tsx
+msgid "Tracking recruiter visits per application"
 msgstr ""
 
 #: src/features/resume/editor/design/presets.ts
@@ -21661,10 +21480,6 @@ msgstr "कचरा खाली है"
 #: src/features/documents/document-actions.tsx
 msgid "Trash was already empty"
 msgstr "ट्रैश पहले से खाली था"
-
-#: src/features/homepage/page.tsx
-msgid "Trimmed"
-msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Trimming words"
@@ -21891,6 +21706,10 @@ msgstr "हल्के ग्रे साइडबार और सूक्�
 msgid "Two-factor authentication"
 msgstr "दो-चरणीय प्रमाणीकरण"
 
+#: src/features/homepage/page.tsx
+msgid "Two-page packet · 1.0 / 1 page resume fit"
+msgstr ""
+
 #: src/features/auth/pages/verify-2fa.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/settings/account/security.tsx
@@ -21959,14 +21778,6 @@ msgstr "{0} में से {unarchived} दस्तावेज़ आर्�
 msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
 msgstr "{0} में से {unarchived} दस्तावेज़ आर्काइव से निकाले गए। पेज रीफ़्रेश करें और बाकी दस्तावेज़ों को आर्काइव से निकालने की फिर से कोशिश करें।"
 
-#: src/features/homepage/page.tsx
-msgid "Under Consideration · Applied"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Under Consideration Default View"
-msgstr ""
-
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"
 msgstr "अंडरलाइन"
@@ -22017,10 +21828,6 @@ msgstr "बाद में पूर्ववत करने का विक�
 msgid "Undo resume change"
 msgstr "बायोडाटा परिवर्तन पूर्ववत करें"
 
-#: src/features/homepage/sheet.tsx
-msgid "University of Porto"
-msgstr "University of Porto"
-
 #: src/features/career/offer-entry.tsx
 #: src/features/settings/profile.tsx
 msgid "Unknown"
@@ -22057,10 +21864,6 @@ msgstr "अनलॉक करें"
 #: src/routes/builder/letter/-components/letter-bar.tsx
 msgid "Unlock editing"
 msgstr "संपादन अनलॉक करें"
-
-#: src/features/homepage/page.tsx
-msgid "Unmatched Quick-Apply Receipt · Northwind"
-msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
 msgid "unnamed key"
@@ -22181,7 +21984,7 @@ msgid "Usage"
 msgstr "उपयोग"
 
 #: src/features/homepage/page.tsx
-msgid "USD 175k–205k / yr"
+msgid "USD 175k–205k"
 msgstr ""
 
 #. placeholder {0}: fallback.label
@@ -22360,6 +22163,10 @@ msgstr "नमूना उपयोग करें"
 msgid "Use saved version"
 msgstr "सहेजा गया संस्करण उपयोग करें"
 
+#: src/features/homepage/page.tsx
+msgid "Use the public tools without an account, keep full manual control, and export your data whenever you like."
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Use the standard heading"
 msgstr "मानक शीर्षक का प्रयोग करें"
@@ -22409,6 +22216,10 @@ msgstr "अपने एडिटर की सामान्य बुले�
 msgid "Use your LinkedIn export"
 msgstr "अपने LinkedIn निर्यात का उपयोग करें"
 
+#: src/features/settings/profile.tsx
+msgid "Use your saved links in a per-application Link Hub to see when recruiters visit"
+msgstr ""
+
 #: src/features/assistant/conversation.tsx
 msgid "Used"
 msgstr "उपयोग किया गया"
@@ -22444,10 +22255,6 @@ msgstr "सिर्फ़ तब उपयोग होता है जब आ
 #: src/features/settings/ai/web-access.tsx
 msgid "Used when {connectedProvider} can't read a page · no account needed"
 msgstr "जब {connectedProvider} कोई पेज नहीं पढ़ पाता तब उपयोग होता है · खाते की ज़रूरत नहीं"
-
-#: src/features/homepage/sheet.tsx
-msgid "User research"
-msgstr "उपयोगकर्ता शोध"
 
 #. Label for username input on registration form
 #: src/features/auth/pages/register.tsx
@@ -22542,6 +22349,10 @@ msgstr "सत्यापन कोड"
 #: src/features/settings/account/profile.tsx
 msgid "Verified"
 msgstr "सत्यापित"
+
+#: src/features/homepage/page.tsx
+msgid "Verified fact · Queue migration"
+msgstr ""
 
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
@@ -22659,10 +22470,6 @@ msgstr "पिछले 30 दिनों में व्यू"
 msgid "Views per day, {firstLabel} to today. The busiest day had {0}."
 msgstr "प्रति दिन व्यू, {firstLabel} से आज तक। सबसे व्यस्त दिन {0} रहे।"
 
-#: src/features/homepage/share.tsx
-msgid "Visibility"
-msgstr "दृश्यता"
-
 #: src/features/resume/share/share-panel.tsx
 msgid "Visitors"
 msgstr "आगंतुक"
@@ -22711,10 +22518,6 @@ msgstr "साक्षात्कार फ़ीडबैक का इंत
 #: src/features/applications/next-step.ts
 msgid "Waiting to hear back"
 msgstr "वापस सुनने का इंतज़ार कर रहा हूँ"
-
-#: src/features/homepage/page.tsx
-msgid "Walk through the 5-step tutorial"
-msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "Warmer"
@@ -22805,10 +22608,6 @@ msgstr "वेब पेज पूर्वावलोकन"
 #: src/features/resume/share/share-panel.tsx
 msgid "Web page settings"
 msgstr "वेब पेज सेटिंग्स"
-
-#: src/features/homepage/page.tsx
-msgid "Web Push sent"
-msgstr ""
 
 #: src/features/ai/usage.tsx
 #: src/features/career/coach-thread.tsx
@@ -23015,10 +22814,6 @@ msgstr "क्या मायने रखता है"
 msgid "What matters to you"
 msgstr "आपके लिए क्या मायने रखता है"
 
-#: src/features/homepage/page.tsx
-msgid "What Reactive Apply adds on top of Reactive Resume"
-msgstr ""
-
 #: src/features/resume/editor/write/improve.tsx
 msgid "What should change?"
 msgstr "क्या बदलना चाहिए?"
@@ -23182,17 +22977,9 @@ msgstr "अपनी खोज के बारे में आप क्या
 msgid "What's working"
 msgstr "क्या काम कर रहा है?"
 
-#: src/features/homepage/page.tsx
-msgid "When an employer sends an application confirmation email, Reactive Apply matches it to your saved Draft and promotes it to Applied (Under Consideration) automatically."
-msgstr ""
-
 #: src/features/career/offers.tsx
 msgid "When do they need your answer?"
 msgstr "उन्हें आपका जवाब कब तक चाहिए?"
-
-#: src/features/homepage/page.tsx
-msgid "When Hosted Link Hub is enabled, Reactive Apply mints an opaque per-application URL (/u/handle/token) and places it in your PDF headers—either consolidating your profile links or sitting alongside them."
-msgstr ""
 
 #: src/features/career/workspace/coach-starters.ts
 msgid "When should I follow up, and what should I say?"
@@ -23386,11 +23173,6 @@ msgstr "इस पर काम करें"
 msgid "Work that runs on a timer. Results wait in <0>Today</0>; nothing is sent or created for you."
 msgstr "टाइमर पर चलने वाला काम। परिणाम <0>आज</0> में इंतज़ार करते हैं; आपके लिए कुछ भेजा या बनाया नहीं जाता।"
 
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
-msgid "Workflow tutorial"
-msgstr ""
-
 #. placeholder {0}: document.posting.company
 #: src/features/assistant/assistant-panel.tsx
 msgid "Working on a copy made for {0}: the resume it came from is unchanged."
@@ -23418,7 +23200,7 @@ msgid "Workplace not stated"
 msgstr ""
 
 #: src/features/homepage/page.tsx
-msgid "Works out of the box with zero paid web-search API keys or LLM credits required to populate your daily feed."
+msgid "Works out of the box—no AI key required to start"
 msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
@@ -23522,6 +23304,10 @@ msgstr "लिखें कि आपने क्या किया।"
 #: src/features/career/workspace/apply.tsx
 msgid "Write your answer, or draft one from your Knowledge."
 msgstr "अपना जवाब लिखें, या अपने ज्ञानकोश से एक ड्राफ़्ट बनाएँ।"
+
+#: src/features/homepage/page.tsx
+msgid "Write your cover letter by hand or draft with your own AI connection—every suggestion arrives as a numbered proposal you accept, edit, or reject."
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -23763,10 +23549,6 @@ msgstr "आपकी आवेदन प्रोफ़ाइल और चे�
 msgid "Your application tracker"
 msgstr ""
 
-#: src/features/homepage/page.tsx
-msgid "Your Applications tracker defaults to roles currently Under Consideration (Applied, Screening, Interview, Offer), tucking unsubmitted drafts and closed roles behind quick filter chips."
-msgstr ""
-
 #: src/features/auth/layout.tsx
 msgid "Your applications, connected to your inbox."
 msgstr ""
@@ -23902,6 +23684,10 @@ msgstr "आपका अनुभव, एक पेज पर सजा हु�
 #: src/features/ats-checker/checker.tsx
 msgid "Your file"
 msgstr "आपकी फाइल"
+
+#: src/features/homepage/page.tsx
+msgid "Your first five minutes after signing in"
+msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Your focus"
@@ -24067,10 +23853,6 @@ msgstr "आपका रेज़्यूमे पाठ, चयनित अ�
 msgid "Your resume uses \"I\" and \"my\"."
 msgstr "आपका बायोडाटा \"I\" और \"my\" का इस्तेमाल करता है।"
 
-#: src/features/homepage/share.tsx
-msgid "Your resume, live at"
-msgstr "आपका बायोडाटा, लाइव पर"
-
 #: src/features/documents/documents-page.tsx
 msgid "Your resumes and cover letters live here"
 msgstr "आपके रेज़्यूमे और कवर लेटर यहाँ रहते हैं"
@@ -24180,11 +23962,6 @@ msgstr "your-api-key"
 #: src/features/resume/editor/write/improve.tsx
 msgid "Yours"
 msgstr "आपका"
-
-#. placeholder {0}: templateNames[step] ?? ""
-#: src/features/homepage/design.tsx
-msgid "Yours · {0}"
-msgstr "आपका · {0}"
 
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Zoom"

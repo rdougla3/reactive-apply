@@ -110,10 +110,20 @@ msgstr "{0, plural, one {# dokumentas} few {# dokumentai} many {# dokumento} oth
 msgid "{0, plural, one {# entry} other {# entries}}"
 msgstr "{0, plural, one {# įrašas} few {# įrašai} many {# įrašo} other {# įrašų}}"
 
+#. placeholder {0}: ref.openCount
+#: src/features/workspace/ApplyScreen.tsx
+msgid "{0, plural, one {# human open} other {# human opens}}"
+msgstr ""
+
 #. placeholder {0}: counts.letters
 #: src/features/settings/sign-out-copy.ts
 msgid "{0, plural, one {# letter} other {# letters}}"
 msgstr "{0, plural, one {# motyvacinis laiškas} few {# motyvaciniai laiškai} other {# motyvacinių laiškų}}"
+
+#. placeholder {0}: ref.clickCount
+#: src/features/workspace/ApplyScreen.tsx
+msgid "{0, plural, one {# link click} other {# link clicks}}"
+msgstr ""
 
 #. placeholder {0}: link.openCommentCount
 #: src/features/builder/share/activity-model.ts
@@ -2231,6 +2241,10 @@ msgstr "Nepavyko nukopijuoti viešos nuorodos. Bandykite dar kartą."
 msgid "Couldn't copy the resume. Try again."
 msgstr "Nepavyko nukopijuoti gyvenimo aprašymo. Bandykite dar kartą."
 
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Couldn't create Link Hub address. Try again."
+msgstr ""
+
 #: src/features/documents/new.tsx
 msgid "Couldn't create the document. Try again."
 msgstr "Nepavyko sukurti dokumento. Bandykite dar kartą."
@@ -2661,6 +2675,10 @@ msgstr ""
 #: src/features/documents/import.tsx
 msgid "Creating resume"
 msgstr "Kuriamas CV"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Creating tracked link…"
+msgstr ""
 
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Curated roles matched to your preferences"
@@ -3967,6 +3985,10 @@ msgstr "Importas atšauktas. Jūsų failas išlieka."
 msgid "Import from CSV"
 msgstr "Importuoti iš CSV"
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
+msgid "Import links from Application profile"
+msgstr ""
+
 #: src/features/documents/library.tsx
 msgid "Import or create a resume"
 msgstr "Importuokite arba sukurkite gyvenimo aprašymą"
@@ -4464,6 +4486,10 @@ msgstr "Nuoroda nukopijuota į iškarpinę"
 #: src/features/builder/share/activity-screen.tsx
 msgid "Link expires"
 msgstr "Nuorodos galiojimas"
+
+#: src/features/settings/ProfileScreen.tsx
+msgid "Link Hub"
+msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Link Hub saved"
@@ -5287,6 +5313,10 @@ msgstr "Siūlomų pakeitimų dar nėra."
 #: src/auth/messages.ts
 msgid "No Reactive Apply server answered at this address. Check the spelling, or ask your administrator whether the server allows app sign-in."
 msgstr "Šiuo adresu neatsiliepė joks Reactive Apply serveris. Patikrinkite rašybą arba paklauskite administratoriaus, ar serveris leidžia prisijungti prie programos."
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "No recruiter visits yet"
+msgstr ""
 
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
@@ -7298,9 +7328,17 @@ msgstr "Nustatymuose sukonfigūruokite AI apžvalgai parengti"
 msgid "Set up AI to match each requirement to your resume and Knowledge."
 msgstr "Nustatykite AI, kad kiekvienas reikalavimas būtų lyginamas su CV ir žinių baze."
 
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Set up Link Hub to see when recruiters visit"
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "Set up web search in Settings before enabling discovery. AI is not required."
 msgstr "Prieš įjungdami atradimą nustatykite žiniatinklio paiešką Nustatymuose. DI nėra būtina."
+
+#: src/features/settings/ProfileScreen.tsx
+msgid "Set up with your profile links to see recruiter visits"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Set your preferences"
@@ -7856,6 +7894,10 @@ msgstr "Fotografuoti"
 #: src/features/workspace/PrepScreen.tsx
 msgid "Tap to copy"
 msgstr "Bakstelėkite kopijuoti"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Tap to create this application's Link Hub address"
+msgstr ""
 
 #: src/features/career/preferences.tsx
 msgid "Target roles, separated by commas"
@@ -8454,6 +8496,18 @@ msgstr "Stebėkite savo pirmąjį darbą"
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Tracked ATS boards, one provider:company per line"
+msgstr ""
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Tracked Link Hub address created"
+msgstr ""
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Tracked portfolio link"
+msgstr ""
+
+#: src/features/settings/ProfileScreen.tsx
+msgid "Tracking recruiter visits per application"
 msgstr ""
 
 #: src/features/builder/design/presets.ts

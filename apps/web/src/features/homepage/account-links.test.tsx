@@ -11,12 +11,16 @@ import {
 	createRouter,
 	RouterContextProvider,
 } from "@tanstack/react-router";
+import Cookies from "js-cookie";
 import { renderToString } from "react-dom/server";
 import { Homepage } from "./page";
+import { ThemeProvider } from "@/features/theme/provider";
 import { loadLocale } from "@/libs/locale";
 
 afterEach(() => {
 	cleanup();
+	Cookies.remove("theme");
+	document.documentElement.classList.remove("dark");
 	vi.unstubAllGlobals();
 });
 
@@ -34,7 +38,9 @@ async function fixture(signedIn: boolean, load = true) {
 		<RouterContextProvider router={router}>
 			<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { enabled: false } } })}>
 				<I18nProvider i18n={i18n}>
-					<Homepage />
+					<ThemeProvider theme="system">
+						<Homepage />
+					</ThemeProvider>
 				</I18nProvider>
 			</QueryClientProvider>
 		</RouterContextProvider>
@@ -65,17 +71,18 @@ it("keeps build-time prerender anonymous before any route is matched", async () 
 	expect(html).toContain('href="/auth/login"');
 	expect(html).not.toContain('href="/dashboard"');
 	expect(html).not.toContain("fictional-account");
-	expect(html).toContain('id="tutorial-panel-discover"');
-	expect(html).toContain("Pull structured postings from employer ATS boards or clip any role in one click");
+	expect(html).toContain('id="tutorial-panel-resume"');
+	expect(html).toContain("Start from your existing resume and record key facts once");
 });
 
-it("introduces the fork's features and preserves links to the original project and author", async () => {
+it("presents one unified product story while preserving attribution links to Reactive Resume", async () => {
 	render(await fixture(false));
 	expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
 		"Find roles, tailor one-page application packets, and track replies automatically",
 	);
-	expect(screen.getByRole("heading", { name: "What Reactive Apply adds on top of Reactive Resume" })).toBeVisible();
-	expect(screen.getByRole("heading", { name: "Every core Reactive Resume capability" })).toBeVisible();
+	expect(screen.getByRole("heading", { name: "Your first five minutes after signing in" })).toBeVisible();
+	expect(screen.getByRole("heading", { name: "Standalone tools and privacy defaults" })).toBeVisible();
+	expect(screen.queryByText(/adds on top of Reactive Resume/i)).toBeNull();
 
 	expect(screen.getByRole("link", { name: "Reactive Apply source" })).toHaveAttribute(
 		"href",
@@ -91,67 +98,80 @@ it("introduces the fork's features and preserves links to the original project a
 	);
 });
 
-it("switches all five tutorial panels and keeps Previous and Next within the workflow", async () => {
+it("switches all five tutorial panels via click, keyboard arrows, and Previous / Next controls", async () => {
 	const user = userEvent.setup();
 	render(await fixture(false));
 	const tutorial = screen.getByRole("tablist", { name: "Application workflow tutorial steps" });
-	const previous = screen.getByRole("button", { name: "Previous step" });
-	const next = screen.getByRole("button", { name: "Next step" });
-	expect(within(tutorial).getByRole("tab", { selected: true })).toHaveAccessibleName(/Discover & clip roles/);
-	expect(previous).toBeDisabled();
+	expect(within(tutorial).getByRole("tab", { selected: true })).toHaveAccessibleName(/Build your resume & facts/);
+	expect(screen.getByRole("button", { name: "Previous step" })).toBeDisabled();
 
 	for (const step of [
-		{ tab: /Discover & clip roles/, heading: /Pull structured postings/, example: "Senior Backend Engineer" },
 		{
-			tab: /Fit a 1-page resume/,
-			heading: /Keep one master resume/,
-			example: "Optional Excerpt — PostgreSQL Query Planner Tuning",
+			tab: /Build your resume & facts/,
+			heading: /Start from your existing resume/,
+			example: "Lead Systems Engineer · Northwind Labs",
 		},
 		{
-			tab: /Export 2-page packet & Link Hub/,
-			heading: /Generate an editable cover letter/,
-			example: "submission-packet.pdf",
+			tab: /Find or save roles/,
+			heading: /Review matched openings/,
+			example: "Senior Backend Engineer",
 		},
 		{
-			tab: /Automate inbox updates/,
-			heading: /Connect read-only Gmail or IMAP/,
-			example: "Matched Receipt · Cedar Labs",
+			tab: /Tailor & export packet/,
+			heading: /Fit a one-page resume/,
+			example: "application-packet.pdf",
 		},
 		{
-			tab: /Focus & prep interviews/,
-			heading: /Keep your board focused on active applications/,
-			example: "Interview round scheduled · 2 Link Hub opens · Briefing ready",
+			tab: /Track visits & replies/,
+			heading: /See when recruiters visit your links/,
+			example: "Recruiter visit · Northwind Labs",
+		},
+		{
+			tab: /Prepare & compare offers/,
+			heading: /Stay focused on active applications/,
+			example: "Interview scheduled · 2 Link Hub opens · Briefing ready",
 		},
 	]) {
 		const tab = within(tutorial).getByRole("tab", { name: step.tab });
 		await user.click(tab);
 		expect(within(tutorial).getAllByRole("tab", { selected: true })).toEqual([tab]);
 		const panel = screen.getByRole("tabpanel");
-		expect(tab).toHaveAttribute("aria-controls", panel.id);
 		expect(panel).toHaveAttribute("aria-labelledby", tab.id);
 		expect(within(panel).getByRole("heading", { name: step.heading })).toBeVisible();
 		expect(within(panel).getByText(step.example)).toBeVisible();
 	}
 
-	expect(next).toBeDisabled();
-	await user.click(previous);
-	expect(screen.getByRole("tabpanel")).toHaveAccessibleName(/Automate inbox updates/);
-	await user.click(next);
-	expect(screen.getByRole("tabpanel")).toHaveAccessibleName(/Focus & prep interviews/);
+	expect(screen.getByRole("button", { name: "Next step" })).toBeDisabled();
+	await user.click(screen.getByRole("button", { name: "Previous step" }));
+	expect(screen.getByRole("tabpanel")).toHaveAccessibleName(/Track visits & replies/);
+	await user.click(screen.getByRole("button", { name: "Next step" }));
+	expect(screen.getByRole("tabpanel")).toHaveAccessibleName(/Prepare & compare offers/);
 
-	await user.click(within(tutorial).getByRole("tab", { name: /Discover & clip roles/ }));
-	expect(previous).toBeDisabled();
-	await user.click(next);
-	expect(screen.getByRole("tabpanel")).toHaveAccessibleName(/Fit a 1-page resume/);
+	// Verify keyboard arrow navigation across tabs.
+	const firstTab = within(tutorial).getByRole("tab", { name: /Build your resume & facts/ });
+	await user.click(firstTab);
+	firstTab.focus();
+	await user.keyboard("{ArrowRight}");
+	expect(screen.getByRole("tabpanel")).toHaveAccessibleName(/Find or save roles/);
 });
 
-it("connects the updated navigation to the tutorial, enhancements, and base platform sections", async () => {
+it("connects header navigation anchors and toggles theme overriding back to system", async () => {
+	const user = userEvent.setup();
 	render(await fixture(false));
 	const site = screen.getByRole("navigation", { name: "Site" });
-	for (const name of ["Workflow tutorial", "Reactive Apply features", "Base platform"]) {
+	for (const name of ["How it works", "Getting started"]) {
 		const href = within(site).getByRole("link", { name }).getAttribute("href");
 		expect(href).toMatch(/^#/);
 		if (!href) throw new Error(`Missing navigation target for ${name}`);
 		expect(document.querySelector(href)).not.toBeNull();
 	}
+
+	const toggle = screen.getByRole("button", { name: /Switch to dark theme/i });
+	await user.click(toggle);
+	expect(document.documentElement.classList.contains("dark")).toBe(true);
+	expect(Cookies.get("theme")).toBe("dark");
+
+	await user.click(toggle);
+	expect(document.documentElement.classList.contains("dark")).toBe(false);
+	expect(Cookies.get("theme")).toBe("system");
 });

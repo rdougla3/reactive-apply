@@ -3,12 +3,15 @@
 // saved one; nothing is discarded without that choice. The focused field rides above the keyboard (PushScreen).
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
+import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import { applicationProfileDataSchema } from "@reactive-resume/schema/application-profile";
 import { emptyProfile, fromFields, type ProfileData, type ProfileFields, toFields } from "./profile-fields";
 import { useStoryboardView } from "./storyboard-view";
+import { client } from "@/api/client";
+import { getAccountScope } from "@/auth/session";
 import { useDataActions, useProfile } from "@/data";
 import { Dialog, Form, ListRow, PageSubtitle, PushScreen, TextField } from "@/ui";
 
@@ -149,6 +152,7 @@ export function ProfileScreen() {
 						/>
 					</Form>
 					<View style={{ marginTop: 16 }}>
+						<ProfileLinkHubRow onOpen={() => router.push("/settings/applicant")} />
 						<ListRow title={t`Notice period`} value={view?.noticePeriod} trailing="caret" />
 						<ListRow
 							title={t`Pay expectations`}
@@ -161,5 +165,28 @@ export function ProfileScreen() {
 				</>
 			) : null}
 		</PushScreen>
+	);
+}
+
+function ProfileLinkHubRow({ onOpen }: { onOpen: () => void }) {
+	const scope = getAccountScope();
+	const view = useStoryboardView();
+	const hub = useQuery({
+		queryKey: ["applicant-hub", scope],
+		queryFn: () => client.linkHub.getMine({}, { context: { scope: scope ?? undefined } }),
+		enabled: Boolean(scope && !view),
+	});
+	const active = Boolean(hub.data?.enabled);
+	return (
+		<ListRow
+			title={t`Link Hub`}
+			secondary={
+				active
+					? t`Tracking recruiter visits per application`
+					: t`Set up with your profile links to see recruiter visits`
+			}
+			trailing="caret"
+			onPress={onOpen}
+		/>
 	);
 }

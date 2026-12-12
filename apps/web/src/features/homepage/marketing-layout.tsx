@@ -9,13 +9,14 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { getLanguageName } from "@reactive-resume/utils/locale";
 import { cn } from "@reactive-resume/utils/style";
 import { LandingFooter } from "./footer";
+import { PublicThemeToggle } from "./ui";
 import { LocaleCombobox } from "@/features/locale/combobox";
 
 type MarketingLayoutProps = { children: ReactNode };
 
 /**
  * Public chrome for the tool pages (Templates, ATS checker), shared by the live routes and their anonymous build-time
- * HTML. The homepage has its own header (header.tsx) and does not render this.
+ * HTML. The homepage renders its own header (header.tsx).
  */
 export function MarketingLayout({ children }: MarketingLayoutProps) {
 	return (
@@ -28,10 +29,7 @@ export function MarketingLayout({ children }: MarketingLayoutProps) {
 			</a>
 			<PublicHeader />
 			{children}
-			{/* The footer is the homepage's own, on its desk: it keeps that page's variables. */}
-			<div className="landing relative">
-				<LandingFooter story={false} />
-			</div>
+			<LandingFooter story={false} />
 		</div>
 	);
 }
@@ -39,7 +37,7 @@ export function MarketingLayout({ children }: MarketingLayoutProps) {
 const navLink =
 	"flex h-9 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap text-ink-2 transition-colors duration-quick hover:text-ink aria-[current=page]:bg-hover aria-[current=page]:font-semibold aria-[current=page]:text-ink";
 
-/** Calm public header (`.pubh`): the brand, the two tool pages, then language, sign in and one quiet way to start. */
+/** Calm public header (`.pubh`): the brand, the two tool pages, then theme, language, sign in, and one way to start. */
 function PublicHeader() {
 	const { i18n } = useLingui();
 	// Build-time prerender has no route matches; live routes carry the root session.
@@ -70,6 +68,7 @@ function PublicHeader() {
 			</nav>
 
 			<div className="ms-auto flex items-center gap-1">
+				<PublicThemeToggle />
 				<LocaleCombobox
 					render={(props) => (
 						<button
@@ -83,7 +82,6 @@ function PublicHeader() {
 						</button>
 					)}
 				/>
-				{/* Phones keep the two pages and one way in; language is also in the footer. */}
 				{signedIn ? (
 					<Button variant="secondary" nativeButton={false} render={<Link to="/dashboard" />} className="ms-1">
 						<Icon name="house-simple" className="sm:hidden" />
@@ -96,7 +94,7 @@ function PublicHeader() {
 						<Button variant="ghost" nativeButton={false} render={<Link to="/auth/login" />}>
 							<Trans>Sign in</Trans>
 						</Button>
-						{/* Quiet on purpose: each of these pages has its own accent button. */}
+						{/* Quiet on purpose: each tool page has its own accent button. */}
 						<Button
 							variant="secondary"
 							nativeButton={false}

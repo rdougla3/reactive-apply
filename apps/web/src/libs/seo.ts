@@ -12,8 +12,8 @@ export const createNoindexFollowMeta = () => ({ name: "robots", content: "noinde
 
 /** The homepage's title and description in the active locale. The prerendered page and the route share them. */
 export const getHomepageMeta = () => ({
-	title: `${t`Job discovery, 1-page resume fitting, and inbox tracking`} | ${appName}`,
-	description: t`Find ATS roles, fit modular 1-page resumes and 2-page cover letter packets, track referral link opens, and automate status updates via Gmail or IMAP.`,
+	title: `${t`Job discovery, one-page resumes, and inbox tracking`} | ${appName}`,
+	description: t`Find matching roles, fit one-page resumes and cover letters, share tracked portfolio links, and keep applications updated from your email.`,
 });
 
 /** The ATS checker's title and description in the active locale. The prerendered page and the route share them. */

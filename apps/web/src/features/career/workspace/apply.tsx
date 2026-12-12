@@ -41,6 +41,7 @@ import {
 } from "../hooks";
 import { CollapseRow, Swap, withUndo, GenerateNotice, Working, workingSteps, useCareerTime, useNow } from "../shared";
 import { AnswerLibrary } from "./answer-library";
+import { ApplicationLinkHubRow } from "./application-link-hub";
 import { ApplicationPacketPanel } from "./application-packet";
 import { AiNotice } from "./fit";
 import { Preparation } from "./preparation";
@@ -461,6 +462,7 @@ export function ApplyTab({ application, version, go }: WorkspaceTabProps) {
 					{!version && (
 						<div className="mt-5">
 							<ApplicationPacketPanel application={application} />
+							<ApplicationLinkHubRow applicationId={application.id} />
 						</div>
 					)}
 				</div>
