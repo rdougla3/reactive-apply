@@ -160,30 +160,33 @@ export function RecommendedFeed({
 					setSearch(query.trim());
 				}}
 			>
-				<Input
-					aria-label={t`Search roles`}
-					placeholder={t`Role, company, or keyword…`}
-					value={query}
-					maxLength={300}
-					onChange={(event) => setQuery(event.target.value)}
-					className="w-64 max-w-full max-sm:min-w-0 max-sm:flex-1"
-				/>
-				<Button type="submit" variant="secondary">
-					<Trans>Search</Trans>
-				</Button>
-				{search ? (
-					<Button
-						type="button"
-						variant="ghost"
-						onClick={() => {
-							setQuery("");
-							setSearch("");
-						}}
-					>
-						<Trans>Clear</Trans>
+				<div className="flex w-full items-center gap-2 sm:w-auto">
+					<Input
+						aria-label={t`Search roles`}
+						placeholder={t`Role, company, or keyword…`}
+						value={query}
+						maxLength={300}
+						onChange={(event) => setQuery(event.target.value)}
+						className="min-w-0 flex-1 sm:w-64 sm:flex-none"
+					/>
+					<Button type="submit" variant="secondary" className="shrink-0">
+						<Trans>Search</Trans>
 					</Button>
-				) : null}
-				<label htmlFor={remoteId} className="flex items-center gap-2 text-sm">
+					{search ? (
+						<Button
+							type="button"
+							variant="ghost"
+							className="shrink-0"
+							onClick={() => {
+								setQuery("");
+								setSearch("");
+							}}
+						>
+							<Trans>Clear</Trans>
+						</Button>
+					) : null}
+				</div>
+				<label htmlFor={remoteId} className="flex shrink-0 items-center gap-2 text-sm">
 					<Switch
 						id={remoteId}
 						checked={remoteOnly ?? profile.data?.maxOfficeDays === 0}
@@ -193,7 +196,7 @@ export function RecommendedFeed({
 				</label>
 				<select
 					aria-label={t`Experience`}
-					className="h-10 rounded-md border border-control-border bg-raised px-3 text-sm"
+					className="h-10 max-w-full min-w-0 rounded-md border border-control-border bg-raised px-3 text-sm max-sm:flex-1"
 					value={experienceLevel ?? ""}
 					onChange={(event) =>
 						setExperienceLevel((event.target.value as JobFeedFilters["experienceLevel"]) || undefined)

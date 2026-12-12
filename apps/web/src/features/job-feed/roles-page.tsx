@@ -82,10 +82,10 @@ function RolePreferencesBanner() {
 			aria-labelledby="roles-preferences-heading"
 			className="mt-5 rounded-xl border border-line bg-surface p-4 sm:p-5"
 		>
-			<div className="flex flex-wrap items-start justify-between gap-3">
-				<div className="min-w-0 flex-1">
+			<div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+				<div className="min-w-0 lg:flex-1">
 					<div className="flex items-center gap-2">
-						<Icon name="target" size={18} className="text-accent-text" />
+						<Icon name="target" size={18} className="shrink-0 text-accent-text" />
 						<h2 id="roles-preferences-heading" className="t-label text-ink">
 							<Trans>What you're looking for</Trans>
 						</h2>
@@ -130,7 +130,7 @@ function RolePreferencesBanner() {
 							) : null}
 						</div>
 					) : (
-						<p className="mt-1 text-sm text-ink-2">
+						<p className="mt-1.5 text-sm text-ink-2">
 							<Trans>
 								Add target roles, locations, workplace limits, and minimum pay in Career preferences so Roles ranks the
 								best matches first.
@@ -139,7 +139,7 @@ function RolePreferencesBanner() {
 					)}
 				</div>
 
-				<div className="flex flex-wrap items-center gap-2">
+				<div className="flex flex-wrap items-center gap-2 lg:shrink-0">
 					<Button
 						size="sm"
 						variant={hasAnyCriteria ? "secondary" : "primary"}
