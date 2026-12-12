@@ -44,6 +44,7 @@
 		"lingui:check": "vp exec --filter web -- lingui check sync --clean --overwrite && vp exec --filter mobile -- lingui check sync --clean",
 		"locales:diff": "node tooling/locales/catalog-diff.mjs",
 		"dev": "dotenvx run --ignore=MISSING_ENV_FILE -f .env.local -- vp run --parallel --filter '!reactive-resume' dev",
+		"dev:seed": "dotenvx run --ignore=MISSING_ENV_FILE -f .env.local -- pnpm --filter @reactive-resume/tooling exec tsx dev/seed.ts",
 		"dev:web": "dotenvx run --ignore=MISSING_ENV_FILE -f .env.local -- vp run web#dev",
 		"dev:mobile": "vp run mobile#start",
 		"knip": "knip",
