@@ -25,7 +25,7 @@ const monogram = (company: string) => {
 	return (words.length > 1 ? `${words[0]?.[0] ?? ""}${words[1]?.[0] ?? ""}` : company.slice(0, 2)).toUpperCase();
 };
 
-export function DiscoverScreen() {
+export function RolesScreen() {
 	const { job } = useLocalSearchParams<{ job?: string }>();
 	const router = useRouter();
 	const session = useSession();
@@ -67,7 +67,7 @@ export function DiscoverScreen() {
 
 	return (
 		<TabScreen
-			title={t`Discover`}
+			title={t`Roles`}
 			subtitle={t`Curated roles matched to your preferences`}
 			avatar={<AccountAvatar />}
 			actions={
@@ -97,7 +97,7 @@ export function DiscoverScreen() {
 					</View>
 				) : (
 					<Text variant="small" color="ink2">
-						{t`Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first.`}
+						{t`Add target roles, locations, workplace limits, and minimum pay in Career preferences so Roles ranks the best matches first.`}
 					</Text>
 				)}
 

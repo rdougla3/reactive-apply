@@ -56,6 +56,7 @@ const DASHBOARD_PAGES = new Set([
 	"applications",
 	"resumes",
 	"cover-letters",
+	"roles",
 	"career",
 	"settings",
 	"trash",
@@ -63,6 +64,7 @@ const DASHBOARD_PAGES = new Set([
 /** Other single words that only ever mean an app page. */
 const APP_SHORTCUTS: Readonly<Record<string, string>> = {
 	today: "/dashboard",
+	discover: "/dashboard/roles",
 	letters: "/dashboard/cover-letters",
 	login: "/auth/login",
 	"sign-in": "/auth/login",

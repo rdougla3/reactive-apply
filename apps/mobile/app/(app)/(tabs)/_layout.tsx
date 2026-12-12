@@ -1,4 +1,4 @@
-// Root tabs: Today, Documents, Applications, Discover, Career in the shared dock (fade-through, no haptic).
+// Root tabs: Today, Documents, Applications, Roles, Career in the shared dock (fade-through, no haptic).
 import { Tabs } from "expo-router/js-tabs";
 import { DockTabBar, type DockItemSpec } from "@/ui/Dock";
 import { FadeThroughProvider } from "@/ui/motion";
@@ -7,8 +7,8 @@ const items: DockItemSpec[] = [
 	{ key: "index", label: "Today", icon: "house-simple" },
 	{ key: "documents/index", label: "Documents", shortLabel: "Docs", icon: "files" },
 	{ key: "applications/index", label: "Applications", shortLabel: "Jobs", icon: "briefcase" },
-	{ key: "discover/index", label: "Discover", icon: "compass" },
-	{ key: "career/index", label: "Career", icon: "stairs" },
+	{ key: "roles/index", label: "Roles", icon: "target" },
+	{ key: "career/index", label: "Career", icon: "compass" },
 ];
 
 export default function Layout() {

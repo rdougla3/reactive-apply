@@ -573,7 +573,7 @@ export function TodayScreen() {
 													return;
 												}
 												if (notice.notice.type === "opportunities") {
-													router.push("/discover");
+													router.push("/roles");
 													return;
 												}
 												router.push("/career");

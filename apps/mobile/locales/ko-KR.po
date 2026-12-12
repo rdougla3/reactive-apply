@@ -460,7 +460,7 @@ msgstr "{length}분"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · 24시간 전에 다시 갱신"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
 msgstr ""
 
@@ -943,8 +943,8 @@ msgstr "요약 추가"
 msgid "Add tag"
 msgstr "태그 추가"
 
-#: src/features/job-feed/DiscoverScreen.tsx
-msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Roles ranks the best matches first."
 msgstr ""
 
 #: src/features/career/offers.tsx
@@ -2661,7 +2661,7 @@ msgstr "이력서 생성 중"
 msgid "Curated from {source} for your role discovery feed."
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Curated roles matched to your preferences"
 msgstr ""
 
@@ -2912,18 +2912,13 @@ msgstr "“{name}” 연결을 해제할까요?"
 msgid "Disconnected “{0}”."
 msgstr "“{0}” 연결이 해제되었습니다."
 
-#: src/features/job-feed/DiscoverScreen.tsx
-#: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Discover"
-msgstr ""
-
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "채용 탐색"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Discovery filters"
 msgstr ""
 
@@ -3130,7 +3125,7 @@ msgstr "세부 정보 수정"
 msgid "Edit interview"
 msgstr "인터뷰 편집"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Edit preferences"
 msgstr ""
 
@@ -4685,8 +4680,8 @@ msgstr "이력서 맞추기"
 msgid "Matched"
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
@@ -5245,7 +5240,7 @@ msgstr ""
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "No matching roles for this filter."
 msgstr ""
 
@@ -5669,10 +5664,6 @@ msgstr ""
 msgid "Open briefing"
 msgstr "브리핑 열기"
 
-#: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Open Discover"
-msgstr ""
-
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open email"
@@ -5685,6 +5676,10 @@ msgstr "피드백 페이지 열기"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "메일에서 열기"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Roles"
+msgstr ""
 
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open saved job"
@@ -6493,8 +6488,8 @@ msgstr "알림"
 msgid "Remote"
 msgstr "원격"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Remote only"
 msgstr "원격만"
 
@@ -6831,11 +6826,13 @@ msgstr "오른쪽"
 msgid "Role"
 msgstr "직무"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
 msgstr ""
 
 #: src/features/career/preferences.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "직무"
 
@@ -7054,7 +7051,7 @@ msgstr "기억이 생생할 때 있었던 일을 이야기하세요. 코치가 �
 msgid "Schedule"
 msgstr "일정"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Schedule active"
 msgstr ""
 
@@ -7070,7 +7067,7 @@ msgstr "일정 잡기"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "이 서버에서는 예약 작업을 사용할 수 없습니다. 서버 관리자에게 설정을 요청하세요."
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "스케줄"
@@ -7114,8 +7111,8 @@ msgstr "전체 검색"
 msgid "Search facts"
 msgstr "사실 검색"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Search jobs"
 msgstr ""
 
@@ -7256,8 +7253,8 @@ msgstr "서버: {0} ·"
 msgid "Set password"
 msgstr "비밀번호 설정"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Set preferences"
 msgstr ""
 
@@ -7287,7 +7284,7 @@ msgid "Set your preferences"
 msgstr "선호 사항 설정"
 
 #: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgid "Set your target roles and preferences, or explore incoming postings in Roles."
 msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
@@ -7439,7 +7436,7 @@ msgstr "사이드바는 종종 마지막으로 읽히거나 기본 열에 혼합
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "로그인"
@@ -7468,7 +7465,7 @@ msgstr "AI 클라이언트에서 로그인하거나 API 키를 사용하세요"
 msgid "Sign in now"
 msgstr "지금 로그인"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
 msgstr ""
 
@@ -8997,7 +8994,7 @@ msgstr "내 답변"
 msgid "What you sent"
 msgstr "당신이 보낸 것"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "What you're looking for"
 msgstr "찾고 있는 것"
 

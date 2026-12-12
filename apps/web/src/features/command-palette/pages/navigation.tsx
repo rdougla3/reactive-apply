@@ -53,12 +53,12 @@ export function JumpItems() {
 			</CommandItem>
 			<CommandItem
 				disabled={!session}
-				keywords={[t`Discover`, t`Matched jobs`, t`Opportunities`, t`Search jobs`]}
-				value="navigation.discover"
-				onSelect={() => go("/dashboard/discover")}
+				keywords={[t`Roles`, t`Discover`, t`Matched jobs`, t`Opportunities`, t`Search jobs`]}
+				value="navigation.roles"
+				onSelect={() => go("/dashboard/roles")}
 			>
-				<Icon name="compass" />
-				<Trans>Discover</Trans>
+				<Icon name="target" />
+				<Trans>Roles</Trans>
 			</CommandItem>
 			<CommandItem
 				disabled={!session}
@@ -66,7 +66,7 @@ export function JumpItems() {
 				value="navigation.career"
 				onSelect={() => go("/dashboard/career")}
 			>
-				<Icon name="stairs" />
+				<Icon name="compass" />
 				<Trans>Career</Trans>
 			</CommandItem>
 			<CommandItem

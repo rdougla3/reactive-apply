@@ -460,7 +460,7 @@ msgstr "{length} ମିନିଟ୍"
 msgid "{madeLine} · next refresh 24 h before"
 msgstr "{madeLine} · 24 ଘଣ୍ଟା ପୂର୍ବରୁ ଅଦ୍ୟତନ"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
 msgstr ""
 
@@ -943,8 +943,8 @@ msgstr "ସାରାଂଶ ଯୋଡ଼ନ୍ତୁ"
 msgid "Add tag"
 msgstr "ଟ୍ୟାଗ୍ ଯୋଡ଼ନ୍ତୁ"
 
-#: src/features/job-feed/DiscoverScreen.tsx
-msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Roles ranks the best matches first."
 msgstr ""
 
 #: src/features/career/offers.tsx
@@ -2664,7 +2664,7 @@ msgstr "ରେଜ୍ୟୁମେ ତିଆରି ହେଉଛି"
 msgid "Curated from {source} for your role discovery feed."
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Curated roles matched to your preferences"
 msgstr ""
 
@@ -2916,18 +2916,13 @@ msgstr "“{name}” କୁ ବିଚ୍ଛିନ୍ନ କରିବେ କି?"
 msgid "Disconnected “{0}”."
 msgstr "“{0}” ବିଚ୍ଛିନ୍ନ ହେଲା।"
 
-#: src/features/job-feed/DiscoverScreen.tsx
-#: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Discover"
-msgstr ""
-
 #: src/features/career/home.tsx
 #: src/features/career/preferences.tsx
 #: src/features/career/schedules.tsx
 msgid "Discovery"
 msgstr "ଚାକିରି ସନ୍ଧାନ"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Discovery filters"
 msgstr ""
 
@@ -3136,7 +3131,7 @@ msgstr "ବିବରଣୀ ସମ୍ପାଦନ କରନ୍ତୁ"
 msgid "Edit interview"
 msgstr "ସାକ୍ଷାତକାର ସଂପାଦନ କରନ୍ତୁ |"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Edit preferences"
 msgstr ""
 
@@ -4692,8 +4687,8 @@ msgstr "ମୋ ରେଜ୍ୟୁମେ ମେଳାନ୍ତୁ"
 msgid "Matched"
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
@@ -5253,7 +5248,7 @@ msgstr ""
 msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "No matching roles for this filter."
 msgstr ""
 
@@ -5677,10 +5672,6 @@ msgstr ""
 msgid "Open briefing"
 msgstr "ବ୍ରିଫିଂ ଖୋଲନ୍ତୁ"
 
-#: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Open Discover"
-msgstr ""
-
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open email"
@@ -5693,6 +5684,10 @@ msgstr "ମତାମତ ପୃଷ୍ଠା ଖୋଲନ୍ତୁ"
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open in Mail"
 msgstr "ମେଲ୍‌ରେ ଖୋଲନ୍ତୁ"
+
+#: src/features/job-feed/OpportunitiesSection.tsx
+msgid "Open Roles"
+msgstr ""
 
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Open saved job"
@@ -6502,8 +6497,8 @@ msgstr "ସ୍ମାରକ"
 msgid "Remote"
 msgstr "ରିମୋଟ୍"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Remote only"
 msgstr "କେବଳ ରିମୋଟ୍"
 
@@ -6840,11 +6835,13 @@ msgstr "ଠିକ୍ |"
 msgid "Role"
 msgstr "ପଦବୀ"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
 msgstr ""
 
 #: src/features/career/preferences.tsx
+#: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "ଭୂମିକା"
 
@@ -7063,7 +7060,7 @@ msgstr "ସ୍ମୃତି ତାଜା ଥିବାବେଳେ କ’ଣ ଘ�
 msgid "Schedule"
 msgstr "ସୂଚୀ"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Schedule active"
 msgstr ""
 
@@ -7079,7 +7076,7 @@ msgstr "ଏହାକୁ ସମୟସୂଚୀବଦ୍ଧ କରନ୍ତୁ"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "ଏହି ସର୍ଭରରେ ନିର୍ଧାରିତ କାର୍ଯ୍ୟ ଉପଲବ୍ଧ ନାହିଁ। ଏହାକୁ କନଫିଗର୍ କରିବାକୁ ଆପଣଙ୍କ ସର୍ଭର ପ୍ରଶାସକଙ୍କୁ କୁହନ୍ତୁ।"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "ସମୟସୂଚୀ"
@@ -7123,8 +7120,8 @@ msgstr "ସବୁ ଖୋଜନ୍ତୁ"
 msgid "Search facts"
 msgstr "ତଥ୍ୟ ଖୋଜନ୍ତୁ"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Search jobs"
 msgstr ""
 
@@ -7265,8 +7262,8 @@ msgstr "ସର୍ଭର: {0} ·"
 msgid "Set password"
 msgstr "ପାସୱାର୍ଡ ସେଟ୍ କରନ୍ତୁ"
 
-#: src/features/job-feed/DiscoverScreen.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Set preferences"
 msgstr ""
 
@@ -7296,7 +7293,7 @@ msgid "Set your preferences"
 msgstr "ନିଜ ପସନ୍ଦ ସେଟ୍ କରନ୍ତୁ"
 
 #: src/features/job-feed/OpportunitiesSection.tsx
-msgid "Set your target roles and preferences, or explore incoming roles in Discover."
+msgid "Set your target roles and preferences, or explore incoming postings in Roles."
 msgstr ""
 
 #: src/features/builder/design/PageScreen.tsx
@@ -7450,7 +7447,7 @@ msgstr "ସାଇଡ୍ ବାର୍ ଗୁଡିକ ପ୍ରାୟତ last ଶ
 
 #: src/features/auth/SignInScreen.tsx
 #: src/features/auth/WelcomeScreen.tsx
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Sign in"
 msgstr "ସାଇନ୍ ଇନ୍ କରନ୍ତୁ"
@@ -7479,7 +7476,7 @@ msgstr "AI କ୍ଲାଏଣ୍ଟରୁ ସାଇନ୍ ଇନ୍ ବା API �
 msgid "Sign in now"
 msgstr "ଏବେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "Sign in to sync matched roles from tracked boards and scheduled web discovery."
 msgstr ""
 
@@ -9009,7 +9006,7 @@ msgstr "ଆପଣ କ’ଣ କହିଲେ"
 msgid "What you sent"
 msgstr "ତୁମେ ଯାହା ପଠାଇଲ"
 
-#: src/features/job-feed/DiscoverScreen.tsx
+#: src/features/job-feed/RolesScreen.tsx
 msgid "What you're looking for"
 msgstr "ଆପଣ କ'ଣ ଖୋଜୁଛନ୍ତି"
 

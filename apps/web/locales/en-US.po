@@ -1164,7 +1164,7 @@ msgstr "{automaticNames} comes from your timezone. Web searches look for work in
 msgid "{base} (copy)"
 msgstr "{base} (copy)"
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "{boardsCount, plural, one {# tracked board} other {# tracked boards}}"
 msgstr "{boardsCount, plural, one {# tracked board} other {# tracked boards}}"
 
@@ -1433,7 +1433,7 @@ msgstr "{entry} has no dates and reads like a sentence cut off the entry above i
 msgid "{entry} names the role but not what you did, so it adds no keywords."
 msgstr "{entry} names the role but not what you did, so it adds no keywords."
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "{excludedCount, plural, one {# excluded keyword} other {# excluded keywords}}"
 msgstr "{excludedCount, plural, one {# excluded keyword} other {# excluded keywords}}"
 
@@ -1573,7 +1573,7 @@ msgstr "{made, plural, one {# made private} other {# made private}}"
 msgid "{made, plural, one {# made public} other {# made public}}"
 msgstr "{made, plural, one {# made public} other {# made public}}"
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
 msgstr "{maxOfficeDays, plural, one {Up to # day in office} other {Up to # days in office}}"
 
@@ -2855,9 +2855,9 @@ msgstr "Add some whitespace between sections so a person can skim it."
 msgid "Add stage"
 msgstr "Add stage"
 
-#: src/features/job-feed/discover-page.tsx
-msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
-msgstr "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks the best roles first."
+#: src/features/job-feed/roles-page.tsx
+msgid "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Roles ranks the best matches first."
+msgstr "Add target roles, locations, workplace limits, and minimum pay in Career preferences so Roles ranks the best matches first."
 
 #: src/features/applications/next-step.ts
 msgid "Add the date when you have it"
@@ -7638,9 +7638,6 @@ msgid "Disconnecting your {providerName} account…"
 msgstr "Disconnecting your {providerName} account…"
 
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/job-feed/discover-page.tsx
-#: src/routes/dashboard/-components/app-shell.tsx
-#: src/routes/dashboard/discover.tsx
 msgid "Discover"
 msgstr "Discover"
 
@@ -7656,7 +7653,7 @@ msgstr "Discover roles, prepare your materials, and review employer responses in
 msgid "Discovery"
 msgstr "Discovery"
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "Discovery filters"
 msgstr "Discovery filters"
 
@@ -8211,7 +8208,7 @@ msgstr "Edit offer terms"
 msgid "Edit posting"
 msgstr "Edit posting"
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "Edit preferences"
 msgstr "Edit preferences"
 
@@ -8765,8 +8762,8 @@ msgid "expires {0}"
 msgstr "expires {0}"
 
 #: src/features/job-feed/opportunities-section.tsx
-msgid "Explore in Discover"
-msgstr "Explore in Discover"
+msgid "Explore in Roles"
+msgstr "Explore in Roles"
 
 #: src/features/homepage/page.tsx
 msgid "Explore templates"
@@ -14248,10 +14245,6 @@ msgstr "Open board"
 msgid "Open briefing"
 msgstr "Open briefing"
 
-#: src/features/job-feed/opportunities-section.tsx
-msgid "Open Discover"
-msgstr "Open Discover"
-
 #: src/features/applications/components/detail/activity.tsx
 #: src/features/career/today.tsx
 #: src/features/career/workspace/messages.tsx
@@ -14314,6 +14307,10 @@ msgstr "Open questions"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Open resume"
 msgstr "Open resume"
+
+#: src/features/job-feed/opportunities-section.tsx
+msgid "Open Roles"
+msgstr "Open Roles"
 
 #: src/features/job-feed/opportunities-section.tsx
 msgid "Open saved job"
@@ -16457,8 +16454,8 @@ msgstr "remote only"
 
 #: src/features/career/offers.tsx
 #: src/features/homepage/page.tsx
-#: src/features/job-feed/discover-page.tsx
 #: src/features/job-feed/recommended-feed.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "Remote only"
 msgstr "Remote only"
 
@@ -17304,7 +17301,7 @@ msgstr "Role discovery"
 msgid "Role of person {0}"
 msgstr "Role of person {0}"
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "Role preferences"
 msgstr "Role preferences"
 
@@ -17321,11 +17318,15 @@ msgid "Role, company, or keyword…"
 msgstr "Role, company, or keyword…"
 
 #: src/features/career/coach-chat.tsx
+#: src/features/command-palette/pages/navigation.tsx
+#: src/features/job-feed/roles-page.tsx
 #: src/features/resume/editor/write/entries.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/roles.tsx
 msgid "Roles"
 msgstr "Roles"
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "Roles collected from tracked boards and scheduled web discovery, matched to your preferences."
 msgstr "Roles collected from tracked boards and scheduled web discovery, matched to your preferences."
 
@@ -17882,7 +17883,7 @@ msgstr "Scan the QR code with your authenticator app, or copy the secret and pas
 msgid "Scan this with your authenticator app."
 msgstr "Scan this with your authenticator app."
 
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "Schedule active"
 msgstr "Schedule active"
 
@@ -17940,7 +17941,7 @@ msgstr "Scheduled work isn't available on this server."
 #: src/features/career/career-page.tsx
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 #: src/routes/dashboard/career/schedules.tsx
 msgid "Schedules"
 msgstr "Schedules"
@@ -18509,8 +18510,8 @@ msgid "Set password"
 msgstr "Set password"
 
 #: src/features/career/today.tsx
-#: src/features/job-feed/discover-page.tsx
 #: src/features/job-feed/opportunities-section.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "Set preferences"
 msgstr "Set preferences"
 
@@ -18556,8 +18557,8 @@ msgid "Set your preferences"
 msgstr "Set your preferences"
 
 #: src/features/job-feed/opportunities-section.tsx
-msgid "Set your target roles and preferences, or browse incoming roles in Discover."
-msgstr "Set your target roles and preferences, or browse incoming roles in Discover."
+msgid "Set your target roles and preferences, or browse incoming postings in Roles."
+msgstr "Set your target roles and preferences, or browse incoming postings in Roles."
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/resume/editor/design/style-groups.tsx
@@ -23137,7 +23138,7 @@ msgid "What you'll send"
 msgstr "What you'll send"
 
 #: src/features/career/knowledge/preferences.tsx
-#: src/features/job-feed/discover-page.tsx
+#: src/features/job-feed/roles-page.tsx
 msgid "What you're looking for"
 msgstr "What you're looking for"
 

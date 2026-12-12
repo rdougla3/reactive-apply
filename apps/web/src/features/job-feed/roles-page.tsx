@@ -12,19 +12,19 @@ import { PhoneHeaderActions } from "@/components/layout/phone-header-actions";
 import { useShortcutsPage } from "@/features/keyboard-shortcuts/store";
 import { orpc } from "@/libs/orpc/client";
 
-export type DiscoverPageProps = {
+export type RolesPageProps = {
 	job?: string | undefined;
 	q?: string | undefined;
 };
 
-export function DiscoverPage({ job, q }: DiscoverPageProps) {
-	useShortcutsPage(t`Discover`);
+export function RolesPage({ job, q }: RolesPageProps) {
+	useShortcutsPage(t`Roles`);
 
 	return (
 		<Page>
 			<PageBody>
 				<RootHeader
-					title={<Trans>Discover</Trans>}
+					title={<Trans>Roles</Trans>}
 					subtitle={
 						<Trans>Roles collected from tracked boards and scheduled web discovery, matched to your preferences.</Trans>
 					}
@@ -93,14 +93,14 @@ function RolePreferencesBanner() {
 
 	return (
 		<section
-			aria-labelledby="discover-preferences-heading"
+			aria-labelledby="roles-preferences-heading"
 			className="mt-5 rounded-xl border border-line bg-surface p-4 sm:p-5"
 		>
 			<div className="flex flex-wrap items-start justify-between gap-3">
 				<div className="min-w-0 flex-1">
 					<div className="flex items-center gap-2">
 						<Icon name="target" size={18} className="text-accent-text" />
-						<h2 id="discover-preferences-heading" className="t-label text-ink">
+						<h2 id="roles-preferences-heading" className="t-label text-ink">
 							<Trans>What you're looking for</Trans>
 						</h2>
 					</div>
@@ -146,8 +146,8 @@ function RolePreferencesBanner() {
 					) : (
 						<p className="mt-1 text-sm text-ink-2">
 							<Trans>
-								Add target roles, locations, workplace limits, and minimum pay in Career preferences so Discover ranks
-								the best roles first.
+								Add target roles, locations, workplace limits, and minimum pay in Career preferences so Roles ranks the
+								best matches first.
 							</Trans>
 						</p>
 					)}

@@ -84,7 +84,7 @@ function useStamp() {
 /**
  * Today, the tile-based dashboard home:
  * 1. Today: Progressive initial setup tile + imminent interview hero + Needs you & Coming up tiles.
- * 2. Opportunities for you: Curated editorial role cards linking to Discover.
+ * 2. Opportunities for you: Curated editorial role cards linking to Roles.
  * 3. In progress: Active applications stage breakdown tile + recent documents tile.
  */
 export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
@@ -766,7 +766,7 @@ export function NeedsYou({
 	};
 	const openNotice = (row: Notification) => {
 		if (row.notice.type === "opportunities") {
-			void router.navigate?.({ to: "/dashboard/discover" });
+			void router.navigate?.({ to: "/dashboard/roles" });
 			return;
 		}
 		if (row.url) router.history?.push(row.url);

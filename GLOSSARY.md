@@ -128,6 +128,10 @@ description and requirements. Not a social-media post, a postal delivery, or a t
 Not a theatrical role or an account permission. `Contact role` describes the contact person's job,
 such as recruiter or hiring manager.
 
+**Roles** — plural of **Role** above, and the navigation tab and page listing incoming open job
+positions matched to the user's career preferences (`Roles`, `Open Roles`, `Explore in Roles`).
+Always job positions; never theatrical parts or user/account permission roles.
+
 **Follow up / Follow-up** — contacting a recruiter again about an application, or the reminder
 to do so. `Follow up` is a button action; `Set a follow-up` schedules that reminder.
 
