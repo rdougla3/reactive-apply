@@ -1016,6 +1016,10 @@ msgstr "Naslov"
 msgid "Address or meeting link"
 msgstr "Naslov ali povezava do sestanka"
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Administrator access is required to view flagged email classifications."
+msgstr ""
+
 #. placeholder {0}: weekday(new Date(upcoming.at), zone)
 #: src/features/applications/DetailScreen.tsx
 msgid "After {0} · say what happened"
@@ -1052,6 +1056,7 @@ msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · Oblikovalec izdelkov · Lisbon"
 
 #: src/features/builder/design/TemplateScreen.tsx
+#: src/features/settings/MailFlagsScreen.tsx
 msgid "All"
 msgstr "Vse"
 
@@ -1113,6 +1118,10 @@ msgstr "Že imate račun?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "Že sledite: {0} pri {1}. Odprite jo ali posodobite samo podatke oglasa."
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Also hide this item from Today"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1198,6 +1207,7 @@ msgstr "Zapiski o prijavi"
 msgid "Application profile"
 msgstr "Profil za prijave"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Application receipt"
@@ -1595,6 +1605,7 @@ msgstr "Povezava s {host} ni mogoča"
 #: src/features/settings/DeleteAccountDialog.tsx
 #: src/features/settings/first-send.ts
 #: src/features/settings/ProviderScreen.tsx
+#: src/features/today/FlagMailEventSheet.tsx
 msgid "Cancel"
 msgstr "Prekliči"
 
@@ -1928,6 +1939,7 @@ msgstr "Svetovalec"
 msgid "Code, 6 digits"
 msgstr "Koda, 6 številk"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Coding challenge"
@@ -1970,6 +1982,10 @@ msgstr "Podjetje"
 #: src/features/workspace/PrepScreen.tsx
 msgid "Company brief"
 msgstr "Pregled podjetja"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Company name"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Compare it with your other offers"
@@ -2138,6 +2154,10 @@ msgstr "Pogovori"
 msgid "Copied"
 msgstr "Kopirano"
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Copied JSON export"
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/ApplyScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -2156,6 +2176,10 @@ msgstr "Kopija za službo ..."
 #: src/features/builder/share/share-screen.tsx
 msgid "Copy full address"
 msgstr "Kopiraj celoten naslov"
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Copy JSON export"
+msgstr ""
 
 #: src/features/builder/share/activity-screen.tsx
 #: src/features/builder/share/share-screen.tsx
@@ -2178,6 +2202,14 @@ msgstr "Kopirajte besedilo iz izvožene datoteke in ga preberite v celoti; popra
 #: src/features/career/facts.tsx
 msgid "Correct a fact"
 msgstr "Popravi dejstvo"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Correct company"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Correct role"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Correct the year, or write \"Present\" for ongoing work."
@@ -2510,6 +2542,10 @@ msgstr "Ponudbe ni bilo mogoče shraniti. Preverite pogoje in poskusite znova."
 msgid "Couldn't save the timezone. Try again."
 msgstr "Časovnega pasu ni bilo mogoče shraniti. Poskusite znova."
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Couldn't save this flag. Try again."
+msgstr ""
+
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
@@ -2611,6 +2647,10 @@ msgstr "Dokumenta ni bilo mogoče posodobiti. Poskusite znova."
 
 #: src/features/today/mail.tsx
 msgid "Couldn't update this email item. Try again."
+msgstr ""
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Couldn't update this flag. Try again."
 msgstr ""
 
 #: src/features/today/mail.tsx
@@ -3232,6 +3272,11 @@ msgstr "E-poštni naslov"
 msgid "Email address won't be recognized"
 msgstr "E-poštni naslov ne bo prepoznan"
 
+#: src/features/settings/AIScreen.tsx
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Email classification flags"
+msgstr ""
+
 #: src/features/today/screen.tsx
 msgid "Email not connected"
 msgstr ""
@@ -3379,6 +3424,10 @@ msgstr ""
 msgid "Executive"
 msgstr "Vodstveno"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Expected category"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
@@ -3491,6 +3540,10 @@ msgstr "datoteke"
 msgid "Fill in the role and company before saving."
 msgstr "Pred shranjevanjem vnesite delovno mesto in podjetje."
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Filter flags by status"
+msgstr ""
+
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "Filtriraj predloge"
@@ -3554,6 +3607,18 @@ msgstr "Popravi datum"
 #: src/features/builder/check/issues.ts
 msgid "Fix the dates"
 msgstr "Popravite datume"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Flag email classification"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Flagged for review in Settings → AI and developer."
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Flagged with header and snippet preview."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Flatten the form so the text is part of the page."
@@ -3676,6 +3741,10 @@ msgstr ""
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
 msgstr "Prosta oblika"
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "From"
+msgstr "Od"
 
 #. placeholder {0}: app?.company ?? ""
 #. placeholder {1}: app?.role ?? ""
@@ -3955,6 +4024,14 @@ msgstr "Če spletni dostop zavrne ključ ali je kvota porabljena, lahko ta povez
 msgid "Ignore"
 msgstr "Ignoriraj"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Ignore (not actionable)"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Ignore (not job-related)"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Images cover most of the page."
 msgstr "Slike prekrivajo večino strani."
@@ -4068,6 +4145,7 @@ msgstr "razgovor"
 msgid "Interview"
 msgstr "Intervju"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Interview invite"
@@ -4725,6 +4803,10 @@ msgstr ""
 msgid "Matched roles"
 msgstr ""
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Matched to the wrong application"
+msgstr ""
+
 #. placeholder {0}: matches.slice(0, 3).join(" · ")
 #: src/features/job-feed/format.ts
 msgid "Matches {0}"
@@ -5246,6 +5328,10 @@ msgstr "Nobeno dejstvo se ne ujema. Poskusite z drugo besedo ali vrsto."
 msgid "No facts yet"
 msgstr "Še ni dejstev"
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "No flagged emails match this view. Long-press any classified email on Today or Messages to flag an error."
+msgstr ""
+
 #: src/features/settings/AccessScreens.tsx
 msgid "No keys yet."
 msgstr "Ni še ključev."
@@ -5430,6 +5516,14 @@ msgstr "Ni zame"
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
 msgstr "Še ni v življenjepisu"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Not job-related"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Not job-related (false positive)"
+msgstr ""
 
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
@@ -5694,6 +5788,7 @@ msgstr "Onyx · Črnilno modra · Klasične pisave"
 #: src/features/documents/actions.tsx
 #: src/features/documents/trash.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/settings/MailFlagsScreen.tsx
 msgid "Open"
 msgstr "Odpri"
 
@@ -5715,6 +5810,7 @@ msgstr ""
 msgid "Open briefing"
 msgstr "Odpri povzetek"
 
+#: src/features/settings/MailFlagsScreen.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open email"
@@ -6090,6 +6186,7 @@ msgstr "Vadite to zgodbo"
 msgid "Practise likely questions aloud"
 msgstr "Verjetna vprašanja vadite na glas"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Pre-screen"
@@ -6517,6 +6614,10 @@ msgstr "Zavrni vse"
 msgid "Rejected"
 msgstr "Zavrnjeno"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Rejection"
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Remember"
@@ -6604,6 +6705,7 @@ msgid "Rename…"
 msgstr "Preimenuj ..."
 
 #: src/features/applications/DetailScreen.tsx
+#: src/features/settings/MailFlagsScreen.tsx
 msgid "Reopen"
 msgstr "Ponovno odpri"
 
@@ -6707,6 +6809,14 @@ msgstr "Ponastavi privzete zasnove"
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Reset design defaults?"
 msgstr "Ponastavim privzeto oblikovanje?"
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Resolve"
+msgstr ""
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Resolved"
+msgstr ""
 
 #: src/features/career/facts.tsx
 #: src/features/documents/trash.tsx
@@ -6823,6 +6933,10 @@ msgstr "Preglej 1 spremembo"
 msgid "Review 3 edits"
 msgstr "Preglej 3 popravke"
 
+#: src/features/settings/AIScreen.tsx
+msgid "Review and export flagged email classifications"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
 msgstr "Preglej in nadaljuj"
@@ -6886,6 +7000,10 @@ msgstr ""
 
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Role title"
 msgstr ""
 
 #: src/features/career/preferences.tsx
@@ -6998,6 +7116,10 @@ msgstr "Shranite in pripravite življenjepis"
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Save discovery filters"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Save flag"
 msgstr ""
 
 #: src/features/applications/InterviewSheet.tsx
@@ -7396,6 +7518,10 @@ msgstr "Deli življenjepis, oglas in prilepljena vprašanja. Osnutki odgovorov u
 msgid "Sharing"
 msgstr "Deljenje"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Short explanation for batch review"
+msgstr ""
+
 #: src/features/builder/description/improve.ts
 msgid "shorter"
 msgstr "krajše"
@@ -7748,6 +7874,7 @@ msgstr "močnejši glagol"
 msgid "Stronger verb"
 msgstr "Močnejši glagol"
 
+#: src/features/settings/MailFlagsScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Subject"
 msgstr "Zadeva"
@@ -8653,6 +8780,10 @@ msgstr ""
 msgid "Unlock editing"
 msgstr "Odkleni urejanje"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Unmatched receipt"
+msgstr ""
+
 #: src/features/settings/AccessScreens.tsx
 msgid "unnamed key"
 msgstr "neimenovan ključ"
@@ -9059,6 +9190,10 @@ msgstr "Kaj lahko uporabita svetovalec in pomočnik. Uredite ali pozabite kateri
 msgid "What to add"
 msgstr "Kaj dodati"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "What went wrong"
+msgstr ""
+
 #: src/features/workspace/PracticeScreen.tsx
 msgid "What worked"
 msgstr "Kaj je uspelo"
@@ -9117,6 +9252,10 @@ msgstr "S kom se boste srečali"
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Why do you want this role at {company}?"
 msgstr "Zakaj želite to vlogo v podjetju {company}?"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Why is this wrong?"
+msgstr ""
 
 #: src/features/job-feed/feed.tsx
 msgid "Why this role?"
@@ -9236,6 +9375,22 @@ msgstr "Besedilo"
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Writing suggestions come from the assistant and aren't part of the score."
 msgstr "Predlogi besedila prihajajo od pomočnika in niso del ocene."
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong application match"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong category"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong company, role or date"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong email category"
+msgstr ""
 
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Year"

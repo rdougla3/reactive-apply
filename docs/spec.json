@@ -100041,11 +100041,15 @@
 										},
 										"imapAllowed": {
 											"type": "boolean"
+										},
+										"errorFlaggingAllowed": {
+											"type": "boolean"
 										}
 									},
 									"required": [
 										"gmailConnectAllowed",
-										"imapAllowed"
+										"imapAllowed",
+										"errorFlaggingAllowed"
 									]
 								}
 							}
@@ -102029,6 +102033,807 @@
 						"lang": "bash",
 						"label": "cURL",
 						"source": "curl --request DELETE \"https://rxresu.me/api/openapi/mail-sync/push/subscriptions\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"endpoint\": \"<string>\"\n}'"
+					}
+				]
+			}
+		},
+		"/mail-sync/events/{eventId}/report": {
+			"post": {
+				"operationId": "reportMailMisclassification",
+				"summary": "Flag an email classification error for operator review",
+				"description": "Records an operator-flagged classification or extraction error against a mail event, capturing an encrypted metadata-only header and snippet preview when available.",
+				"tags": [
+					"Mail Sync"
+				],
+				"parameters": [
+					{
+						"name": "eventId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"reason": {
+										"enum": [
+											"false_positive",
+											"wrong_classification",
+											"wrong_extraction",
+											"wrong_application_match"
+										],
+										"type": "string"
+									},
+									"expectedClassification": {
+										"anyOf": [
+											{
+												"enum": [
+													"application_received",
+													"rejection",
+													"pre_screen",
+													"coding_challenge",
+													"interview_invite",
+													"unmatched_receipt",
+													"ignore"
+												],
+												"type": "string"
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"correctedCompany": {
+										"anyOf": [
+											{
+												"type": "string",
+												"maxLength": 200
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"correctedRole": {
+										"anyOf": [
+											{
+												"type": "string",
+												"maxLength": 200
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"note": {
+										"type": "string",
+										"maxLength": 2000,
+										"default": ""
+									},
+									"dismissEvent": {
+										"type": "boolean"
+									}
+								},
+								"required": [
+									"reason"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string"
+										},
+										"diagnosticCaptured": {
+											"type": "boolean"
+										},
+										"dismissed": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"id",
+										"diagnosticCaptured",
+										"dismissed"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/mail-sync/events/<eventId>/report\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"reason\": \"false_positive\"\n}'"
+					}
+				]
+			}
+		},
+		"/mail-sync/reports": {
+			"get": {
+				"operationId": "listMailMisclassificationReports",
+				"summary": "List flagged email classification reports for holistic review",
+				"tags": [
+					"Mail Sync"
+				],
+				"parameters": [
+					{
+						"name": "status",
+						"in": "query",
+						"schema": {
+							"enum": [
+								"open",
+								"resolved",
+								"all"
+							],
+							"type": "string",
+							"default": "open"
+						},
+						"allowEmptyValue": true,
+						"allowReserved": true
+					},
+					{
+						"name": "reason",
+						"in": "query",
+						"schema": {
+							"enum": [
+								"false_positive",
+								"wrong_classification",
+								"wrong_extraction",
+								"wrong_application_match"
+							],
+							"type": "string"
+						},
+						"allowEmptyValue": true,
+						"allowReserved": true
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"id": {
+												"type": "string"
+											},
+											"mailSyncEventId": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"reason": {
+												"enum": [
+													"false_positive",
+													"wrong_classification",
+													"wrong_extraction",
+													"wrong_application_match"
+												],
+												"type": "string"
+											},
+											"expectedClassification": {
+												"anyOf": [
+													{
+														"enum": [
+															"application_received",
+															"rejection",
+															"pre_screen",
+															"coding_challenge",
+															"interview_invite",
+															"unmatched_receipt",
+															"ignore"
+														],
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"correctedCompany": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"correctedRole": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"note": {
+												"type": "string"
+											},
+											"eventSnapshot": {
+												"type": "object",
+												"properties": {
+													"classification": {
+														"enum": [
+															"application_received",
+															"rejection",
+															"pre_screen",
+															"coding_challenge",
+															"interview_invite",
+															"unmatched_receipt"
+														],
+														"type": "string"
+													},
+													"detectedCompany": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"detectedRole": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"confidence": {
+														"type": "number"
+													},
+													"scheduledAt": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"durationMinutes": {
+														"anyOf": [
+															{
+																"type": "number"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"emailReceivedAt": {
+														"type": "string"
+													},
+													"applicationId": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"classifierTrace": {
+														"anyOf": [
+															{
+																"type": "object",
+																"properties": {
+																	"senderDomain": {
+																		"anyOf": [
+																			{
+																				"type": "string"
+																			},
+																			{
+																				"type": "null"
+																			}
+																		]
+																	},
+																	"stage": {
+																		"anyOf": [
+																			{
+																				"enum": [
+																					"ats_rule",
+																					"heuristic",
+																					"workers_ai_tiebreak"
+																				],
+																				"type": "string"
+																			},
+																			{
+																				"type": "null"
+																			}
+																		]
+																	},
+																	"ruleId": {
+																		"anyOf": [
+																			{
+																				"type": "string"
+																			},
+																			{
+																				"type": "null"
+																			}
+																		]
+																	}
+																}
+															},
+															{
+																"type": "null"
+															}
+														]
+													}
+												},
+												"required": [
+													"classification",
+													"detectedCompany",
+													"detectedRole",
+													"confidence",
+													"scheduledAt",
+													"durationMinutes",
+													"emailReceivedAt",
+													"applicationId",
+													"classifierTrace"
+												]
+											},
+											"summary": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"inboxUrl": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"messageId": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"provider": {
+												"anyOf": [
+													{
+														"enum": [
+															"gmail",
+															"imap"
+														],
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"diagnostic": {
+												"anyOf": [
+													{
+														"type": "object",
+														"properties": {
+															"from": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"subject": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"listId": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															},
+															"snippet": {
+																"anyOf": [
+																	{
+																		"type": "string"
+																	},
+																	{
+																		"type": "null"
+																	}
+																]
+															}
+														},
+														"required": [
+															"from",
+															"subject",
+															"listId",
+															"snippet"
+														]
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"resolvedAt": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"createdAt": {
+												"type": "string"
+											},
+											"updatedAt": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"id",
+											"mailSyncEventId",
+											"reason",
+											"expectedClassification",
+											"correctedCompany",
+											"correctedRole",
+											"note",
+											"eventSnapshot",
+											"summary",
+											"inboxUrl",
+											"messageId",
+											"provider",
+											"diagnostic",
+											"resolvedAt",
+											"createdAt",
+											"updatedAt"
+										]
+									}
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"https://rxresu.me/api/openapi/mail-sync/reports\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			}
+		},
+		"/mail-sync/reports/{reportId}": {
+			"patch": {
+				"operationId": "resolveMailMisclassificationReport",
+				"summary": "Resolve or reopen a flagged email classification report",
+				"tags": [
+					"Mail Sync"
+				],
+				"parameters": [
+					{
+						"name": "reportId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"resolved": {
+										"type": "boolean"
+									},
+									"purgeDiagnostic": {
+										"type": "boolean"
+									}
+								},
+								"required": [
+									"resolved"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string"
+										},
+										"resolvedAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										}
+									},
+									"required": [
+										"id",
+										"resolvedAt"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request PATCH \"https://rxresu.me/api/openapi/mail-sync/reports/<reportId>\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"resolved\": true\n}'"
+					}
+				]
+			},
+			"delete": {
+				"operationId": "deleteMailMisclassificationReport",
+				"summary": "Delete a flagged email classification report",
+				"tags": [
+					"Mail Sync"
+				],
+				"parameters": [
+					{
+						"name": "reportId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"minLength": 1
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK"
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request DELETE \"https://rxresu.me/api/openapi/mail-sync/reports/<reportId>\" --header \"x-api-key: <api-key>\""
 					}
 				]
 			}

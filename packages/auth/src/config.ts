@@ -45,6 +45,7 @@ import { rateLimitConfig } from "@reactive-resume/utils/rate-limit";
 import { generateId, toUsername } from "@reactive-resume/utils/string";
 import { timezoneSchema } from "@reactive-resume/utils/timezone";
 import { isAllowedOAuthRedirectUri } from "@reactive-resume/utils/url-security.node";
+import { shouldPromoteVerifiedAdmin } from "./admin-emails";
 import { generateBackupCodes } from "./backup-codes";
 import {
 	allocateUniqueUsername,
@@ -856,8 +857,18 @@ const getAuthConfig = () => {
 						// sign-up reads it from the OAuth state, because a cross-site callback may arrive without cookies.
 						const fromOAuthLocale = oauthState?.serverContext?.locale;
 						const locale = requestLocale(context?.headers) ?? (isLocale(fromOAuthLocale) ? fromOAuthLocale : undefined);
-						const data = { ...user, ...(timezone ? { timezone } : {}), ...(locale ? { locale } : {}) };
-						if (!user.isAnonymous) return timezone || locale ? { data } : undefined;
+						const promoteAdmin = shouldPromoteVerifiedAdmin({
+							email: user.email,
+							emailVerified: user.emailVerified,
+							role: (user as { role?: string | null }).role,
+						});
+						const data = {
+							...user,
+							...(timezone ? { timezone } : {}),
+							...(locale ? { locale } : {}),
+							...(promoteAdmin ? { role: "admin" } : {}),
+						};
+						if (!user.isAnonymous) return timezone || locale || promoteAdmin ? { data } : undefined;
 
 						// Guests sign in without a username. The tail of a UUIDv7 is random; its head is a timestamp.
 						const username = `guest-${generateId().slice(-12)}`;
@@ -1120,9 +1131,18 @@ const getAuthConfig = () => {
 							.delete(schema.account)
 							.where(and(eq(schema.account.userId, user.id), ne(schema.account.providerId, "credential")));
 					}
+					const promoteAdmin = shouldPromoteVerifiedAdmin({
+						email: user.email,
+						emailVerified: true,
+						role: (user as { role?: string | null }).role,
+					});
 					await tx
 						.update(schema.user)
-						.set({ emailVerified: true, ...(user.emailVerified ? {} : { twoFactorEnabled: false }) })
+						.set({
+							emailVerified: true,
+							...(user.emailVerified ? {} : { twoFactorEnabled: false }),
+							...(promoteAdmin ? { role: "admin" } : {}),
+						})
 						.where(eq(schema.user.id, user.id));
 				});
 			},
@@ -1142,6 +1162,17 @@ const getAuthConfig = () => {
 				// A token that moves the account to another address is an email change, not a sign-up: say so.
 				const email = isEmailChangeToken(token) ? confirmNewEmail({ url, locale }) : verifyEmail({ url, locale });
 				await sendEmail({ to: user.email, ...email });
+			},
+			afterEmailVerification: async (verifiedUser) => {
+				if (
+					shouldPromoteVerifiedAdmin({
+						email: verifiedUser.email,
+						emailVerified: true,
+						role: (verifiedUser as { role?: string | null }).role,
+					})
+				) {
+					await db.update(schema.user).set({ role: "admin" }).where(eq(schema.user.id, verifiedUser.id));
+				}
 			},
 		},
 

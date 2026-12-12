@@ -1,7 +1,14 @@
 import z from "zod";
 import { evaluateGmailConnectGate } from "@reactive-resume/auth/gmail-gate";
+import {
+	MAIL_CLASSIFICATIONS,
+	MAIL_CLASSIFICATION_REPORT_REASONS,
+	MAIL_CLASSIFIER_STAGES,
+	MAIL_EXPECTED_CLASSIFICATIONS,
+} from "@reactive-resume/db/schema";
 import { env } from "@reactive-resume/env/server";
-import { protectedProcedure } from "../../context";
+import { adminProcedure, protectedProcedure } from "../../context";
+import { mailClassificationReportService } from "./reports";
 import { mailSyncService } from "./service";
 
 const lookbackDaysSchema = z.union([z.literal(7), z.literal(30), z.literal(90)]);
@@ -12,6 +19,48 @@ const mailEventLinkFields = {
 	messageId: z.string().nullable(),
 	provider: mailProviderSchema.nullable(),
 };
+
+const mailReportReasonSchema = z.enum(MAIL_CLASSIFICATION_REPORT_REASONS);
+const mailExpectedClassificationSchema = z.enum(MAIL_EXPECTED_CLASSIFICATIONS);
+const mailClassificationReportOutputSchema = z.object({
+	id: z.string(),
+	mailSyncEventId: z.string().nullable(),
+	reason: mailReportReasonSchema,
+	expectedClassification: mailExpectedClassificationSchema.nullable(),
+	correctedCompany: z.string().nullable(),
+	correctedRole: z.string().nullable(),
+	note: z.string(),
+	eventSnapshot: z.object({
+		classification: z.enum(MAIL_CLASSIFICATIONS),
+		detectedCompany: z.string().nullable(),
+		detectedRole: z.string().nullable(),
+		confidence: z.number(),
+		scheduledAt: z.string().nullable(),
+		durationMinutes: z.number().nullable(),
+		emailReceivedAt: z.string(),
+		applicationId: z.string().nullable(),
+		classifierTrace: z
+			.object({
+				senderDomain: z.string().nullable().optional(),
+				stage: z.enum(MAIL_CLASSIFIER_STAGES).nullable().optional(),
+				ruleId: z.string().nullable().optional(),
+			})
+			.nullable(),
+	}),
+	summary: z.string().nullable(),
+	...mailEventLinkFields,
+	diagnostic: z
+		.object({
+			from: z.string().nullable(),
+			subject: z.string().nullable(),
+			listId: z.string().nullable(),
+			snippet: z.string().nullable(),
+		})
+		.nullable(),
+	resolvedAt: z.string().nullable(),
+	createdAt: z.string(),
+	updatedAt: z.string(),
+});
 
 export const mailSyncRouter = {
 	pushStatus: protectedProcedure
@@ -34,14 +83,23 @@ export const mailSyncRouter = {
 			summary: "Check available mail integrations",
 		})
 		.input(z.object({}).optional())
-		.output(z.object({ gmailConnectAllowed: z.boolean(), imapAllowed: z.boolean() }))
-		.handler(({ context }) => ({
-			gmailConnectAllowed:
-				Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.ENCRYPTION_SECRET) &&
-				evaluateGmailConnectGate({ email: context.user.email, role: (context.user as { role?: string }).role ?? null })
-					.allowed,
-			imapAllowed: Boolean(env.ENCRYPTION_SECRET),
-		})),
+		.output(
+			z.object({
+				gmailConnectAllowed: z.boolean(),
+				imapAllowed: z.boolean(),
+				errorFlaggingAllowed: z.boolean(),
+			}),
+		)
+		.handler(({ context }) => {
+			const role = (context.user as { role?: string | null }).role ?? null;
+			return {
+				gmailConnectAllowed:
+					Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.ENCRYPTION_SECRET) &&
+					evaluateGmailConnectGate({ email: context.user.email, role }).allowed,
+				imapAllowed: Boolean(env.ENCRYPTION_SECRET),
+				errorFlaggingAllowed: role === "admin",
+			};
+		}),
 	recentInquiries: protectedProcedure
 		.route({
 			method: "GET",
@@ -353,4 +411,103 @@ export const mailSyncRouter = {
 		.handler(({ context, input }) =>
 			mailSyncService.removePushSubscription({ userId: context.user.id, endpoint: input.endpoint }),
 		),
+
+	reportMisclassification: adminProcedure
+		.route({
+			method: "POST",
+			path: "/mail-sync/events/{eventId}/report",
+			tags: ["Mail Sync"],
+			operationId: "reportMailMisclassification",
+			summary: "Flag an email classification error for operator review",
+			description:
+				"Records an operator-flagged classification or extraction error against a mail event, capturing an encrypted metadata-only header and snippet preview when available.",
+		})
+		.input(
+			z.object({
+				eventId: z.string().min(1),
+				reason: mailReportReasonSchema,
+				expectedClassification: mailExpectedClassificationSchema.nullish(),
+				correctedCompany: z.string().trim().max(200).nullish(),
+				correctedRole: z.string().trim().max(200).nullish(),
+				note: z.string().trim().max(2000).default(""),
+				dismissEvent: z.boolean().optional(),
+			}),
+		)
+		.output(z.object({ id: z.string(), diagnosticCaptured: z.boolean(), dismissed: z.boolean() }))
+		.handler(({ context, input }) =>
+			mailClassificationReportService.reportMisclassification({
+				userId: context.user.id,
+				eventId: input.eventId,
+				reason: input.reason,
+				expectedClassification: input.expectedClassification,
+				correctedCompany: input.correctedCompany,
+				correctedRole: input.correctedRole,
+				note: input.note,
+				dismissEvent: input.dismissEvent,
+			}),
+		),
+
+	listMisclassificationReports: adminProcedure
+		.route({
+			method: "GET",
+			path: "/mail-sync/reports",
+			tags: ["Mail Sync"],
+			operationId: "listMailMisclassificationReports",
+			summary: "List flagged email classification reports for holistic review",
+		})
+		.input(
+			z
+				.object({
+					status: z.enum(["open", "resolved", "all"]).default("open"),
+					reason: mailReportReasonSchema.optional(),
+				})
+				.optional(),
+		)
+		.output(z.array(mailClassificationReportOutputSchema))
+		.handler(({ context, input }) =>
+			mailClassificationReportService.listReports({
+				userId: context.user.id,
+				status: input?.status,
+				reason: input?.reason,
+			}),
+		),
+
+	resolveMisclassificationReport: adminProcedure
+		.route({
+			method: "PATCH",
+			path: "/mail-sync/reports/{reportId}",
+			tags: ["Mail Sync"],
+			operationId: "resolveMailMisclassificationReport",
+			summary: "Resolve or reopen a flagged email classification report",
+		})
+		.input(
+			z.object({
+				reportId: z.string().min(1),
+				resolved: z.boolean(),
+				purgeDiagnostic: z.boolean().optional(),
+			}),
+		)
+		.output(z.object({ id: z.string(), resolvedAt: z.string().nullable() }))
+		.handler(({ context, input }) =>
+			mailClassificationReportService.setReportResolved({
+				userId: context.user.id,
+				reportId: input.reportId,
+				resolved: input.resolved,
+				purgeDiagnostic: input.purgeDiagnostic,
+			}),
+		),
+
+	deleteMisclassificationReport: adminProcedure
+		.route({
+			method: "DELETE",
+			path: "/mail-sync/reports/{reportId}",
+			tags: ["Mail Sync"],
+			operationId: "deleteMailMisclassificationReport",
+			summary: "Delete a flagged email classification report",
+		})
+		.input(z.object({ reportId: z.string().min(1) }))
+		.output(z.void())
+		.handler(async ({ context, input }) => {
+			await mailClassificationReportService.deleteReport({ userId: context.user.id, reportId: input.reportId });
+		}),
 };

@@ -1016,6 +1016,10 @@ msgstr "Cím"
 msgid "Address or meeting link"
 msgstr "Cím vagy megbeszélés hivatkozása"
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Administrator access is required to view flagged email classifications."
+msgstr ""
+
 #. placeholder {0}: weekday(new Date(upcoming.at), zone)
 #: src/features/applications/DetailScreen.tsx
 msgid "After {0} · say what happened"
@@ -1052,6 +1056,7 @@ msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · Terméktervező · Lisbon"
 
 #: src/features/builder/design/TemplateScreen.tsx
+#: src/features/settings/MailFlagsScreen.tsx
 msgid "All"
 msgstr "Minden"
 
@@ -1113,6 +1118,10 @@ msgstr "Már van fiókod?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "Már követed: {0} – {1}. Nyisd meg, vagy csak a hirdetés adatait frissítsd."
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Also hide this item from Today"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1198,6 +1207,7 @@ msgstr "Jelentkezési jegyzetek"
 msgid "Application profile"
 msgstr "Jelentkezési profil"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Application receipt"
@@ -1595,6 +1605,7 @@ msgstr "{host} nem érhető el"
 #: src/features/settings/DeleteAccountDialog.tsx
 #: src/features/settings/first-send.ts
 #: src/features/settings/ProviderScreen.tsx
+#: src/features/today/FlagMailEventSheet.tsx
 msgid "Cancel"
 msgstr "Mégsem"
 
@@ -1928,6 +1939,7 @@ msgstr "Coach"
 msgid "Code, 6 digits"
 msgstr "6 számjegyű kód"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Coding challenge"
@@ -1970,6 +1982,10 @@ msgstr "Cég"
 #: src/features/workspace/PrepScreen.tsx
 msgid "Company brief"
 msgstr "Cégismertető"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Company name"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Compare it with your other offers"
@@ -2138,6 +2154,10 @@ msgstr "Beszélgetések"
 msgid "Copied"
 msgstr "Másolva"
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Copied JSON export"
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/ApplyScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -2156,6 +2176,10 @@ msgstr "Másolás munkához…"
 #: src/features/builder/share/share-screen.tsx
 msgid "Copy full address"
 msgstr "Teljes cím másolása"
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Copy JSON export"
+msgstr ""
 
 #: src/features/builder/share/activity-screen.tsx
 #: src/features/builder/share/share-screen.tsx
@@ -2178,6 +2202,14 @@ msgstr "Másold ki a szöveget az exportált fájlból, és olvasd át; javíts 
 #: src/features/career/facts.tsx
 msgid "Correct a fact"
 msgstr "Adat javítása"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Correct company"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Correct role"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Correct the year, or write \"Present\" for ongoing work."
@@ -2510,6 +2542,10 @@ msgstr "Nem sikerült menteni az ajánlatot. Ellenőrizd a feltételeit, és pr�
 msgid "Couldn't save the timezone. Try again."
 msgstr "Nem sikerült menteni az időzónát. Próbáld újra."
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Couldn't save this flag. Try again."
+msgstr ""
+
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
@@ -2611,6 +2647,10 @@ msgstr "Nem sikerült frissíteni ezt a dokumentumot. Próbáld újra."
 
 #: src/features/today/mail.tsx
 msgid "Couldn't update this email item. Try again."
+msgstr ""
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Couldn't update this flag. Try again."
 msgstr ""
 
 #: src/features/today/mail.tsx
@@ -3232,6 +3272,11 @@ msgstr "E-mail-cím"
 msgid "Email address won't be recognized"
 msgstr "Az e-mail-címet a rendszerek nem fogják felismerni"
 
+#: src/features/settings/AIScreen.tsx
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Email classification flags"
+msgstr ""
+
 #: src/features/today/screen.tsx
 msgid "Email not connected"
 msgstr ""
@@ -3379,6 +3424,10 @@ msgstr ""
 msgid "Executive"
 msgstr "Vezetői"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Expected category"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
@@ -3491,6 +3540,10 @@ msgstr "fájlok"
 msgid "Fill in the role and company before saving."
 msgstr "Mentés előtt töltsd ki a munkakört és a céget."
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Filter flags by status"
+msgstr ""
+
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "Sablonok szűrése"
@@ -3554,6 +3607,18 @@ msgstr "Rögzítse a dátumot"
 #: src/features/builder/check/issues.ts
 msgid "Fix the dates"
 msgstr "Rögzítse a dátumokat"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Flag email classification"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Flagged for review in Settings → AI and developer."
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Flagged with header and snippet preview."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Flatten the form so the text is part of the page."
@@ -3676,6 +3741,10 @@ msgstr ""
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
 msgstr "Szabad formátumú"
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "From"
+msgstr "Tól"
 
 #. placeholder {0}: app?.company ?? ""
 #. placeholder {1}: app?.role ?? ""
@@ -3955,6 +4024,14 @@ msgstr "Ha a webes hozzáférés elutasítja a kulcsot, vagy elfogy a keret, ez 
 msgid "Ignore"
 msgstr "Figyelmen kívül hagyni"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Ignore (not actionable)"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Ignore (not job-related)"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Images cover most of the page."
 msgstr "A képek az oldal nagy részét lefedik."
@@ -4068,6 +4145,7 @@ msgstr "interjú"
 msgid "Interview"
 msgstr "Interjú"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Interview invite"
@@ -4725,6 +4803,10 @@ msgstr ""
 msgid "Matched roles"
 msgstr ""
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Matched to the wrong application"
+msgstr ""
+
 #. placeholder {0}: matches.slice(0, 3).join(" · ")
 #: src/features/job-feed/format.ts
 msgid "Matches {0}"
@@ -5246,6 +5328,10 @@ msgstr "Nincs egyező tény. Próbálj másik szót vagy típust."
 msgid "No facts yet"
 msgstr "Még nincsenek tények"
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "No flagged emails match this view. Long-press any classified email on Today or Messages to flag an error."
+msgstr ""
+
 #: src/features/settings/AccessScreens.tsx
 msgid "No keys yet."
 msgstr "Még nincsenek kulcsok."
@@ -5430,6 +5516,14 @@ msgstr "Nem nekem való"
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
 msgstr "Még nincs az önéletrajzodban"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Not job-related"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Not job-related (false positive)"
+msgstr ""
 
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
@@ -5694,6 +5788,7 @@ msgstr "Onyx · Tintakék · Klasszikus tipográfia"
 #: src/features/documents/actions.tsx
 #: src/features/documents/trash.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/settings/MailFlagsScreen.tsx
 msgid "Open"
 msgstr "Megnyitás"
 
@@ -5715,6 +5810,7 @@ msgstr ""
 msgid "Open briefing"
 msgstr "Eligazítás megnyitása"
 
+#: src/features/settings/MailFlagsScreen.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open email"
@@ -6090,6 +6186,7 @@ msgstr "Történet gyakorlása"
 msgid "Practise likely questions aloud"
 msgstr "Gyakorold hangosan a várható kérdéseket"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Pre-screen"
@@ -6517,6 +6614,10 @@ msgstr "Mind elutasítása"
 msgid "Rejected"
 msgstr "Elutasítva"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Rejection"
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Remember"
@@ -6604,6 +6705,7 @@ msgid "Rename…"
 msgstr "Átnevezés…"
 
 #: src/features/applications/DetailScreen.tsx
+#: src/features/settings/MailFlagsScreen.tsx
 msgid "Reopen"
 msgstr "Nyissa meg újra"
 
@@ -6707,6 +6809,14 @@ msgstr "Állítsa vissza a tervezési alapértékeket"
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Reset design defaults?"
 msgstr "Visszaállítod az alapértelmezett megjelenést?"
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Resolve"
+msgstr ""
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Resolved"
+msgstr ""
 
 #: src/features/career/facts.tsx
 #: src/features/documents/trash.tsx
@@ -6823,6 +6933,10 @@ msgstr "1 módosítás áttekintése"
 msgid "Review 3 edits"
 msgstr "3 módosítás áttekintése"
 
+#: src/features/settings/AIScreen.tsx
+msgid "Review and export flagged email classifications"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
 msgstr "Áttekintés és folytatás"
@@ -6886,6 +7000,10 @@ msgstr ""
 
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Role title"
 msgstr ""
 
 #: src/features/career/preferences.tsx
@@ -6998,6 +7116,10 @@ msgstr "Mentse el és készítse el az önéletrajzát"
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Save discovery filters"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Save flag"
 msgstr ""
 
 #: src/features/applications/InterviewSheet.tsx
@@ -7396,6 +7518,10 @@ msgstr "Megosztja az önéletrajzot, az álláshirdetést és a beillesztett ké
 msgid "Sharing"
 msgstr "Megosztás"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Short explanation for batch review"
+msgstr ""
+
 #: src/features/builder/description/improve.ts
 msgid "shorter"
 msgstr "rövidebb"
@@ -7748,6 +7874,7 @@ msgstr "erősebb ige"
 msgid "Stronger verb"
 msgstr "Erősebb ige"
 
+#: src/features/settings/MailFlagsScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Subject"
 msgstr "Tárgy"
@@ -8653,6 +8780,10 @@ msgstr ""
 msgid "Unlock editing"
 msgstr "Szerkesztés feloldása"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Unmatched receipt"
+msgstr ""
+
 #: src/features/settings/AccessScreens.tsx
 msgid "unnamed key"
 msgstr "névtelen kulcs"
@@ -9059,6 +9190,10 @@ msgstr "Amit a tanácsadó és az asszisztens használhat. Bármelyiket szerkesz
 msgid "What to add"
 msgstr "Mit adj hozzá"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "What went wrong"
+msgstr ""
+
 #: src/features/workspace/PracticeScreen.tsx
 msgid "What worked"
 msgstr "Mi sikerült jól"
@@ -9117,6 +9252,10 @@ msgstr "Kivel találkozol"
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Why do you want this role at {company}?"
 msgstr "Miért szeretnéd ezt a pozíciót itt: {company}?"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Why is this wrong?"
+msgstr ""
 
 #: src/features/job-feed/feed.tsx
 msgid "Why this role?"
@@ -9236,6 +9375,22 @@ msgstr "Szövegezés"
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Writing suggestions come from the assistant and aren't part of the score."
 msgstr "A szövegjavaslatok az asszisztenstől származnak, és nem részei a pontszámnak."
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong application match"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong category"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong company, role or date"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong email category"
+msgstr ""
 
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Year"

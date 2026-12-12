@@ -238,6 +238,7 @@ export const env = createEnv({
 		MCP_API_TOOLS: z.enum(["all", "search", "none"]).default("all"),
 
 		// Feature Flags
+		ADMIN_EMAILS: commaList(z.email().transform((value) => value.toLowerCase())),
 		FLAG_DISABLE_SIGNUPS: z.stringbool().default(false),
 		FLAG_DISABLE_GMAIL_CONNECT: z.stringbool().default(false),
 		GMAIL_ALLOWED_EMAILS: commaList(z.email().transform((value) => value.toLowerCase())),

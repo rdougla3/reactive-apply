@@ -5,6 +5,7 @@ import { View } from "react-native";
 import Animated from "react-native-reanimated";
 import { AccountAvatar, CollectionState, DocumentPlaceholders, useOpenDocument } from "../documents/shared";
 import { zoneCity } from "../settings/PreferencesScreen";
+import { FlagMailEventSheet, type MobileFlaggableMailEvent, useIsMobileAdmin } from "./FlagMailEventSheet";
 import { TodayMailNeedsRows, TodayMailUpcomingRow, useTodayMail } from "./mail";
 import { chooseHero, todaySteps } from "./model";
 import { useSession } from "@/auth/session";
@@ -91,10 +92,12 @@ export function TodayScreen() {
 	const [selectingRoles, setSelectingRoles] = useState(false);
 	const [selectedRoles, setSelectedRoles] = useState<string[]>([]);
 	const [roleId, setRoleId] = useState<string>();
+	const [flaggingMailEvent, setFlaggingMailEvent] = useState<MobileFlaggableMailEvent | null>(null);
 	const setupDismissed = useSetupDismissed();
 	const selectedRole = today.model.newRoles.find((role) => role.id === roleId);
 	const documents = useDocuments();
 	const account = useAccount();
+	const isAdmin = useIsMobileAdmin();
 	const preferences = useCareerPreferences();
 	const schedules = useCareerSchedules();
 	const session = useSession();
@@ -518,6 +521,7 @@ export function TodayScreen() {
 										mail={mail}
 										hasFollowingRows={Boolean(needs.length || notifications.length)}
 										timeZone={today.timeZone}
+										onFlagMailEvent={isAdmin ? setFlaggingMailEvent : undefined}
 									/>
 								) : null}
 								{needs.map(({ application, step }, index) => (
@@ -652,6 +656,7 @@ export function TodayScreen() {
 											format={format}
 											time={time}
 											last={index === combinedUpcoming.length - 1}
+											onFlagMailEvent={isAdmin ? setFlaggingMailEvent : undefined}
 										/>
 									) : item.entry.step.kind === "interview" ? (
 										<ListRow
@@ -835,6 +840,13 @@ export function TodayScreen() {
 						/>
 					</View>
 				</BottomSheet>
+			) : null}
+			{flaggingMailEvent ? (
+				<FlagMailEventSheet
+					key={flaggingMailEvent.id}
+					event={flaggingMailEvent}
+					onClose={() => setFlaggingMailEvent(null)}
+				/>
 			) : null}
 		</>
 	);

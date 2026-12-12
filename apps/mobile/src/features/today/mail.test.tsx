@@ -70,6 +70,7 @@ jest.mock("@/api/client", () => ({
 			]),
 			resolveConfirmation: jest.fn(async () => ({ applicationId: "app-created", action: "tracked" })),
 			setEventHandled: jest.fn(async () => ({ id: "inquiry-1", handledAt: "2026-12-10T12:00:00Z" })),
+			reportMisclassification: jest.fn(async () => ({ id: "rep-1", diagnosticCaptured: false, dismissed: true })),
 		},
 	},
 }));
@@ -86,14 +87,16 @@ jest.mock("@/ui", () => {
 			secondary,
 			trailing,
 			onPress,
+			onLongPress,
 		}: {
 			title: string;
 			secondary?: string;
 			trailing?: React.ReactNode;
 			onPress?: () => void;
+			onLongPress?: () => void;
 		}) => (
 			<RNView>
-				<Pressable onPress={onPress}>
+				<Pressable onPress={onPress} onLongPress={onLongPress}>
 					<Text>{title}</Text>
 					{secondary ? <Text>{secondary}</Text> : null}
 				</Pressable>
@@ -123,7 +126,7 @@ jest.mock("@/ui", () => {
 	};
 });
 
-function Harness() {
+function Harness({ onFlagMailEvent }: { onFlagMailEvent?: (event: { id: string }) => void }) {
 	const mail = useTodayMail(true);
 	const format = (date: Date, opts: Intl.DateTimeFormatOptions) =>
 		date.toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" });
@@ -132,7 +135,7 @@ function Harness() {
 
 	return (
 		<View>
-			<TodayMailNeedsRows mail={mail} hasFollowingRows={false} timeZone="UTC" />
+			<TodayMailNeedsRows mail={mail} hasFollowingRows={false} timeZone="UTC" onFlagMailEvent={onFlagMailEvent} />
 			{mail.upcoming.map((event, idx) => (
 				<TodayMailUpcomingRow
 					key={event.id}
@@ -140,6 +143,7 @@ function Harness() {
 					format={format}
 					time={time}
 					last={idx === mail.upcoming.length - 1}
+					onFlagMailEvent={onFlagMailEvent}
 				/>
 			))}
 		</View>
@@ -198,4 +202,24 @@ test("mobile Today integrates unmatched receipts, inquiries with undo, calendar 
 			action: expect.objectContaining({ label: "Undo" }),
 		}),
 	);
+});
+
+test("long-pressing mail rows invokes admin flag callback when provided", async () => {
+	const cache = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+	caches.push(cache);
+	const onFlag = jest.fn();
+
+	const view = await render(
+		<I18nProvider i18n={i18n}>
+			<QueryClientProvider client={cache}>
+				<Harness onFlagMailEvent={onFlag} />
+			</QueryClientProvider>
+		</I18nProvider>,
+	);
+
+	await fireEvent(await view.findByText("Confirm application to Sample Labs"), "longPress");
+	expect(onFlag).toHaveBeenCalledWith(expect.objectContaining({ id: "receipt-1" }));
+
+	await fireEvent(view.getByText("Oxide"), "longPress");
+	expect(onFlag).toHaveBeenCalledWith(expect.objectContaining({ id: "cal-1" }));
 });

@@ -21,6 +21,8 @@ vi.mock("@reactive-resume/env/server", async (importOriginal) => {
 			get(target, key) {
 				if (key === "ENCRYPTION_SECRET") return "0123456789abcdef0123456789abcdef-mail-test-secret";
 				if (key === "APP_URL") return "https://applicant.example.test";
+				if (key === "GOOGLE_CLIENT_ID") return "google-client-id.test";
+				if (key === "GOOGLE_CLIENT_SECRET") return "google-client-secret.test";
 				return Reflect.get(target, key);
 			},
 		}),
@@ -39,6 +41,9 @@ describe.skipIf(!databaseUrl)("deep email integration & encrypted inbox links wi
 	let pool: Pool;
 	let admin: Pool;
 	let mailService: typeof import("./service").mailSyncService;
+	let reportService: typeof import("./reports").mailClassificationReportService;
+	let mailRouter: typeof import("./router").mailSyncRouter;
+	let syncAdminEmails: typeof import("@reactive-resume/auth/admin-emails").syncAdminEmails;
 	let ingestDaemonMailEvents: typeof import("./internal-sync").ingestDaemonMailEvents;
 	let applicationService: typeof import("../applications/service").applicationService;
 	const schema = `mail_sync_${randomUUID().replaceAll("-", "")}`;
@@ -53,6 +58,9 @@ describe.skipIf(!databaseUrl)("deep email integration & encrypted inbox links wi
 			await pool.query((await readFile(new URL(`${dir}/migration.sql`, root), "utf8")).replaceAll('"public".', ""));
 		}
 		mailService = (await import("./service")).mailSyncService;
+		reportService = (await import("./reports")).mailClassificationReportService;
+		mailRouter = (await import("./router")).mailSyncRouter;
+		syncAdminEmails = (await import("@reactive-resume/auth/admin-emails")).syncAdminEmails;
 		ingestDaemonMailEvents = (await import("./internal-sync")).ingestDaemonMailEvents;
 		applicationService = (await import("../applications/service")).applicationService;
 	}, 30_000);
@@ -226,5 +234,205 @@ describe.skipIf(!databaseUrl)("deep email integration & encrypted inbox links wi
 		// Automatic acknowledgement on logging a follow-up
 		await applicationService.logFollowUp({ userId: "alice", id: stripeAppId });
 		expect((await mailService.recentInquiries("alice")).map((item) => item.detectedCompany)).toEqual([]);
+	});
+
+	it("enforces adminProcedure, promotes only verified ADMIN_EMAILS, and encrypts Gmail diagnostic snapshots on flag", async () => {
+		const { call } = await import("@orpc/server");
+		const { encryptField, encryptJsonField, computeEmailBlindIndex } =
+			await import("@reactive-resume/utils/field-crypto");
+
+		await getDb()
+			.insert(tables.user)
+			.values([
+				{
+					id: "unverified-spoof",
+					name: "Spoof",
+					email: "ops@example.test",
+					emailVerified: false,
+					username: "spoof",
+					displayUsername: "spoof",
+					timezone: "UTC",
+				},
+				{
+					id: "verified-admin",
+					name: "Admin",
+					email: "admin@example.test",
+					emailVerified: true,
+					username: "admin",
+					displayUsername: "admin",
+					timezone: "UTC",
+				},
+			]);
+
+		const promoted = await syncAdminEmails(["ops@example.test", "admin@example.test"]);
+		expect(promoted).toBe(1);
+
+		const [spoofRow] = await getDb().select().from(tables.user).where(eq(tables.user.id, "unverified-spoof"));
+		const [adminRow] = await getDb().select().from(tables.user).where(eq(tables.user.id, "verified-admin"));
+		const [aliceRow] = await getDb().select().from(tables.user).where(eq(tables.user.id, "alice"));
+		expect(spoofRow?.role).toBe("user");
+		expect(adminRow?.role).toBe("admin");
+		if (!aliceRow || !adminRow) throw new Error("Expected seeded users");
+
+		// Non-admin user is rejected by adminProcedure with FORBIDDEN
+		await expect(
+			call(
+				mailRouter.listMisclassificationReports,
+				{ status: "open" },
+				{
+					context: {
+						locale: "en-US",
+						reqHeaders: new Headers(),
+						authentication: { user: aliceRow, method: "session", permissions: ["read", "write", "delete"] },
+					},
+				},
+			),
+		).rejects.toMatchObject({ code: "FORBIDDEN" });
+
+		// Seed a Gmail connection + classified mail event with classifierTrace for verified-admin
+		const secret = "0123456789abcdef0123456789abcdef-mail-test-secret";
+		const connAad = "mail_connection:verified-admin";
+		const [gmailConn] = await getDb()
+			.insert(tables.mailConnection)
+			.values({
+				userId: "verified-admin",
+				provider: "gmail",
+				emailBlindIndex: await computeEmailBlindIndex("admin@gmail.test", secret),
+				encryptedEmail: await encryptField("admin@gmail.test", secret, connAad),
+				encryptedCredentials: await encryptJsonField({ refreshToken: "refresh-tok-synthetic" }, secret, connAad),
+				status: "active",
+			})
+			.returning({ id: tables.mailConnection.id });
+		if (!gmailConn) throw new Error("Expected Gmail connection");
+
+		const receivedNow = new Date().toISOString();
+		await ingestDaemonMailEvents({
+			connectionId: gmailConn.id,
+			events: [
+				{
+					mailConnectionId: gmailConn.id,
+					providerMessageId: "gmail-msg-901",
+					classification: "application_received",
+					detectedCompany: "Substack Digest",
+					detectedRole: "Weekly Newsletter",
+					senderDomain: "substack.com",
+					classifierStage: "heuristic",
+					classifierRuleId: "subject_thanks_for_applying",
+					summary: "False positive newsletter",
+					confidence: 62,
+					receivedAtIso: receivedNow,
+					inboxUrl: "https://mail.google.com/mail/?authuser=admin%40gmail.test#all/18f123456789abcd",
+					rfcMessageId: "digest-901@substack.com",
+				},
+			],
+		});
+
+		const pendingBefore = await mailService.listPendingConfirmations("verified-admin");
+		expect(pendingBefore).toHaveLength(1);
+		const targetEvent = pendingBefore[0];
+		if (!targetEvent) throw new Error("Expected unmatched receipt event");
+
+		const mockFetch: typeof fetch = vi.fn(async (input) => {
+			const url = String(input);
+			if (url.includes("oauth2.googleapis.com/token")) {
+				return new Response(JSON.stringify({ access_token: "gmail-access-synthetic" }), { status: 200 });
+			}
+			if (url.includes("/users/me/messages?")) {
+				return new Response(JSON.stringify({ messages: [{ id: "18f123456789abcd" }] }), { status: 200 });
+			}
+			if (url.includes("/users/me/messages/18f123456789abcd")) {
+				return new Response(
+					JSON.stringify({
+						snippet: "Top engineering articles this week — thank you for subscribing to our digest.",
+						payload: {
+							headers: [
+								{ name: "From", value: "Engineering Weekly <digest@substack.com>" },
+								{ name: "Subject", value: "Weekly Engineering Digest #42" },
+								{ name: "List-Id", value: "<engineering.substack.com>" },
+							],
+						},
+					}),
+					{ status: 200 },
+				);
+			}
+			return new Response("Not Found", { status: 404 });
+		}) as unknown as typeof fetch;
+
+		const created = await reportService.reportMisclassification({
+			userId: "verified-admin",
+			eventId: targetEvent.id,
+			reason: "false_positive",
+			expectedClassification: "ignore",
+			note: "Newsletter matched thank-you heuristic; add List-Id negative filter.",
+			dismissEvent: true,
+			fetchImpl: mockFetch,
+		});
+		expect(created.diagnosticCaptured).toBe(true);
+		expect(created.dismissed).toBe(true);
+
+		// Dismissing while flagging cleared it from Today pending confirmations immediately
+		expect(await mailService.listPendingConfirmations("verified-admin")).toHaveLength(0);
+
+		// Verify encryptedDiagnosticSnapshot is AES-256-GCM ciphertext at rest with zero plaintext header/snippet leakage
+		const [rawReport] = await getDb()
+			.select()
+			.from(tables.mailClassificationReport)
+			.where(eq(tables.mailClassificationReport.id, created.id));
+		expect(rawReport?.encryptedDiagnosticSnapshot).toMatch(/^enc:v1:/);
+		expect(rawReport?.encryptedDiagnosticSnapshot).not.toContain("Weekly Engineering Digest");
+		expect(rawReport?.encryptedDiagnosticSnapshot).not.toContain("substack.com");
+
+		// Admin router returns decrypted diagnostic preview + classifierTrace for holistic review
+		const openReports = await call(
+			mailRouter.listMisclassificationReports,
+			{ status: "open" },
+			{
+				context: {
+					locale: "en-US",
+					reqHeaders: new Headers(),
+					authentication: { user: adminRow, method: "session", permissions: ["read", "write", "delete"] },
+				},
+			},
+		);
+		expect(openReports).toHaveLength(1);
+		expect(openReports[0]).toMatchObject({
+			id: created.id,
+			reason: "false_positive",
+			expectedClassification: "ignore",
+			note: "Newsletter matched thank-you heuristic; add List-Id negative filter.",
+			eventSnapshot: {
+				classification: "unmatched_receipt",
+				detectedCompany: "Substack Digest",
+				confidence: 62,
+				classifierTrace: {
+					senderDomain: "substack.com",
+					stage: "heuristic",
+					ruleId: "subject_thanks_for_applying",
+				},
+			},
+			diagnostic: {
+				from: "Engineering Weekly <digest@substack.com>",
+				subject: "Weekly Engineering Digest #42",
+				listId: "<engineering.substack.com>",
+				snippet: "Top engineering articles this week — thank you for subscribing to our digest.",
+			},
+		});
+
+		// Resolving with purgeDiagnostic clears the encrypted snippet while preserving the structured benchmark snapshot
+		await call(
+			mailRouter.resolveMisclassificationReport,
+			{ reportId: created.id, resolved: true, purgeDiagnostic: true },
+			{
+				context: {
+					locale: "en-US",
+					reqHeaders: new Headers(),
+					authentication: { user: adminRow, method: "session", permissions: ["read", "write", "delete"] },
+				},
+			},
+		);
+		expect(await reportService.listReports({ userId: "verified-admin", status: "open" })).toHaveLength(0);
+		const resolvedReports = await reportService.listReports({ userId: "verified-admin", status: "resolved" });
+		expect(resolvedReports).toHaveLength(1);
+		expect(resolvedReports[0]?.diagnostic).toBeNull();
 	});
 });

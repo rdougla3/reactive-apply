@@ -88,6 +88,8 @@ export type IncomingClassifiedMailEvent = {
 	detectedCompany?: string | null | undefined;
 	detectedRole?: string | null | undefined;
 	senderDomain?: string | null | undefined;
+	classifierStage?: tables.MailClassifierStage | null | undefined;
+	classifierRuleId?: string | null | undefined;
 	summary?: string | null | undefined;
 	confidence: number;
 	receivedAtIso: string;
@@ -298,6 +300,8 @@ export const internalMailEventsBatchSchema = z.object({
 				detectedCompany: z.string().max(200).nullish(),
 				detectedRole: z.string().max(200).nullish(),
 				senderDomain: z.string().max(200).nullish(),
+				classifierStage: z.enum(tables.MAIL_CLASSIFIER_STAGES).nullish(),
+				classifierRuleId: z.string().max(120).nullish(),
 				summary: z.string().max(400).nullish(),
 				confidence: z.number().int().min(0).max(100).default(90),
 				receivedAtIso: z.iso.datetime({ offset: true }),
@@ -430,6 +434,14 @@ export async function ingestDaemonMailEvents(input: z.infer<typeof internalMailE
 		const durationMinutes = scheduledAt ? (event.durationMinutes ?? 60) : null;
 		const safeInboxUrl = sanitizeInboxUrl(event.inboxUrl);
 		const safeMessageId = sanitizeRfcMessageId(event.rfcMessageId);
+		const classifierTrace: tables.MailClassifierTrace | null =
+			event.senderDomain?.trim() || event.classifierStage || event.classifierRuleId?.trim()
+				? {
+						senderDomain: event.senderDomain?.trim() || null,
+						stage: event.classifierStage ?? null,
+						ruleId: event.classifierRuleId?.trim() || null,
+					}
+				: null;
 		const eventAad = `mail_sync_event:${conn.userId}`;
 		const encryptedSummary =
 			event.summary?.trim() && secret ? await encryptField(event.summary.trim(), secret, eventAad) : null;
@@ -525,6 +537,7 @@ export async function ingestDaemonMailEvents(input: z.infer<typeof internalMailE
 					scheduledAt,
 					durationMinutes,
 					confidence: event.confidence,
+					classifierTrace,
 					requiresConfirmation: false,
 					handledAt: autoHandledAt,
 					emailReceivedAt: receivedAt,
@@ -560,6 +573,7 @@ export async function ingestDaemonMailEvents(input: z.infer<typeof internalMailE
 				scheduledAt,
 				durationMinutes,
 				confidence: event.confidence,
+				classifierTrace,
 				requiresConfirmation: true,
 				emailReceivedAt: receivedAt,
 			});
@@ -579,6 +593,7 @@ export async function ingestDaemonMailEvents(input: z.infer<typeof internalMailE
 				scheduledAt,
 				durationMinutes,
 				confidence: event.confidence,
+				classifierTrace,
 				requiresConfirmation: false,
 				emailReceivedAt: receivedAt,
 			});

@@ -198,3 +198,12 @@ export const protectedProcedure = publicProcedure
 			),
 		);
 	});
+
+export const adminProcedure = protectedProcedure.use(({ context, next }) => {
+	if ((context.user as { role?: string | null }).role !== "admin") {
+		throw new ORPCError("FORBIDDEN", {
+			message: "Administrator access required.",
+		});
+	}
+	return next({ context });
+});

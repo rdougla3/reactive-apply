@@ -14,6 +14,11 @@ import { useAccount, useDataBackend } from "@/data";
 import { dayMonth, stageDate } from "@/features/applications/model";
 import { ChoiceSheet, FadeIn, useBarMenu } from "@/features/applications/parts";
 import { storyboard } from "@/features/applications/storyboard";
+import {
+	FlagMailEventSheet,
+	type MobileFlaggableMailEvent,
+	useIsMobileAdmin,
+} from "@/features/today/FlagMailEventSheet";
 import { openInboxUrl } from "@/features/today/mail";
 import {
 	Button,
@@ -65,6 +70,8 @@ export function MessagesScreen() {
 	const [choosing, setChoosing] = useState(false);
 	const [editing, setEditing] = useState(false);
 	const [edited, setEdited] = useState<Partial<Record<Kind, string>>>({});
+	const [flaggingMailEvent, setFlaggingMailEvent] = useState<MobileFlaggableMailEvent | null>(null);
+	const isAdmin = useIsMobileAdmin();
 	const app = ws.app;
 	if (!app) return <PushScreen title={t`Messages`}>{null}</PushScreen>;
 
@@ -197,6 +204,7 @@ export function MessagesScreen() {
 									}
 									last={idx === mailEvents.data.length - 1}
 									onPress={inboxUrl ? () => void openInboxUrl(inboxUrl) : undefined}
+									onLongPress={isAdmin ? () => setFlaggingMailEvent({ ...event, canDismiss: false }) : undefined}
 								/>
 							);
 						})}
@@ -261,6 +269,13 @@ export function MessagesScreen() {
 						setKind(k);
 						setChoosing(false);
 					}}
+				/>
+			) : null}
+			{flaggingMailEvent ? (
+				<FlagMailEventSheet
+					key={flaggingMailEvent.id}
+					event={flaggingMailEvent}
+					onClose={() => setFlaggingMailEvent(null)}
 				/>
 			) : null}
 		</>
