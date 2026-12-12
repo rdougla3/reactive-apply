@@ -67,22 +67,25 @@ export function buildOpportunityRationale(job: MobileFeedJobLike): string {
 	const matches = job.matches.filter(Boolean);
 	const overlap = (job.keywordOverlap ?? []).filter(Boolean);
 	if (matches.length > 0 && overlap.length > 0) {
-		return t`Matches ${matches.slice(0, 2).join(", ")}, with overlap on ${overlap.slice(0, 2).join(", ")}.`;
+		const seen = new Set(matches.map((item) => item.toLowerCase()));
+		const extras = overlap.filter((item) => !seen.has(item.toLowerCase())).slice(0, 2);
+		const summary = matches.slice(0, 2).join(" · ");
+		return extras.length > 0 ? t`Matches ${summary} · ${extras.join(", ")}` : t`Matches ${summary}`;
 	}
 	if (matches.length > 0) {
-		return t`Matches your preferences for ${matches.slice(0, 3).join(", ")}.`;
+		return t`Matches ${matches.slice(0, 3).join(" · ")}`;
 	}
 	if (overlap.length > 0) {
-		return t`Aligns with ${overlap.slice(0, 3).join(", ")} in your profile.`;
+		return t`Fits ${overlap.slice(0, 3).join(", ")}`;
 	}
 	if (job.discoveredVia) {
-		return t`Found through ${job.discoveredVia}.`;
+		return t`Found via ${job.discoveredVia}`;
 	}
 	const source = formatJobSource(job.source);
 	if (job.isRemote) {
-		return t`Remote role from ${source} matching your discovery filters.`;
+		return t`Remote match from ${source}`;
 	}
-	return t`Curated from ${source} for your role discovery feed.`;
+	return t`Matched from ${source}`;
 }
 
 export function getOpportunityBadge(job: MobileFeedJobLike): { kind: "strong" | "new" | "matched"; label: string } {
@@ -93,4 +96,11 @@ export function getOpportunityBadge(job: MobileFeedJobLike): { kind: "strong" | 
 		return { kind: "new", label: t`New` };
 	}
 	return { kind: "matched", label: t`Matched` };
+}
+
+/** Suppress repeated badges when multiple visible cards share the exact same tier. */
+export function shouldShowOpportunityBadge(jobs: readonly MobileFeedJobLike[]): boolean {
+	if (jobs.length <= 1) return true;
+	const kinds = new Set(jobs.map((job) => getOpportunityBadge(job).kind));
+	return kinds.size > 1;
 }

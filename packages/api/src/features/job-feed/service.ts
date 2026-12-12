@@ -121,10 +121,22 @@ async function loadRecommended(
 		.from(tables.careerOpportunity)
 		.where(eq(tables.careerOpportunity.userId, userId));
 	const applications = await db
-		.select({ id: tables.application.id, url: tables.application.sourceUrl })
+		.select({
+			id: tables.application.id,
+			url: tables.application.sourceUrl,
+			company: tables.application.company,
+			role: tables.application.role,
+		})
 		.from(tables.application)
 		.where(activeApplications(userId));
 	const activeApplicationIds = new Set(applications.map((app) => app.id));
+	const normalizeCompanyRole = (company: string, role: string) =>
+		`${company.trim().toLowerCase().replace(/\s+/g, " ")}::${role.trim().toLowerCase().replace(/\s+/g, " ")}`;
+	const hiddenCompanyRoles = new Set(
+		applications
+			.filter((app) => app.company.trim() && app.role.trim())
+			.map((app) => normalizeCompanyRole(app.company, app.role)),
+	);
 	const isHiddenOpportunity = (row: (typeof opportunities)[number]) =>
 		Boolean(row.dismissedAt || (row.trackedApplicationId && activeApplicationIds.has(row.trackedApplicationId)));
 	const hidden = new Set(opportunities.filter(isHiddenOpportunity).map((row) => canonicalOpportunityUrl(row.url)));
@@ -194,6 +206,7 @@ async function loadRecommended(
 			(row) =>
 				!hiddenIds.has(row.id) &&
 				!hidden.has(canonicalOpportunityUrl(row.applyUrl)) &&
+				!hiddenCompanyRoles.has(normalizeCompanyRole(row.company, row.title)) &&
 				row.availability !== "closed" &&
 				row.eligible &&
 				(row.source !== "web" ||

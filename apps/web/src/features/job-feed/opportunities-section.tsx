@@ -17,6 +17,7 @@ import {
 	formatSalaryShort,
 	formatWorkplaceLabel,
 	getOpportunityBadge,
+	shouldShowOpportunityBadge,
 } from "./format";
 import { SectionHeading } from "@/components/calm/section-heading";
 import { CareerLoadError } from "@/features/career/load-state";
@@ -24,7 +25,12 @@ import { getAccountGeneration } from "@/libs/auth/account-scope";
 import { toastError } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
 
-export function OpportunitiesSection() {
+type OpportunitiesSectionProps = {
+	/** Hide the section when there are no matching jobs (e.g. during first-run setup). */
+	hideWhenEmpty?: boolean;
+};
+
+export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSectionProps) {
 	const cache = useQueryClient();
 	const navigate = useNavigate();
 	const [savedMap, setSavedMap] = useState<Record<string, string>>({});
@@ -87,6 +93,9 @@ export function OpportunitiesSection() {
 
 	const newCount = jobs.data?.filter((job) => job.unseen && job.newToday).length ?? 0;
 	const featured = (jobs.data ?? []).slice(0, 3);
+	const showBadges = shouldShowOpportunityBadge(featured);
+
+	if (hideWhenEmpty && !jobs.isPending && !jobs.isError && featured.length === 0) return null;
 
 	return (
 		<section id="new-roles" aria-labelledby="opportunities-heading">
@@ -109,10 +118,10 @@ export function OpportunitiesSection() {
 			{jobs.isError ? (
 				<CareerLoadError onRetry={() => void jobs.refetch()} />
 			) : jobs.isPending ? (
-				<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
 					<Skeleton className="h-56 rounded-xl" />
 					<Skeleton className="h-56 rounded-xl" />
-					<Skeleton className="h-56 rounded-xl max-lg:hidden" />
+					<Skeleton className="h-56 rounded-xl max-xl:hidden" />
 				</div>
 			) : featured.length === 0 ? (
 				<div className="rounded-xl border border-line bg-surface p-5">
@@ -138,7 +147,7 @@ export function OpportunitiesSection() {
 					/>
 				</div>
 			) : (
-				<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
 					{featured.map((job) => {
 						const badge = getOpportunityBadge(job);
 						const savedApplicationId = savedMap[job.id];
@@ -150,20 +159,35 @@ export function OpportunitiesSection() {
 						return (
 							<article
 								key={job.id}
-								className="flex flex-col justify-between rounded-xl border border-line bg-surface p-5 transition-colors duration-quick hover:border-line-2"
+								className="@container flex flex-col justify-between rounded-xl border border-line bg-surface p-5 transition-colors duration-quick hover:border-line-2"
 							>
 								<div>
-									<div className="flex items-center justify-between gap-2">
-										<span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent-text">
-											<Icon name={badge.kind === "new" ? "plus" : "target"} size={13} />
-											{badge.label}
-										</span>
+									<div className="flex items-start justify-between gap-2">
+										{showBadges ? (
+											<span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent-text">
+												<Icon name={badge.kind === "new" ? "plus" : "target"} size={13} />
+												{badge.label}
+											</span>
+										) : (
+											<div className="flex min-w-0 items-center gap-2 text-sm font-medium text-ink-2">
+												<span
+													aria-hidden="true"
+													className="grid size-6 shrink-0 place-items-center rounded-xs bg-sunken font-mono text-[11px] font-medium text-ink-2"
+												>
+													{getInitials(job.company)}
+												</span>
+												<span className="truncate">{job.company}</span>
+											</div>
+										)}
 										<Button
 											type="button"
 											size="icon-sm"
 											variant="ghost"
 											aria-label={isSaved ? t`Open saved job` : t`Save ${job.title}`}
-											className={cn(isSaved ? "text-accent-text hover:text-accent-text" : "text-ink-3 hover:text-ink")}
+											className={cn(
+												"shrink-0",
+												isSaved ? "text-accent-text hover:text-accent-text" : "text-ink-3 hover:text-ink",
+											)}
 											disabled={bookmark.isPending}
 											onClick={() => {
 												if (savedApplicationId) {
@@ -180,22 +204,30 @@ export function OpportunitiesSection() {
 										</Button>
 									</div>
 
-									<h3 className="mt-3 line-clamp-2 font-display text-[21px]/[27px] font-normal text-ink">
-										{job.title}
+									<h3 className="mt-2.5 line-clamp-2 font-display text-[21px]/[27px] font-normal text-ink">
+										<Link
+											to="/dashboard/roles"
+											search={{ job: job.id }}
+											className="hover:text-accent-text hover:underline"
+										>
+											{job.title}
+										</Link>
 									</h3>
 
-									<div className="mt-2 flex items-center gap-2 text-sm font-medium text-ink-2">
-										<span
-											aria-hidden="true"
-											className="grid size-6 shrink-0 place-items-center rounded-xs bg-sunken font-mono text-[11px] font-medium text-ink-2"
-										>
-											{getInitials(job.company)}
-										</span>
-										<span className="truncate">{job.company}</span>
-									</div>
+									{showBadges && (
+										<div className="mt-2 flex items-center gap-2 text-sm font-medium text-ink-2">
+											<span
+												aria-hidden="true"
+												className="grid size-6 shrink-0 place-items-center rounded-xs bg-sunken font-mono text-[11px] font-medium text-ink-2"
+											>
+												{getInitials(job.company)}
+											</span>
+											<span className="truncate">{job.company}</span>
+										</div>
+									)}
 
 									<p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-ink-3">
-										<Icon name={job.isRemote ? "desktop" : "map-pin"} size={14} className="text-ink-3" />
+										<Icon name={job.isRemote ? "desktop" : "map-pin"} size={14} className="shrink-0 text-ink-3" />
 										<span>{workplace}</span>
 										<span aria-hidden="true">·</span>
 										<span>{t`From ${source}`}</span>
@@ -210,27 +242,25 @@ export function OpportunitiesSection() {
 									<p className="mt-3 line-clamp-2 text-[13px]/[19px] text-ink-2">{buildOpportunityRationale(job)}</p>
 								</div>
 
-								<div className="mt-4 flex items-center gap-2 pt-1">
-									<Button
-										size="sm"
-										variant="secondary"
-										className="flex-1"
-										nativeButton={false}
-										render={<Link to="/dashboard/roles" search={{ job: job.id }} />}
+								<footer className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+									<Link
+										to="/dashboard/roles"
+										search={{ job: job.id }}
+										className="touch-target relative text-sm font-medium text-ink-2 transition-colors duration-quick hover:text-ink hover:underline"
 									>
 										<Trans>View posting</Trans>
-									</Button>
+									</Link>
 									<Button
 										size="sm"
 										variant="secondary"
-										className="flex-1 border-transparent bg-accent-soft text-accent-text hover:bg-accent-soft/80"
+										className="shrink-0 border-transparent bg-accent-soft text-accent-text hover:bg-accent-soft/80"
 										disabled={tailor.isPending}
 										onClick={() => tailor.mutate({ id: job.id })}
 									>
 										<Icon name="pencil-simple" size={14} />
 										<Trans>Tailor & draft</Trans>
 									</Button>
-								</div>
+								</footer>
 							</article>
 						);
 					})}

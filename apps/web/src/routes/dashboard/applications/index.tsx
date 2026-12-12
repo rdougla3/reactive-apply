@@ -6,6 +6,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, redirect, stripSearchParams, useNavigate } from "@tanstack/react-router";
 import { useCallback, useDeferredValue, useEffect, useId, useRef, useState } from "react";
 import z from "zod";
+import { applicationStatusSchema } from "@reactive-resume/schema/applications/data";
 import { Button } from "@reactive-resume/ui/components/button";
 import {
 	DropdownMenu,
@@ -57,6 +58,7 @@ const searchSchema = z.object({
 	view: z.enum(VIEWS).default("list").catch("list"),
 	closed: z.boolean().default(false).catch(false),
 	drafts: z.boolean().default(false).catch(false),
+	stage: applicationStatusSchema.optional().catch(undefined),
 	// Only applications that owe a follow-up (the banner's Show).
 	followUp: z.boolean().default(false).catch(false),
 	needsYou: z.boolean().default(false).catch(false),
@@ -70,6 +72,7 @@ const defaultSearch: Search = {
 	view: "list",
 	closed: false,
 	drafts: false,
+	stage: undefined,
 	followUp: false,
 	needsYou: false,
 	create: false,
@@ -131,7 +134,7 @@ function matches(application: ApplicationSummary, query: string) {
 function RouteComponent() {
 	const { t } = useLingui();
 	useShortcutsPage(t`Applications`);
-	const { q, view, closed, drafts, followUp, needsYou, create } = Route.useSearch();
+	const { q, view, closed, drafts, stage, followUp, needsYou, create } = Route.useSearch();
 	const navigate = useNavigate({ from: Route.fullPath });
 	const phone = useBreakpoint() === "mobile";
 	// Typing filters at once; the URL only seeds the search.
@@ -233,7 +236,7 @@ function RouteComponent() {
 	const filterByTag = useCallback((tag: string) => setQuery(tag), []);
 	const clearFilters = () => {
 		setQuery("");
-		setSearch({ q: "", needsYou: false, followUp: false, closed: false, drafts: false });
+		setSearch({ q: "", needsYou: false, followUp: false, closed: false, drafts: false, stage: undefined });
 	};
 
 	useEffect(() => {
@@ -253,21 +256,26 @@ function RouteComponent() {
 		stepNeedsYou(getNextStep(application, now, timeZone, offerHintFor(offers, application.id)), now);
 	const matching = (applications ?? []).filter(
 		(application) =>
-			matches(application, text) && (!followUp || needsFollowUp(getNextStep(application, now, timeZone), now)),
+			matches(application, text) &&
+			(!stage || application.status === stage) &&
+			(!followUp || needsFollowUp(getNextStep(application, now, timeZone), now)),
 	);
 	const owedCount = matching.filter(owed).length;
 	const draftCount = matching.filter((application) => application.status === "saved").length;
 	const attentionFiltered = needsYou ? matching.filter(owed) : matching;
-	const filtered = filterDefaultConsiderationApplications(attentionFiltered, { showDrafts: drafts || Boolean(text) });
+	const filtered = filterDefaultConsiderationApplications(attentionFiltered, {
+		showDrafts: drafts || stage === "saved" || Boolean(text),
+	});
+	const showClosedRows = closed || stage === "closed";
 	const closedCount = filtered.filter((application) => application.status === "closed").length;
 	// Columns wrap at narrow widths, so every view stays available on phones.
 	const shown: View = view;
 	const empty = !!applications && applications.length === 0;
-	const noMatches = !!applications && !empty && text && filtered.length === 0;
+	const noMatches = !!applications && !empty && Boolean(text || stage) && filtered.length === 0;
 	const noAttentionMatches = !!applications && !empty && needsYou && filtered.length === 0;
 	// Every application is closed and closed ones are hidden: say so, as the phone app does, instead of a bare header.
 	const allClosed =
-		!!applications && !empty && !closed && !text && filtered.length > 0 && closedCount === filtered.length;
+		!!applications && !empty && !showClosedRows && !text && filtered.length > 0 && closedCount === filtered.length;
 	const filteredIds = new Set(filtered.map((application) => application.id));
 	const filteredFullApplications = fullApplications?.filter((application) => filteredIds.has(application.id)) ?? [];
 	const openExport = async () => {
@@ -433,6 +441,21 @@ function RouteComponent() {
 					</p>
 				)}
 
+				{applications && stage && (
+					<p role="status" className="flex flex-wrap items-center gap-2.5 pt-3 text-[13px]/[18px] text-ink-3">
+						<Trans>
+							Filtered to stage: <strong className="font-medium text-ink">{getStageLabel(stage)}</strong>
+						</Trans>
+						<button
+							type="button"
+							onClick={() => setSearch({ stage: undefined })}
+							className="touch-target relative rounded-xs text-[13px]/5 font-medium text-accent-text"
+						>
+							<Trans>Show all</Trans>
+						</button>
+					</p>
+				)}
+
 				{(isError || retryingLoad) && (
 					<div role="alert" className="my-4 grid gap-3.5 rounded-xl border border-line p-5">
 						<p className="flex items-start gap-2.5 text-sm/5 text-ink">
@@ -501,7 +524,7 @@ function RouteComponent() {
 				) : noAttentionMatches || noMatches ? (
 					<EmptyState
 						title={
-							noAttentionMatches ? (
+							noAttentionMatches || !query.trim() ? (
 								<Trans>No matching applications</Trans>
 							) : (
 								<Trans>No applications match “{query.trim()}”.</Trans>
@@ -528,23 +551,27 @@ function RouteComponent() {
 						{shown === "list" && (
 							<ApplicationList
 								applications={filtered}
-								showClosed={closed}
+								showClosed={showClosedRows}
 								onTagSelect={filterByTag}
 								footer={closedLine}
 							/>
 						)}
 						{shown === "board" && (
 							<>
-								<ApplicationBoard applications={filtered} showClosed={closed} onSaveJob={() => setAdding(true)} />
+								<ApplicationBoard
+									applications={filtered}
+									showClosed={showClosedRows}
+									onSaveJob={() => setAdding(true)}
+								/>
 								{closedLine}
 							</>
 						)}
 						{shown === "calendar" && (
 							<ApplicationCalendar
 								compact={phone}
-								applications={filtered.filter((application) => closed || application.status !== "closed")}
+								applications={filtered.filter((application) => showClosedRows || application.status !== "closed")}
 								allApplications={applications ?? []}
-								onClearFilters={text || needsYou || followUp ? clearFilters : undefined}
+								onClearFilters={text || needsYou || followUp || stage ? clearFilters : undefined}
 							/>
 						)}
 						{shown === "insights" && <ApplicationInsights applications={applications ?? []} />}

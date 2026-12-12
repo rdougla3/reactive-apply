@@ -202,7 +202,10 @@ msgid "{0} applied"
 msgstr "{0} 지원됨"
 
 #. placeholder {0}: app.role
+#. placeholder {0}: interviewLabel(hero.step.interview.kind)
 #. placeholder {1}: app.company
+#. placeholder {1}: hero.application.company
+#: src/features/today/screen.tsx
 #: src/features/workspace/FitScreen.tsx
 msgid "{0} at {1}"
 msgstr "{1}의 {0}"
@@ -1045,11 +1048,6 @@ msgstr "AI 제공자를 로드할 수 없습니다. 다시 시도하려면 새�
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · 제품 디자이너 · Lisbon"
 
-#. placeholder {0}: overlap.slice(0, 3).join(", ")
-#: src/features/job-feed/format.ts
-msgid "Aligns with {0} in your profile."
-msgstr ""
-
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "All"
 msgstr "모두"
@@ -1473,6 +1471,7 @@ msgid "behavioral"
 msgstr "행동"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Behavioral interview"
 msgstr "행동 면접"
 
@@ -2657,10 +2656,6 @@ msgstr ""
 msgid "Creating resume"
 msgstr "이력서 생성 중"
 
-#: src/features/job-feed/format.ts
-msgid "Curated from {source} for your role discovery feed."
-msgstr ""
-
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Curated roles matched to your preferences"
 msgstr ""
@@ -3515,6 +3510,11 @@ msgstr "이 채용의 적합도 검사, 면접 자료, 연습, 초안이 여기�
 msgid "Fit to one page"
 msgstr "한 페이지에 맞추기"
 
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Fits {0}"
+msgstr ""
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Fits on one page"
 msgstr "한 페이지에 맞음"
@@ -3642,7 +3642,7 @@ msgstr ""
 
 #. placeholder {0}: job.discoveredVia
 #: src/features/job-feed/format.ts
-msgid "Found through {0}."
+msgid "Found via {0}"
 msgstr ""
 
 #: src/features/builder/design/presets.ts
@@ -4680,21 +4680,28 @@ msgstr "이력서 맞추기"
 msgid "Matched"
 msgstr ""
 
+#: src/features/job-feed/format.ts
+msgid "Matched from {source}"
+msgstr ""
+
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
 
-#. placeholder {0}: matches.slice(0, 2).join(", ")
-#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#. placeholder {0}: matches.slice(0, 3).join(" · ")
 #: src/features/job-feed/format.ts
-msgid "Matches {0}, with overlap on {1}."
+msgid "Matches {0}"
 msgstr ""
 
-#. placeholder {0}: matches.slice(0, 3).join(", ")
 #: src/features/job-feed/format.ts
-msgid "Matches your preferences for {0}."
+msgid "Matches {summary}"
+msgstr ""
+
+#. placeholder {0}: extras.join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {summary} · {0}"
 msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
@@ -5633,6 +5640,7 @@ msgid "onsite"
 msgstr "대면"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Onsite interview"
 msgstr "대면 면접"
 
@@ -6381,9 +6389,12 @@ msgstr "최근 검색"
 msgid "Recipient"
 msgstr "수신인"
 
-#. placeholder {0}: conn.email
 #: src/features/today/mail.tsx
-msgid "Reconnect {0}"
+msgid "Reconnect {mailboxLabel}"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Reconnect email"
 msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
@@ -6488,14 +6499,14 @@ msgstr "알림"
 msgid "Remote"
 msgstr "원격"
 
+#: src/features/job-feed/format.ts
+msgid "Remote match from {source}"
+msgstr ""
+
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Remote only"
 msgstr "원격만"
-
-#: src/features/job-feed/format.ts
-msgid "Remote role from {source} matching your discovery filters."
-msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
@@ -7849,11 +7860,6 @@ msgstr "기술"
 #: src/features/today/screen.tsx
 msgid "Technical interview"
 msgstr "기술 면접"
-
-#. placeholder {0}: hero.application.company
-#: src/features/today/screen.tsx
-msgid "Technical interview at {0}"
-msgstr "{0} 기술 면접"
 
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Tell me about a piece of work you're proud of. What was your part in it, and how did you measure success?"
@@ -9267,6 +9273,10 @@ msgstr "귀하의 데이터"
 #: src/features/public/ats-messages.ts
 msgid "Your dates are written several different ways."
 msgstr "날짜가 여러 다른 형식으로 작성되어 있습니다."
+
+#: src/features/today/mail.tsx
+msgid "your email account"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Your email address is broken across pieces of text."
