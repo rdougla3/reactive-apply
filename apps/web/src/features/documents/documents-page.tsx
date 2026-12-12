@@ -357,7 +357,21 @@ export function DocumentsPage({ search, onSearchChange }: DocumentsPageProps) {
 									{!phone && newDocumentButton}
 								</>
 							)}
-							<PhoneHeaderActions>{phone && !firstRun && newDocumentButton}</PhoneHeaderActions>
+							<PhoneHeaderActions>
+								{phone && !firstRun && (
+									<>
+										<IconButton
+											icon="upload-simple"
+											variant="secondary"
+											label={t`Import`}
+											className="size-11"
+											nativeButton={false}
+											render={<Link to="/dashboard/documents/import" />}
+										/>
+										{newDocumentButton}
+									</>
+								)}
+							</PhoneHeaderActions>
 						</>
 					}
 				/>

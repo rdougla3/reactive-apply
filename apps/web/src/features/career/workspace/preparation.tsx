@@ -71,6 +71,14 @@ export function Preparation({ application, disabled }: PreparationProps) {
 			applicationId: application.id,
 			...(application.resumeId ? { sourceResumeId: application.resumeId } : {}),
 		});
+	const copyLetter = () =>
+		openDialog("document.new", {
+			context: "letters",
+			applicationId: application.id,
+			...(application.resumeId ? { sourceResumeId: application.resumeId } : {}),
+			...(documents.data?.some((document) => document.type === "letter") ? { letterFrom: "letter" as const } : {}),
+			...(application.coverLetterId ? { sourceLetterId: application.coverLetterId } : {}),
+		});
 	const savePosting = () =>
 		update.mutate(
 			{ id: application.id, jobDescription: posting?.trim() || null },
@@ -170,88 +178,10 @@ export function Preparation({ application, disabled }: PreparationProps) {
 								id: application.id,
 								...(kind === "resume" ? { resumeId: value } : { coverLetterId: value }),
 							});
-						// No letter yet: the ways to get one are visible actions, not a menu.
-						if (editing && kind === "letter" && !selected)
-							return (
-								<Row
-									key={kind}
-									label={
-										<>
-											<DocumentThumb kind="letter" />
-											<Label htmlFor={fieldId} className="sr-only">
-												{label}
-											</Label>
-										</>
-									}
-								>
-									<div className="min-w-0 @md:col-span-2">
-										<p className="truncate text-[15px]/[22px] font-medium">
-											<Trans>No cover letter yet</Trans>
-										</p>
-										<p className="text-[13px]/[18px] text-ink-3">
-											<Trans>Optional</Trans>
-										</p>
-									</div>
-									<div className="col-span-full grid justify-items-start gap-1.5 pt-1.5">
-										<div className="flex flex-wrap items-center gap-1.5">
-											<Button size="sm" variant="secondary" disabled={busy} onClick={() => void writeLetter()}>
-												<Icon name="envelope-simple" />
-												<Trans>Write a letter</Trans>
-											</Button>
-											{choices.length > 0 && (
-												<Combobox
-													id={fieldId}
-													value={null}
-													options={choices.map((item) => ({ value: item.id, label: item.name }))}
-													placeholder={t`Use an existing letter…`}
-													disabled={busy}
-													aria-label={t`Use an existing letter`}
-													render={<Button size="sm" variant="ghost" className="font-normal [&_svg]:hidden!" />}
-													onValueChange={select}
-												/>
-											)}
-										</div>
-										{application.coverLetterUrl ? (
-											<FileAttachmentField
-												value={{
-													url: application.coverLetterUrl,
-													name: application.coverLetterName || t`Cover letter file`,
-												}}
-												attachLabel={t`Attach a file`}
-												disabled={busy}
-												onChange={(file) =>
-													update.mutate({
-														id: application.id,
-														...(file ? { coverLetterFile: file } : { coverLetterUrl: null, coverLetterName: null }),
-													})
-												}
-											/>
-										) : (
-											<Button size="sm" variant="ghost" disabled={busy} onClick={() => letterFile.current?.click()}>
-												<Icon name="paperclip" />
-												<Trans>Attach a file</Trans>
-											</Button>
-										)}
-										<input
-											ref={letterFile}
-											type="file"
-											accept="application/pdf"
-											className="hidden"
-											onChange={(event) => {
-												const file = event.target.files?.[0];
-												event.target.value = "";
-												if (file) update.mutate({ id: application.id, coverLetterFile: file });
-											}}
-										/>
-										<p className="text-[13px]/[18px] text-ink-3">
-											<Trans>A file is a PDF up to 10 MB that you wrote elsewhere.</Trans>
-										</p>
-									</div>
-								</Row>
-							);
 						return (
 							<Row
 								key={kind}
+								inlineLabel
 								label={
 									<>
 										<DocumentThumb kind={kind === "letter" ? "letter" : "resume"} />
@@ -267,10 +197,11 @@ export function Preparation({ application, disabled }: PreparationProps) {
 											id={fieldId}
 											value={selected}
 											options={choices.map((item) => ({ value: item.id, label: item.name }))}
-											placeholder={kind === "letter" ? t`Optional · none selected` : t`None selected`}
+											placeholder={kind === "letter" ? t`None selected` : t`None selected`}
+											caret="up-down"
 											disabled={busy}
 											aria-label={label}
-											className="h-[22px] w-full min-w-0 border-transparent bg-transparent p-0 text-[15px]/[22px] font-medium shadow-none [&_svg]:hidden!"
+											className="h-auto min-h-[22px] w-full min-w-0 justify-start gap-1.5 border-transparent bg-transparent p-0 text-[15px]/[22px] font-medium shadow-none hover:bg-transparent hover:text-accent-text [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-ink-3"
 											onValueChange={select}
 										/>
 									) : (
@@ -279,21 +210,25 @@ export function Preparation({ application, disabled }: PreparationProps) {
 										</span>
 									)}
 									<p className="truncate text-[13px]/[18px] text-ink-3">
-										{label} · {document?.isLocked ? t`locked` : t`draft`}
-										{document && (
+										{document ? (
 											<>
-												{" "}
-												·{" "}
+												{label} · {document.isLocked ? t`locked` : t`draft`} ·{" "}
 												{time.date(document.editedAt) === time.date(now)
 													? t`edited today`
 													: time.date(document.editedAt) === time.date(new Date(+new Date(now) - 86_400_000))
 														? t`edited yesterday`
 														: t`edited ${time.date(document.editedAt)}`}
 											</>
+										) : kind === "letter" ? (
+											<>
+												{label} · <Trans>Optional</Trans>
+											</>
+										) : (
+											label
 										)}
 									</p>
 								</div>
-								<div className="flex items-center gap-3.5">
+								<div className="flex items-center gap-3">
 									{selected &&
 										document &&
 										(kind === "resume" ? (
@@ -304,7 +239,7 @@ export function Preparation({ application, disabled }: PreparationProps) {
 												aria-label={t`Edit resume`}
 												className={buttonVariants({
 													variant: "link",
-													className: "h-auto p-0 text-sm/5 text-accent-text",
+													className: "touch-target relative h-auto p-0 text-sm/5 text-accent-text",
 												})}
 											>
 												<Trans>Edit</Trans>
@@ -317,12 +252,22 @@ export function Preparation({ application, disabled }: PreparationProps) {
 												aria-label={t`Edit cover letter`}
 												className={buttonVariants({
 													variant: "link",
-													className: "h-auto p-0 text-sm/5 text-accent-text",
+													className: "touch-target relative h-auto p-0 text-sm/5 text-accent-text",
 												})}
 											>
 												<Trans>Edit</Trans>
 											</Link>
 										))}
+									{editing && kind === "letter" && !selected && (
+										<Button
+											variant="link"
+											disabled={busy}
+											className="touch-target relative h-auto p-0 text-sm/5 text-accent-text"
+											onClick={writeLetter}
+										>
+											<Trans>Write a letter</Trans>
+										</Button>
+									)}
 									<DropdownMenu>
 										<DropdownMenuTrigger
 											render={
@@ -332,7 +277,7 @@ export function Preparation({ application, disabled }: PreparationProps) {
 													size="icon-sm"
 													iconSize={16}
 													disabled={busy}
-													className="text-ink-2"
+													className="touch-target relative text-ink-2"
 												/>
 											}
 										/>
@@ -350,6 +295,24 @@ export function Preparation({ application, disabled }: PreparationProps) {
 												<DropdownMenuItem onClick={copyResume}>
 													<Icon name="copy" size={18} />
 													<Trans>Copy a base resume for this job</Trans>
+												</DropdownMenuItem>
+											)}
+											{editing && kind === "letter" && (
+												<DropdownMenuItem onClick={writeLetter}>
+													<Icon name="envelope-simple" size={18} />
+													<Trans>Write a new letter</Trans>
+												</DropdownMenuItem>
+											)}
+											{editing && kind === "letter" && choices.length > 0 && (
+												<DropdownMenuItem onClick={copyLetter}>
+													<Icon name="copy" size={18} />
+													<Trans>Copy a base letter for this job</Trans>
+												</DropdownMenuItem>
+											)}
+											{editing && kind === "letter" && !application.coverLetterUrl && (
+												<DropdownMenuItem onClick={() => letterFile.current?.click()}>
+													<Icon name="paperclip" size={18} />
+													<Trans>Attach a PDF file</Trans>
 												</DropdownMenuItem>
 											)}
 											{editing && kind === "resume" && connection.provider && selected && (
@@ -375,6 +338,39 @@ export function Preparation({ application, disabled }: PreparationProps) {
 										</DropdownMenuContent>
 									</DropdownMenu>
 								</div>
+								{editing && kind === "letter" && (
+									<>
+										<input
+											ref={letterFile}
+											type="file"
+											accept="application/pdf"
+											className="hidden"
+											onChange={(event) => {
+												const file = event.target.files?.[0];
+												event.target.value = "";
+												if (file) update.mutate({ id: application.id, coverLetterFile: file });
+											}}
+										/>
+										{application.coverLetterUrl && (
+											<div className="col-span-full pt-1.5">
+												<FileAttachmentField
+													value={{
+														url: application.coverLetterUrl,
+														name: application.coverLetterName || t`Cover letter file`,
+													}}
+													attachLabel={t`Attach a file`}
+													disabled={busy}
+													onChange={(file) =>
+														update.mutate({
+															id: application.id,
+															...(file ? { coverLetterFile: file } : { coverLetterUrl: null, coverLetterName: null }),
+														})
+													}
+												/>
+											</div>
+										)}
+									</>
+								)}
 								{selected && !document && (
 									<p role="alert" className="col-span-full text-xs text-ink-2">
 										<Trans>Linked document unavailable. Choose another document or restore it from Trash.</Trans>
@@ -389,18 +385,20 @@ export function Preparation({ application, disabled }: PreparationProps) {
 	);
 }
 
-type RowProps = { label: ReactNode; className?: string; children: ReactNode };
+type RowProps = { label: ReactNode; inlineLabel?: boolean; className?: string; children: ReactNode };
 
 /** One preparation row: a label column, the row's control or value, then its actions at the right edge. */
-function Row({ label, className, children }: RowProps) {
+function Row({ label, inlineLabel = false, className, children }: RowProps) {
 	return (
 		<div
 			className={cn(
-				"grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-1.5 border-b border-line py-2.5 last:border-b-0 @md:grid-cols-[32px_minmax(0,1fr)_auto]",
+				inlineLabel
+					? "grid grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-1.5 border-b border-line py-2.5 last:border-b-0"
+					: "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-1.5 border-b border-line py-2.5 last:border-b-0 @md:grid-cols-[32px_minmax(0,1fr)_auto]",
 				className,
 			)}
 		>
-			<div className="col-span-full text-[13px] text-ink-2 @md:col-span-1">{label}</div>
+			<div className={cn("text-[13px] text-ink-2", !inlineLabel && "col-span-full @md:col-span-1")}>{label}</div>
 			{children}
 		</div>
 	);

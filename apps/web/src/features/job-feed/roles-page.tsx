@@ -28,21 +28,7 @@ export function RolesPage({ job, q }: RolesPageProps) {
 					subtitle={
 						<Trans>Roles collected from tracked boards and scheduled web discovery, matched to your preferences.</Trans>
 					}
-					actions={
-						<>
-							<Button
-								size="sm"
-								variant="secondary"
-								className="max-sm:hidden"
-								nativeButton={false}
-								render={<Link to="/dashboard/career/knowledge/preferences" />}
-							>
-								<Icon name="target" size={16} />
-								<Trans>Role preferences</Trans>
-							</Button>
-							<PhoneHeaderActions />
-						</>
-					}
+					actions={<PhoneHeaderActions />}
 				/>
 				<RolePreferencesBanner />
 				<RecommendedFeed focusedJobId={job} initialQuery={q} defaultExpanded />

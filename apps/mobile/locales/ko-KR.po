@@ -174,13 +174,6 @@ msgstr "{0}(복사본)"
 msgid "{0} (mine)"
 msgstr "{0} (광산)"
 
-#. placeholder {0}: job.currency
-#. placeholder {1}: job.salaryMin ?? "?"
-#. placeholder {2}: job.salaryMax ?? "?"
-#: src/features/job-feed/feed.tsx
-msgid "{0} {1}–{2} / year"
-msgstr ""
-
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -1749,6 +1742,11 @@ msgstr "연결 선택"
 msgid "Choose a connection before sending."
 msgstr "전송 전에 연결을 선택하세요."
 
+#: src/features/applications/detail-sheets.tsx
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Choose a cover letter"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Choose a file"
 msgstr "파일을 선택하세요"
@@ -1776,6 +1774,11 @@ msgstr "PDF, Word, JSON 또는 LinkedIn ZIP 파일을 선택하세요. 원본 �
 #: src/data/builder.ts
 msgid "Choose a photo up to 10 MB."
 msgstr "10 MB 이하 사진을 선택하세요."
+
+#: src/features/applications/detail-sheets.tsx
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Choose a resume"
+msgstr "이력서 선택"
 
 #: src/api/ai-consent.ts
 msgid "Choose a tested AI provider before sharing data."
@@ -2241,12 +2244,16 @@ msgid "Couldn't delete this provider. Try again."
 msgstr "이 제공업체를 삭제할 수 없습니다. 다시 시도하세요."
 
 #: src/features/job-feed/feed.tsx
-msgid "Couldn't dismiss this job. Try again."
+msgid "Couldn't dismiss this role. Try again."
 msgstr ""
 
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "일부 문서를 다운로드할 수 없습니다. 완료된 파일은 보관됩니다. 다시 시도하세요."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't draft this role. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -2297,10 +2304,6 @@ msgstr "연결된 앱을 불러오지 못했습니다. 다시 시도하세요."
 msgid "Couldn't load integrations. Try again."
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't load jobs. Try again."
-msgstr ""
-
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't load opportunities right now."
 msgstr ""
@@ -2308,6 +2311,10 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "이력서 사실을 불러오거나 저장하지 못했습니다. 다시 시도하세요."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load roles. Try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Couldn't load the document. Try again."
@@ -2449,7 +2456,7 @@ msgid "Couldn't restore the item. Try again."
 msgstr "항목을 복원할 수 없습니다. 다시 시도하세요."
 
 #: src/features/job-feed/feed.tsx
-msgid "Couldn't restore this job. Try again."
+msgid "Couldn't restore this role. Try again."
 msgstr ""
 
 #: src/features/builder/preview/preview-screen.tsx
@@ -2489,7 +2496,6 @@ msgstr "제안을 저장할 수 없습니다. 조건을 확인하고 다시 시�
 msgid "Couldn't save the timezone. Try again."
 msgstr "시간대를 저장할 수 없습니다. 다시 시도해 보세요."
 
-#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
@@ -2946,7 +2952,7 @@ msgid "Dismiss"
 msgstr "닫기"
 
 #: src/features/job-feed/feed.tsx
-msgid "Dismiss selected jobs"
+msgid "Dismiss selected"
 msgstr ""
 
 #: src/features/today/screen.tsx
@@ -2964,6 +2970,10 @@ msgstr "문서"
 #: src/features/documents/actions.tsx
 msgid "Document actions"
 msgstr "문서 작업"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Document options"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
@@ -4146,10 +4156,6 @@ msgstr "채용 사이트 및 회사 사이트 12개"
 msgid "Job discovery filters"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Job dismissed"
-msgstr ""
-
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
 msgstr "채용 링크 또는 채용 공고 텍스트"
@@ -4504,7 +4510,6 @@ msgstr "사용하는 도구와 기술을 나열하세요. 채용 담당자는 �
 msgid "Loading connection request…"
 msgstr "연결 요청을 불러오는 중…"
 
-#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
@@ -4512,6 +4517,10 @@ msgstr ""
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "보내기 전에 지식 불러오는 중…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading roles…"
+msgstr ""
 
 #: src/features/applications/detail-sheets.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -4687,7 +4696,7 @@ msgstr ""
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
-msgid "Matched jobs"
+msgid "Matched roles"
 msgstr ""
 
 #. placeholder {0}: matches.slice(0, 3).join(" · ")
@@ -4980,14 +4989,6 @@ msgstr "더 좁게"
 msgid "Native, fluent, conversational…"
 msgstr "모국어, 유창함, 일상 회화…"
 
-#: src/features/workspace/ApplyScreen.tsx
-msgid "Needs work · link a letter"
-msgstr "보완 필요 · 자기소개서 연결"
-
-#: src/features/workspace/ApplyScreen.tsx
-msgid "Needs work · link a resume"
-msgstr "보완 필요 · 이력서 연결"
-
 #: src/features/today/screen.tsx
 msgid "Needs you"
 msgstr "확인 필요"
@@ -5075,6 +5076,10 @@ msgstr "새 추천인"
 #: src/features/system/content.ts
 msgid "New resume"
 msgstr "새 이력서"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "New resume or letter"
+msgstr ""
 
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
@@ -5243,12 +5248,12 @@ msgstr "일치하는 문서 없음"
 msgid "No matching jobs yet"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
-msgstr ""
-
 #: src/features/job-feed/RolesScreen.tsx
 msgid "No matching roles for this filter."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "No matching roles yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5350,6 +5355,14 @@ msgstr "경력이 표시되지 않습니다."
 #: src/features/public/ats-messages.ts
 msgid "No work-experience section was found."
 msgstr "경력 섹션을 찾을 수 없습니다."
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "None selected · optional"
+msgstr ""
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "None selected · tap to choose"
+msgstr ""
 
 #: src/features/workspace/PracticeScreen.tsx
 msgid "None yet"
@@ -6837,6 +6850,10 @@ msgstr "오른쪽"
 msgid "Role"
 msgstr "직무"
 
+#: src/features/job-feed/feed.tsx
+msgid "Role dismissed"
+msgstr ""
+
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
 msgstr ""
@@ -6959,7 +6976,6 @@ msgstr "면접 저장"
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
-#: src/features/job-feed/feed.tsx
 msgid "Save job"
 msgstr "직업 저장"
 
@@ -6970,10 +6986,6 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
 msgstr "선택한 사실 저장"
-
-#: src/features/job-feed/feed.tsx
-msgid "Save selected jobs"
-msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
@@ -7122,14 +7134,14 @@ msgstr "전체 검색"
 msgid "Search facts"
 msgstr "사실 검색"
 
-#: src/features/job-feed/feed.tsx
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Search jobs"
-msgstr ""
-
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
 msgstr "공고 검색"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Search roles"
+msgstr ""
 
 #: src/features/settings/TimezoneScreen.tsx
 msgid "Search timezones"
@@ -7542,10 +7554,6 @@ msgstr "일부 글리프는 이 파일 밖에서는 의미가 없습니다."
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "일부 채용 정보를 읽을 수 없습니다. 직무와 회사를 입력하거나 채용 공고 하나의 텍스트를 붙여넣으세요."
 
-#: src/features/job-feed/feed.tsx
-msgid "Some jobs couldn't be updated. Try the selected jobs again."
-msgstr ""
-
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "일부 줄이 읽는 순서와 다르게 저장되어 있습니다."
@@ -7553,6 +7561,10 @@ msgstr "일부 줄이 읽는 순서와 다르게 저장되어 있습니다."
 #: src/features/career/resume-facts.tsx
 msgid "Some resume text was left out; add other facts yourself."
 msgstr "일부 이력서 텍스트가 제외되었습니다. 다른 사실은 직접 추가하세요."
+
+#: src/features/job-feed/feed.tsx
+msgid "Some roles couldn't be updated. Try the selected roles again."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
@@ -7807,8 +7819,13 @@ msgstr "태그(쉼표로 구분)"
 msgid "Tags…"
 msgstr "태그…"
 
+#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Tailor & draft"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft selected"
 msgstr ""
 
 #: src/features/documents/actions.tsx
@@ -8901,7 +8918,7 @@ msgid "Web discovery"
 msgstr ""
 
 #: src/features/job-feed/feed.tsx
-msgid "Web discovery is deferred. Collected jobs remain available."
+msgid "Web discovery is deferred. Collected roles remain available."
 msgstr ""
 
 #: src/features/builder/share/share-screen.tsx
@@ -9048,7 +9065,7 @@ msgid "Why do you want this role at {company}?"
 msgstr "{company}의 이 직무를 원하는 이유는 무엇인가요?"
 
 #: src/features/job-feed/feed.tsx
-msgid "Why this job?"
+msgid "Why this role?"
 msgstr ""
 
 #: src/features/builder/design/presets.ts
@@ -9219,7 +9236,7 @@ msgid "You're offline. Your changes are kept on this device."
 msgstr "오프라인입니다. 변경사항은 이 기기에 보관됩니다."
 
 #: src/features/today/screen.tsx
-msgid "You're up to date. Matched jobs, reminders and finished briefings appear here."
+msgid "You're up to date. Matched roles, reminders and finished briefings appear here."
 msgstr ""
 
 #: src/features/today/screen.tsx
@@ -9274,6 +9291,7 @@ msgstr "귀하의 데이터"
 msgid "Your dates are written several different ways."
 msgstr "날짜가 여러 다른 형식으로 작성되어 있습니다."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/today/mail.tsx
 msgid "your email account"
 msgstr ""

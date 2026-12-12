@@ -758,13 +758,6 @@ msgstr "{0} (копија)"
 msgid "{0} (mine)"
 msgstr "{0} (моје)"
 
-#. placeholder {0}: job.currency
-#. placeholder {1}: job.salaryMin ?? "?"
-#. placeholder {2}: job.salaryMax ?? "?"
-#: src/features/job-feed/recommended-feed.tsx
-msgid "{0} {1}–{2} / year"
-msgstr ""
-
 #. placeholder {0}: i18n._(accent.label)
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "{0} accent"
@@ -2230,10 +2223,6 @@ msgstr "Чињеница коју сте у међувремену забора�
 #: src/features/documents/import/import-page.tsx
 msgid "A file exported from this app, version 4 included. Comes in exactly as it is."
 msgstr "Датотека извезена из ове апликације, укључујући верзију 4. Увози се тачно онаква каква јесте."
-
-#: src/features/career/workspace/preparation.tsx
-msgid "A file is a PDF up to 10 MB that you wrote elsewhere."
-msgstr "Датотека је PDF до 10 MB који сте написали негде другде."
 
 #: src/features/career/workspace/fit-local.tsx
 #: src/features/career/workspace/fit.tsx
@@ -3906,6 +3895,10 @@ msgstr "Приложите датотеку"
 #: src/features/assistant/conversation.tsx
 msgid "Attach a file instead"
 msgstr "Уместо тога приложите датотеку"
+
+#: src/features/career/workspace/preparation.tsx
+msgid "Attach a PDF file"
+msgstr ""
 
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Attach a resume file (PDF, up to 10 MB)"
@@ -5796,6 +5789,10 @@ msgid "Copy {value}"
 msgstr "Копирај {value}"
 
 #: src/features/career/workspace/preparation.tsx
+msgid "Copy a base letter for this job"
+msgstr ""
+
+#: src/features/career/workspace/preparation.tsx
 msgid "Copy a base resume for this job"
 msgstr "Копирај основни резиме за овај посао"
 
@@ -6112,7 +6109,11 @@ msgid "Couldn't disconnect your {providerName} account. Try again."
 msgstr "Није могуће прекинути везу са вашим {providerName} налогом. Покушајте поново."
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Couldn't dismiss this job. Try again."
+msgid "Couldn't dismiss this role. Try again."
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Couldn't draft this role. Refresh the feed and try again."
 msgstr ""
 
 #: src/features/documents/document-actions.tsx
@@ -6452,7 +6453,7 @@ msgid "Couldn't restore them. Try again."
 msgstr "Враћање није успело. Покушајте поново."
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Couldn't restore this job. Try again."
+msgid "Couldn't restore this role. Try again."
 msgstr ""
 
 #: src/features/settings/ai/api-keys.tsx
@@ -6557,7 +6558,6 @@ msgid "Couldn't save the timezone. Try again."
 msgstr "Није могуће сачувати временску зону. Покушајте поново."
 
 #: src/features/job-feed/opportunities-section.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
 
@@ -7666,7 +7666,7 @@ msgid "Dismiss"
 msgstr "Одбаци"
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Dismiss selected jobs"
+msgid "Dismiss selected"
 msgstr ""
 
 #: src/features/career/today.tsx
@@ -8207,7 +8207,7 @@ msgstr "Измени оглас"
 msgid "Edit preferences"
 msgstr ""
 
-#: src/features/career/workspace/apply.tsx
+#: src/features/career/workspace/application-packet.tsx
 msgid "Edit profile"
 msgstr "Измени профил"
 
@@ -10770,10 +10770,6 @@ msgstr ""
 msgid "Job discovery, 1-page resume fitting, and inbox tracking"
 msgstr ""
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Job dismissed"
-msgstr ""
-
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Job link"
 msgstr "Веза до посла"
@@ -11756,10 +11752,6 @@ msgstr "Учитавање докумената…"
 msgid "Loading interviews…"
 msgstr "Учитавање интервјуа…"
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Loading jobs…"
-msgstr ""
-
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "Учитавање Знања пре слања…"
@@ -11784,6 +11776,10 @@ msgstr "Учитавање странице CV-а {pageNumber} од {pageCount}"
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Loading resumes…"
 msgstr "Учитавање биографија…"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Loading roles…"
+msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
 #: src/features/career/workspace/application-packet.tsx
@@ -12199,7 +12195,6 @@ msgid "Matched from {source}"
 msgstr ""
 
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Matched jobs"
 msgstr ""
 
@@ -12211,6 +12206,10 @@ msgstr "Упоређено на овом уређају са <0>{0}</0>{1} · б
 
 #: src/features/homepage/page.tsx
 msgid "Matched Receipt · Cedar Labs"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Matched roles"
 msgstr ""
 
 #: src/features/homepage/page.tsx
@@ -13126,10 +13125,6 @@ msgstr "Није пронађена ниједна земља."
 msgid "No cover letter selected"
 msgstr "Пропратно писмо није изабрано"
 
-#: src/features/career/workspace/preparation.tsx
-msgid "No cover letter yet"
-msgstr "Још нема пропратног писма"
-
 #: src/features/documents/documents-page.tsx
 msgid "No cover letters yet"
 msgstr "Још нема пропратних писама"
@@ -13269,7 +13264,7 @@ msgid "No matching jobs yet"
 msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
+msgid "No matching roles yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
@@ -14450,10 +14445,6 @@ msgstr "опционо"
 msgid "Optional"
 msgstr "Опционо"
 
-#: src/features/career/workspace/preparation.tsx
-msgid "Optional · none selected"
-msgstr "Опционално · ништа није изабрано"
-
 #: src/features/homepage/page.tsx
 msgid "Optional Excerpt — Legacy iOS Prototype (2021)"
 msgstr ""
@@ -15049,7 +15040,7 @@ msgid "Pick a color from the screen"
 msgstr "Изабери боју са екрана"
 
 #: src/features/homepage/page.tsx
-msgid "Pick a role from Today → Matched jobs (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
+msgid "Pick a role from Roles (or clip one with the browser extension) and export your combined 2-page Cover Letter + Resume PDF."
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -16464,7 +16455,6 @@ msgstr "на даљину"
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/offers.tsx
 #: src/features/job-feed/format.ts
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Remote"
 msgstr "Удаљено"
 
@@ -17321,14 +17311,14 @@ msgstr "Улога {0}"
 msgid "Role discovery"
 msgstr "Откривање радних места"
 
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Role dismissed"
+msgstr ""
+
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Role of person {0}"
 msgstr "Улога особе {0}"
-
-#: src/features/job-feed/roles-page.tsx
-msgid "Role preferences"
-msgstr ""
 
 #: src/features/ai/usage.tsx
 msgid "Role suggestions"
@@ -17350,6 +17340,14 @@ msgstr ""
 #: src/routes/dashboard/roles.tsx
 msgid "Roles"
 msgstr "Улоге"
+
+#: src/features/homepage/page.tsx
+msgid "Roles → Matched roles · Browser extension · Mobile Share Sheet"
+msgstr ""
+
+#: src/features/homepage/page.tsx
+msgid "Roles → Matched roles (PostgreSQL GIN ranked)"
+msgstr ""
 
 #: src/features/job-feed/roles-page.tsx
 msgid "Roles collected from tracked boards and scheduled web discovery, matched to your preferences."
@@ -17585,7 +17583,6 @@ msgstr "Сачувајте је као PDF, па изаберите PDF"
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Save job"
 msgstr "Сачувај посао"
 
@@ -17636,10 +17633,6 @@ msgstr "Сачувај прегледани одговор"
 #: src/features/career/schedule-sheet.tsx
 msgid "Save schedule"
 msgstr "Сачувај распоред"
-
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Save selected jobs"
-msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 #: src/features/career/knowledge/stories.tsx
@@ -18076,7 +18069,6 @@ msgid "Search for an icon"
 msgstr "Претражите иконицу"
 
 #: src/features/command-palette/pages/navigation.tsx
-#: src/features/job-feed/recommended-feed.tsx
 msgid "Search jobs"
 msgstr ""
 
@@ -18101,6 +18093,10 @@ msgstr "Провајдер претраге"
 #: src/features/command-palette/pages/navigation.tsx
 msgid "Search resumes"
 msgstr "Претражи резимее"
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Search roles"
+msgstr ""
 
 #: src/features/career/workspace/answer-library.tsx
 msgid "Search saved answers"
@@ -19205,10 +19201,6 @@ msgstr "Неки знакови немају значење ван ове дат
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Неки детаљи о послу нису могли да се прочитају. Попуните улогу и компанију или налепите текст огласа за један посао."
 
-#: src/features/job-feed/recommended-feed.tsx
-msgid "Some jobs couldn't be updated. Try the selected jobs again."
-msgstr ""
-
 #: src/features/ats-checker/messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "Неки редови су сачувани ван редоследа читања."
@@ -19216,6 +19208,10 @@ msgstr "Неки редови су сачувани ван редоследа ч
 #: src/features/career/knowledge/resume-facts.tsx
 msgid "Some resume text was left out; add other facts yourself."
 msgstr "Део текста резимеа је изостављен; остале чињенице додајте сами."
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Some roles couldn't be updated. Try the selected roles again."
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
@@ -19903,7 +19899,12 @@ msgstr "Ознаке…"
 
 #: src/features/homepage/page.tsx
 #: src/features/job-feed/opportunities-section.tsx
+#: src/features/job-feed/recommended-feed.tsx
 msgid "Tailor & draft"
+msgstr ""
+
+#: src/features/job-feed/recommended-feed.tsx
+msgid "Tailor & draft selected"
 msgstr ""
 
 #. placeholder {0}: application.company
@@ -21522,14 +21523,6 @@ msgstr "данас {0}"
 msgid "Today {time}"
 msgstr "Данас {time}"
 
-#: src/features/homepage/page.tsx
-msgid "Today → Matched jobs · Browser extension · Mobile Share Sheet"
-msgstr ""
-
-#: src/features/homepage/page.tsx
-msgid "Today → Matched jobs (PostgreSQL GIN ranked)"
-msgstr ""
-
 #: src/features/career/today.tsx
 msgid "Today status"
 msgstr ""
@@ -22281,16 +22274,6 @@ msgstr "Користите једну колону за све што мора �
 msgid "Use A4 or US Letter so the layout survives being re-rendered."
 msgstr "Користите A4 или US Letter како би распоред преживео поновно рендеровање."
 
-#: src/features/applications/components/detail/sent-documents.tsx
-#: src/features/career/workspace/preparation.tsx
-msgid "Use an existing letter"
-msgstr "Користи постојеће писмо"
-
-#: src/features/applications/components/detail/sent-documents.tsx
-#: src/features/career/workspace/preparation.tsx
-msgid "Use an existing letter…"
-msgstr "Користи постојеће писмо…"
-
 #: src/features/auth/pages/error.tsx
 msgid "Use another sign-in method."
 msgstr "Користите други начин пријаве."
@@ -22808,7 +22791,7 @@ msgid "Web discovery"
 msgstr ""
 
 #: src/features/job-feed/recommended-feed.tsx
-msgid "Web discovery is deferred. Collected jobs remain available."
+msgid "Web discovery is deferred. Collected roles remain available."
 msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
@@ -23475,6 +23458,10 @@ msgstr "Напиши писмо"
 msgid "Write a letter…"
 msgstr "Напиши писмо…"
 
+#: src/features/career/workspace/preparation.tsx
+msgid "Write a new letter"
+msgstr ""
+
 #: src/features/career/workspace/messages.tsx
 msgid "Write a new reply in {languageName}"
 msgstr "Напиши нови одговор на језику: {languageName}"
@@ -23888,6 +23875,7 @@ msgid "Your edits will be kept as a separate resume in Documents before loading 
 msgstr "Ваше измене биће сачуване као засебан резиме у Документима пре учитавања сачуване верзије."
 
 #: src/features/career/today.tsx
+#: src/features/settings/applicant-integrations.tsx
 msgid "your email account"
 msgstr ""
 

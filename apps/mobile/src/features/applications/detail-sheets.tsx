@@ -144,7 +144,15 @@ export function PostingSheet({ app, onClose }: PostingSheetProps) {
 }
 
 /** ⋯ › Link a resume or letter: the one the application uses for Apply, Fit and "What did you send?". */
-export function LinkDocumentSheet({ app, onClose }: { app: Application; onClose: () => void }) {
+export function LinkDocumentSheet({
+	app,
+	filterType,
+	onClose,
+}: {
+	app: Application;
+	filterType?: "resume" | "letter" | undefined;
+	onClose: () => void;
+}) {
 	const documents = useDocuments();
 	const { write } = useDataActions();
 	const queryClient = useQueryClient();
@@ -163,9 +171,15 @@ export function LinkDocumentSheet({ app, onClose }: { app: Application; onClose:
 		onClose();
 		showToast({ message: t`Linked “${doc.name}”` });
 	};
-	const rows = documents.data ?? [];
+	const rows = (documents.data ?? []).filter((doc) => !filterType || doc.type === filterType);
+	const title =
+		filterType === "resume"
+			? t`Choose a resume`
+			: filterType === "letter"
+				? t`Choose a cover letter`
+				: t`Link a resume or letter`;
 	return (
-		<BottomSheet title={t`Link a resume or letter`} height={560} onClose={onClose} closeIconSize={24}>
+		<BottomSheet title={title} height={560} onClose={onClose} closeIconSize={24}>
 			<View style={{ paddingTop: 8 }}>
 				{rows.map((doc, i) => {
 					const linked = doc.type === "resume" ? app.resumeId === doc.id : app.coverLetterId === doc.id;

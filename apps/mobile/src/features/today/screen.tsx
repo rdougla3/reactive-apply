@@ -506,7 +506,7 @@ export function TodayScreen() {
 							</HeroCard>
 						) : (
 							<CollectionState
-								message={t`You're up to date. Matched jobs, reminders and finished briefings appear here.`}
+								message={t`You're up to date. Matched roles, reminders and finished briefings appear here.`}
 							/>
 						)}
 
@@ -678,7 +678,7 @@ export function TodayScreen() {
 						{fake ? (
 							<>
 								<SectionHeading
-									title={t`Matched jobs`}
+									title={t`Matched roles`}
 									count={fake && roles.length ? t`4 today` : String(roles.length)}
 									action={selectingRoles ? t`Done` : t`Select`}
 									onAction={() => {

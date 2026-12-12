@@ -174,13 +174,6 @@ msgstr "{0} (kopya)"
 msgid "{0} (mine)"
 msgstr "{0} (benimki)"
 
-#. placeholder {0}: job.currency
-#. placeholder {1}: job.salaryMin ?? "?"
-#. placeholder {2}: job.salaryMax ?? "?"
-#: src/features/job-feed/feed.tsx
-msgid "{0} {1}–{2} / year"
-msgstr ""
-
 #. placeholder {0}: term.label
 #: src/features/builder/check/CheckScreen.tsx
 msgid "{0} added to Skills"
@@ -1749,6 +1742,11 @@ msgstr "Bir bağlantı seçin"
 msgid "Choose a connection before sending."
 msgstr "Göndermeden önce bir bağlantı seçin."
 
+#: src/features/applications/detail-sheets.tsx
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Choose a cover letter"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Choose a file"
 msgstr "Bir dosya seçin"
@@ -1776,6 +1774,11 @@ msgstr "PDF, Word, JSON veya LinkedIn ZIP dosyası seçin. Dosyanız saklanır."
 #: src/data/builder.ts
 msgid "Choose a photo up to 10 MB."
 msgstr "En fazla 10 MB boyutunda fotoğraf seçin."
+
+#: src/features/applications/detail-sheets.tsx
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Choose a resume"
+msgstr "Bir özgeçmiş seçin"
 
 #: src/api/ai-consent.ts
 msgid "Choose a tested AI provider before sharing data."
@@ -2241,12 +2244,16 @@ msgid "Couldn't delete this provider. Try again."
 msgstr "Sağlayıcı silinemedi. Tekrar deneyin."
 
 #: src/features/job-feed/feed.tsx
-msgid "Couldn't dismiss this job. Try again."
+msgid "Couldn't dismiss this role. Try again."
 msgstr ""
 
 #: src/features/documents/library.tsx
 msgid "Couldn't download every document. Completed files are kept. Try again."
 msgstr "Tüm belgeler indirilemedi. Tamamlanan dosyalar saklanır. Tekrar deneyin."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't draft this role. Refresh the feed and try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Couldn't duplicate the document. Try again."
@@ -2297,10 +2304,6 @@ msgstr "Bağlı uygulamalar yüklenemedi. Tekrar deneyin."
 msgid "Couldn't load integrations. Try again."
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Couldn't load jobs. Try again."
-msgstr ""
-
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't load opportunities right now."
 msgstr ""
@@ -2308,6 +2311,10 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Couldn't load or save resume facts. Try again."
 msgstr "Özgeçmiş bilgileri yüklenemedi veya kaydedilemedi. Yeniden deneyin."
+
+#: src/features/job-feed/feed.tsx
+msgid "Couldn't load roles. Try again."
+msgstr ""
 
 #: src/features/documents/actions.tsx
 msgid "Couldn't load the document. Try again."
@@ -2449,7 +2456,7 @@ msgid "Couldn't restore the item. Try again."
 msgstr "Öğe geri yüklenemedi. Tekrar deneyin."
 
 #: src/features/job-feed/feed.tsx
-msgid "Couldn't restore this job. Try again."
+msgid "Couldn't restore this role. Try again."
 msgstr ""
 
 #: src/features/builder/preview/preview-screen.tsx
@@ -2489,7 +2496,6 @@ msgstr "Teklif kaydedilemedi. Koşulları kontrol edip tekrar deneyin."
 msgid "Couldn't save the timezone. Try again."
 msgstr "Saat dilimi kaydedilemedi. Tekrar deneyin."
 
-#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
@@ -2946,7 +2952,7 @@ msgid "Dismiss"
 msgstr "Azletmek"
 
 #: src/features/job-feed/feed.tsx
-msgid "Dismiss selected jobs"
+msgid "Dismiss selected"
 msgstr ""
 
 #: src/features/today/screen.tsx
@@ -2964,6 +2970,10 @@ msgstr "Belge"
 #: src/features/documents/actions.tsx
 msgid "Document actions"
 msgstr "Belge işlemleri"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "Document options"
+msgstr ""
 
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
@@ -4146,10 +4156,6 @@ msgstr "İş siteleri ve 12 şirket sitesi"
 msgid "Job discovery filters"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "Job dismissed"
-msgstr ""
-
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Job link or posting text"
 msgstr "İş bağlantısı veya iş ilanı metni"
@@ -4504,7 +4510,6 @@ msgstr "Kullandığınız araç ve teknolojileri listeleyin. İşe alım uzmanla
 msgid "Loading connection request…"
 msgstr "Bağlantı isteği yükleniyor…"
 
-#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Loading jobs…"
 msgstr ""
@@ -4512,6 +4517,10 @@ msgstr ""
 #: src/features/career/coach.tsx
 msgid "Loading Knowledge before you send…"
 msgstr "Göndermeden önce Bilgi Bankası yükleniyor…"
+
+#: src/features/job-feed/feed.tsx
+msgid "Loading roles…"
+msgstr ""
 
 #: src/features/applications/detail-sheets.tsx
 #: src/features/applications/SaveJobScreen.tsx
@@ -4687,7 +4696,7 @@ msgstr ""
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
-msgid "Matched jobs"
+msgid "Matched roles"
 msgstr ""
 
 #. placeholder {0}: matches.slice(0, 3).join(" · ")
@@ -4980,14 +4989,6 @@ msgstr "Daha dar"
 msgid "Native, fluent, conversational…"
 msgstr "Ana dil, akıcı, konuşma düzeyi…"
 
-#: src/features/workspace/ApplyScreen.tsx
-msgid "Needs work · link a letter"
-msgstr "Düzenleme gerekli · mektup bağlayın"
-
-#: src/features/workspace/ApplyScreen.tsx
-msgid "Needs work · link a resume"
-msgstr "Düzenleme gerekli · özgeçmiş bağlayın"
-
 #: src/features/today/screen.tsx
 msgid "Needs you"
 msgstr "Sizi bekleyenler"
@@ -5075,6 +5076,10 @@ msgstr "Yeni referans"
 #: src/features/system/content.ts
 msgid "New resume"
 msgstr "Yeni özgeçmiş"
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "New resume or letter"
+msgstr ""
 
 #: src/features/settings/PreferencesScreen.tsx
 #: src/features/system/content.ts
@@ -5243,12 +5248,12 @@ msgstr "Eşleşen belge yok"
 msgid "No matching jobs yet"
 msgstr ""
 
-#: src/features/job-feed/feed.tsx
-msgid "No matching jobs yet. Update your preferences or check back after the next discovery scan."
-msgstr ""
-
 #: src/features/job-feed/RolesScreen.tsx
 msgid "No matching roles for this filter."
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "No matching roles yet. Update your preferences or check back after the next discovery scan."
 msgstr ""
 
 #: src/features/builder/share/activity-model.ts
@@ -5350,6 +5355,14 @@ msgstr "Hiçbir iş deneyimi gösterilmiyor"
 #: src/features/public/ats-messages.ts
 msgid "No work-experience section was found."
 msgstr "İş deneyimi bölümü bulunamadı."
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "None selected · optional"
+msgstr ""
+
+#: src/features/workspace/ApplyScreen.tsx
+msgid "None selected · tap to choose"
+msgstr ""
 
 #: src/features/workspace/PracticeScreen.tsx
 msgid "None yet"
@@ -6837,6 +6850,10 @@ msgstr "Sağ"
 msgid "Role"
 msgstr "Pozisyon"
 
+#: src/features/job-feed/feed.tsx
+msgid "Role dismissed"
+msgstr ""
+
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
 msgstr ""
@@ -6959,7 +6976,6 @@ msgstr "Görüşmeyi kaydet"
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/SaveJobScreen.tsx
-#: src/features/job-feed/feed.tsx
 msgid "Save job"
 msgstr "İşi kaydet"
 
@@ -6970,10 +6986,6 @@ msgstr ""
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
 msgstr "Seçili bilgileri kaydet"
-
-#: src/features/job-feed/feed.tsx
-msgid "Save selected jobs"
-msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
@@ -7122,14 +7134,14 @@ msgstr "Her şeyi ara"
 msgid "Search facts"
 msgstr "Bilgilerde ara"
 
-#: src/features/job-feed/feed.tsx
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Search jobs"
-msgstr ""
-
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Search postings"
 msgstr "İlanları ara"
+
+#: src/features/job-feed/feed.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Search roles"
+msgstr ""
 
 #: src/features/settings/TimezoneScreen.tsx
 msgid "Search timezones"
@@ -7542,10 +7554,6 @@ msgstr "Bazı glifler bu dosya dışında bir anlam taşımıyor."
 msgid "Some job details couldn't be read. Fill in the role and company, or paste one job's posting text."
 msgstr "Bazı iş ayrıntıları okunamadı. Pozisyonu ve şirketi doldurun veya tek bir işin ilan metnini yapıştırın."
 
-#: src/features/job-feed/feed.tsx
-msgid "Some jobs couldn't be updated. Try the selected jobs again."
-msgstr ""
-
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "Bazı satırlar okuma sırasının dışında saklanıyor."
@@ -7553,6 +7561,10 @@ msgstr "Bazı satırlar okuma sırasının dışında saklanıyor."
 #: src/features/career/resume-facts.tsx
 msgid "Some resume text was left out; add other facts yourself."
 msgstr "Özgeçmiş metninin bir kısmı dahil edilmedi; diğer bilgileri kendiniz ekleyin."
+
+#: src/features/job-feed/feed.tsx
+msgid "Some roles couldn't be updated. Try the selected roles again."
+msgstr ""
 
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
@@ -7807,8 +7819,13 @@ msgstr "Virgülle ayrılmış etiketler"
 msgid "Tags…"
 msgstr "Etiketler…"
 
+#: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Tailor & draft"
+msgstr ""
+
+#: src/features/job-feed/feed.tsx
+msgid "Tailor & draft selected"
 msgstr ""
 
 #: src/features/documents/actions.tsx
@@ -8901,7 +8918,7 @@ msgid "Web discovery"
 msgstr ""
 
 #: src/features/job-feed/feed.tsx
-msgid "Web discovery is deferred. Collected jobs remain available."
+msgid "Web discovery is deferred. Collected roles remain available."
 msgstr ""
 
 #: src/features/builder/share/share-screen.tsx
@@ -9048,7 +9065,7 @@ msgid "Why do you want this role at {company}?"
 msgstr "{company} şirketindeki bu pozisyonu neden istiyorsunuz?"
 
 #: src/features/job-feed/feed.tsx
-msgid "Why this job?"
+msgid "Why this role?"
 msgstr ""
 
 #: src/features/builder/design/presets.ts
@@ -9219,7 +9236,7 @@ msgid "You're offline. Your changes are kept on this device."
 msgstr "Çevrimdışısınız. Değişiklikler bu cihazda saklanır."
 
 #: src/features/today/screen.tsx
-msgid "You're up to date. Matched jobs, reminders and finished briefings appear here."
+msgid "You're up to date. Matched roles, reminders and finished briefings appear here."
 msgstr ""
 
 #: src/features/today/screen.tsx
@@ -9274,6 +9291,7 @@ msgstr "Verileriniz"
 msgid "Your dates are written several different ways."
 msgstr "Tarihleriniz birkaç farklı şekilde yazılmış."
 
+#: src/features/settings/ApplicantSettingsScreen.tsx
 #: src/features/today/mail.tsx
 msgid "your email account"
 msgstr ""

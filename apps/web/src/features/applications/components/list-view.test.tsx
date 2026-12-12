@@ -206,17 +206,20 @@ it("runs one flat table by next step whatever the stage, with closed application
 
 it("writes what was sent in words and marks only owed steps as Needs you", () => {
 	const sent = new Date(Date.now() - 20 * 86_400_000);
-	renderList([
-		application({
-			id: "owed",
-			company: "Owed Co",
-			resumeId: "resume",
-			coverLetterId: "letter",
-			appliedAt: sent,
-			activity: [{ id: "s", type: "stage", stage: "applied", at: sent }] as Application["activity"],
-		}),
-		application({ id: "saved", company: "Saved Co", status: "saved" }),
-	]);
+	renderList(
+		[
+			application({
+				id: "owed",
+				company: "Owed Co",
+				resumeId: "resume",
+				coverLetterId: "letter",
+				appliedAt: sent,
+				activity: [{ id: "s", type: "stage", stage: "applied", at: sent }] as Application["activity"],
+			}),
+			application({ id: "saved", company: "Saved Co", status: "saved" }),
+		],
+		"wide",
+	);
 
 	expect(screen.getByText(/^Resume, letter · /)).toBeTruthy();
 	expect(screen.getByText("Not sent")).toBeTruthy();

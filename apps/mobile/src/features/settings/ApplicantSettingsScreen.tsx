@@ -81,32 +81,38 @@ export function ApplicantSettingsScreen() {
 				<Button label={t`Refresh integrations`} onPress={() => void refresh()} />
 			</View>
 			<SectionHeading title={t`Mail sync and push alerts`} first />
-			{connections.data?.map((connection) => (
-				<View key={connection.id} style={{ padding: 24, gap: 8 }}>
-					<Text variant="rowTitle">{connection.email}</Text>
-					<Text>
-						{connection.provider} ·{" "}
-						{connection.status === "active"
-							? t`Connected`
-							: connection.status === "reauth_required"
-								? t`Reconnect required`
-								: t`Paused`}
-					</Text>
-					{connection.lastSyncedAt && (
-						<Text>{t`Last synced ${new Date(connection.lastSyncedAt).toLocaleString()}`}</Text>
-					)}
-					<Button
-						label={t`Import past 30 days`}
-						onPress={() => backfill.mutate(connection.id)}
-						disabled={backfill.isPending}
-					/>
-					<Button
-						label={t`Disconnect`}
-						onPress={() => disconnect.mutate(connection.id)}
-						disabled={disconnect.isPending}
-					/>
-				</View>
-			))}
+			{connections.data?.map((connection) => {
+				const mailboxLabel =
+					connection.email === "unreadable-mailbox" || connection.email === "encrypted-mailbox"
+						? t`your email account`
+						: connection.email;
+				return (
+					<View key={connection.id} style={{ padding: 24, gap: 8 }}>
+						<Text variant="rowTitle">{mailboxLabel}</Text>
+						<Text>
+							{connection.provider} ·{" "}
+							{connection.status === "active"
+								? t`Connected`
+								: connection.status === "reauth_required"
+									? t`Reconnect required`
+									: t`Paused`}
+						</Text>
+						{connection.lastSyncedAt && (
+							<Text>{t`Last synced ${new Date(connection.lastSyncedAt).toLocaleString()}`}</Text>
+						)}
+						<Button
+							label={t`Import past 30 days`}
+							onPress={() => backfill.mutate(connection.id)}
+							disabled={backfill.isPending}
+						/>
+						<Button
+							label={t`Disconnect`}
+							onPress={() => disconnect.mutate(connection.id)}
+							disabled={disconnect.isPending}
+						/>
+					</View>
+				);
+			})}
 			<View style={{ padding: 24, gap: 12 }}>
 				<Button
 					label={t`Connect Gmail`}

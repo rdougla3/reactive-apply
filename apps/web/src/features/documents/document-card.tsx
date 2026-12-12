@@ -484,7 +484,7 @@ export function DocumentRow({
 									icon="dots-three"
 									size="icon-sm"
 									label={t`Options for ${document.name}`}
-									className="relative z-10 text-ink-2"
+									className="touch-target relative z-10 text-ink-2"
 								/>
 							}
 						/>

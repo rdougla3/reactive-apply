@@ -125,9 +125,9 @@ export function RolesScreen() {
 
 			{fake ? (
 				<>
-					<SectionHeading title={t`Matched jobs`} count={fakeRoles.length ? String(fakeRoles.length) : undefined} />
+					<SectionHeading title={t`Matched roles`} count={fakeRoles.length ? String(fakeRoles.length) : undefined} />
 					<View style={{ paddingHorizontal: 24, paddingBottom: 12 }}>
-						<TextField label={t`Search jobs`} value={fakeSearch} onChangeText={setFakeSearch} />
+						<TextField label={t`Search roles`} value={fakeSearch} onChangeText={setFakeSearch} />
 					</View>
 					{fakeRoles.length === 0 ? (
 						<CollectionState message={t`No matching roles for this filter.`} />

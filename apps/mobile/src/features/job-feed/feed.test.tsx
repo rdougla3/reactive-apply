@@ -84,7 +84,7 @@ function wrap(child: React.ReactNode) {
 }
 test("native feed creates a Draft in the initiating account and opens Apply", async () => {
 	const view = await render(wrap(<DiscoveryFeed />));
-	const button = await view.findByLabelText("Save job");
+	const button = await view.findByLabelText("Tailor & draft");
 	await fireEvent.press(button);
 	await waitFor(() => expect(mockPush).toHaveBeenCalledWith("/applications/application/apply"));
 	expect(client.jobFeed.tailor).toHaveBeenCalledWith({ id: "job" }, { context: { scope: "synthetic-account" } });
@@ -103,7 +103,7 @@ it("bulk saves selected jobs while keeping the review screen open", async () => 
 		</I18nProvider>,
 	);
 	await fireEvent.press(await view.findByLabelText("Select Engineer"));
-	await fireEvent.press(view.getByLabelText("Save selected jobs"));
+	await fireEvent.press(view.getByLabelText("Tailor & draft selected"));
 	await waitFor(() => expect(client.jobFeed.tailor).toHaveBeenCalledWith({ id: "job" }, expect.anything()));
 	expect(mockPush).not.toHaveBeenCalled();
 });

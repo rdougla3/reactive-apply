@@ -434,29 +434,33 @@ function ProfileRow({ label, value, note, empty, action, actionLabel, onEdit }: 
 	const verb = kind === "edit" ? t`Edit` : kind === "add" ? t`Add` : t`Answer`;
 	return (
 		<ListRow
-			className="min-h-12 py-1.5 sm:min-h-12"
+			className="min-h-12 py-2 sm:min-h-12 sm:py-1.5"
 			trailing={
 				<TextAction aria-label={actionLabel ?? t`${verb}: ${label}`} onClick={onEdit}>
 					{verb}
 				</TextAction>
 			}
 		>
-			<span className="w-[168px] shrink-0 text-sm/5 [overflow-wrap:anywhere] text-ink-3 max-sm:w-24">{label}</span>
-			<span dir="auto" className="min-w-0 flex-1 text-[15px]/[22px] [overflow-wrap:anywhere]">
-				{value ? (
-					<>
-						{value}
-						{note && (
-							<>
-								{" "}
-								<small className="text-[13px]/[18px] text-ink-3">{note}</small>
-							</>
-						)}
-					</>
-				) : (
-					<small className="text-[13px]/[18px] text-ink-3">{empty ?? <Trans>not added</Trans>}</small>
-				)}
-			</span>
+			<div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3.5">
+				<span className="text-[13px]/[18px] text-ink-3 sm:w-[168px] sm:shrink-0 sm:text-sm/5 sm:[overflow-wrap:anywhere]">
+					{label}
+				</span>
+				<span dir="auto" className="min-w-0 flex-1 text-[15px]/[22px] [overflow-wrap:anywhere]">
+					{value ? (
+						<>
+							{value}
+							{note && (
+								<>
+									{" "}
+									<small className="text-[13px]/[18px] text-ink-3">{note}</small>
+								</>
+							)}
+						</>
+					) : (
+						<small className="text-[13px]/[18px] text-ink-3">{empty ?? <Trans>not added</Trans>}</small>
+					)}
+				</span>
+			</div>
 		</ListRow>
 	);
 }
