@@ -8,7 +8,8 @@
 		"test:ci": "vp test run --reporter=default --reporter=github-actions --reporter=json --reporter=junit --outputFile.json=reports/vitest-results.json --outputFile.junit=reports/vitest-junit.xml --passWithNoTests",
 		"typecheck": "tsrs --noEmit",
 		"icons:pdf": "tsx icons/phosphor-pdf.ts",
-		"fonts:mirror": "tsx fonts/mirror.ts"
+		"fonts:mirror": "tsx fonts/mirror.ts",
+		"dev:seed": "tsx dev/seed.ts"
 	},
 	"dependencies": {
 		"@reactive-resume/email": "workspace:*",
@@ -27,6 +28,7 @@
 		"@types/pg": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
+		"bcryptjs": "catalog:",
 		"esbuild": "catalog:",
 		"pg": "catalog:",
 		"react": "19.3.1",

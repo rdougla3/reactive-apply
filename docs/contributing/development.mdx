@@ -93,8 +93,24 @@ Run every command from the repository root unless a step says otherwise.
       Open [http://localhost:3000](http://localhost:3000). The server applies database migrations on startup, so a fresh database is ready as soon as the app loads.
     </Step>
 
-    <Step title="Create a local account">
-      Select **Sign up** and create an account. Without SMTP settings, the app doesn't send email: verification and password-reset links are printed in the terminal running `pnpm dev`. Copy the link from there into your browser.
+    <Step title="Create or seed local accounts">
+      To populate the local database with pre-verified test accounts and a shared pool of sample job postings in one command, run:
+
+      ```bash
+      pnpm dev:seed
+      ```
+
+      This creates three local-only test personas (and skips any that already exist):
+
+      | Email | Password | State |
+      | --- | --- | --- |
+      | `empty@example.com` | `EmptyPass123!` | Clean first-run account (0 documents, 0 applications, no preferences) |
+      | `drafts@example.com` | `DraftsPass123!` | Early search (1 base resume, 1 cover letter, preferences, 2 saved drafts) |
+      | `active@example.com` | `ActivePass123!` | Active search (2 resumes, 2 letters, 6 applications across every stage, upcoming interview, career facts & story) |
+
+      Re-run `pnpm dev:seed --reset` to wipe and recreate only those seeded accounts and `dev-seed:*` postings without touching your own local accounts. The script refuses to run against a non-local `DATABASE_URL` hostname unless `--allow-non-local` is passed.
+
+      To create a custom account instead, select **Sign up** in the app. Without SMTP settings, the app doesn't send email: verification and password-reset links are printed in the terminal running `pnpm dev`. Copy the link from there into your browser.
     </Step>
 
 </Steps>
@@ -122,6 +138,7 @@ Typechecks use [tsrs](https://github.com/oxc-project/tsrs), an experimental Rust
 | Command                          | What it does                                                                                                           |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `pnpm dev`                       | Start the web app, server, and email preview                                                                           |
+| `pnpm dev:seed`                  | Seed local test accounts (`empty`, `drafts`, `active`) and sample job postings (`--reset` to recreate them)            |
 | `pnpm dev:web`                   | Start only the web app                                                                                                 |
 | `pnpm build`                     | Build the web app and server for production (regenerates PDF translations first)                                       |
 | `NODE_ENV=production pnpm start` | Run the built server on `PORT`. It reads exported variables or the root `.env`, not `.env.local`.                      |
