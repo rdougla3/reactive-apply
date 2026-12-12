@@ -56,6 +56,23 @@ export function useFirstRun() {
 		},
 	};
 }
+export function useSetupDismissed() {
+	const { scope } = useDataBackend();
+	const key = `today-setup-dismissed:${scope}`;
+	const query = useQuery({
+		queryKey: [scope, "today-setup-dismissed"],
+		queryFn: () => Storage.getItemSync(key) === "1",
+		enabled: !!scope,
+	});
+	return {
+		dismissed: query.data === true,
+		async dismiss() {
+			if (!scope) return;
+			Storage.setItemSync(key, "1");
+			await query.refetch();
+		},
+	};
+}
 /** Completion is reversible on this device. Server read receipts cannot be reversed by the current API. */
 export function useNotificationCompletion() {
 	const { scope } = useDataBackend();

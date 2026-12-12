@@ -83,13 +83,15 @@ function useStamp() {
 
 /**
  * Today, the tile-based dashboard home:
- * 1. Today: Progressive initial setup tile + imminent interview hero + Needs you & Coming up tiles.
+ * 1. Today: Progressive initial setup tile + imminent interview hero + Needs you & Coming up tiles (or compact caught-up bar).
  * 2. Opportunities for you: Curated editorial role cards linking to Roles.
  * 3. In progress: Active applications stage breakdown tile + recent documents tile.
  */
 export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 	useShortcutsPage(t`Today`);
 	const { session } = useRouteContext({ strict: false });
+	const { timeZone } = useCareerTime();
+	const distance = useDayDistance();
 	const now = useNow();
 	const queryClient = useQueryClient();
 	const notifications = useQuery(orpc.career.notifications.queryOptions({ input: {} }));
@@ -109,10 +111,28 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 		},
 	);
 	const applications = useQuery(applicationsListQueryOptions());
+	const offers = useQuery(savedOffersQueryOptions());
+	const briefings = useQuery(orpc.career.savedItems.queryOptions({ input: { kind: "briefing" } }));
+	const upcomingMail = useQuery(
+		orpc.mailSync?.upcomingEvents?.queryOptions({ input: {} }) ?? {
+			queryKey: ["mailSync", "upcomingEvents"],
+			queryFn: (): Promise<RouterOutput["mailSync"]["upcomingEvents"]> => Promise.resolve([]),
+			enabled: false,
+		},
+	);
+	const schedules = useQuery(
+		orpc.career?.schedules?.queryOptions?.({ input: {} }) ?? {
+			queryKey: ["career", "schedules"],
+			queryFn: () => Promise.resolve([]),
+			enabled: false,
+		},
+	);
+	const { attention: owed } = useApplicationsNeedingAttention(now);
 	const mail = useMailNeedsYou();
 	const [showRead, setShowRead] = useState(false);
 	const [pending, setPending] = useState<string[]>([]);
 	const [deletedSchedules, setDeletedSchedules] = useState<string[]>([]);
+	const [setupDismissed, setSetupDismissed] = useState(readSetupDismissed);
 
 	const deleteSchedule = (id: string) => {
 		withQueryUndo({
@@ -152,9 +172,9 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 		return (
 			<div className="flex flex-col gap-5 pt-5">
 				<Skeleton className="h-44 rounded-xl" />
-				<div className="grid gap-5 lg:grid-cols-12">
-					<Skeleton className="h-56 rounded-xl lg:col-span-7" />
-					<Skeleton className="h-56 rounded-xl lg:col-span-5" />
+				<div className="grid gap-5 xl:grid-cols-12">
+					<Skeleton className="h-56 rounded-xl xl:col-span-7" />
+					<Skeleton className="h-56 rounded-xl xl:col-span-5" />
 				</div>
 				{sheet}
 			</div>
@@ -176,6 +196,41 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 			profile.data.minBase.amount !== null),
 	);
 	const showInProgress = applications.data.length > 0 || documents.data.length > 0;
+	const setupShowsMailLink = resumeCount === 0 || (!setupDismissed && !hasMailConnected);
+
+	// Select the next imminent interview (<= 7 days) once so InterviewHero and ComingUp never duplicate it.
+	const upcomingEvents = upcomingApplicationEvents(
+		applications.data,
+		offers.data ? latestOfferHints(offers.data) : undefined,
+		now,
+		timeZone,
+	);
+	const imminentInterviews = upcomingEvents.flatMap((event) =>
+		event.kind === "interview" && distance(event.at, now) <= 7 ? [event] : [],
+	);
+	const hasBriefingFor = (id: string) => briefings.data?.some((item) => item.interviewId === id) ?? false;
+	const heroInterview = imminentInterviews.find((event) => hasBriefingFor(event.interview.id)) ?? imminentInterviews[0];
+	const heroInterviewId = heroInterview?.interview.id;
+
+	const inquiryAppIds = new Set(
+		(mail.inquiries.data ?? []).flatMap((event) => (event.applicationId ? [event.applicationId] : [])),
+	);
+	const deduplicatedOwedCount = owed.filter(
+		({ application, step }) => !(step.kind === "no-reply" && inquiryAppIds.has(application.id)),
+	).length;
+	const hasNeedsYouItems = mail.count + deduplicatedOwedCount + unread.length > 0;
+	const remainingUpcomingAppCount = upcomingEvents.filter(
+		(event) => event.kind !== "follow-up" && !(event.kind === "interview" && event.interview.id === heroInterviewId),
+	).length;
+	const hasComingUpItems = remainingUpcomingAppCount + (upcomingMail.data?.length ?? 0) > 0;
+
+	const isFirstRunQuiet = resumeCount === 0 && !hasSavedJob && !hasNeedsYouItems && !hasComingUpItems && !showRead;
+	const isCaughtUpQuiet = resumeCount > 0 && !hasNeedsYouItems && !hasComingUpItems && !showRead;
+
+	const activeSchedules = (schedules.data ?? []).filter((item) => !deletedSchedules.includes(item.id) && item.enabled);
+	const failedSchedules = (schedules.data ?? []).filter(
+		(item) => !deletedSchedules.includes(item.id) && item.lastRun?.status === "failed",
+	);
 
 	return (
 		<>
@@ -184,32 +239,51 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 				hasMailConnected={hasMailConnected}
 				hasSavedJob={hasSavedJob}
 				hasPreferences={hasPreferences}
+				onDismiss={() => setSetupDismissed(true)}
 			/>
 
 			<InterviewHero now={now} />
 
-			<div className="mt-5 grid items-stretch gap-5 lg:grid-cols-12">
-				<div className="min-w-0 lg:col-span-7">
-					<NeedsYou
-						now={now}
-						tile
-						deletedSchedules={deletedSchedules}
-						notifications={visibleNotices}
-						unreadNotifications={unread.length}
-						readCount={readCount}
-						showRead={showRead}
-						onShowRead={setShowRead}
-						isUnread={isUnread}
-						onHideNotification={(id) => setPending((current) => [...current, id])}
-						onRestoreNotification={(id) => setPending((current) => current.filter((item) => item !== id))}
-					/>
+			{isFirstRunQuiet ? null : isCaughtUpQuiet ? (
+				<CaughtUpStrip
+					mailConnectedCount={mail.connections.data?.length ?? 0}
+					mailReauthCount={mail.reauth.length}
+					activeScheduleCount={activeSchedules.length}
+					failedScheduleCount={failedSchedules.length}
+					readCount={readCount}
+					hideConnectEmail={setupShowsMailLink}
+					onShowRead={() => setShowRead(true)}
+				/>
+			) : (
+				<div className="mt-5 grid items-start gap-5 xl:grid-cols-12">
+					<div className="min-w-0 xl:col-span-7">
+						<NeedsYou
+							now={now}
+							tile
+							hideConnectEmail={setupShowsMailLink}
+							deletedSchedules={deletedSchedules}
+							notifications={visibleNotices}
+							unreadNotifications={unread.length}
+							readCount={readCount}
+							showRead={showRead}
+							onShowRead={setShowRead}
+							isUnread={isUnread}
+							onHideNotification={(id) => setPending((current) => [...current, id])}
+							onRestoreNotification={(id) => setPending((current) => current.filter((item) => item !== id))}
+						/>
+					</div>
+					<aside className="min-w-0 xl:col-span-5">
+						<ComingUp
+							now={now}
+							tile
+							excludeInterviewId={heroInterviewId}
+							hasApplications={applications.data.length > 0}
+						/>
+					</aside>
 				</div>
-				<aside className="min-w-0 lg:col-span-5">
-					<ComingUp now={now} tile />
-				</aside>
-			</div>
+			)}
 
-			<OpportunitiesSection />
+			<OpportunitiesSection hideWhenEmpty={resumeCount === 0} />
 
 			{showInProgress && (
 				<section aria-labelledby="in-progress-heading">
@@ -219,11 +293,11 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 					<p className="-mt-1 pb-4 text-sm text-ink-3">
 						<Trans>Active applications across your pipeline and the documents you edited most recently.</Trans>
 					</p>
-					<div className="grid items-stretch gap-5 lg:grid-cols-12">
-						<div className="min-w-0 lg:col-span-5">
+					<div className="grid items-stretch gap-5 xl:grid-cols-12">
+						<div className="min-w-0 xl:col-span-5">
 							<ApplicationsPipelineTile applications={applications.data} />
 						</div>
-						<div className="min-w-0 lg:col-span-7">
+						<div className="min-w-0 xl:col-span-7">
 							<PickUpTile documents={documents.data} />
 						</div>
 					</div>
@@ -232,6 +306,88 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 
 			{sheet}
 		</>
+	);
+}
+
+type CaughtUpStripProps = {
+	mailConnectedCount: number;
+	mailReauthCount: number;
+	activeScheduleCount: number;
+	failedScheduleCount: number;
+	readCount: number;
+	hideConnectEmail: boolean;
+	onShowRead: () => void;
+};
+
+/** Compact single-row status bar shown when both Needs you and Coming up are empty in steady state. */
+function CaughtUpStrip({
+	mailConnectedCount,
+	mailReauthCount,
+	activeScheduleCount,
+	failedScheduleCount,
+	readCount,
+	hideConnectEmail,
+	onShowRead,
+}: CaughtUpStripProps) {
+	const mailSummary =
+		mailReauthCount > 0 ? t`Mail sync paused` : mailConnectedCount > 0 ? t`Mail sync active` : t`Email not connected`;
+	const scheduleSummary =
+		failedScheduleCount > 0
+			? t`Schedule needs attention`
+			: activeScheduleCount > 0
+				? plural(activeScheduleCount, { one: "# schedule active", other: "# schedules active" })
+				: t`No active schedules`;
+
+	return (
+		<section
+			aria-label={t`Today status`}
+			data-testid="today-caught-up"
+			className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-line bg-surface px-4 py-3 text-sm"
+		>
+			<div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-2">
+				<span
+					aria-hidden="true"
+					className={cn(
+						"size-2 shrink-0 rounded-full",
+						mailReauthCount > 0 || failedScheduleCount > 0
+							? "bg-warn"
+							: mailConnectedCount > 0 || activeScheduleCount > 0
+								? "bg-accent"
+								: "bg-line-2",
+					)}
+				/>
+				<span className="font-medium text-ink">
+					<Trans>You're up to date</Trans>
+				</span>
+				<span aria-hidden="true" className="text-ink-3">
+					·
+				</span>
+				<span className="text-xs text-ink-3">{mailSummary}</span>
+				<span aria-hidden="true" className="text-ink-3">
+					·
+				</span>
+				<span className="text-xs text-ink-3">{scheduleSummary}</span>
+			</div>
+			<div className="flex flex-wrap items-center gap-3 text-xs font-medium text-accent-text">
+				{readCount > 0 && (
+					<button type="button" className="touch-target relative hover:underline" onClick={onShowRead}>
+						<Trans>Show {i18n.number(readCount)} read</Trans>
+					</button>
+				)}
+				{mailReauthCount > 0 ? (
+					<Link to="/dashboard/settings/preferences" hash="mail-sync" className="touch-target relative hover:underline">
+						<Trans>Reconnect email</Trans>
+					</Link>
+				) : mailConnectedCount === 0 && !hideConnectEmail ? (
+					<Link to="/dashboard/settings/preferences" hash="mail-sync" className="touch-target relative hover:underline">
+						<Trans>Connect email</Trans>
+					</Link>
+				) : null}
+				<Link to="/dashboard/career/schedules" className="touch-target relative hover:underline">
+					<Trans>Schedules</Trans>
+				</Link>
+			</div>
+		</section>
 	);
 }
 
@@ -274,6 +430,7 @@ export type InitialSetupTileProps = {
 	hasMailConnected: boolean;
 	hasSavedJob: boolean;
 	hasPreferences: boolean;
+	onDismiss?: () => void;
 };
 
 export function InitialSetupTile({
@@ -281,6 +438,7 @@ export function InitialSetupTile({
 	hasMailConnected,
 	hasSavedJob,
 	hasPreferences,
+	onDismiss,
 }: InitialSetupTileProps) {
 	const { startBlank, trySample, creating } = useStartDocument();
 	const [dismissed, setDismissed] = useState(readSetupDismissed);
@@ -405,8 +563,8 @@ export function InitialSetupTile({
 					data-testid="initial-setup-expanded"
 					className="mt-5 rounded-xl border border-line bg-surface p-5 shadow-e1 sm:p-6"
 				>
-					<div className="grid gap-6 lg:grid-cols-12">
-						<div className="flex flex-col justify-between gap-5 lg:col-span-6">
+					<div className="grid gap-6 xl:grid-cols-12">
+						<div className="flex flex-col justify-start gap-5 xl:col-span-6">
 							<div>
 								<h2 className="t-section-title text-ink">
 									<Trans>Start with your resume</Trans>
@@ -429,7 +587,7 @@ export function InitialSetupTile({
 							<div className="flex flex-wrap items-center gap-2.5">
 								<Button
 									size="lg"
-									className={LG}
+									className={cn(LG, "max-sm:flex-1")}
 									nativeButton={false}
 									render={<Link to="/dashboard/documents/import" />}
 								>
@@ -439,13 +597,19 @@ export function InitialSetupTile({
 								<Button
 									size="lg"
 									variant="secondary"
-									className={LG}
+									className={cn(LG, "max-sm:flex-1")}
 									disabled={creating}
 									onClick={() => void startBlank()}
 								>
 									<Trans>Start blank</Trans>
 								</Button>
-								<Button size="lg" variant="ghost" className={LG} disabled={creating} onClick={() => void trySample()}>
+								<Button
+									size="lg"
+									variant="ghost"
+									className={cn(LG, "max-sm:w-full")}
+									disabled={creating}
+									onClick={() => void trySample()}
+								>
 									<Trans>Try a sample</Trans>
 								</Button>
 							</div>
@@ -453,7 +617,7 @@ export function InitialSetupTile({
 
 						<section
 							aria-labelledby="when-ready"
-							className="border-t border-line pt-5 lg:col-span-6 lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0"
+							className="border-t border-line pt-5 xl:col-span-6 xl:border-s xl:border-t-0 xl:ps-6 xl:pt-0"
 						>
 							<h3 id="when-ready" className="pb-1 t-section-heading text-ink">
 								<Trans>When you're ready</Trans>
@@ -492,6 +656,7 @@ export function InitialSetupTile({
 
 	const dismiss = () => {
 		setDismissed(true);
+		onDismiss?.();
 		try {
 			globalThis.localStorage?.setItem(SETUP_DISMISSED_KEY, "1");
 		} catch {
@@ -503,9 +668,9 @@ export function InitialSetupTile({
 		<section
 			aria-label={t`Finish setup`}
 			data-testid="initial-setup-compact"
-			className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3"
+			className="mt-5 flex items-start justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3 sm:items-center"
 		>
-			<div className="flex flex-wrap items-center gap-2">
+			<div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
 				<span className="inline-flex items-center gap-1.5 text-sm font-medium text-ink">
 					<Icon name="check-circle" size={18} className="text-accent-text" />
 					<Trans>Resume ready</Trans>
@@ -515,7 +680,14 @@ export function InitialSetupTile({
 				</span>
 				<div className="flex flex-wrap items-center gap-1.5">{remainingCore.map((item) => item.compactLink)}</div>
 			</div>
-			<IconButton icon="x" size="icon-sm" variant="ghost" label={t`Dismiss setup`} onClick={dismiss} />
+			<IconButton
+				icon="x"
+				size="icon-sm"
+				variant="ghost"
+				className="shrink-0"
+				label={t`Dismiss setup`}
+				onClick={dismiss}
+			/>
 		</section>
 	);
 }
@@ -661,6 +833,7 @@ type NeedsYouProps = {
 	compact?: boolean;
 	first?: boolean;
 	tile?: boolean;
+	hideConnectEmail?: boolean;
 	deletedSchedules?: string[];
 	notifications?: Notification[];
 	unreadNotifications?: number;
@@ -672,14 +845,36 @@ type NeedsYouProps = {
 	onRestoreNotification?: (id: string) => void;
 };
 
+const WARNING_NOTICE_TYPES = new Set<Notification["notice"]["type"]>([
+	"schedule-failed",
+	"email-failed",
+	"briefing-paused",
+]);
+
+function formatMailboxLabel(email: string): string {
+	if (email === "unreadable-mailbox" || email === "encrypted-mailbox") return t`your email account`;
+	return isolate(email);
+}
+
+/** Fixed 40px leading wrapper for StageDot so dot rows align on the same vertical axis as IconTile rows. */
+function AlignedStageDot({ status }: { status: ApplicationStatus }) {
+	return (
+		<span className="flex size-10 shrink-0 items-center justify-center">
+			<StageDot status={status}>{null}</StageDot>
+		</span>
+	);
+}
+
 /** The steps you owe on your applications and inbox events, plus schedule results and a quiet automation footer. */
 export function NeedsYou({
 	now,
 	compact = false,
 	first = false,
 	tile = false,
+	hideConnectEmail = false,
 	deletedSchedules = [],
 	notifications = [],
+	unreadNotifications,
 	readCount = 0,
 	showRead = false,
 	onShowRead,
@@ -784,6 +979,8 @@ export function NeedsYou({
 		.toSorted((a, b) => Number(b.step.kind === "offer") - Number(a.step.kind === "offer"));
 
 	const owedCount = mail.reauth.length + visiblePending.length + visibleInquiries.length + attention.length;
+	const unreadCount = unreadNotifications ?? notifications.filter(isUnread).length;
+	const actionableCount = owedCount + unreadCount;
 	const totalVisibleRows = owedCount + notifications.length;
 	const actions = useApplicationActions();
 	const line = useNeedLine();
@@ -812,19 +1009,27 @@ export function NeedsYou({
 	return (
 		<section
 			aria-labelledby="needs-you"
-			className={cn(tile && "flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-5")}
+			className={cn(tile && "flex flex-col justify-between rounded-xl border border-line bg-surface p-5")}
 		>
 			<div>
 				<SectionHeading
 					id="needs-you"
 					first={tile}
 					className={cn(tile && "pt-0", !tile && first && "pt-5")}
-					note={owedCount ? i18n.number(owedCount) : undefined}
+					note={actionableCount ? i18n.number(actionableCount) : undefined}
 					action={
 						readCount > 0 &&
 						onShowRead && (
-							<button type="button" className="hover:underline" onClick={() => onShowRead(!showRead)}>
-								{showRead ? <Trans>Hide read</Trans> : <Trans>Show {i18n.number(readCount)} read</Trans>}
+							<button
+								type="button"
+								className="touch-target relative hover:underline"
+								onClick={() => onShowRead(!showRead)}
+							>
+								{showRead ? (
+									<Trans>Hide {i18n.number(readCount)} read</Trans>
+								) : (
+									<Trans>Show {i18n.number(readCount)} read</Trans>
+								)}
 							</button>
 						)
 					}
@@ -846,14 +1051,15 @@ export function NeedsYou({
 							<ListRow
 								key={`reauth:${conn.id}`}
 								leading={
-									<IconTile>
+									<IconTile className="bg-warn-soft text-warn-text">
 										<Icon name="warning-circle" size={20} />
 									</IconTile>
 								}
-								title={t`Reconnect ${isolate(conn.email)}`}
+								title={t`Reconnect ${formatMailboxLabel(conn.email)}`}
 								subtitle={t`Mail sync paused · sign in again to resume updates`}
+								wrap
 								caret
-								render={<Link to="/dashboard/settings/preferences" />}
+								render={<Link to="/dashboard/settings/preferences" hash="mail-sync" />}
 							/>
 						))}
 						{visiblePending.map((event) => {
@@ -862,11 +1068,17 @@ export function NeedsYou({
 							return (
 								<ListRow
 									key={`receipt:${event.id}`}
-									leading={<StageDot status="applied">{null}</StageDot>}
-									title={t`Confirm application to ${company}`}
-									subtitle={`${role} · ${when(event.emailReceivedAt)}`}
-									trailing={
-										<div className="flex flex-wrap items-center gap-2">
+									leading={<AlignedStageDot status="applied" />}
+									className="items-start sm:items-center"
+								>
+									<div className="flex min-w-0 flex-1 flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+										<span className="flex min-w-0 flex-1 flex-col gap-px">
+											<span className="t-row-title [overflow-wrap:anywhere] text-ink">
+												{t`Confirm application to ${company}`}
+											</span>
+											<span className="truncate text-[13px]/[18px] text-ink-3">{`${role} · ${when(event.emailReceivedAt)}`}</span>
+										</span>
+										<div className="relative z-10 flex shrink-0 flex-wrap items-center gap-2">
 											{event.inboxUrl && (
 												<Button
 													size="sm"
@@ -894,8 +1106,8 @@ export function NeedsYou({
 												<Trans>Add as applied</Trans>
 											</Button>
 										</div>
-									}
-								/>
+									</div>
+								</ListRow>
 							);
 						})}
 						{visibleInquiries.map((event) => {
@@ -924,47 +1136,50 @@ export function NeedsYou({
 								<ListRow
 									key={`inquiry:${event.id}`}
 									interactive={Boolean(event.applicationId)}
-									leading={<StageDot status={status}>{null}</StageDot>}
+									leading={<AlignedStageDot status={status} />}
+									className="items-start sm:items-center"
 								>
-									<span className="flex min-w-0 flex-1 flex-col gap-px">
-										{event.applicationId ? (
-											<Link
-												to="/dashboard/applications/$applicationId/{-$tab}"
-												params={{
-													applicationId: event.applicationId,
-													tab: event.classification === "interview_invite" ? undefined : "messages",
-												}}
-												search={event.classification === "interview_invite" ? { edit: "interview" } : undefined}
-												className={cn("truncate t-row-title", rowLinkClassName)}
-											>
-												{title}
-											</Link>
-										) : (
-											<span className="truncate t-row-title">{title}</span>
-										)}
-										<span className="truncate text-[13px]/[18px] text-ink-3">{subtitle}</span>
-									</span>
-									<div className="relative z-10 flex shrink-0 items-center gap-2">
-										{event.inboxUrl && (
-											<Button
-												size="sm"
-												variant="ghost"
-												nativeButton={false}
-												render={<a href={event.inboxUrl} target="_blank" rel="noopener noreferrer" />}
-											>
-												<Trans>Open email</Trans>
+									<div className="flex min-w-0 flex-1 flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+										<span className="flex min-w-0 flex-1 flex-col gap-px">
+											{event.applicationId ? (
+												<Link
+													to="/dashboard/applications/$applicationId/{-$tab}"
+													params={{
+														applicationId: event.applicationId,
+														tab: event.classification === "interview_invite" ? undefined : "messages",
+													}}
+													search={event.classification === "interview_invite" ? { edit: "interview" } : undefined}
+													className={cn("t-row-title [overflow-wrap:anywhere] text-ink", rowLinkClassName)}
+												>
+													{title}
+												</Link>
+											) : (
+												<span className="t-row-title [overflow-wrap:anywhere] text-ink">{title}</span>
+											)}
+											<span className="truncate text-[13px]/[18px] text-ink-3">{subtitle}</span>
+										</span>
+										<div className="relative z-10 flex shrink-0 flex-wrap items-center gap-2">
+											{event.inboxUrl && (
+												<Button
+													size="sm"
+													variant="ghost"
+													nativeButton={false}
+													render={<a href={event.inboxUrl} target="_blank" rel="noopener noreferrer" />}
+												>
+													<Trans>Open email</Trans>
+												</Button>
+											)}
+											<Button size="sm" variant="ghost" onClick={() => dismissWithUndo(event.id, t`Marked handled`)}>
+												<Trans>Done</Trans>
 											</Button>
-										)}
-										<Button size="sm" variant="ghost" onClick={() => dismissWithUndo(event.id, t`Marked handled`)}>
-											<Trans>Done</Trans>
-										</Button>
+										</div>
 									</div>
 								</ListRow>
 							);
 						})}
 						{attention.map(({ application, step }) => {
 							const { title, subtitle } = line(application, step, compact);
-							const leading = <StageDot status={application.status}>{null}</StageDot>;
+							const leading = <AlignedStageDot status={application.status} />;
 							if (step.kind === "offer" || compact || phone)
 								return (
 									<ListRow
@@ -986,67 +1201,100 @@ export function NeedsYou({
 									/>
 								);
 							return (
-								<ListRow key={application.id} interactive leading={leading}>
+								<ListRow
+									key={application.id}
+									interactive
+									leading={leading}
+									caret
+									actions={
+										<span className="flex items-center gap-2">
+											<Button
+												size="sm"
+												variant="ghost"
+												disabled={actions.logFollowUp.isPending}
+												onClick={() => actions.logFollowUp.mutate({ id: application.id })}
+											>
+												<Trans>Done</Trans>
+											</Button>
+											<Button
+												size="sm"
+												variant="secondary"
+												nativeButton={false}
+												render={
+													<Link
+														to="/dashboard/applications/$applicationId/{-$tab}"
+														params={{ applicationId: application.id, tab: "messages" }}
+													/>
+												}
+											>
+												<Trans>Draft a note</Trans>
+											</Button>
+										</span>
+									}
+								>
 									<span className="flex min-w-0 flex-1 flex-col gap-px">
 										<Link
 											to="/dashboard/applications/$applicationId/{-$tab}"
 											params={{ applicationId: application.id, tab: "messages" }}
-											className={cn("truncate t-row-title", rowLinkClassName)}
+											className={cn("truncate t-row-title text-ink", rowLinkClassName)}
 										>
 											{title}
 										</Link>
 										<span className="truncate text-[13px]/[18px] text-ink-3">{subtitle}</span>
 									</span>
-									<HoverActions>
-										<Button
-											size="sm"
-											variant="ghost"
-											disabled={actions.logFollowUp.isPending}
-											onClick={() => actions.logFollowUp.mutate({ id: application.id })}
-										>
-											<Trans>Done</Trans>
-										</Button>
-										<Button
-											size="sm"
-											variant="secondary"
-											nativeButton={false}
-											render={
-												<Link
-													to="/dashboard/applications/$applicationId/{-$tab}"
-													params={{ applicationId: application.id, tab: "messages" }}
-												/>
-											}
-										>
-											<Trans>Draft a note</Trans>
-										</Button>
-									</HoverActions>
-									<RowCaret />
 								</ListRow>
 							);
 						})}
 						<AnimatePresence initial={false}>
 							{notifications.map((row) => {
 								const kind = resultKind(row.notice.type);
+								const unreadRow = isUnread(row);
+								const isWarning = WARNING_NOTICE_TYPES.has(row.notice.type);
 								const actionable = row.notice.type === "opportunities" || /^\/(?!\/)/.test(row.url ?? "");
+								const subtitleText = [kind.source, stamp(row.createdAt, now), noticeDetail(row)]
+									.filter(Boolean)
+									.join(" · ");
 								return (
 									<CollapseRow key={`notice:${row.id}`} className={COLLAPSE_ROW}>
 										<ListRow
 											leading={
-												<IconTile className="bg-hover">
+												<IconTile className={isWarning ? "bg-warn-soft text-warn-text" : "bg-hover"}>
 													<Icon name={kind.icon} size={20} />
 												</IconTile>
 											}
-											title={noticeTitle(row)}
-											subtitle={[kind.source, stamp(row.createdAt, now), noticeDetail(row)].filter(Boolean).join(" · ")}
-											variant={isUnread(row) ? "default" : "dim"}
-											trailing={
-												<span className="flex items-center gap-2.5">
+											className="items-start sm:items-center"
+										>
+											<div className="flex min-w-0 flex-1 flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+												<span className="flex min-w-0 flex-1 flex-col gap-px">
+													<span
+														className={cn(
+															"text-[15px]/[22px] font-medium [overflow-wrap:anywhere]",
+															unreadRow ? "text-ink" : "text-ink-3",
+														)}
+													>
+														{noticeTitle(row)}
+													</span>
+													<span
+														title={subtitleText}
+														className={cn(
+															"text-[13px]/[18px] text-ink-3",
+															isWarning ? "[overflow-wrap:anywhere]" : "truncate",
+														)}
+													>
+														{subtitleText}
+													</span>
+												</span>
+												<span className="relative z-10 flex shrink-0 items-center gap-2">
 													{actionable && (
-														<Button size="sm" variant="secondary" onClick={() => openNotice(row)}>
+														<Button
+															size="sm"
+															variant={unreadRow ? "secondary" : "ghost"}
+															onClick={() => openNotice(row)}
+														>
 															{kind.action}
 														</Button>
 													)}
-													{isUnread(row) && (
+													{unreadRow && (
 														<IconButton
 															icon="check"
 															label={t`Mark as read`}
@@ -1057,8 +1305,8 @@ export function NeedsYou({
 														/>
 													)}
 												</span>
-											}
-										/>
+											</div>
+										</ListRow>
 									</CollapseRow>
 								);
 							})}
@@ -1086,16 +1334,27 @@ export function NeedsYou({
 						<span>{scheduleSummary}</span>
 					</span>
 					<span className="flex items-center gap-3">
-						{mailConnectedCount === 0 && (
+						{mail.reauth.length > 0 ? (
 							<Link
 								to="/dashboard/settings/preferences"
 								hash="mail-sync"
-								className="font-medium text-accent-text hover:underline"
+								className="touch-target relative font-medium text-accent-text hover:underline"
+							>
+								<Trans>Reconnect email</Trans>
+							</Link>
+						) : mailConnectedCount === 0 && !hideConnectEmail ? (
+							<Link
+								to="/dashboard/settings/preferences"
+								hash="mail-sync"
+								className="touch-target relative font-medium text-accent-text hover:underline"
 							>
 								<Trans>Connect email</Trans>
 							</Link>
-						)}
-						<Link to="/dashboard/career/schedules" className="font-medium text-accent-text hover:underline">
+						) : null}
+						<Link
+							to="/dashboard/career/schedules"
+							className="touch-target relative font-medium text-accent-text hover:underline"
+						>
 							<Trans>Schedules</Trans>
 						</Link>
 					</span>
@@ -1105,28 +1364,19 @@ export function NeedsYou({
 	);
 }
 
-/** Row controls that take the caret's place on hover and keyboard focus; touch screens always show them. */
-function HoverActions({ children }: { children: ReactNode }) {
-	return (
-		<span className="pointer-events-none relative z-10 flex shrink-0 items-center gap-3.5 opacity-0 group-focus-within/row:pointer-events-auto group-focus-within/row:opacity-100 group-hover/row:pointer-events-auto group-hover/row:opacity-100 pointer-coarse:pointer-events-auto pointer-coarse:opacity-100">
-			{children}
-		</span>
-	);
-}
-
-function RowCaret() {
-	return (
-		<Icon
-			name="caret-right"
-			size={18}
-			className="pointer-events-none absolute end-0 text-ink-3 group-focus-within/row:opacity-0 group-hover/row:opacity-0 pointer-coarse:hidden"
-		/>
-	);
-}
-
 // ---- Coming up Tile ----
 
-export function ComingUp({ now, tile = false }: { now: Date; tile?: boolean }) {
+export function ComingUp({
+	now,
+	tile = false,
+	excludeInterviewId,
+	hasApplications,
+}: {
+	now: Date;
+	tile?: boolean;
+	excludeInterviewId?: string | undefined;
+	hasApplications?: boolean | undefined;
+}) {
 	const { format, plainTime, timeZone } = useCareerTime();
 	const applications = useQuery(applicationsListQueryOptions());
 	const offers = useQuery(savedOffersQueryOptions());
@@ -1137,12 +1387,15 @@ export function ComingUp({ now, tile = false }: { now: Date; tile?: boolean }) {
 			enabled: false,
 		},
 	);
+	const hasAnyApplications = hasApplications ?? (applications.data?.length ?? 0) > 0;
 	const appEvents = upcomingApplicationEvents(
 		applications.data ?? [],
 		offers.data ? latestOfferHints(offers.data) : undefined,
 		now,
 		timeZone,
-	).filter((event) => event.kind !== "follow-up");
+	)
+		.filter((event) => event.kind !== "follow-up")
+		.filter((event) => !(event.kind === "interview" && event.interview.id === excludeInterviewId));
 
 	type AgendaItem =
 		| { source: "app"; key: string; at: Date; event: (typeof appEvents)[number] }
@@ -1168,7 +1421,7 @@ export function ComingUp({ now, tile = false }: { now: Date; tile?: boolean }) {
 	return (
 		<section
 			aria-labelledby="coming-up"
-			className={cn(tile && "flex h-full flex-col rounded-xl border border-line bg-surface p-5")}
+			className={cn(tile && "flex flex-col rounded-xl border border-line bg-surface p-5")}
 		>
 			<SectionHeading
 				id="coming-up"
@@ -1176,7 +1429,11 @@ export function ComingUp({ now, tile = false }: { now: Date; tile?: boolean }) {
 				className={cn(tile && "pt-0")}
 				action={
 					combined.length > 0 && (
-						<Link to="/dashboard/applications" search={{ view: "calendar" }} className="inline-block hover:underline">
+						<Link
+							to="/dashboard/applications"
+							search={{ view: "calendar" }}
+							className="touch-target relative inline-block hover:underline"
+						>
 							<Trans>Calendar</Trans>
 						</Link>
 					)
@@ -1185,9 +1442,17 @@ export function ComingUp({ now, tile = false }: { now: Date; tile?: boolean }) {
 				<Trans>Coming up</Trans>
 			</SectionHeading>
 			{combined.length === 0 ? (
-				<p className="max-w-[36ch] pt-1 text-[13px]/[18px] text-ink-3">
-					<Trans>Interviews, follow-ups and offer deadlines appear here once you save a job.</Trans>
-				</p>
+				<EmptyState
+					variant="compact"
+					title={<Trans>Nothing scheduled</Trans>}
+					description={
+						hasAnyApplications ? (
+							<Trans>No interviews or offer deadlines on your calendar.</Trans>
+						) : (
+							<Trans>Interviews and offer deadlines appear here once you save a job.</Trans>
+						)
+					}
+				/>
 			) : (
 				<List>
 					{combined.map((item) => {
@@ -1301,7 +1566,10 @@ function ApplicationsPipelineTile({ applications }: { applications: ApplicationS
 					<h3 id="applications-tile-heading" className="t-section-heading text-ink">
 						<Trans>Applications</Trans>
 					</h3>
-					<Link to="/dashboard/applications" className="text-sm font-medium text-accent-text hover:underline">
+					<Link
+						to="/dashboard/applications"
+						className="touch-target relative text-sm font-medium text-accent-text hover:underline"
+					>
 						<Trans>Open board</Trans>
 					</Link>
 				</div>
@@ -1321,7 +1589,11 @@ function ApplicationsPipelineTile({ applications }: { applications: ApplicationS
 						<Link
 							key={status}
 							to="/dashboard/applications"
-							className="inline-flex items-center gap-1.5 rounded-sm border border-line bg-bg px-2.5 py-1 text-xs text-ink-2 transition-colors duration-quick hover:border-line-2 hover:text-ink"
+							search={{ stage: status }}
+							className={cn(
+								"touch-target relative inline-flex items-center gap-1.5 rounded-sm border border-line bg-bg px-2.5 py-1 text-xs text-ink-2 transition-colors duration-quick hover:border-line-2 hover:text-ink",
+								stageCount === 0 && "opacity-60",
+							)}
 						>
 							<StageDot status={status}>{null}</StageDot>
 							<span>{label()}</span>
@@ -1345,7 +1617,10 @@ function PickUpTile({ documents }: { documents: DocumentSummary[] }) {
 					<h3 id="pick-up" className="t-section-heading text-ink">
 						<Trans>Pick up where you left off</Trans>
 					</h3>
-					<Link to="/dashboard/documents" className="text-sm font-medium text-accent-text hover:underline">
+					<Link
+						to="/dashboard/documents"
+						className="touch-target relative text-sm font-medium text-accent-text hover:underline"
+					>
 						<Trans>All documents</Trans>
 					</Link>
 				</div>

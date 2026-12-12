@@ -58,13 +58,20 @@ export function useMailNeedsYou() {
 }
 
 /**
- * The "Needs you" count on Today and on its place in the navigation; undefined until the list has loaded. Schedule
- * results are not counted: they are read, not owed, and Today shows them on their own.
+ * The "Needs you" count on Today and on its place in the navigation; undefined until the list has loaded. Includes
+ * unread schedule results because Today renders them inline inside the Needs you list.
  */
 export function useNeedsYouCount() {
 	const now = useNow();
 	const { query, attention } = useApplicationsNeedingAttention(now);
 	const mail = useMailNeedsYou();
+	const notifications = useQuery(
+		orpc.career?.notifications?.queryOptions({ input: {} }) ?? {
+			queryKey: ["career", "notifications"],
+			queryFn: () => Promise.resolve([]),
+			enabled: false,
+		},
+	);
 	if (!query.data) return undefined;
 	const inquiryAppIds = new Set(
 		(mail.inquiries.data ?? []).flatMap((event) => (event.applicationId ? [event.applicationId] : [])),
@@ -72,5 +79,6 @@ export function useNeedsYouCount() {
 	const deduplicatedAppCount = attention.filter(
 		({ application, step }) => !(step.kind === "no-reply" && inquiryAppIds.has(application.id)),
 	).length;
-	return deduplicatedAppCount + mail.count;
+	const unreadNotificationsCount = (notifications.data ?? []).filter((row) => !row.readAt).length;
+	return deduplicatedAppCount + mail.count + unreadNotificationsCount;
 }

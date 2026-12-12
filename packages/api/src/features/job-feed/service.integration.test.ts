@@ -504,4 +504,27 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 			check.mockRestore();
 		}
 	});
+
+	it("excludes postings matching an already-tracked application by normalized company and role even without sourceUrl", async () => {
+		await sync.ingestJobPostingsBatch({
+			postings: [
+				{
+					...posting("dedup-company-role"),
+					company: "Acme Corp",
+					title: "Senior Platform Engineer",
+				},
+			],
+		});
+		expect((await service.recommended("alice", { limit: 20 })).map((row) => row.company)).toContain("Acme Corp");
+		await getDb().insert(tables.application).values({
+			userId: "alice",
+			company: "  acme   corp ",
+			role: "senior platform engineer",
+			status: "interview",
+			sourceUrl: null,
+		});
+		expect(await service.recommended("alice", { limit: 20 })).toHaveLength(0);
+		// Other users still see the public posting.
+		expect(await service.recommended("bob", { limit: 20 })).toHaveLength(1);
+	});
 });

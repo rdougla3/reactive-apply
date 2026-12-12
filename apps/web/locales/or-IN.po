@@ -1107,6 +1107,10 @@ msgstr "{active} ସକ୍ରିୟ"
 msgid "{activeFacts, plural, one {# fact} other {# facts}}"
 msgstr "{activeFacts, plural, one {# ତଥ୍ୟ} other {# ତଥ୍ୟ}}"
 
+#: src/features/career/today.tsx
+msgid "{activeScheduleCount, plural, one {# schedule active} other {# schedules active}}"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "{added, plural, one {# new or reworded sentence} other {# new or reworded sentences}}"
 msgstr "{added, plural, one {# ନୂତନ କିମ୍ବା ପୁନଃଶବ୍ଦାଙ୍କିତ ବାକ୍ୟ} other {# ନୂତନ କିମ୍ବା ପୁନଃଶବ୍ଦାଙ୍କିତ ବାକ୍ୟ}}"
@@ -3135,11 +3139,6 @@ msgstr "ବାମକୁ ସଜାନ୍ତୁ"
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Align right"
 msgstr "ଡାହାଣକୁ ସଜାନ୍ତୁ"
-
-#. placeholder {0}: overlap.slice(0, 3).join(", ")
-#: src/features/job-feed/format.ts
-msgid "Aligns with {0} in your profile."
-msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "all"
@@ -7054,10 +7053,6 @@ msgstr "କ୍ରସ୍-କାର୍ଯ୍ୟକ୍ଷମ ନେତୃତ୍ୱ 
 msgid "CSV data"
 msgstr "CSV ତଥ୍ୟ |"
 
-#: src/features/job-feed/format.ts
-msgid "Curated from {source} for your role discovery feed."
-msgstr ""
-
 #: src/features/job-feed/opportunities-section.tsx
 msgid "Curated roles that match your experience, goals, and preferences."
 msgstr ""
@@ -9046,6 +9041,11 @@ msgstr "ତଥ୍ୟ ଫିଲ୍ଟର୍ କରନ୍ତୁ"
 msgid "Filter templates"
 msgstr "ଟେମ୍ପ୍ଲେଟ୍ ଫିଲ୍ଟର୍ କରନ୍ତୁ"
 
+#. placeholder {0}: getStageLabel(stage)
+#: src/routes/dashboard/applications/index.tsx
+msgid "Filtered to stage: <0>{0}</0>"
+msgstr ""
+
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
 msgid "Finance"
@@ -9136,6 +9136,11 @@ msgstr "ପେଜ୍ ପ୍ରସ୍ଥରେ ଫିଟ୍ କରନ୍ତୁ"
 #: src/features/resume/editor/chrome.tsx
 msgid "Fit page to window"
 msgstr "ପେଜ୍ ୱିଣ୍ଡୋରେ ଫିଟ୍ କରନ୍ତୁ"
+
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Fits {0}"
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Fix the date"
@@ -9429,7 +9434,7 @@ msgstr ""
 
 #. placeholder {0}: job.discoveredVia
 #: src/features/job-feed/format.ts
-msgid "Found through {0}."
+msgid "Found via {0}"
 msgstr ""
 
 #: src/features/homepage/page.tsx
@@ -9919,6 +9924,11 @@ msgctxt "Fold an edit card"
 msgid "Hide"
 msgstr "ଲୁଚାନ୍ତୁ"
 
+#. placeholder {0}: i18n.number(readCount)
+#: src/features/career/today.tsx
+msgid "Hide {0} read"
+msgstr ""
+
 #: src/features/resume/share/share-panel.tsx
 msgid "Hide contact details"
 msgstr "ଯୋଗାଯୋଗ ବିବରଣୀ ଲୁଚାନ୍ତୁ"
@@ -9949,10 +9959,6 @@ msgstr "ଅନୁମତି ଲୁଚାନ୍ତୁ"
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Hide photo"
 msgstr "ଫଟୋ ଲୁଚାନ୍ତୁ"
-
-#: src/features/career/today.tsx
-msgid "Hide read"
-msgstr "ପଢ଼ାଯାଇଥିବା ଲୁଚାନ୍ତୁ"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Hide the photo"
@@ -10577,8 +10583,8 @@ msgid "Interviewer"
 msgstr "ସାକ୍ଷାତକାର"
 
 #: src/features/career/today.tsx
-msgid "Interviews, follow-ups and offer deadlines appear here once you save a job."
-msgstr "ଆପଣ ଏକ ଚାକିରି ସେଭ୍ କଲେ ସାକ୍ଷାତକାର, ଫଲୋ-ଅପ୍ ଓ ଅଫର୍ ସମୟସୀମା ଏଠାରେ ଦେଖାଯିବ।"
+msgid "Interviews and offer deadlines appear here once you save a job."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Is equity part of the offer?"
@@ -12189,6 +12195,10 @@ msgstr "ଏହି ଚାକିରି ପୋଷ୍ଟିଂ ସହିତ ମେ�
 msgid "Matched"
 msgstr ""
 
+#: src/features/job-feed/format.ts
+msgid "Matched from {source}"
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/job-feed/recommended-feed.tsx
 msgid "Matched jobs"
@@ -12208,20 +12218,23 @@ msgstr ""
 msgid "Matched target role “Systems Engineer”, Remote preference, and Distributed Systems tags."
 msgstr ""
 
-#. placeholder {0}: matches.slice(0, 2).join(", ")
-#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#. placeholder {0}: matches.slice(0, 3).join(" · ")
 #: src/features/job-feed/format.ts
-msgid "Matches {0}, with overlap on {1}."
+msgid "Matches {0}"
+msgstr ""
+
+#: src/features/job-feed/format.ts
+msgid "Matches {summary}"
+msgstr ""
+
+#. placeholder {0}: extras.join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {summary} · {0}"
 msgstr ""
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "ରେଜୁମ୍ ({summary}) ସହିତ ମେଳ ଖାଉଛି |"
-
-#. placeholder {0}: matches.slice(0, 3).join(", ")
-#: src/features/job-feed/format.ts
-msgid "Matches your preferences for {0}."
-msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/recommended-feed.tsx
@@ -13223,6 +13236,10 @@ msgstr "କୌଣସି ସାକ୍ଷାତକାର ଯୋଡାଯାଇନ�
 msgid "No interview scheduled"
 msgstr "କୌଣସି ସାକ୍ଷାତକାର ସମୟସୂଚୀବଦ୍ଧ ନାହିଁ"
 
+#: src/features/career/today.tsx
+msgid "No interviews or offer deadlines on your calendar."
+msgstr ""
+
 #: src/features/documents/new-document-dialog.tsx
 msgid "No job yet"
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ କ job ଣସି କାମ ନାହିଁ |"
@@ -13785,6 +13802,10 @@ msgstr "ଏପର୍ଯ୍ୟନ୍ତ ପେଜରେ କିଛି ନାହି
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Nothing recorded as sent."
 msgstr "ପଠାଯାଇଛି ବୋଲି କିଛି ଟିପା ହୋଇନାହିଁ।"
+
+#: src/features/career/today.tsx
+msgid "Nothing scheduled"
+msgstr ""
 
 #: src/features/applications/components/calendar-view.tsx
 msgid "Nothing scheduled yet."
@@ -16167,9 +16188,13 @@ msgstr ""
 msgid "Recommended"
 msgstr "ସୁପାରିସ କରାଯାଇଥିବା"
 
-#. placeholder {0}: isolate(conn.email)
+#. placeholder {0}: formatMailboxLabel(conn.email)
 #: src/features/career/today.tsx
 msgid "Reconnect {0}"
+msgstr ""
+
+#: src/features/career/today.tsx
+msgid "Reconnect email"
 msgstr ""
 
 #: src/features/settings/applicant-integrations.tsx
@@ -16449,6 +16474,10 @@ msgstr "ରିମୋଟ୍"
 msgid "Remote (0)"
 msgstr "ରିମୋଟ୍ (0)"
 
+#: src/features/job-feed/format.ts
+msgid "Remote match from {source}"
+msgstr ""
+
 #: src/features/career/career-page.tsx
 #: src/features/career/knowledge/preferences.tsx
 msgid "remote only"
@@ -16460,10 +16489,6 @@ msgstr "କେବଳ ରିମୋଟ୍"
 #: src/features/job-feed/roles-page.tsx
 msgid "Remote only"
 msgstr "କେବଳ ରିମୋଟ୍"
-
-#: src/features/job-feed/format.ts
-msgid "Remote role from {source} matching your discovery filters."
-msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Remote, Hybrid, a city…"
@@ -21507,6 +21532,10 @@ msgstr ""
 msgid "Today → Matched jobs (PostgreSQL GIN ranked)"
 msgstr ""
 
+#: src/features/career/today.tsx
+msgid "Today status"
+msgstr ""
+
 #. placeholder {0}: time(item.createdAt)
 #: src/features/career/workspace/saved.tsx
 msgid "today, {0}"
@@ -23860,6 +23889,10 @@ msgstr "ସେଭ୍ ହୋଇଥିବା ସଂସ୍କରଣ ଲୋଡ୍ �
 #: src/features/resume/editor/save-status.tsx
 msgid "Your edits will be kept as a separate resume in Documents before loading the saved version."
 msgstr "ସେଭ୍ ହୋଇଥିବା ସଂସ୍କରଣ ଲୋଡ୍ କରିବା ପୂର୍ବରୁ ଆପଣଙ୍କ ସମ୍ପାଦନ ଡକ୍ୟୁମେଣ୍ଟ୍‌ରେ ଏକ ଅଲଗା ରେଜ୍ୟୁମେ ଭାବରେ ରଖାଯିବ।"
+
+#: src/features/career/today.tsx
+msgid "your email account"
+msgstr ""
 
 #: src/routes/builder/letter/-components/letter-shell.tsx
 msgid "Your email address changed on the resume. The letter updated too."

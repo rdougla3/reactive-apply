@@ -174,3 +174,59 @@ it("folds unmatched receipts, inquiries, calendar invites, and direct inbox link
 	fireEvent.click(screen.getByRole("button", { name: "Done" }));
 	await waitFor(() => expect(mocks.setHandled).toHaveBeenCalledWith({ eventId: "inquiry-1", handled: true }));
 });
+
+it("counts unread notifications in Needs you, sanitizes unreadable mailbox fallback, and renders truthful Coming up empty copy", async () => {
+	mocks.pending.mockResolvedValue([]);
+	mocks.inquiries.mockResolvedValue([]);
+	mocks.upcomingMail.mockResolvedValue([]);
+	mocks.connections.mockResolvedValue([
+		{
+			id: "conn-1",
+			provider: "gmail",
+			email: "unreadable-mailbox",
+			status: "reauth_required",
+			lookbackDays: 7,
+			backfillRequestedDays: null,
+			lastSyncedAt: null,
+			lastError: "expired",
+		},
+	]);
+
+	const now = new Date("2026-12-10T12:00:00Z");
+	render(
+		<I18nProvider i18n={i18n}>
+			<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+				<NeedsYou
+					now={now}
+					tile
+					unreadNotifications={1}
+					notifications={[
+						{
+							id: "n-1",
+							userId: "user-1",
+							key: "sched:1",
+							title: "Career schedule needs attention",
+							body: "This schedule failed.",
+							url: "/dashboard/career/schedules",
+							readAt: null,
+							emailedAt: null,
+							emailAttemptedAt: null,
+							createdAt: new Date("2026-12-10T11:00:00Z"),
+							updatedAt: new Date("2026-12-10T11:00:00Z"),
+							applicationId: null,
+							notice: { type: "schedule-failed", reason: "failed" },
+						},
+					]}
+				/>
+				<ComingUp now={now} tile hasApplications />
+			</QueryClientProvider>
+		</I18nProvider>,
+	);
+
+	expect(await screen.findByText("Reconnect your email account")).toBeTruthy();
+	expect(screen.queryByText(/unreadable-mailbox/)).toBeNull();
+	expect(screen.getByRole("link", { name: "Reconnect email" })).toBeTruthy();
+	// 1 reauth + 1 unread notification = 2 visible actionable rows
+	expect(screen.getByRole("heading", { name: /Needs you\s+2/ })).toBeTruthy();
+	expect(screen.getByText("No interviews or offer deadlines on your calendar.")).toBeTruthy();
+});

@@ -9,17 +9,22 @@ import {
 	formatSalaryShort,
 	formatWorkplaceLabel,
 	getOpportunityBadge,
+	shouldShowOpportunityBadge,
 } from "./format";
 import { client } from "@/api/client";
 import { getAccountScope } from "@/auth/session";
-import { Badge, Button, Card, Icon, IconButton, Monogram, SectionHeading, Text, showToast } from "@/ui";
+import { Badge, Button, Card, Icon, IconButton, Monogram, SectionHeading, Text, TextLink, showToast } from "@/ui";
 
 const monogram = (company: string) => {
 	const words = company.split(/\s+/).filter(Boolean);
 	return (words.length > 1 ? `${words[0]?.[0] ?? ""}${words[1]?.[0] ?? ""}` : company.slice(0, 2)).toUpperCase();
 };
 
-export function OpportunitiesSection() {
+type OpportunitiesSectionProps = {
+	hideWhenEmpty?: boolean;
+};
+
+export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSectionProps) {
 	const scope = getAccountScope();
 	const router = useRouter();
 	const cache = useQueryClient();
@@ -68,6 +73,9 @@ export function OpportunitiesSection() {
 
 	const newCount = jobs.data?.filter((job) => job.unseen && job.newToday).length ?? 0;
 	const featured = (jobs.data ?? []).slice(0, 3);
+	const showBadges = shouldShowOpportunityBadge(featured);
+
+	if (hideWhenEmpty && !jobs.isPending && !jobs.isError && featured.length === 0) return null;
 
 	return (
 		<>
@@ -119,8 +127,17 @@ export function OpportunitiesSection() {
 
 						return (
 							<Card key={job.id} gap={8} padding={18}>
-								<View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-									<Badge label={badge.label} tone="accent" icon={badge.kind === "new" ? "plus" : "target"} />
+								<View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+									{showBadges ? (
+										<Badge label={badge.label} tone="accent" icon={badge.kind === "new" ? "plus" : "target"} />
+									) : (
+										<View style={{ flexDirection: "row", alignItems: "center", gap: 8, flex: 1 }}>
+											<Monogram letters={monogram(job.company)} />
+											<Text variant="label" color="ink2" numberOfLines={1} style={{ flex: 1 }}>
+												{job.company}
+											</Text>
+										</View>
+									)}
 									<IconButton
 										icon="bookmark-simple"
 										size={36}
@@ -139,12 +156,14 @@ export function OpportunitiesSection() {
 
 								<Text variant="sheetTitle">{job.title}</Text>
 
-								<View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-									<Monogram letters={monogram(job.company)} />
-									<Text variant="label" color="ink2" numberOfLines={1} style={{ flex: 1 }}>
-										{job.company}
-									</Text>
-								</View>
+								{showBadges ? (
+									<View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+										<Monogram letters={monogram(job.company)} />
+										<Text variant="label" color="ink2" numberOfLines={1} style={{ flex: 1 }}>
+											{job.company}
+										</Text>
+									</View>
+								) : null}
 
 								<View style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 6 }}>
 									<Icon name={job.isRemote ? "desktop" : "globe-simple"} size={14} color="ink3" />
@@ -157,12 +176,17 @@ export function OpportunitiesSection() {
 									{buildOpportunityRationale(job)}
 								</Text>
 
-								<View style={{ flexDirection: "row", gap: 8, marginTop: 4 }}>
-									<Button
+								<View
+									style={{
+										flexDirection: "row",
+										alignItems: "center",
+										justifyContent: "space-between",
+										gap: 12,
+										marginTop: 4,
+									}}
+								>
+									<TextLink
 										label={t`View posting`}
-										size="sm"
-										tone="secondary"
-										grow
 										onPress={() => {
 											void refresh();
 											router.push({ pathname: "/roles", params: { job: job.id } });
@@ -173,7 +197,6 @@ export function OpportunitiesSection() {
 										size="sm"
 										tone="soft"
 										icon="pencil-simple"
-										grow
 										disabled={tailor.isPending}
 										onPress={() => tailor.mutate(job.id)}
 									/>

@@ -126,19 +126,25 @@ export function TodayMailNeedsRows({ mail, hasFollowingRows, timeZone }: TodayMa
 
 	return (
 		<>
-			{mail.reauth.map((conn, index) => (
-				<ListRow
-					key={`reauth:${conn.id}`}
-					wrapTitle
-					wrapSecondary
-					title={t`Reconnect ${conn.email}`}
-					secondary={t`Mail sync paused · sign in again to resume updates`}
-					leading={<Icon name="warning-circle" />}
-					trailing="caret"
-					last={isLastAt(index)}
-					onPress={() => router.push("/settings/applicant")}
-				/>
-			))}
+			{mail.reauth.map((conn, index) => {
+				const mailboxLabel =
+					conn.email === "unreadable-mailbox" || conn.email === "encrypted-mailbox"
+						? t`your email account`
+						: conn.email;
+				return (
+					<ListRow
+						key={`reauth:${conn.id}`}
+						wrapTitle
+						wrapSecondary
+						title={t`Reconnect ${mailboxLabel}`}
+						secondary={t`Mail sync paused · sign in again to resume updates`}
+						leading={<Icon name="warning-circle" color="warnText" />}
+						trailing="caret"
+						last={isLastAt(index)}
+						onPress={() => router.push("/settings/applicant")}
+					/>
+				);
+			})}
 			{mail.pending.map((event, index) => {
 				const company = event.detectedCompany ?? t`Unknown employer`;
 				const role = event.detectedRole ?? t`Application receipt`;

@@ -202,7 +202,10 @@ msgid "{0} applied"
 msgstr "{0} ಅರ್ಜಿ ಸಲ್ಲಿಸಲಾಗಿದೆ"
 
 #. placeholder {0}: app.role
+#. placeholder {0}: interviewLabel(hero.step.interview.kind)
 #. placeholder {1}: app.company
+#. placeholder {1}: hero.application.company
+#: src/features/today/screen.tsx
 #: src/features/workspace/FitScreen.tsx
 msgid "{0} at {1}"
 msgstr "{1} ನಲ್ಲಿ {0}"
@@ -1045,11 +1048,6 @@ msgstr "AI ಪೂರೈಕೆದಾರರನ್ನು ಲೋಡ್ ಮಾಡಲ�
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · ಉತ್ಪನ್ನ ವಿನ್ಯಾಸಕ · Lisbon"
 
-#. placeholder {0}: overlap.slice(0, 3).join(", ")
-#: src/features/job-feed/format.ts
-msgid "Aligns with {0} in your profile."
-msgstr ""
-
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "All"
 msgstr "ಎಲ್ಲಾ"
@@ -1473,6 +1471,7 @@ msgid "behavioral"
 msgstr "ವರ್ತನೆ"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Behavioral interview"
 msgstr "ವರ್ತನಾ ಸಂದರ್ಶನ"
 
@@ -2657,10 +2656,6 @@ msgstr ""
 msgid "Creating resume"
 msgstr "ರೆಸ್ಯೂಮೆ ರಚಿಸಲಾಗುತ್ತಿದೆ"
 
-#: src/features/job-feed/format.ts
-msgid "Curated from {source} for your role discovery feed."
-msgstr ""
-
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Curated roles matched to your preferences"
 msgstr ""
@@ -3515,6 +3510,11 @@ msgstr "ಈ ಉದ್ಯೋಗದ ಹೊಂದಾಣಿಕೆ ಪರಿಶೀಲ
 msgid "Fit to one page"
 msgstr "ಒಂದು ಪುಟಕ್ಕೆ ಹೊಂದಿಸಿ"
 
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Fits {0}"
+msgstr ""
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Fits on one page"
 msgstr "ಒಂದು ಪುಟಕ್ಕೆ ಹೊಂದುತ್ತದೆ"
@@ -3642,7 +3642,7 @@ msgstr ""
 
 #. placeholder {0}: job.discoveredVia
 #: src/features/job-feed/format.ts
-msgid "Found through {0}."
+msgid "Found via {0}"
 msgstr ""
 
 #: src/features/builder/design/presets.ts
@@ -4680,21 +4680,28 @@ msgstr "ನನ್ನ ರೆಸ್ಯೂಮೆ ಹೊಂದಿಸಿ"
 msgid "Matched"
 msgstr ""
 
+#: src/features/job-feed/format.ts
+msgid "Matched from {source}"
+msgstr ""
+
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr ""
 
-#. placeholder {0}: matches.slice(0, 2).join(", ")
-#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#. placeholder {0}: matches.slice(0, 3).join(" · ")
 #: src/features/job-feed/format.ts
-msgid "Matches {0}, with overlap on {1}."
+msgid "Matches {0}"
 msgstr ""
 
-#. placeholder {0}: matches.slice(0, 3).join(", ")
 #: src/features/job-feed/format.ts
-msgid "Matches your preferences for {0}."
+msgid "Matches {summary}"
+msgstr ""
+
+#. placeholder {0}: extras.join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {summary} · {0}"
 msgstr ""
 
 #. placeholder {0}: job.matches.join(" · ")
@@ -5633,6 +5640,7 @@ msgid "onsite"
 msgstr "ನೇರವಾಗಿ"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Onsite interview"
 msgstr "ನೇರ ಸಂದರ್ಶನ"
 
@@ -6381,9 +6389,12 @@ msgstr "ಇತ್ತೀಚಿನ ಹುಡುಕಾಟಗಳು"
 msgid "Recipient"
 msgstr "ಸ್ವೀಕೃತದಾರ"
 
-#. placeholder {0}: conn.email
 #: src/features/today/mail.tsx
-msgid "Reconnect {0}"
+msgid "Reconnect {mailboxLabel}"
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Reconnect email"
 msgstr ""
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
@@ -6488,14 +6499,14 @@ msgstr "ಜ್ಞಾಪನೆ"
 msgid "Remote"
 msgstr "ರಿಮೋಟ್"
 
+#: src/features/job-feed/format.ts
+msgid "Remote match from {source}"
+msgstr ""
+
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Remote only"
 msgstr "ರಿಮೋಟ್ ಮಾತ್ರ"
-
-#: src/features/job-feed/format.ts
-msgid "Remote role from {source} matching your discovery filters."
-msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
@@ -7849,11 +7860,6 @@ msgstr "ತಾಂತ್ರಿಕ"
 #: src/features/today/screen.tsx
 msgid "Technical interview"
 msgstr "ತಾಂತ್ರಿಕ ಸಂದರ್ಶನ"
-
-#. placeholder {0}: hero.application.company
-#: src/features/today/screen.tsx
-msgid "Technical interview at {0}"
-msgstr "{0} ನಲ್ಲಿ ತಾಂತ್ರಿಕ ಸಂದರ್ಶನ"
 
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Tell me about a piece of work you're proud of. What was your part in it, and how did you measure success?"
@@ -9267,6 +9273,10 @@ msgstr "ನಿಮ್ಮ ಡೇಟಾ"
 #: src/features/public/ats-messages.ts
 msgid "Your dates are written several different ways."
 msgstr "ನಿಮ್ಮ ದಿನಾಂಕಗಳನ್ನು ಹಲವಾರು ವಿಭಿನ್ನ ರೀತಿಗಳಲ್ಲಿ ಬರೆಯಲಾಗಿದೆ."
+
+#: src/features/today/mail.tsx
+msgid "your email account"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Your email address is broken across pieces of text."

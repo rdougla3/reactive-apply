@@ -18,6 +18,7 @@ import {
 	useCareerSchedules,
 	useDataBackend,
 	useDocuments,
+	useSetupDismissed,
 	useToday,
 	useTravelNotice,
 } from "@/data";
@@ -55,6 +56,21 @@ const monogram = (company: string) => {
 	return (words.length > 1 ? `${words[0]?.[0] ?? ""}${words[1]?.[0] ?? ""}` : company.slice(0, 2)).toUpperCase();
 };
 
+const interviewLabel = (kind: string) => {
+	switch (kind) {
+		case "screening":
+			return t`Screening call`;
+		case "technical":
+			return t`Technical interview`;
+		case "behavioral":
+			return t`Behavioral interview`;
+		case "onsite":
+			return t`Onsite interview`;
+		default:
+			return t`Interview`;
+	}
+};
+
 type FirstRunPartProps = { index: number; children: ReactNode };
 function FirstRunPart({ index, children }: FirstRunPartProps) {
 	const style = useFadeUp({
@@ -75,7 +91,7 @@ export function TodayScreen() {
 	const [selectingRoles, setSelectingRoles] = useState(false);
 	const [selectedRoles, setSelectedRoles] = useState<string[]>([]);
 	const [roleId, setRoleId] = useState<string>();
-	const [setupDismissed, setSetupDismissed] = useState(false);
+	const setupDismissed = useSetupDismissed();
 	const selectedRole = today.model.newRoles.find((role) => role.id === roleId);
 	const documents = useDocuments();
 	const account = useAccount();
@@ -152,6 +168,7 @@ export function TodayScreen() {
 		: fake
 			? (steps.find((item) => item.application.id === "lumen") ?? chooseHero(steps, today.now))
 			: today.model.hero;
+	const heroInterviewId = hero?.step.kind === "interview" ? hero.step.interview.id : undefined;
 	const inquiryAppIds = new Set(mail.inquiries.flatMap((event) => (event.applicationId ? [event.applicationId] : [])));
 	const needs = (
 		upToDate
@@ -163,7 +180,7 @@ export function TodayScreen() {
 	const upcoming = upToDate ? [] : fake ? steps.filter((item) => item.step.kind === "interview") : today.model.comingUp;
 	const combinedUpcoming = [
 		...upcoming.flatMap((entry) =>
-			entry.step.kind === "interview"
+			entry.step.kind === "interview" && entry.step.interview.id !== heroInterviewId
 				? [
 						{
 							kind: "app" as const,
@@ -423,11 +440,11 @@ export function TodayScreen() {
 								))}
 							</>
 						) : null}
-						{!fake && session.status === "signed-in" && <OpportunitiesSection />}
+						{!fake && session.status === "signed-in" && <OpportunitiesSection hideWhenEmpty />}
 					</>
 				) : (
 					<>
-						{!fake && hasResume && !setupDismissed && remainingSetupSteps.length > 0 ? (
+						{!fake && hasResume && !setupDismissed.dismissed && remainingSetupSteps.length > 0 ? (
 							<Card style={{ marginHorizontal: 24, marginTop: 16 }} padding={16} gap={8}>
 								<View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
 									<View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
@@ -437,7 +454,12 @@ export function TodayScreen() {
 											{t`· When you're ready`}
 										</Text>
 									</View>
-									<IconButton icon="x" size={36} label={t`Dismiss setup`} onPress={() => setSetupDismissed(true)} />
+									<IconButton
+										icon="x"
+										size={36}
+										label={t`Dismiss setup`}
+										onPress={() => void setupDismissed.dismiss()}
+									/>
 								</View>
 								<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
 									{remainingSetupSteps.map((step) => (
@@ -459,7 +481,7 @@ export function TodayScreen() {
 								stage={hero.application.status}
 								title={
 									hero.step.kind === "interview"
-										? t`Technical interview at ${hero.application.company}`
+										? t`${interviewLabel(hero.step.interview.kind)} at ${hero.application.company}`
 										: hero.step.kind === "offer"
 											? t`Reply to ${hero.application.company}`
 											: t`Follow up with ${hero.application.company}`
@@ -602,7 +624,16 @@ export function TodayScreen() {
 								<Text variant="caption" color="ink3">
 									{`${mailSummary} · ${scheduleSummary}`}
 								</Text>
-								<TextLink label={t`Schedules`} variant="linkSmall" onPress={() => router.push("/career")} />
+								<View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+									{mail.reauth.length > 0 ? (
+										<TextLink
+											label={t`Reconnect email`}
+											variant="linkSmall"
+											onPress={() => router.push("/settings/applicant")}
+										/>
+									) : null}
+									<TextLink label={t`Schedules`} variant="linkSmall" onPress={() => router.push("/career")} />
+								</View>
 							</View>
 						) : null}
 
@@ -628,7 +659,7 @@ export function TodayScreen() {
 											wrapSecondary
 											key={item.key}
 											title={item.entry.application.company}
-											secondary={`${item.entry.step.interview.kind === "screening" ? t`Screening call` : t`Technical interview`} · ${time(item.entry.step.at)}`}
+											secondary={`${interviewLabel(item.entry.step.interview.kind)} · ${time(item.entry.step.at)}`}
 											leading={
 												<RowDate
 													day={format(item.entry.step.at, { weekday: "short" })}
@@ -743,7 +774,7 @@ export function TodayScreen() {
 											<Chip
 												key={stage}
 												label={`${stageLabel(stage)} ${stageCounts.get(stage) ?? 0}`}
-												onPress={() => router.push("/applications")}
+												onPress={() => router.push({ pathname: "/applications", params: { stage } })}
 											/>
 										))}
 									</View>

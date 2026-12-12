@@ -202,7 +202,10 @@ msgid "{0} applied"
 msgstr "{0} applied"
 
 #. placeholder {0}: app.role
+#. placeholder {0}: interviewLabel(hero.step.interview.kind)
 #. placeholder {1}: app.company
+#. placeholder {1}: hero.application.company
+#: src/features/today/screen.tsx
 #: src/features/workspace/FitScreen.tsx
 msgid "{0} at {1}"
 msgstr "{0} at {1}"
@@ -1045,11 +1048,6 @@ msgstr "AI providers couldn't be loaded. Reload to try again."
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · Product designer · Lisbon"
 
-#. placeholder {0}: overlap.slice(0, 3).join(", ")
-#: src/features/job-feed/format.ts
-msgid "Aligns with {0} in your profile."
-msgstr "Aligns with {0} in your profile."
-
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "All"
 msgstr "All"
@@ -1473,6 +1471,7 @@ msgid "behavioral"
 msgstr "behavioral"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Behavioral interview"
 msgstr "Behavioral interview"
 
@@ -2657,10 +2656,6 @@ msgstr "Created by Amruth Pillai and its contributors. MIT licensed."
 msgid "Creating resume"
 msgstr "Creating resume"
 
-#: src/features/job-feed/format.ts
-msgid "Curated from {source} for your role discovery feed."
-msgstr "Curated from {source} for your role discovery feed."
-
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Curated roles matched to your preferences"
 msgstr "Curated roles matched to your preferences"
@@ -3515,6 +3510,11 @@ msgstr "Fit checks, briefings, practice and drafts for this job are kept here."
 msgid "Fit to one page"
 msgstr "Fit to one page"
 
+#. placeholder {0}: overlap.slice(0, 3).join(", ")
+#: src/features/job-feed/format.ts
+msgid "Fits {0}"
+msgstr "Fits {0}"
+
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Fits on one page"
 msgstr "Fits on one page"
@@ -3642,8 +3642,8 @@ msgstr "Found through {0}"
 
 #. placeholder {0}: job.discoveredVia
 #: src/features/job-feed/format.ts
-msgid "Found through {0}."
-msgstr "Found through {0}."
+msgid "Found via {0}"
+msgstr "Found via {0}"
 
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
@@ -4680,22 +4680,29 @@ msgstr "Match my resume"
 msgid "Matched"
 msgstr "Matched"
 
+#: src/features/job-feed/format.ts
+msgid "Matched from {source}"
+msgstr "Matched from {source}"
+
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Matched jobs"
 msgstr "Matched jobs"
 
-#. placeholder {0}: matches.slice(0, 2).join(", ")
-#. placeholder {1}: overlap.slice(0, 2).join(", ")
+#. placeholder {0}: matches.slice(0, 3).join(" · ")
 #: src/features/job-feed/format.ts
-msgid "Matches {0}, with overlap on {1}."
-msgstr "Matches {0}, with overlap on {1}."
+msgid "Matches {0}"
+msgstr "Matches {0}"
 
-#. placeholder {0}: matches.slice(0, 3).join(", ")
 #: src/features/job-feed/format.ts
-msgid "Matches your preferences for {0}."
-msgstr "Matches your preferences for {0}."
+msgid "Matches {summary}"
+msgstr "Matches {summary}"
+
+#. placeholder {0}: extras.join(", ")
+#: src/features/job-feed/format.ts
+msgid "Matches {summary} · {0}"
+msgstr "Matches {summary} · {0}"
 
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/feed.tsx
@@ -5633,6 +5640,7 @@ msgid "onsite"
 msgstr "onsite"
 
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Onsite interview"
 msgstr "Onsite interview"
 
@@ -6381,10 +6389,13 @@ msgstr "Recent searches"
 msgid "Recipient"
 msgstr "Recipient"
 
-#. placeholder {0}: conn.email
 #: src/features/today/mail.tsx
-msgid "Reconnect {0}"
-msgstr "Reconnect {0}"
+msgid "Reconnect {mailboxLabel}"
+msgstr "Reconnect {mailboxLabel}"
+
+#: src/features/today/screen.tsx
+msgid "Reconnect email"
+msgstr "Reconnect email"
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Reconnect required"
@@ -6488,14 +6499,14 @@ msgstr "Reminder"
 msgid "Remote"
 msgstr "Remote"
 
+#: src/features/job-feed/format.ts
+msgid "Remote match from {source}"
+msgstr "Remote match from {source}"
+
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Remote only"
 msgstr "Remote only"
-
-#: src/features/job-feed/format.ts
-msgid "Remote role from {source} matching your discovery filters."
-msgstr "Remote role from {source} matching your discovery filters."
 
 #: src/features/documents/trash.tsx
 msgid "Removal date: {date}"
@@ -7849,11 +7860,6 @@ msgstr "technical"
 #: src/features/today/screen.tsx
 msgid "Technical interview"
 msgstr "Technical interview"
-
-#. placeholder {0}: hero.application.company
-#: src/features/today/screen.tsx
-msgid "Technical interview at {0}"
-msgstr "Technical interview at {0}"
 
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Tell me about a piece of work you're proud of. What was your part in it, and how did you measure success?"
@@ -9267,6 +9273,10 @@ msgstr "Your data"
 #: src/features/public/ats-messages.ts
 msgid "Your dates are written several different ways."
 msgstr "Your dates are written several different ways."
+
+#: src/features/today/mail.tsx
+msgid "your email account"
+msgstr "your email account"
 
 #: src/features/public/ats-messages.ts
 msgid "Your email address is broken across pieces of text."

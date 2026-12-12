@@ -4,10 +4,14 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { legacyDocumentsSearch } from "./-documents-search";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { PhoneHeaderActions } from "@/components/layout/phone-header-actions";
+import { applicationsListQueryOptions } from "@/features/applications/queries";
 import { useOverlayHistory } from "@/features/career/hooks";
 import { useCareerTime, useNow, ZoneNamedOnPage } from "@/features/career/shared";
 import { TodayPage, TodayTimezoneNote } from "@/features/career/today";
+import { orpc } from "@/libs/orpc/client";
 import { getPageTitle } from "@/libs/seo";
+
+const TODAY_LOADER_WAIT_MS = 600;
 
 export const Route = createFileRoute("/dashboard/")({
 	head: () => ({ meta: [{ title: getPageTitle(t`Today`) }] }),
@@ -22,6 +26,20 @@ export const Route = createFileRoute("/dashboard/")({
 	},
 	beforeLoad: ({ search }) => {
 		if (search.documents) throw redirect({ to: "/dashboard/documents", search: search.documents, replace: true });
+	},
+	loader: async ({ context }) => {
+		const queries = [
+			context.queryClient.ensureQueryData(orpc.career.notifications.queryOptions({ input: {} })),
+			context.queryClient.ensureQueryData(orpc.documents.list.queryOptions({ input: { sort: "edited", limit: 2 } })),
+			context.queryClient.ensureQueryData(applicationsListQueryOptions()),
+			...(orpc.jobFeed?.recommended
+				? [context.queryClient.ensureQueryData(orpc.jobFeed.recommended.queryOptions({ input: { limit: 6 } }))]
+				: []),
+		];
+		await Promise.race([
+			Promise.allSettled(queries),
+			new Promise((resolve) => setTimeout(resolve, TODAY_LOADER_WAIT_MS)),
+		]);
 	},
 	component: RouteComponent,
 });

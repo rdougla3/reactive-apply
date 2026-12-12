@@ -88,7 +88,7 @@ test("new accounts can triage mail on Today, explore postings in Roles, and open
 			await expect(link).toHaveAttribute("href", item.href);
 		}
 		await expect(
-			page.getByText("Interviews, follow-ups and offer deadlines appear here once you save a job.", { exact: true }),
+			page.getByText("Interviews and offer deadlines appear here once you save a job.", { exact: true }),
 		).toBeVisible();
 		await ready.getByRole("link", { name: /^Connect your email/ }).click();
 		await page.waitForURL("**/dashboard/settings/preferences#mail-sync");

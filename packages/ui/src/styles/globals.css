@@ -261,6 +261,11 @@
 		outline-offset: 2px;
 	}
 
+	/* Static programmatic focus targets (NavigationFocus h1 / skip-link main) keep AT focus without painting a box. */
+	:where(h1, main)[tabindex="-1"]:focus-visible {
+		outline: none;
+	}
+
 	/* The browser's own ring too: its default style would otherwise take over. */
 	[data-pointer] :focus-visible {
 		outline: none;

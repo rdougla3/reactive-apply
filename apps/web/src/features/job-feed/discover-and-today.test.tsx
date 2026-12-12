@@ -193,3 +193,47 @@ it("unifies Career role preferences on Roles and auto-expands a focused posting"
 	expect(screen.getByText("Build resilient edge infrastructure.")).toBeTruthy();
 	expect(mocks.markSeen).toHaveBeenCalledWith({ ids: ["job-1"] });
 });
+
+it("hides OpportunitiesSection when hideWhenEmpty is enabled and feed is empty, and suppresses uniform Strong match badges", async () => {
+	mocks.jobs.mockResolvedValueOnce([]);
+	wrap(<OpportunitiesSection hideWhenEmpty />);
+	await waitFor(() => expect(mocks.jobs).toHaveBeenCalled());
+	expect(screen.queryByRole("heading", { name: "Opportunities for you" })).toBeNull();
+
+	cleanup();
+	mocks.jobs.mockResolvedValueOnce([
+		{
+			id: "job-1",
+			company: "Stripe",
+			title: "Staff Product Engineer",
+			location: "Remote",
+			isRemote: true,
+			source: "greenhouse",
+			currency: "USD",
+			salaryMin: 200_000,
+			salaryMax: 240_000,
+			matches: ["Staff Product Engineer", "Remote"],
+			keywordOverlap: ["React"],
+			description: "Build checkout.",
+			applyUrl: "https://example.test/jobs/job-1",
+		},
+		{
+			id: "job-2",
+			company: "Figma",
+			title: "Senior Frontend Engineer",
+			location: "Remote",
+			isRemote: true,
+			source: "lever",
+			currency: "USD",
+			salaryMin: 190_000,
+			salaryMax: 230_000,
+			matches: ["Senior Frontend Engineer", "Remote"],
+			keywordOverlap: ["TypeScript"],
+			description: "Build editor.",
+			applyUrl: "https://example.test/jobs/job-2",
+		},
+	]);
+	wrap(<OpportunitiesSection />);
+	expect(await screen.findByRole("heading", { name: "Staff Product Engineer" })).toBeTruthy();
+	expect(screen.queryByText("Strong match")).toBeNull();
+});
