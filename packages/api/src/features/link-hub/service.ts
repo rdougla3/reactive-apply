@@ -97,7 +97,7 @@ export function validateMintEndpointUrl(rawUrl: string): string {
 
 export function validateMintedPassUrl(rawUrl: unknown): string {
 	if (typeof rawUrl !== "string" || !rawUrl.trim()) {
-		throw new ORPCError("BAD_GATEWAY", {
+		throw new ORPCError("PRECONDITION_FAILED", {
 			message: "The minting endpoint didn't return a valid pass URL. Check the endpoint response and try again.",
 		});
 	}
@@ -105,12 +105,12 @@ export function validateMintedPassUrl(rawUrl: unknown): string {
 	try {
 		parsed = new URL(rawUrl.trim());
 	} catch {
-		throw new ORPCError("BAD_GATEWAY", {
+		throw new ORPCError("PRECONDITION_FAILED", {
 			message: "The minting endpoint returned an invalid URL. Return a full https:// address.",
 		});
 	}
 	if (parsed.protocol !== "https:" || parsed.username || parsed.password) {
-		throw new ORPCError("BAD_GATEWAY", {
+		throw new ORPCError("PRECONDITION_FAILED", {
 			message: "The minting endpoint must return an https:// pass URL.",
 		});
 	}
@@ -178,19 +178,28 @@ async function requestExternalMint(options: {
 			signal: AbortSignal.timeout(MINT_TIMEOUT_MS),
 		});
 	} catch {
-		throw new ORPCError("BAD_GATEWAY", {
+		throw new ORPCError("PRECONDITION_FAILED", {
 			message: "Couldn't reach the minting endpoint. Check the endpoint URL and try again.",
 		});
 	}
 
 	if (response.status === 401 || response.status === 403) {
-		throw new ORPCError("BAD_GATEWAY", {
+		throw new ORPCError("PRECONDITION_FAILED", {
 			message: "The minting endpoint rejected the API key. Check the key in Settings → Link Hub and try again.",
 		});
 	}
 	if (!response.ok) {
-		throw new ORPCError("BAD_GATEWAY", {
-			message: `The minting endpoint returned HTTP ${response.status}. Check your Worker logs and try again.`,
+		let upstreamDetail = "";
+		try {
+			const errBody = (await response.json()) as { error?: unknown; message?: unknown };
+			const rawDetail =
+				typeof errBody.error === "string" ? errBody.error : typeof errBody.message === "string" ? errBody.message : "";
+			if (rawDetail.trim()) upstreamDetail = ` (${rawDetail.trim().slice(0, 140)})`;
+		} catch {
+			// Ignore non-JSON upstream error body
+		}
+		throw new ORPCError("PRECONDITION_FAILED", {
+			message: `The minting endpoint returned HTTP ${response.status}${upstreamDetail}. Check your Worker configuration and try again.`,
 		});
 	}
 
@@ -198,7 +207,7 @@ async function requestExternalMint(options: {
 	try {
 		parsed = (await response.json()) as { url?: unknown; displayText?: unknown; ok?: unknown };
 	} catch {
-		throw new ORPCError("BAD_GATEWAY", {
+		throw new ORPCError("PRECONDITION_FAILED", {
 			message: 'The minting endpoint didn\'t return JSON. Return { "url": "https://..." } and try again.',
 		});
 	}
