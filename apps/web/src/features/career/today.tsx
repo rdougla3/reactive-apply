@@ -1048,283 +1048,295 @@ export function NeedsYou({
 						}
 					/>
 				) : (
-					<List>
-						{mail.reauth.map((conn) => (
-							<ListRow
-								key={`reauth:${conn.id}`}
-								leading={
-									<IconTile className="bg-warn-soft text-warn-text">
-										<Icon name="warning-circle" size={20} />
-									</IconTile>
-								}
-								title={t`Reconnect ${formatMailboxLabel(conn.email)}`}
-								subtitle={t`Mail sync paused · sign in again to resume updates`}
-								wrap
-								caret
-								render={<Link to="/dashboard/settings/preferences" hash="mail-sync" />}
-							/>
-						))}
-						{visiblePending.map((event) => {
-							const company = isolate(event.detectedCompany ?? t`Unknown employer`);
-							const role = event.detectedRole ? isolate(event.detectedRole) : t`Application receipt`;
-							return (
-								<MailEventContextMenu
-									key={`receipt:${event.id}`}
-									event={event}
-									onFlagged={({ dismissed }) => {
-										if (dismissed) setHiddenMailIds((current) => [...current, event.id]);
-									}}
-								>
-									<ListRow leading={<AlignedStageDot status="applied" />} className="items-start sm:items-center">
-										<div className="flex min-w-0 flex-1 flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-											<span className="flex min-w-0 flex-1 flex-col gap-px">
-												<span className="t-row-title [overflow-wrap:anywhere] text-ink">
-													{t`Confirm application to ${company}`}
-												</span>
-												<span className="truncate text-[13px]/[18px] text-ink-3">{`${role} · ${when(event.emailReceivedAt)}`}</span>
-											</span>
-											<div className="relative z-10 flex shrink-0 flex-wrap items-center gap-2">
-												{event.inboxUrl && (
-													<Button
-														size="sm"
-														variant="ghost"
-														nativeButton={false}
-														render={<a href={event.inboxUrl} target="_blank" rel="noopener noreferrer" />}
-													>
-														<Trans>Open email</Trans>
-													</Button>
-												)}
-												<Button
-													size="sm"
-													variant="ghost"
-													disabled={resolveReceipt.isPending}
-													onClick={() => dismissWithUndo(event.id, t`Receipt dismissed`)}
-												>
-													<Trans>Dismiss</Trans>
-												</Button>
-												<Button
-													size="sm"
-													variant="secondary"
-													disabled={resolveReceipt.isPending}
-													onClick={() => resolveReceipt.mutate({ eventId: event.id, action: "track" })}
-												>
-													<Trans>Add as applied</Trans>
-												</Button>
-											</div>
-										</div>
-									</ListRow>
-								</MailEventContextMenu>
-							);
-						})}
-						{visibleInquiries.map((event) => {
-							const linkedApp = event.applicationId ? appsById.get(event.applicationId) : undefined;
-							const company = isolate(event.detectedCompany ?? linkedApp?.company ?? t`Employer`);
-							const status =
-								linkedApp?.status ?? (event.classification === "interview_invite" ? "interview" : "screening");
-							const title =
-								event.classification === "coding_challenge"
-									? t`Complete assessment for ${company}`
-									: event.classification === "interview_invite"
-										? t`Schedule interview with ${company}`
-										: t`Reply to ${company}`;
-							const kindLabel =
-								event.classification === "coding_challenge"
-									? t`Coding challenge`
-									: event.classification === "pre_screen"
-										? t`Pre-screen`
-										: t`Interview invite`;
-							const roleText = event.detectedRole ?? linkedApp?.role;
-							const subtitle = [kindLabel, roleText ? isolate(roleText) : null, when(event.emailReceivedAt)]
-								.filter(Boolean)
-								.join(" · ");
-
-							return (
-								<MailEventContextMenu
-									key={`inquiry:${event.id}`}
-									event={event}
-									onFlagged={({ dismissed }) => {
-										if (dismissed) setHiddenMailIds((current) => [...current, event.id]);
-									}}
-								>
-									<ListRow
-										interactive={Boolean(event.applicationId)}
-										leading={<AlignedStageDot status={status} />}
-										className="items-start sm:items-center"
-									>
-										<div className="flex min-w-0 flex-1 flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-											<span className="flex min-w-0 flex-1 flex-col gap-px">
-												{event.applicationId ? (
-													<Link
-														to="/dashboard/applications/$applicationId/{-$tab}"
-														params={{
-															applicationId: event.applicationId,
-															tab: event.classification === "interview_invite" ? undefined : "messages",
-														}}
-														search={event.classification === "interview_invite" ? { edit: "interview" } : undefined}
-														className={cn("t-row-title [overflow-wrap:anywhere] text-ink", rowLinkClassName)}
-													>
-														{title}
-													</Link>
-												) : (
-													<span className="t-row-title [overflow-wrap:anywhere] text-ink">{title}</span>
-												)}
-												<span className="truncate text-[13px]/[18px] text-ink-3">{subtitle}</span>
-											</span>
-											<div className="relative z-10 flex shrink-0 flex-wrap items-center gap-2">
-												{event.inboxUrl && (
-													<Button
-														size="sm"
-														variant="ghost"
-														nativeButton={false}
-														render={<a href={event.inboxUrl} target="_blank" rel="noopener noreferrer" />}
-													>
-														<Trans>Open email</Trans>
-													</Button>
-												)}
-												<Button size="sm" variant="ghost" onClick={() => dismissWithUndo(event.id, t`Marked handled`)}>
-													<Trans>Done</Trans>
-												</Button>
-											</div>
-										</div>
-									</ListRow>
-								</MailEventContextMenu>
-							);
-						})}
-						{attention.map(({ application, step }) => {
-							const { title, subtitle } = line(application, step, compact);
-							const leading = <AlignedStageDot status={application.status} />;
-							if (step.kind === "offer" || compact || phone)
-								return (
-									<ListRow
-										key={application.id}
-										leading={leading}
-										title={title}
-										subtitle={subtitle}
-										caret
-										render={
-											step.kind === "offer" ? (
-												<Link to="/dashboard/career/offers" />
-											) : (
-												<Link
-													to="/dashboard/applications/$applicationId/{-$tab}"
-													params={{ applicationId: application.id, tab: "messages" }}
-												/>
-											)
-										}
-									/>
-								);
-							return (
+					<div
+						data-testid="needs-you-scroll"
+						className={cn(
+							"-mx-3 scroll-py-3 overflow-x-hidden overflow-y-auto px-3",
+							tile ? "calm-surface-scroll max-h-[min(38rem,68svh)]" : "calm-scroll max-h-[38rem]",
+						)}
+					>
+						<List>
+							{mail.reauth.map((conn) => (
 								<ListRow
-									key={application.id}
-									interactive
-									leading={leading}
-									caret
-									actions={
-										<span className="flex items-center gap-2">
-											<Button
-												size="sm"
-												variant="ghost"
-												disabled={actions.logFollowUp.isPending}
-												onClick={() => actions.logFollowUp.mutate({ id: application.id })}
-											>
-												<Trans>Done</Trans>
-											</Button>
-											<Button
-												size="sm"
-												variant="secondary"
-												nativeButton={false}
-												render={
-													<Link
-														to="/dashboard/applications/$applicationId/{-$tab}"
-														params={{ applicationId: application.id, tab: "messages" }}
-													/>
-												}
-											>
-												<Trans>Draft a note</Trans>
-											</Button>
-										</span>
+									key={`reauth:${conn.id}`}
+									leading={
+										<IconTile className="bg-warn-soft text-warn-text">
+											<Icon name="warning-circle" size={20} />
+										</IconTile>
 									}
-								>
-									<span className="flex min-w-0 flex-1 flex-col gap-px">
-										<Link
-											to="/dashboard/applications/$applicationId/{-$tab}"
-											params={{ applicationId: application.id, tab: "messages" }}
-											className={cn("truncate t-row-title text-ink", rowLinkClassName)}
-										>
-											{title}
-										</Link>
-										<span className="truncate text-[13px]/[18px] text-ink-3">{subtitle}</span>
-									</span>
-								</ListRow>
-							);
-						})}
-						<AnimatePresence initial={false}>
-							{notifications.map((row) => {
-								const kind = resultKind(row.notice.type);
-								const unreadRow = isUnread(row);
-								const isWarning = WARNING_NOTICE_TYPES.has(row.notice.type);
-								const actionable = row.notice.type === "opportunities" || /^\/(?!\/)/.test(row.url ?? "");
-								const subtitleText = [kind.source, stamp(row.createdAt, now), noticeDetail(row)]
+									title={t`Reconnect ${formatMailboxLabel(conn.email)}`}
+									subtitle={t`Mail sync paused · sign in again to resume updates`}
+									wrap
+									caret
+									render={<Link to="/dashboard/settings/preferences" hash="mail-sync" />}
+								/>
+							))}
+							{visiblePending.map((event) => {
+								const company = isolate(event.detectedCompany ?? t`Unknown employer`);
+								const role = event.detectedRole ? isolate(event.detectedRole) : t`Application receipt`;
+								return (
+									<MailEventContextMenu
+										key={`receipt:${event.id}`}
+										event={event}
+										onFlagged={({ dismissed }) => {
+											if (dismissed) setHiddenMailIds((current) => [...current, event.id]);
+										}}
+									>
+										<ListRow leading={<AlignedStageDot status="applied" />} className="items-start sm:items-center">
+											<div className="flex min-w-0 flex-1 flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+												<span className="flex min-w-0 flex-1 flex-col gap-px">
+													<span className="t-row-title [overflow-wrap:anywhere] text-ink">
+														{t`Confirm application to ${company}`}
+													</span>
+													<span className="truncate text-[13px]/[18px] text-ink-3">{`${role} · ${when(event.emailReceivedAt)}`}</span>
+												</span>
+												<div className="relative z-10 flex shrink-0 flex-wrap items-center gap-2">
+													{event.inboxUrl && (
+														<Button
+															size="sm"
+															variant="ghost"
+															nativeButton={false}
+															render={<a href={event.inboxUrl} target="_blank" rel="noopener noreferrer" />}
+														>
+															<Trans>Open email</Trans>
+														</Button>
+													)}
+													<Button
+														size="sm"
+														variant="ghost"
+														disabled={resolveReceipt.isPending}
+														onClick={() => dismissWithUndo(event.id, t`Receipt dismissed`)}
+													>
+														<Trans>Dismiss</Trans>
+													</Button>
+													<Button
+														size="sm"
+														variant="secondary"
+														disabled={resolveReceipt.isPending}
+														onClick={() => resolveReceipt.mutate({ eventId: event.id, action: "track" })}
+													>
+														<Trans>Add as applied</Trans>
+													</Button>
+												</div>
+											</div>
+										</ListRow>
+									</MailEventContextMenu>
+								);
+							})}
+							{visibleInquiries.map((event) => {
+								const linkedApp = event.applicationId ? appsById.get(event.applicationId) : undefined;
+								const company = isolate(event.detectedCompany ?? linkedApp?.company ?? t`Employer`);
+								const status =
+									linkedApp?.status ?? (event.classification === "interview_invite" ? "interview" : "screening");
+								const title =
+									event.classification === "coding_challenge"
+										? t`Complete assessment for ${company}`
+										: event.classification === "interview_invite"
+											? t`Schedule interview with ${company}`
+											: t`Reply to ${company}`;
+								const kindLabel =
+									event.classification === "coding_challenge"
+										? t`Coding challenge`
+										: event.classification === "pre_screen"
+											? t`Pre-screen`
+											: t`Interview invite`;
+								const roleText = event.detectedRole ?? linkedApp?.role;
+								const subtitle = [kindLabel, roleText ? isolate(roleText) : null, when(event.emailReceivedAt)]
 									.filter(Boolean)
 									.join(" · ");
+
 								return (
-									<CollapseRow key={`notice:${row.id}`} className={COLLAPSE_ROW}>
+									<MailEventContextMenu
+										key={`inquiry:${event.id}`}
+										event={event}
+										onFlagged={({ dismissed }) => {
+											if (dismissed) setHiddenMailIds((current) => [...current, event.id]);
+										}}
+									>
 										<ListRow
-											leading={
-												<IconTile className={isWarning ? "bg-warn-soft text-warn-text" : "bg-hover"}>
-													<Icon name={kind.icon} size={20} />
-												</IconTile>
-											}
+											interactive={Boolean(event.applicationId)}
+											leading={<AlignedStageDot status={status} />}
 											className="items-start sm:items-center"
 										>
 											<div className="flex min-w-0 flex-1 flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
 												<span className="flex min-w-0 flex-1 flex-col gap-px">
-													<span
-														className={cn(
-															"text-[15px]/[22px] font-medium [overflow-wrap:anywhere]",
-															unreadRow ? "text-ink" : "text-ink-3",
-														)}
-													>
-														{noticeTitle(row)}
-													</span>
-													<span
-														title={subtitleText}
-														className={cn(
-															"text-[13px]/[18px] text-ink-3",
-															isWarning ? "[overflow-wrap:anywhere]" : "truncate",
-														)}
-													>
-														{subtitleText}
-													</span>
+													{event.applicationId ? (
+														<Link
+															to="/dashboard/applications/$applicationId/{-$tab}"
+															params={{
+																applicationId: event.applicationId,
+																tab: event.classification === "interview_invite" ? undefined : "messages",
+															}}
+															search={event.classification === "interview_invite" ? { edit: "interview" } : undefined}
+															className={cn("t-row-title [overflow-wrap:anywhere] text-ink", rowLinkClassName)}
+														>
+															{title}
+														</Link>
+													) : (
+														<span className="t-row-title [overflow-wrap:anywhere] text-ink">{title}</span>
+													)}
+													<span className="truncate text-[13px]/[18px] text-ink-3">{subtitle}</span>
 												</span>
-												<span className="relative z-10 flex shrink-0 items-center gap-2">
-													{actionable && (
+												<div className="relative z-10 flex shrink-0 flex-wrap items-center gap-2">
+													{event.inboxUrl && (
 														<Button
 															size="sm"
-															variant={unreadRow ? "secondary" : "ghost"}
-															onClick={() => openNotice(row)}
+															variant="ghost"
+															nativeButton={false}
+															render={<a href={event.inboxUrl} target="_blank" rel="noopener noreferrer" />}
 														>
-															{kind.action}
+															<Trans>Open email</Trans>
 														</Button>
 													)}
-													{unreadRow && (
-														<IconButton
-															icon="check"
-															label={t`Mark as read`}
-															size="icon-sm"
-															variant="ghost"
-															className="text-ink-2"
-															onClick={() => markNotificationRead(row)}
-														/>
-													)}
-												</span>
+													<Button
+														size="sm"
+														variant="ghost"
+														onClick={() => dismissWithUndo(event.id, t`Marked handled`)}
+													>
+														<Trans>Done</Trans>
+													</Button>
+												</div>
 											</div>
 										</ListRow>
-									</CollapseRow>
+									</MailEventContextMenu>
 								);
 							})}
-						</AnimatePresence>
-					</List>
+							{attention.map(({ application, step }) => {
+								const { title, subtitle } = line(application, step, compact);
+								const leading = <AlignedStageDot status={application.status} />;
+								if (step.kind === "offer" || compact || phone)
+									return (
+										<ListRow
+											key={application.id}
+											leading={leading}
+											title={title}
+											subtitle={subtitle}
+											caret
+											render={
+												step.kind === "offer" ? (
+													<Link to="/dashboard/career/offers" />
+												) : (
+													<Link
+														to="/dashboard/applications/$applicationId/{-$tab}"
+														params={{ applicationId: application.id, tab: "messages" }}
+													/>
+												)
+											}
+										/>
+									);
+								return (
+									<ListRow
+										key={application.id}
+										interactive
+										leading={leading}
+										caret
+										actions={
+											<span className="flex items-center gap-2">
+												<Button
+													size="sm"
+													variant="ghost"
+													disabled={actions.logFollowUp.isPending}
+													onClick={() => actions.logFollowUp.mutate({ id: application.id })}
+												>
+													<Trans>Done</Trans>
+												</Button>
+												<Button
+													size="sm"
+													variant="secondary"
+													nativeButton={false}
+													render={
+														<Link
+															to="/dashboard/applications/$applicationId/{-$tab}"
+															params={{ applicationId: application.id, tab: "messages" }}
+														/>
+													}
+												>
+													<Trans>Draft a note</Trans>
+												</Button>
+											</span>
+										}
+									>
+										<span className="flex min-w-0 flex-1 flex-col gap-px">
+											<Link
+												to="/dashboard/applications/$applicationId/{-$tab}"
+												params={{ applicationId: application.id, tab: "messages" }}
+												className={cn("truncate t-row-title text-ink", rowLinkClassName)}
+											>
+												{title}
+											</Link>
+											<span className="truncate text-[13px]/[18px] text-ink-3">{subtitle}</span>
+										</span>
+									</ListRow>
+								);
+							})}
+							<AnimatePresence initial={false}>
+								{notifications.map((row) => {
+									const kind = resultKind(row.notice.type);
+									const unreadRow = isUnread(row);
+									const isWarning = WARNING_NOTICE_TYPES.has(row.notice.type);
+									const actionable = row.notice.type === "opportunities" || /^\/(?!\/)/.test(row.url ?? "");
+									const subtitleText = [kind.source, stamp(row.createdAt, now), noticeDetail(row)]
+										.filter(Boolean)
+										.join(" · ");
+									return (
+										<CollapseRow key={`notice:${row.id}`} className={COLLAPSE_ROW}>
+											<ListRow
+												leading={
+													<IconTile className={isWarning ? "bg-warn-soft text-warn-text" : "bg-hover"}>
+														<Icon name={kind.icon} size={20} />
+													</IconTile>
+												}
+												className="items-start sm:items-center"
+											>
+												<div className="flex min-w-0 flex-1 flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+													<span className="flex min-w-0 flex-1 flex-col gap-px">
+														<span
+															className={cn(
+																"text-[15px]/[22px] font-medium [overflow-wrap:anywhere]",
+																unreadRow ? "text-ink" : "text-ink-3",
+															)}
+														>
+															{noticeTitle(row)}
+														</span>
+														<span
+															title={subtitleText}
+															className={cn(
+																"text-[13px]/[18px] text-ink-3",
+																isWarning ? "[overflow-wrap:anywhere]" : "truncate",
+															)}
+														>
+															{subtitleText}
+														</span>
+													</span>
+													<span className="relative z-10 flex shrink-0 items-center gap-2">
+														{actionable && (
+															<Button
+																size="sm"
+																variant={unreadRow ? "secondary" : "ghost"}
+																onClick={() => openNotice(row)}
+															>
+																{kind.action}
+															</Button>
+														)}
+														{unreadRow && (
+															<IconButton
+																icon="check"
+																label={t`Mark as read`}
+																size="icon-sm"
+																variant="ghost"
+																className="text-ink-2"
+																onClick={() => markNotificationRead(row)}
+															/>
+														)}
+													</span>
+												</div>
+											</ListRow>
+										</CollapseRow>
+									);
+								})}
+							</AnimatePresence>
+						</List>
+					</div>
 				)}
 			</div>
 

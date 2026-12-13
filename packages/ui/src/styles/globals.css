@@ -63,6 +63,7 @@
 	--shadow-2: 0 1px 2px oklch(0.2 0.01 95 / 0.06), 0 10px 28px -8px oklch(0.2 0.01 95 / 0.18);
 	--shadow-3: 0 2px 6px oklch(0.2 0.01 95 / 0.08), 0 28px 64px -16px oklch(0.2 0.01 95 / 0.3);
 	--shadow-page: 0 1px 2px oklch(0.2 0.01 95 / 0.08), 0 12px 36px -12px oklch(0.2 0.01 95 / 0.25);
+	--scroll-shadow: oklch(0.2 0.01 95 / 0.11);
 
 	/* Application stages: shared lightness and chroma; only ever shown next to the stage name. */
 	--stage-saved: oklch(0.64 0.02 95); /* #908C7F */
@@ -130,6 +131,7 @@
 	--shadow-2: 0 1px 2px oklch(0 0 0 / 0.4), 0 12px 32px -8px oklch(0 0 0 / 0.55);
 	--shadow-3: 0 2px 6px oklch(0 0 0 / 0.4), 0 28px 64px -12px oklch(0 0 0 / 0.7);
 	--shadow-page: 0 1px 2px oklch(0 0 0 / 0.4), 0 12px 36px -12px oklch(0 0 0 / 0.6);
+	--scroll-shadow: oklch(0 0 0 / 0.5);
 }
 
 @theme {
@@ -479,4 +481,49 @@ input[type="tel"] {
 	font-size: 12px;
 	line-height: 16px;
 	font-weight: 500;
+}
+
+/*
+ * Calm bounded scrollers: thin 3:1 `--control-border` thumb over a transparent track, plus pure-CSS scrollability
+ * edge shadows on `--surface` tiles that remain hidden whenever the content fits without overflow.
+ */
+.calm-scroll,
+.calm-surface-scroll {
+	--scrollbar-thumb: var(--control-border);
+	--scrollbar-track: transparent;
+	scrollbar-width: thin;
+	scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.calm-surface-scroll {
+	background:
+		linear-gradient(var(--surface) 30%, transparent) top / 100% 2rem no-repeat local,
+		linear-gradient(transparent, var(--surface) 70%) bottom / 100% 2rem no-repeat local,
+		radial-gradient(farthest-side at 50% 0, var(--scroll-shadow), transparent) top / 100% 0.75rem no-repeat scroll,
+		radial-gradient(farthest-side at 50% 100%, var(--scroll-shadow), transparent) bottom / 100% 0.75rem no-repeat scroll,
+		var(--surface);
+}
+
+@supports not (scrollbar-color: auto) {
+	.calm-scroll,
+	.calm-surface-scroll {
+		scrollbar-width: auto;
+	}
+
+	.calm-scroll::-webkit-scrollbar,
+	.calm-surface-scroll::-webkit-scrollbar {
+		width: 8px;
+		height: 8px;
+	}
+
+	.calm-scroll::-webkit-scrollbar-thumb,
+	.calm-surface-scroll::-webkit-scrollbar-thumb {
+		background: var(--scrollbar-thumb);
+		border-radius: 999px;
+	}
+
+	.calm-scroll::-webkit-scrollbar-track,
+	.calm-surface-scroll::-webkit-scrollbar-track {
+		background: var(--scrollbar-track);
+	}
 }
