@@ -20,6 +20,7 @@ type Section = {
 		| "/dashboard/settings/account"
 		| "/dashboard/settings/profile"
 		| "/dashboard/settings/preferences"
+		| "/dashboard/settings/link-hub"
 		| "/dashboard/settings/ai"
 		| "/dashboard/settings/developer";
 	icon: IconName;
@@ -30,6 +31,7 @@ const SECTIONS: Section[] = [
 	{ to: "/dashboard/settings/account", icon: "user", label: () => t`Account` },
 	{ to: "/dashboard/settings/profile", icon: "identification-card", label: () => t`Application profile` },
 	{ to: "/dashboard/settings/preferences", icon: "sliders-horizontal", label: () => t`Preferences` },
+	{ to: "/dashboard/settings/link-hub", icon: "link-simple", label: () => t`Link Hub` },
 	{ to: "/dashboard/settings/ai", icon: "sparkle", label: () => t`AI` },
 	{ to: "/dashboard/settings/developer", icon: "code", label: () => t`Developer` },
 ];

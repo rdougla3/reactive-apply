@@ -248,7 +248,12 @@ function MobileLinkHubRow({
 		queryFn: () => client.linkHub.getMine({}, { context: { scope: scope ?? undefined } }),
 		enabled: live,
 	});
-	const enabled = Boolean(hub.data?.enabled);
+	const provider = useQuery({
+		queryKey: ["applicant-hub-provider", scope],
+		queryFn: () => client.linkHub.getCustomProvider({}, { context: { scope: scope ?? undefined } }),
+		enabled: live,
+	});
+	const enabled = Boolean(provider.data?.enabled || hub.data?.enabled);
 	const engagement = useQuery({
 		queryKey: ["applicant-hub-engagement", scope, applicationId],
 		queryFn: () => client.linkHub.applicationEngagement({ applicationId }, { context: { scope: scope ?? undefined } }),
@@ -271,7 +276,7 @@ function MobileLinkHubRow({
 				leading={<IconTile icon="link-simple" />}
 				trailing="caret"
 				last
-				onPress={() => router.push("/settings/applicant")}
+				onPress={() => router.push("/settings/link-hub")}
 			/>
 		);
 	}
@@ -301,7 +306,7 @@ function MobileLinkHubRow({
 			secondary={`${visits} · ${host(ref.url)}`}
 			leading={<IconTile icon="link-simple" />}
 			last
-			onPress={() => router.push("/settings/applicant")}
+			onPress={() => router.push("/settings/link-hub")}
 			trailing={<Button label={t`Copy`} icon="copy" tone="secondary" size="sm" onPress={() => void onCopy(ref.url)} />}
 		/>
 	);

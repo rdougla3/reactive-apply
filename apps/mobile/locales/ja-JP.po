@@ -897,7 +897,7 @@ msgstr "言語を追加する"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Add link"
 msgstr "リンクを追加"
 
@@ -1101,7 +1101,7 @@ msgstr "この操作を許可する"
 msgid "Almost none of your bullets carry a number."
 msgstr "数字を含む箇条書きがほとんどありません。"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Alongside existing links"
 msgstr ""
 
@@ -1155,6 +1155,7 @@ msgstr "リンクを知っている人は誰でも閲覧可能"
 msgid "Anyone with the link will be able to view your resume."
 msgstr "リンクを知っている人は誰でもあなたの履歴書を閲覧できるようになります。"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 msgid "API key"
 msgstr "APIキー"
@@ -2095,7 +2096,12 @@ msgstr "接続されたアプリケーション"
 msgid "Connected apps"
 msgstr "接続済みアプリ"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#. placeholder {0}: result.sampleUrl
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Connection verified ({0})"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Consolidate links"
 msgstr ""
 
@@ -2158,6 +2164,10 @@ msgstr "コピーされました"
 msgid "Copied JSON export"
 msgstr ""
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Copied to clipboard"
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/ApplyScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -2198,6 +2208,10 @@ msgstr "公開リンクをコピー"
 #: src/features/public/ats-messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
 msgstr "エクスポートしたファイルからテキストをコピーして通読し、位置がおかしい箇所があれば修正してください。"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Copy URL"
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Correct a fact"
@@ -2272,6 +2286,10 @@ msgstr "公開リンクをコピーできませんでした。再度お試しく
 #: src/features/documents/actions.tsx
 msgid "Couldn't copy the resume. Try again."
 msgstr "レジュメをコピーできませんでした。もう一度お試しください。"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't copy to the clipboard. Try again."
+msgstr "クリップボードにコピーできませんでした。もう一度お試しください。"
 
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Couldn't create Link Hub address. Try again."
@@ -2348,6 +2366,10 @@ msgstr "接続済みアプリを読み込めませんでした。もう一度お
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't load Link Hub settings. Try again."
 msgstr ""
 
 #: src/features/job-feed/OpportunitiesSection.tsx
@@ -2476,6 +2498,10 @@ msgstr "提出物を記録できませんでした。もう一度やり直して
 msgid "Couldn't redraft. Your draft is unchanged."
 msgstr "書き直せませんでした。下書きは変更されていません。"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't remove pass minter. Try again."
+msgstr ""
+
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't remove the posting PDF. Try again."
 msgstr "求人情報のPDFを削除できませんでした。もう一度お試しください。"
@@ -2517,8 +2543,12 @@ msgstr "この接続を取り消すことができませんでした。もう一
 msgid "Couldn't revoke this key. Try again."
 msgstr "このキーを失効できませんでした。もう一度お試しください。"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't save pass minter. Check the endpoint URL and API key, then try again."
 msgstr ""
 
 #: src/features/career/facts.tsx
@@ -2661,6 +2691,10 @@ msgstr ""
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
 msgstr "写真をアップロードできませんでした。10 MB以下のPNG、JPEG、WebP、GIFを選択し、もう一度お試しください。"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't verify the minting endpoint. Check the URL and API key, then try again."
+msgstr ""
+
 #: src/features/auth/TwoStepScreen.tsx
 msgid "Couldn't verify your backup code. Check the code and try again."
 msgstr "バックアップコードを確認できませんでした。コードを確認して、もう一度お試しください。"
@@ -2747,6 +2781,10 @@ msgstr "カスタムカラー"
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Custom CSS"
 msgstr "カスタム CSS"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Custom pass minter"
+msgstr ""
 
 #: src/features/career/schedules.tsx
 msgid "Daily"
@@ -3017,7 +3055,7 @@ msgstr ""
 msgid "Dismiss setup"
 msgstr ""
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Display name"
 msgstr ""
 
@@ -3313,7 +3351,11 @@ msgstr "空の項目を削除しました"
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "すべての応募を読み込むまでゴミ箱を空にできません。"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Enable custom pass minter"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Enable public Link Hub"
 msgstr ""
 
@@ -3858,7 +3900,7 @@ msgstr "グラファイト"
 msgid "Guest account"
 msgstr "ゲストアカウント"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Handle"
 msgstr ""
 
@@ -3876,7 +3918,7 @@ msgid "Heading changed"
 msgstr "見出しが変更されました"
 
 #: src/features/builder/basics/BasicsScreen.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Headline"
 msgstr "肩書き"
 
@@ -3943,7 +3985,7 @@ msgstr "採用チーム"
 msgid "Holidays"
 msgstr "祝日"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Hosted Link Hub"
 msgstr ""
 
@@ -4062,7 +4104,7 @@ msgstr "インポートをキャンセルしました。元のファイルは保
 msgid "Import from CSV"
 msgstr "CSV からインポート"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Import links from Application profile"
 msgstr ""
 
@@ -4565,15 +4607,17 @@ msgstr "リンクをクリップボードにコピーしました"
 msgid "Link expires"
 msgstr "リンクの有効期限"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
 #: src/features/settings/ProfileScreen.tsx
+#: src/features/settings/SettingsScreen.tsx
 msgid "Link Hub"
 msgstr ""
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Link Hub saved"
 msgstr ""
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Link label"
 msgstr "リンクのラベル"
 
@@ -4585,7 +4629,7 @@ msgstr "応募にリンク…"
 msgid "Link updated"
 msgstr "リンクが更新されました"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Link URL"
 msgstr ""
 
@@ -4681,6 +4725,10 @@ msgstr "Lumenの求人情報"
 msgid "Mail sync active"
 msgstr ""
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync and job discovery"
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mail sync and push alerts"
 msgstr ""
@@ -4691,10 +4739,6 @@ msgstr ""
 
 #: src/features/today/mail.tsx
 msgid "Mail sync paused · sign in again to resume updates"
-msgstr ""
-
-#: src/features/settings/PreferencesScreen.tsx
-msgid "Mail sync, Link Hub, and job discovery"
 msgstr ""
 
 #: src/features/builder/design/LayoutScreen.tsx
@@ -4871,6 +4915,10 @@ msgstr ""
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
 msgstr "最低基本給"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Minting API endpoint"
+msgstr ""
 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Model"
@@ -5852,6 +5900,14 @@ msgstr "ウェブページを開く"
 msgid "Open tracked job"
 msgstr "追跡中の求人を開く"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "OpenAPI callback on open and click"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "OpenAPI spec (/openapi.json)"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "OpenDocument"
 msgstr "OpenDocument"
@@ -5943,6 +5999,14 @@ msgstr "Parcel & Co.は週3日の出社が必要で、希望の上限2日を超�
 #: src/features/workspace/FitScreen.tsx
 msgid "Partly supported"
 msgstr "一部裏付けあり"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Pass minter removed"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Pass minter saved"
+msgstr ""
 
 #: src/features/settings/AccountScreen.tsx
 msgid "Passkeys"
@@ -6236,7 +6300,7 @@ msgstr "準備中…"
 msgid "Present"
 msgstr "現在"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Preview Link Hub"
 msgstr ""
 
@@ -6658,10 +6722,11 @@ msgstr "削除予定日：{date}"
 
 #: src/features/builder/share/password-screen.tsx
 #: src/features/documents/search.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Remove"
 msgstr "取り除く"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Remove link"
 msgstr ""
 
@@ -6910,6 +6975,7 @@ msgstr "レジュメ"
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 #: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -7131,8 +7197,12 @@ msgstr "面接を保存"
 msgid "Save job"
 msgstr "ジョブの保存"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Save Link Hub"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Save pass minter"
 msgstr ""
 
 #: src/features/career/resume-facts.tsx
@@ -7186,6 +7256,11 @@ msgstr "保存した資料、適合度の結果、下書き"
 
 #: src/features/job-feed/feed.tsx
 msgid "Saved experience preferences"
+msgstr ""
+
+#. placeholder {0}: initial.apiKeyPreview
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Saved key: {0}. Leave blank to keep the existing key."
 msgstr ""
 
 #: src/features/job-feed/OpportunitiesSection.tsx
@@ -7423,6 +7498,10 @@ msgstr "サーバーが変更されました。"
 #: src/features/auth/WelcomeScreen.tsx
 msgid "Server: {0} ·"
 msgstr "サーバー：{0} ·"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Set ENCRYPTION_SECRET on the server before saving external API keys."
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Set password"
@@ -8088,6 +8167,10 @@ msgstr "再テスト"
 msgid "Test and turn on this provider before making it the default."
 msgstr "デフォルトにする前に、このプロバイダーをテストして有効にしてください。"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Test connection"
+msgstr ""
+
 #: src/features/settings/providers.ts
 msgid "Test failed"
 msgstr "テストに失敗しました"
@@ -8631,6 +8714,10 @@ msgstr ""
 
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Tracked portfolio link"
+msgstr ""
+
+#: src/features/settings/SettingsScreen.tsx
+msgid "Tracked portfolio links and custom pass minter"
 msgstr ""
 
 #: src/features/settings/ProfileScreen.tsx

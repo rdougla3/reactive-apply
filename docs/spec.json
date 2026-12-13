@@ -99636,11 +99636,712 @@
 				]
 			}
 		},
+		"/link-hub/provider": {
+			"get": {
+				"operationId": "getCustomLinkHubProvider",
+				"summary": "Get the user's custom pass-minting provider configuration",
+				"description": "Returns the custom external pass-minting endpoint configuration, masked API key preview, and OpenAPI callback URL.",
+				"tags": [
+					"Link Hub"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"enabled": {
+											"type": "boolean"
+										},
+										"mintEndpoint": {
+											"type": "string"
+										},
+										"hasApiKey": {
+											"type": "boolean"
+										},
+										"apiKeyPreview": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"headerMode": {
+											"enum": [
+												"consolidate",
+												"alongside"
+											],
+											"type": "string"
+										},
+										"lastTestedAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"lastTestStatus": {
+											"anyOf": [
+												{
+													"enum": [
+														"success",
+														"failure"
+													],
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"callbackUrl": {
+											"type": "string"
+										},
+										"encryptionConfigured": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"enabled",
+										"mintEndpoint",
+										"hasApiKey",
+										"apiKeyPreview",
+										"headerMode",
+										"lastTestedAt",
+										"lastTestStatus",
+										"callbackUrl",
+										"encryptionConfigured"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl \"https://rxresu.me/api/openapi/link-hub/provider\" --header \"x-api-key: <api-key>\""
+					}
+				]
+			},
+			"post": {
+				"operationId": "upsertCustomLinkHubProvider",
+				"summary": "Configure a custom external pass-minting endpoint",
+				"description": "Saves the user's external pass-minting endpoint URL, encrypts the API key at rest, and configures PDF header link placement.",
+				"tags": [
+					"Link Hub"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"enabled": {
+										"type": "boolean"
+									},
+									"mintEndpoint": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 2000
+									},
+									"apiKey": {
+										"type": "string",
+										"maxLength": 512
+									},
+									"headerMode": {
+										"enum": [
+											"consolidate",
+											"alongside"
+										],
+										"type": "string"
+									}
+								},
+								"required": [
+									"enabled",
+									"mintEndpoint"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"enabled": {
+											"type": "boolean"
+										},
+										"mintEndpoint": {
+											"type": "string"
+										},
+										"hasApiKey": {
+											"type": "boolean"
+										},
+										"apiKeyPreview": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"headerMode": {
+											"enum": [
+												"consolidate",
+												"alongside"
+											],
+											"type": "string"
+										},
+										"lastTestedAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"lastTestStatus": {
+											"anyOf": [
+												{
+													"enum": [
+														"success",
+														"failure"
+													],
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"callbackUrl": {
+											"type": "string"
+										},
+										"encryptionConfigured": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"enabled",
+										"mintEndpoint",
+										"hasApiKey",
+										"apiKeyPreview",
+										"headerMode",
+										"lastTestedAt",
+										"lastTestStatus",
+										"callbackUrl",
+										"encryptionConfigured"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/link-hub/provider\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"enabled\": true,\n  \"mintEndpoint\": \"<string>\"\n}'"
+					}
+				]
+			},
+			"delete": {
+				"operationId": "deleteCustomLinkHubProvider",
+				"summary": "Remove the custom pass-minting provider configuration",
+				"description": "Deletes the user's custom pass-minting endpoint and encrypted API key.",
+				"tags": [
+					"Link Hub"
+				],
+				"requestBody": {
+					"required": false,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"enabled": {
+											"type": "boolean"
+										},
+										"mintEndpoint": {
+											"type": "string"
+										},
+										"hasApiKey": {
+											"type": "boolean"
+										},
+										"apiKeyPreview": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"headerMode": {
+											"enum": [
+												"consolidate",
+												"alongside"
+											],
+											"type": "string"
+										},
+										"lastTestedAt": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"lastTestStatus": {
+											"anyOf": [
+												{
+													"enum": [
+														"success",
+														"failure"
+													],
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"callbackUrl": {
+											"type": "string"
+										},
+										"encryptionConfigured": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"enabled",
+										"mintEndpoint",
+										"hasApiKey",
+										"apiKeyPreview",
+										"headerMode",
+										"lastTestedAt",
+										"lastTestStatus",
+										"callbackUrl",
+										"encryptionConfigured"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request DELETE \"https://rxresu.me/api/openapi/link-hub/provider\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
+					}
+				]
+			}
+		},
+		"/link-hub/provider/test": {
+			"post": {
+				"operationId": "testCustomLinkHubProvider",
+				"summary": "Verify connectivity and credentials for a custom pass-minting endpoint",
+				"description": "Sends a dry-run `{ testOnly: true }` request to the configured or supplied minting endpoint and verifies a valid HTTPS URL response.",
+				"tags": [
+					"Link Hub"
+				],
+				"requestBody": {
+					"required": false,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"mintEndpoint": {
+										"type": "string",
+										"maxLength": 2000
+									},
+									"apiKey": {
+										"type": "string",
+										"maxLength": 512
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"ok": {
+											"const": true
+										},
+										"sampleUrl": {
+											"type": "string"
+										},
+										"testedAt": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"ok",
+										"sampleUrl",
+										"testedAt"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/link-hub/provider/test\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{}'"
+					}
+				]
+			}
+		},
+		"/link-hub/events": {
+			"post": {
+				"operationId": "recordLinkHubCallbackEvent",
+				"summary": "Record a recruiter open or click callback from an external pass minter",
+				"description": "Records a verified recruiter open or click event for an application's minted pass token. Authenticate with `x-api-key` or an OAuth bearer token with `api:write` access.",
+				"tags": [
+					"Link Hub"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"token": {
+										"type": "string",
+										"pattern": "^[a-z0-9]{4,24}$",
+										"description": "The opaque application token provided to your minting endpoint."
+									},
+									"eventType": {
+										"enum": [
+											"open",
+											"click"
+										],
+										"type": "string",
+										"description": "Use `open` when a recruiter opens the portfolio pass URL, and `click` for page or demo interactions."
+									},
+									"label": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 120,
+										"description": "Human-readable page, project, or link label for `click` events."
+									},
+									"userAgent": {
+										"type": "string",
+										"maxLength": 512,
+										"description": "Optional visitor User-Agent string so Reactive Apply can filter automated bots and link previews."
+									},
+									"asOrganization": {
+										"type": "string",
+										"maxLength": 200,
+										"description": "Optional visitor ASN organization (such as Cloudflare `request.cf.asOrganization`) for email-scanner filtering."
+									}
+								},
+								"required": [
+									"token",
+									"eventType"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"recorded": {
+											"type": "boolean"
+										},
+										"isFirstOpen": {
+											"type": "boolean"
+										},
+										"applicationId": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"recorded",
+										"isFirstOpen",
+										"applicationId"
+									]
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"https://rxresu.me/api/openapi/link-hub/events\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"token\": \"<string>\",\n  \"eventType\": \"open\"\n}'"
+					}
+				]
+			}
+		},
 		"/link-hub/refs": {
 			"post": {
 				"operationId": "mintApplicationLinkHubRef",
-				"summary": "Mint or retrieve an application's tracked Link Hub URL",
-				"description": "Returns the opaque `/u/{handle}/{token}` referral URL tied to a specific job application, or null when Link Hub is disabled.",
+				"summary": "Mint or retrieve an application's tracked Link Hub or pass URL",
+				"description": "Returns the tracked portfolio pass URL (via the custom pass minter when enabled) or `/u/{handle}/{token}` referral URL tied to a specific job application.",
 				"tags": [
 					"Link Hub"
 				],
@@ -99685,6 +100386,9 @@
 													"type": "string"
 												},
 												"url": {
+													"type": "string"
+												},
+												"displayText": {
 													"type": "string"
 												},
 												"headerMode": {
@@ -99764,8 +100468,8 @@
 		"/link-hub/applications/{applicationId}/engagement": {
 			"get": {
 				"operationId": "getApplicationLinkHubEngagement",
-				"summary": "Get verified Link Hub opens and clicks for an application",
-				"description": "Returns human-verified open counts, timestamps, and per-link click breakdown for an application's Link Hub token.",
+				"summary": "Get verified Link Hub or pass opens and clicks for an application",
+				"description": "Returns human-verified open counts, timestamps, and per-link or per-page click breakdown for an application's tracked token.",
 				"tags": [
 					"Link Hub"
 				],

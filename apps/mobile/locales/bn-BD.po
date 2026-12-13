@@ -897,7 +897,7 @@ msgstr "ভাষা যোগ করুন"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Add link"
 msgstr "লিঙ্ক যোগ করুন"
 
@@ -1101,7 +1101,7 @@ msgstr "এই অপারেশনের অনুমতি দিন"
 msgid "Almost none of your bullets carry a number."
 msgstr "আপনার প্রায় কোনো বুলেটেই সংখ্যা নেই।"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Alongside existing links"
 msgstr ""
 
@@ -1155,6 +1155,7 @@ msgstr "লিংক থাকা যে কেউ দেখতে পারব�
 msgid "Anyone with the link will be able to view your resume."
 msgstr "লিঙ্ক সহ যে কেউ আপনার জীবনবৃত্তান্ত দেখতে সক্ষম হবে."
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 msgid "API key"
 msgstr "API কী"
@@ -2095,7 +2096,12 @@ msgstr "সংযুক্ত অ্যাপ্লিকেশন"
 msgid "Connected apps"
 msgstr "সংযুক্ত অ্যাপ"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#. placeholder {0}: result.sampleUrl
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Connection verified ({0})"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Consolidate links"
 msgstr ""
 
@@ -2158,6 +2164,10 @@ msgstr "কপি করা হয়েছে"
 msgid "Copied JSON export"
 msgstr ""
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Copied to clipboard"
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/ApplyScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -2198,6 +2208,10 @@ msgstr "পাবলিক লিঙ্ক কপি করুন"
 #: src/features/public/ats-messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
 msgstr "এক্সপোর্ট করা ফাইল থেকে টেক্সট কপি করে পুরোটা পড়ুন; যা ভুল জায়গায় এসেছে তা ঠিক করুন।"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Copy URL"
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Correct a fact"
@@ -2272,6 +2286,10 @@ msgstr "প্রকাশ্য লিংক কপি করা যায়�
 #: src/features/documents/actions.tsx
 msgid "Couldn't copy the resume. Try again."
 msgstr "জীবনবৃত্তান্তটি কপি করা যায়নি। আবার চেষ্টা করুন।"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't copy to the clipboard. Try again."
+msgstr "ক্লিপবোর্ডে কপি করা যায়নি। আবার চেষ্টা করুন।"
 
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Couldn't create Link Hub address. Try again."
@@ -2348,6 +2366,10 @@ msgstr "সংযুক্ত অ্যাপগুলো লোড করা �
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't load Link Hub settings. Try again."
 msgstr ""
 
 #: src/features/job-feed/OpportunitiesSection.tsx
@@ -2476,6 +2498,10 @@ msgstr "জমা রেকর্ড করা যায়নি. আবার 
 msgid "Couldn't redraft. Your draft is unchanged."
 msgstr "আবার খসড়া করা যায়নি। আপনার খসড়া অপরিবর্তিত।"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't remove pass minter. Try again."
+msgstr ""
+
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't remove the posting PDF. Try again."
 msgstr "চাকরির বিজ্ঞপ্তির PDF সরানো যায়নি। আবার চেষ্টা করুন।"
@@ -2517,8 +2543,12 @@ msgstr "এই সংযোগটি প্রত্যাহার করা �
 msgid "Couldn't revoke this key. Try again."
 msgstr "এই চাবি বাতিল করা যায়নি। আবার চেষ্টা করুন।"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't save pass minter. Check the endpoint URL and API key, then try again."
 msgstr ""
 
 #: src/features/career/facts.tsx
@@ -2661,6 +2691,10 @@ msgstr ""
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
 msgstr "ছবি আপলোড করা যায়নি। সর্বোচ্চ 10 MB আকারের PNG, JPEG, WebP বা GIF বেছে নিয়ে আবার চেষ্টা করুন।"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't verify the minting endpoint. Check the URL and API key, then try again."
+msgstr ""
+
 #: src/features/auth/TwoStepScreen.tsx
 msgid "Couldn't verify your backup code. Check the code and try again."
 msgstr "আপনার ব্যাকআপ কোড যাচাই করা যায়নি। কোডটি দেখে আবার চেষ্টা করুন।"
@@ -2747,6 +2781,10 @@ msgstr "নিজস্ব রং"
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Custom CSS"
 msgstr "কাস্টম CSS"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Custom pass minter"
+msgstr ""
 
 #: src/features/career/schedules.tsx
 msgid "Daily"
@@ -3017,7 +3055,7 @@ msgstr ""
 msgid "Dismiss setup"
 msgstr ""
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Display name"
 msgstr ""
 
@@ -3313,7 +3351,11 @@ msgstr "খালি এন্ট্রি সরানো হয়েছে"
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "সব আবেদন লোড না হওয়া পর্যন্ত ট্র্যাশ খালি করা যাবে না।"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Enable custom pass minter"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Enable public Link Hub"
 msgstr ""
 
@@ -3858,7 +3900,7 @@ msgstr "গ্রাফাইট"
 msgid "Guest account"
 msgstr "অতিথি অ্যাকাউন্ট"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Handle"
 msgstr ""
 
@@ -3876,7 +3918,7 @@ msgid "Heading changed"
 msgstr "শিরোনাম পরিবর্তন করা হয়েছে"
 
 #: src/features/builder/basics/BasicsScreen.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Headline"
 msgstr "শিরোনাম"
 
@@ -3943,7 +3985,7 @@ msgstr "নিয়োগকারী দল"
 msgid "Holidays"
 msgstr "ছুটির দিন"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Hosted Link Hub"
 msgstr ""
 
@@ -4062,7 +4104,7 @@ msgstr "আমদানি বাতিল হয়েছে। আপনার
 msgid "Import from CSV"
 msgstr "CSV থেকে আমদানি করুন"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Import links from Application profile"
 msgstr ""
 
@@ -4565,15 +4607,17 @@ msgstr "লিংক ক্লিপবোর্ডে কপি হয়েছ
 msgid "Link expires"
 msgstr "লিঙ্কের মেয়াদ"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
 #: src/features/settings/ProfileScreen.tsx
+#: src/features/settings/SettingsScreen.tsx
 msgid "Link Hub"
 msgstr ""
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Link Hub saved"
 msgstr ""
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Link label"
 msgstr "লিঙ্কের লেবেল"
 
@@ -4585,7 +4629,7 @@ msgstr "আবেদনের সঙ্গে যুক্ত করুন…"
 msgid "Link updated"
 msgstr "লিঙ্ক আপডেট করা হয়েছে"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Link URL"
 msgstr ""
 
@@ -4681,6 +4725,10 @@ msgstr "Lumen-এর বিজ্ঞপ্তি"
 msgid "Mail sync active"
 msgstr ""
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync and job discovery"
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mail sync and push alerts"
 msgstr ""
@@ -4691,10 +4739,6 @@ msgstr ""
 
 #: src/features/today/mail.tsx
 msgid "Mail sync paused · sign in again to resume updates"
-msgstr ""
-
-#: src/features/settings/PreferencesScreen.tsx
-msgid "Mail sync, Link Hub, and job discovery"
 msgstr ""
 
 #: src/features/builder/design/LayoutScreen.tsx
@@ -4871,6 +4915,10 @@ msgstr ""
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
 msgstr "ন্যূনতম মূল বেতন"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Minting API endpoint"
+msgstr ""
 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Model"
@@ -5852,6 +5900,14 @@ msgstr "ওয়েব পৃষ্ঠা খুলুন"
 msgid "Open tracked job"
 msgstr "ট্র্যাক করা চাকরিটি খুলুন"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "OpenAPI callback on open and click"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "OpenAPI spec (/openapi.json)"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "OpenDocument"
 msgstr "OpenDocument"
@@ -5943,6 +5999,14 @@ msgstr "Parcel & Co. সপ্তাহে ৩ দিন অফিস চায�
 #: src/features/workspace/FitScreen.tsx
 msgid "Partly supported"
 msgstr "আংশিক সমর্থিত"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Pass minter removed"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Pass minter saved"
+msgstr ""
 
 #: src/features/settings/AccountScreen.tsx
 msgid "Passkeys"
@@ -6236,7 +6300,7 @@ msgstr "প্রস্তুত হচ্ছে..."
 msgid "Present"
 msgstr "বর্তমান"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Preview Link Hub"
 msgstr ""
 
@@ -6658,10 +6722,11 @@ msgstr "অপসারণের তারিখ: {date}"
 
 #: src/features/builder/share/password-screen.tsx
 #: src/features/documents/search.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Remove"
 msgstr "সরান"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Remove link"
 msgstr ""
 
@@ -6910,6 +6975,7 @@ msgstr "জীবনবৃত্তান্তসমূহ"
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 #: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -7131,8 +7197,12 @@ msgstr "ইন্টারভিউ সংরক্ষণ করুন"
 msgid "Save job"
 msgstr "চাকরি বাঁচান"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Save Link Hub"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Save pass minter"
 msgstr ""
 
 #: src/features/career/resume-facts.tsx
@@ -7186,6 +7256,11 @@ msgstr "সংরক্ষিত প্রস্তুতি-সারাংশ,
 
 #: src/features/job-feed/feed.tsx
 msgid "Saved experience preferences"
+msgstr ""
+
+#. placeholder {0}: initial.apiKeyPreview
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Saved key: {0}. Leave blank to keep the existing key."
 msgstr ""
 
 #: src/features/job-feed/OpportunitiesSection.tsx
@@ -7423,6 +7498,10 @@ msgstr "সার্ভার বদলেছে।"
 #: src/features/auth/WelcomeScreen.tsx
 msgid "Server: {0} ·"
 msgstr "সার্ভার: {0} ·"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Set ENCRYPTION_SECRET on the server before saving external API keys."
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Set password"
@@ -8088,6 +8167,10 @@ msgstr "আবার পরীক্ষা করুন"
 msgid "Test and turn on this provider before making it the default."
 msgstr "ডিফল্ট করার আগে এই প্রদানকারী পরীক্ষা করে চালু করুন।"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Test connection"
+msgstr ""
+
 #: src/features/settings/providers.ts
 msgid "Test failed"
 msgstr "পরীক্ষা ব্যর্থ"
@@ -8631,6 +8714,10 @@ msgstr ""
 
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Tracked portfolio link"
+msgstr ""
+
+#: src/features/settings/SettingsScreen.tsx
+msgid "Tracked portfolio links and custom pass minter"
 msgstr ""
 
 #: src/features/settings/ProfileScreen.tsx

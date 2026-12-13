@@ -1,9 +1,7 @@
-import type { RouterOutput } from "@/libs/orpc/client";
 import type { CareerProfileData } from "@reactive-resume/schema/career";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRouteContext } from "@tanstack/react-router";
 import { useEffect, useId, useState } from "react";
 import { parseDiscoverySettings } from "@reactive-resume/schema/job-feed";
 import { Button } from "@reactive-resume/ui/components/button";
@@ -18,34 +16,10 @@ import { toastError } from "@/libs/error-message";
 import { client, orpc } from "@/libs/orpc/client";
 
 export function ApplicantIntegrations() {
-	const { session } = useRouteContext({ from: "/dashboard" });
 	const profile = useQuery(orpc.career.profile.queryOptions());
-	const appProfile = useQuery(
-		orpc.applicationProfile?.get?.queryOptions?.() ?? {
-			queryKey: ["applicationProfile", "get"],
-			queryFn: () => Promise.resolve(null),
-			enabled: false,
-		},
-	);
-	const hub = useQuery(orpc.linkHub.getMine.queryOptions({ input: {} }));
 	return (
 		<>
 			<MailSettings />
-			<SettingsSection
-				id="link-hub"
-				title={<Trans>Hosted Link Hub</Trans>}
-				description={<Trans>Give each application its own portfolio link and see when recruiters visit.</Trans>}
-			>
-				{hub.isError ? (
-					<CareerLoadError onRetry={() => void hub.refetch()} />
-				) : hub.isPending || (hub.data === null && appProfile.isLoading) ? (
-					<p>
-						<Trans>Loading…</Trans>
-					</p>
-				) : (
-					<LinkHubForm initial={hub.data} appProfile={appProfile.data ?? null} user={session?.user} />
-				)}
-			</SettingsSection>
 			<SettingsSection title={<Trans>Job discovery filters</Trans>}>
 				{profile.isError ? (
 					<CareerLoadError onRetry={() => void profile.refetch()} />
@@ -145,180 +119,6 @@ function DiscoverySettingsForm({ initial }: DiscoverySettingsFormProps) {
 			<Button type="submit" className="justify-self-start" disabled={save.isPending}>
 				<Trans>Save discovery filters</Trans>
 			</Button>
-		</form>
-	);
-}
-
-function suggestHandle(raw?: string | null): string {
-	if (!raw) return "";
-	const cleaned = raw
-		.trim()
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "-")
-		.replace(/^-+|-+$/g, "")
-		.slice(0, 30)
-		.replace(/-+$/, "");
-	return cleaned.length >= 3 ? cleaned : "";
-}
-
-type LinkHubFormProps = {
-	initial: RouterOutput["linkHub"]["getMine"];
-	appProfile?: RouterOutput["applicationProfile"]["get"] | null | undefined;
-	user?: { name?: string | null; username?: string | null } | null | undefined;
-};
-function LinkHubForm({ initial, appProfile, user }: LinkHubFormProps) {
-	const id = useId();
-	const profileName = [appProfile?.data.givenName, appProfile?.data.familyName].filter(Boolean).join(" ").trim();
-	const profileLinks = appProfile?.data.links ?? [];
-	const [handle, setHandle] = useState(
-		() => initial?.handle || suggestHandle(user?.username) || suggestHandle(profileName || user?.name),
-	);
-	const [displayName, setDisplayName] = useState(() => initial?.displayName || profileName || user?.name?.trim() || "");
-	const [headline, setHeadline] = useState(initial?.headline ?? "");
-	const [enabled, setEnabled] = useState(initial?.enabled ?? false);
-	const [headerMode, setHeaderMode] = useState<"consolidate" | "alongside">(initial?.headerMode ?? "alongside");
-	const [items, setItems] = useState(() =>
-		initial
-			? initial.items.map(({ id, label, url, skillTags, icon }) => ({ id, label, url, skillTags, icon }))
-			: profileLinks.slice(0, 25).map((link) => ({
-					id: crypto.randomUUID(),
-					label: link.label,
-					url: link.url,
-					skillTags: [] as string[],
-					icon: null as string | null,
-				})),
-	);
-
-	const unimportedLinks = profileLinks.filter(
-		(candidate) => !items.some((existing) => existing.url.trim().toLowerCase() === candidate.url.trim().toLowerCase()),
-	);
-	const cache = useQueryClient();
-	const save = useMutation({
-		...orpc.linkHub.upsert.mutationOptions(),
-		onSuccess: async () => {
-			await cache.invalidateQueries({ queryKey: orpc.linkHub.key() });
-			toast.add({ description: t`Link Hub saved` });
-		},
-		onError: (error) =>
-			toastError(error, t`Couldn't save Link Hub. Check the handle and links, then try again.`, {
-				allowServerMessage: true,
-			}),
-	});
-	return (
-		<form
-			className="grid gap-4"
-			onSubmit={(e) => {
-				e.preventDefault();
-				save.mutate({ handle, displayName, headline, enabled, headerMode, items });
-			}}
-		>
-			<SettingsRow title={<Trans>Enable public Link Hub</Trans>}>
-				<Switch checked={enabled} onCheckedChange={setEnabled} />
-			</SettingsRow>
-			<label htmlFor={`${id}-handle`} className="grid gap-2 text-sm">
-				<Trans>Handle</Trans>
-				<Input
-					id={`${id}-handle`}
-					required
-					minLength={3}
-					maxLength={30}
-					value={handle}
-					onChange={(e) => setHandle(e.target.value)}
-				/>
-			</label>
-			<label htmlFor={`${id}-name`} className="grid gap-2 text-sm">
-				<Trans>Display name</Trans>
-				<Input
-					id={`${id}-name`}
-					required
-					maxLength={120}
-					value={displayName}
-					onChange={(e) => setDisplayName(e.target.value)}
-				/>
-			</label>
-			<label htmlFor={`${id}-headline`} className="grid gap-2 text-sm">
-				<Trans>Headline</Trans>
-				<Input id={`${id}-headline`} maxLength={240} value={headline} onChange={(e) => setHeadline(e.target.value)} />
-			</label>
-			<label className="grid gap-2 text-sm">
-				<Trans>PDF header links</Trans>
-				<select
-					className="rounded-md border border-line bg-surface p-2"
-					value={headerMode}
-					onChange={(e) => setHeaderMode(e.target.value as "consolidate" | "alongside")}
-				>
-					<option value="alongside">
-						<Trans>Alongside existing links</Trans>
-					</option>
-					<option value="consolidate">
-						<Trans>Consolidate links</Trans>
-					</option>
-				</select>
-			</label>
-			{items.map((item, index) => (
-				<div key={item.id} className="flex flex-wrap gap-2">
-					<Input
-						aria-label={t`Link label`}
-						required
-						maxLength={100}
-						value={item.label}
-						onChange={(e) => setItems(items.map((row, i) => (i === index ? { ...row, label: e.target.value } : row)))}
-					/>
-					<Input
-						aria-label={t`Link URL`}
-						required
-						maxLength={2000}
-						value={item.url}
-						onChange={(e) => setItems(items.map((row, i) => (i === index ? { ...row, url: e.target.value } : row)))}
-					/>
-					<Button variant="ghost" onClick={() => setItems(items.filter((_, i) => i !== index))}>
-						<Trans>Remove link</Trans>
-					</Button>
-				</div>
-			))}
-			<div className="flex flex-wrap items-center gap-2">
-				<Button
-					variant="secondary"
-					disabled={items.length >= 25}
-					onClick={() =>
-						setItems([...items, { id: crypto.randomUUID(), label: "", url: "", skillTags: [], icon: null }])
-					}
-				>
-					<Trans>Add link</Trans>
-				</Button>
-				{unimportedLinks.length > 0 && items.length < 25 && (
-					<Button
-						variant="secondary"
-						onClick={() =>
-							setItems([
-								...items,
-								...unimportedLinks.slice(0, 25 - items.length).map((link) => ({
-									id: crypto.randomUUID(),
-									label: link.label,
-									url: link.url,
-									skillTags: [] as string[],
-									icon: null as string | null,
-								})),
-							])
-						}
-					>
-						<Trans>Import links from Application profile</Trans>
-					</Button>
-				)}
-			</div>
-			<Button type="submit" className="justify-self-start" disabled={save.isPending}>
-				<Trans>Save Link Hub</Trans>
-			</Button>
-			{initial?.publicUrl && (
-				<a
-					href={initial.publicUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-					className="text-sm text-accent-text hover:underline"
-				>
-					<Trans>Preview Link Hub</Trans>
-				</a>
-			)}
 		</form>
 	);
 }

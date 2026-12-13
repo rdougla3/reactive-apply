@@ -15,8 +15,7 @@ import {
 	RouterProvider,
 } from "@tanstack/react-router";
 import { applicationProfileDataSchema } from "@reactive-resume/schema/application-profile";
-import { careerProfileDataSchema } from "@reactive-resume/schema/career";
-import { ApplicantIntegrations } from "./applicant-integrations";
+import { LinkHubSettings } from "./link-hub";
 import { ProfileSettings } from "./profile";
 import { loadLocale } from "@/libs/locale";
 
@@ -31,12 +30,26 @@ const api = vi.hoisted(() => ({
 		publicUrl: string;
 		items: Array<{ id: string; label: string; url: string; skillTags: string[]; icon: string | null }>;
 	} | null,
+	provider: {
+		enabled: false,
+		mintEndpoint: "",
+		hasApiKey: false,
+		apiKeyPreview: null as string | null,
+		headerMode: "alongside" as "alongside" | "consolidate",
+		lastTestedAt: null as string | null,
+		lastTestStatus: null as "success" | "failure" | null,
+		callbackUrl: "https://applicant.example.com/api/openapi/link-hub/events",
+		encryptionConfigured: true,
+	},
 	appProfile: null as {
 		data: ReturnType<typeof applicationProfileDataSchema.parse>;
 		revision: string;
 		reviewedAt: string;
 	} | null,
 	upsertHub: vi.fn(),
+	upsertProvider: vi.fn(),
+	testProvider: vi.fn(),
+	deleteProvider: vi.fn(),
 }));
 
 vi.mock("@/libs/orpc/client", () => {
@@ -51,29 +64,14 @@ vi.mock("@/libs/orpc/client", () => {
 			applicationProfile: {
 				get: emptyQuery("appProfile", () => api.appProfile),
 			},
-			career: {
-				profile: emptyQuery("careerProfile", () => careerProfileDataSchema.parse({})),
-				updateProfile: { mutationOptions: () => ({ mutationFn: vi.fn() }) },
-			},
 			linkHub: {
 				key: () => ["linkHub"],
 				getMine: emptyQuery("linkHub", () => api.hub),
+				getCustomProvider: emptyQuery("linkHubProvider", () => api.provider),
 				upsert: { mutationOptions: () => ({ mutationFn: api.upsertHub }) },
-			},
-			mailSync: {
-				key: () => ["mailSync"],
-				listConnections: emptyQuery("mailConnections", () => []),
-				integrationStatus: emptyQuery("mailStatus", () => ({
-					encryptionConfigured: true,
-					googleOAuthConfigured: false,
-					gmailConnectAllowed: false,
-					webPushConfigured: false,
-					vapidPublicKey: null,
-				})),
-				connectImap: { mutationOptions: () => ({ mutationFn: vi.fn() }) },
-				createGmailConnectUrl: { mutationOptions: () => ({ mutationFn: vi.fn() }) },
-				disconnect: { mutationOptions: () => ({ mutationFn: vi.fn() }) },
-				requestBackfill: { mutationOptions: () => ({ mutationFn: vi.fn() }) },
+				upsertCustomProvider: { mutationOptions: () => ({ mutationFn: api.upsertProvider }) },
+				testCustomProvider: { mutationOptions: () => ({ mutationFn: api.testProvider }) },
+				deleteCustomProvider: { mutationOptions: () => ({ mutationFn: api.deleteProvider }) },
 			},
 		},
 	};
@@ -82,7 +80,21 @@ vi.mock("@/libs/orpc/client", () => {
 beforeEach(async () => {
 	await loadLocale("en-US");
 	api.hub = null;
+	api.provider = {
+		enabled: false,
+		mintEndpoint: "",
+		hasApiKey: false,
+		apiKeyPreview: null,
+		headerMode: "alongside",
+		lastTestedAt: null,
+		lastTestStatus: null,
+		callbackUrl: "https://applicant.example.com/api/openapi/link-hub/events",
+		encryptionConfigured: true,
+	};
 	api.upsertHub.mockReset();
+	api.upsertProvider.mockReset();
+	api.testProvider.mockReset();
+	api.deleteProvider.mockReset();
 	api.appProfile = {
 		revision: "rev-1",
 		reviewedAt: "2026-12-12T10:00:00Z",
@@ -130,21 +142,64 @@ async function renderWithSession(node: ReactNode) {
 	);
 }
 
-it("links Application profile directly to Hosted Link Hub setup", async () => {
+it("links Application profile directly to the dedicated Link Hub settings tab", async () => {
 	await renderWithSession(<ProfileSettings />);
 	const setup = await screen.findByRole("link", { name: "Set up Link Hub" });
-	expect(setup.getAttribute("href")).toBe("/dashboard/settings/preferences#link-hub");
+	expect(setup.getAttribute("href")).toBe("/dashboard/settings/link-hub");
 	expect(
 		screen.getByText("Use your saved links in a per-application Link Hub to see when recruiters visit"),
 	).toBeVisible();
 });
 
 it("prefills handle, display name, and links from Application profile on first Link Hub setup", async () => {
-	await renderWithSession(<ApplicantIntegrations />);
+	await renderWithSession(<LinkHubSettings />);
 	expect(await screen.findByLabelText("Handle")).toHaveValue("alexmorgan");
 	expect(screen.getByLabelText("Display name")).toHaveValue("Alex Morgan");
 	const urls = screen.getAllByLabelText("Link URL") as HTMLInputElement[];
 	expect(urls.map((input) => input.value)).toEqual(["https://alex.example.com", "https://github.com/alexmorgan"]);
+});
+
+it("saves and tests a custom pass minter and displays the OpenAPI callback endpoint", async () => {
+	const user = userEvent.setup();
+	api.upsertProvider.mockResolvedValue({ ...api.provider, enabled: true, hasApiKey: true });
+	api.testProvider.mockResolvedValue({
+		ok: true,
+		sampleUrl: "https://portfolio.example.com/p/testcheck",
+		testedAt: "2026-12-13T10:00:00Z",
+	});
+
+	await renderWithSession(<LinkHubSettings />);
+	const endpointInput = await screen.findByLabelText("Minting API endpoint");
+	const keyInput = screen.getByLabelText("API key");
+
+	await user.type(endpointInput, "https://portfolio.example.com/api/passes/mint");
+	await user.type(keyInput, "secret-mint-token-12345678");
+	await user.click(screen.getByRole("switch", { name: "Enable custom pass minter" }));
+	await user.click(screen.getByRole("button", { name: "Test connection" }));
+
+	expect(api.testProvider).toHaveBeenCalledWith(
+		{
+			mintEndpoint: "https://portfolio.example.com/api/passes/mint",
+			apiKey: "secret-mint-token-12345678",
+		},
+		expect.anything(),
+	);
+
+	await user.click(screen.getByRole("button", { name: "Save pass minter" }));
+	expect(api.upsertProvider).toHaveBeenCalledWith(
+		{
+			enabled: true,
+			mintEndpoint: "https://portfolio.example.com/api/passes/mint",
+			apiKey: "secret-mint-token-12345678",
+			headerMode: "alongside",
+		},
+		expect.anything(),
+	);
+
+	expect(screen.getByText("POST https://applicant.example.com/api/openapi/link-hub/events")).toBeVisible();
+	expect(screen.getByRole("link", { name: "OpenAPI spec (/openapi.json)" }).getAttribute("href")).toBe(
+		"https://applicant.example.com/openapi.json",
+	);
 });
 
 it("offers one-click import for new Application profile links when Link Hub already exists", async () => {
@@ -160,7 +215,7 @@ it("offers one-click import for new Application profile links when Link Hub alre
 		items: [{ id: "1", label: "Portfolio", url: "https://alex.example.com", skillTags: [], icon: null }],
 	};
 
-	await renderWithSession(<ApplicantIntegrations />);
+	await renderWithSession(<LinkHubSettings />);
 	const importBtn = await screen.findByRole("button", { name: "Import links from Application profile" });
 	await user.click(importBtn);
 	const urls = screen.getAllByLabelText("Link URL") as HTMLInputElement[];

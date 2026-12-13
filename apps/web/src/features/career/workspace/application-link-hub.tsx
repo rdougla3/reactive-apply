@@ -22,7 +22,14 @@ export function ApplicationLinkHubRow({ applicationId }: ApplicationLinkHubRowPr
 function ApplicationLinkHubRowInner({ applicationId }: ApplicationLinkHubRowProps) {
 	const cache = useQueryClient();
 	const hub = useQuery(orpc.linkHub.getMine.queryOptions({ input: {} }));
-	const enabled = Boolean(hub.data?.enabled);
+	const provider = useQuery(
+		orpc.linkHub.getCustomProvider?.queryOptions?.({ input: {} }) ?? {
+			queryKey: ["linkHub", "customProvider"],
+			queryFn: () => Promise.resolve(null),
+			enabled: false,
+		},
+	);
+	const enabled = Boolean(provider.data?.enabled || hub.data?.enabled);
 	const engagement = useQuery({
 		...orpc.linkHub.applicationEngagement.queryOptions({ input: { applicationId } }),
 		enabled,
@@ -62,8 +69,7 @@ function ApplicationLinkHubRowInner({ applicationId }: ApplicationLinkHubRowProp
 				}
 				trailing={
 					<Link
-						to="/dashboard/settings/preferences"
-						hash="link-hub"
+						to="/dashboard/settings/link-hub"
 						className="touch-target relative text-sm/5 font-medium text-accent-text hover:underline"
 					>
 						<Trans>Set up Link Hub</Trans>
@@ -88,8 +94,7 @@ function ApplicationLinkHubRowInner({ applicationId }: ApplicationLinkHubRowProp
 				trailing={
 					<div className="flex flex-wrap items-center gap-3">
 						<Link
-							to="/dashboard/settings/preferences"
-							hash="link-hub"
+							to="/dashboard/settings/link-hub"
 							className="touch-target relative text-[13px] text-ink-3 hover:text-ink hover:underline"
 						>
 							<Trans>Manage</Trans>
@@ -133,8 +138,7 @@ function ApplicationLinkHubRowInner({ applicationId }: ApplicationLinkHubRowProp
 			trailing={
 				<div className="flex flex-wrap items-center gap-3">
 					<Link
-						to="/dashboard/settings/preferences"
-						hash="link-hub"
+						to="/dashboard/settings/link-hub"
 						className="touch-target relative text-[13px] text-ink-3 hover:text-ink hover:underline"
 					>
 						<Trans>Manage</Trans>

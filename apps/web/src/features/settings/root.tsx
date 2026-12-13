@@ -85,6 +85,13 @@ export function SettingsRoot() {
 						caret
 					/>
 					<ListRow
+						render={<Link to="/dashboard/settings/link-hub" viewTransition={pushTransition} />}
+						leading={<Icon name="link-simple" />}
+						title={<Trans>Link Hub</Trans>}
+						subtitle={<Trans>Tracked portfolio links and custom pass minter</Trans>}
+						caret
+					/>
+					<ListRow
 						render={<Link to="/dashboard/settings/ai" viewTransition={pushTransition} />}
 						leading={<Icon name="sparkle" />}
 						title={<Trans>AI</Trans>}

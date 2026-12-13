@@ -897,7 +897,7 @@ msgstr "Add language"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Add link"
 msgstr "Add link"
 
@@ -1101,7 +1101,7 @@ msgstr "Allow this operation"
 msgid "Almost none of your bullets carry a number."
 msgstr "Almost none of your bullets carry a number."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Alongside existing links"
 msgstr "Alongside existing links"
 
@@ -1155,6 +1155,7 @@ msgstr "Anyone with the link can see it"
 msgid "Anyone with the link will be able to view your resume."
 msgstr "Anyone with the link will be able to view your resume."
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 msgid "API key"
 msgstr "API key"
@@ -2095,7 +2096,12 @@ msgstr "Connected applications"
 msgid "Connected apps"
 msgstr "Connected apps"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#. placeholder {0}: result.sampleUrl
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Connection verified ({0})"
+msgstr "Connection verified ({0})"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Consolidate links"
 msgstr "Consolidate links"
 
@@ -2158,6 +2164,10 @@ msgstr "Copied"
 msgid "Copied JSON export"
 msgstr "Copied JSON export"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Copied to clipboard"
+msgstr "Copied to clipboard"
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/ApplyScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -2198,6 +2208,10 @@ msgstr "Copy public link"
 #: src/features/public/ats-messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
 msgstr "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Copy URL"
+msgstr "Copy URL"
 
 #: src/features/career/facts.tsx
 msgid "Correct a fact"
@@ -2272,6 +2286,10 @@ msgstr "Couldn't copy the public link. Try again."
 #: src/features/documents/actions.tsx
 msgid "Couldn't copy the resume. Try again."
 msgstr "Couldn't copy the resume. Try again."
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't copy to the clipboard. Try again."
+msgstr "Couldn't copy to the clipboard. Try again."
 
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Couldn't create Link Hub address. Try again."
@@ -2349,6 +2367,10 @@ msgstr "Couldn't load connected applications. Try again."
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Couldn't load integrations. Try again."
 msgstr "Couldn't load integrations. Try again."
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't load Link Hub settings. Try again."
+msgstr "Couldn't load Link Hub settings. Try again."
 
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't load opportunities right now."
@@ -2476,6 +2498,10 @@ msgstr "Couldn't record submission. Try again."
 msgid "Couldn't redraft. Your draft is unchanged."
 msgstr "Couldn't redraft. Your draft is unchanged."
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't remove pass minter. Try again."
+msgstr "Couldn't remove pass minter. Try again."
+
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't remove the posting PDF. Try again."
 msgstr "Couldn't remove the posting PDF. Try again."
@@ -2517,9 +2543,13 @@ msgstr "Couldn't revoke this connection. Try again."
 msgid "Couldn't revoke this key. Try again."
 msgstr "Couldn't revoke this key. Try again."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Couldn't save Link Hub. Check the handle and links, then try again."
 msgstr "Couldn't save Link Hub. Check the handle and links, then try again."
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't save pass minter. Check the endpoint URL and API key, then try again."
+msgstr "Couldn't save pass minter. Check the endpoint URL and API key, then try again."
 
 #: src/features/career/facts.tsx
 msgid "Couldn't save that change. Try again. Your words are kept on this device."
@@ -2661,6 +2691,10 @@ msgstr "Couldn't update this receipt. Refresh and try again."
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
 msgstr "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't verify the minting endpoint. Check the URL and API key, then try again."
+msgstr "Couldn't verify the minting endpoint. Check the URL and API key, then try again."
+
 #: src/features/auth/TwoStepScreen.tsx
 msgid "Couldn't verify your backup code. Check the code and try again."
 msgstr "Couldn't verify your backup code. Check the code and try again."
@@ -2747,6 +2781,10 @@ msgstr "Custom colour"
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Custom CSS"
 msgstr "Custom CSS"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Custom pass minter"
+msgstr "Custom pass minter"
 
 #: src/features/career/schedules.tsx
 msgid "Daily"
@@ -3017,7 +3055,7 @@ msgstr "Dismiss selected"
 msgid "Dismiss setup"
 msgstr "Dismiss setup"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Display name"
 msgstr "Display name"
 
@@ -3313,7 +3351,11 @@ msgstr "Empty entry removed"
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "Empty Trash isn't available until all applications are loaded."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Enable custom pass minter"
+msgstr "Enable custom pass minter"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Enable public Link Hub"
 msgstr "Enable public Link Hub"
 
@@ -3858,7 +3900,7 @@ msgstr "Graphite"
 msgid "Guest account"
 msgstr "Guest account"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Handle"
 msgstr "Handle"
 
@@ -3876,7 +3918,7 @@ msgid "Heading changed"
 msgstr "Heading changed"
 
 #: src/features/builder/basics/BasicsScreen.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Headline"
 msgstr "Headline"
 
@@ -3943,7 +3985,7 @@ msgstr "Hiring team"
 msgid "Holidays"
 msgstr "Holidays"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Hosted Link Hub"
 msgstr "Hosted Link Hub"
 
@@ -4062,7 +4104,7 @@ msgstr "Import canceled. Your file is kept."
 msgid "Import from CSV"
 msgstr "Import from CSV"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Import links from Application profile"
 msgstr "Import links from Application profile"
 
@@ -4565,15 +4607,17 @@ msgstr "Link copied to clipboard"
 msgid "Link expires"
 msgstr "Link expires"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
 #: src/features/settings/ProfileScreen.tsx
+#: src/features/settings/SettingsScreen.tsx
 msgid "Link Hub"
 msgstr "Link Hub"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Link Hub saved"
 msgstr "Link Hub saved"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Link label"
 msgstr "Link label"
 
@@ -4585,7 +4629,7 @@ msgstr "Link to an application…"
 msgid "Link updated"
 msgstr "Link updated"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Link URL"
 msgstr "Link URL"
 
@@ -4681,6 +4725,10 @@ msgstr "Lumen posting"
 msgid "Mail sync active"
 msgstr "Mail sync active"
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync and job discovery"
+msgstr "Mail sync and job discovery"
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mail sync and push alerts"
 msgstr "Mail sync and push alerts"
@@ -4692,10 +4740,6 @@ msgstr "Mail sync paused"
 #: src/features/today/mail.tsx
 msgid "Mail sync paused · sign in again to resume updates"
 msgstr "Mail sync paused · sign in again to resume updates"
-
-#: src/features/settings/PreferencesScreen.tsx
-msgid "Mail sync, Link Hub, and job discovery"
-msgstr "Mail sync, Link Hub, and job discovery"
 
 #: src/features/builder/design/LayoutScreen.tsx
 msgid "Main column"
@@ -4871,6 +4915,10 @@ msgstr "Mid-level"
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
 msgstr "Minimum base salary"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Minting API endpoint"
+msgstr "Minting API endpoint"
 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Model"
@@ -5852,6 +5900,14 @@ msgstr "Open the web page"
 msgid "Open tracked job"
 msgstr "Open tracked job"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "OpenAPI callback on open and click"
+msgstr "OpenAPI callback on open and click"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "OpenAPI spec (/openapi.json)"
+msgstr "OpenAPI spec (/openapi.json)"
+
 #: src/features/builder/download/download-screen.tsx
 msgid "OpenDocument"
 msgstr "OpenDocument"
@@ -5943,6 +5999,14 @@ msgstr "Parcel & Co. asks for 3 office days, above your limit of 2."
 #: src/features/workspace/FitScreen.tsx
 msgid "Partly supported"
 msgstr "Partly supported"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Pass minter removed"
+msgstr "Pass minter removed"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Pass minter saved"
+msgstr "Pass minter saved"
 
 #: src/features/settings/AccountScreen.tsx
 msgid "Passkeys"
@@ -6236,7 +6300,7 @@ msgstr "Preparing…"
 msgid "Present"
 msgstr "Present"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Preview Link Hub"
 msgstr "Preview Link Hub"
 
@@ -6658,10 +6722,11 @@ msgstr "Removal date: {date}"
 
 #: src/features/builder/share/password-screen.tsx
 #: src/features/documents/search.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Remove"
 msgstr "Remove"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Remove link"
 msgstr "Remove link"
 
@@ -6910,6 +6975,7 @@ msgstr "Resumes"
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 #: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -7131,9 +7197,13 @@ msgstr "Save interview"
 msgid "Save job"
 msgstr "Save job"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Save Link Hub"
 msgstr "Save Link Hub"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Save pass minter"
+msgstr "Save pass minter"
 
 #: src/features/career/resume-facts.tsx
 msgid "Save selected facts"
@@ -7187,6 +7257,11 @@ msgstr "Saved briefings, fit results and drafts"
 #: src/features/job-feed/feed.tsx
 msgid "Saved experience preferences"
 msgstr "Saved experience preferences"
+
+#. placeholder {0}: initial.apiKeyPreview
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Saved key: {0}. Leave blank to keep the existing key."
+msgstr "Saved key: {0}. Leave blank to keep the existing key."
 
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Saved to Applications"
@@ -7423,6 +7498,10 @@ msgstr "Server changed."
 #: src/features/auth/WelcomeScreen.tsx
 msgid "Server: {0} ·"
 msgstr "Server: {0} ·"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Set ENCRYPTION_SECRET on the server before saving external API keys."
+msgstr "Set ENCRYPTION_SECRET on the server before saving external API keys."
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Set password"
@@ -8088,6 +8167,10 @@ msgstr "Test again"
 msgid "Test and turn on this provider before making it the default."
 msgstr "Test and turn on this provider before making it the default."
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Test connection"
+msgstr "Test connection"
+
 #: src/features/settings/providers.ts
 msgid "Test failed"
 msgstr "Test failed"
@@ -8632,6 +8715,10 @@ msgstr "Tracked Link Hub address created"
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Tracked portfolio link"
 msgstr "Tracked portfolio link"
+
+#: src/features/settings/SettingsScreen.tsx
+msgid "Tracked portfolio links and custom pass minter"
+msgstr "Tracked portfolio links and custom pass minter"
 
 #: src/features/settings/ProfileScreen.tsx
 msgid "Tracking recruiter visits per application"

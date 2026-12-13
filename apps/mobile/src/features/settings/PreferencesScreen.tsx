@@ -114,7 +114,7 @@ export function PreferencesScreen() {
 			<ListRow title={t`Haptics`} trailing={<Switch value={haptics} interactive={false} />} {...hapticsRow} />
 			<ListRow
 				title={t`Applicant integrations`}
-				secondary={t`Mail sync, Link Hub, and job discovery`}
+				secondary={t`Mail sync and job discovery`}
 				trailing="caret"
 				last
 				onPress={() => router.push("/settings/applicant")}

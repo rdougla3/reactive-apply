@@ -125,6 +125,13 @@ export function SettingsScreen() {
 					onPress={() => router.push("/settings/profile")}
 				/>
 				<ListRow
+					title={t`Link Hub`}
+					secondary={t`Tracked portfolio links and custom pass minter`}
+					leading={<IconTile icon="link-simple" />}
+					trailing="caret"
+					onPress={() => router.push("/settings/link-hub")}
+				/>
+				<ListRow
 					title={t`AI and developer`}
 					secondary={aiLine}
 					leading={<IconTile icon="sparkle" />}

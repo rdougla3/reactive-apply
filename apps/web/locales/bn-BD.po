@@ -2751,7 +2751,7 @@ msgid "Add keyword"
 msgstr "কীওয়ার্ড যোগ করুন"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 #: src/features/settings/profile.tsx
 msgid "Add link"
 msgstr "লিঙ্ক যোগ করুন"
@@ -3166,7 +3166,7 @@ msgstr "এই অপারেশনের অনুমতি দিন"
 msgid "Almost none of your bullets carry a number."
 msgstr "আপনার প্রায় কোনো বুলেটেই সংখ্যা নেই।"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Alongside existing links"
 msgstr ""
 
@@ -3357,6 +3357,7 @@ msgstr "যে কোন জায়গায়"
 
 #: src/features/settings/ai/provider-fields.tsx
 #: src/features/settings/ai/web-access.tsx
+#: src/features/settings/link-hub.tsx
 msgid "API key"
 msgstr "API কী"
 
@@ -5543,6 +5544,11 @@ msgstr "সংযোগ"
 msgid "Connection details"
 msgstr "সংযোগের বিবরণ"
 
+#. placeholder {0}: result.sampleUrl
+#: src/features/settings/link-hub.tsx
+msgid "Connection verified ({0})"
+msgstr ""
+
 #: src/features/assistant/chat-chrome.tsx
 msgid "Connection: {text}"
 msgstr "সংযোগ: {text}"
@@ -5551,7 +5557,7 @@ msgstr "সংযোগ: {text}"
 msgid "Connections"
 msgstr "সংযোগসমূহ"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Consolidate links"
 msgstr ""
 
@@ -5698,6 +5704,10 @@ msgstr "কপি করা হয়েছে"
 msgid "Copied the MCP config with this key."
 msgstr "এই কী সহ MCP কনফিগ কপি করা হয়েছে।"
 
+#: src/features/settings/link-hub.tsx
+msgid "Copied to clipboard"
+msgstr ""
+
 #: src/features/career/coach-chat.tsx
 msgid "Copies for {company}"
 msgstr "{company}-এর জন্য কপি"
@@ -5818,6 +5828,10 @@ msgstr "এক্সপোর্ট করা ফাইল থেকে টে�
 #: src/features/assistant/conversation.tsx
 msgid "Copy transcript"
 msgstr "ট্রান্সক্রিপ্ট কপি করুন"
+
+#: src/features/settings/link-hub.tsx
+msgid "Copy URL"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5979,6 +5993,7 @@ msgstr "ট্রান্সক্রিপ্টটি কপি করা য
 #: src/features/resume/stylesheet/toolbar.tsx
 #: src/features/settings/account/backup-codes.tsx
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Couldn't copy to the clipboard. Try again."
 msgstr "ক্লিপবোর্ডে কপি করা যায়নি। আবার চেষ্টা করুন।"
 
@@ -6358,6 +6373,10 @@ msgstr "জীবনবৃত্তান্ত রিলোড করা যা
 msgid "Couldn't remember that. Try again."
 msgstr "এটি মনে রাখা যায়নি। আবার চেষ্টা করুন।"
 
+#: src/features/settings/link-hub.tsx
+msgid "Couldn't remove pass minter. Try again."
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 msgid "Couldn't remove the passkey. Try again."
 msgstr "পাসকি সরাতে পারেনি৷ আবার চেষ্টা করুন"
@@ -6415,8 +6434,12 @@ msgstr "এই সংযোগটি প্রত্যাহার করা �
 msgid "Couldn't save discovery preferences. Try again."
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
+
+#: src/features/settings/link-hub.tsx
+msgid "Couldn't save pass minter. Check the endpoint URL and API key, then try again."
 msgstr ""
 
 #: src/features/career/hooks.ts
@@ -6770,6 +6793,10 @@ msgstr "ছবিটি আপলোড করা যায়নি। আব�
 msgid "Couldn't verify the code. Enter the current code from your authenticator app."
 msgstr "কোডটি যাচাই করা যায়নি। আপনার অথেন্টিকেটর অ্যাপ থেকে বর্তমান কোডটি লিখুন।"
 
+#: src/features/settings/link-hub.tsx
+msgid "Couldn't verify the minting endpoint. Check the URL and API key, then try again."
+msgstr ""
+
 #: src/features/auth/pages/verify-2fa.tsx
 msgid "Couldn't verify your backup code. Check the code and try again."
 msgstr "আপনার ব্যাকআপ কোড যাচাই করা যায়নি। কোডটি দেখে আবার চেষ্টা করুন।"
@@ -6940,6 +6967,10 @@ msgstr "আপনার নথি ও আবেদন তৈরি ও বদল
 msgid "Create and open"
 msgstr "তৈরি করুন এবং খুলুন"
 
+#: src/features/settings/link-hub.tsx
+msgid "Create callback API key"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "কী তৈরি করুন"
@@ -7079,6 +7110,10 @@ msgstr "কাস্টম মার্জিন"
 #: src/features/settings/account/auth-hooks.ts
 msgid "Custom OAuth"
 msgstr "কাস্টম OAuth"
+
+#: src/features/settings/link-hub.tsx
+msgid "Custom pass minter"
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Custom rules"
@@ -7612,7 +7647,7 @@ msgstr ""
 msgid "Dismiss setup"
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Display name"
 msgstr ""
 
@@ -8357,7 +8392,11 @@ msgstr "ট্র্যাশ খালি করবেন?"
 msgid "Empty Trash…"
 msgstr "ট্র্যাশ খালি করুন…"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
+msgid "Enable custom pass minter"
+msgstr ""
+
+#: src/features/settings/link-hub.tsx
 msgid "Enable public Link Hub"
 msgstr ""
 
@@ -9611,7 +9650,7 @@ msgstr "যোগাযোগ বন্ধ"
 msgid "GitHub"
 msgstr "গিটহাব"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Give each application its own portfolio link and see when recruiters visit."
 msgstr ""
 
@@ -9716,7 +9755,7 @@ msgstr "গ্রিড"
 msgid "Guest and account Career preferences differ. Your guest work is unchanged. Match Career preferences and Knowledge memory settings in both accounts before trying again."
 msgstr "অতিথি ও অ্যাকাউন্টের ক্যারিয়ার পছন্দ আলাদা। অতিথির কাজ অক্ষত আছে। আবার চেষ্টা করার আগে উভয়ের ক্যারিয়ার পছন্দ ও জ্ঞানের স্মৃতি সেটিংস মিলিয়ে নিন।"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Handle"
 msgstr ""
 
@@ -9785,7 +9824,7 @@ msgstr "শিরোনাম {0}-এ, {1} pt\n"
 "মূল লেখা {2}-এ, {3} pt"
 
 #: src/features/resume/editor/write/basics-card.tsx
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Headline"
 msgstr "শিরোনাম"
@@ -9891,6 +9930,10 @@ msgstr "পাতা থেকে লুকান"
 msgid "Hide from page: {name}"
 msgstr "পৃষ্ঠা থেকে লুকান: {name}"
 
+#: src/features/settings/link-hub.tsx
+msgid "Hide key"
+msgstr ""
+
 #: src/features/resume/editor/chrome.tsx
 #: src/routes/builder/$resumeId/-components/page-canvas.tsx
 msgid "Hide panel"
@@ -9960,7 +10003,7 @@ msgstr "হোম পেজ"
 msgid "Horizontal line"
 msgstr "অনুভূমিক রেখা"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Hosted Link Hub"
 msgstr ""
 
@@ -10254,7 +10297,7 @@ msgstr "আমদানি ব্যর্থ হয়েছে। CSV ফা�
 msgid "Import from CSV"
 msgstr "CSV থেকে আমদানি করুন"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Import links from Application profile"
 msgstr ""
 
@@ -11523,6 +11566,9 @@ msgid "Link expires"
 msgstr "লিঙ্কের মেয়াদ"
 
 #: src/features/settings/profile.tsx
+#: src/features/settings/root.tsx
+#: src/routes/dashboard/settings/link-hub.tsx
+#: src/routes/dashboard/settings/route.tsx
 msgid "Link Hub"
 msgstr ""
 
@@ -11530,12 +11576,12 @@ msgstr ""
 msgid "Link Hub is active—create this application's unique address to track recruiter visits"
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Link Hub saved"
 msgstr ""
 
 #: src/components/input/url-input.tsx
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Link label"
 msgstr "লিঙ্কের লেবেল"
 
@@ -11575,7 +11621,7 @@ msgstr "লিঙ্ক বন্ধ. ঠিকানা রাখা আছে"
 msgid "Link updated"
 msgstr "লিঙ্ক আপডেট করা হয়েছে"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Link URL"
 msgstr ""
 
@@ -11766,6 +11812,7 @@ msgstr "ওয়ার্কস্পেস লোড হচ্ছে…"
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
 msgstr "লোড হচ্ছে..."
@@ -12306,6 +12353,14 @@ msgstr "ন্যূনতম"
 #: src/features/career/knowledge/preferences.tsx
 msgid "Minimum base salary"
 msgstr "ন্যূনতম মূল বেতন"
+
+#: src/features/settings/link-hub.tsx
+msgid "Mint per-application recruiter passes on your own endpoint and receive open and click callbacks over OpenAPI."
+msgstr ""
+
+#: src/features/settings/link-hub.tsx
+msgid "Minting API endpoint"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -14345,6 +14400,14 @@ msgstr "ওয়েব পেজ খুলুন"
 msgid "OpenAI, Anthropic, Gemini, Ollama and more"
 msgstr "OpenAI, Anthropic, Gemini, Ollama এবং আরও অনেক"
 
+#: src/features/settings/link-hub.tsx
+msgid "OpenAPI callback on open and click"
+msgstr ""
+
+#: src/features/settings/link-hub.tsx
+msgid "OpenAPI spec (/openapi.json)"
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "Opened"
 msgstr "খোলা হয়েছে"
@@ -14703,6 +14766,14 @@ msgstr "প্রতিটি পাবলিক লিঙ্কের অংশ
 msgid "Partly supported"
 msgstr "আংশিক সমর্থিত"
 
+#: src/features/settings/link-hub.tsx
+msgid "Pass minter removed"
+msgstr ""
+
+#: src/features/settings/link-hub.tsx
+msgid "Pass minter saved"
+msgstr ""
+
 #. Authentication provider display name in account settings
 #: src/features/settings/account/auth-hooks.ts
 msgid "Passkey"
@@ -14859,7 +14930,7 @@ msgstr "PDF ডাউনলোড বন্ধ"
 msgid "PDF download on"
 msgstr "PDF ডাউনলোড চালু"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "PDF header links"
 msgstr ""
 
@@ -15379,7 +15450,7 @@ msgstr "{0} প্রিভিউ করুন"
 msgid "Preview {name} sample PDF"
 msgstr "প্রিভিউ {name} নমুনা PDF"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Preview Link Hub"
 msgstr ""
 
@@ -16373,6 +16444,7 @@ msgstr "রিমোট, হাইব্রিড, একটি শহর…"
 #: src/features/applications/components/detail/contacts.tsx
 #: src/features/resume/share/custom-domain-field.tsx
 #: src/features/settings/account/security.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Remove"
 msgstr "সরান"
 
@@ -16433,7 +16505,7 @@ msgstr "ক্ষেত্র সরান"
 msgid "Remove file"
 msgstr "ফাইল সরান"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Remove link"
 msgstr ""
 
@@ -17515,7 +17587,7 @@ msgstr "চাকরি সেভ করে তৈরি ও খুলুন"
 msgid "Save link"
 msgstr "লিঙ্ক সেভ করুন"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Save Link Hub"
 msgstr ""
 
@@ -17530,6 +17602,10 @@ msgstr "নাম সংরক্ষণ করুন"
 #: src/features/career/offer-entry.tsx
 msgid "Save offer"
 msgstr "চাকরির অফার সংরক্ষণ করুন"
+
+#: src/features/settings/link-hub.tsx
+msgid "Save pass minter"
+msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Save PNG"
@@ -17736,6 +17812,11 @@ msgstr "সংরক্ষিত চাকরি"
 #: src/features/career/knowledge/preferences.tsx
 msgid "Saved just now"
 msgstr "এইমাত্র সংরক্ষিত"
+
+#. placeholder {0}: initial.apiKeyPreview
+#: src/features/settings/link-hub.tsx
+msgid "Saved key: {0}. Leave blank to keep the existing key."
+msgstr ""
 
 #: src/features/career/coach-chat.tsx
 msgid "Saved offers"
@@ -18295,6 +18376,10 @@ msgstr "আবার পাঠান"
 msgid "Send it in the <0>x-api-key</0> header."
 msgstr "<0>x-api-key</0> হেডারে এটি পাঠান।"
 
+#: src/features/settings/link-hub.tsx
+msgid "Send POST requests to this endpoint with your Reactive Apply API key in the x-api-key header (operationId: recordLinkHubCallbackEvent)."
+msgstr ""
+
 #. Primary action button label on forgot-password form
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Send reset link"
@@ -18439,6 +18524,10 @@ msgstr "দুই ধাপে যাচাইকরণ চালু করত�
 #: src/features/career/workspace/messages.tsx
 msgid "Set by you"
 msgstr "আপনার নির্ধারিত"
+
+#: src/features/settings/link-hub.tsx
+msgid "Set ENCRYPTION_SECRET on the server before saving external API keys."
+msgstr ""
 
 #. Primary action button to add a password to an account without one
 #: src/dialogs/auth/set-password.tsx
@@ -18753,6 +18842,10 @@ msgstr "সার্চ ইঞ্জিনে দেখান"
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Show it again"
 msgstr "আবার দেখান"
+
+#: src/features/settings/link-hub.tsx
+msgid "Show key"
+msgstr ""
 
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-chat.tsx
@@ -20020,6 +20113,10 @@ msgstr ""
 #: src/features/settings/ai/providers.tsx
 msgid "Test again"
 msgstr "আবার পরীক্ষা করুন"
+
+#: src/features/settings/link-hub.tsx
+msgid "Test connection"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Testing search and reading with {connectedProvider}…"
@@ -21550,6 +21647,10 @@ msgstr ""
 
 #: src/features/career/workspace/application-link-hub.tsx
 msgid "Tracked portfolio link"
+msgstr ""
+
+#: src/features/settings/root.tsx
+msgid "Tracked portfolio links and custom pass minter"
 msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
@@ -23122,6 +23223,10 @@ msgstr "আপনার চাকরি খোঁজা নিয়ে কী �
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "What's working"
 msgstr "কি কাজ করছে"
+
+#: src/features/settings/link-hub.tsx
+msgid "When active, new application links and PDF exports mint passes from this endpoint instead of Hosted Link Hub."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "When do they need your answer?"

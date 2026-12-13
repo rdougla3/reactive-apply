@@ -2751,7 +2751,7 @@ msgid "Add keyword"
 msgstr "Ajouter un mot-clé"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 #: src/features/settings/profile.tsx
 msgid "Add link"
 msgstr "Ajouter un lien"
@@ -3166,7 +3166,7 @@ msgstr "Autoriser cette opération"
 msgid "Almost none of your bullets carry a number."
 msgstr "Presque aucune de vos puces ne comporte de chiffre."
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Alongside existing links"
 msgstr ""
 
@@ -3357,6 +3357,7 @@ msgstr "N'importe où"
 
 #: src/features/settings/ai/provider-fields.tsx
 #: src/features/settings/ai/web-access.tsx
+#: src/features/settings/link-hub.tsx
 msgid "API key"
 msgstr "Clé API"
 
@@ -5543,6 +5544,11 @@ msgstr "Connexion"
 msgid "Connection details"
 msgstr "Détails de connexion"
 
+#. placeholder {0}: result.sampleUrl
+#: src/features/settings/link-hub.tsx
+msgid "Connection verified ({0})"
+msgstr ""
+
 #: src/features/assistant/chat-chrome.tsx
 msgid "Connection: {text}"
 msgstr "Connexion : {text}"
@@ -5551,7 +5557,7 @@ msgstr "Connexion : {text}"
 msgid "Connections"
 msgstr "Connexions"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Consolidate links"
 msgstr ""
 
@@ -5698,6 +5704,10 @@ msgstr "Copié"
 msgid "Copied the MCP config with this key."
 msgstr "Configuration MCP copiée avec cette clé."
 
+#: src/features/settings/link-hub.tsx
+msgid "Copied to clipboard"
+msgstr ""
+
 #: src/features/career/coach-chat.tsx
 msgid "Copies for {company}"
 msgstr "Copies pour {company}"
@@ -5818,6 +5828,10 @@ msgstr "Copiez le texte du fichier exporté et relisez-le ; corrigez tout ce qui
 #: src/features/assistant/conversation.tsx
 msgid "Copy transcript"
 msgstr "Copier la transcription"
+
+#: src/features/settings/link-hub.tsx
+msgid "Copy URL"
+msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgctxt "Template style tag"
@@ -5979,6 +5993,7 @@ msgstr "Impossible de copier la transcription. Réessayez."
 #: src/features/resume/stylesheet/toolbar.tsx
 #: src/features/settings/account/backup-codes.tsx
 #: src/features/settings/ai/api-keys.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Couldn't copy to the clipboard. Try again."
 msgstr "Impossible de copier dans le presse-papiers. Réessayez."
 
@@ -6358,6 +6373,10 @@ msgstr "Impossible de recharger le CV. Vos modifications sont toujours ouvertes.
 msgid "Couldn't remember that. Try again."
 msgstr "Impossible de mémoriser cela. Réessayez."
 
+#: src/features/settings/link-hub.tsx
+msgid "Couldn't remove pass minter. Try again."
+msgstr ""
+
 #: src/features/settings/account/security.tsx
 msgid "Couldn't remove the passkey. Try again."
 msgstr "Impossible de supprimer le mot de passe. Essayer à nouveau."
@@ -6415,8 +6434,12 @@ msgstr "Impossible de révoquer cette connexion. Réessayez."
 msgid "Couldn't save discovery preferences. Try again."
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
+
+#: src/features/settings/link-hub.tsx
+msgid "Couldn't save pass minter. Check the endpoint URL and API key, then try again."
 msgstr ""
 
 #: src/features/career/hooks.ts
@@ -6770,6 +6793,10 @@ msgstr "Impossible d'envoyer la photo. Réessayez."
 msgid "Couldn't verify the code. Enter the current code from your authenticator app."
 msgstr "Impossible de vérifier le code. Saisissez le code actuel de votre application d'authentification."
 
+#: src/features/settings/link-hub.tsx
+msgid "Couldn't verify the minting endpoint. Check the URL and API key, then try again."
+msgstr ""
+
 #: src/features/auth/pages/verify-2fa.tsx
 msgid "Couldn't verify your backup code. Check the code and try again."
 msgstr "Impossible de vérifier votre code de secours. Vérifiez le code et réessayez."
@@ -6940,6 +6967,10 @@ msgstr "Créer et modifier vos documents et candidatures, en voyant intégraleme
 msgid "Create and open"
 msgstr "Créer et ouvrir"
 
+#: src/features/settings/link-hub.tsx
+msgid "Create callback API key"
+msgstr ""
+
 #: src/features/settings/ai/api-keys.tsx
 msgid "Create key"
 msgstr "Créer une clé"
@@ -7079,6 +7110,10 @@ msgstr "marges personnalisées"
 #: src/features/settings/account/auth-hooks.ts
 msgid "Custom OAuth"
 msgstr "OAuth personnalisé"
+
+#: src/features/settings/link-hub.tsx
+msgid "Custom pass minter"
+msgstr ""
 
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Custom rules"
@@ -7612,7 +7647,7 @@ msgstr ""
 msgid "Dismiss setup"
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Display name"
 msgstr ""
 
@@ -8357,7 +8392,11 @@ msgstr "Vider la corbeille ?"
 msgid "Empty Trash…"
 msgstr "Vider la corbeille…"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
+msgid "Enable custom pass minter"
+msgstr ""
+
+#: src/features/settings/link-hub.tsx
 msgid "Enable public Link Hub"
 msgstr ""
 
@@ -9611,7 +9650,7 @@ msgstr "Contact interrompu"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Give each application its own portfolio link and see when recruiters visit."
 msgstr ""
 
@@ -9716,7 +9755,7 @@ msgstr "Grille"
 msgid "Guest and account Career preferences differ. Your guest work is unchanged. Match Career preferences and Knowledge memory settings in both accounts before trying again."
 msgstr "Les préférences professionnelles des comptes invité et existant diffèrent. Votre travail invité reste intact. Faites correspondre leurs préférences et réglages de mémoire des connaissances avant de réessayer."
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Handle"
 msgstr ""
 
@@ -9785,7 +9824,7 @@ msgstr "Titres en {0}, {1} pt\n"
 "Corps en {2}, {3} pt"
 
 #: src/features/resume/editor/write/basics-card.tsx
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Headline"
 msgstr "Titre professionnel"
@@ -9891,6 +9930,10 @@ msgstr "Masquer de la page"
 msgid "Hide from page: {name}"
 msgstr "Masquer de la page : {name}"
 
+#: src/features/settings/link-hub.tsx
+msgid "Hide key"
+msgstr ""
+
 #: src/features/resume/editor/chrome.tsx
 #: src/routes/builder/$resumeId/-components/page-canvas.tsx
 msgid "Hide panel"
@@ -9960,7 +10003,7 @@ msgstr "Page d'accueil"
 msgid "Horizontal line"
 msgstr "Ligne horizontale"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Hosted Link Hub"
 msgstr ""
 
@@ -10254,7 +10297,7 @@ msgstr "L'importation a échoué. Vérifiez le CSV et réessayez."
 msgid "Import from CSV"
 msgstr "Importer depuis un CSV"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Import links from Application profile"
 msgstr ""
 
@@ -11523,6 +11566,9 @@ msgid "Link expires"
 msgstr "Lien expiré"
 
 #: src/features/settings/profile.tsx
+#: src/features/settings/root.tsx
+#: src/routes/dashboard/settings/link-hub.tsx
+#: src/routes/dashboard/settings/route.tsx
 msgid "Link Hub"
 msgstr ""
 
@@ -11530,12 +11576,12 @@ msgstr ""
 msgid "Link Hub is active—create this application's unique address to track recruiter visits"
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Link Hub saved"
 msgstr ""
 
 #: src/components/input/url-input.tsx
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Link label"
 msgstr "Libellé du lien"
 
@@ -11575,7 +11621,7 @@ msgstr "Lien désactivé. L'adresse est conservée"
 msgid "Link updated"
 msgstr "Lien mis à jour"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Link URL"
 msgstr ""
 
@@ -11766,6 +11812,7 @@ msgstr "Chargement de l'espace de travail…"
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
 #: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
 msgstr "Chargement…"
@@ -12306,6 +12353,14 @@ msgstr "Minimaliste"
 #: src/features/career/knowledge/preferences.tsx
 msgid "Minimum base salary"
 msgstr "Salaire de base minimum"
+
+#: src/features/settings/link-hub.tsx
+msgid "Mint per-application recruiter passes on your own endpoint and receive open and click callbacks over OpenAPI."
+msgstr ""
+
+#: src/features/settings/link-hub.tsx
+msgid "Minting API endpoint"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -14345,6 +14400,14 @@ msgstr "Ouvrir la page web"
 msgid "OpenAI, Anthropic, Gemini, Ollama and more"
 msgstr "OpenAI, Anthropic, Gemini, Ollama et d’autres"
 
+#: src/features/settings/link-hub.tsx
+msgid "OpenAPI callback on open and click"
+msgstr ""
+
+#: src/features/settings/link-hub.tsx
+msgid "OpenAPI spec (/openapi.json)"
+msgstr ""
+
 #: src/features/resume/share/feedback-links.tsx
 msgid "Opened"
 msgstr "Ouvert"
@@ -14703,6 +14766,14 @@ msgstr "Présent dans chaque lien public. Les anciens liens continuent de foncti
 msgid "Partly supported"
 msgstr "Partiellement étayé"
 
+#: src/features/settings/link-hub.tsx
+msgid "Pass minter removed"
+msgstr ""
+
+#: src/features/settings/link-hub.tsx
+msgid "Pass minter saved"
+msgstr ""
+
 #. Authentication provider display name in account settings
 #: src/features/settings/account/auth-hooks.ts
 msgid "Passkey"
@@ -14859,7 +14930,7 @@ msgstr "Téléchargement PDF désactivé"
 msgid "PDF download on"
 msgstr "Téléchargement PDF activé"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "PDF header links"
 msgstr ""
 
@@ -15379,7 +15450,7 @@ msgstr "Aperçu de {0}"
 msgid "Preview {name} sample PDF"
 msgstr "Aperçu d'un exemple de PDF de {name}"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Preview Link Hub"
 msgstr ""
 
@@ -16373,6 +16444,7 @@ msgstr "À distance, hybride, une ville…"
 #: src/features/applications/components/detail/contacts.tsx
 #: src/features/resume/share/custom-domain-field.tsx
 #: src/features/settings/account/security.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Remove"
 msgstr "Retirer"
 
@@ -16433,7 +16505,7 @@ msgstr "Supprimer le champ"
 msgid "Remove file"
 msgstr "Supprimer le fichier"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Remove link"
 msgstr ""
 
@@ -17515,7 +17587,7 @@ msgstr "Enregistrer l'emploi, créer et ouvrir"
 msgid "Save link"
 msgstr "Enregistrer le lien"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/settings/link-hub.tsx
 msgid "Save Link Hub"
 msgstr ""
 
@@ -17530,6 +17602,10 @@ msgstr "Enregistrer le nom"
 #: src/features/career/offer-entry.tsx
 msgid "Save offer"
 msgstr "Enregistrer l’offre d’emploi"
+
+#: src/features/settings/link-hub.tsx
+msgid "Save pass minter"
+msgstr ""
 
 #: src/features/resume/share/share-panel.tsx
 msgid "Save PNG"
@@ -17736,6 +17812,11 @@ msgstr "poste enregistré"
 #: src/features/career/knowledge/preferences.tsx
 msgid "Saved just now"
 msgstr "Enregistré à l'instant"
+
+#. placeholder {0}: initial.apiKeyPreview
+#: src/features/settings/link-hub.tsx
+msgid "Saved key: {0}. Leave blank to keep the existing key."
+msgstr ""
 
 #: src/features/career/coach-chat.tsx
 msgid "Saved offers"
@@ -18295,6 +18376,10 @@ msgstr "Le renvoyer"
 msgid "Send it in the <0>x-api-key</0> header."
 msgstr "Envoyez-la dans l'en-tête <0>x-api-key</0>."
 
+#: src/features/settings/link-hub.tsx
+msgid "Send POST requests to this endpoint with your Reactive Apply API key in the x-api-key header (operationId: recordLinkHubCallbackEvent)."
+msgstr ""
+
 #. Primary action button label on forgot-password form
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Send reset link"
@@ -18439,6 +18524,10 @@ msgstr "Définissez un mot de passe pour activer la validation en deux étapes."
 #: src/features/career/workspace/messages.tsx
 msgid "Set by you"
 msgstr "Défini par vous"
+
+#: src/features/settings/link-hub.tsx
+msgid "Set ENCRYPTION_SECRET on the server before saving external API keys."
+msgstr ""
 
 #. Primary action button to add a password to an account without one
 #: src/dialogs/auth/set-password.tsx
@@ -18753,6 +18842,10 @@ msgstr "Afficher dans les moteurs de recherche"
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Show it again"
 msgstr "L'afficher à nouveau"
+
+#: src/features/settings/link-hub.tsx
+msgid "Show key"
+msgstr ""
 
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-chat.tsx
@@ -20020,6 +20113,10 @@ msgstr ""
 #: src/features/settings/ai/providers.tsx
 msgid "Test again"
 msgstr "Tester à nouveau"
+
+#: src/features/settings/link-hub.tsx
+msgid "Test connection"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Testing search and reading with {connectedProvider}…"
@@ -21550,6 +21647,10 @@ msgstr ""
 
 #: src/features/career/workspace/application-link-hub.tsx
 msgid "Tracked portfolio link"
+msgstr ""
+
+#: src/features/settings/root.tsx
+msgid "Tracked portfolio links and custom pass minter"
 msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
@@ -23122,6 +23223,10 @@ msgstr "Qu'avez-vous en tête au sujet de votre recherche ?"
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "What's working"
 msgstr "Qu'est-ce qui fonctionne"
+
+#: src/features/settings/link-hub.tsx
+msgid "When active, new application links and PDF exports mint passes from this endpoint instead of Hosted Link Hub."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "When do they need your answer?"
