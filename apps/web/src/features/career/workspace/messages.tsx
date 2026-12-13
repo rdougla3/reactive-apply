@@ -43,6 +43,7 @@ import {
 	useSessionDraft,
 	useWorkspace,
 } from "../hooks";
+import { MailEventContextMenu } from "../mail-classification-flag";
 import { formatBonus, formatMoney } from "../offer-compare";
 import { OfferEntry, OfferForm, OfferSheet } from "../offer-entry";
 import { Swap, useCareerTime, GenerateNotice, Working, workingSteps } from "../shared";
@@ -182,24 +183,25 @@ export function MessagesTab({ application, version, now, offerForm }: WorkspaceT
 												? t`Pre-screen`
 												: t`Interview invite`;
 							return (
-								<ListRow
-									key={event.id}
-									title={label}
-									subtitle={[event.summary, time.when(event.emailReceivedAt)].filter(Boolean).join(" · ")}
-									trailing={
-										event.inboxUrl ? (
-											<Button
-												size="sm"
-												variant="ghost"
-												nativeButton={false}
-												render={<a href={event.inboxUrl} target="_blank" rel="noopener noreferrer" />}
-											>
-												<Icon name="envelope-simple" />
-												<Trans>Open email</Trans>
-											</Button>
-										) : undefined
-									}
-								/>
+								<MailEventContextMenu key={event.id} event={{ ...event, canDismiss: false }}>
+									<ListRow
+										title={label}
+										subtitle={[event.summary, time.when(event.emailReceivedAt)].filter(Boolean).join(" · ")}
+										trailing={
+											event.inboxUrl ? (
+												<Button
+													size="sm"
+													variant="ghost"
+													nativeButton={false}
+													render={<a href={event.inboxUrl} target="_blank" rel="noopener noreferrer" />}
+												>
+													<Icon name="envelope-simple" />
+													<Trans>Open email</Trans>
+												</Button>
+											) : undefined
+										}
+									/>
+								</MailEventContextMenu>
 							);
 						})}
 					</List>

@@ -13,6 +13,7 @@ import { useDeveloperAccess } from "./security";
 import { useSession } from "@/auth/session";
 import { listApprovals, resetConnectionApproval, useAIProviders, useAIProviderActions } from "@/data";
 import { STORYBOARD } from "@/dev/storyboard/harness";
+import { useIsMobileAdmin } from "@/features/today/FlagMailEventSheet";
 import {
 	Badge,
 	Button,
@@ -34,6 +35,7 @@ export function AIScreen() {
 	const router = useRouter();
 	const { server } = useSession();
 	const actions = useAIProviderActions();
+	const isAdmin = useIsMobileAdmin();
 	const providers = useAIProviders();
 	const developer = useDeveloperAccess();
 	const [testing, setTesting] = useState<string | null>(null);
@@ -158,9 +160,18 @@ export function AIScreen() {
 				title={t`Connected applications`}
 				secondary={developer.connectedApplications}
 				trailing="caret"
-				last
+				last={!isAdmin}
 				onPress={() => router.push("/settings/connections")}
 			/>
+			{isAdmin ? (
+				<ListRow
+					title={t`Email classification flags`}
+					secondary={t`Review and export flagged email classifications`}
+					trailing="caret"
+					last
+					onPress={() => router.push("/settings/ai/mail-flags")}
+				/>
+			) : null}
 			{sent.length > 0 ? (
 				<>
 					<SectionHeading title={t`Sent before`} />

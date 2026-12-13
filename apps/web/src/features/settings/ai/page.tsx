@@ -14,6 +14,7 @@ import { useHasUsableAiProvider } from "../integrations/hooks/use-has-usable-ai-
 import { SettingsRow, SettingsSection } from "../section";
 import { ApiKeysSection } from "./api-keys";
 import { ConnectedAppsSection } from "./connected-apps";
+import { MailClassificationReportsSection } from "./mail-classification-reports";
 import { McpSection } from "./mcp";
 import { ProvidersSection } from "./providers";
 import { AiUsageSection } from "./usage";
@@ -79,6 +80,7 @@ export function DeveloperSettings() {
 			<ApiKeysSection openNewKey={newKey ?? false} />
 			<ConnectedAppsSection />
 			<McpSection />
+			<MailClassificationReportsSection />
 		</>
 	);
 }

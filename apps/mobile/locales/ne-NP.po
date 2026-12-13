@@ -1016,6 +1016,10 @@ msgstr "ठेगाना"
 msgid "Address or meeting link"
 msgstr "ठेगाना वा बैठक लिङ्क"
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Administrator access is required to view flagged email classifications."
+msgstr ""
+
 #. placeholder {0}: weekday(new Date(upcoming.at), zone)
 #: src/features/applications/DetailScreen.tsx
 msgid "After {0} · say what happened"
@@ -1052,6 +1056,7 @@ msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · उत्पादन डिजाइनर · Lisbon"
 
 #: src/features/builder/design/TemplateScreen.tsx
+#: src/features/settings/MailFlagsScreen.tsx
 msgid "All"
 msgstr "सबै"
 
@@ -1113,6 +1118,10 @@ msgstr "खाता छ?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "पहिले नै ट्रैक भइसकेको: {1} मा {0}। यसलाई खोल्नुहोस् वा केवल यसका पोस्टिङ विवरणहरू अद्यावधिक गर्नुहोस्।"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Also hide this item from Today"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1198,6 +1207,7 @@ msgstr "आवेदनका टिपोट"
 msgid "Application profile"
 msgstr "आवेदन प्रोफाइल"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Application receipt"
@@ -1595,6 +1605,7 @@ msgstr "{host} मा पुग्न सकिएन"
 #: src/features/settings/DeleteAccountDialog.tsx
 #: src/features/settings/first-send.ts
 #: src/features/settings/ProviderScreen.tsx
+#: src/features/today/FlagMailEventSheet.tsx
 msgid "Cancel"
 msgstr "रद्द गर्नुहोस्"
 
@@ -1928,6 +1939,7 @@ msgstr "कोच"
 msgid "Code, 6 digits"
 msgstr "कोड, 6 अङ्क"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Coding challenge"
@@ -1970,6 +1982,10 @@ msgstr "कम्पनी"
 #: src/features/workspace/PrepScreen.tsx
 msgid "Company brief"
 msgstr "कम्पनी परिचय"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Company name"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Compare it with your other offers"
@@ -2138,6 +2154,10 @@ msgstr "कुराकानीहरू"
 msgid "Copied"
 msgstr "प्रतिलिपि गरियो"
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Copied JSON export"
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/ApplyScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -2156,6 +2176,10 @@ msgstr "जागिरका लागि प्रतिलिपि…"
 #: src/features/builder/share/share-screen.tsx
 msgid "Copy full address"
 msgstr "पूरा ठेगाना प्रतिलिपि गर्नुहोस्"
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Copy JSON export"
+msgstr ""
 
 #: src/features/builder/share/activity-screen.tsx
 #: src/features/builder/share/share-screen.tsx
@@ -2178,6 +2202,14 @@ msgstr "निर्यात गरिएको फाइलबाट पाठ
 #: src/features/career/facts.tsx
 msgid "Correct a fact"
 msgstr "तथ्य सच्याउनुहोस्"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Correct company"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Correct role"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Correct the year, or write \"Present\" for ongoing work."
@@ -2510,6 +2542,10 @@ msgstr "प्रस्ताव सुरक्षित भएन। सर्
 msgid "Couldn't save the timezone. Try again."
 msgstr "समय क्षेत्र सुरक्षित गर्न सकिएन। पुन: प्रयास गर्नुहोस्।"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Couldn't save this flag. Try again."
+msgstr ""
+
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
@@ -2611,6 +2647,10 @@ msgstr "कागजात अद्यावधिक भएन। फेरि
 
 #: src/features/today/mail.tsx
 msgid "Couldn't update this email item. Try again."
+msgstr ""
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Couldn't update this flag. Try again."
 msgstr ""
 
 #: src/features/today/mail.tsx
@@ -3232,6 +3272,11 @@ msgstr "इमेल ठेगाना"
 msgid "Email address won't be recognized"
 msgstr "इमेल ठेगाना पहिचान गरिने छैन"
 
+#: src/features/settings/AIScreen.tsx
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Email classification flags"
+msgstr ""
+
 #: src/features/today/screen.tsx
 msgid "Email not connected"
 msgstr ""
@@ -3379,6 +3424,10 @@ msgstr ""
 msgid "Executive"
 msgstr "कार्यकारी"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Expected category"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
@@ -3491,6 +3540,10 @@ msgstr "फाइलहरू"
 msgid "Fill in the role and company before saving."
 msgstr "सुरक्षित गर्नुअघि पद र कम्पनी भर्नुहोस्।"
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Filter flags by status"
+msgstr ""
+
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "टेम्प्लेट छान्नुहोस्"
@@ -3554,6 +3607,18 @@ msgstr "मिति तय गर्नुहोस्"
 #: src/features/builder/check/issues.ts
 msgid "Fix the dates"
 msgstr "मितिहरू ठीक गर्नुहोस्"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Flag email classification"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Flagged for review in Settings → AI and developer."
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Flagged with header and snippet preview."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Flatten the form so the text is part of the page."
@@ -3676,6 +3741,10 @@ msgstr ""
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
 msgstr "फ्री-फर्म"
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "From"
+msgstr "बाट"
 
 #. placeholder {0}: app?.company ?? ""
 #. placeholder {1}: app?.role ?? ""
@@ -3955,6 +4024,14 @@ msgstr "वेब पहुँचले कुञ्जी अस्वीका
 msgid "Ignore"
 msgstr "बेवास्ता गर्नुहोस्"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Ignore (not actionable)"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Ignore (not job-related)"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Images cover most of the page."
 msgstr "तस्बिरहरूले धेरैजसो पृष्ठ ढाकेका छन्।"
@@ -4068,6 +4145,7 @@ msgstr "अन्तर्वार्ता"
 msgid "Interview"
 msgstr "अन्तर्वार्ता"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Interview invite"
@@ -4725,6 +4803,10 @@ msgstr ""
 msgid "Matched roles"
 msgstr ""
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Matched to the wrong application"
+msgstr ""
+
 #. placeholder {0}: matches.slice(0, 3).join(" · ")
 #: src/features/job-feed/format.ts
 msgid "Matches {0}"
@@ -5246,6 +5328,10 @@ msgstr "मिल्ने तथ्यहरू छैनन्। अर्क
 msgid "No facts yet"
 msgstr "अझै कुनै तथ्य छैन"
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "No flagged emails match this view. Long-press any classified email on Today or Messages to flag an error."
+msgstr ""
+
 #: src/features/settings/AccessScreens.tsx
 msgid "No keys yet."
 msgstr "अझै कुञ्जीहरू छैनन्।"
@@ -5430,6 +5516,14 @@ msgstr "मेरो लागि होइन"
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
 msgstr "अझै बायोडाटामा छैन"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Not job-related"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Not job-related (false positive)"
+msgstr ""
 
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
@@ -5694,6 +5788,7 @@ msgstr "Onyx · मसी नीलो · शास्त्रीय अक्�
 #: src/features/documents/actions.tsx
 #: src/features/documents/trash.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/settings/MailFlagsScreen.tsx
 msgid "Open"
 msgstr "खोल्नुहोस्"
 
@@ -5715,6 +5810,7 @@ msgstr ""
 msgid "Open briefing"
 msgstr "ब्रिफिङ खोल्नुहोस्"
 
+#: src/features/settings/MailFlagsScreen.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open email"
@@ -6090,6 +6186,7 @@ msgstr "यो कथाको अभ्यास गर्नुहोस्"
 msgid "Practise likely questions aloud"
 msgstr "सम्भावित प्रश्न ठूलो स्वरमा अभ्यास गर्नुहोस्"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Pre-screen"
@@ -6517,6 +6614,10 @@ msgstr "सबै अस्वीकार गर्नुहोस्"
 msgid "Rejected"
 msgstr "अस्वीकार गरियो"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Rejection"
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Remember"
@@ -6604,6 +6705,7 @@ msgid "Rename…"
 msgstr "पुन: नामाकरण..."
 
 #: src/features/applications/DetailScreen.tsx
+#: src/features/settings/MailFlagsScreen.tsx
 msgid "Reopen"
 msgstr "पुन: खोल्नुहोस्"
 
@@ -6707,6 +6809,14 @@ msgstr "पूर्वनिर्धारित डिजाइन रिस�
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Reset design defaults?"
 msgstr "डिजाइन पूर्वनिर्धारित बनाउने?"
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Resolve"
+msgstr ""
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Resolved"
+msgstr ""
 
 #: src/features/career/facts.tsx
 #: src/features/documents/trash.tsx
@@ -6823,6 +6933,10 @@ msgstr "१ सम्पादन समीक्षा गर्नुहोस
 msgid "Review 3 edits"
 msgstr "3 सम्पादन जाँच्नुहोस्"
 
+#: src/features/settings/AIScreen.tsx
+msgid "Review and export flagged email classifications"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
 msgstr "जाँचेर जारी राख्नुहोस्"
@@ -6886,6 +7000,10 @@ msgstr ""
 
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Role title"
 msgstr ""
 
 #: src/features/career/preferences.tsx
@@ -6998,6 +7116,10 @@ msgstr "बचत गर्नुहोस् र रिजुमे तया�
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Save discovery filters"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Save flag"
 msgstr ""
 
 #: src/features/applications/InterviewSheet.tsx
@@ -7396,6 +7518,10 @@ msgstr "बायोडाटा, विज्ञापन र टाँसि�
 msgid "Sharing"
 msgstr "सेयरिङ"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Short explanation for batch review"
+msgstr ""
+
 #: src/features/builder/description/improve.ts
 msgid "shorter"
 msgstr "छोटो"
@@ -7748,6 +7874,7 @@ msgstr "सशक्त क्रिया"
 msgid "Stronger verb"
 msgstr "बलियो क्रिया"
 
+#: src/features/settings/MailFlagsScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Subject"
 msgstr "विषय"
@@ -8653,6 +8780,10 @@ msgstr ""
 msgid "Unlock editing"
 msgstr "सम्पादन अनलक गर्नुहोस्"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Unmatched receipt"
+msgstr ""
+
 #: src/features/settings/AccessScreens.tsx
 msgid "unnamed key"
 msgstr "अज्ञात कुञ्जी"
@@ -9059,6 +9190,10 @@ msgstr "कोच र सहायकले चलाउन सक्ने क�
 msgid "What to add"
 msgstr "के थप्ने"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "What went wrong"
+msgstr ""
+
 #: src/features/workspace/PracticeScreen.tsx
 msgid "What worked"
 msgstr "के राम्रो भयो"
@@ -9117,6 +9252,10 @@ msgstr "तपाईं कसलाई भेट्नुहुनेछ"
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Why do you want this role at {company}?"
 msgstr "तपाईं {company} मा यो भूमिका किन चाहनुहुन्छ?"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Why is this wrong?"
+msgstr ""
 
 #: src/features/job-feed/feed.tsx
 msgid "Why this role?"
@@ -9236,6 +9375,22 @@ msgstr "लेखन"
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Writing suggestions come from the assistant and aren't part of the score."
 msgstr "लेखन सुझाव सहायकबाट आउँछन्; अङ्कमा गनिँदैनन्।"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong application match"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong category"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong company, role or date"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong email category"
+msgstr ""
 
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Year"

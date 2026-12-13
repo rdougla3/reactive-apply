@@ -1016,6 +1016,10 @@ msgstr "주소"
 msgid "Address or meeting link"
 msgstr "주소 또는 회의 링크"
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Administrator access is required to view flagged email classifications."
+msgstr ""
+
 #. placeholder {0}: weekday(new Date(upcoming.at), zone)
 #: src/features/applications/DetailScreen.tsx
 msgid "After {0} · say what happened"
@@ -1052,6 +1056,7 @@ msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · 제품 디자이너 · Lisbon"
 
 #: src/features/builder/design/TemplateScreen.tsx
+#: src/features/settings/MailFlagsScreen.tsx
 msgid "All"
 msgstr "모두"
 
@@ -1113,6 +1118,10 @@ msgstr "이미 계정이 있나요?"
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Already tracked: {0} at {1}. Open it or update only its posting details."
 msgstr "이미 추적 중: {1}의 {0}. 열거나 채용 공고 세부 정보만 업데이트하세요."
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Also hide this item from Today"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "An embedded font could not be read."
@@ -1198,6 +1207,7 @@ msgstr "지원 메모"
 msgid "Application profile"
 msgstr "지원용 프로필"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Application receipt"
@@ -1595,6 +1605,7 @@ msgstr "{host}에 연결할 수 없음"
 #: src/features/settings/DeleteAccountDialog.tsx
 #: src/features/settings/first-send.ts
 #: src/features/settings/ProviderScreen.tsx
+#: src/features/today/FlagMailEventSheet.tsx
 msgid "Cancel"
 msgstr "취소"
 
@@ -1928,6 +1939,7 @@ msgstr "코치"
 msgid "Code, 6 digits"
 msgstr "6자리 코드"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Coding challenge"
@@ -1970,6 +1982,10 @@ msgstr "회사"
 #: src/features/workspace/PrepScreen.tsx
 msgid "Company brief"
 msgstr "회사 정보"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Company name"
+msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Compare it with your other offers"
@@ -2138,6 +2154,10 @@ msgstr "대화"
 msgid "Copied"
 msgstr "복사됨"
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Copied JSON export"
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/ApplyScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -2156,6 +2176,10 @@ msgstr "작업용 복사…"
 #: src/features/builder/share/share-screen.tsx
 msgid "Copy full address"
 msgstr "전체 주소 복사"
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Copy JSON export"
+msgstr ""
 
 #: src/features/builder/share/activity-screen.tsx
 #: src/features/builder/share/share-screen.tsx
@@ -2178,6 +2202,14 @@ msgstr "내보낸 파일에서 텍스트를 복사해 읽어 보고, 잘못된 �
 #: src/features/career/facts.tsx
 msgid "Correct a fact"
 msgstr "사실 수정"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Correct company"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Correct role"
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Correct the year, or write \"Present\" for ongoing work."
@@ -2510,6 +2542,10 @@ msgstr "제안을 저장할 수 없습니다. 조건을 확인하고 다시 시�
 msgid "Couldn't save the timezone. Try again."
 msgstr "시간대를 저장할 수 없습니다. 다시 시도해 보세요."
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Couldn't save this flag. Try again."
+msgstr ""
+
 #: src/features/job-feed/OpportunitiesSection.tsx
 msgid "Couldn't save this job. Refresh the feed and try again."
 msgstr ""
@@ -2611,6 +2647,10 @@ msgstr "이 문서를 업데이트할 수 없습니다. 다시 시도하세요."
 
 #: src/features/today/mail.tsx
 msgid "Couldn't update this email item. Try again."
+msgstr ""
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Couldn't update this flag. Try again."
 msgstr ""
 
 #: src/features/today/mail.tsx
@@ -3232,6 +3272,11 @@ msgstr "이메일 주소"
 msgid "Email address won't be recognized"
 msgstr "이메일 주소가 인식되지 않습니다"
 
+#: src/features/settings/AIScreen.tsx
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Email classification flags"
+msgstr ""
+
 #: src/features/today/screen.tsx
 msgid "Email not connected"
 msgstr ""
@@ -3379,6 +3424,10 @@ msgstr ""
 msgid "Executive"
 msgstr "임원"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Expected category"
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
 msgid "Experience"
@@ -3491,6 +3540,10 @@ msgstr "파일"
 msgid "Fill in the role and company before saving."
 msgstr "저장하기 전에 직무와 회사를 입력하세요."
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Filter flags by status"
+msgstr ""
+
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "템플릿 필터"
@@ -3554,6 +3607,18 @@ msgstr "날짜를 수정하세요"
 #: src/features/builder/check/issues.ts
 msgid "Fix the dates"
 msgstr "날짜를 수정하세요"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Flag email classification"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Flagged for review in Settings → AI and developer."
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Flagged with header and snippet preview."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Flatten the form so the text is part of the page."
@@ -3676,6 +3741,10 @@ msgstr ""
 #: src/features/builder/design/presets.ts
 msgid "Free-form"
 msgstr "자유 형식"
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "From"
+msgstr "에서"
 
 #. placeholder {0}: app?.company ?? ""
 #. placeholder {1}: app?.role ?? ""
@@ -3955,6 +4024,14 @@ msgstr "웹 액세스에서 키가 거부되거나 할당량이 소진되면 이
 msgid "Ignore"
 msgstr "무시하다"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Ignore (not actionable)"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Ignore (not job-related)"
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Images cover most of the page."
 msgstr "이미지가 페이지의 대부분을 차지하고 있습니다."
@@ -4068,6 +4145,7 @@ msgstr "면접"
 msgid "Interview"
 msgstr "면접"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Interview invite"
@@ -4725,6 +4803,10 @@ msgstr ""
 msgid "Matched roles"
 msgstr ""
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Matched to the wrong application"
+msgstr ""
+
 #. placeholder {0}: matches.slice(0, 3).join(" · ")
 #: src/features/job-feed/format.ts
 msgid "Matches {0}"
@@ -5246,6 +5328,10 @@ msgstr "일치하는 사실이 없습니다. 다른 단어나 유형을 시도�
 msgid "No facts yet"
 msgstr "아직 사실이 없습니다"
 
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "No flagged emails match this view. Long-press any classified email on Today or Messages to flag an error."
+msgstr ""
+
 #: src/features/settings/AccessScreens.tsx
 msgid "No keys yet."
 msgstr "아직 열쇠가 없습니다."
@@ -5430,6 +5516,14 @@ msgstr "나와 맞지 않음"
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
 msgstr "아직 이력서에 없음"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Not job-related"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Not job-related (false positive)"
+msgstr ""
 
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
@@ -5694,6 +5788,7 @@ msgstr "Onyx · 잉크 블루 · 클래식 글꼴"
 #: src/features/documents/actions.tsx
 #: src/features/documents/trash.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
+#: src/features/settings/MailFlagsScreen.tsx
 msgid "Open"
 msgstr "열기"
 
@@ -5715,6 +5810,7 @@ msgstr ""
 msgid "Open briefing"
 msgstr "브리핑 열기"
 
+#: src/features/settings/MailFlagsScreen.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Open email"
@@ -6090,6 +6186,7 @@ msgstr "이 스토리 연습하기"
 msgid "Practise likely questions aloud"
 msgstr "예상 질문을 소리 내어 연습하세요"
 
+#: src/features/today/FlagMailEventSheet.tsx
 #: src/features/today/mail.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Pre-screen"
@@ -6517,6 +6614,10 @@ msgstr "모두 거부"
 msgid "Rejected"
 msgstr "거부됨"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Rejection"
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Remember"
@@ -6604,6 +6705,7 @@ msgid "Rename…"
 msgstr "이름 바꾸기…"
 
 #: src/features/applications/DetailScreen.tsx
+#: src/features/settings/MailFlagsScreen.tsx
 msgid "Reopen"
 msgstr "다시 열다"
 
@@ -6707,6 +6809,14 @@ msgstr "디자인 기본값 재설정"
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Reset design defaults?"
 msgstr "디자인을 기본값으로 초기화할까요?"
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Resolve"
+msgstr ""
+
+#: src/features/settings/MailFlagsScreen.tsx
+msgid "Resolved"
+msgstr ""
 
 #: src/features/career/facts.tsx
 #: src/features/documents/trash.tsx
@@ -6823,6 +6933,10 @@ msgstr "수정 1개 검토"
 msgid "Review 3 edits"
 msgstr "수정 3개 검토"
 
+#: src/features/settings/AIScreen.tsx
+msgid "Review and export flagged email classifications"
+msgstr ""
+
 #: src/features/career/schedules.tsx
 msgid "Review and resume"
 msgstr "검토 후 재개"
@@ -6886,6 +7000,10 @@ msgstr ""
 
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Role preferences"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Role title"
 msgstr ""
 
 #: src/features/career/preferences.tsx
@@ -6998,6 +7116,10 @@ msgstr "이력서 저장 및 준비"
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Save discovery filters"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Save flag"
 msgstr ""
 
 #: src/features/applications/InterviewSheet.tsx
@@ -7396,6 +7518,10 @@ msgstr "이력서, 채용 공고, 붙여 넣은 질문을 공유합니다. 답�
 msgid "Sharing"
 msgstr "공유"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Short explanation for batch review"
+msgstr ""
+
 #: src/features/builder/description/improve.ts
 msgid "shorter"
 msgstr "더 짧게"
@@ -7748,6 +7874,7 @@ msgstr "더 강한 동사"
 msgid "Stronger verb"
 msgstr "더 강한 동사"
 
+#: src/features/settings/MailFlagsScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Subject"
 msgstr "제목"
@@ -8653,6 +8780,10 @@ msgstr ""
 msgid "Unlock editing"
 msgstr "편집 잠금 해제"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Unmatched receipt"
+msgstr ""
+
 #: src/features/settings/AccessScreens.tsx
 msgid "unnamed key"
 msgstr "이름 없는 키"
@@ -9059,6 +9190,10 @@ msgstr "코치와 어시스턴트가 사용할 정보입니다. 수정하거나 
 msgid "What to add"
 msgstr "추가할 내용"
 
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "What went wrong"
+msgstr ""
+
 #: src/features/workspace/PracticeScreen.tsx
 msgid "What worked"
 msgstr "잘한 점"
@@ -9117,6 +9252,10 @@ msgstr "만날 사람"
 #: src/features/workspace/PracticeScreen.tsx
 msgid "Why do you want this role at {company}?"
 msgstr "{company}의 이 직무를 원하는 이유는 무엇인가요?"
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Why is this wrong?"
+msgstr ""
 
 #: src/features/job-feed/feed.tsx
 msgid "Why this role?"
@@ -9236,6 +9375,22 @@ msgstr "글쓰기"
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Writing suggestions come from the assistant and aren't part of the score."
 msgstr "문장 제안은 어시스턴트가 제공하며 점수에 포함되지 않습니다."
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong application match"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong category"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong company, role or date"
+msgstr ""
+
+#: src/features/today/FlagMailEventSheet.tsx
+msgid "Wrong email category"
+msgstr ""
 
 #: src/features/builder/entry/MonthPickerSheet.tsx
 msgid "Year"

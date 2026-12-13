@@ -1,3 +1,4 @@
+import type { MobileFlaggableMailEvent } from "./FlagMailEventSheet";
 import { t } from "@lingui/core/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
@@ -112,9 +113,10 @@ type TodayMailNeedsRowsProps = {
 	mail: ReturnType<typeof useTodayMail>;
 	hasFollowingRows: boolean;
 	timeZone: string;
+	onFlagMailEvent?: ((event: MobileFlaggableMailEvent) => void) | undefined;
 };
 
-export function TodayMailNeedsRows({ mail, hasFollowingRows, timeZone }: TodayMailNeedsRowsProps) {
+export function TodayMailNeedsRows({ mail, hasFollowingRows, timeZone, onFlagMailEvent }: TodayMailNeedsRowsProps) {
 	const router = useRouter();
 	const formatDay = (iso: string) =>
 		new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone });
@@ -159,6 +161,7 @@ export function TodayMailNeedsRows({ mail, hasFollowingRows, timeZone }: TodayMa
 							secondary={`${role} · ${formatDay(event.emailReceivedAt)}`}
 							leading={<StageDot stage="applied" />}
 							last={last && !inboxUrl}
+							onLongPress={onFlagMailEvent ? () => onFlagMailEvent(event) : undefined}
 						/>
 						<View
 							style={{
@@ -231,6 +234,7 @@ export function TodayMailNeedsRows({ mail, hasFollowingRows, timeZone }: TodayMa
 							onPress={
 								targetRoute ? () => router.push(targetRoute) : inboxUrl ? () => void openInboxUrl(inboxUrl) : undefined
 							}
+							onLongPress={onFlagMailEvent ? () => onFlagMailEvent(event) : undefined}
 						/>
 					</SwipeRow>
 				);
@@ -244,9 +248,10 @@ type TodayMailUpcomingRowProps = {
 	format: (date: Date, options: Intl.DateTimeFormatOptions) => string;
 	time: (date: Date) => string;
 	last: boolean;
+	onFlagMailEvent?: ((event: MobileFlaggableMailEvent) => void) | undefined;
 };
 
-export function TodayMailUpcomingRow({ event, format, time, last }: TodayMailUpcomingRowProps) {
+export function TodayMailUpcomingRow({ event, format, time, last, onFlagMailEvent }: TodayMailUpcomingRowProps) {
 	const router = useRouter();
 	const at = new Date(event.scheduledAt);
 	const inboxUrl = event.inboxUrl;
@@ -279,6 +284,7 @@ export function TodayMailUpcomingRow({ event, format, time, last }: TodayMailUpc
 						? () => void openInboxUrl(inboxUrl)
 						: undefined
 			}
+			onLongPress={onFlagMailEvent ? () => onFlagMailEvent(event) : undefined}
 		/>
 	);
 }

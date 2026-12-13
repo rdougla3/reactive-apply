@@ -20,6 +20,38 @@ export const MAIL_CLASSIFICATIONS = [
 ] as const;
 export type MailClassification = (typeof MAIL_CLASSIFICATIONS)[number];
 
+export const MAIL_CLASSIFIER_STAGES = ["ats_rule", "heuristic", "workers_ai_tiebreak"] as const;
+export type MailClassifierStage = (typeof MAIL_CLASSIFIER_STAGES)[number];
+
+export type MailClassifierTrace = {
+	senderDomain?: string | null;
+	stage?: MailClassifierStage | null;
+	ruleId?: string | null;
+};
+
+export const MAIL_CLASSIFICATION_REPORT_REASONS = [
+	"false_positive",
+	"wrong_classification",
+	"wrong_extraction",
+	"wrong_application_match",
+] as const;
+export type MailClassificationReportReason = (typeof MAIL_CLASSIFICATION_REPORT_REASONS)[number];
+
+export const MAIL_EXPECTED_CLASSIFICATIONS = [...MAIL_CLASSIFICATIONS, "ignore"] as const;
+export type MailExpectedClassification = (typeof MAIL_EXPECTED_CLASSIFICATIONS)[number];
+
+export type MailClassificationEventSnapshot = {
+	classification: MailClassification;
+	detectedCompany: string | null;
+	detectedRole: string | null;
+	confidence: number;
+	scheduledAt: string | null;
+	durationMinutes: number | null;
+	emailReceivedAt: string;
+	applicationId: string | null;
+	classifierTrace: MailClassifierTrace | null;
+};
+
 export const LINK_HUB_HEADER_MODES = ["consolidate", "alongside"] as const;
 export type LinkHubHeaderMode = (typeof LINK_HUB_HEADER_MODES)[number];
 
@@ -100,6 +132,7 @@ export const mailSyncEvent = pg.pgTable(
 		scheduledAt: pg.timestamp("scheduled_at", { withTimezone: true }),
 		durationMinutes: pg.integer("duration_minutes"),
 		confidence: pg.integer("confidence").notNull().default(100),
+		classifierTrace: pg.jsonb("classifier_trace").$type<MailClassifierTrace>(),
 		requiresConfirmation: pg.boolean("requires_confirmation").notNull().default(false),
 		confirmedAt: pg.timestamp("confirmed_at", { withTimezone: true }),
 		handledAt: pg.timestamp("handled_at", { withTimezone: true }),
@@ -111,6 +144,48 @@ export const mailSyncEvent = pg.pgTable(
 		pg.index().on(t.userId, t.createdAt.desc()),
 		pg.index().on(t.mailConnectionId),
 		pg.index().on(t.applicationId),
+	],
+);
+
+/**
+ * Operator-flagged email classification errors for holistic accuracy review and benchmark export.
+ * Raw email bodies are never stored; optional on-demand diagnostic header/snippet previews are
+ * AES-256-GCM encrypted at rest and deleted with the reporting account.
+ */
+export const mailClassificationReport = pg.pgTable(
+	"mail_classification_report",
+	{
+		id: pg
+			.text("id")
+			.notNull()
+			.primaryKey()
+			.$defaultFn(() => generateId()),
+		userId: pg
+			.text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		mailSyncEventId: pg.text("mail_sync_event_id").references(() => mailSyncEvent.id, { onDelete: "set null" }),
+		reason: pg.text("reason", { enum: MAIL_CLASSIFICATION_REPORT_REASONS }).notNull(),
+		expectedClassification: pg.text("expected_classification", { enum: MAIL_EXPECTED_CLASSIFICATIONS }),
+		correctedCompany: pg.text("corrected_company"),
+		correctedRole: pg.text("corrected_role"),
+		note: pg.text("note").notNull().default(""),
+		eventSnapshot: pg.jsonb("event_snapshot").$type<MailClassificationEventSnapshot>().notNull(),
+		encryptedSummary: pg.text("encrypted_summary"),
+		encryptedInboxRef: pg.text("encrypted_inbox_ref"),
+		encryptedDiagnosticSnapshot: pg.text("encrypted_diagnostic_snapshot"),
+		resolvedAt: pg.timestamp("resolved_at", { withTimezone: true }),
+		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+		updatedAt: pg
+			.timestamp("updated_at", { withTimezone: true })
+			.notNull()
+			.defaultNow()
+			.$onUpdate(() => /* @__PURE__ */ new Date()),
+	},
+	(t) => [
+		pg.index().on(t.resolvedAt, t.createdAt.desc()),
+		pg.index().on(t.userId, t.createdAt.desc()),
+		pg.index().on(t.mailSyncEventId),
 	],
 );
 

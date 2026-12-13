@@ -131,8 +131,19 @@ async function reapStaleAgentRuns() {
 	}
 }
 
+async function syncConfiguredAdminEmails() {
+	try {
+		const { syncAdminEmails } = await import("@reactive-resume/auth/admin-emails");
+		const count = await syncAdminEmails();
+		if (count > 0) console.info(`Promoted ${count} verified account(s) from ADMIN_EMAILS to admin`);
+	} catch (error) {
+		console.error("Failed to sync ADMIN_EMAILS at boot", { error });
+	}
+}
+
 export async function runStartupChecks() {
 	await runDatabaseMigrations();
+	await syncConfiguredAdminEmails();
 	await validateLocalStoragePath();
 	await reapStaleAgentRuns();
 }

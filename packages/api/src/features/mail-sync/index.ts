@@ -16,3 +16,4 @@ export {
 } from "./internal-sync";
 
 export { sendInquiryPush } from "./push";
+export { captureGmailDiagnosticPreview, mailClassificationReportService } from "./reports";
