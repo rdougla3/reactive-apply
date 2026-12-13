@@ -50,10 +50,10 @@ export function LinkHubSettingsScreen() {
 					<Button label={t`Retry`} onPress={() => void refresh()} />
 				</View>
 			)}
-			{provider.data && <NativeCustomPassMinter initial={provider.data} />}
 			{hub.data !== undefined && !(hub.data === null && appProfile.isLoading) && (
 				<NativeLinkHub initial={hub.data} appProfile={appProfile.data ?? null} />
 			)}
+			{provider.data && <NativeCustomPassMinter initial={provider.data} />}
 		</PushScreen>
 	);
 }
@@ -132,7 +132,7 @@ function NativeCustomPassMinter({ initial }: NativeCustomPassMinterProps) {
 
 	return (
 		<>
-			<SectionHeading title={t`Custom pass minter`} first />
+			<SectionHeading title={t`Custom pass minter`} />
 			<View style={{ padding: 24, gap: 12 }}>
 				<ListRow
 					title={t`Enable custom pass minter`}
@@ -242,7 +242,7 @@ function NativeLinkHub({ initial, appProfile }: NativeLinkHubProps) {
 	});
 	return (
 		<>
-			<SectionHeading title={t`Hosted Link Hub`} />
+			<SectionHeading title={t`Hosted Link Hub`} first />
 			<View style={{ padding: 24, gap: 12 }}>
 				<ListRow title={t`Enable public Link Hub`} trailing={<Switch value={enabled} onValueChange={setEnabled} />} />
 				<TextField label={t`Handle`} value={handle} onChangeText={setHandle} maxLength={30} autoCapitalize="none" />
