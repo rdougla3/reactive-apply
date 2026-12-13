@@ -34,10 +34,10 @@ import { useInvalidateApplications } from "../../use-application-actions";
 import { useApplicationLanes } from "../../use-application-lanes";
 import { DateColumn } from "@/components/calm/list-row";
 import {
+	AdminMailFlagDropdownItem,
 	type FlaggableMailEvent,
 	FlagMailEventDialog,
 	MailEventContextMenu,
-	useIsAdmin,
 } from "@/features/career/mail-classification-flag";
 import { useCareerTime, useNow } from "@/features/career/shared";
 import { useClosingValue } from "@/hooks/use-closing-value";
@@ -120,7 +120,6 @@ export function Activity({
 		},
 	);
 	const mailById = new Map((mailEvents.data ?? []).map((event) => [event.id, event]));
-	const isAdmin = useIsAdmin();
 	const [flaggingEvent, setFlaggingEvent] = useState<FlaggableMailEvent | null>(null);
 
 	const mailEventForEntry = (entry: ApplicationTimelineEntry) => {
@@ -334,12 +333,10 @@ export function Activity({
 												<Trans>Open email</Trans>
 											</DropdownMenuItem>
 										)}
-										{isAdmin && entryMailEvent && (
-											<DropdownMenuItem onClick={() => setFlaggingEvent({ ...entryMailEvent, canDismiss: false })}>
-												<Icon name="bug" />
-												<Trans>Flag misclassification…</Trans>
-											</DropdownMenuItem>
-										)}
+										<AdminMailFlagDropdownItem
+											event={entryMailEvent ? { ...entryMailEvent, canDismiss: false } : null}
+											onSelect={setFlaggingEvent}
+										/>
 										{entry.type === "interview" ? (
 											<DropdownMenuItem onClick={() => onOpenInterview(entry)}>
 												<Icon name="pencil-simple" />

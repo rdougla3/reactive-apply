@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useRouteContext } from "@tanstack/react-router";
+import * as TanStackRouter from "@tanstack/react-router";
 import { useId, useState } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Checkbox } from "@reactive-resume/ui/components/checkbox";
@@ -21,6 +21,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@reactive-resume/ui/components/dialog";
+import { DropdownMenuItem } from "@reactive-resume/ui/components/dropdown-menu";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Input } from "@reactive-resume/ui/components/input";
 import { NativeSelect } from "@reactive-resume/ui/components/native-select";
@@ -54,8 +55,17 @@ export type FlaggableMailEvent = {
 	canDismiss?: boolean | undefined;
 };
 
+const useOptionalRouter =
+	"useRouter" in TanStackRouter && typeof TanStackRouter.useRouter === "function"
+		? TanStackRouter.useRouter
+		: () => undefined;
+
+export function useHasRouterContext(): boolean {
+	return useOptionalRouter({ warn: false }) !== null;
+}
+
 export function useIsAdmin(): boolean {
-	const { session } = useRouteContext({ strict: false });
+	const { session } = TanStackRouter.useRouteContext({ strict: false });
 	return (session?.user as { role?: string | null } | undefined)?.role === "admin";
 }
 
@@ -290,15 +300,19 @@ type MailEventContextMenuProps = {
 	children: ReactElement;
 };
 
-/**
- * Wraps a classified email UI surface with an admin-only right-click context menu
- * (`Flag misclassification…`). Renders `children` directly for regular accounts.
- */
-export function MailEventContextMenu({ event, onFlagged, children }: MailEventContextMenuProps) {
+function MailEventContextMenuInner({
+	event,
+	onFlagged,
+	children,
+}: {
+	event: FlaggableMailEvent;
+	onFlagged?: ((result: { dismissed: boolean }) => void) | undefined;
+	children: ReactElement;
+}) {
 	const isAdmin = useIsAdmin();
 	const [dialogOpen, setDialogOpen] = useState(false);
 
-	if (!isAdmin || !event) return children;
+	if (!isAdmin) return children;
 
 	return (
 		<>
@@ -331,4 +345,47 @@ export function MailEventContextMenu({ event, onFlagged, children }: MailEventCo
 			)}
 		</>
 	);
+}
+
+/**
+ * Wraps a classified email UI surface with an admin-only right-click context menu
+ * (`Flag misclassification…`). Renders `children` directly for regular accounts or outside a router.
+ */
+export function MailEventContextMenu({ event, onFlagged, children }: MailEventContextMenuProps) {
+	const hasRouter = useHasRouterContext();
+	if (!hasRouter || !event) return children;
+	return (
+		<MailEventContextMenuInner event={event} onFlagged={onFlagged}>
+			{children}
+		</MailEventContextMenuInner>
+	);
+}
+
+function AdminMailFlagDropdownItemInner({
+	event,
+	onSelect,
+}: {
+	event: FlaggableMailEvent;
+	onSelect: (event: FlaggableMailEvent) => void;
+}) {
+	const isAdmin = useIsAdmin();
+	if (!isAdmin) return null;
+	return (
+		<DropdownMenuItem onClick={() => onSelect(event)}>
+			<Icon name="bug" />
+			<Trans>Flag misclassification…</Trans>
+		</DropdownMenuItem>
+	);
+}
+
+export function AdminMailFlagDropdownItem({
+	event,
+	onSelect,
+}: {
+	event: FlaggableMailEvent | null | undefined;
+	onSelect: (event: FlaggableMailEvent) => void;
+}) {
+	const hasRouter = useHasRouterContext();
+	if (!hasRouter || !event) return null;
+	return <AdminMailFlagDropdownItemInner event={event} onSelect={onSelect} />;
 }

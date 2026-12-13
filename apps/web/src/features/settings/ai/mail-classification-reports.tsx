@@ -17,6 +17,7 @@ import { List, ListRow } from "@/components/calm/list-row";
 import {
 	formatMailClassificationLabel,
 	formatMailReportReasonLabel,
+	useHasRouterContext,
 	useIsAdmin,
 } from "@/features/career/mail-classification-flag";
 import { useCareerTime } from "@/features/career/shared";
@@ -41,6 +42,12 @@ function downloadJsonFile(filename: string, payload: unknown) {
  * Hidden completely for non-admin accounts.
  */
 export function MailClassificationReportsSection() {
+	const hasRouter = useHasRouterContext();
+	if (!hasRouter) return null;
+	return <MailClassificationReportsSectionInner />;
+}
+
+function MailClassificationReportsSectionInner() {
 	const isAdmin = useIsAdmin();
 	const queryClient = useQueryClient();
 	const { when } = useCareerTime();
