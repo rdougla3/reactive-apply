@@ -152,7 +152,7 @@ export function ProfileScreen() {
 						/>
 					</Form>
 					<View style={{ marginTop: 16 }}>
-						<ProfileLinkHubRow onOpen={() => router.push("/settings/applicant")} />
+						<ProfileLinkHubRow onOpen={() => router.push("/settings/link-hub")} />
 						<ListRow title={t`Notice period`} value={view?.noticePeriod} trailing="caret" />
 						<ListRow
 							title={t`Pay expectations`}
@@ -176,7 +176,12 @@ function ProfileLinkHubRow({ onOpen }: { onOpen: () => void }) {
 		queryFn: () => client.linkHub.getMine({}, { context: { scope: scope ?? undefined } }),
 		enabled: Boolean(scope && !view),
 	});
-	const active = Boolean(hub.data?.enabled);
+	const provider = useQuery({
+		queryKey: ["applicant-hub-provider", scope],
+		queryFn: () => client.linkHub.getCustomProvider({}, { context: { scope: scope ?? undefined } }),
+		enabled: Boolean(scope && !view),
+	});
+	const active = Boolean(provider.data?.enabled || hub.data?.enabled);
 	return (
 		<ListRow
 			title={t`Link Hub`}

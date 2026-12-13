@@ -897,7 +897,7 @@ msgstr "Shto gjuhën"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/description/DescriptionScreen.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Add link"
 msgstr "Shto lidhje"
 
@@ -1101,7 +1101,7 @@ msgstr "Lejo këtë operacion"
 msgid "Almost none of your bullets carry a number."
 msgstr "Pothuajse asnjë nga pikat tuaja nuk mban një numër."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Alongside existing links"
 msgstr ""
 
@@ -1155,6 +1155,7 @@ msgstr "Mund ta shohë kushdo me lidhjen"
 msgid "Anyone with the link will be able to view your resume."
 msgstr "Kushdo që ka lidhjen do të mund të shikojë CV-në tuaj."
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 msgid "API key"
 msgstr "Çelësi API"
@@ -2095,7 +2096,12 @@ msgstr "Aplikacionet e lidhura"
 msgid "Connected apps"
 msgstr "Aplikacione të lidhura"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#. placeholder {0}: result.sampleUrl
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Connection verified ({0})"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Consolidate links"
 msgstr ""
 
@@ -2158,6 +2164,10 @@ msgstr "E kopjuar"
 msgid "Copied JSON export"
 msgstr ""
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Copied to clipboard"
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/ApplyScreen.tsx
 #: src/features/workspace/MessagesScreen.tsx
@@ -2198,6 +2208,10 @@ msgstr "Kopjo lidhjen publike"
 #: src/features/public/ats-messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
 msgstr "Kopjoni tekstin nga skedari i eksportuar dhe lexojeni; rregulloni çdo gjë që del në vendin e gabuar."
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Copy URL"
+msgstr ""
 
 #: src/features/career/facts.tsx
 msgid "Correct a fact"
@@ -2272,6 +2286,10 @@ msgstr "Lidhja publike nuk u kopjua. Provoni sërish."
 #: src/features/documents/actions.tsx
 msgid "Couldn't copy the resume. Try again."
 msgstr "CV nuk mund të kopjohej. Provoni përsëri."
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't copy to the clipboard. Try again."
+msgstr "Nuk mund të kopjohej në clipboard. Provoni përsëri."
 
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Couldn't create Link Hub address. Try again."
@@ -2348,6 +2366,10 @@ msgstr "Aplikacionet e lidhura nuk u ngarkuan dot. Provoni sërish."
 
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Couldn't load integrations. Try again."
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't load Link Hub settings. Try again."
 msgstr ""
 
 #: src/features/job-feed/OpportunitiesSection.tsx
@@ -2476,6 +2498,10 @@ msgstr "Dorëzimi nuk mund të regjistrohej. Provo sërish."
 msgid "Couldn't redraft. Your draft is unchanged."
 msgstr "Nuk u rihartua. Drafti juaj është i pandryshuar."
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't remove pass minter. Try again."
+msgstr ""
+
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't remove the posting PDF. Try again."
 msgstr "PDF-ja e shpalljes nuk u hoq. Provoni përsëri."
@@ -2517,8 +2543,12 @@ msgstr "Kjo lidhje nuk mund të anulohej. Provoni përsëri."
 msgid "Couldn't revoke this key. Try again."
 msgstr "Ky çelës nuk u revokua dot. Provoni sërish."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Couldn't save Link Hub. Check the handle and links, then try again."
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't save pass minter. Check the endpoint URL and API key, then try again."
 msgstr ""
 
 #: src/features/career/facts.tsx
@@ -2661,6 +2691,10 @@ msgstr ""
 msgid "Couldn't upload the photo. Choose a PNG, JPEG, WebP or GIF up to 10 MB, then try again."
 msgstr "Fotografia nuk u ngarkua dot. Zgjidhni një PNG, JPEG, WebP ose GIF deri në 10 MB, pastaj provoni sërish."
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Couldn't verify the minting endpoint. Check the URL and API key, then try again."
+msgstr ""
+
 #: src/features/auth/TwoStepScreen.tsx
 msgid "Couldn't verify your backup code. Check the code and try again."
 msgstr "Kodi rezervë nuk mund të verifikohej. Kontrolloni kodin dhe provoni përsëri."
@@ -2747,6 +2781,10 @@ msgstr "Ngjyrë e personalizuar"
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Custom CSS"
 msgstr "CSS e personalizuar"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Custom pass minter"
+msgstr ""
 
 #: src/features/career/schedules.tsx
 msgid "Daily"
@@ -3017,7 +3055,7 @@ msgstr ""
 msgid "Dismiss setup"
 msgstr ""
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Display name"
 msgstr ""
 
@@ -3313,7 +3351,11 @@ msgstr "Hyrja bosh u hoq"
 msgid "Empty Trash isn't available until all applications are loaded."
 msgstr "Zbrazja e Koshit nuk është e disponueshme derisa të ngarkohen të gjitha aplikimet."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Enable custom pass minter"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Enable public Link Hub"
 msgstr ""
 
@@ -3858,7 +3900,7 @@ msgstr "Grafit"
 msgid "Guest account"
 msgstr "Llogari mysafiri"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Handle"
 msgstr ""
 
@@ -3876,7 +3918,7 @@ msgid "Heading changed"
 msgstr "Titulli ndryshoi"
 
 #: src/features/builder/basics/BasicsScreen.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Headline"
 msgstr "Titulli"
 
@@ -3943,7 +3985,7 @@ msgstr "Ekipi i punësimit"
 msgid "Holidays"
 msgstr "Festa"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Hosted Link Hub"
 msgstr ""
 
@@ -4062,7 +4104,7 @@ msgstr "Importimi u anulua. Skedari juaj ruhet."
 msgid "Import from CSV"
 msgstr "Importo nga CSV"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Import links from Application profile"
 msgstr ""
 
@@ -4565,15 +4607,17 @@ msgstr "Lidhja u kopjua në kujtesë"
 msgid "Link expires"
 msgstr "Lidhja skadon"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
 #: src/features/settings/ProfileScreen.tsx
+#: src/features/settings/SettingsScreen.tsx
 msgid "Link Hub"
 msgstr ""
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Link Hub saved"
 msgstr ""
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Link label"
 msgstr "Etiketa e lidhjes"
 
@@ -4585,7 +4629,7 @@ msgstr "Lidh me një aplikim…"
 msgid "Link updated"
 msgstr "Lidhja u përditësua"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Link URL"
 msgstr ""
 
@@ -4681,6 +4725,10 @@ msgstr "Shpallja e Lumen"
 msgid "Mail sync active"
 msgstr ""
 
+#: src/features/settings/PreferencesScreen.tsx
+msgid "Mail sync and job discovery"
+msgstr ""
+
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mail sync and push alerts"
 msgstr ""
@@ -4691,10 +4739,6 @@ msgstr ""
 
 #: src/features/today/mail.tsx
 msgid "Mail sync paused · sign in again to resume updates"
-msgstr ""
-
-#: src/features/settings/PreferencesScreen.tsx
-msgid "Mail sync, Link Hub, and job discovery"
 msgstr ""
 
 #: src/features/builder/design/LayoutScreen.tsx
@@ -4871,6 +4915,10 @@ msgstr ""
 #: src/features/career/preferences.tsx
 msgid "Minimum base salary"
 msgstr "Paga bazë minimale"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Minting API endpoint"
+msgstr ""
 
 #: src/features/settings/ProviderScreen.tsx
 msgid "Model"
@@ -5852,6 +5900,14 @@ msgstr "Hap faqen e internetit"
 msgid "Open tracked job"
 msgstr "Hap punën e ndjekur"
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "OpenAPI callback on open and click"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "OpenAPI spec (/openapi.json)"
+msgstr ""
+
 #: src/features/builder/download/download-screen.tsx
 msgid "OpenDocument"
 msgstr "OpenDocument"
@@ -5943,6 +5999,14 @@ msgstr "Parcel & Co. kërkon 3 ditë në zyrë, mbi kufirin tuaj prej 2 ditësh.
 #: src/features/workspace/FitScreen.tsx
 msgid "Partly supported"
 msgstr "Pjesërisht e mbështetur"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Pass minter removed"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Pass minter saved"
+msgstr ""
 
 #: src/features/settings/AccountScreen.tsx
 msgid "Passkeys"
@@ -6236,7 +6300,7 @@ msgstr "Po përgatitet…"
 msgid "Present"
 msgstr "Aktualisht"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Preview Link Hub"
 msgstr ""
 
@@ -6658,10 +6722,11 @@ msgstr "Data e fshirjes: {date}"
 
 #: src/features/builder/share/password-screen.tsx
 #: src/features/documents/search.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Remove"
 msgstr "Hiq"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Remove link"
 msgstr ""
 
@@ -6910,6 +6975,7 @@ msgstr "CV-të"
 #: src/features/job-feed/feed.tsx
 #: src/features/job-feed/OpportunitiesSection.tsx
 #: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 #: src/features/settings/ProviderScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Retry"
@@ -7131,8 +7197,12 @@ msgstr "Ruaj intervistën"
 msgid "Save job"
 msgstr "Ruaj punën"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/settings/LinkHubSettingsScreen.tsx
 msgid "Save Link Hub"
+msgstr ""
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Save pass minter"
 msgstr ""
 
 #: src/features/career/resume-facts.tsx
@@ -7186,6 +7256,11 @@ msgstr "Përmbledhje, rezultate përshtatshmërie dhe drafte të ruajtura"
 
 #: src/features/job-feed/feed.tsx
 msgid "Saved experience preferences"
+msgstr ""
+
+#. placeholder {0}: initial.apiKeyPreview
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Saved key: {0}. Leave blank to keep the existing key."
 msgstr ""
 
 #: src/features/job-feed/OpportunitiesSection.tsx
@@ -7423,6 +7498,10 @@ msgstr "Serveri ndryshoi."
 #: src/features/auth/WelcomeScreen.tsx
 msgid "Server: {0} ·"
 msgstr "Serveri: {0} ·"
+
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Set ENCRYPTION_SECRET on the server before saving external API keys."
+msgstr ""
 
 #: src/features/builder/share/password-screen.tsx
 msgid "Set password"
@@ -8088,6 +8167,10 @@ msgstr "Testo sërish"
 msgid "Test and turn on this provider before making it the default."
 msgstr "Testojeni dhe aktivizojeni këtë ofrues para se ta vendosni si parazgjedhje."
 
+#: src/features/settings/LinkHubSettingsScreen.tsx
+msgid "Test connection"
+msgstr ""
+
 #: src/features/settings/providers.ts
 msgid "Test failed"
 msgstr "Testi dështoi"
@@ -8631,6 +8714,10 @@ msgstr ""
 
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Tracked portfolio link"
+msgstr ""
+
+#: src/features/settings/SettingsScreen.tsx
+msgid "Tracked portfolio links and custom pass minter"
 msgstr ""
 
 #: src/features/settings/ProfileScreen.tsx

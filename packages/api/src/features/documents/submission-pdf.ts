@@ -198,7 +198,13 @@ export async function exportApplicationSubmissionPdf(userId: string, input: Subm
 		letter,
 		tailoringMode: input.tailoringMode,
 		headlineOverride: input.headlineOverride,
-		linkHub: mintedRef ? { url: mintedRef.url, mode: mintedRef.headerMode } : null,
+		linkHub: mintedRef
+			? {
+					url: mintedRef.url,
+					...(mintedRef.displayText ? { displayText: mintedRef.displayText } : {}),
+					mode: mintedRef.headerMode,
+				}
+			: null,
 		manualIncludeIds: input.manualIncludeIds,
 		manualExcludeIds: input.manualExcludeIds,
 	});

@@ -58,6 +58,7 @@ import { Route as DashboardSettingsApiKeysRouteImport } from "./routes/dashboard
 import { Route as DashboardSettingsDeveloperRouteImport } from "./routes/dashboard/settings/developer";
 import { Route as DashboardSettingsIntegrationsRouteRouteImport } from "./routes/dashboard/settings/integrations/route";
 import { Route as DashboardSettingsJobSearchRouteImport } from "./routes/dashboard/settings/job-search";
+import { Route as DashboardSettingsLinkHubRouteImport } from "./routes/dashboard/settings/link-hub";
 import { Route as DashboardSettingsPreferencesRouteImport } from "./routes/dashboard/settings/preferences";
 import { Route as DashboardSettingsProfileRouteImport } from "./routes/dashboard/settings/profile";
 import { Route as DashboardApplicationsApplicationIdChar123TabChar125RouteImport } from "./routes/dashboard/applications/$applicationId.{-$tab}";
@@ -322,6 +323,12 @@ const DashboardSettingsJobSearchRoute =
     path: "/job-search",
     getParentRoute: () => DashboardSettingsRouteRoute,
   } as any);
+const DashboardSettingsLinkHubRoute =
+  DashboardSettingsLinkHubRouteImport.update({
+    id: "/link-hub",
+    path: "/link-hub",
+    getParentRoute: () => DashboardSettingsRouteRoute,
+  } as any);
 const DashboardSettingsPreferencesRoute =
   DashboardSettingsPreferencesRouteImport.update({
     id: "/preferences",
@@ -415,6 +422,7 @@ export interface FileRoutesByFullPath {
   "/dashboard/settings/api-keys": typeof DashboardSettingsApiKeysRoute;
   "/dashboard/settings/developer": typeof DashboardSettingsDeveloperRoute;
   "/dashboard/settings/job-search": typeof DashboardSettingsJobSearchRoute;
+  "/dashboard/settings/link-hub": typeof DashboardSettingsLinkHubRoute;
   "/dashboard/settings/preferences": typeof DashboardSettingsPreferencesRoute;
   "/dashboard/settings/profile": typeof DashboardSettingsProfileRoute;
   "/builder/$resumeId/": typeof BuilderResumeIdIndexRoute;
@@ -467,6 +475,7 @@ export interface FileRoutesByTo {
   "/dashboard/settings/api-keys": typeof DashboardSettingsApiKeysRoute;
   "/dashboard/settings/developer": typeof DashboardSettingsDeveloperRoute;
   "/dashboard/settings/job-search": typeof DashboardSettingsJobSearchRoute;
+  "/dashboard/settings/link-hub": typeof DashboardSettingsLinkHubRoute;
   "/dashboard/settings/preferences": typeof DashboardSettingsPreferencesRoute;
   "/dashboard/settings/profile": typeof DashboardSettingsProfileRoute;
   "/builder/$resumeId": typeof BuilderResumeIdIndexRoute;
@@ -527,6 +536,7 @@ export interface FileRoutesById {
   "/dashboard/settings/api-keys": typeof DashboardSettingsApiKeysRoute;
   "/dashboard/settings/developer": typeof DashboardSettingsDeveloperRoute;
   "/dashboard/settings/job-search": typeof DashboardSettingsJobSearchRoute;
+  "/dashboard/settings/link-hub": typeof DashboardSettingsLinkHubRoute;
   "/dashboard/settings/preferences": typeof DashboardSettingsPreferencesRoute;
   "/dashboard/settings/profile": typeof DashboardSettingsProfileRoute;
   "/builder/$resumeId/": typeof BuilderResumeIdIndexRoute;
@@ -587,6 +597,7 @@ export interface FileRouteTypes {
     | "/dashboard/settings/api-keys"
     | "/dashboard/settings/developer"
     | "/dashboard/settings/job-search"
+    | "/dashboard/settings/link-hub"
     | "/dashboard/settings/preferences"
     | "/dashboard/settings/profile"
     | "/builder/$resumeId/"
@@ -639,6 +650,7 @@ export interface FileRouteTypes {
     | "/dashboard/settings/api-keys"
     | "/dashboard/settings/developer"
     | "/dashboard/settings/job-search"
+    | "/dashboard/settings/link-hub"
     | "/dashboard/settings/preferences"
     | "/dashboard/settings/profile"
     | "/builder/$resumeId"
@@ -698,6 +710,7 @@ export interface FileRouteTypes {
     | "/dashboard/settings/api-keys"
     | "/dashboard/settings/developer"
     | "/dashboard/settings/job-search"
+    | "/dashboard/settings/link-hub"
     | "/dashboard/settings/preferences"
     | "/dashboard/settings/profile"
     | "/builder/$resumeId/"
@@ -1069,6 +1082,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof DashboardSettingsJobSearchRouteImport;
       parentRoute: typeof DashboardSettingsRouteRoute;
     };
+    "/dashboard/settings/link-hub": {
+      id: "/dashboard/settings/link-hub";
+      path: "/link-hub";
+      fullPath: "/dashboard/settings/link-hub";
+      preLoaderRoute: typeof DashboardSettingsLinkHubRouteImport;
+      parentRoute: typeof DashboardSettingsRouteRoute;
+    };
     "/dashboard/settings/preferences": {
       id: "/dashboard/settings/preferences";
       path: "/preferences";
@@ -1238,6 +1258,7 @@ interface DashboardSettingsRouteRouteChildren {
   DashboardSettingsApiKeysRoute: typeof DashboardSettingsApiKeysRoute;
   DashboardSettingsDeveloperRoute: typeof DashboardSettingsDeveloperRoute;
   DashboardSettingsJobSearchRoute: typeof DashboardSettingsJobSearchRoute;
+  DashboardSettingsLinkHubRoute: typeof DashboardSettingsLinkHubRoute;
   DashboardSettingsPreferencesRoute: typeof DashboardSettingsPreferencesRoute;
   DashboardSettingsProfileRoute: typeof DashboardSettingsProfileRoute;
   DashboardSettingsIndexRoute: typeof DashboardSettingsIndexRoute;
@@ -1253,6 +1274,7 @@ const DashboardSettingsRouteRouteChildren: DashboardSettingsRouteRouteChildren =
     DashboardSettingsApiKeysRoute: DashboardSettingsApiKeysRoute,
     DashboardSettingsDeveloperRoute: DashboardSettingsDeveloperRoute,
     DashboardSettingsJobSearchRoute: DashboardSettingsJobSearchRoute,
+    DashboardSettingsLinkHubRoute: DashboardSettingsLinkHubRoute,
     DashboardSettingsPreferencesRoute: DashboardSettingsPreferencesRoute,
     DashboardSettingsProfileRoute: DashboardSettingsProfileRoute,
     DashboardSettingsIndexRoute: DashboardSettingsIndexRoute,

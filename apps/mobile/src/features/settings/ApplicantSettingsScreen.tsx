@@ -1,4 +1,3 @@
-import type { RouterOutput } from "@/api/client";
 import type { CareerProfileData } from "@reactive-resume/schema/career";
 import { t } from "@lingui/core/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -7,22 +6,15 @@ import { Linking, View } from "react-native";
 import { parseDiscoverySettings } from "@reactive-resume/schema/job-feed";
 import { client } from "@/api/client";
 import { getAccountScope, useSession } from "@/auth/session";
-import { useAccount, useProfile } from "@/data";
-import { Button, Chip, ListRow, PushScreen, SectionHeading, Switch, Text, TextField, showToast } from "@/ui";
+import { Button, Chip, PushScreen, SectionHeading, Text, TextField, showToast } from "@/ui";
 
 export function ApplicantSettingsScreen() {
 	const scope = getAccountScope();
 	const cache = useQueryClient();
 	const session = useSession();
-	const appProfile = useProfile();
 	const profile = useQuery({
 		queryKey: ["applicant-profile", scope],
 		queryFn: () => client.career.profile(undefined, { context: { scope: scope ?? undefined } }),
-		enabled: Boolean(scope),
-	});
-	const hub = useQuery({
-		queryKey: ["applicant-hub", scope],
-		queryFn: () => client.linkHub.getMine({}, { context: { scope: scope ?? undefined } }),
 		enabled: Boolean(scope),
 	});
 	const connections = useQuery({
@@ -70,7 +62,7 @@ export function ApplicantSettingsScreen() {
 		},
 		onError: failure,
 	});
-	const error = profile.isError || hub.isError || connections.isError || status.isError;
+	const error = profile.isError || connections.isError || status.isError;
 	return (
 		<PushScreen title={t`Applicant integrations`}>
 			{error && (
@@ -159,9 +151,6 @@ export function ApplicantSettingsScreen() {
 				/>
 				<Text>{t`Manage browser push alerts in the browser where you want to receive them.`}</Text>
 			</View>
-			{hub.data !== undefined && !(hub.data === null && appProfile.isLoading) && (
-				<NativeLinkHub initial={hub.data} appProfile={appProfile.data ?? null} />
-			)}
 			{profile.data && <NativeDiscovery initial={profile.data} />}
 		</PushScreen>
 	);
@@ -233,123 +222,6 @@ function NativeDiscovery({ initial }: NativeDiscoveryProps) {
 					disabled={save.isPending}
 					onPress={() => save.mutate()}
 				/>
-			</View>
-		</>
-	);
-}
-
-function suggestHandle(raw?: string | null): string {
-	if (!raw) return "";
-	const cleaned = raw
-		.trim()
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "-")
-		.replace(/^-+|-+$/g, "")
-		.slice(0, 30)
-		.replace(/-+$/, "");
-	return cleaned.length >= 3 ? cleaned : "";
-}
-
-type NativeLinkHubProps = {
-	initial: RouterOutput["linkHub"]["getMine"];
-	appProfile: ReturnType<typeof useProfile>["data"];
-};
-function NativeLinkHub({ initial, appProfile }: NativeLinkHubProps) {
-	const scope = getAccountScope();
-	const account = useAccount();
-	const cache = useQueryClient();
-	const profileData = appProfile?.data;
-	const profileName = [profileData?.givenName, profileData?.familyName].filter(Boolean).join(" ").trim();
-	const profileLinks = profileData?.links ?? [];
-	const [handle, setHandle] = useState(
-		() => initial?.handle || suggestHandle(account.data?.username) || suggestHandle(profileName || account.data?.name),
-	);
-	const [name, setName] = useState(() => initial?.displayName || profileName || account.data?.name?.trim() || "");
-	const [headline, setHeadline] = useState(initial?.headline ?? "");
-	const [enabled, setEnabled] = useState(initial?.enabled ?? false);
-	const [mode, setMode] = useState<"alongside" | "consolidate">(initial?.headerMode ?? "alongside");
-	const [items, setItems] = useState(() =>
-		initial
-			? initial.items.map(({ id, label, url, skillTags, icon }) => ({ id, label, url, skillTags, icon }))
-			: profileLinks.slice(0, 25).map((link, index) => ({
-					id: `${Date.now()}-${index}`,
-					label: link.label,
-					url: link.url,
-					skillTags: [] as string[],
-					icon: null as string | null,
-				})),
-	);
-	const unimportedLinks = profileLinks.filter(
-		(candidate) => !items.some((existing) => existing.url.trim().toLowerCase() === candidate.url.trim().toLowerCase()),
-	);
-	const save = useMutation({
-		mutationFn: () =>
-			client.linkHub.upsert(
-				{ handle, displayName: name, headline, enabled, headerMode: mode, items },
-				{ context: { scope: scope ?? undefined } },
-			),
-		onSuccess: async () => {
-			await cache.invalidateQueries();
-			showToast({ message: t`Link Hub saved` });
-		},
-		onError: () => showToast({ message: t`Couldn't save Link Hub. Check the handle and links, then try again.` }),
-	});
-	return (
-		<>
-			<SectionHeading title={t`Hosted Link Hub`} />
-			<View style={{ padding: 24, gap: 12 }}>
-				<ListRow title={t`Enable public Link Hub`} trailing={<Switch value={enabled} onValueChange={setEnabled} />} />
-				<TextField label={t`Handle`} value={handle} onChangeText={setHandle} maxLength={30} autoCapitalize="none" />
-				<TextField label={t`Display name`} value={name} onChangeText={setName} maxLength={120} />
-				<TextField label={t`Headline`} value={headline} onChangeText={setHeadline} maxLength={240} />
-				<Chip label={t`Alongside existing links`} on={mode === "alongside"} onPress={() => setMode("alongside")} />
-				<Chip label={t`Consolidate links`} on={mode === "consolidate"} onPress={() => setMode("consolidate")} />
-				{items.map((item, index) => (
-					<View key={index} style={{ gap: 8 }}>
-						<TextField
-							label={t`Link label`}
-							value={item.label}
-							maxLength={100}
-							onChangeText={(label) => setItems(items.map((row, i) => (i === index ? { ...row, label } : row)))}
-						/>
-						<TextField
-							label={t`Link URL`}
-							value={item.url}
-							maxLength={2000}
-							autoCapitalize="none"
-							onChangeText={(url) => setItems(items.map((row, i) => (i === index ? { ...row, url } : row)))}
-						/>
-						<Button label={t`Remove link`} tone="ghost" onPress={() => setItems(items.filter((_, i) => i !== index))} />
-					</View>
-				))}
-				<Button
-					label={t`Add link`}
-					disabled={items.length >= 25}
-					onPress={() =>
-						setItems([...items, { id: String(Date.now()), label: "", url: "", skillTags: [], icon: null }])
-					}
-				/>
-				{unimportedLinks.length > 0 && items.length < 25 && (
-					<Button
-						label={t`Import links from Application profile`}
-						onPress={() =>
-							setItems([
-								...items,
-								...unimportedLinks.slice(0, 25 - items.length).map((link, index) => ({
-									id: `${Date.now()}-${index}`,
-									label: link.label,
-									url: link.url,
-									skillTags: [] as string[],
-									icon: null as string | null,
-								})),
-							])
-						}
-					/>
-				)}
-				<Button label={t`Save Link Hub`} tone="primary" disabled={save.isPending} onPress={() => save.mutate()} />
-				{initial?.publicUrl && (
-					<Button label={t`Preview Link Hub`} onPress={() => void Linking.openURL(initial.publicUrl)} />
-				)}
 			</View>
 		</>
 	);

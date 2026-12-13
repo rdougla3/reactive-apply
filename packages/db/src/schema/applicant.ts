@@ -58,6 +58,9 @@ export type LinkHubHeaderMode = (typeof LINK_HUB_HEADER_MODES)[number];
 export const LINK_HUB_EVENT_TYPES = ["open", "click"] as const;
 export type LinkHubEventType = (typeof LINK_HUB_EVENT_TYPES)[number];
 
+export const LINK_HUB_PROVIDER_TEST_STATUSES = ["success", "failure"] as const;
+export type LinkHubProviderTestStatus = (typeof LINK_HUB_PROVIDER_TEST_STATUSES)[number];
+
 /**
  * Connected Gmail (`gmail.readonly` incremental OAuth) or generic IMAP mailbox.
  * Email display value and OAuth refresh token / IMAP credentials are stored as
@@ -261,8 +264,33 @@ export const linkHubItem = pg.pgTable(
 );
 
 /**
- * Opaque per-application referral token (`/u/:handle/:token`) embedded in tailored
- * Cover Letters & Resumes to detect when an employer views links for a specific application.
+ * Optional external pass-minting endpoint owned by a user (e.g. a personal portfolio Worker
+ * that mints per-application recruiter passes and posts open/click callbacks back via OpenAPI).
+ */
+export const linkHubProvider = pg.pgTable("link_hub_provider", {
+	userId: pg
+		.text("user_id")
+		.notNull()
+		.primaryKey()
+		.references(() => user.id, { onDelete: "cascade" }),
+	enabled: pg.boolean("enabled").notNull().default(false),
+	mintEndpoint: pg.text("mint_endpoint").notNull(),
+	encryptedApiKey: pg.text("encrypted_api_key").notNull(),
+	apiKeyPreview: pg.text("api_key_preview").notNull(),
+	headerMode: pg.text("header_mode", { enum: LINK_HUB_HEADER_MODES }).notNull().default("alongside"),
+	lastTestedAt: pg.timestamp("last_tested_at", { withTimezone: true }),
+	lastTestStatus: pg.text("last_test_status", { enum: LINK_HUB_PROVIDER_TEST_STATUSES }),
+	createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+	updatedAt: pg
+		.timestamp("updated_at", { withTimezone: true })
+		.notNull()
+		.defaultNow()
+		.$onUpdate(() => /* @__PURE__ */ new Date()),
+});
+
+/**
+ * Opaque per-application referral token (`/u/:handle/:token` or an external pass URL) embedded in
+ * tailored Cover Letters & Resumes to detect when an employer views links for a specific application.
  */
 export const applicationRef = pg.pgTable(
 	"application_ref",
@@ -271,11 +299,13 @@ export const applicationRef = pg.pgTable(
 		userId: pg
 			.text("user_id")
 			.notNull()
-			.references(() => linkHub.userId, { onDelete: "cascade" }),
+			.references(() => user.id, { onDelete: "cascade" }),
 		applicationId: pg
 			.text("application_id")
 			.notNull()
 			.references(() => application.id, { onDelete: "cascade" }),
+		externalUrl: pg.text("external_url"),
+		externalDisplayText: pg.text("external_display_text"),
 		pinnedItemIds: pg.text("pinned_item_ids").array().notNull().default([]),
 		openCount: pg.integer("open_count").notNull().default(0),
 		clickCount: pg.integer("click_count").notNull().default(0),
@@ -299,6 +329,7 @@ export const linkHubEvent = pg.pgTable(
 			.notNull()
 			.references(() => applicationRef.token, { onDelete: "cascade" }),
 		itemId: pg.text("item_id").references(() => linkHubItem.id, { onDelete: "set null" }),
+		externalLabel: pg.text("external_label"),
 		eventType: pg.text("event_type", { enum: LINK_HUB_EVENT_TYPES }).notNull(),
 		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 	},

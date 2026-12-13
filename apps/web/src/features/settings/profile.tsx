@@ -905,10 +905,19 @@ function ProfileLinkHubBridge({ linkCount }: { linkCount: number }) {
 
 function ProfileLinkHubBridgeInner({ linkCount }: { linkCount: number }) {
 	const hub = useQuery(orpc.linkHub.getMine.queryOptions({ input: {} }));
+	const provider = useQuery(
+		orpc.linkHub.getCustomProvider?.queryOptions?.({ input: {} }) ?? {
+			queryKey: ["linkHub", "customProvider"],
+			queryFn: () => Promise.resolve(null),
+			enabled: false,
+		},
+	);
 	if (!hub.isSuccess) return null;
 
-	const active = Boolean(hub.data?.enabled);
-	const shortUrl = hub.data?.publicUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
+	const providerActive = Boolean(provider.data?.enabled);
+	const active = providerActive || Boolean(hub.data?.enabled);
+	const rawUrl = providerActive ? provider.data?.mintEndpoint : hub.data?.publicUrl;
+	const shortUrl = rawUrl?.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 	return (
 		<ListRow
@@ -930,8 +939,7 @@ function ProfileLinkHubBridgeInner({ linkCount }: { linkCount: number }) {
 			}
 			trailing={
 				<Link
-					to="/dashboard/settings/preferences"
-					hash="link-hub"
+					to="/dashboard/settings/link-hub"
 					className="touch-target relative text-sm/5 font-medium text-accent-text hover:underline"
 				>
 					{active ? <Trans>Manage</Trans> : <Trans>Set up Link Hub</Trans>}
