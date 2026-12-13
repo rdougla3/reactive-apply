@@ -531,6 +531,10 @@ it("keeps the link's failure above paste recovery instead of replacing it with i
 	await screen.findByRole("textbox", { name: "Pasted description" });
 	const error = await screen.findByRole("alert");
 	expect(error.textContent).toContain("That link is a list of jobs");
+	expect(screen.getByRole("link", { name: "Chrome extension" })).toHaveAttribute(
+		"href",
+		"https://chromewebstore.google.com/detail/reactive-apply/mneaeejhamebhaimkjigkkdmjefghmda",
+	);
 	expect(screen.queryByText(/Fill in the role and company, or use Set up AI/)).toBeNull();
 	// Changing the pasted text is an intentional new attempt; it clears the old reason.
 	fireEvent.change(screen.getByRole("textbox", { name: "Pasted description" }), {

@@ -1,4 +1,5 @@
 import type { IconName } from "@reactive-resume/ui/components/icon";
+import type { ReactNode } from "react";
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
@@ -10,6 +11,7 @@ import { LandingFooter } from "./footer";
 import { LandingHeader } from "./header";
 import { Languages } from "./sections";
 import { CtaLink } from "./ui";
+import { CHROME_EXTENSION_URL } from "@/features/applications/capture";
 
 type TutorialStepId = "resume" | "discover" | "packet" | "inbox" | "prepare";
 
@@ -21,7 +23,7 @@ type TutorialStep = {
 	whereInApp: () => string;
 	heading: () => string;
 	summary: () => string;
-	bullets: Array<() => string>;
+	bullets: Array<() => ReactNode>;
 };
 
 const TUTORIAL_STEPS: TutorialStep[] = [
@@ -55,8 +57,20 @@ const TUTORIAL_STEPS: TutorialStep[] = [
 		bullets: [
 			() =>
 				t`Follow company job boards in Settings → Preferences or run recurring searches on a schedule in Career → Schedules.`,
-			() =>
-				t`Save external postings from any board with the browser extension, paste a link into Save a job, or share a URL from your phone.`,
+			() => (
+				<Trans>
+					Save external postings from any board with the{" "}
+					<a
+						href={CHROME_EXTENSION_URL}
+						target="_blank"
+						rel="noreferrer"
+						className="font-medium text-accent-text underline underline-offset-4 hover:text-accent-hover"
+					>
+						Chrome extension
+					</a>
+					, paste a link into Save a job, or share a URL from your phone.
+				</Trans>
+			),
 			() =>
 				t`Select Tailor & draft on any opening in Roles to start an application with the full posting already attached.`,
 		],
@@ -681,8 +695,16 @@ function TutorialStepVisual({ stepId }: { stepId: TutorialStepId }) {
 						</p>
 						<p className="mt-1 text-ink-3">
 							<Trans>
-								Paste any job link into Save a job, clip the page from the browser extension, or share it from mobile to
-								capture the clean posting.
+								Paste any job link into Save a job, clip the page from the{" "}
+								<a
+									href={CHROME_EXTENSION_URL}
+									target="_blank"
+									rel="noreferrer"
+									className="font-medium text-accent-text underline underline-offset-4 hover:text-accent-hover"
+								>
+									Chrome extension
+								</a>
+								, or share it from mobile to capture the clean posting.
 							</Trans>
 						</p>
 					</div>

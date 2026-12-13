@@ -1,5 +1,9 @@
 import type { PostingCapture } from "@reactive-resume/schema/applications/capture";
 import { postingCaptureSchema } from "@reactive-resume/schema/applications/capture";
+
+export const CHROME_EXTENSION_URL =
+	"https://chromewebstore.google.com/detail/reactive-apply/mneaeejhamebhaimkjigkkdmjefghmda";
+
 let pending: PostingCapture | null = null;
 export function receivePostingCapture() {
 	if (window.location.pathname !== "/dashboard/applications/" || !window.location.hash.startsWith("#posting=")) return;

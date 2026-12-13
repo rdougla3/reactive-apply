@@ -48,6 +48,7 @@ import { SetUpAiLine } from "@/components/calm/set-up-ai-line";
 import { StageDot } from "@/components/calm/stage-dot";
 import { pageFocusTarget } from "@/components/layout/navigation-focus";
 import { SetUpAiDialog } from "@/features/ai/set-up-ai";
+import { CHROME_EXTENSION_URL } from "@/features/applications/capture";
 import { useSessionDraft } from "@/features/career/hooks";
 import { useNow } from "@/features/career/shared";
 import { SetUpWebAccess, WebAccessAttention, webSearchFailure } from "@/features/settings/ai/web-access";
@@ -622,6 +623,22 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 											</button>
 										</span>
 									)}
+									{oneLine && !pasteOpen && !initialCapture && (
+										<span className="max-sm:hidden">
+											{" · "}
+											<Trans>
+												Save in one click with the{" "}
+												<a
+													href={CHROME_EXTENSION_URL}
+													target="_blank"
+													rel="noreferrer"
+													className="font-medium text-accent-text hover:underline"
+												>
+													Chrome extension
+												</a>
+											</Trans>
+										</span>
+									)}
 								</p>
 							)}
 						{/* A longer paste is cut at the limit: say so, rather than drop the rest silently. */}
@@ -700,7 +717,15 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 						!parsed?.enrichmentWarning ? null : providerState.isUnavailable && !link ? (
 							<AiProviderLoadState state={providerState} />
 						) : (
-							<ReadStatus link={link} pending={read.isPending} error={read.error} parsed={parsed} guessed={!!guess} />
+							<ReadStatus
+								link={link}
+								hasSourceLink={Boolean(sourceLink)}
+								pending={read.isPending}
+								error={read.error}
+								parsed={parsed}
+								guessed={!!guess}
+								captured={Boolean(initialCapture)}
+							/>
 						)}
 						{/* What Read it sends, while there is something to read and the details are still to fill. */}
 						{readAI && (
@@ -1067,15 +1092,20 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 						</div>
 					)}
 
-					<p className="flex items-center gap-1.5 text-xs/4 text-ink-3">
+					<p className="flex items-center gap-1.5 text-xs/4 text-ink-3 max-sm:hidden">
 						<Icon name="puzzle-piece" size={16} className="shrink-0" />
 						<span>
 							<Trans>
 								Already on a posting's page? The{" "}
-								<a href="/capture-helper.zip" download className="font-medium text-accent-text hover:underline">
-									browser helper
+								<a
+									href={CHROME_EXTENSION_URL}
+									target="_blank"
+									rel="noreferrer"
+									className="font-medium text-accent-text hover:underline"
+								>
+									Chrome extension
 								</a>{" "}
-								saves it from there.
+								saves it in one click.
 							</Trans>
 						</span>
 					</p>
@@ -1096,15 +1126,26 @@ function AddApplicationForm({ onClose, onAdded, initialCapture }: AddApplication
 
 type ReadStatusProps = {
 	link: boolean;
+	hasSourceLink?: boolean;
 	pending: boolean;
 	error: unknown;
 	parsed: Parsed | null;
 	/** The role and company were filled from the pasted text's first line, without AI. */
 	guessed?: boolean;
+	/** Whether the posting already arrived through the browser capture extension. */
+	captured?: boolean;
 };
 
 /** What reading the posting found, or why the fields need filling in by hand. */
-function ReadStatus({ link, pending, error, parsed, guessed = false }: ReadStatusProps) {
+function ReadStatus({
+	link,
+	hasSourceLink = false,
+	pending,
+	error,
+	parsed,
+	guessed = false,
+	captured = false,
+}: ReadStatusProps) {
 	const base = "flex items-start gap-1.5 text-xs/4";
 
 	// Keep the failure visible when opening paste recovery.
@@ -1117,15 +1158,33 @@ function ReadStatus({ link, pending, error, parsed, guessed = false }: ReadStatu
 	}
 	if (error) {
 		return (
-			<p className={cn(base, "text-warn-text")} role="alert">
-				<Icon name="warning-circle" size={16} className="shrink-0" />
-				{getOrpcErrorMessage(error, {
-					allowServerMessage: true,
-					fallback: link
-						? t`Couldn't read this page. Paste the posting text.`
-						: t`The posting couldn't be read. Fill in the role and company.`,
-				})}
-			</p>
+			<div className="grid gap-1">
+				<p className={cn(base, "text-warn-text")} role="alert">
+					<Icon name="warning-circle" size={16} className="shrink-0" />
+					{getOrpcErrorMessage(error, {
+						allowServerMessage: true,
+						fallback: link
+							? t`Couldn't read this page. Paste the posting text.`
+							: t`The posting couldn't be read. Fill in the role and company.`,
+					})}
+				</p>
+				{(link || hasSourceLink) && !captured && (
+					<p className="ps-[22px] text-xs/4 text-ink-3 max-sm:hidden">
+						<Trans>
+							Signed in or blocked on that board? Capture from your open tab with the{" "}
+							<a
+								href={CHROME_EXTENSION_URL}
+								target="_blank"
+								rel="noreferrer"
+								className="font-medium text-accent-text hover:underline"
+							>
+								Chrome extension
+							</a>
+							.
+						</Trans>
+					</p>
+				)}
+			</div>
 		);
 	}
 	if (parsed?.enrichmentWarning || (parsed && (!parsed.role.trim() || !parsed.company.trim()))) {

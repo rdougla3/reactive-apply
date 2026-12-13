@@ -24,7 +24,7 @@ import { cn } from "@reactive-resume/utils/style";
 import { Chip, FilterBar, FilterField } from "@/components/calm/filter-bar";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { PhoneHeaderActions } from "@/components/layout/phone-header-actions";
-import { takePostingCapture } from "@/features/applications/capture";
+import { CHROME_EXTENSION_URL, takePostingCapture } from "@/features/applications/capture";
 import { AddApplicationDialog } from "@/features/applications/components/add-application-dialog";
 import { ApplicationBoard } from "@/features/applications/components/board";
 import { ApplicationCalendar } from "@/features/applications/components/calendar-view";
@@ -494,24 +494,46 @@ function RouteComponent() {
 				)}
 
 				{(isError || retryingLoad) && !applications ? null : empty ? (
-					<EmptyState
-						title={<Trans>Follow each job from saved to offer</Trans>}
-						description={
-							<Trans>Paste a job link. The posting is kept, so Check, the assistant and your letter can use it.</Trans>
-						}
-						action={
-							<Button onClick={() => setAdding(true)}>
-								<Icon name="plus" />
-								<Trans>Save a job</Trans>
-							</Button>
-						}
-						secondary={
-							<Button variant="secondary" onClick={() => setImporting(true)}>
-								<Trans>Import from CSV</Trans>
-							</Button>
-						}
-						className="mt-6 transition-[opacity,translate] duration-emphasized ease-enter starting:translate-y-2 starting:opacity-0"
-					/>
+					<div className="mt-6 grid gap-3 transition-[opacity,translate] duration-emphasized ease-enter starting:translate-y-2 starting:opacity-0">
+						<EmptyState
+							title={<Trans>Follow each job from saved to offer</Trans>}
+							description={
+								<Trans>
+									Paste a job link. The posting is kept, so Check, the assistant and your letter can use it.
+								</Trans>
+							}
+							action={
+								<Button onClick={() => setAdding(true)}>
+									<Icon name="plus" />
+									<Trans>Save a job</Trans>
+								</Button>
+							}
+							secondary={
+								<Button variant="secondary" onClick={() => setImporting(true)}>
+									<Trans>Import from CSV</Trans>
+								</Button>
+							}
+						/>
+						{!phone && (
+							<p className="flex items-center justify-center gap-1.5 text-center text-xs/4 text-ink-3">
+								<Icon name="puzzle-piece" size={15} className="shrink-0" />
+								<span>
+									<Trans>
+										Browsing job boards on desktop? Save postings in one click with the{" "}
+										<a
+											href={CHROME_EXTENSION_URL}
+											target="_blank"
+											rel="noreferrer"
+											className="font-medium text-accent-text hover:underline"
+										>
+											Chrome extension
+										</a>
+										.
+									</Trans>
+								</span>
+							</p>
+						)}
+					</div>
 				) : isPending ? (
 					<ViewSkeleton view={shown} />
 				) : allClosed && (shown === "list" || shown === "board") ? (
