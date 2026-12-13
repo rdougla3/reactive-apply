@@ -357,7 +357,7 @@ type LinkHubFormProps = {
 	user?: { name?: string | null; username?: string | null } | null | undefined;
 };
 
-export function LinkHubForm({ initial, appProfile, user }: LinkHubFormProps) {
+function LinkHubForm({ initial, appProfile, user }: LinkHubFormProps) {
 	const id = useId();
 	const profileName = [appProfile?.data.givenName, appProfile?.data.familyName].filter(Boolean).join(" ").trim();
 	const profileLinks = appProfile?.data.links ?? [];
