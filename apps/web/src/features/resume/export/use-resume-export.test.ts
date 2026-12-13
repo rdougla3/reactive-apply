@@ -3,7 +3,11 @@ import { strFromU8, unzipSync } from "fflate";
 import { copyCoverLetterStyle, createCoverLetterResumeData } from "@reactive-resume/resume/cover-letter";
 import { defaultResumeData } from "@reactive-resume/schema/resume/default";
 
+const mintApplicationRef = vi.hoisted(() => vi.fn().mockResolvedValue(null));
 vi.mock("./pdf-document", () => ({ createResumePdfBlob: vi.fn() }));
+vi.mock("@/libs/orpc/client", () => ({
+	client: { linkHub: { mintApplicationRef } },
+}));
 const { createExportFile } = await import("./use-resume-export");
 
 it.each(["docx", "odt"] as const)(
@@ -71,4 +75,31 @@ it("preserves highlight markup in JSON and visible text in Markdown downloads", 
 	expect(JSON.parse(await json.text()).summary.content).toBe(data.summary.content);
 	const md = await createExportFile(resume, "md");
 	expect(await md.text()).toContain("Highlighted Code");
+});
+
+it("injects the minted pass link into browser resume and cover-letter exports when tied to an application", async () => {
+	mintApplicationRef.mockResolvedValueOnce({
+		token: "pass-xyz",
+		url: "https://portfolio.example.test/p/pass-xyz",
+		displayText: "portfolio.example.test/p/pass-xyz",
+		headerMode: "both",
+	});
+	const source = structuredClone(defaultResumeData);
+	source.basics.name = "Ada Lovelace";
+	source.basics.website = { url: "https://portfolio.example.test", label: "Portfolio" };
+	const letterData = createCoverLetterResumeData({
+		name: "Letter",
+		recipient: "<p>Hiring team</p>",
+		content: "<p>Hello from Ada.</p>",
+		style: copyCoverLetterStyle(source),
+	});
+	const blob = await createExportFile({ name: "Letter", slug: "", data: letterData }, "docx", "cover-letter", {
+		includeCoverLetterHeader: true,
+		applicationId: "app-1",
+	});
+	expect(mintApplicationRef).toHaveBeenCalledWith({ applicationId: "app-1" });
+	const files = unzipSync(new Uint8Array(await blob.arrayBuffer()));
+	const xml = files["word/document.xml"];
+	if (!xml) throw new Error("Missing document content");
+	expect(strFromU8(xml)).toContain("portfolio.example.test/p/pass-xyz");
 });

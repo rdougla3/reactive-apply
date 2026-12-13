@@ -8,8 +8,10 @@ import { sampleResumeData } from "@reactive-resume/schema/resume/sample";
 
 const getResume = vi.hoisted(() => vi.fn());
 const getLetter = vi.hoisted(() => vi.fn());
+const ensureApplicationRef = vi.hoisted(() => vi.fn().mockResolvedValue(null));
 vi.mock("../resume/service", () => ({ resumeService: { getById: getResume } }));
 vi.mock("../cover-letters/service", () => ({ coverLetterService: { getById: getLetter } }));
+vi.mock("../link-hub/service", () => ({ linkHubService: { ensureApplicationRef } }));
 vi.mock("@reactive-resume/auth/config", () => ({
 	auth: { api: { getSession: vi.fn().mockResolvedValue({ user: { id: "owner" } }) } },
 	verifyOAuthToken: vi.fn(),
@@ -20,6 +22,7 @@ vi.mock("@reactive-resume/db/client", () => ({
 const { documentExports, documentRenders } = await import("./exports");
 const context = { locale: "en-US" as const, reqHeaders: new Headers() };
 beforeEach(() => {
+	ensureApplicationRef.mockReset().mockResolvedValue(null);
 	const data = structuredClone(defaultResumeData);
 	data.basics.name = "Ada Lovelace";
 	data.summary.content = "<p>Builds analytical engines.</p>";
@@ -215,4 +218,30 @@ it("renders unsaved cover letter data with the export's composition and the sent
 	expect(text).toContain("I build analytical engines.");
 	expect(text).toContain("Grüße,");
 	expect(getLetter).not.toHaveBeenCalled();
+});
+
+it("injects the minted Link Hub / custom pass URL into application-linked resume and letter exports", async () => {
+	ensureApplicationRef.mockResolvedValue({
+		token: "pass-123",
+		url: "https://portfolio.example.test/p/pass-123",
+		displayText: "portfolio.example.test/p/pass-123",
+		headerMode: "both",
+	});
+	const data = structuredClone(defaultResumeData);
+	data.basics.name = "Ada Lovelace";
+	data.basics.website = { url: "https://portfolio.example.test", label: "Portfolio" };
+	getResume.mockResolvedValue({ id: "resume-1", name: "Ada", applicationId: "app-1", data });
+
+	const resumeDocx = await call(documentExports.resume, { id: "resume-1", format: "docx" }, { context });
+	expect(ensureApplicationRef).toHaveBeenCalledWith({ userId: "owner", applicationId: "app-1" });
+	expect(await documentText(resumeDocx.body, "docx")).toContain("portfolio.example.test/p/pass-123");
+
+	// JSON backup exports remain untouched.
+	const resumeJson = await call(documentExports.resume, { id: "resume-1", format: "json" }, { context });
+	expect(JSON.parse(await resumeJson.body.text()).basics.website.url).toBe("https://portfolio.example.test");
+
+	const letter = { ...letterFixture(), sourceApplicationId: "app-1" };
+	getLetter.mockResolvedValue(letter);
+	const letterDocx = await call(documentExports.letter, { id: "letter-1", format: "docx" }, { context });
+	expect(await documentText(letterDocx.body, "docx")).toContain("portfolio.example.test/p/pass-123");
 });

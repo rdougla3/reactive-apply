@@ -9,7 +9,7 @@ import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { m, useReducedMotion } from "motion/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { WORKSPACE_TABS } from "@reactive-resume/schema/career";
 import { Button, buttonVariants } from "@reactive-resume/ui/components/button";
 import { DropdownMenuItem } from "@reactive-resume/ui/components/dropdown-menu";
@@ -40,6 +40,7 @@ import { ApplicationFormSheet } from "@/features/applications/components/applica
 import { InterviewDialog } from "@/features/applications/components/interview-dialog";
 import { isInterview } from "@/features/applications/interviews";
 import { getStageLabel } from "@/features/applications/stages";
+import { rememberApplicationWorkspaceReturn } from "@/features/resume/editor/return-location";
 import { D1, EASE } from "@/libs/motion";
 import { orpc } from "@/libs/orpc/client";
 
@@ -138,6 +139,15 @@ export function Workspace({ applicationId, tab: requested, search }: WorkspacePr
 	const offer = latest(saved.data, "offer");
 	// Motion's reduced-motion setting keeps opacity fades; the tab swap ends at once instead.
 	const reduceMotion = useReducedMotion();
+	const activeTab = application ? (requested ?? defaultTab(application, now)) : requested;
+	useEffect(() => {
+		if (!application || !activeTab) return;
+		rememberApplicationWorkspaceReturn(applicationId, {
+			tab: activeTab,
+			details: search.details === true,
+			round: search.round,
+		});
+	}, [activeTab, application, applicationId, search.details, search.round]);
 
 	if (query.isPending)
 		return (

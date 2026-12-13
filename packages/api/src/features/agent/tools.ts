@@ -150,9 +150,9 @@ export function buildAgentTools(input: BuildAgentToolsInput): ToolSet {
 			? {
 					read_knowledge: tool({
 						description:
-							"Find the user's switched-on Knowledge facts and usable STARR stories that match a short query. Facts private to another application never appear. Returns ids to cite in factIds.",
-						inputSchema: z.object({ query: z.string().trim().max(200) }),
-						execute: ({ query }) => readKnowledge(query),
+							'Read the user\'s switched-on Knowledge facts and usable STARR stories. Leave query empty ("") to list all available facts and stories (up to 30), or pass keywords to rank matching items first. Facts private to another application never appear. Returns ids to cite in factIds.',
+						inputSchema: z.object({ query: z.string().trim().max(200).optional().default("") }),
+						execute: ({ query }) => readKnowledge(query ?? ""),
 					}),
 				}
 			: {}),

@@ -29,10 +29,12 @@ type ExportableResume = {
 	name: string;
 	slug: string;
 	data: ResumeData;
+	applicationId?: string | null | undefined;
 };
 
 type ExportOptions = {
 	includeCoverLetterHeader?: boolean;
+	applicationId?: string | null | undefined;
 };
 
 export type ExportFormat = "pdf" | "docx" | "odt" | "md" | "json";
@@ -42,6 +44,44 @@ export { getDefaultFileName, getExportFileName, sanitizeFileName };
 // The file still downloads, with "?" for each character no font can draw.
 const warnLostCharacters = (characters: string[]) =>
 	toast.add({ type: "warning", id: "pdf-lost-characters", description: getLostCharactersMessage(characters) });
+
+function currentSearchApplicationId(): string | null {
+	if (typeof window === "undefined") return null;
+	try {
+		const value = new URLSearchParams(window.location.search).get("applicationId")?.trim();
+		return value ? value : null;
+	} catch {
+		return null;
+	}
+}
+
+async function resolveExportResumeData(
+	resume: ExportableResume,
+	target: ResumeExportTarget,
+	options?: ExportOptions,
+): Promise<ResumeData> {
+	const applicationId = options?.applicationId ?? resume.applicationId ?? currentSearchApplicationId();
+	if (!applicationId) return resume.data;
+	try {
+		const [{ client }, { injectLinkHubIntoBasics, injectLinkHubIntoResume }] = await Promise.all([
+			import("@/libs/orpc/client"),
+			import("@reactive-resume/resume/excerpts"),
+		]);
+		const mintedRef = await client.linkHub.mintApplicationRef({ applicationId });
+		if (!mintedRef) return resume.data;
+		const injection = {
+			url: mintedRef.url,
+			...(mintedRef.displayText ? { displayText: mintedRef.displayText } : {}),
+			mode: mintedRef.headerMode,
+		};
+		if (target === "cover-letter") {
+			return { ...resume.data, basics: injectLinkHubIntoBasics(resume.data.basics, injection) };
+		}
+		return injectLinkHubIntoResume(resume.data, injection);
+	} catch {
+		return resume.data;
+	}
+}
 
 /** Builds one export file. It throws when the file can't be made, so each caller decides how to say so. */
 export async function createExportFile(
@@ -54,9 +94,14 @@ export async function createExportFile(
 		return new Blob([JSON.stringify(resume.data, null, 2)], { type: "application/json" });
 	}
 
-	const data = getResumeExportData(resume.data, target);
+	const resolvedData = await resolveExportResumeData(resume, target, options);
+	const data = getResumeExportData(resolvedData, target);
+	const renderOptions =
+		target === "cover-letter" && options?.includeCoverLetterHeader !== undefined
+			? { includeCoverLetterHeader: options.includeCoverLetterHeader }
+			: undefined;
 	if (format === "pdf") {
-		return createResumePdfBlob(data, target === "cover-letter" ? options : undefined, {
+		return createResumePdfBlob(data, renderOptions, {
 			onLostCharacters: warnLostCharacters,
 		});
 	}
@@ -65,7 +110,6 @@ export async function createExportFile(
 	const { getResumeSectionTitle } = await import("@reactive-resume/pdf/section-title");
 	const resolveTitle = (sectionId: string) => getResumeSectionTitle(data, sectionId);
 	if (format === "md") return new Blob([buildMarkdown(data, resolveTitle)], { type: "text/markdown" });
-	const renderOptions = target === "cover-letter" ? options : undefined;
 	if (format === "odt") return (await loadOdt()).buildOdt(data, resolveTitle, renderOptions);
 	return (await loadDocx()).buildDocx(data, resolveTitle, renderOptions);
 }
@@ -120,7 +164,8 @@ export function useResumeExport(resume: ExportableResume) {
 		const toastId = toast.add({ type: "loading", description: t`Preparing resume for printing…` });
 		setIsExporting(true);
 		try {
-			printPdf(await createResumePdfBlob(resume.data, undefined, { onLostCharacters: warnLostCharacters }));
+			const resolvedData = await resolveExportResumeData(resume, "resume");
+			printPdf(await createResumePdfBlob(resolvedData, undefined, { onLostCharacters: warnLostCharacters }));
 		} catch (error) {
 			toast.add({
 				type: "error",

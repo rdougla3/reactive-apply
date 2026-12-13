@@ -9,6 +9,100 @@ import { confirmOperation } from "@/hooks/use-confirm";
 type ConsentApi = Pick<typeof client, "aiProviders" | "agent" | "webAccess" | "ai" | "auth">;
 let dialogs: Promise<unknown> = Promise.resolve();
 
+const REMEMBERED_CONSENT_STORAGE_KEY = "reactive_apply_ai_provider_consent_v1";
+const memoryRememberedConsents = new Map<string, string>();
+
+type RememberedProviderMap = Record<string, string>;
+
+function getConsentStorage(): Storage | null {
+	if (typeof window !== "undefined") {
+		try {
+			return window.localStorage;
+		} catch {
+			return null;
+		}
+	}
+	if (typeof globalThis !== "undefined" && "localStorage" in globalThis) {
+		try {
+			const candidate = globalThis.localStorage;
+			if (candidate && typeof candidate.getItem === "function" && typeof candidate.setItem === "function") {
+				return candidate;
+			}
+		} catch {
+			return null;
+		}
+	}
+	return null;
+}
+
+function readRememberedConsents(): RememberedProviderMap {
+	const storage = getConsentStorage();
+	if (!storage) return Object.fromEntries(memoryRememberedConsents);
+	try {
+		const raw = storage.getItem(REMEMBERED_CONSENT_STORAGE_KEY);
+		if (!raw) return {};
+		const parsed = JSON.parse(raw) as unknown;
+		return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as RememberedProviderMap) : {};
+	} catch {
+		return {};
+	}
+}
+
+function writeRememberedConsents(entries: RememberedProviderMap): void {
+	memoryRememberedConsents.clear();
+	for (const [key, value] of Object.entries(entries)) memoryRememberedConsents.set(key, value);
+	const storage = getConsentStorage();
+	if (!storage) return;
+	try {
+		storage.setItem(REMEMBERED_CONSENT_STORAGE_KEY, JSON.stringify(entries));
+	} catch {
+		// Ignore quota errors in restricted browsing modes; in-memory map still holds for the tab session.
+	}
+}
+
+function providerScopeKey(accountId: string, providerId: string): string {
+	return JSON.stringify([accountId, providerId]);
+}
+
+function hasRememberedProviderConsent(
+	accountId: string,
+	provider: { id: string; recipientVersion?: string | null },
+): boolean {
+	if (!accountId || !provider.id || !provider.recipientVersion) return false;
+	return readRememberedConsents()[providerScopeKey(accountId, provider.id)] === provider.recipientVersion;
+}
+
+function rememberProviderConsent(accountId: string, provider: { id: string; recipientVersion?: string | null }): void {
+	if (!accountId || !provider.id || !provider.recipientVersion) return;
+	const entries = readRememberedConsents();
+	entries[providerScopeKey(accountId, provider.id)] = provider.recipientVersion;
+	writeRememberedConsents(entries);
+}
+
+/** Clears remembered AI provider data-sharing approvals (all accounts, or a single account when specified). */
+export function clearRememberedAiConsents(accountId?: string): void {
+	if (!accountId) {
+		memoryRememberedConsents.clear();
+		const storage = getConsentStorage();
+		try {
+			storage?.removeItem(REMEMBERED_CONSENT_STORAGE_KEY);
+		} catch {
+			// Ignore storage errors.
+		}
+		return;
+	}
+	const entries = readRememberedConsents();
+	for (const key of Object.keys(entries)) {
+		try {
+			const parsed = JSON.parse(key) as unknown;
+			if (Array.isArray(parsed) && parsed[0] === accountId) delete entries[key];
+		} catch {
+			delete entries[key];
+		}
+	}
+	writeRememberedConsents(entries);
+}
+
 /** Every upload, send and generation names its destination before any provider receives data. */
 export async function authorizeAiRequest(
 	path: readonly string[],
@@ -194,37 +288,50 @@ export async function authorizeAiRequest(
 			? `${provider.label} · ${disclosedModel} · ${provider.baseURL ?? provider.provider}`
 			: t`No AI provider is used for this operation.`;
 		const notice = `${data}\n\n${webNotice} ${nativeSearchNotice} ${scheduled ? t`This allows recurring processing until you turn the schedule off.` : ""} ${t`Provider retention follows its own policy. Your provider may charge for this request.`}`;
-		const allowed = await confirmOperation(
-			rebind && provider
-				? t`Use ${provider.label} for this conversation?`
-				: provider
-					? t`Share data with ${provider.label}?`
-					: t`Use web access?`,
-			{
-				description: rebind
-					? createElement(
-							"div",
-							{ className: "grid gap-3" },
-							createElement(
-								"code",
-								{
-									className: "block rounded-md bg-sunken p-3 font-mono text-xs break-all whitespace-pre-wrap",
-									dir: "ltr",
-								},
-								destinationLabel,
-							),
-							createElement("p", { className: "whitespace-pre-line" }, notice),
-						)
-					: `${destinationLabel}\n\n${notice}`,
-				confirmText: rebind
-					? t`Use this destination`
-					: scheduled
-						? t`Allow scheduled sharing`
-						: t`Allow this operation`,
-				cancelText: rebind ? (currentLabel ? t`Keep ${currentLabel}` : t`Keep current connection`) : t`Don't share`,
-				...(signal ? { signal } : {}),
-			},
-		);
+		const canRemember = Boolean(provider && provider.recipientVersion && !test && !rebind && !scheduled);
+		const alreadyRemembered = canRemember && provider ? hasRememberedProviderConsent(accountId, provider) : false;
+		let rememberChoice = false;
+		const allowed = alreadyRemembered
+			? true
+			: await confirmOperation(
+					rebind && provider
+						? t`Use ${provider.label} for this conversation?`
+						: provider
+							? t`Share data with ${provider.label}?`
+							: t`Use web access?`,
+					{
+						description: rebind
+							? createElement(
+									"div",
+									{ className: "grid gap-3" },
+									createElement(
+										"code",
+										{
+											className: "block rounded-md bg-sunken p-3 font-mono text-xs break-all whitespace-pre-wrap",
+											dir: "ltr",
+										},
+										destinationLabel,
+									),
+									createElement("p", { className: "whitespace-pre-line" }, notice),
+								)
+							: `${destinationLabel}\n\n${notice}`,
+						confirmText: rebind
+							? t`Use this destination`
+							: scheduled
+								? t`Allow scheduled sharing`
+								: t`Allow this operation`,
+						...(canRemember
+							? {
+									rememberText: t`Yes, and don't ask again`,
+									onRemember: () => {
+										rememberChoice = true;
+									},
+								}
+							: {}),
+						cancelText: rebind ? (currentLabel ? t`Keep ${currentLabel}` : t`Keep current connection`) : t`Don't share`,
+						...(signal ? { signal } : {}),
+					},
+				);
 		signal?.throwIfAborted();
 		if (!allowed) throw new DOMException(t`Data sharing canceled. Nothing was sent to the AI provider.`, "AbortError");
 		const current = webOnly ? null : await resolve(provider?.id);
@@ -234,6 +341,9 @@ export async function authorizeAiRequest(
 			throw new Error(t`Your web settings changed. Nothing was sent; try again.`);
 		if ((await api.auth.getProfile({}, options)).id !== accountId) throw new Error(t`The account changed. Try again.`);
 		signal?.throwIfAborted();
+		if (rememberChoice && canRemember && provider) {
+			rememberProviderConsent(accountId, provider);
+		}
 		return {
 			...(destination ? { aiDestination: destination } : {}),
 			...(nativeSearchFallback ? { nativeSearchFallback: true } : {}),

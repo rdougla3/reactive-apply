@@ -129,7 +129,10 @@ export function SentDocuments({ application, disabled, variant = "detail" }: Sen
 					<Icon name="pencil-simple" size={18} />
 					<Trans>Edit current draft</Trans>
 				</DropdownMenuItem>
-				<DropdownMenuItem disabled={downloading !== null} onClick={() => void download(kind, documentId)}>
+				<DropdownMenuItem
+					disabled={downloading !== null}
+					onClick={() => void download(kind, documentId, application.id)}
+				>
 					<Icon name="download-simple" size={18} />
 					{downloading === documentId ? <Trans>Generating PDF…</Trans> : <Trans>Download current PDF</Trans>}
 				</DropdownMenuItem>

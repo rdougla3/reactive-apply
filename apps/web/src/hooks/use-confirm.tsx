@@ -18,6 +18,8 @@ import { isImeComposing } from "@/libs/keyboard";
 type AskOptions = {
 	description?: React.ReactNode;
 	confirmText?: string;
+	rememberText?: string;
+	onRemember?: () => void;
 	variant?: "primary" | "secondary" | "danger";
 	cancelText?: string;
 	/** Prompts only: the text the field starts with. */
@@ -129,6 +131,17 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
 						<AlertDialogCancel variant="ghost" onClick={() => answer(null)}>
 							{state.cancelText ?? t`Cancel`}
 						</AlertDialogCancel>
+						{!state.withInput && state.rememberText && (
+							<AlertDialogAction
+								variant="secondary"
+								onClick={() => {
+									state.onRemember?.();
+									answer("");
+								}}
+							>
+								{state.rememberText}
+							</AlertDialogAction>
+						)}
 						<AlertDialogAction
 							variant={state.hold ? "danger" : (state.variant ?? (state.withInput ? "secondary" : "primary"))}
 							onClick={() => answer(state.withInput ? value : "")}

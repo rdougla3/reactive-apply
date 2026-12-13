@@ -649,6 +649,30 @@ describe.skipIf(!databaseUrl)("document assistant review on PostgreSQL", () => {
 		expect(part.output.truncated).toBe(true);
 	});
 
+	it("returns active Knowledge facts when read_knowledge uses a broad or natural-language query", async () => {
+		await knowledgeFact("fact-vuln-1", "Defended edge services against zero-day vulnerability campaigns");
+		await knowledgeFact("fact-rust-2", "Built packet inspection pipelines in Rust and Go");
+		const { id: threadId } = await agent.threads.start({ userId, resumeId: copyId });
+		fixture.plan.push(
+			{ tool: "read_knowledge", input: { query: "Use my 13 knowledge facts" } },
+			{ tool: "read_knowledge", input: { query: "vulnerabilities pipeline" } },
+			{ text: "Drafted." },
+		);
+		const sent = await send(threadId, { memory: true });
+		const toolOutputs = sent.messages
+			.flatMap((message) => message.parts)
+			.filter((part) => part.type === "tool-read_knowledge") as unknown as Array<{
+			output: { facts: Array<{ id: string; text: string }> };
+		}>;
+		expect(toolOutputs).toHaveLength(2);
+		expect(toolOutputs[0]?.output.facts.map((fact) => fact.id)).toEqual(
+			expect.arrayContaining(["fact-vuln-1", "fact-rust-2"]),
+		);
+		expect(toolOutputs[1]?.output.facts.map((fact) => fact.id)).toEqual(
+			expect.arrayContaining(["fact-vuln-1", "fact-rust-2"]),
+		);
+	});
+
 	it("refuses to continue a paused reply that read Knowledge after the fact was switched off", async () => {
 		const fact = await career.saveFact(userId, {
 			applicationId: null,

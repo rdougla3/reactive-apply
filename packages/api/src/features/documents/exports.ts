@@ -4,6 +4,7 @@ import { ORPCError } from "@orpc/server";
 import z from "zod";
 import { env } from "@reactive-resume/env/server";
 import { composeCoverLetter, createCoverLetterResumeData } from "@reactive-resume/resume/cover-letter";
+import { injectLinkHubIntoBasics, injectLinkHubIntoResume } from "@reactive-resume/resume/excerpts";
 import { getResumeExportData } from "@reactive-resume/resume/export-sections";
 import { buildMarkdown } from "@reactive-resume/resume/markdown";
 import { coverLetterContentSchema } from "@reactive-resume/schema/cover-letter/data";
@@ -13,6 +14,7 @@ import { contentDisposition } from "@reactive-resume/utils/http";
 import { protectedProcedure } from "../../context";
 import { pdfExportRateLimit, pdfRenderRateLimit } from "../../middleware/rate-limit";
 import { coverLetterService } from "../cover-letters/service";
+import { linkHubService } from "../link-hub/service";
 import { resumeService } from "../resume/service";
 import { exportApplicationSubmissionPdf, submissionPdfInputSchema } from "./submission-pdf";
 
@@ -114,7 +116,20 @@ export const documentExports = {
 		.use(pdfExportRateLimit)
 		.handler(async ({ context, input }) => {
 			const resume = await resumeService.getById({ id: input.id, userId: context.user.id });
-			return fileResponse(getResumeExportData(resume.data, "resume"), resume.name, input.format, resume.data);
+			const mintedRef =
+				input.format !== "json" && resume.applicationId
+					? await linkHubService
+							.ensureApplicationRef({ userId: context.user.id, applicationId: resume.applicationId })
+							.catch(() => null)
+					: null;
+			const resumeData = mintedRef
+				? injectLinkHubIntoResume(resume.data, {
+						url: mintedRef.url,
+						...(mintedRef.displayText ? { displayText: mintedRef.displayText } : {}),
+						mode: mintedRef.headerMode,
+					})
+				: resume.data;
+			return fileResponse(getResumeExportData(resumeData, "resume"), resume.name, input.format, resume.data);
 		}),
 	letter: protectedProcedure
 		.route({
@@ -139,7 +154,20 @@ export const documentExports = {
 			const words = input.words ?? englishLetterWords;
 			const json =
 				input.format === "json" ? await coverLetterService.export({ id: input.id, userId: context.user.id }) : null;
-			return fileResponse(letterExportData(letter, words), letter.name, input.format, json, true, "cover-letter");
+			const data = letterExportData(letter, words);
+			if (input.format !== "json" && letter.sourceApplicationId) {
+				const mintedRef = await linkHubService
+					.ensureApplicationRef({ userId: context.user.id, applicationId: letter.sourceApplicationId })
+					.catch(() => null);
+				if (mintedRef) {
+					data.basics = injectLinkHubIntoBasics(data.basics, {
+						url: mintedRef.url,
+						...(mintedRef.displayText ? { displayText: mintedRef.displayText } : {}),
+						mode: mintedRef.headerMode,
+					});
+				}
+			}
+			return fileResponse(data, letter.name, input.format, json, true, "cover-letter");
 		}),
 	submission: protectedProcedure
 		.route({

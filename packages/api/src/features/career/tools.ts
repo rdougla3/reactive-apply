@@ -132,18 +132,21 @@ export function buildCareerTools(input: CareerToolsInput): ToolSet {
 		});
 	if (input.shareMemory) {
 		tools.search_career_knowledge = tool({
-			description: "Find switched-on facts and STARR stories. Facts private to another application never appear.",
-			inputSchema: z.object({ query: z.string().max(500) }),
-			execute: async ({ query }) => {
-				const facts = boundedItems(
-					(await careerService.facts({ ...scope, query })).filter((fact) => fact.status === "active").map(modelFact),
-					12_000,
-				);
+			description:
+				'Find switched-on facts and STARR stories. Leave query empty ("") to list all available items, or pass keywords to rank matching items first. Facts private to another application never appear.',
+			inputSchema: z.object({ query: z.string().max(500).optional().default("") }),
+			execute: async ({ query = "" }) => {
+				const matchedFacts = (await careerService.facts({ ...scope, query }))
+					.filter((fact) => fact.status === "active")
+					.map(modelFact);
 				const terms = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
 				const matches = input.context.stories.filter(
 					(story) =>
 						!terms.length || terms.some((term) => JSON.stringify(story.data).toLocaleLowerCase().includes(term)),
 				);
+				// `input.context.facts` already contains only active in-scope modelFacts.
+				const effectiveFacts = matchedFacts.length === 0 && matches.length === 0 ? input.context.facts : matchedFacts;
+				const facts = boundedItems(effectiveFacts, 12_000);
 				const stories = boundedItems(matches, 16_000);
 				const truncated = facts.truncated || stories.truncated;
 				return {

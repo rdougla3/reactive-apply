@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from "vite-plus/test";
 import { i18n } from "@lingui/core";
 import { renderToStaticMarkup } from "react-dom/server";
-import { authorizeAiRequest } from "./ai-consent";
+import { authorizeAiRequest, clearRememberedAiConsents } from "./ai-consent";
 import { confirmOperation } from "@/hooks/use-confirm";
 
 vi.mock("@/hooks/use-confirm", () => ({ confirmOperation: vi.fn() }));
@@ -27,6 +27,7 @@ const api = {
 const consentApi = api as unknown as Parameters<typeof authorizeAiRequest>[2];
 beforeEach(() => {
 	i18n.loadAndActivate({ locale: "en-US", messages: {} });
+	clearRememberedAiConsents();
 	vi.clearAllMocks();
 	api.auth.getProfile.mockResolvedValue({ id: "owner" });
 	api.ai.capabilities.mockResolvedValue({ explicitNoAi: true, recipientApproval: 1 });
@@ -300,4 +301,37 @@ it("Fit evidence disclosure does not authorize all Knowledge or private notes", 
 	expect(description).toContain("Shares only the selected Knowledge statement");
 	expect(description).toContain("Other Knowledge, private notes and web access are excluded");
 	expect(api.webAccess.status).not.toHaveBeenCalled();
+});
+
+it("remembers 'Yes, and don't ask again' per account and provider recipientVersion, re-prompting on provider or key change", async () => {
+	api.agent.threads.get.mockResolvedValue({ thread: { aiProviderId: provider.id } });
+	vi.mocked(confirmOperation).mockImplementationOnce(async (_title, options) => {
+		expect(options.rememberText).toBe("Yes, and don't ask again");
+		options.onRemember?.();
+		return true;
+	});
+
+	const first = await authorizeAiRequest(["agent", "messages", "send"], { threadId: "thread" }, consentApi);
+	expect(first?.aiDestination).toBe(JSON.stringify([provider.id, provider.recipientVersion]));
+	expect(confirmOperation).toHaveBeenCalledTimes(1);
+
+	// Subsequent messages to the same provider & recipientVersion skip the prompt.
+	const second = await authorizeAiRequest(["agent", "messages", "send"], { threadId: "thread" }, consentApi);
+	expect(second?.aiDestination).toBe(JSON.stringify([provider.id, provider.recipientVersion]));
+	expect(confirmOperation).toHaveBeenCalledTimes(1);
+
+	// Changing the provider's key/config (new recipientVersion) prompts again.
+	const rotated = { ...provider, recipientVersion: "recipient-rotated" };
+	api.aiProviders.list.mockResolvedValue([rotated]);
+	vi.mocked(confirmOperation).mockResolvedValueOnce(true);
+	const afterRotate = await authorizeAiRequest(["agent", "messages", "send"], { threadId: "thread" }, consentApi);
+	expect(afterRotate?.aiDestination).toBe(JSON.stringify([rotated.id, rotated.recipientVersion]));
+	expect(confirmOperation).toHaveBeenCalledTimes(2);
+
+	// Switching accounts also does not reuse the previous account's approval.
+	api.aiProviders.list.mockResolvedValue([provider]);
+	api.auth.getProfile.mockResolvedValue({ id: "second-account" });
+	vi.mocked(confirmOperation).mockResolvedValueOnce(true);
+	await authorizeAiRequest(["agent", "messages", "send"], { threadId: "thread" }, consentApi);
+	expect(confirmOperation).toHaveBeenCalledTimes(3);
 });

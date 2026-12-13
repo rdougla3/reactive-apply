@@ -10,7 +10,11 @@ export const letterFileName = (letter: CoverLetter) =>
 	getDefaultFileName({ name: letter.name, slug: "", data: createCoverLetterResumeData(letter) }, "cover-letter");
 
 /** The letter as a file: the page with its sender header, or JSON that imports back as a letter. */
-export async function createLetterFile(letter: CoverLetter, format: ExportFormat): Promise<Blob> {
+export async function createLetterFile(
+	letter: CoverLetter,
+	format: ExportFormat,
+	options?: { applicationId?: string | null | undefined },
+): Promise<Blob> {
 	if (format === "json") {
 		const document = await client.coverLetters.export({ id: letter.id });
 		return new Blob([JSON.stringify(document, null, 2)], { type: "application/json" });
@@ -22,6 +26,7 @@ export async function createLetterFile(letter: CoverLetter, format: ExportFormat
 		"cover-letter",
 		{
 			includeCoverLetterHeader: true,
+			applicationId: options?.applicationId ?? letter.sourceApplicationId,
 		},
 	);
 }
