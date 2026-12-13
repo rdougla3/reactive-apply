@@ -6,6 +6,7 @@ import { and, eq } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
 import { env } from "@reactive-resume/env/server";
+import { injectLinkHubIntoBasics, injectLinkHubIntoResume } from "@reactive-resume/resume/excerpts";
 import { getResumeExportData } from "@reactive-resume/resume/export-sections";
 import { buildMarkdown } from "@reactive-resume/resume/markdown";
 import { packetReviewSchema } from "@reactive-resume/schema/applications/autofill";
@@ -17,6 +18,7 @@ import { writeLetterVersion } from "../cover-letters/versions";
 import { fileResponse, letterExportData } from "../documents/exports";
 import { isLive } from "../documents/live";
 import { lockUser } from "../documents/ownership";
+import { linkHubService } from "../link-hub/service";
 import { resumeService } from "../resume/service";
 import { writeVersion } from "../resume/version-history";
 import { htmlToText } from "../web-access/builtin";
@@ -191,13 +193,30 @@ export const applicationPackets = {
 		if (captured.review.fingerprint !== input.fingerprint) throw changed();
 		for (const document of captured.review.documents)
 			await consumePdfExportLimit({ id: document.id, userId, ...(resHeaders ? { resHeaders } : {}) });
+		const mintedRef = await linkHubService
+			.ensureApplicationRef({ userId, applicationId: input.selection.applicationId })
+			.catch(() => null);
+		const hubInjection = mintedRef
+			? {
+					url: mintedRef.url,
+					...(mintedRef.displayText ? { displayText: mintedRef.displayText } : {}),
+					mode: mintedRef.headerMode,
+				}
+			: null;
+		const resumeExportSource = hubInjection
+			? injectLinkHubIntoResume(captured.resume.data, hubInjection)
+			: captured.resume.data;
 		const resumeFile = (
-			await fileResponse(getResumeExportData(captured.resume.data, "resume"), captured.resume.name, "pdf", null)
+			await fileResponse(getResumeExportData(resumeExportSource, "resume"), captured.resume.name, "pdf", null)
 		).body;
 		const letterFile = captured.letter
 			? (
 					await fileResponse(
-						letterExportData(captured.letter, input.selection.letterWords ?? undefined),
+						(() => {
+							const data = letterExportData(captured.letter, input.selection.letterWords ?? undefined);
+							if (hubInjection) data.basics = injectLinkHubIntoBasics(data.basics, hubInjection);
+							return data;
+						})(),
 						captured.letter.name,
 						"pdf",
 						null,

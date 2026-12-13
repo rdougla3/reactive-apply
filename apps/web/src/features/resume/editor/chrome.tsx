@@ -12,6 +12,7 @@ import { IconButton } from "@reactive-resume/ui/components/icon-button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@reactive-resume/ui/components/tooltip";
 import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
 import { useFloatingToolbarSpace } from "@reactive-resume/ui/hooks/use-floating-toolbar-space";
+import { type DashboardReturnPath, readApplicationWorkspaceReturn, readDashboardReturn } from "./return-location";
 import { clampZoom, FIT_MAX, useEditorStore, ZOOM_MAX, ZOOM_MIN, ZOOM_STEP } from "./store";
 import { anchoredScroll, wheelZoom, type ZoomAnchor } from "./zoom-wheel";
 import { applicationsListQueryOptions } from "@/features/applications/queries";
@@ -257,9 +258,29 @@ export function DocumentMenuTrigger({ name, isLocked: _isLocked, ...props }: Doc
 	);
 }
 
+function dashboardBackLabel(to: DashboardReturnPath): string {
+	switch (to) {
+		case "/dashboard":
+			return t`Back to Today`;
+		case "/dashboard/documents":
+			return t`Back to documents`;
+		case "/dashboard/applications":
+			return t`Back to applications`;
+		case "/dashboard/roles":
+			return t`Back to roles`;
+		case "/dashboard/career":
+			return t`Back to career`;
+		case "/dashboard/archive":
+			return t`Back to archive`;
+		case "/dashboard/trash":
+			return t`Back to trash`;
+	}
+}
+
 /**
- * Leaving the editor is navigation, so it's a link styled as an icon button. Opened from an application, it returns
- * there — after checking that application owns this document — instead of stranding the user in Documents.
+ * Leaving the editor is navigation, so it's a link styled as an icon button. Opened from an application workspace, it
+ * returns to the exact tab/view the user left — after checking that application owns this document — and otherwise
+ * returns to the last dashboard screen (or Documents).
  */
 export function BackLink() {
 	const params = useParams({ strict: false });
@@ -271,28 +292,50 @@ export function BackLink() {
 		state.resume?.id === params.resumeId ? state.resume?.applicationId : null,
 	);
 	const { data: applications } = useQuery(applicationsListQueryOptions());
-	const applicationId = search.applicationId ?? letterApplicationId ?? resumeApplicationId;
-	const application =
-		applications?.find(
-			(item) =>
-				item.id === applicationId &&
-				(params.resumeId ? item.resumeId === params.resumeId : item.coverLetterId === params.coverLetterId),
-		) ??
-		(!params.resumeId && !search.applicationId
-			? applications?.find((item) => item.coverLetterId === params.coverLetterId)
-			: undefined);
-	const label = application ? t`Back to ${application.company}` : t`Back to documents`;
+	const lastDashboard = readDashboardReturn();
+	const rememberedAppId = lastDashboard?.kind === "application" ? lastDashboard.applicationId : null;
+	const preferDashboardScreen = !search.applicationId && lastDashboard?.kind === "dashboard";
+	const applicationId = search.applicationId ?? rememberedAppId ?? letterApplicationId ?? resumeApplicationId;
+	const application = preferDashboardScreen
+		? undefined
+		: (applications?.find(
+				(item) =>
+					item.id === applicationId &&
+					(params.resumeId ? item.resumeId === params.resumeId : item.coverLetterId === params.coverLetterId),
+			) ??
+			(!params.resumeId && !search.applicationId
+				? applications?.find((item) => item.coverLetterId === params.coverLetterId)
+				: undefined));
+	const workspaceReturn = application ? readApplicationWorkspaceReturn(application.id) : null;
+	const fallbackDashboard: DashboardReturnPath =
+		lastDashboard?.kind === "dashboard" ? lastDashboard.to : "/dashboard/documents";
+	const label = application ? t`Back to ${application.company}` : dashboardBackLabel(fallbackDashboard);
 
 	return (
 		<Tooltip>
 			<TooltipTrigger
 				render={
-					<Link
-						to={application ? "/dashboard/applications" : "/dashboard/documents"}
-						search={application ? { applicationId: application.id } : {}}
-						aria-label={label}
-						className={buttonVariants({ variant: "ghost", size: "icon", className: "text-ink-2" })}
-					/>
+					application ? (
+						<Link
+							to="/dashboard/applications/$applicationId/{-$tab}"
+							params={{
+								applicationId: application.id,
+								...(workspaceReturn?.tab ? { tab: workspaceReturn.tab } : {}),
+							}}
+							search={{
+								...(workspaceReturn?.details ? { details: true } : {}),
+								...(workspaceReturn?.round ? { round: workspaceReturn.round } : {}),
+							}}
+							aria-label={label}
+							className={buttonVariants({ variant: "ghost", size: "icon", className: "text-ink-2" })}
+						/>
+					) : (
+						<Link
+							to={fallbackDashboard}
+							aria-label={label}
+							className={buttonVariants({ variant: "ghost", size: "icon", className: "text-ink-2" })}
+						/>
+					)
 				}
 			>
 				<Icon name="caret-left" />

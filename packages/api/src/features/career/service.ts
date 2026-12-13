@@ -77,6 +77,49 @@ const ownedFact = (id: string, userId: string) =>
 		and(eq(tables.careerFact.userId, userId), availableApplicationContext(userId, tables.careerFact.applicationId)),
 	);
 
+const KNOWLEDGE_QUERY_META_WORDS = new Set([
+	"a",
+	"all",
+	"an",
+	"and",
+	"available",
+	"career",
+	"every",
+	"everything",
+	"evidence",
+	"fact",
+	"facts",
+	"for",
+	"from",
+	"in",
+	"knowledge",
+	"list",
+	"my",
+	"of",
+	"on",
+	"or",
+	"saved",
+	"shared",
+	"show",
+	"stories",
+	"story",
+	"the",
+	"to",
+	"use",
+	"user",
+	"with",
+]);
+
+function extractFactQueryTerms(rawQuery: string | undefined): string[] {
+	if (!rawQuery?.trim()) return [];
+	const rawTokens = rawQuery.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+	const nonMeta = rawTokens.filter((token) => !KNOWLEDGE_QUERY_META_WORDS.has(token));
+	// Strip standalone counts when the rest of the query was only meta-words (e.g. "13 knowledge facts").
+	const hasTopicWord = nonMeta.some((token) => !/^\d+$/.test(token));
+	const terms = hasTopicWord ? nonMeta : nonMeta.filter((token) => !/^\d+$/.test(token));
+	return [...new Set(terms)].slice(0, 16);
+}
+
 /** Independent Facts and Preferences controls must not overwrite fields they don't own. */
 export function mergeCareerProfile(stored: CareerProfileData, input: CareerProfileUpdate): CareerProfileData {
 	const supplied = Object.fromEntries(Object.entries(input).filter(([, value]) => value !== undefined));
@@ -658,6 +701,20 @@ export const careerService = {
 	/** Facts the coach can use for an application (or shared ones). `all` lists every scope, for Knowledge. */
 	facts: async (input: Owned & { query?: string | undefined; all?: boolean | undefined }) => {
 		await requireCareerApplication(input);
+		const queryTerms = extractFactQueryTerms(input.query);
+		const orTsQuery = queryTerms.length > 0 ? queryTerms.map((term) => `${term}:*`).join(" | ") : null;
+		const matchCondition = orTsQuery
+			? or(
+					sql`to_tsvector('english', ${tables.careerFact.text}) @@ to_tsquery('english', ${orTsQuery})`,
+					sql`to_tsvector('simple', ${tables.careerFact.text}) @@ to_tsquery('simple', ${orTsQuery})`,
+				)
+			: undefined;
+		const rankOrder = orTsQuery
+			? sql`GREATEST(
+					ts_rank(to_tsvector('english', ${tables.careerFact.text}), to_tsquery('english', ${orTsQuery})),
+					ts_rank(to_tsvector('simple', ${tables.careerFact.text}), to_tsquery('simple', ${orTsQuery}))
+				) DESC`
+			: null;
 		const rows = await db
 			.select({ fact: tables.careerFact, company: tables.application.company, ...factUsage })
 			.from(tables.careerFact)
@@ -670,12 +727,10 @@ export const careerService = {
 					),
 					input.all ? undefined : visible(tables.careerFact.applicationId, input.applicationId),
 					sql`${tables.careerFact.status} <> 'forgotten'`,
-					input.query?.trim()
-						? sql`to_tsvector('simple', ${tables.careerFact.text}) @@ plainto_tsquery('simple', ${input.query.trim()})`
-						: undefined,
+					matchCondition,
 				),
 			)
-			.orderBy(desc(tables.careerFact.createdAt), desc(tables.careerFact.id));
+			.orderBy(...(rankOrder ? [rankOrder] : []), desc(tables.careerFact.createdAt), desc(tables.careerFact.id));
 		return rows.map(({ fact, company, stories, savedItems }) => ({
 			...fact,
 			company,

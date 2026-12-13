@@ -1050,9 +1050,13 @@ function createAgent(input: {
 								!terms.length || terms.some((term) => JSON.stringify(story.data).toLocaleLowerCase().includes(term)),
 						);
 						const projectFact = ({ id, text, category }: (typeof context.facts)[number]) => ({ id, text, category });
+						// `context.facts` from `careerService.context` already contains only active in-scope facts.
 						const available = new Map(context.facts.map((fact) => [fact.id, projectFact(fact)]));
+						// If a narrow keyword query matched zero facts and zero stories, fall back to all active in-scope facts
+						// so the assistant never reports empty Knowledge when the user has switched-on facts available.
+						const effectiveFacts = facts.length === 0 && matches.length === 0 ? context.facts : facts;
 						const selected = new Map(
-							facts.slice(0, 30).flatMap((fact) => {
+							effectiveFacts.slice(0, 30).flatMap((fact) => {
 								const active = available.get(fact.id);
 								return active ? [[active.id, active] as const] : [];
 							}),
@@ -1060,7 +1064,7 @@ function createAgent(input: {
 						const stories: Array<{ id: string; data: Omit<(typeof matches)[number]["data"], "applicationId"> }> = [];
 						// Story additions and newly needed proof share 16k; direct fact hits retain their existing 30-item cap.
 						let remaining = 16_000;
-						let truncated = facts.length > 30;
+						let truncated = effectiveFacts.length > 30;
 						for (const {
 							id,
 							data: { applicationId: _applicationId, ...data },

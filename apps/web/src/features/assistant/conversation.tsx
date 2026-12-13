@@ -988,6 +988,7 @@ function ToolPartView({
 					<Trans>This reply used Knowledge that has since changed, so it's hidden.</Trans>
 				</Status>
 			);
+		case "tool-read_knowledge":
 		case "tool-search_career_knowledge":
 			return (
 				<Status working={working}>

@@ -28,6 +28,7 @@ import { LEAD_GROUP } from "@/features/keyboard-shortcuts/groups";
 import { useShortcutSettings } from "@/features/keyboard-shortcuts/settings";
 import { showKeyboardShortcuts } from "@/features/keyboard-shortcuts/store";
 import { isEditableElementFocused } from "@/features/resume/builder/draft";
+import { rememberDashboardPathname } from "@/features/resume/editor/return-location";
 import { trashedApplicationsQueryOptions } from "@/features/trash/queries";
 import { orpc } from "@/libs/orpc/client";
 
@@ -159,6 +160,10 @@ export function AppShell({ children }: AppShellProps) {
 	const openNew = useNewAction();
 	const navigate = useNavigate();
 	const openDialog = useDialogStore((state) => state.openDialog);
+	const pathname = useRouterState({ select: (state) => state.location.pathname });
+	useEffect(() => {
+		rememberDashboardPathname(pathname);
+	}, [pathname]);
 	const pendingNew = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const cancelNew = () => {
 		if (pendingNew.current !== null) clearTimeout(pendingNew.current);

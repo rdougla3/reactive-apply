@@ -258,16 +258,6 @@ export function Preparation({ application, disabled }: PreparationProps) {
 												<Trans>Edit</Trans>
 											</Link>
 										))}
-									{editing && kind === "letter" && !selected && (
-										<Button
-											variant="link"
-											disabled={busy}
-											className="touch-target relative h-auto p-0 text-sm/5 text-accent-text"
-											onClick={writeLetter}
-										>
-											<Trans>Write a letter</Trans>
-										</Button>
-									)}
 									<DropdownMenu>
 										<DropdownMenuTrigger
 											render={
@@ -285,7 +275,7 @@ export function Preparation({ application, disabled }: PreparationProps) {
 											{selected && (
 												<DropdownMenuItem
 													disabled={downloading !== null || !document}
-													onClick={() => void download(kind, selected)}
+													onClick={() => void download(kind, selected, application.id)}
 												>
 													<Icon name="download-simple" size={18} />
 													{downloading === selected ? <Trans>Generating PDF…</Trans> : <Trans>Download PDF</Trans>}
