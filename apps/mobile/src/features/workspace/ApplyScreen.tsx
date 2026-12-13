@@ -306,7 +306,7 @@ function MobileLinkHubRow({
 			secondary={`${visits} · ${host(ref.url)}`}
 			leading={<IconTile icon="link-simple" />}
 			last
-			onPress={() => router.push("/settings/applicant")}
+			onPress={() => router.push("/settings/link-hub")}
 			trailing={<Button label={t`Copy`} icon="copy" tone="secondary" size="sm" onPress={() => void onCopy(ref.url)} />}
 		/>
 	);

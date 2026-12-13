@@ -137,5 +137,6 @@ it("displays live recruiter open and click counts when visits are recorded", asy
 
 	await renderRow();
 	expect(await screen.findByText(/2 human opens · 1 link click/)).toBeVisible();
+	expect(screen.getByRole("link", { name: "Manage" }).getAttribute("href")).toBe("/dashboard/settings/link-hub");
 	expect(screen.getByRole("button", { name: "Copy link" })).toBeVisible();
 });

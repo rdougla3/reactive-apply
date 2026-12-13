@@ -138,8 +138,7 @@ function ApplicationLinkHubRowInner({ applicationId }: ApplicationLinkHubRowProp
 			trailing={
 				<div className="flex flex-wrap items-center gap-3">
 					<Link
-						to="/dashboard/settings/preferences"
-						hash="link-hub"
+						to="/dashboard/settings/link-hub"
 						className="touch-target relative text-[13px] text-ink-3 hover:text-ink hover:underline"
 					>
 						<Trans>Manage</Trans>
