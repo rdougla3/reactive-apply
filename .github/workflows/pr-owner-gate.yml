@@ -1,0 +1,88 @@
+name: PR owner gate
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+
+permissions:
+  pull-requests: read
+  statuses: write
+
+concurrency:
+  group: pr-owner-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  authorize:
+    name: Verify owner creation or approval
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      - name: Evaluate @rdougla3 authorship or approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REQUIRED_OWNER: rdougla3
+        run: |
+          node - <<'EOF'
+          const { execFileSync } = require("node:child_process");
+
+          const repo = process.env.REPO;
+          const prNumber = process.env.PR_NUMBER;
+          const prAuthor = (process.env.PR_AUTHOR || "").trim().toLowerCase();
+          const headSha = (process.env.HEAD_SHA || "").trim();
+          const owner = (process.env.REQUIRED_OWNER || "rdougla3").trim().toLowerCase();
+
+          let state = "failure";
+          let description = `Awaiting approval from @${owner}`;
+
+          if (prAuthor === owner) {
+            state = "success";
+            description = `Pull request created by @${owner}`;
+          } else {
+            const raw = execFileSync(
+              "gh",
+              ["api", "--paginate", "--slurp", `repos/${repo}/pulls/${prNumber}/reviews`],
+              { encoding: "utf8" },
+            );
+            const pages = JSON.parse(raw);
+            const reviews = Array.isArray(pages) ? pages.flat() : [];
+            const decisive = reviews.filter((review) => {
+              const reviewer = (review?.user?.login || "").trim().toLowerCase();
+              return (
+                reviewer === owner &&
+                ["APPROVED", "CHANGES_REQUESTED", "DISMISSED"].includes(review?.state)
+              );
+            });
+            const latest = decisive.at(-1);
+            if (latest?.state === "APPROVED" && latest?.commit_id === headSha) {
+              state = "success";
+              description = `Approved by @${owner}`;
+            } else if (latest?.state === "APPROVED") {
+              state = "failure";
+              description = `New commits pushed after @${owner} approval — re-approval required`;
+            }
+          }
+
+          execFileSync(
+            "gh",
+            [
+              "api",
+              "--method",
+              "POST",
+              `repos/${repo}/statuses/${headSha}`,
+              "-f",
+              `state=${state}`,
+              "-f",
+              "context=Owner Authorization",
+              "-f",
+              `description=${description}`,
+            ],
+            { stdio: "inherit" },
+          );
+          EOF
