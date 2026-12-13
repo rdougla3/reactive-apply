@@ -9,6 +9,8 @@ describe("public OAuth legal routes (/privacy and /terms)", () => {
 		const html = await res.text();
 		expect(html).toContain("Google Workspace API User Data and Developer Policy");
 		expect(html).toContain("Zero Raw Email Retention");
+		expect(html).toContain("Optional Browser Capture Extension");
+		expect(html).toContain("On-Click Job Posting Capture Only");
 	});
 
 	it("serves Terms of Service page cleanly", async () => {
