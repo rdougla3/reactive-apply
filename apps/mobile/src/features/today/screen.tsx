@@ -426,7 +426,12 @@ export function TodayScreen() {
 						{mail.hasNeedsYou ? (
 							<>
 								<SectionHeading title={t`Needs you`} />
-								<TodayMailNeedsRows mail={mail} hasFollowingRows={false} timeZone={today.timeZone} />
+								<TodayMailNeedsRows
+									mail={mail}
+									hasFollowingRows={false}
+									timeZone={today.timeZone}
+									onFlagMailEvent={isAdmin ? setFlaggingMailEvent : undefined}
+								/>
 							</>
 						) : null}
 						{mail.upcoming.length ? (

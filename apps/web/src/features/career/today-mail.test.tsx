@@ -228,5 +228,8 @@ it("counts unread notifications in Needs you, sanitizes unreadable mailbox fallb
 	expect(screen.getByRole("link", { name: "Reconnect email" })).toBeTruthy();
 	// 1 reauth + 1 unread notification = 2 visible actionable rows
 	expect(screen.getByRole("heading", { name: /Needs you\s+2/ })).toBeTruthy();
+	const scrollContainer = screen.getByTestId("needs-you-scroll");
+	expect(scrollContainer.className).toContain("overflow-y-auto");
+	expect(scrollContainer.className).toContain("max-h-[min(38rem,68svh)]");
 	expect(screen.getByText("No interviews or offer deadlines on your calendar.")).toBeTruthy();
 });
