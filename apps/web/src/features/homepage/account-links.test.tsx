@@ -84,6 +84,10 @@ it("presents one unified product story while preserving attribution links to Rea
 	expect(screen.getByRole("heading", { name: "Standalone tools and privacy defaults" })).toBeVisible();
 	expect(screen.queryByText(/adds on top of Reactive Resume/i)).toBeNull();
 
+	expect(screen.getByRole("link", { name: "Chrome extension" })).toHaveAttribute(
+		"href",
+		"https://chromewebstore.google.com/detail/reactive-apply/mneaeejhamebhaimkjigkkdmjefghmda",
+	);
 	expect(screen.getByRole("link", { name: "Reactive Apply source" })).toHaveAttribute(
 		"href",
 		"https://github.com/rdougla3/reactive-apply",

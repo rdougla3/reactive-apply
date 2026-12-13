@@ -1,6 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { BrandIcon } from "@reactive-resume/ui/components/brand-icon";
+import { CHROME_EXTENSION_URL } from "@/features/applications/capture";
 
 type LandingFooterProps = { story?: boolean };
 
@@ -53,6 +54,14 @@ export function LandingFooter({ story = true }: LandingFooterProps) {
 						</a>
 						<a href="/ats-checker" className="underline underline-offset-4 hover:text-ink">
 							<Trans>ATS checker</Trans>
+						</a>
+						<a
+							href={CHROME_EXTENSION_URL}
+							target="_blank"
+							rel="noreferrer"
+							className="underline underline-offset-4 hover:text-ink"
+						>
+							<Trans>Chrome extension</Trans>
 						</a>
 						<a
 							href="https://github.com/rdougla3/reactive-apply"
