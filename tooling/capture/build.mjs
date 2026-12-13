@@ -7,7 +7,9 @@ import { FORM_FILL_SCRIPT } from "@reactive-resume/utils/form-fill";
 const here = fileURLToPath(new URL(".", import.meta.url));
 const uiRequire = createRequire(new URL("../../packages/ui/package.json", import.meta.url));
 const outdir = fileURLToPath(new URL("../../apps/web/public/capture-helper/", import.meta.url));
-await mkdir(outdir, { recursive: true });
+const cwsDistDir = fileURLToPath(new URL("./dist/", import.meta.url));
+await mkdir(outdir + "icons", { recursive: true });
+await mkdir(cwsDistDir, { recursive: true });
 await build({
 	entryPoints: [here + "popup.mjs"],
 	bundle: true,
@@ -28,7 +30,10 @@ await writeFile(
 	(await readFile(outdir + "content.js", "utf8")) + "\nRRPosting.captureDocument(document, location.href);\n",
 );
 await writeFile(outdir + "form-fill.js", FORM_FILL_SCRIPT);
-for (const file of ["manifest.json", "popup.html", "popup.css"]) await copyFile(here + file, outdir + file);
+const iconFiles = ["icons/icon-16.png", "icons/icon-32.png", "icons/icon-48.png", "icons/icon-128.png"];
+for (const file of ["manifest.json", "popup.html", "popup.css", ...iconFiles]) {
+	await copyFile(here + file, outdir + file);
+}
 
 await copyFile(new URL("../../apps/web/public/icon/light.svg", import.meta.url), outdir + "brand.svg");
 for (const [source, name] of [
@@ -47,14 +52,15 @@ const files = [
 	"brand.svg",
 	"figtree.woff2",
 	"instrument-serif.woff2",
+	...iconFiles,
 ];
-await writeFile(
-	outdir + "../capture-helper.zip",
-	zipSync(
-		Object.fromEntries(
-			await Promise.all(files.map(async (name) => [name, new Uint8Array(await readFile(outdir + name))])),
-		),
-		// ZIP timestamps must stay stable so rebuilding the helper preserves the web bundle cache key.
-		{ mtime: new Date(1980, 0, 1) },
+const manifest = JSON.parse(await readFile(here + "manifest.json", "utf8"));
+const archive = zipSync(
+	Object.fromEntries(
+		await Promise.all(files.map(async (name) => [name, new Uint8Array(await readFile(outdir + name))])),
 	),
+	// ZIP timestamps must stay stable so rebuilding the helper preserves the web bundle cache key.
+	{ mtime: new Date(1980, 0, 1) },
 );
+await writeFile(outdir + "../capture-helper.zip", archive);
+await writeFile(`${cwsDistDir}reactive-apply-chrome-webstore-v${manifest.version}.zip`, archive);

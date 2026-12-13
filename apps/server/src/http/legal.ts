@@ -75,7 +75,14 @@ export function handlePrivacyPolicy(): Response {
   <li><strong>Zero Raw Email Retention:</strong> Raw email bodies and attachments are processed ephemerally in memory to classify application receipts, rejections, and interview/assessment inquiries, and are immediately discarded.</li>
   <li>Gmail data is never sold, used for advertising, or used to train generalized AI/ML models.</li>
 </ul>
-<h2>3. Data Export &amp; Deletion</h2>
+<h2>3. Optional Browser Capture Extension</h2>
+<p>The Reactive Apply browser extension uses only <code>activeTab</code> and <code>scripting</code> permissions and runs strictly when you click the extension toolbar button on a page you choose:</p>
+<ul>
+  <li><strong>On-Click Job Posting Capture Only:</strong> Reads bounded posting fields from the active page (cleaned job URL, role title, company, location, and structured job description or your explicitly selected visible text) and ignores cookies, credentials, hidden elements, and form inputs.</li>
+  <li><strong>No Extension Storage or Background Tracking:</strong> The extension stores no personal data, browsing history, or credentials and makes no background network requests.</li>
+  <li><strong>User-Reviewed Handoff:</strong> Captured posting fields are passed to your browser tab on <code>applicant.observalabs.link</code> via a client-side URL fragment (never sent in HTTP requests or <code>Referer</code> headers) and are saved to your account only after you review and confirm them.</li>
+</ul>
+<h2>4. Data Export &amp; Deletion</h2>
 <p>You may export all of your account data or permanently delete your account and revoke connected OAuth tokens at any time from Settings &rarr; Account.</p>`,
 		),
 		{ status: 200, headers: LEGAL_HEADERS },
