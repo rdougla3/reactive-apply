@@ -44,6 +44,22 @@ export function LinkHubSettings() {
 	return (
 		<>
 			<SettingsSection
+				id="link-hub"
+				title={<Trans>Hosted Link Hub</Trans>}
+				description={<Trans>Give each application its own portfolio link and see when recruiters visit.</Trans>}
+			>
+				{hub.isError ? (
+					<CareerLoadError onRetry={() => void hub.refetch()} />
+				) : hub.isPending || (hub.data === null && appProfile.isLoading) ? (
+					<p>
+						<Trans>Loading…</Trans>
+					</p>
+				) : (
+					<LinkHubForm initial={hub.data} appProfile={appProfile.data ?? null} user={session?.user} />
+				)}
+			</SettingsSection>
+
+			<SettingsSection
 				id="custom-pass-minter"
 				title={<Trans>Custom pass minter</Trans>}
 				description={
@@ -61,22 +77,6 @@ export function LinkHubSettings() {
 					</p>
 				) : (
 					<CustomPassMinterForm initial={provider.data} />
-				)}
-			</SettingsSection>
-
-			<SettingsSection
-				id="link-hub"
-				title={<Trans>Hosted Link Hub</Trans>}
-				description={<Trans>Give each application its own portfolio link and see when recruiters visit.</Trans>}
-			>
-				{hub.isError ? (
-					<CareerLoadError onRetry={() => void hub.refetch()} />
-				) : hub.isPending || (hub.data === null && appProfile.isLoading) ? (
-					<p>
-						<Trans>Loading…</Trans>
-					</p>
-				) : (
-					<LinkHubForm initial={hub.data} appProfile={appProfile.data ?? null} user={session?.user} />
 				)}
 			</SettingsSection>
 		</>
