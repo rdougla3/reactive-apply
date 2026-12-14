@@ -25,6 +25,7 @@ const api = vi.hoisted(() => ({
 		handle: string;
 		displayName: string;
 		headline: string | null;
+		linkLabel: string | null;
 		headerMode: "alongside" | "consolidate";
 		enabled: boolean;
 		publicUrl: string;
@@ -35,6 +36,7 @@ const api = vi.hoisted(() => ({
 		mintEndpoint: "",
 		hasApiKey: false,
 		apiKeyPreview: null as string | null,
+		linkLabel: "",
 		headerMode: "alongside" as "alongside" | "consolidate",
 		lastTestedAt: null as string | null,
 		lastTestStatus: null as "success" | "failure" | null,
@@ -85,6 +87,7 @@ beforeEach(async () => {
 		mintEndpoint: "",
 		hasApiKey: false,
 		apiKeyPreview: null,
+		linkLabel: "",
 		headerMode: "alongside",
 		lastTestedAt: null,
 		lastTestStatus: null,
@@ -171,9 +174,12 @@ it("saves and tests a custom pass minter and displays the OpenAPI callback endpo
 	await renderWithSession(<LinkHubSettings />);
 	const endpointInput = await screen.findByLabelText("Minting API endpoint");
 	const keyInput = screen.getByLabelText("API key");
+	const [, customLabelInput] = screen.getAllByLabelText("Header link label");
+	if (!customLabelInput) throw new Error("Missing Custom pass minter Header link label field");
 
 	await user.type(endpointInput, "https://portfolio.example.com/api/passes/mint");
 	await user.type(keyInput, "secret-mint-token-12345678");
+	await user.type(customLabelInput, "Portfolio");
 	await user.click(screen.getByRole("switch", { name: "Enable custom pass minter" }));
 	await user.click(screen.getByRole("button", { name: "Test connection" }));
 
@@ -191,10 +197,12 @@ it("saves and tests a custom pass minter and displays the OpenAPI callback endpo
 			enabled: true,
 			mintEndpoint: "https://portfolio.example.com/api/passes/mint",
 			apiKey: "secret-mint-token-12345678",
+			linkLabel: "Portfolio",
 			headerMode: "alongside",
 		},
 		expect.anything(),
 	);
+	expect(screen.getAllByText("The label prints in place of the address. Empty prints the address.")).toHaveLength(2);
 
 	expect(screen.getByText("POST https://applicant.example.com/api/openapi/link-hub/events")).toBeVisible();
 	expect(screen.getByRole("link", { name: "OpenAPI spec (/openapi.json)" }).getAttribute("href")).toBe(
@@ -209,6 +217,7 @@ it("offers one-click import for new Application profile links when Link Hub alre
 		handle: "alex",
 		displayName: "Alex Morgan",
 		headline: null,
+		linkLabel: null,
 		headerMode: "alongside",
 		enabled: true,
 		publicUrl: "https://example.com/u/alex",
