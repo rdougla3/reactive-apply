@@ -1,7 +1,7 @@
 name: PR owner gate
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   pull_request_review:
     types: [submitted, edited, dismissed]
@@ -27,6 +27,8 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          IS_FORK: ${{ github.event.pull_request.head.repo.fork }}
+          EVENT_NAME: ${{ github.event_name }}
           REQUIRED_OWNER: rdougla3
         run: |
           node - <<'EOF'
@@ -36,7 +38,17 @@ jobs:
           const prNumber = process.env.PR_NUMBER;
           const prAuthor = (process.env.PR_AUTHOR || "").trim().toLowerCase();
           const headSha = (process.env.HEAD_SHA || "").trim();
+          const isFork = process.env.IS_FORK === "true";
+          const eventName = process.env.EVENT_NAME || "";
           const owner = (process.env.REQUIRED_OWNER || "rdougla3").trim().toLowerCase();
+
+          // On fork `pull_request` runs, GITHUB_TOKEN is read-only and cannot write commit statuses;
+          // leaving the required "Owner Authorization" status unset blocks merging until @rdougla3
+          // submits a review (which triggers `pull_request_review` from the base branch with write scope).
+          if (eventName === "pull_request" && isFork && prAuthor !== owner) {
+            console.log(`Fork PR by @${prAuthor} — awaiting @${owner} review to grant Owner Authorization.`);
+            process.exit(0);
+          }
 
           let state = "failure";
           let description = `Awaiting approval from @${owner}`;
