@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Input } from "@reactive-resume/ui/components/input";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
+import { toast } from "@reactive-resume/ui/components/toast";
 import { downloadWithAnchor } from "@reactive-resume/utils/file";
 import { useWorkspace } from "../hooks";
 import { IconTile, ListRow } from "@/components/calm/list-row";
@@ -76,6 +77,7 @@ function PacketForm({ application, onClose }: ApplicationPacketPanelProps & { on
 	const [packet, setPacket] = useState<ApplicationPacket | null>(null);
 	const [reviewed, setReviewed] = useState(false);
 	const [busy, setBusy] = useState(false);
+	const [mergingPdf, setMergingPdf] = useState(false);
 	const [error, setError] = useState("");
 	const change = (action: () => void) => {
 		action();
@@ -319,70 +321,134 @@ function PacketForm({ application, onClose }: ApplicationPacketPanelProps & { on
 				</div>
 			)}
 			{packet && (
-				<div className="grid gap-3">
-					<div role="status" className="flex items-start gap-3">
-						<Icon name="check-circle" size={24} className="text-accent-text" />
-						<div>
-							<p className="t-label">
-								<Trans>Packet ready</Trans>
-							</p>
-							<p className="text-[13px]/[18px] text-ink-3">
-								<Trans>
-									Nothing was submitted or marked as sent. Downloaded copies are yours and don't change when you edit.
-								</Trans>
-							</p>
-						</div>
-					</div>
-					<div className="flex flex-wrap items-center gap-2 ps-9">
-						<Button
-							variant="secondary"
-							onClick={() =>
-								downloadWithAnchor(
-									new Blob([JSON.stringify(packet)], { type: "application/json" }),
-									"application-packet.json",
-								)
-							}
-						>
-							<Icon name="download-simple" />
-							<Trans>Download packet</Trans>
-						</Button>
-						{packet.documents.map((document) => (
-							<Button
-								key={document.kind}
-								variant="ghost"
-								onClick={() =>
-									downloadWithAnchor(
-										new Blob([Uint8Array.from(atob(document.base64), (char) => char.charCodeAt(0))], {
-											type: "application/pdf",
-										}),
-										document.filename,
-									)
-								}
-								aria-label={t`Download approved PDF: ${document.name}`}
-							>
-								{document.kind === "resume" ? <Trans>Resume PDF</Trans> : <Trans>Letter PDF</Trans>}
-							</Button>
-						))}
-					</div>
-					<p className="ps-9 text-xs/4 text-ink-3">
-						<Trans>
-							The browser helper can fill plain form fields from the packet file. It is experimental: sign-in steps,
-							captchas, custom controls and sensitive questions stay with you.
-						</Trans>
-					</p>
-					{packet.review.answers.map((answer) => (
-						<label key={answer.id} className="grid gap-1">
-							{answer.question}
-							<Textarea
-								readOnly
-								aria-label={answer.question}
-								value={answer.answer}
-								className="min-h-20 rounded border border-line p-2"
-							/>
-						</label>
-					))}
-				</div>
+				<PacketReadyActions
+					packet={packet}
+					mergingPdf={mergingPdf}
+					onDownloadCombinedPdf={async (letterDoc, resumeDoc) => {
+						if (mergingPdf) return;
+						setMergingPdf(true);
+						try {
+							const { mergePdfDocuments } = await import("@reactive-resume/pdf/merge");
+							const decode = (base64: string) => Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+							const merged = await mergePdfDocuments([decode(letterDoc.base64), decode(resumeDoc.base64)]);
+							const owned = new Uint8Array(new ArrayBuffer(merged.byteLength));
+							owned.set(merged);
+							const baseName = resumeDoc.filename.replace(/\.pdf$/i, "");
+							downloadWithAnchor(new Blob([owned], { type: "application/pdf" }), `${baseName}-with-cover-letter.pdf`);
+						} catch (mergeError) {
+							toast.add({
+								type: "error",
+								description: getReadableErrorMessage(
+									mergeError,
+									t`Couldn't merge the cover letter and resume PDFs. Try again.`,
+								),
+							});
+						} finally {
+							setMergingPdf(false);
+						}
+					}}
+				/>
 			)}
 		</section>
+	);
+}
+
+type PacketDocument = ApplicationPacket["documents"][number];
+
+function PacketReadyActions({
+	packet,
+	mergingPdf,
+	onDownloadCombinedPdf,
+}: {
+	packet: ApplicationPacket;
+	mergingPdf: boolean;
+	onDownloadCombinedPdf: (letterDoc: PacketDocument, resumeDoc: PacketDocument) => Promise<void>;
+}) {
+	const resumeDoc = packet.documents.find((document) => document.kind === "resume");
+	const letterDoc = packet.documents.find((document) => document.kind === "letter");
+	const hasCombinedPdf = Boolean(resumeDoc && letterDoc);
+
+	return (
+		<div className="grid gap-3">
+			<div role="status" className="flex items-start gap-3">
+				<Icon name="check-circle" size={24} className="text-accent-text" />
+				<div>
+					<p className="t-label">
+						<Trans>Packet ready</Trans>
+					</p>
+					<p className="text-[13px]/[18px] text-ink-3">
+						<Trans>
+							Nothing was submitted or marked as sent. Downloaded copies are yours and don't change when you edit.
+						</Trans>
+					</p>
+				</div>
+			</div>
+			<div className="flex flex-wrap items-center gap-2 ps-9">
+				{resumeDoc && letterDoc && (
+					<Button
+						variant="secondary"
+						disabled={mergingPdf}
+						loading={mergingPdf}
+						onClick={() => void onDownloadCombinedPdf(letterDoc, resumeDoc)}
+					>
+						<Icon name="download-simple" />
+						<Trans>Cover letter + resume PDF</Trans>
+					</Button>
+				)}
+				{packet.documents.map((document) => {
+					const isPrimarySingle = !hasCombinedPdf && document.kind === "resume";
+					return (
+						<Button
+							key={document.kind}
+							variant={isPrimarySingle ? "secondary" : "ghost"}
+							onClick={() =>
+								downloadWithAnchor(
+									new Blob([Uint8Array.from(atob(document.base64), (char) => char.charCodeAt(0))], {
+										type: "application/pdf",
+									}),
+									document.filename,
+								)
+							}
+							aria-label={t`Download approved PDF: ${document.name}`}
+						>
+							{isPrimarySingle && <Icon name="download-simple" />}
+							{document.kind === "resume" ? <Trans>Resume PDF</Trans> : <Trans>Letter PDF</Trans>}
+						</Button>
+					);
+				})}
+				<Button
+					variant="ghost"
+					onClick={() =>
+						downloadWithAnchor(
+							new Blob([JSON.stringify(packet)], { type: "application/json" }),
+							"application-packet.json",
+						)
+					}
+				>
+					<Trans>Packet JSON</Trans>
+				</Button>
+			</div>
+			<p className="ps-9 text-xs/4 text-ink-3">
+				{hasCombinedPdf ? (
+					<Trans>
+						Use Cover letter + resume PDF when an application form accepts a single file, or attach Resume PDF and
+						Letter PDF separately.
+					</Trans>
+				) : (
+					<Trans>Attach Resume PDF to the employer's form and copy your reviewed answers below.</Trans>
+				)}
+			</p>
+			{packet.review.answers.map((answer) => (
+				<label key={answer.id} className="grid gap-1">
+					{answer.question}
+					<Textarea
+						readOnly
+						aria-label={answer.question}
+						value={answer.answer}
+						className="min-h-20 rounded border border-line p-2"
+					/>
+				</label>
+			))}
+		</div>
 	);
 }

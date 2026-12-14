@@ -59,7 +59,7 @@ type SentDocumentsProps = {
 export function SentDocuments({ application, disabled, variant = "detail" }: SentDocumentsProps) {
 	const { i18n } = useLingui();
 	const navigate = useNavigate();
-	const { download, downloading } = useDocumentDownload();
+	const { download, downloadCombined, downloading } = useDocumentDownload();
 	const workspace = variant === "workspace";
 	const invalidate = useInvalidateApplications();
 	const queryClient = useQueryClient();
@@ -84,6 +84,10 @@ export function SentDocuments({ application, disabled, variant = "detail" }: Sen
 
 	const resume = documents?.find((document) => document.type === "resume" && document.id === application.resumeId);
 	const letter = documents?.find((document) => document.type === "letter" && document.id === application.coverLetterId);
+	const combinedPair =
+		application.resumeId && application.coverLetterId
+			? { resumeId: application.resumeId, coverLetterId: application.coverLetterId }
+			: null;
 	const sentAt = applicationSentAt(application);
 	const date = sentAt?.toLocaleDateString(i18n.locale, { month: "short", day: "numeric" }) ?? "—";
 
@@ -136,6 +140,19 @@ export function SentDocuments({ application, disabled, variant = "detail" }: Sen
 					<Icon name="download-simple" size={18} />
 					{downloading === documentId ? <Trans>Generating PDF…</Trans> : <Trans>Download current PDF</Trans>}
 				</DropdownMenuItem>
+				{combinedPair && (
+					<DropdownMenuItem
+						disabled={downloading !== null}
+						onClick={() => void downloadCombined(combinedPair.resumeId, combinedPair.coverLetterId, application.id)}
+					>
+						<Icon name="files" size={18} />
+						{downloading === "combined" ? (
+							<Trans>Generating PDF…</Trans>
+						) : (
+							<Trans>Download cover letter + resume PDF</Trans>
+						)}
+					</DropdownMenuItem>
+				)}
 			</DropdownMenuContent>
 		</DropdownMenu>
 	);

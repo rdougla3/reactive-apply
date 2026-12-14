@@ -36,7 +36,7 @@ vi.mock("@/features/applications/use-application-actions", () => ({
 	useInvalidateApplications: () => vi.fn(),
 }));
 vi.mock("@/features/applications/use-document-download", () => ({
-	useDocumentDownload: () => ({ download: vi.fn(), downloading: null }),
+	useDocumentDownload: () => ({ download: vi.fn(), downloadCombined: vi.fn(), downloading: null }),
 }));
 vi.mock("@/libs/orpc/client", () => ({
 	orpc: {

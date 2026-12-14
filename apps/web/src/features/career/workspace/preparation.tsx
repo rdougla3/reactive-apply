@@ -48,7 +48,7 @@ export function Preparation({ application, disabled }: PreparationProps) {
 	const workspace = useWorkspace(application.id);
 	const [posting, setPosting] = useState<string | null>(null);
 	const [postingOpen, setPostingOpen] = useState(false);
-	const { download, downloading } = useDocumentDownload();
+	const { download, downloadCombined, downloading } = useDocumentDownload();
 	const id = useId();
 	const letterFile = useRef<HTMLInputElement>(null);
 	const update = useMutation({
@@ -171,6 +171,13 @@ export function Preparation({ application, disabled }: PreparationProps) {
 						const selected = kind === "resume" ? application.resumeId : application.coverLetterId;
 						const choices = documents.data.filter((document) => document.type === kind);
 						const document = choices.find((item) => item.id === selected);
+						const combinedPair =
+							application.resumeId &&
+							application.coverLetterId &&
+							documents.data.some((item) => item.type === "resume" && item.id === application.resumeId) &&
+							documents.data.some((item) => item.type === "letter" && item.id === application.coverLetterId)
+								? { resumeId: application.resumeId, coverLetterId: application.coverLetterId }
+								: null;
 						const label = kind === "resume" ? t`Resume` : t`Cover letter`;
 						const fieldId = `${id}-${kind}`;
 						const select = (value: string | null) =>
@@ -279,6 +286,21 @@ export function Preparation({ application, disabled }: PreparationProps) {
 												>
 													<Icon name="download-simple" size={18} />
 													{downloading === selected ? <Trans>Generating PDF…</Trans> : <Trans>Download PDF</Trans>}
+												</DropdownMenuItem>
+											)}
+											{combinedPair && (
+												<DropdownMenuItem
+													disabled={downloading !== null}
+													onClick={() =>
+														void downloadCombined(combinedPair.resumeId, combinedPair.coverLetterId, application.id)
+													}
+												>
+													<Icon name="files" size={18} />
+													{downloading === "combined" ? (
+														<Trans>Generating PDF…</Trans>
+													) : (
+														<Trans>Download cover letter + resume PDF</Trans>
+													)}
 												</DropdownMenuItem>
 											)}
 											{editing && kind === "resume" && (
