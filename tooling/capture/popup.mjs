@@ -15,12 +15,12 @@ function setPacket(value) {
 	$("packet-summary").textContent = "";
 	$("fill-report").textContent = "";
 }
-$("open-sidepanel").hidden = !chrome.sidePanel?.open;
+$("open-sidepanel").hidden = !globalThis.chrome?.sidePanel?.open;
 $("open-sidepanel")?.addEventListener("click", async () => {
 	try {
-		const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-		if (tab?.windowId !== undefined && chrome.sidePanel?.open) {
-			await chrome.sidePanel.open({ windowId: tab.windowId });
+		const [tab] = await globalThis.chrome.tabs.query({ active: true, currentWindow: true });
+		if (tab?.windowId !== undefined && globalThis.chrome?.sidePanel?.open) {
+			await globalThis.chrome.sidePanel.open({ windowId: tab.windowId });
 			window.close();
 		}
 	} catch {
