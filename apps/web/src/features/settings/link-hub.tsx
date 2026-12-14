@@ -5,7 +5,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useRouteContext } from "@tanstack/react-router";
 import { useId, useState } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
+import { Icon } from "@reactive-resume/ui/components/icon";
 import { Input } from "@reactive-resume/ui/components/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@reactive-resume/ui/components/input-group";
 import { Switch } from "@reactive-resume/ui/components/switch";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { SettingsRow, SettingsSection } from "./section";
@@ -32,6 +34,7 @@ export function LinkHubSettings() {
 					mintEndpoint: "",
 					hasApiKey: false,
 					apiKeyPreview: null,
+					linkLabel: "",
 					headerMode: "alongside" as const,
 					lastTestedAt: null,
 					lastTestStatus: null,
@@ -94,6 +97,7 @@ function CustomPassMinterForm({ initial }: CustomPassMinterFormProps) {
 	const [mintEndpoint, setMintEndpoint] = useState(initial.mintEndpoint);
 	const [apiKey, setApiKey] = useState("");
 	const [showApiKey, setShowApiKey] = useState(false);
+	const [linkLabel, setLinkLabel] = useState(initial.linkLabel);
 	const [headerMode, setHeaderMode] = useState<"consolidate" | "alongside">(initial.headerMode);
 
 	const save = useMutation({
@@ -126,6 +130,7 @@ function CustomPassMinterForm({ initial }: CustomPassMinterFormProps) {
 		onSuccess: async (next) => {
 			setEnabled(next.enabled);
 			setMintEndpoint(next.mintEndpoint);
+			setLinkLabel(next.linkLabel);
 			setApiKey("");
 			await cache.invalidateQueries({ queryKey: orpc.linkHub.key() });
 			toast.add({ description: t`Pass minter removed` });
@@ -164,6 +169,7 @@ function CustomPassMinterForm({ initial }: CustomPassMinterFormProps) {
 						enabled,
 						mintEndpoint,
 						...(apiKey.trim() ? { apiKey: apiKey.trim() } : {}),
+						linkLabel,
 						headerMode,
 					});
 				}}
@@ -242,23 +248,50 @@ function CustomPassMinterForm({ initial }: CustomPassMinterFormProps) {
 					)}
 				</div>
 
-				<label htmlFor={`${id}-header-mode`} className="grid gap-2 text-sm">
-					<Trans>PDF header links</Trans>
-					<select
-						id={`${id}-header-mode`}
-						name="headerMode"
-						className="rounded-md border border-line bg-surface p-2"
-						value={headerMode}
-						onChange={(event) => setHeaderMode(event.target.value as "consolidate" | "alongside")}
-					>
-						<option value="alongside">
-							<Trans>Alongside existing links</Trans>
-						</option>
-						<option value="consolidate">
-							<Trans>Consolidate links</Trans>
-						</option>
-					</select>
-				</label>
+				<div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,220px)]">
+					<label htmlFor={`${id}-header-mode`} className="grid gap-2 text-sm">
+						<Trans>PDF header links</Trans>
+						<select
+							id={`${id}-header-mode`}
+							name="headerMode"
+							className="h-9 rounded-md border border-line bg-surface px-2.5 text-sm"
+							value={headerMode}
+							onChange={(event) => setHeaderMode(event.target.value as "consolidate" | "alongside")}
+						>
+							<option value="alongside">
+								<Trans>Alongside existing links</Trans>
+							</option>
+							<option value="consolidate">
+								<Trans>Consolidate links</Trans>
+							</option>
+						</select>
+					</label>
+
+					<div className="grid gap-2 text-sm">
+						<label htmlFor={`${id}-link-label`}>
+							<Trans>Header link label</Trans>
+						</label>
+						<InputGroup>
+							<InputGroupAddon align="inline-start">
+								<Icon name="tag" size={18} />
+							</InputGroupAddon>
+							<InputGroupInput
+								id={`${id}-link-label`}
+								name="linkLabel"
+								dir="auto"
+								maxLength={100}
+								placeholder={t`Portfolio`}
+								aria-describedby={`${id}-link-label-hint`}
+								value={linkLabel}
+								onChange={(event) => setLinkLabel(event.target.value)}
+							/>
+						</InputGroup>
+					</div>
+
+					<p id={`${id}-link-label-hint`} className="-mt-2 t-caption text-ink-3 sm:col-span-2">
+						<Trans>The label prints in place of the address. Empty prints the address.</Trans>
+					</p>
+				</div>
 
 				<div className="flex flex-wrap items-center gap-2">
 					<Button type="submit" disabled={save.isPending || !initial.encryptionConfigured}>
@@ -366,6 +399,7 @@ function LinkHubForm({ initial, appProfile, user }: LinkHubFormProps) {
 	);
 	const [displayName, setDisplayName] = useState(() => initial?.displayName || profileName || user?.name?.trim() || "");
 	const [headline, setHeadline] = useState(initial?.headline ?? "");
+	const [linkLabel, setLinkLabel] = useState(initial?.linkLabel ?? "");
 	const [enabled, setEnabled] = useState(initial?.enabled ?? false);
 	const [headerMode, setHeaderMode] = useState<"consolidate" | "alongside">(initial?.headerMode ?? "alongside");
 	const [items, setItems] = useState(() =>
@@ -401,7 +435,7 @@ function LinkHubForm({ initial, appProfile, user }: LinkHubFormProps) {
 			className="grid gap-4"
 			onSubmit={(e) => {
 				e.preventDefault();
-				save.mutate({ handle, displayName, headline, enabled, headerMode, items });
+				save.mutate({ handle, displayName, headline, linkLabel, enabled, headerMode, items });
 			}}
 		>
 			<SettingsRow title={<Trans>Enable public Link Hub</Trans>}>
@@ -443,23 +477,50 @@ function LinkHubForm({ initial, appProfile, user }: LinkHubFormProps) {
 					onChange={(e) => setHeadline(e.target.value)}
 				/>
 			</label>
-			<label htmlFor={`${id}-hub-header-mode`} className="grid gap-2 text-sm">
-				<Trans>PDF header links</Trans>
-				<select
-					id={`${id}-hub-header-mode`}
-					name="hubHeaderMode"
-					className="rounded-md border border-line bg-surface p-2"
-					value={headerMode}
-					onChange={(e) => setHeaderMode(e.target.value as "consolidate" | "alongside")}
-				>
-					<option value="alongside">
-						<Trans>Alongside existing links</Trans>
-					</option>
-					<option value="consolidate">
-						<Trans>Consolidate links</Trans>
-					</option>
-				</select>
-			</label>
+			<div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,220px)]">
+				<label htmlFor={`${id}-hub-header-mode`} className="grid gap-2 text-sm">
+					<Trans>PDF header links</Trans>
+					<select
+						id={`${id}-hub-header-mode`}
+						name="hubHeaderMode"
+						className="h-9 rounded-md border border-line bg-surface px-2.5 text-sm"
+						value={headerMode}
+						onChange={(e) => setHeaderMode(e.target.value as "consolidate" | "alongside")}
+					>
+						<option value="alongside">
+							<Trans>Alongside existing links</Trans>
+						</option>
+						<option value="consolidate">
+							<Trans>Consolidate links</Trans>
+						</option>
+					</select>
+				</label>
+
+				<div className="grid gap-2 text-sm">
+					<label htmlFor={`${id}-hub-link-label`}>
+						<Trans>Header link label</Trans>
+					</label>
+					<InputGroup>
+						<InputGroupAddon align="inline-start">
+							<Icon name="tag" size={18} />
+						</InputGroupAddon>
+						<InputGroupInput
+							id={`${id}-hub-link-label`}
+							name="hubLinkLabel"
+							dir="auto"
+							maxLength={100}
+							placeholder={t`Portfolio`}
+							aria-describedby={`${id}-hub-link-label-hint`}
+							value={linkLabel}
+							onChange={(e) => setLinkLabel(e.target.value)}
+						/>
+					</InputGroup>
+				</div>
+
+				<p id={`${id}-hub-link-label-hint`} className="-mt-2 t-caption text-ink-3 sm:col-span-2">
+					<Trans>The label prints in place of the address. Empty prints the address.</Trans>
+				</p>
+			</div>
 			{items.map((item, index) => (
 				<div key={item.id} className="flex flex-wrap gap-2">
 					<Input

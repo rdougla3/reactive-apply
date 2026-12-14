@@ -225,6 +225,7 @@ export type UpsertLinkHubInput = {
 	handle: string;
 	displayName: string;
 	headline?: string | null | undefined;
+	linkLabel?: string | null | undefined;
 	headerMode?: LinkHubHeaderMode | undefined;
 	enabled?: boolean | undefined;
 	items: Array<{
@@ -241,6 +242,7 @@ export type CustomLinkProviderOutput = {
 	mintEndpoint: string;
 	hasApiKey: boolean;
 	apiKeyPreview: string | null;
+	linkLabel: string;
 	headerMode: LinkHubHeaderMode;
 	lastTestedAt: string | null;
 	lastTestStatus: LinkHubProviderTestStatus | null;
@@ -279,6 +281,7 @@ export const linkHubService = {
 				mintEndpoint: "",
 				hasApiKey: false,
 				apiKeyPreview: null,
+				linkLabel: "",
 				headerMode: "alongside",
 				lastTestedAt: null,
 				lastTestStatus: null,
@@ -292,6 +295,7 @@ export const linkHubService = {
 			mintEndpoint: provider.mintEndpoint,
 			hasApiKey: Boolean(provider.encryptedApiKey),
 			apiKeyPreview: provider.apiKeyPreview,
+			linkLabel: provider.linkLabel ?? "",
 			headerMode: provider.headerMode,
 			lastTestedAt: provider.lastTestedAt?.toISOString() ?? null,
 			lastTestStatus: provider.lastTestStatus ?? null,
@@ -305,10 +309,12 @@ export const linkHubService = {
 		enabled: boolean;
 		mintEndpoint: string;
 		apiKey?: string | undefined;
+		linkLabel?: string | null | undefined;
 		headerMode?: LinkHubHeaderMode | undefined;
 	}): Promise<CustomLinkProviderOutput> {
 		const mintEndpoint = validateMintEndpointUrl(input.mintEndpoint);
 		const headerMode = input.headerMode ?? "alongside";
+		const linkLabel = input.linkLabel?.trim() ? input.linkLabel.trim().slice(0, 100) : null;
 		const [existing] = await db
 			.select()
 			.from(tables.linkHubProvider)
@@ -342,6 +348,7 @@ export const linkHubService = {
 				mintEndpoint,
 				encryptedApiKey,
 				apiKeyPreview,
+				linkLabel,
 				headerMode,
 				lastTestedAt: null,
 				lastTestStatus: null,
@@ -353,6 +360,7 @@ export const linkHubService = {
 					mintEndpoint,
 					encryptedApiKey,
 					apiKeyPreview,
+					...(input.linkLabel !== undefined ? { linkLabel } : {}),
 					headerMode,
 					...(resetTestState ? { lastTestedAt: null, lastTestStatus: null } : {}),
 					updatedAt: new Date(),
@@ -446,6 +454,7 @@ export const linkHubService = {
 			sortOrder: index,
 		}));
 
+		const linkLabel = input.linkLabel?.trim() ? input.linkLabel.trim().slice(0, 100) : null;
 		return await db.transaction(async (tx) => {
 			const [conflict] = await tx
 				.select({ userId: tables.linkHub.userId })
@@ -456,13 +465,14 @@ export const linkHubService = {
 				throw new ORPCError("CONFLICT", { message: "That Link Hub handle is already taken." });
 			}
 
-			await tx
+			const [savedHub] = await tx
 				.insert(tables.linkHub)
 				.values({
 					userId: input.userId,
 					handle,
 					displayName,
 					headline: input.headline?.trim() || null,
+					linkLabel,
 					headerMode: input.headerMode ?? "alongside",
 					enabled: input.enabled ?? true,
 				})
@@ -472,11 +482,13 @@ export const linkHubService = {
 						handle,
 						displayName,
 						headline: input.headline?.trim() || null,
+						...(input.linkLabel !== undefined ? { linkLabel } : {}),
 						headerMode: input.headerMode ?? "alongside",
 						enabled: input.enabled ?? true,
 						updatedAt: new Date(),
 					},
-				});
+				})
+				.returning({ linkLabel: tables.linkHub.linkLabel });
 
 			await tx.delete(tables.linkHubItem).where(eq(tables.linkHubItem.userId, input.userId));
 			if (validatedItems.length > 0) {
@@ -488,6 +500,7 @@ export const linkHubService = {
 				handle,
 				displayName,
 				headline: input.headline?.trim() || null,
+				linkLabel: savedHub?.linkLabel ?? linkLabel,
 				headerMode: input.headerMode ?? "alongside",
 				enabled: input.enabled ?? true,
 				publicUrl: buildLinkHubUrl(handle),
@@ -535,6 +548,7 @@ export const linkHubService = {
 		]);
 
 		if (provider?.enabled) {
+			const configuredLabel = provider.linkLabel?.trim() || undefined;
 			if (existing?.externalUrl) {
 				if (options.pinnedItemIds !== undefined) {
 					await db
@@ -545,7 +559,7 @@ export const linkHubService = {
 				return {
 					token: existing.token,
 					url: existing.externalUrl,
-					displayText: existing.externalDisplayText ?? undefined,
+					displayText: configuredLabel ?? existing.externalDisplayText ?? undefined,
 					headerMode: provider.headerMode,
 				};
 			}
@@ -587,12 +601,13 @@ export const linkHubService = {
 			return {
 				token,
 				url: minted.url,
-				displayText: minted.displayText,
+				displayText: configuredLabel ?? minted.displayText,
 				headerMode: provider.headerMode,
 			};
 		}
 
 		if (!hub || !hub.enabled) return null;
+		const hubLabel = hub.linkLabel?.trim() || undefined;
 
 		if (existing) {
 			if (options.pinnedItemIds !== undefined) {
@@ -604,6 +619,7 @@ export const linkHubService = {
 			return {
 				token: existing.token,
 				url: buildLinkHubUrl(hub.handle, existing.token),
+				...(hubLabel ? { displayText: hubLabel } : {}),
 				headerMode: hub.headerMode,
 			};
 		}
@@ -618,6 +634,7 @@ export const linkHubService = {
 		return {
 			token,
 			url: buildLinkHubUrl(hub.handle, token),
+			...(hubLabel ? { displayText: hubLabel } : {}),
 			headerMode: hub.headerMode,
 		};
 	},

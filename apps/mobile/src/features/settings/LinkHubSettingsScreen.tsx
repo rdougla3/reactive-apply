@@ -68,6 +68,7 @@ function NativeCustomPassMinter({ initial }: NativeCustomPassMinterProps) {
 	const [enabled, setEnabled] = useState(initial.enabled);
 	const [mintEndpoint, setMintEndpoint] = useState(initial.mintEndpoint);
 	const [apiKey, setApiKey] = useState("");
+	const [linkLabel, setLinkLabel] = useState(initial.linkLabel);
 	const [headerMode, setHeaderMode] = useState<"alongside" | "consolidate">(initial.headerMode);
 
 	const save = useMutation({
@@ -77,6 +78,7 @@ function NativeCustomPassMinter({ initial }: NativeCustomPassMinterProps) {
 					enabled,
 					mintEndpoint,
 					...(apiKey.trim() ? { apiKey: apiKey.trim() } : {}),
+					linkLabel,
 					headerMode,
 				},
 				{ context: { scope: scope ?? undefined } },
@@ -112,6 +114,7 @@ function NativeCustomPassMinter({ initial }: NativeCustomPassMinterProps) {
 		onSuccess: async (next) => {
 			setEnabled(next.enabled);
 			setMintEndpoint(next.mintEndpoint);
+			setLinkLabel(next.linkLabel);
 			setApiKey("");
 			await cache.invalidateQueries();
 			showToast({ message: t`Pass minter removed` });
@@ -172,6 +175,14 @@ function NativeCustomPassMinter({ initial }: NativeCustomPassMinterProps) {
 						onPress={() => setHeaderMode("consolidate")}
 					/>
 				</View>
+				<TextField
+					label={t`Header link label`}
+					value={linkLabel}
+					onChangeText={setLinkLabel}
+					maxLength={100}
+					placeholder={t`Portfolio`}
+				/>
+				<Text>{t`The label prints in place of the address. Empty prints the address.`}</Text>
 				<Button
 					label={t`Save pass minter`}
 					tone="primary"
@@ -212,6 +223,7 @@ function NativeLinkHub({ initial, appProfile }: NativeLinkHubProps) {
 	);
 	const [name, setName] = useState(() => initial?.displayName || profileName || account.data?.name?.trim() || "");
 	const [headline, setHeadline] = useState(initial?.headline ?? "");
+	const [linkLabel, setLinkLabel] = useState(initial?.linkLabel ?? "");
 	const [enabled, setEnabled] = useState(initial?.enabled ?? false);
 	const [mode, setMode] = useState<"alongside" | "consolidate">(initial?.headerMode ?? "alongside");
 	const [items, setItems] = useState(() =>
@@ -231,7 +243,7 @@ function NativeLinkHub({ initial, appProfile }: NativeLinkHubProps) {
 	const save = useMutation({
 		mutationFn: () =>
 			client.linkHub.upsert(
-				{ handle, displayName: name, headline, enabled, headerMode: mode, items },
+				{ handle, displayName: name, headline, linkLabel, enabled, headerMode: mode, items },
 				{ context: { scope: scope ?? undefined } },
 			),
 		onSuccess: async () => {
@@ -250,6 +262,14 @@ function NativeLinkHub({ initial, appProfile }: NativeLinkHubProps) {
 				<TextField label={t`Headline`} value={headline} onChangeText={setHeadline} maxLength={240} />
 				<Chip label={t`Alongside existing links`} on={mode === "alongside"} onPress={() => setMode("alongside")} />
 				<Chip label={t`Consolidate links`} on={mode === "consolidate"} onPress={() => setMode("consolidate")} />
+				<TextField
+					label={t`Header link label`}
+					value={linkLabel}
+					onChangeText={setLinkLabel}
+					maxLength={100}
+					placeholder={t`Portfolio`}
+				/>
+				<Text>{t`The label prints in place of the address. Empty prints the address.`}</Text>
 				{items.map((item, index) => (
 					<View key={index} style={{ gap: 8 }}>
 						<TextField
