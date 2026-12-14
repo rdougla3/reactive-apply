@@ -2,7 +2,7 @@
 
 Ready-to-paste metadata, descriptions, permission justifications, privacy disclosures, and upload instructions for publishing the **Reactive Apply** Chrome extension (`tooling/capture/`).
 
-- **Uploadable CWS Package (`.zip`)**: `tooling/capture/dist/reactive-apply-chrome-webstore-v1.3.0.zip`
+- **Uploadable CWS Package (`.zip`)**: `tooling/capture/dist/reactive-apply-chrome-webstore-v1.3.1.zip`
 - **Store Graphics Directory**: `tooling/capture/dist/store-assets/`
 - **Rebuild Package Command**: `pnpm exec vp run @reactive-resume/tooling#capture:build`
 
@@ -153,7 +153,7 @@ Check **only** `Website content` in the Chrome Web Store Privacy Practices quest
    Sign in at `https://chrome.google.com/webstore/devconsole` (one-time $5 developer registration fee if this is your first Chrome extension; verify your developer contact email under **Account**).
 3. **Upload Extension Archive**:
    Click **New Item** and upload:
-   `tooling/capture/dist/reactive-apply-chrome-webstore-v1.3.0.zip`
+   `tooling/capture/dist/reactive-apply-chrome-webstore-v1.3.1.zip`
 4. **Complete Store Listing Tab**:
    - Paste **Detailed Description**, select **Category → Productivity**, and select **Language → English**.
    - Upload `store-icon-128x128.png`, `screenshot-1-capture-popup-1280x800.png`, `screenshot-2-review-and-save-1280x800.png`, and `promo-small-440x280.png` from `tooling/capture/dist/store-assets/`.
@@ -171,6 +171,10 @@ Check **only** `Website content` in the Chrome Web Store Privacy Practices quest
 ---
 
 ## Version History
+
+### 1.3.1 (2026-12-13)
+
+- Fixed toolbar popup sizing so the popover always opens at its full 336px width instead of clamping to Chrome's initial narrow popup viewport.
 
 ### 1.3.0
 
