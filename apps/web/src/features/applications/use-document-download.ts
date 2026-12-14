@@ -5,7 +5,7 @@ import { downloadWithAnchor, generateFilename } from "@reactive-resume/utils/fil
 import { toastError } from "@/libs/error-message";
 import { client, orpc } from "@/libs/orpc/client";
 
-/** Downloads the current draft of a linked resume or letter as a PDF; `downloading` is the busy document's id. */
+/** Downloads the current draft of a linked resume, letter, or merged Cover Letter + Resume packet as a PDF. */
 export function useDocumentDownload() {
 	const [downloading, setDownloading] = useState<string | null>(null);
 	const queryClient = useQueryClient();
@@ -38,5 +38,50 @@ export function useDocumentDownload() {
 			setDownloading(null);
 		}
 	};
-	return { download, downloading };
+
+	const downloadCombined = async (resumeId: string, coverLetterId: string, applicationId?: string | null) => {
+		setDownloading("combined");
+		try {
+			const [
+				{ createExportFile, getExportFileName },
+				{ createLetterWordsForLocale, letterPageData },
+				{ mergePdfDocuments },
+				resume,
+				letter,
+			] = await Promise.all([
+				import("@/features/resume/export/use-resume-export"),
+				import("@/features/letters/compose"),
+				import("@reactive-resume/pdf/merge"),
+				client.resume.getById({ id: resumeId }),
+				client.coverLetters.getById({ id: coverLetterId }),
+			]);
+			const resolvedAppId = applicationId ?? resume.applicationId ?? letter.sourceApplicationId ?? null;
+			const words = await createLetterWordsForLocale(letter.style.metadata.page.locale);
+			const letterData = letterPageData(letter, words);
+			const [letterBlob, resumeBlob] = await Promise.all([
+				createExportFile({ name: letter.name, slug: "", data: letterData }, "pdf", "cover-letter", {
+					includeCoverLetterHeader: true,
+					applicationId: resolvedAppId,
+				}),
+				createExportFile(resume, "pdf", "resume", { applicationId: resolvedAppId }),
+			]);
+			if (resolvedAppId) void queryClient.invalidateQueries({ queryKey: orpc.linkHub.key() });
+			const mergedBytes = await mergePdfDocuments([
+				new Uint8Array(await letterBlob.arrayBuffer()),
+				new Uint8Array(await resumeBlob.arrayBuffer()),
+			]);
+			const owned = new Uint8Array(new ArrayBuffer(mergedBytes.byteLength));
+			owned.set(mergedBytes);
+			downloadWithAnchor(
+				new Blob([owned], { type: "application/pdf" }),
+				`${getExportFileName(resume)}-with-cover-letter.pdf`,
+			);
+		} catch (error) {
+			toastError(error, t`Couldn't generate the combined PDF. Try again.`);
+		} finally {
+			setDownloading(null);
+		}
+	};
+
+	return { download, downloadCombined, downloading };
 }
