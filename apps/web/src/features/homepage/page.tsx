@@ -56,7 +56,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
 			t`Set target titles, locations, workplace limits, and minimum pay in Career → Preferences so Roles surfaces relevant openings first.`,
 		bullets: [
 			() =>
-				t`Follow company job boards in Settings → Preferences or run recurring searches on a schedule in Career → Schedules.`,
+				t`Follow company job boards and filter experience or keywords in Career → Preferences, and set optional role alerts in Career → Schedules.`,
 			() => (
 				<Trans>
 					Save external postings from any board with the{" "}

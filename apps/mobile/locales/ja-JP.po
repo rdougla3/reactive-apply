@@ -1051,6 +1051,14 @@ msgstr "ENCRYPTION_SECRET が設定されるまで、このサーバーでは AI
 msgid "AI providers couldn't be loaded. Reload to try again."
 msgstr "AI プロバイダーを読み込めませんでした。リロードして再試行してください。"
 
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Alerts you when new roles match your preferences"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · プロダクトデザイナー · Lisbon"
@@ -1138,6 +1146,10 @@ msgstr "あなたの別の履歴書がこのアドレスを使用しています
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Answers you draft for this job's form are kept here to copy."
 msgstr "この求人の応募フォーム用に作成した回答は、コピーできるようここに保存されます。"
+
+#: src/features/career/preferences.tsx
+msgid "Any experience level"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Any tag"
@@ -1720,10 +1732,6 @@ msgstr "メールを確認してください"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "入力内容を確認して再度お試しください。"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -3015,10 +3023,6 @@ msgstr "「{0}」を切断しました。"
 msgid "Discovery"
 msgstr "求人探し"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Discovery filters"
-msgstr ""
-
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
 msgstr "求人探しはオフです。"
@@ -3026,10 +3030,6 @@ msgstr "求人探しはオフです。"
 #: src/features/today/screen.tsx
 msgid "Discovery is paused."
 msgstr "求人探しは一時停止中です。"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Discovery preferences saved"
-msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
@@ -3428,8 +3428,8 @@ msgstr "アカウントを削除する前に、パスワードを入力するか
 msgid "Enter your password."
 msgstr "パスワードを入力してください。"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Entry"
 msgstr ""
 
@@ -3457,12 +3457,16 @@ msgstr "株式報酬"
 msgid "Every editing session is kept."
 msgstr "すべての編集セッションが保存されます。"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Excluded keywords"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Excluded keywords, one per line"
 msgstr ""
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Executive"
 msgstr "エグゼクティブ"
 
@@ -3475,7 +3479,7 @@ msgstr ""
 msgid "Experience"
 msgstr "職歴"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -3589,10 +3593,6 @@ msgstr ""
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "テンプレートを絞り込む"
-
-#: src/features/career/preferences.tsx
-msgid "Find new roles for me"
-msgstr "新しい求人を探す"
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -4176,8 +4176,8 @@ msgstr "インサイト"
 msgid "Interests"
 msgstr "趣味・関心"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Internship"
 msgstr "インターン"
 
@@ -4295,10 +4295,6 @@ msgid "Its saved key is deleted."
 msgstr "保存済みのキーが削除されます。"
 
 #: src/features/career/preferences.tsx
-msgid "Job boards and 12 company sites"
-msgstr "求人サイトと12社の企業サイト"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -4487,8 +4483,8 @@ msgstr "テキストは横書きで配置してください。回転したテキ
 msgid "Layout"
 msgstr "レイアウト"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Lead"
 msgstr ""
 
@@ -4869,6 +4865,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/preferences.tsx
+msgid "Matches openings from tracked boards and web search"
+msgstr ""
+
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/feed.tsx
 msgid "Matches: {0}"
@@ -4911,8 +4911,8 @@ msgstr "メッセージの下書き"
 msgid "Messages"
 msgstr "メッセージ"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -7068,6 +7068,15 @@ msgstr "右"
 msgid "Role"
 msgstr "職種"
 
+#: src/features/career/preferences.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Role alerts"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Role discovery"
+msgstr "職種の検索"
+
 #: src/features/job-feed/feed.tsx
 msgid "Role dismissed"
 msgstr ""
@@ -7085,10 +7094,6 @@ msgstr ""
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "職種"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Roles, places and what matters to you. New roles are matched against them."
@@ -7187,10 +7192,6 @@ msgstr "パスワードや権限制限のない、保護されていないコピ
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save and prepare resume"
 msgstr "履歴書を保存して準備する"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/today/FlagMailEventSheet.tsx
 msgid "Save flag"
@@ -7309,10 +7310,6 @@ msgstr "記憶が新しいうちに何があったか話してください。コ
 msgid "Schedule"
 msgstr "スケジュール"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -7325,7 +7322,6 @@ msgstr "予定を入れる"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "このサーバーではスケジュールされた作業を利用できません。サーバー管理者に設定を依頼してください。"
 
-#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "スケジュール"
@@ -7475,8 +7471,8 @@ msgstr "{label}に送信しますか？"
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "求人情報と履歴書を{0}に送信します。料金が発生する場合があります"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Senior"
 msgstr "シニア"
 
@@ -7845,8 +7841,8 @@ msgstr "「Mar 2022」のように、月をアルファベットで表記して�
 msgid "spoken"
 msgstr "音声"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Staff"
 msgstr ""
 
@@ -8716,7 +8712,11 @@ msgstr "応募で管理"
 msgid "Track your first job"
 msgstr "最初のジョブを追跡する"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Tracked ATS boards"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
@@ -9059,6 +9059,10 @@ msgstr "半角英字（a–z）、数字、単一ダッシュを使用してく�
 msgid "Use one column"
 msgstr "1 つの列を使用する"
 
+#: src/features/career/preferences.tsx
+msgid "Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
 msgstr "「Experience」「Education」「Skills」のような、シンプルな見出しを使用してください。"
@@ -9109,10 +9113,6 @@ msgstr "新しい求人の検索と適合度の判断に使用します。"
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "ユーザー名"
-
-#: src/features/career/preferences.tsx
-msgid "Uses this server's web-search connection"
-msgstr "このサーバーのウェブ検索接続を使用"
 
 #: src/features/public/ats-messages.ts
 msgid "Vary the openings so the section does not read as boilerplate."
@@ -9322,10 +9322,6 @@ msgstr "場所"
 #: src/features/applications/InsightsScreen.tsx
 msgid "Where replies came from"
 msgstr "返信のあった経路"
-
-#: src/features/career/preferences.tsx
-msgid "Where to look"
-msgstr "探す場所"
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx

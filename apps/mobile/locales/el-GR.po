@@ -1051,6 +1051,14 @@ msgstr "Οι πάροχοι τεχνητής νοημοσύνης δεν είν�
 msgid "AI providers couldn't be loaded. Reload to try again."
 msgstr "Δεν ήταν δυνατή η φόρτωση των παρόχων τεχνητής νοημοσύνης. Επαναφόρτωση για να προσπαθήσετε ξανά."
 
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Alerts you when new roles match your preferences"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · Σχεδιαστής προϊόντων · Lisbon"
@@ -1138,6 +1146,10 @@ msgstr "Ένα άλλο βιογραφικό σας χρησιμοποιεί α�
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Answers you draft for this job's form are kept here to copy."
 msgstr "Οι απαντήσεις που συντάσσετε για τη φόρμα αυτής της θέσης φυλάσσονται εδώ για αντιγραφή."
+
+#: src/features/career/preferences.tsx
+msgid "Any experience level"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Any tag"
@@ -1720,10 +1732,6 @@ msgstr "Ελέγξτε το email σας"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "Ελέγξτε τις καταχωρίσεις σας και δοκιμάστε ξανά."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -3015,10 +3023,6 @@ msgstr "Αποσυνδέθηκε το «{0}»."
 msgid "Discovery"
 msgstr "Εύρεση θέσεων"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Discovery filters"
-msgstr ""
-
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
 msgstr "Η εύρεση θέσεων είναι ανενεργή."
@@ -3026,10 +3030,6 @@ msgstr "Η εύρεση θέσεων είναι ανενεργή."
 #: src/features/today/screen.tsx
 msgid "Discovery is paused."
 msgstr "Η εύρεση θέσεων έχει τεθεί σε παύση."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Discovery preferences saved"
-msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
@@ -3428,8 +3428,8 @@ msgstr "Εισαγάγετε τον κωδικό πρόσβασης ή χρησ�
 msgid "Enter your password."
 msgstr "Εισαγάγετε τον κωδικό πρόσβασής σας."
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Entry"
 msgstr ""
 
@@ -3457,12 +3457,16 @@ msgstr "Μετοχές"
 msgid "Every editing session is kept."
 msgstr "Κάθε συνεδρία επεξεργασίας διατηρείται."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Excluded keywords"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Excluded keywords, one per line"
 msgstr ""
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Executive"
 msgstr "Στέλεχος"
 
@@ -3475,7 +3479,7 @@ msgstr ""
 msgid "Experience"
 msgstr "Εμπειρία"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -3589,10 +3593,6 @@ msgstr ""
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "Φιλτράρισμα προτύπων"
-
-#: src/features/career/preferences.tsx
-msgid "Find new roles for me"
-msgstr "Βρες νέες θέσεις για μένα"
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -4176,8 +4176,8 @@ msgstr "Πληροφορίες"
 msgid "Interests"
 msgstr "Ενδιαφέροντα"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Internship"
 msgstr "Πρακτική άσκηση"
 
@@ -4295,10 +4295,6 @@ msgid "Its saved key is deleted."
 msgstr "Το αποθηκευμένο κλειδί του διαγράφεται."
 
 #: src/features/career/preferences.tsx
-msgid "Job boards and 12 company sites"
-msgstr "Ιστότοποι εργασίας και 12 εταιρικοί ιστότοποι"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -4487,8 +4483,8 @@ msgstr "Διατάξτε το κείμενο οριζόντια. Τα περισ
 msgid "Layout"
 msgstr "Διάταξη"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Lead"
 msgstr ""
 
@@ -4869,6 +4865,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/preferences.tsx
+msgid "Matches openings from tracked boards and web search"
+msgstr ""
+
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/feed.tsx
 msgid "Matches: {0}"
@@ -4911,8 +4911,8 @@ msgstr "Προσχέδιο μηνύματος"
 msgid "Messages"
 msgstr "Μηνύματα"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -7068,6 +7068,15 @@ msgstr "Δικαίωμα"
 msgid "Role"
 msgstr "Θέση εργασίας"
 
+#: src/features/career/preferences.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Role alerts"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Role discovery"
+msgstr "Αναζήτηση θέσεων"
+
 #: src/features/job-feed/feed.tsx
 msgid "Role dismissed"
 msgstr ""
@@ -7085,10 +7094,6 @@ msgstr ""
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "Θέσεις"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Roles, places and what matters to you. New roles are matched against them."
@@ -7187,10 +7192,6 @@ msgstr "Αποθηκεύστε ένα μη προστατευμένο αντίγ
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save and prepare resume"
 msgstr "Αποθηκεύστε και ετοιμάστε βιογραφικό"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/today/FlagMailEventSheet.tsx
 msgid "Save flag"
@@ -7309,10 +7310,6 @@ msgstr "Περιγράψτε τι συνέβη όσο το θυμάστε καθ
 msgid "Schedule"
 msgstr "Πρόγραμμα"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -7325,7 +7322,6 @@ msgstr "Προγραμματίστε το"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "Η προγραμματισμένη εργασία δεν είναι διαθέσιμη σε αυτόν τον διακομιστή. Ζητήστε από τον διαχειριστή του διακομιστή να τη ρυθμίσει."
 
-#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "Προγράμματα"
@@ -7475,8 +7471,8 @@ msgstr "Αποστολή στο {label};"
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "Στέλνει την αγγελία και το βιογραφικό στο {0}, που μπορεί να χρεώσει"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Senior"
 msgstr "Senior"
 
@@ -7845,8 +7841,8 @@ msgstr "Γράψτε τον μήνα ολογράφως, όπως στο «Mar 2
 msgid "spoken"
 msgstr "προφορικά"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Staff"
 msgstr ""
 
@@ -8716,7 +8712,11 @@ msgstr "Παρακολούθηση στις Αιτήσεις"
 msgid "Track your first job"
 msgstr "Παρακολουθήστε την πρώτη σας δουλειά"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Tracked ATS boards"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
@@ -9059,6 +9059,10 @@ msgstr "Χρησιμοποιήστε λατινικά γράμματα a–z, α
 msgid "Use one column"
 msgstr "Χρησιμοποιήστε μία στήλη"
 
+#: src/features/career/preferences.tsx
+msgid "Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
 msgstr "Χρησιμοποιήστε απλές επικεφαλίδες όπως «Experience», «Education» και «Skills»."
@@ -9109,10 +9113,6 @@ msgstr "Χρησιμοποιείται για εύρεση νέων θέσεων
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "Όνομα χρήστη"
-
-#: src/features/career/preferences.tsx
-msgid "Uses this server's web-search connection"
-msgstr "Χρησιμοποιεί τη σύνδεση αναζήτησης ιστού του διακομιστή"
 
 #: src/features/public/ats-messages.ts
 msgid "Vary the openings so the section does not read as boilerplate."
@@ -9322,10 +9322,6 @@ msgstr "Πού"
 #: src/features/applications/InsightsScreen.tsx
 msgid "Where replies came from"
 msgstr "Από πού ήρθαν οι απαντήσεις"
-
-#: src/features/career/preferences.tsx
-msgid "Where to look"
-msgstr "Πού να ψάξετε"
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx

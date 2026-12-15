@@ -7,7 +7,7 @@ import * as tables from "@reactive-resume/db/schema";
 import { sendCareerNotification } from "@reactive-resume/email/transport";
 import { env } from "@reactive-resume/env/server";
 import { followUpInstant } from "@reactive-resume/schema/applications/follow-up";
-import { DISCOVERY_POLICY } from "@reactive-resume/schema/career";
+import { careerProfileDataSchema, DISCOVERY_POLICY } from "@reactive-resume/schema/career";
 import { generateId } from "@reactive-resume/utils/string";
 import { STALE_AGENT_RUN_TTL_MS } from "../agent/runs";
 import { aiProvidersService } from "../ai-providers/service";
@@ -18,7 +18,13 @@ import { readOpenPosting, searchJobPostings } from "../applications/posting";
 import { applicationService } from "../applications/service";
 import { lockUser } from "../documents/ownership";
 import { documentsService } from "../documents/service";
-import { discoverySearch, discoveryPosting, managedDiscoveryAvailable } from "../job-feed/discovery";
+import {
+	collectProfileDiscovery,
+	defaultProfileDiscoveryQuery,
+	discoverySearch,
+	discoveryPosting,
+	managedDiscoveryAvailable,
+} from "../job-feed/discovery";
 import { ingestDiscoveredPosting } from "../job-feed/internal-sync";
 import { reconcileAccountPostings } from "../job-feed/state";
 import { webAccessService } from "../web-access/credentials";
@@ -113,44 +119,47 @@ export const careerJobs = {
 			input.nextRunAt = prepareRunAt(new Date(interview.at), input.lead ?? "24h", input.timezone);
 		if (input.kind === "discovery" && input.query.length > 500)
 			throw new ORPCError("BAD_REQUEST", { message: "Search queries can contain up to 500 characters." });
-		if (input.kind === "discovery" && !input.query.trim())
-			throw new ORPCError("BAD_REQUEST", { message: "Enter a job search query." });
+		const managed = managedDiscoveryAvailable();
+		let resolvedInput = input;
+		if (resolvedInput.kind === "discovery" && !resolvedInput.query.trim()) {
+			if (!managed) throw new ORPCError("BAD_REQUEST", { message: "Enter a job search query." });
+			const [profileRow] = await db.select().from(tables.careerProfile).where(eq(tables.careerProfile.userId, userId));
+			const profile = careerProfileDataSchema.parse(profileRow?.data ?? {});
+			resolvedInput = {
+				...resolvedInput,
+				query: defaultProfileDiscoveryQuery(profile).slice(0, 500) || "Matched roles",
+			};
+		}
 		if (
-			input.kind === "discovery" &&
-			input.enabled &&
-			!managedDiscoveryAvailable() &&
+			resolvedInput.kind === "discovery" &&
+			resolvedInput.enabled &&
+			!managed &&
 			!webAccessService.canSearch(Boolean(await webAccessService.resolve(userId)))
 		)
 			throw new ORPCError("PRECONDITION_FAILED", {
 				message: "Set up web search in Settings before enabling discovery. AI is not required.",
 			});
-		if (
-			input.kind === "discovery" &&
-			input.enabled &&
-			managedDiscoveryAvailable() &&
-			input.discoveryPolicy !== DISCOVERY_POLICY
-		)
-			throw new ORPCError("PRECONDITION_FAILED", {
-				message: "Review this discovery schedule to approve searches through SearXNG and Exa.",
-			});
-		if (input.kind !== "discovery" && !input.applicationId)
+		if (managed && resolvedInput.kind === "discovery" && resolvedInput.enabled && !resolvedInput.discoveryPolicy) {
+			resolvedInput = { ...resolvedInput, discoveryPolicy: DISCOVERY_POLICY };
+		}
+		if (resolvedInput.kind !== "discovery" && !resolvedInput.applicationId)
 			throw new ORPCError("BAD_REQUEST", { message: "Choose an application." });
-		if (input.kind === "prepare" && !input.interviewId)
+		if (resolvedInput.kind === "prepare" && !resolvedInput.interviewId)
 			throw new ORPCError("BAD_REQUEST", { message: "Choose an interview round." });
-		if (input.kind === "prepare" && input.enabled) {
-			if (!input.aiProviderId)
+		if (resolvedInput.kind === "prepare" && resolvedInput.enabled) {
+			if (!resolvedInput.aiProviderId)
 				throw new ORPCError("BAD_REQUEST", { message: "Choose a tested AI provider for scheduled preparation." });
 			// Rechecked under the user lock before persistence below.
-		} else if (input.aiProviderId) {
+		} else if (resolvedInput.aiProviderId) {
 			// Any other schedule may name a connection too; it still has to be one of the account's own.
 			const [provider] = await db
 				.select({ id: tables.aiProvider.id })
 				.from(tables.aiProvider)
-				.where(and(eq(tables.aiProvider.id, input.aiProviderId), eq(tables.aiProvider.userId, userId)));
+				.where(and(eq(tables.aiProvider.id, resolvedInput.aiProviderId), eq(tables.aiProvider.userId, userId)));
 			if (!provider)
 				throw new ORPCError("NOT_FOUND", { message: "That AI provider no longer exists. Choose another provider." });
 		}
-		if (input.email) {
+		if (resolvedInput.email) {
 			const [owner] = await db
 				.select({ verified: tables.user.emailVerified })
 				.from(tables.user)
@@ -161,7 +170,7 @@ export const careerJobs = {
 						"Email reminders need a verified email address and email delivery on this server. Verify your email, or turn off email reminders.",
 				});
 		}
-		const { id, ...values } = input;
+		const { id, ...values } = resolvedInput;
 		let keepQueuedAt: Date | null = null;
 		return db.transaction(async (tx) => {
 			await lockUser(tx, userId);
@@ -604,33 +613,6 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 		return;
 	}
 	const managedDiscovery = managedDiscoveryAvailable();
-	if (schedule.kind === "discovery" && managedDiscovery && schedule.discoveryPolicy !== DISCOVERY_POLICY) {
-		await db.transaction(async (tx) => {
-			await lockUser(tx, job.userId);
-			await tx
-				.update(tables.careerSchedule)
-				.set({ enabled: false })
-				.where(
-					and(
-						eq(tables.careerSchedule.id, schedule.id),
-						or(
-							isNull(tables.careerSchedule.discoveryPolicy),
-							sql`${tables.careerSchedule.discoveryPolicy} <> ${DISCOVERY_POLICY}`,
-						),
-					),
-				);
-			await tx
-				.update(tables.careerJob)
-				.set({
-					status: "canceled",
-					lease: null,
-					leaseUntil: null,
-					error: "Review this discovery schedule to approve searches through SearXNG and Exa.",
-				})
-				.where(and(eq(tables.careerJob.id, job.id), eq(tables.careerJob.lease, job.lease ?? "")));
-		});
-		return;
-	}
 	if (schedule.kind === "prepare" && (!schedule.aiProviderId || !schedule.aiProviderVersion)) {
 		await db.transaction(async (tx) => {
 			await lockUser(tx, job.userId);
@@ -692,14 +674,44 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 		return;
 	}
 	let retrievalStatus = "ready";
-	const results =
-		schedule.kind === "discovery"
-			? await discover(job.userId, schedule.query).catch((error) => {
-					if (!managedDiscovery) throw error;
+	let results: Awaited<ReturnType<typeof discover>> = [];
+	if (schedule.kind === "discovery") {
+		if (managedDiscovery) {
+			const [profileRow] = await db
+				.select()
+				.from(tables.careerProfile)
+				.where(eq(tables.careerProfile.userId, job.userId));
+			const profile = careerProfileDataSchema.parse(profileRow?.data ?? {});
+			const normalizeQuery = (value: string) => value.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
+			const normalizedScheduleQuery = normalizeQuery(schedule.query);
+			const isProfileDigest =
+				!normalizedScheduleQuery ||
+				normalizedScheduleQuery === "matched roles" ||
+				normalizedScheduleQuery === normalizeQuery(defaultProfileDiscoveryQuery(profile));
+			if (isProfileDigest) {
+				const [fresh] = await db
+					.select({ key: tables.discoveryCache.key })
+					.from(tables.discoveryCache)
+					.where(
+						and(
+							eq(tables.discoveryCache.key, `discovery-profile-collect:${job.userId}`),
+							sql`${tables.discoveryCache.freshUntil} > now()`,
+						),
+					);
+				if (!fresh) {
+					const collected = await collectProfileDiscovery(job.userId, AbortSignal.timeout(90_000));
+					retrievalStatus = collected.status;
+				}
+			} else {
+				results = await discover(job.userId, schedule.query).catch(() => {
 					retrievalStatus = "deferred";
 					return [];
-				})
-			: [];
+				});
+			}
+		} else {
+			results = await discover(job.userId, schedule.query);
+		}
+	}
 	const matched =
 		schedule.kind === "discovery" && managedDiscovery
 			? await (await import("../job-feed/service")).jobFeedService.recommended(job.userId, { limit: 50 })

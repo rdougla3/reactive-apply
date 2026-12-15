@@ -1051,6 +1051,14 @@ msgstr "AI-udbydere er ikke tilgængelige på denne server, før ENCRYPTION_SECR
 msgid "AI providers couldn't be loaded. Reload to try again."
 msgstr "AI-udbydere kunne ikke indlæses. Genindlæs for at prøve igen."
 
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Alerts you when new roles match your preferences"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · Produktdesigner · Lisbon"
@@ -1138,6 +1146,10 @@ msgstr "Et andet af dine CV'er bruger denne adresse."
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Answers you draft for this job's form are kept here to copy."
 msgstr "Svar, du skriver til dette jobs formular, gemmes her, så du kan kopiere dem."
+
+#: src/features/career/preferences.tsx
+msgid "Any experience level"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Any tag"
@@ -1720,10 +1732,6 @@ msgstr "Tjek din e-mail"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "Kontrollér dine indtastninger, og prøv igen."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -3015,10 +3023,6 @@ msgstr "Forbindelsen til “{0}” er afbrudt."
 msgid "Discovery"
 msgstr "Jobsøgning"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Discovery filters"
-msgstr ""
-
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
 msgstr "Jobsøgning er slået fra."
@@ -3026,10 +3030,6 @@ msgstr "Jobsøgning er slået fra."
 #: src/features/today/screen.tsx
 msgid "Discovery is paused."
 msgstr "Jobsøgning er sat på pause."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Discovery preferences saved"
-msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
@@ -3428,8 +3428,8 @@ msgstr "Indtast din adgangskode, eller brug en passkey, før du sletter din kont
 msgid "Enter your password."
 msgstr "Indtast din adgangskode."
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Entry"
 msgstr ""
 
@@ -3457,12 +3457,16 @@ msgstr "Aktier"
 msgid "Every editing session is kept."
 msgstr "Hver redigeringssession gemmes."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Excluded keywords"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Excluded keywords, one per line"
 msgstr ""
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Executive"
 msgstr "Topleder"
 
@@ -3475,7 +3479,7 @@ msgstr ""
 msgid "Experience"
 msgstr "Erfaring"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -3589,10 +3593,6 @@ msgstr ""
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "Filtrér skabeloner"
-
-#: src/features/career/preferences.tsx
-msgid "Find new roles for me"
-msgstr "Find nye stillinger til mig"
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -4176,8 +4176,8 @@ msgstr "Indsigt"
 msgid "Interests"
 msgstr "Interesser"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Internship"
 msgstr "Praktik"
 
@@ -4295,10 +4295,6 @@ msgid "Its saved key is deleted."
 msgstr "Den gemte nøgle slettes."
 
 #: src/features/career/preferences.tsx
-msgid "Job boards and 12 company sites"
-msgstr "Jobportaler og 12 virksomhedswebsteder"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -4487,8 +4483,8 @@ msgstr "Læg teksten vandret. Roterede tekstforløb bliver ofte droppet eller fe
 msgid "Layout"
 msgstr "Layout"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Lead"
 msgstr ""
 
@@ -4869,6 +4865,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/preferences.tsx
+msgid "Matches openings from tracked boards and web search"
+msgstr ""
+
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/feed.tsx
 msgid "Matches: {0}"
@@ -4911,8 +4911,8 @@ msgstr "Beskedudkast"
 msgid "Messages"
 msgstr "Beskeder"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -7068,6 +7068,15 @@ msgstr "Højre"
 msgid "Role"
 msgstr "Stilling"
 
+#: src/features/career/preferences.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Role alerts"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Role discovery"
+msgstr "Stillingssøgning"
+
 #: src/features/job-feed/feed.tsx
 msgid "Role dismissed"
 msgstr ""
@@ -7085,10 +7094,6 @@ msgstr ""
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "Stillinger"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Roles, places and what matters to you. New roles are matched against them."
@@ -7187,10 +7192,6 @@ msgstr "Gem en ubeskyttet kopi uden adgangskode og uden rettighedsbegrænsninger
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save and prepare resume"
 msgstr "Gem og forbered CV"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/today/FlagMailEventSheet.tsx
 msgid "Save flag"
@@ -7309,10 +7310,6 @@ msgstr "Fortæl, hvad der skete, mens det er frisk i hukommelsen. Coachen gemmer
 msgid "Schedule"
 msgstr "Tidsplan"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -7325,7 +7322,6 @@ msgstr "Planlæg den"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "Planlagt arbejde er ikke tilgængeligt på denne server. Bed din serveradministrator om at konfigurere det."
 
-#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "Tidsplaner"
@@ -7475,8 +7471,8 @@ msgstr "Send til {label}?"
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "Sender opslaget og CV'et til {0}, som kan opkræve betaling"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Senior"
 msgstr "Senior"
 
@@ -7845,8 +7841,8 @@ msgstr "Stav måneden ud, som i \"Mar 2022\"."
 msgid "spoken"
 msgstr "talt"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Staff"
 msgstr ""
 
@@ -8716,7 +8712,11 @@ msgstr "Følg i Ansøgninger"
 msgid "Track your first job"
 msgstr "Spor dit første job"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Tracked ATS boards"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
@@ -9059,6 +9059,10 @@ msgstr "Brug latinske bogstaver a–z, tal og enkelte bindestreger."
 msgid "Use one column"
 msgstr "Brug én kolonne"
 
+#: src/features/career/preferences.tsx
+msgid "Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
 msgstr "Brug enkle overskrifter som \"Erfaring\", \"Uddannelse\" og \"Kompetencer\"."
@@ -9109,10 +9113,6 @@ msgstr "Bruges til at finde nye stillinger og vurdere match."
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "Brugernavn"
-
-#: src/features/career/preferences.tsx
-msgid "Uses this server's web-search connection"
-msgstr "Bruger denne servers websøgeforbindelse"
 
 #: src/features/public/ats-messages.ts
 msgid "Vary the openings so the section does not read as boilerplate."
@@ -9322,10 +9322,6 @@ msgstr "Hvor"
 #: src/features/applications/InsightsScreen.tsx
 msgid "Where replies came from"
 msgstr "Hvor svarene kom fra"
-
-#: src/features/career/preferences.tsx
-msgid "Where to look"
-msgstr "Hvor du kan lede"
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx

@@ -146,8 +146,6 @@ export function useSchedules() {
 	const toggle = (row: Schedule, enabled: boolean, open: (id: string) => void) => {
 		// A finished one-off reminder has nothing left to run: switching it on means picking a new time.
 		if (enabled && done(row) && new Date(row.nextRunAt).getTime() <= Date.now()) return open(row.id);
-		if (enabled && row.kind === "discovery" && webAccess?.discoveryManaged && row.discoveryPolicy !== "searxng-exa-v1")
-			return open(row.id);
 		// Turning a repeating schedule back on starts from its next future run, at the same time of day.
 		const nextRunAt =
 			enabled && row.intervalDays
@@ -156,7 +154,11 @@ export function useSchedules() {
 		save.mutate({
 			id: row.id,
 			kind: row.kind as Kind,
-			...(row.discoveryPolicy === "searxng-exa-v1" ? { discoveryPolicy: "searxng-exa-v1" as const } : {}),
+			...(webAccess?.discoveryManaged && row.kind === "discovery"
+				? { discoveryPolicy: "searxng-exa-v1" as const }
+				: row.discoveryPolicy === "searxng-exa-v1"
+					? { discoveryPolicy: "searxng-exa-v1" as const }
+					: {}),
 			applicationId: row.applicationId,
 			query: row.query,
 			interviewId: row.interviewId,
@@ -202,7 +204,7 @@ type Schedules = ReturnType<typeof useSchedules>;
 
 /** With nothing scheduled, the list is the three kinds a schedule can be, each a way to set one up. */
 const kinds = (): { kind: Kind; note: string }[] => [
-	{ kind: "discovery", note: t`Looks for new roles from your preferences` },
+	{ kind: "discovery", note: t`Alerts you in Today when new roles match your preferences` },
 	{ kind: "prepare", note: t`Writes a briefing before an interview` },
 	{ kind: "follow-up", note: t`Reminds you to follow up on an application` },
 ];

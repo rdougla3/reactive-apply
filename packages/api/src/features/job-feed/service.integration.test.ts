@@ -9,7 +9,11 @@ import { careerProfileDataSchema, careerProfileLegacySaveSchema } from "@reactiv
 import { normalizedJobPostingSchema } from "@reactive-resume/schema/job-feed";
 import { truncateCascade } from "../../test-database";
 
-const fixture = vi.hoisted(() => ({ enabled: false, db: undefined as ReturnType<typeof drizzle> | undefined }));
+const fixture = vi.hoisted(() => ({
+	enabled: false,
+	searxng: undefined as string | undefined,
+	db: undefined as ReturnType<typeof drizzle> | undefined,
+}));
 vi.mock("@reactive-resume/db/client", () => ({
 	get db() {
 		return fixture.db;
@@ -21,7 +25,9 @@ vi.mock("@reactive-resume/env/server", async (importOriginal) => {
 		...original,
 		env: new Proxy(original.env, {
 			get(target, key) {
-				return key === "DISCOVERY_ENABLED" ? fixture.enabled : Reflect.get(target, key);
+				if (key === "DISCOVERY_ENABLED") return fixture.enabled;
+				if (key === "WEB_SEARCH_SEARXNG_URL") return fixture.searxng ?? Reflect.get(target, key);
+				return Reflect.get(target, key);
 			},
 		}),
 	};
@@ -75,6 +81,7 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 	});
 	beforeEach(async () => {
 		fixture.enabled = false;
+		fixture.searxng = undefined;
 		await getDb().delete(tables.discoveryCache);
 		await truncateCascade(pool, ['"user"', "job_posting"]);
 		for (const id of ["alice", "bob"])
@@ -526,5 +533,74 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 		expect(await service.recommended("alice", { limit: 20 })).toHaveLength(0);
 		// Other users still see the public posting.
 		expect(await service.recommended("bob", { limit: 20 })).toHaveLength(1);
+	});
+
+	it("collects managed web postings directly from Career preferences without requiring an alert schedule", async () => {
+		await getDb()
+			.insert(tables.careerProfile)
+			.values({
+				userId: "alice",
+				data: careerProfileDataSchema.parse({
+					targetRoles: ["Distributed Systems Engineer"],
+					locations: ["Remote"],
+					maxOfficeDays: 0,
+				}),
+			})
+			.onConflictDoUpdate({
+				target: tables.careerProfile.userId,
+				set: {
+					data: careerProfileDataSchema.parse({
+						targetRoles: ["Distributed Systems Engineer"],
+						locations: ["Remote"],
+						maxOfficeDays: 0,
+					}),
+				},
+			});
+		fixture.enabled = true;
+		fixture.searxng = "http://searxng.internal:8080";
+		const discovery = await import("./discovery");
+		const collect = vi.spyOn(discovery, "collectProfileDiscovery").mockImplementation(async (userId) => {
+			await sync.ingestDiscoveredPosting(
+				"https://jobs.example.test/distributed-systems-engineer",
+				"Distributed Systems Engineer",
+				{
+					text: "Design distributed consensus services. Remote role.",
+					company: "Northwind Cloud",
+					page: {
+						role: "Distributed Systems Engineer",
+						company: "Northwind Cloud",
+						location: "Remote",
+						description: "Design distributed consensus services. Remote role.",
+						language: "en",
+						closesAt: "",
+						publishedAt: new Date().toISOString(),
+					},
+				},
+				new Date().toISOString(),
+				"searxng",
+			);
+			await getDb()
+				.insert(tables.discoveryCache)
+				.values({
+					key: `discovery-profile-collect:${userId}`,
+					userId,
+					value: { ingested: 1 },
+					freshUntil: new Date(Date.now() + 3_600_000),
+					staleUntil: new Date(Date.now() + 86_400_000),
+				});
+			return { status: "ready" as const, ingested: 1 };
+		});
+		try {
+			const { maintainDiscovery } = await import("./maintenance");
+			await maintainDiscovery();
+			expect(collect).toHaveBeenCalledWith("alice", expect.any(AbortSignal));
+			expect((await service.recommended("alice", { limit: 10 })).map((row) => row.company)).toContain(
+				"Northwind Cloud",
+			);
+		} finally {
+			collect.mockRestore();
+			fixture.enabled = false;
+			fixture.searxng = undefined;
+		}
 	});
 });

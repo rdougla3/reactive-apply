@@ -1051,6 +1051,14 @@ msgstr "Nhà cung cấp AI không khả dụng trên máy chủ này cho đến 
 msgid "AI providers couldn't be loaded. Reload to try again."
 msgstr "Không thể tải nhà cung cấp AI. Hãy tải lại để thử lại."
 
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Alerts you when new roles match your preferences"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · Nhà thiết kế sản phẩm · Lisbon"
@@ -1138,6 +1146,10 @@ msgstr "Một bản lý lịch khác của bạn sử dụng địa chỉ này."
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Answers you draft for this job's form are kept here to copy."
 msgstr "Bản nháp câu trả lời cho biểu mẫu của việc này được lưu ở đây để sao chép."
+
+#: src/features/career/preferences.tsx
+msgid "Any experience level"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Any tag"
@@ -1720,10 +1732,6 @@ msgstr "Kiểm tra email của bạn"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "Kiểm tra dữ liệu và thử lại."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -3015,10 +3023,6 @@ msgstr "Đã ngắt kết nối “{0}”."
 msgid "Discovery"
 msgstr "Khám phá"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Discovery filters"
-msgstr ""
-
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
 msgstr "Khám phá đã tắt."
@@ -3026,10 +3030,6 @@ msgstr "Khám phá đã tắt."
 #: src/features/today/screen.tsx
 msgid "Discovery is paused."
 msgstr "Khám phá đang tạm dừng."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Discovery preferences saved"
-msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
@@ -3428,8 +3428,8 @@ msgstr "Nhập mật khẩu hoặc dùng khóa truy cập trước khi xóa tài
 msgid "Enter your password."
 msgstr "Hãy nhập mật khẩu của bạn."
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Entry"
 msgstr ""
 
@@ -3457,12 +3457,16 @@ msgstr "Cổ phần"
 msgid "Every editing session is kept."
 msgstr "Mọi phiên chỉnh sửa được giữ lại."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Excluded keywords"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Excluded keywords, one per line"
 msgstr ""
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Executive"
 msgstr "Điều hành"
 
@@ -3475,7 +3479,7 @@ msgstr ""
 msgid "Experience"
 msgstr "Kinh nghiệm"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -3589,10 +3593,6 @@ msgstr ""
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "Lọc mẫu"
-
-#: src/features/career/preferences.tsx
-msgid "Find new roles for me"
-msgstr "Tìm vị trí mới cho tôi"
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -4176,8 +4176,8 @@ msgstr "Thông tin chi tiết"
 msgid "Interests"
 msgstr "Sở thích"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Internship"
 msgstr "Thực tập"
 
@@ -4295,10 +4295,6 @@ msgid "Its saved key is deleted."
 msgstr "Khóa đã lưu sẽ bị xóa."
 
 #: src/features/career/preferences.tsx
-msgid "Job boards and 12 company sites"
-msgstr "Trang tìm việc và 12 trang công ty"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -4487,8 +4483,8 @@ msgstr "Trình bày văn bản theo chiều ngang. Các đoạn bị xoay thư�
 msgid "Layout"
 msgstr "Bố cục"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Lead"
 msgstr ""
 
@@ -4869,6 +4865,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/preferences.tsx
+msgid "Matches openings from tracked boards and web search"
+msgstr ""
+
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/feed.tsx
 msgid "Matches: {0}"
@@ -4911,8 +4911,8 @@ msgstr "Bản nháp tin nhắn"
 msgid "Messages"
 msgstr "Tin nhắn"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -7068,6 +7068,15 @@ msgstr "Phải"
 msgid "Role"
 msgstr "Vị trí"
 
+#: src/features/career/preferences.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Role alerts"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Role discovery"
+msgstr "Tìm vị trí"
+
 #: src/features/job-feed/feed.tsx
 msgid "Role dismissed"
 msgstr ""
@@ -7085,10 +7094,6 @@ msgstr ""
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "Vị trí"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Roles, places and what matters to you. New roles are matched against them."
@@ -7187,10 +7192,6 @@ msgstr "Lưu một bản không bảo vệ, không mật khẩu và không hạn
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save and prepare resume"
 msgstr "Lưu và chuẩn bị sơ yếu lý lịch"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/today/FlagMailEventSheet.tsx
 msgid "Save flag"
@@ -7309,10 +7310,6 @@ msgstr "Kể lại chuyện vừa xảy ra khi còn nhớ rõ. Người hướng
 msgid "Schedule"
 msgstr "Lịch chạy"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -7325,7 +7322,6 @@ msgstr "Lên lịch"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "Công việc theo lịch không khả dụng trên máy chủ này. Hãy yêu cầu quản trị viên máy chủ cấu hình."
 
-#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "Lịch trình"
@@ -7475,8 +7471,8 @@ msgstr "Gửi đến {label}?"
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "Gửi tin và CV đến {0}, nơi có thể tính phí"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Senior"
 msgstr "Senior"
 
@@ -7845,8 +7841,8 @@ msgstr "Viết đầy đủ tên tháng, chẳng hạn \"Tháng 3 năm 2022\"."
 msgid "spoken"
 msgstr "đã nói"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Staff"
 msgstr ""
 
@@ -8716,7 +8712,11 @@ msgstr "Theo dõi trong Hồ sơ ứng tuyển"
 msgid "Track your first job"
 msgstr "Theo dõi công việc đầu tiên của bạn"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Tracked ATS boards"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
@@ -9059,6 +9059,10 @@ msgstr "Sử dụng chữ cái Latinh a–z, số và dấu gạch ngang đơn."
 msgid "Use one column"
 msgstr "Sử dụng một cột"
 
+#: src/features/career/preferences.tsx
+msgid "Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
 msgstr "Sử dụng tiêu đề đơn giản như \"Kinh nghiệm\", \"Giáo dục\" và \"Kỹ năng\"."
@@ -9109,10 +9113,6 @@ msgstr "Dùng tìm vị trí mới và đánh giá độ phù hợp."
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "Tên người dùng"
-
-#: src/features/career/preferences.tsx
-msgid "Uses this server's web-search connection"
-msgstr "Dùng kết nối tìm web của máy chủ này"
 
 #: src/features/public/ats-messages.ts
 msgid "Vary the openings so the section does not read as boilerplate."
@@ -9322,10 +9322,6 @@ msgstr "Ở đâu"
 #: src/features/applications/InsightsScreen.tsx
 msgid "Where replies came from"
 msgstr "Hồi âm đến từ đâu"
-
-#: src/features/career/preferences.tsx
-msgid "Where to look"
-msgstr "Nên tìm ở đâu"
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx

@@ -1,9 +1,7 @@
-import type { CareerProfileData } from "@reactive-resume/schema/career";
 import { t } from "@lingui/core/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Linking, View } from "react-native";
-import { parseDiscoverySettings } from "@reactive-resume/schema/job-feed";
 import { client } from "@/api/client";
 import { getAccountScope, useSession } from "@/auth/session";
 import { Button, Chip, PushScreen, SectionHeading, Text, TextField, showToast } from "@/ui";
@@ -12,11 +10,6 @@ export function ApplicantSettingsScreen() {
 	const scope = getAccountScope();
 	const cache = useQueryClient();
 	const session = useSession();
-	const profile = useQuery({
-		queryKey: ["applicant-profile", scope],
-		queryFn: () => client.career.profile(undefined, { context: { scope: scope ?? undefined } }),
-		enabled: Boolean(scope),
-	});
 	const connections = useQuery({
 		queryKey: ["applicant-mail", scope],
 		queryFn: () => client.mailSync.listConnections({}, { context: { scope: scope ?? undefined } }),
@@ -62,7 +55,7 @@ export function ApplicantSettingsScreen() {
 		},
 		onError: failure,
 	});
-	const error = profile.isError || connections.isError || status.isError;
+	const error = connections.isError || status.isError;
 	return (
 		<PushScreen title={t`Applicant integrations`}>
 			{error && (
@@ -151,78 +144,6 @@ export function ApplicantSettingsScreen() {
 				/>
 				<Text>{t`Manage browser push alerts in the browser where you want to receive them.`}</Text>
 			</View>
-			{profile.data && <NativeDiscovery initial={profile.data} />}
 		</PushScreen>
-	);
-}
-
-type NativeDiscoveryProps = { initial: CareerProfileData };
-function NativeDiscovery({ initial }: NativeDiscoveryProps) {
-	const scope = getAccountScope();
-	const cache = useQueryClient();
-	const [excluded, setExcluded] = useState(initial.excludedKeywords.join("\n"));
-	const [boards, setBoards] = useState(initial.trackedAtsBoards.map((b) => `${b.provider}:${b.slug}`).join("\n"));
-	const [levels, setLevels] = useState<string[]>(initial.experienceLevels);
-	const save = useMutation({
-		mutationFn: () =>
-			client.career.updateProfile(parseDiscoverySettings(excluded, levels, boards), {
-				context: { scope: scope ?? undefined },
-			}),
-		onSuccess: async () => {
-			await cache.invalidateQueries();
-			showToast({ message: t`Discovery preferences saved` });
-		},
-		onError: () =>
-			showToast({
-				message: t`Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line.`,
-			}),
-	});
-	const options = [
-		["internship", t`Internship`],
-		["entry", t`Entry`],
-		["mid", t`Mid-level`],
-		["senior", t`Senior`],
-		["staff", t`Staff`],
-		["lead", t`Lead`],
-		["executive", t`Executive`],
-	] as const;
-	return (
-		<>
-			<SectionHeading title={t`Job discovery filters`} />
-			<View style={{ padding: 24, gap: 12 }}>
-				<TextField
-					label={t`Excluded keywords, one per line`}
-					multiline
-					value={excluded}
-					maxLength={6030}
-					onChangeText={setExcluded}
-				/>
-				<Text>{t`Experience levels`}</Text>
-				<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-					{options.map(([level, label]) => (
-						<Chip
-							key={level}
-							label={label}
-							on={levels.includes(level)}
-							onPress={() => setLevels(levels.includes(level) ? levels.filter((v) => v !== level) : [...levels, level])}
-						/>
-					))}
-				</View>
-				<TextField
-					label={t`Tracked ATS boards, one provider:company per line`}
-					multiline
-					value={boards}
-					maxLength={3000}
-					onChangeText={setBoards}
-				/>
-				<Text>{t`Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible.`}</Text>
-				<Button
-					label={t`Save discovery filters`}
-					tone="primary"
-					disabled={save.isPending}
-					onPress={() => save.mutate()}
-				/>
-			</View>
-		</>
 	);
 }

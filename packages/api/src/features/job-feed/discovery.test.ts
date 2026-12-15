@@ -16,6 +16,7 @@ vi.mock("@reactive-resume/db/client", () => ({
 			const chain = {
 				from: () => chain,
 				innerJoin: () => chain,
+				leftJoin: () => chain,
 				where: () =>
 					Object.assign(Promise.resolve([{ data: { targetRoles: ["Engineer"], locations: [] } }]), {
 						limit: async () => (mocks.active ? [{ id: "approved-schedule" }] : []),
@@ -81,7 +82,7 @@ it("keeps custom query cache entries private and clean-empty results at six hour
 	expect(ttl([])).toBe(6 * 3_600_000);
 	expect(ttl([{}])).toBe(86_400_000);
 });
-it("checks active recipient approval before any external search", async () => {
+it("checks active account eligibility before any external search", async () => {
 	mocks.active = false;
 	await expect(discoverySearch("alice", "Engineer", scope, signal())).rejects.toMatchObject({ reason: "unavailable" });
 	expect(mocks.search).not.toHaveBeenCalled();

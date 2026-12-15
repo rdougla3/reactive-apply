@@ -4,6 +4,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import { View } from "react-native";
 import { careerProfileUpdateSchema } from "@reactive-resume/schema/career";
+import { parseDiscoverySettings } from "@reactive-resume/schema/job-feed";
 import { priorityItems, movePriority } from "./model";
 import { ResourceState, useCareerLeaveGuard } from "./shared";
 import {
@@ -50,8 +51,13 @@ function PreferencesContent() {
 					? (query.data?.maxOfficeDays?.toString() ?? "")
 					: edit === "pay"
 						? (query.data?.minBase.amount?.toString() ?? "")
-						: "",
+						: edit === "excluded"
+							? (query.data?.excludedKeywords.join("\n") ?? "")
+							: edit === "boards"
+								? (query.data?.trackedAtsBoards.map((board) => `${board.provider}:${board.slug}`).join("\n") ?? "")
+								: "",
 	);
+	const [levels, setLevels] = useState<string[]>(() => query.data?.experienceLevels ?? []);
 	const [failure, setFailure] = useState<string | null>(null);
 	const [saving, setSaving] = useState(false);
 	const profile = query.data;
@@ -90,8 +96,13 @@ function PreferencesContent() {
 					? (profile?.maxOfficeDays?.toString() ?? "")
 					: edit === "pay"
 						? (profile?.minBase.amount?.toString() ?? "")
-						: "";
-	const guard = useCareerLeaveGuard(!!edit && value !== initialValue);
+						: edit === "excluded"
+							? (profile?.excludedKeywords.join("\n") ?? "")
+							: edit === "boards"
+								? (profile?.trackedAtsBoards.map((board) => `${board.provider}:${board.slug}`).join("\n") ?? "")
+								: "";
+	const levelsDirty = edit === "levels" && JSON.stringify(levels) !== JSON.stringify(profile?.experienceLevels ?? []);
+	const guard = useCareerLeaveGuard(!!edit && (levelsDirty || (edit !== "levels" && value !== initialValue)));
 	const open = (key: string, _initial: string) => {
 		setFailure(null);
 		router.push({ pathname: "/career/knowledge/preferences", params: { edit: key } });
@@ -121,6 +132,30 @@ function PreferencesContent() {
 			}
 			patch = { minBase: { ...profile.minBase, amount: value === "" ? null : Number(value) } };
 		}
+		if (edit === "levels") {
+			try {
+				patch = { experienceLevels: parseDiscoverySettings("", levels, "").experienceLevels };
+			} catch {
+				setFailure(t`Check your entries and try again.`);
+				return;
+			}
+		}
+		if (edit === "excluded") {
+			try {
+				patch = { excludedKeywords: parseDiscoverySettings(value, profile.experienceLevels, "").excludedKeywords };
+			} catch {
+				setFailure(t`Check your entries and try again.`);
+				return;
+			}
+		}
+		if (edit === "boards") {
+			try {
+				patch = { trackedAtsBoards: parseDiscoverySettings("", profile.experienceLevels, value).trackedAtsBoards };
+			} catch {
+				setFailure(t`Use one greenhouse:company, lever:company, or ashby:company board per line.`);
+				return;
+			}
+		}
 		const parsed = careerProfileUpdateSchema.safeParse(patch);
 		if (!parsed.success) {
 			setFailure(t`Check your entries and try again.`);
@@ -137,11 +172,34 @@ function PreferencesContent() {
 			setSaving(false);
 		}
 	};
+	const levelOptions = [
+		["internship", t`Internship`],
+		["entry", t`Entry`],
+		["mid", t`Mid-level`],
+		["senior", t`Senior`],
+		["staff", t`Staff`],
+		["lead", t`Lead`],
+		["executive", t`Executive`],
+	] as const;
 	if (edit)
 		return (
 			<PushScreen
 				overlay={guard.confirmation}
-				title={edit === "roles" ? t`Roles` : edit === "places" ? t`Places` : edit === "work" ? t`Work` : t`Pay`}
+				title={
+					edit === "roles"
+						? t`Roles`
+						: edit === "places"
+							? t`Places`
+							: edit === "work"
+								? t`Work`
+								: edit === "pay"
+									? t`Pay`
+									: edit === "levels"
+										? t`Experience levels`
+										: edit === "excluded"
+											? t`Excluded keywords`
+											: t`Tracked ATS boards`
+				}
 				footer={
 					<FooterBar>
 						<Button
@@ -156,20 +214,40 @@ function PreferencesContent() {
 				}
 			>
 				<View style={{ padding: 24, gap: 20 }}>
-					<TextField
-						label={
-							edit === "roles"
-								? t`Target roles, separated by commas`
-								: edit === "places"
-									? t`Places, separated by commas`
-									: edit === "work"
-										? t`Maximum office days a week`
-										: t`Minimum base salary`
-						}
-						value={value}
-						onChangeText={setValue}
-						keyboardType={edit === "pay" || edit === "work" ? "number-pad" : "default"}
-					/>
+					{edit === "levels" ? (
+						<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+							{levelOptions.map(([level, label]) => (
+								<Chip
+									key={level}
+									label={label}
+									on={levels.includes(level)}
+									onPress={() =>
+										setLevels(levels.includes(level) ? levels.filter((item) => item !== level) : [...levels, level])
+									}
+								/>
+							))}
+						</View>
+					) : (
+						<TextField
+							label={
+								edit === "roles"
+									? t`Target roles, separated by commas`
+									: edit === "places"
+										? t`Places, separated by commas`
+										: edit === "work"
+											? t`Maximum office days a week`
+											: edit === "pay"
+												? t`Minimum base salary`
+												: edit === "excluded"
+													? t`Excluded keywords, one per line`
+													: t`Tracked ATS boards, one provider:company per line`
+							}
+							multiline={edit === "excluded" || edit === "boards"}
+							value={value}
+							onChangeText={setValue}
+							keyboardType={edit === "pay" || edit === "work" ? "number-pad" : "default"}
+						/>
+					)}
 					{edit === "roles" ? (
 						suggested && suggested.every((role) => chosen.includes(role.toLowerCase())) ? (
 							<Text variant="ui" color="ink3">{t`You already have every role your resume suggests.`}</Text>
@@ -262,21 +340,52 @@ function PreferencesContent() {
 								onPress={() => router.push("/career/knowledge/priorities")}
 							/>
 						</View>
+						<SectionHeading title={t`Job discovery filters`} />
+						<ListRow
+							top
+							title={t`Experience levels`}
+							secondary={
+								profile.experienceLevels.length > 0
+									? levelOptions
+											.filter(([key]) => profile.experienceLevels.includes(key))
+											.map(([, label]) => label)
+											.join(", ")
+									: t`Any experience level`
+							}
+							trailing="caret"
+							onPress={() => open("levels", "")}
+						/>
+						<ListRow
+							title={t`Excluded keywords`}
+							secondary={profile.excludedKeywords.join(", ")}
+							trailing="caret"
+							onPress={() => open("excluded", profile.excludedKeywords.join("\n"))}
+						/>
+						<ListRow
+							title={t`Tracked ATS boards`}
+							secondary={profile.trackedAtsBoards.map((board) => `${board.provider}:${board.slug}`).join(", ")}
+							trailing="caret"
+							last
+							onPress={() =>
+								open("boards", profile.trackedAtsBoards.map((board) => `${board.provider}:${board.slug}`).join("\n"))
+							}
+						/>
 						<SectionHeading title={t`Discovery`} />
 						<ListRow
-							title={t`Find new roles for me`}
+							top
+							title={t`Role discovery`}
+							secondary={t`Matches openings from tracked boards and web search`}
+							trailing="caret"
+							onPress={() => router.push("/roles")}
+						/>
+						<ListRow
+							title={t`Role alerts`}
 							secondary={
 								backend.kind === "fake"
 									? t`07:00 Berlin · Work OpenAI · may charge`
-									: t`Uses this server's web-search connection`
+									: t`Alerts you when new roles match your preferences`
 							}
 							trailing={<Switch value={!!discovery?.enabled} interactive={false} />}
-							onPress={() => router.push(`/career/schedules/${discovery?.id ?? "new"}`)}
-						/>
-						<ListRow
-							title={t`Where to look`}
-							secondary={backend.kind === "fake" ? t`Job boards and 12 company sites` : profile.locations.join(" · ")}
-							trailing="caret"
 							last
 							onPress={() => router.push(`/career/schedules/${discovery?.id ?? "new"}`)}
 						/>

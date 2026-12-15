@@ -1,9 +1,7 @@
-import type { CareerProfileData } from "@reactive-resume/schema/career";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useState } from "react";
-import { parseDiscoverySettings } from "@reactive-resume/schema/job-feed";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Input } from "@reactive-resume/ui/components/input";
 import { Switch } from "@reactive-resume/ui/components/switch";
@@ -16,111 +14,7 @@ import { toastError } from "@/libs/error-message";
 import { client, orpc } from "@/libs/orpc/client";
 
 export function ApplicantIntegrations() {
-	const profile = useQuery(orpc.career.profile.queryOptions());
-	return (
-		<>
-			<MailSettings />
-			<SettingsSection title={<Trans>Job discovery filters</Trans>}>
-				{profile.isError ? (
-					<CareerLoadError onRetry={() => void profile.refetch()} />
-				) : profile.isPending ? (
-					<p>
-						<Trans>Loading…</Trans>
-					</p>
-				) : (
-					<DiscoverySettingsForm initial={profile.data} />
-				)}
-			</SettingsSection>
-		</>
-	);
-}
-
-type DiscoverySettingsFormProps = { initial: CareerProfileData };
-function DiscoverySettingsForm({ initial }: DiscoverySettingsFormProps) {
-	const [excluded, setExcluded] = useState(initial.excludedKeywords.join("\n"));
-	const [boards, setBoards] = useState(initial.trackedAtsBoards.map((b) => `${b.provider}:${b.slug}`).join("\n"));
-	const [levels, setLevels] = useState<string[]>(initial.experienceLevels);
-	const cache = useQueryClient();
-	const save = useMutation({
-		...orpc.career.updateProfile.mutationOptions(),
-		onSuccess: async () => {
-			await Promise.all([
-				cache.invalidateQueries({ queryKey: orpc.career.profile.key() }),
-				cache.invalidateQueries({ queryKey: orpc.jobFeed.key() }),
-			]);
-			toast.add({ description: t`Discovery preferences saved` });
-		},
-		onError: (error) => toastError(error, t`Couldn't save discovery preferences. Try again.`),
-	});
-	const options: [string, string][] = [
-		["internship", t`Internship`],
-		["entry", t`Entry`],
-		["mid", t`Mid-level`],
-		["senior", t`Senior`],
-		["staff", t`Staff`],
-		["lead", t`Lead`],
-		["executive", t`Executive`],
-	];
-	return (
-		<form
-			className="grid gap-4"
-			onSubmit={(event) => {
-				event.preventDefault();
-				try {
-					save.mutate(parseDiscoverySettings(excluded, levels, boards));
-				} catch {
-					toast.add({
-						description: t`Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line.`,
-					});
-				}
-			}}
-		>
-			<label className="grid gap-2 text-sm">
-				<Trans>Excluded keywords, one per line</Trans>
-				<textarea
-					className="min-h-24 rounded-md border border-line bg-surface p-3"
-					maxLength={6030}
-					value={excluded}
-					onChange={(e) => setExcluded(e.target.value)}
-				/>
-			</label>
-			<fieldset>
-				<legend className="mb-2 text-sm">
-					<Trans>Experience levels</Trans>
-				</legend>
-				<div className="flex flex-wrap gap-3">
-					{options.map(([value, label]) => (
-						<label key={value} className="flex items-center gap-2 text-sm">
-							<input
-								type="checkbox"
-								checked={levels.includes(value)}
-								onChange={(e) => setLevels(e.target.checked ? [...levels, value] : levels.filter((v) => v !== value))}
-							/>
-							{label}
-						</label>
-					))}
-				</div>
-			</fieldset>
-			<label className="grid gap-2 text-sm">
-				<Trans>Tracked ATS boards, one provider:company per line</Trans>
-				<textarea
-					className="min-h-24 rounded-md border border-line bg-surface p-3"
-					maxLength={3000}
-					value={boards}
-					onChange={(e) => setBoards(e.target.value)}
-				/>
-			</label>
-			<p className="text-sm text-ink-3">
-				<Trans>
-					Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and
-					compensation stay visible.
-				</Trans>
-			</p>
-			<Button type="submit" className="justify-self-start" disabled={save.isPending}>
-				<Trans>Save discovery filters</Trans>
-			</Button>
-		</form>
-	);
+	return <MailSettings />;
 }
 
 function MailSettings() {
