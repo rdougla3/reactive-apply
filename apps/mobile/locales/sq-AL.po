@@ -1051,6 +1051,14 @@ msgstr "Ofruesit e AI nuk janë të disponueshëm në këtë server derisa të c
 msgid "AI providers couldn't be loaded. Reload to try again."
 msgstr "Ofruesit e AI nuk mund të ngarkoheshin. Ringarko për të provuar sërish."
 
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Alerts you when new roles match your preferences"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · Projektues produkti · Lisbon"
@@ -1138,6 +1146,10 @@ msgstr "Një tjetër nga CV-të tuaja përdor këtë adresë."
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Answers you draft for this job's form are kept here to copy."
 msgstr "Përgjigjet që hartoni për formularin e kësaj pune ruhen këtu për kopjim."
+
+#: src/features/career/preferences.tsx
+msgid "Any experience level"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Any tag"
@@ -1720,10 +1732,6 @@ msgstr "Kontrolloni email-in"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "Kontrolloni të dhënat dhe provoni sërish."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -3015,10 +3023,6 @@ msgstr "U shkëput “{0}”."
 msgid "Discovery"
 msgstr "Zbulimi"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Discovery filters"
-msgstr ""
-
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
 msgstr "Zbulimi është i fikur."
@@ -3026,10 +3030,6 @@ msgstr "Zbulimi është i fikur."
 #: src/features/today/screen.tsx
 msgid "Discovery is paused."
 msgstr "Zbulimi është pezulluar."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Discovery preferences saved"
-msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
@@ -3428,8 +3428,8 @@ msgstr "Futni fjalëkalimin ose përdorni një passkey para se të fshini llogar
 msgid "Enter your password."
 msgstr "Vendosni fjalëkalimin tuaj."
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Entry"
 msgstr ""
 
@@ -3457,12 +3457,16 @@ msgstr "Aksione"
 msgid "Every editing session is kept."
 msgstr "Çdo seancë redaktimi ruhet."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Excluded keywords"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Excluded keywords, one per line"
 msgstr ""
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Executive"
 msgstr "Drejtues"
 
@@ -3475,7 +3479,7 @@ msgstr ""
 msgid "Experience"
 msgstr "Eksperienca"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -3589,10 +3593,6 @@ msgstr ""
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "Filtro shabllonet"
-
-#: src/features/career/preferences.tsx
-msgid "Find new roles for me"
-msgstr "Gjej pozicione të reja për mua"
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -4176,8 +4176,8 @@ msgstr "Vështrime"
 msgid "Interests"
 msgstr "Interesa"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Internship"
 msgstr "Praktikë"
 
@@ -4295,10 +4295,6 @@ msgid "Its saved key is deleted."
 msgstr "Çelësi i ruajtur fshihet."
 
 #: src/features/career/preferences.tsx
-msgid "Job boards and 12 company sites"
-msgstr "Portale pune dhe 12 faqe kompanish"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -4487,8 +4483,8 @@ msgstr "Vendoseni tekstin horizontalisht. Pjesët e rrotulluara shpesh hiqen ose
 msgid "Layout"
 msgstr "Faqosja"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Lead"
 msgstr ""
 
@@ -4869,6 +4865,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/preferences.tsx
+msgid "Matches openings from tracked boards and web search"
+msgstr ""
+
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/feed.tsx
 msgid "Matches: {0}"
@@ -4911,8 +4911,8 @@ msgstr "Draft mesazhi"
 msgid "Messages"
 msgstr "Mesazhet"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -7068,6 +7068,15 @@ msgstr "E drejta"
 msgid "Role"
 msgstr "Pozicioni"
 
+#: src/features/career/preferences.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Role alerts"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Role discovery"
+msgstr "Kërkimi i pozicioneve"
+
 #: src/features/job-feed/feed.tsx
 msgid "Role dismissed"
 msgstr ""
@@ -7085,10 +7094,6 @@ msgstr ""
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "Rolet"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Roles, places and what matters to you. New roles are matched against them."
@@ -7187,10 +7192,6 @@ msgstr "Ruani një kopje të pambrojtur, pa fjalëkalim dhe pa kufizime lejesh."
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save and prepare resume"
 msgstr "Ruani dhe përgatitni rezyme"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/today/FlagMailEventSheet.tsx
 msgid "Save flag"
@@ -7309,10 +7310,6 @@ msgstr "Tregoni çfarë ndodhi sa e keni ende të freskët. Këshilluesi ruan fa
 msgid "Schedule"
 msgstr "Orari"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -7325,7 +7322,6 @@ msgstr "Planifikoje"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "Puna e planifikuar nuk ofrohet në këtë server. Kërkojini administratorit të serverit ta konfigurojë."
 
-#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "Oraret"
@@ -7475,8 +7471,8 @@ msgstr "Të dërgohet te {label}?"
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "Dërgon shpalljen dhe CV-në te {0}, që mund të faturojë"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Senior"
 msgstr "Senior"
 
@@ -7845,8 +7841,8 @@ msgstr "Shkruani muajin me shkronja, si në \"Mar 2022\"."
 msgid "spoken"
 msgstr "me zë"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Staff"
 msgstr ""
 
@@ -8716,7 +8712,11 @@ msgstr "Ndiqe te Aplikimet"
 msgid "Track your first job"
 msgstr "Ndiqni punën tuaj të parë"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Tracked ATS boards"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
@@ -9059,6 +9059,10 @@ msgstr "Përdorni shkronja latine a–z, numra dhe viza të vetme."
 msgid "Use one column"
 msgstr "Përdorni një kolonë"
 
+#: src/features/career/preferences.tsx
+msgid "Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
 msgstr "Përdorni tituj të thjeshtë si \"Experience\", \"Education\" dhe \"Skills\"."
@@ -9109,10 +9113,6 @@ msgstr "Për gjetjen e pozicioneve të reja dhe vlerësimin e përshtatshmëris�
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "Emri i përdoruesit"
-
-#: src/features/career/preferences.tsx
-msgid "Uses this server's web-search connection"
-msgstr "Përdor lidhjen e kërkimit në ueb të këtij serveri"
 
 #: src/features/public/ats-messages.ts
 msgid "Vary the openings so the section does not read as boilerplate."
@@ -9322,10 +9322,6 @@ msgstr "Ku"
 #: src/features/applications/InsightsScreen.tsx
 msgid "Where replies came from"
 msgstr "Nga erdhën përgjigjet"
-
-#: src/features/career/preferences.tsx
-msgid "Where to look"
-msgstr "Ku të kërkoni"
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx

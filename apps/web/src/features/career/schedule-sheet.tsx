@@ -180,9 +180,6 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 				? rollForward(new Date(existing.nextRunAt), existing.intervalDays, timeZone, now)
 				: new Date(existing.nextRunAt)
 			: fromZoned(toZoned(new Date(now.getTime() + 86_400_000), timeZone).date, "08:00", timeZone);
-		const needsPolicyReview = Boolean(
-			existing?.kind === "discovery" && webAccess?.discoveryManaged && existing.discoveryPolicy !== "searxng-exa-v1",
-		);
 		const initial: Draft = {
 			kind: existing ? (existing.kind as Kind) : (KINDS.find((item) => item === kind) ?? "discovery"),
 			query:
@@ -194,7 +191,7 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 			lead: (existing?.lead as Lead | null) ?? firstLeadAhead(upcoming[0]?.start, timeZone, now),
 			aiProviderId: providers.find((provider) => provider.id === existing?.aiProviderId)?.id ?? providers[0]?.id ?? "",
 			applicationId: existing?.applicationId ?? applicationId ?? open[0]?.id ?? "",
-			enabled: needsPolicyReview ? true : (existing?.enabled ?? true),
+			enabled: existing?.enabled ?? true,
 			email: existing?.email ?? false,
 		};
 		setForm({ target: shown, existing, initial, draft: initial, touched: {}, submitted: false, discarding: false });
@@ -596,33 +593,24 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 								</div>
 							)}
 							{draft.kind === "discovery" && (
-								<>
-									{form?.existing?.kind === "discovery" &&
-										webAccess?.discoveryManaged &&
-										form.existing.discoveryPolicy !== "searxng-exa-v1" && (
-											<p role="status" className="text-xs text-warn-text">
-												<Trans>Review SearXNG and Exa sharing below, then save to resume this schedule.</Trans>
-											</p>
-										)}
-									<p className="text-xs/4 text-ink-3">
-										{webAccess?.discoveryManaged ? (
-											<Trans>
-												Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting
-												URLs are shared. Matches appear in Today.
-											</Trans>
-										) : searchService ? (
-											<Trans>
-												Searches through {searchService}, which may charge. Your resume and Knowledge are not sent.
-												Results wait in Today; nothing is applied for or created.
-											</Trans>
-										) : (
-											<Trans>
-												Searches through your web search service, which may charge. Your resume and Knowledge are not
-												sent. Results wait in Today; nothing is applied for or created.
-											</Trans>
-										)}
-									</p>
-								</>
+								<p className="text-xs/4 text-ink-3">
+									{webAccess?.discoveryManaged ? (
+										<Trans>
+											Roles collects matching openings automatically from your preferences. This schedule delivers new
+											matches to Today (and optional email) on your chosen cadence.
+										</Trans>
+									) : searchService ? (
+										<Trans>
+											Searches through {searchService}, which may charge. Your resume and Knowledge are not sent.
+											Results wait in Today; nothing is applied for or created.
+										</Trans>
+									) : (
+										<Trans>
+											Searches through your web search service, which may charge. Your resume and Knowledge are not
+											sent. Results wait in Today; nothing is applied for or created.
+										</Trans>
+									)}
+								</p>
 							)}
 						</Swap>
 

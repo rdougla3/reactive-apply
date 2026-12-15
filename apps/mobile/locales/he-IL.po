@@ -1051,6 +1051,14 @@ msgstr "ספקי בינה מלאכותית אינם זמינים בשרת זה �
 msgid "AI providers couldn't be loaded. Reload to try again."
 msgstr "לא ניתן היה לטעון ספקי AI. טען מחדש כדי לנסות שוב."
 
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Alerts you when new roles match your preferences"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · עיצוב מוצר · Lisbon"
@@ -1138,6 +1146,10 @@ msgstr "קורות חיים אחרים שלך משתמש בכתובת זו."
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Answers you draft for this job's form are kept here to copy."
 msgstr "תשובות שנוסחו לטופס של המשרה הזו נשמרות כאן להעתקה."
+
+#: src/features/career/preferences.tsx
+msgid "Any experience level"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Any tag"
@@ -1720,10 +1732,6 @@ msgstr "בדוק את הדוא\"ל שלך"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "יש לבדוק את הנתונים ולנסות שוב."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -3015,10 +3023,6 @@ msgstr "החיבור של „{0}” נותק."
 msgid "Discovery"
 msgstr "גילוי משרות"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Discovery filters"
-msgstr ""
-
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
 msgstr "גילוי המשרות כבוי."
@@ -3026,10 +3030,6 @@ msgstr "גילוי המשרות כבוי."
 #: src/features/today/screen.tsx
 msgid "Discovery is paused."
 msgstr "גילוי המשרות מושהה."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Discovery preferences saved"
-msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
@@ -3428,8 +3428,8 @@ msgstr "לפני מחיקת החשבון, יש להזין סיסמה או להש
 msgid "Enter your password."
 msgstr "הזן את הסיסמה שלך."
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Entry"
 msgstr ""
 
@@ -3457,12 +3457,16 @@ msgstr "אופציות"
 msgid "Every editing session is kept."
 msgstr "כל הפעלת עריכה נשמרת."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Excluded keywords"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Excluded keywords, one per line"
 msgstr ""
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Executive"
 msgstr "הנהלה בכירה"
 
@@ -3475,7 +3479,7 @@ msgstr ""
 msgid "Experience"
 msgstr "ניסיון"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -3589,10 +3593,6 @@ msgstr ""
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "סינון תבניות"
-
-#: src/features/career/preferences.tsx
-msgid "Find new roles for me"
-msgstr "מציאת משרות חדשות עבורי"
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -4176,8 +4176,8 @@ msgstr "תובנות"
 msgid "Interests"
 msgstr "תחביבים"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Internship"
 msgstr "התמחות"
 
@@ -4295,10 +4295,6 @@ msgid "Its saved key is deleted."
 msgstr "המפתח השמור שלו נמחק."
 
 #: src/features/career/preferences.tsx
-msgid "Job boards and 12 company sites"
-msgstr "לוחות דרושים ו־12 אתרי חברות"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -4487,8 +4483,8 @@ msgstr "סדר את הטקסט אופקית. קטעי טקסט מסובבים נ
 msgid "Layout"
 msgstr "פריסה"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Lead"
 msgstr ""
 
@@ -4869,6 +4865,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/preferences.tsx
+msgid "Matches openings from tracked boards and web search"
+msgstr ""
+
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/feed.tsx
 msgid "Matches: {0}"
@@ -4911,8 +4911,8 @@ msgstr "טיוטת הודעה"
 msgid "Messages"
 msgstr "הודעות"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -7068,6 +7068,15 @@ msgstr "יָמִינָה"
 msgid "Role"
 msgstr "תפקיד"
 
+#: src/features/career/preferences.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Role alerts"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Role discovery"
+msgstr "איתור תפקידים"
+
 #: src/features/job-feed/feed.tsx
 msgid "Role dismissed"
 msgstr ""
@@ -7085,10 +7094,6 @@ msgstr ""
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "תפקידים"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Roles, places and what matters to you. New roles are matched against them."
@@ -7187,10 +7192,6 @@ msgstr "שמור עותק לא מוגן, ללא סיסמה וללא הגבלות
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save and prepare resume"
 msgstr "שמור והכין קורות חיים"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/today/FlagMailEventSheet.tsx
 msgid "Save flag"
@@ -7309,10 +7310,6 @@ msgstr "כדאי לספר מה קרה כל עוד הזיכרון טרי. המא�
 msgid "Schedule"
 msgstr "תזמון"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -7325,7 +7322,6 @@ msgstr "תזמן"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "עבודה מתוזמנת אינה זמינה בשרת זה. בקש ממנהל השרת להגדיר אותה."
 
-#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "תזמונים"
@@ -7475,8 +7471,8 @@ msgstr "לשלוח אל {label}?"
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "שולח את המודעה וקורות החיים אל {0}, שעשוי לגבות תשלום"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Senior"
 msgstr "סניור"
 
@@ -7845,8 +7841,8 @@ msgstr "כתוב את החודש במילים, כמו ב־״Mar 2022״."
 msgid "spoken"
 msgstr "בדיבור"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Staff"
 msgstr ""
 
@@ -8716,7 +8712,11 @@ msgstr "עקוב במועמדויות"
 msgid "Track your first job"
 msgstr "עקוב אחר העבודה הראשונה שלך"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Tracked ATS boards"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
@@ -9059,6 +9059,10 @@ msgstr "השתמש באותיות לטיניות a–z, מספרים ומקפי�
 msgid "Use one column"
 msgstr "השתמש בעמודה אחת"
 
+#: src/features/career/preferences.tsx
+msgid "Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
 msgstr "השתמש בכותרות פשוטות כגון ״Experience״, ״Education״ ו־״Skills״."
@@ -9109,10 +9113,6 @@ msgstr "משמש למציאת משרות חדשות ולהערכת התאמה."
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "שם משתמש"
-
-#: src/features/career/preferences.tsx
-msgid "Uses this server's web-search connection"
-msgstr "משתמש בחיבור החיפוש ברשת של השרת הזה"
 
 #: src/features/public/ats-messages.ts
 msgid "Vary the openings so the section does not read as boilerplate."
@@ -9322,10 +9322,6 @@ msgstr "היכן"
 #: src/features/applications/InsightsScreen.tsx
 msgid "Where replies came from"
 msgstr "מאיפה הגיעו תשובות"
-
-#: src/features/career/preferences.tsx
-msgid "Where to look"
-msgstr "היכן לחפש"
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx

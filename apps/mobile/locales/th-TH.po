@@ -1051,6 +1051,14 @@ msgstr "ผู้ให้บริการ AI จะไม่พร้อม�
 msgid "AI providers couldn't be loaded. Reload to try again."
 msgstr "ไม่สามารถโหลดผู้ให้บริการ AI ได้ โหลดซ้ำเพื่อลองอีกครั้ง"
 
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Alerts you when new roles match your preferences"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · นักออกแบบผลิตภัณฑ์ · Lisbon"
@@ -1138,6 +1146,10 @@ msgstr "ประวัติย่ออีกฉบับของคุณใ
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Answers you draft for this job's form are kept here to copy."
 msgstr "คำตอบที่ร่างสำหรับแบบฟอร์มงานนี้จะเก็บไว้ที่นี่เพื่อคัดลอก"
+
+#: src/features/career/preferences.tsx
+msgid "Any experience level"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Any tag"
@@ -1720,10 +1732,6 @@ msgstr "ตรวจสอบอีเมลของคุณ"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "ตรวจข้อมูลแล้วลองอีกครั้ง"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -3015,10 +3023,6 @@ msgstr "ยกเลิกการเชื่อมต่อ “{0}” แล�
 msgid "Discovery"
 msgstr "ค้นพบงาน"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Discovery filters"
-msgstr ""
-
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
 msgstr "ปิดการค้นพบงานอยู่"
@@ -3026,10 +3030,6 @@ msgstr "ปิดการค้นพบงานอยู่"
 #: src/features/today/screen.tsx
 msgid "Discovery is paused."
 msgstr "พักการค้นพบงานอยู่"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Discovery preferences saved"
-msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
@@ -3428,8 +3428,8 @@ msgstr "ป้อนรหัสผ่านหรือใช้พาสคี
 msgid "Enter your password."
 msgstr "ป้อนรหัสผ่านของคุณ"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Entry"
 msgstr ""
 
@@ -3457,12 +3457,16 @@ msgstr "หุ้น"
 msgid "Every editing session is kept."
 msgstr "เก็บทุกเซสชันการแก้ไขไว้"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Excluded keywords"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Excluded keywords, one per line"
 msgstr ""
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Executive"
 msgstr "ผู้บริหาร"
 
@@ -3475,7 +3479,7 @@ msgstr ""
 msgid "Experience"
 msgstr "ประสบการณ์"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -3589,10 +3593,6 @@ msgstr ""
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "กรองแม่แบบ"
-
-#: src/features/career/preferences.tsx
-msgid "Find new roles for me"
-msgstr "หาตำแหน่งใหม่ให้ฉัน"
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -4176,8 +4176,8 @@ msgstr "ข้อมูลเชิงลึก"
 msgid "Interests"
 msgstr "ความสนใจ"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Internship"
 msgstr "ฝึกงาน"
 
@@ -4295,10 +4295,6 @@ msgid "Its saved key is deleted."
 msgstr "คีย์ที่บันทึกไว้จะถูกลบ"
 
 #: src/features/career/preferences.tsx
-msgid "Job boards and 12 company sites"
-msgstr "เว็บหางานและเว็บบริษัท 12 แห่ง"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -4487,8 +4483,8 @@ msgstr "จัดวางข้อความตามแนวนอน ข�
 msgid "Layout"
 msgstr "เค้าโครง"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Lead"
 msgstr ""
 
@@ -4869,6 +4865,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/preferences.tsx
+msgid "Matches openings from tracked boards and web search"
+msgstr ""
+
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/feed.tsx
 msgid "Matches: {0}"
@@ -4911,8 +4911,8 @@ msgstr "ข้อความฉบับร่าง"
 msgid "Messages"
 msgstr "ข้อความ"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -7068,6 +7068,15 @@ msgstr "ขวา"
 msgid "Role"
 msgstr "ตำแหน่งงาน"
 
+#: src/features/career/preferences.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Role alerts"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Role discovery"
+msgstr "การค้นหาตำแหน่งงาน"
+
 #: src/features/job-feed/feed.tsx
 msgid "Role dismissed"
 msgstr ""
@@ -7085,10 +7094,6 @@ msgstr ""
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "ตำแหน่งงาน"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Roles, places and what matters to you. New roles are matched against them."
@@ -7187,10 +7192,6 @@ msgstr "บันทึกสำเนาที่ไม่มีการป้
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save and prepare resume"
 msgstr "บันทึกและเตรียมเรซูเม่"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/today/FlagMailEventSheet.tsx
 msgid "Save flag"
@@ -7309,10 +7310,6 @@ msgstr "เล่าว่าเกิดอะไรขึ้นขณะที
 msgid "Schedule"
 msgstr "กำหนดการ"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -7325,7 +7322,6 @@ msgstr "กำหนดเวลาไว้"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "งานที่กำหนดเวลาไว้ไม่พร้อมใช้งานบนเซิร์ฟเวอร์นี้ ขอให้ผู้ดูแลเซิร์ฟเวอร์ตั้งค่า"
 
-#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "กำหนดการ"
@@ -7475,8 +7471,8 @@ msgstr "ส่งให้ {label} หรือไม่"
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "ส่งประกาศและเรซูเม่ให้ {0} ซึ่งอาจคิดค่าบริการ"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Senior"
 msgstr "ระดับอาวุโส"
 
@@ -7845,8 +7841,8 @@ msgstr "สะกดชื่อเดือน เช่น \"Mar 2022\""
 msgid "spoken"
 msgstr "แบบพูด"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Staff"
 msgstr ""
 
@@ -8716,7 +8712,11 @@ msgstr "ติดตามในใบสมัคร"
 msgid "Track your first job"
 msgstr "ติดตามงานแรกของคุณ"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Tracked ATS boards"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
@@ -9059,6 +9059,10 @@ msgstr "ใช้ตัวอักษรละติน a–z ตัวเล�
 msgid "Use one column"
 msgstr "ใช้หนึ่งคอลัมน์"
 
+#: src/features/career/preferences.tsx
+msgid "Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
 msgstr "ใช้หัวข้อแบบธรรมดา เช่น \"Experience\", \"Education\" และ \"Skills\""
@@ -9109,10 +9113,6 @@ msgstr "ใช้ค้นหาตำแหน่งใหม่และปร
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "ชื่อผู้ใช้"
-
-#: src/features/career/preferences.tsx
-msgid "Uses this server's web-search connection"
-msgstr "ใช้การเชื่อมต่อค้นเว็บของเซิร์ฟเวอร์นี้"
 
 #: src/features/public/ats-messages.ts
 msgid "Vary the openings so the section does not read as boilerplate."
@@ -9322,10 +9322,6 @@ msgstr "ที่ไหน"
 #: src/features/applications/InsightsScreen.tsx
 msgid "Where replies came from"
 msgstr "คำตอบมาจากที่ไหน"
-
-#: src/features/career/preferences.tsx
-msgid "Where to look"
-msgstr "จะค้นหาที่ไหน"
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx

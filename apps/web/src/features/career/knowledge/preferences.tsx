@@ -6,7 +6,7 @@ import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useRouteContext } from "@tanstack/react-router";
 import { useId, useRef, useState } from "react";
-import { careerProfileDataSchema } from "@reactive-resume/schema/career";
+import { careerProfileDataSchema, trackedAtsBoardSchema } from "@reactive-resume/schema/career";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Label } from "@reactive-resume/ui/components/label";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
@@ -128,6 +128,7 @@ function PreferencesForm({ initial }: PreferencesFormProps) {
 					...next,
 					memoryMode: current?.memoryMode ?? next.memoryMode,
 				}));
+				void queryClient.invalidateQueries({ queryKey: orpc.jobFeed.key() });
 				setSaved(next);
 				kept.clear(next);
 				setStatus({ saving: false, failed: false, at: Date.now() });
@@ -201,11 +202,10 @@ function PreferencesForm({ initial }: PreferencesFormProps) {
 							<Trans>Where these are used</Trans>
 						</SectionHeading>
 						<List>
-							{/* calm: request to lead — link this to /dashboard/career/schedules once that route exists. */}
 							<UsedRow
-								to="/dashboard/career"
+								to="/dashboard/roles"
 								title={<Trans>Role discovery</Trans>}
-								subtitle={<Trans>Searches start from your roles, places and countries.</Trans>}
+								subtitle={<Trans>Matches openings from tracked boards and web search against your preferences.</Trans>}
 							/>
 							<UsedRow
 								to="/dashboard/career/offers"
@@ -331,6 +331,34 @@ function PreferencesForm({ initial }: PreferencesFormProps) {
 							</span>
 						</div>
 					</div>
+
+					<SectionHeading
+						className="pt-7"
+						note={<Trans>Optional filters; roles with unlisted experience or compensation stay visible</Trans>}
+					>
+						<Trans>Job discovery filters</Trans>
+					</SectionHeading>
+					<div className="grid gap-[18px]">
+						<ExperienceLevelsField
+							id={`${id}-levels`}
+							value={draft.experienceLevels}
+							onChange={(experienceLevels) => change({ experienceLevels })}
+						/>
+						<div className="grid gap-x-3 gap-y-1.5 max-sm:gap-y-[18px] sm:grid-cols-2">
+							<ChipField
+								label={t`Excluded keywords`}
+								placeholder={t`Add a keyword to exclude`}
+								maxItems={30}
+								value={draft.excludedKeywords}
+								onChange={(excludedKeywords) => change({ excludedKeywords })}
+							/>
+							<AtsBoardsField
+								value={draft.trackedAtsBoards}
+								onChange={(trackedAtsBoards) => change({ trackedAtsBoards })}
+							/>
+						</div>
+					</div>
+
 					<p className="pt-5 t-small text-ink-3">
 						<Trans>Times are shown in {timeZone}.</Trans>{" "}
 						<Link
@@ -347,7 +375,7 @@ function PreferencesForm({ initial }: PreferencesFormProps) {
 }
 
 type UsedRowProps = {
-	to: "/dashboard/career" | "/dashboard/career/offers" | "/dashboard/career/coach/{-$conversationId}";
+	to: "/dashboard/roles" | "/dashboard/career/offers" | "/dashboard/career/coach/{-$conversationId}";
 	title: ReactNode;
 	subtitle: ReactNode;
 };
@@ -374,18 +402,19 @@ type ChipFieldProps = {
 	/** At the end of the label's line: "optional", or the action that fills the field. */
 	hint?: ReactNode;
 	placeholder: string;
+	maxItems?: number;
 	value: string[];
 	onChange: (value: string[]) => void;
 };
 
 /** Enter or comma adds a chip, Backspace in an empty input removes the last one, × removes one. */
-export function ChipField({ label, hint, placeholder, value, onChange }: ChipFieldProps) {
+export function ChipField({ label, hint, placeholder, maxItems = 20, value, onChange }: ChipFieldProps) {
 	const id = useId();
 	const [input, setInput] = useState("");
 
 	const add = () => {
 		const chip = input.trim().slice(0, 200);
-		if (chip && !value.includes(chip) && value.length < 20) onChange([...value, chip]);
+		if (chip && !value.includes(chip) && value.length < maxItems) onChange([...value, chip]);
 		setInput("");
 	};
 
@@ -505,6 +534,172 @@ function SalaryField({ id, locale, value, onChange }: SalaryFieldProps) {
 			{invalid && (
 				<p id={`${id}-error`} role="alert" className="text-xs/4 text-danger-text">
 					<Trans>Enter a full amount, such as 95000. Your previous amount is unchanged.</Trans>
+				</p>
+			)}
+		</div>
+	);
+}
+
+type ExperienceLevel = CareerProfileData["experienceLevels"][number];
+
+function ExperienceLevelsField({
+	id,
+	value,
+	onChange,
+}: {
+	id: string;
+	value: ExperienceLevel[];
+	onChange: (value: ExperienceLevel[]) => void;
+}) {
+	const options: [ExperienceLevel, string][] = [
+		["internship", t`Internship`],
+		["entry", t`Entry`],
+		["mid", t`Mid-level`],
+		["senior", t`Senior`],
+		["staff", t`Staff`],
+		["lead", t`Lead`],
+		["executive", t`Executive`],
+	];
+
+	return (
+		<div className="grid gap-1.5">
+			<span id={id} className="text-[13px]/[18px] font-medium text-ink-2">
+				<Trans>Experience levels</Trans>
+			</span>
+			<div role="group" aria-labelledby={id} className="flex flex-wrap gap-1.5">
+				{options.map(([level, label]) => {
+					const selected = value.includes(level);
+					return (
+						<button
+							key={level}
+							type="button"
+							aria-pressed={selected}
+							onClick={() => onChange(selected ? value.filter((item) => item !== level) : [...value, level])}
+							className={cn(
+								"touch-target relative inline-flex h-8 items-center rounded-md border px-2.5 text-[13px]/[18px] font-medium transition-colors duration-quick",
+								selected
+									? "border-accent bg-accent-soft text-accent-text"
+									: "border-control-border bg-raised text-ink-2 hover:bg-hover hover:text-ink",
+							)}
+						>
+							{label}
+						</button>
+					);
+				})}
+			</div>
+		</div>
+	);
+}
+
+type TrackedBoard = CareerProfileData["trackedAtsBoards"][number];
+
+function parseTrackedBoardInput(raw: string): TrackedBoard | null {
+	const trimmed = raw.trim();
+	if (!trimmed) return null;
+	if (/^https?:\/\//i.test(trimmed)) {
+		try {
+			const url = new URL(trimmed);
+			const host = url.hostname.toLowerCase();
+			const firstSegment = url.pathname.split("/").filter(Boolean)[0] ?? "";
+			const provider =
+				host === "boards.greenhouse.io" || host === "job-boards.greenhouse.io"
+					? "greenhouse"
+					: host === "jobs.lever.co"
+						? "lever"
+						: host === "jobs.ashbyhq.com"
+							? "ashby"
+							: null;
+			if (provider && firstSegment) {
+				const parsed = trackedAtsBoardSchema.safeParse({ provider, slug: firstSegment });
+				return parsed.success ? parsed.data : null;
+			}
+		} catch {
+			return null;
+		}
+	}
+	const [provider, slug, ...extra] = trimmed.split(":");
+	if (extra.length > 0 || !provider || !slug) return null;
+	const parsed = trackedAtsBoardSchema.safeParse({ provider: provider.trim().toLowerCase(), slug: slug.trim() });
+	return parsed.success ? parsed.data : null;
+}
+
+function AtsBoardsField({ value, onChange }: { value: TrackedBoard[]; onChange: (value: TrackedBoard[]) => void }) {
+	const id = useId();
+	const [input, setInput] = useState("");
+	const [invalid, setInvalid] = useState(false);
+
+	const add = () => {
+		const trimmed = input.trim();
+		if (!trimmed) {
+			setInvalid(false);
+			return;
+		}
+		const board = parseTrackedBoardInput(trimmed);
+		if (!board) {
+			setInvalid(true);
+			return;
+		}
+		const key = `${board.provider}:${board.slug.toLowerCase()}`;
+		const exists = value.some((item) => `${item.provider}:${item.slug.toLowerCase()}` === key);
+		if (!exists && value.length < 30) onChange([...value, board]);
+		setInput("");
+		setInvalid(false);
+	};
+
+	const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+		if (event.nativeEvent.isComposing) return;
+		if (event.key === "Enter" || event.key === ",") {
+			event.preventDefault();
+			add();
+		} else if (event.key === "Backspace" && input === "" && value.length > 0) {
+			onChange(value.slice(0, -1));
+		}
+	};
+
+	return (
+		<div className="grid content-start gap-1.5">
+			<Label htmlFor={id}>
+				<Trans>Tracked ATS boards</Trans>
+			</Label>
+			<div className={chipFieldClassName}>
+				{value.map((board) => {
+					const label = `${board.provider}:${board.slug}`;
+					return (
+						<span key={label} className={fieldChipClassName}>
+							{label}
+							<button
+								type="button"
+								aria-label={t`Remove ${label}`}
+								onClick={() => onChange(value.filter((item) => `${item.provider}:${item.slug}` !== label))}
+								className={fieldChipRemoveClassName}
+							>
+								<Icon name="x" size={14} />
+							</button>
+						</span>
+					);
+				})}
+				<input
+					id={id}
+					value={input}
+					aria-invalid={invalid || undefined}
+					aria-describedby={invalid ? `${id}-error` : undefined}
+					placeholder="greenhouse:cloudflare"
+					onChange={(event) => {
+						setInput(event.target.value);
+						if (invalid) setInvalid(false);
+					}}
+					onKeyDown={onKeyDown}
+					onBlur={add}
+					className="h-7 min-w-36 flex-1 bg-transparent px-1 text-sm outline-none placeholder:text-ink-3 focus-visible:outline-none"
+				/>
+			</div>
+			{invalid ? (
+				<p id={`${id}-error`} role="alert" className="text-xs/4 text-danger-text">
+					<Trans>Use greenhouse:company, lever:company, or ashby:company (or paste a board URL).</Trans>
+				</p>
+			) : (
+				<p className="text-xs/4 text-ink-3">
+					<Trans>Add greenhouse:company, lever:company, or ashby:company (or paste a board link).</Trans>
 				</p>
 			)}
 		</div>

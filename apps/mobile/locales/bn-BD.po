@@ -1051,6 +1051,14 @@ msgstr "ENCRYPTION_SECRET সেট না হওয়া পর্যন্ত
 msgid "AI providers couldn't be loaded. Reload to try again."
 msgstr "AI প্রদানকারী লোড করা যায়নি। আবার চেষ্টা করতে পুনরায় লোড করুন।"
 
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Alerts you when new roles match your preferences"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · পণ্য ডিজাইনার · Lisbon"
@@ -1138,6 +1146,10 @@ msgstr "আপনার আরেকটি জীবনবৃত্তান্�
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Answers you draft for this job's form are kept here to copy."
 msgstr "এই চাকরির ফর্মের জন্য তৈরি উত্তরগুলো কপি করতে এখানে রাখা হয়।"
+
+#: src/features/career/preferences.tsx
+msgid "Any experience level"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Any tag"
@@ -1720,10 +1732,6 @@ msgstr "আপনার ইমেইল দেখুন"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "তথ্য যাচাই করে আবার চেষ্টা করুন।"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -3015,10 +3023,6 @@ msgstr "“{0}”-এর সংযোগ বিচ্ছিন্ন হয়�
 msgid "Discovery"
 msgstr "চাকরি খোঁজা"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Discovery filters"
-msgstr ""
-
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
 msgstr "চাকরি খোঁজা বন্ধ।"
@@ -3026,10 +3030,6 @@ msgstr "চাকরি খোঁজা বন্ধ।"
 #: src/features/today/screen.tsx
 msgid "Discovery is paused."
 msgstr "চাকরি খোঁজা সাময়িক বন্ধ।"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Discovery preferences saved"
-msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
@@ -3428,8 +3428,8 @@ msgstr "অ্যাকাউন্ট মোছার আগে পাসওয
 msgid "Enter your password."
 msgstr "আপনার পাসওয়ার্ড লিখুন।"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Entry"
 msgstr ""
 
@@ -3457,12 +3457,16 @@ msgstr "ইকুইটি"
 msgid "Every editing session is kept."
 msgstr "প্রতিটি সম্পাদনা সেশন রাখা হয়।"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Excluded keywords"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Excluded keywords, one per line"
 msgstr ""
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Executive"
 msgstr "নির্বাহী"
 
@@ -3475,7 +3479,7 @@ msgstr ""
 msgid "Experience"
 msgstr "অভিজ্ঞতা"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -3589,10 +3593,6 @@ msgstr ""
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "টেমপ্লেট ছাঁকুন"
-
-#: src/features/career/preferences.tsx
-msgid "Find new roles for me"
-msgstr "আমার জন্য নতুন পদ খুঁজুন"
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -4176,8 +4176,8 @@ msgstr "অন্তর্দৃষ্টি"
 msgid "Interests"
 msgstr "আগ্রহসমূহ"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Internship"
 msgstr "ইন্টার্নশিপ"
 
@@ -4295,10 +4295,6 @@ msgid "Its saved key is deleted."
 msgstr "সংরক্ষিত কী মুছে যাবে।"
 
 #: src/features/career/preferences.tsx
-msgid "Job boards and 12 company sites"
-msgstr "চাকরির সাইট ও ১২টি কোম্পানির সাইট"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -4487,8 +4483,8 @@ msgstr "টেক্সটটি অনুভূমিকভাবে সাজ�
 msgid "Layout"
 msgstr "লেআউট"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Lead"
 msgstr ""
 
@@ -4869,6 +4865,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/preferences.tsx
+msgid "Matches openings from tracked boards and web search"
+msgstr ""
+
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/feed.tsx
 msgid "Matches: {0}"
@@ -4911,8 +4911,8 @@ msgstr "বার্তার খসড়া"
 msgid "Messages"
 msgstr "বার্তা"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -7068,6 +7068,15 @@ msgstr "ঠিক"
 msgid "Role"
 msgstr "পদ"
 
+#: src/features/career/preferences.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Role alerts"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Role discovery"
+msgstr "পদ খোঁজা"
+
 #: src/features/job-feed/feed.tsx
 msgid "Role dismissed"
 msgstr ""
@@ -7085,10 +7094,6 @@ msgstr ""
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "পদ"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Roles, places and what matters to you. New roles are matched against them."
@@ -7187,10 +7192,6 @@ msgstr "কোনো পাসওয়ার্ড বা অনুমতি �
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save and prepare resume"
 msgstr "সংরক্ষণ করুন এবং জীবনবৃত্তান্ত প্রস্তুত করুন"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/today/FlagMailEventSheet.tsx
 msgid "Save flag"
@@ -7309,10 +7310,6 @@ msgstr "মনে তাজা থাকতেই কী ঘটেছে বল�
 msgid "Schedule"
 msgstr "সময়সূচি"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -7325,7 +7322,6 @@ msgstr "এটি শিডিউল করুন"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "এই সার্ভারে নির্ধারিত কাজ উপলব্ধ নেই। আপনার সার্ভার প্রশাসককে এটি কনফিগার করতে বলুন।"
 
-#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "সময়সূচি"
@@ -7475,8 +7471,8 @@ msgstr "{label}-এ পাঠাবেন?"
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "বিজ্ঞপ্তি ও জীবনবৃত্তান্ত {0}-এ পাঠায়, চার্জ হতে পারে"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Senior"
 msgstr "সিনিয়র"
 
@@ -7845,8 +7841,8 @@ msgstr "মাসের নাম বানান করে লিখুন, য
 msgid "spoken"
 msgstr "বলা"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Staff"
 msgstr ""
 
@@ -8716,7 +8712,11 @@ msgstr "আবেদনে ট্র্যাক করুন"
 msgid "Track your first job"
 msgstr "আপনার প্রথম কাজ ট্র্যাক"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Tracked ATS boards"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
@@ -9059,6 +9059,10 @@ msgstr "লাতিন অক্ষর a–z, সংখ্যা এবং এ�
 msgid "Use one column"
 msgstr "একটি কলাম ব্যবহার করুন"
 
+#: src/features/career/preferences.tsx
+msgid "Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
 msgstr "সাধারণ শিরোনাম ব্যবহার করুন, যেমন \"Experience\", \"Education\" এবং \"Skills\"।"
@@ -9109,10 +9113,6 @@ msgstr "নতুন পদ খোঁজা ও উপযুক্ততা ব�
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "ইউজারনেম"
-
-#: src/features/career/preferences.tsx
-msgid "Uses this server's web-search connection"
-msgstr "এই সার্ভারের ওয়েব-সার্চ সংযোগ ব্যবহার করে"
 
 #: src/features/public/ats-messages.ts
 msgid "Vary the openings so the section does not read as boilerplate."
@@ -9322,10 +9322,6 @@ msgstr "কোথায়"
 #: src/features/applications/InsightsScreen.tsx
 msgid "Where replies came from"
 msgstr "উত্তর কোথা থেকে এসেছে"
-
-#: src/features/career/preferences.tsx
-msgid "Where to look"
-msgstr "কোথায় খুঁজবেন"
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx

@@ -1051,6 +1051,14 @@ msgstr "ENCRYPTION_SECRET təyin olunana qədər AI təminatçıları bu serverd
 msgid "AI providers couldn't be loaded. Reload to try again."
 msgstr "AI provayderlərini yükləmək mümkün olmadı. Yenidən cəhd etmək üçün yenidən yükləyin."
 
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Alerts you when new roles match your preferences"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · Məhsul dizayneri · Lisbon"
@@ -1138,6 +1146,10 @@ msgstr "CV-lərinizdən digəri bu ünvandan istifadə edir."
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Answers you draft for this job's form are kept here to copy."
 msgstr "Bu işin forması üçün hazırladığınız cavablar köçürmək üçün burada saxlanılır."
+
+#: src/features/career/preferences.tsx
+msgid "Any experience level"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Any tag"
@@ -1720,10 +1732,6 @@ msgstr "E-poçtunuzu yoxlayın"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "Daxil etdiyiniz məlumatları yoxlayıb yenidən cəhd edin."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -3015,10 +3023,6 @@ msgstr "“{0}” bağlantısı kəsildi."
 msgid "Discovery"
 msgstr "İş kəşfi"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Discovery filters"
-msgstr ""
-
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
 msgstr "İş kəşfi söndürülüb."
@@ -3026,10 +3030,6 @@ msgstr "İş kəşfi söndürülüb."
 #: src/features/today/screen.tsx
 msgid "Discovery is paused."
 msgstr "İş kəşfi dayandırılıb."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Discovery preferences saved"
-msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
@@ -3428,8 +3428,8 @@ msgstr "Hesabınızı silməzdən əvvəl parolunuzu daxil edin və ya giriş a�
 msgid "Enter your password."
 msgstr "Parolunuzu daxil edin."
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Entry"
 msgstr ""
 
@@ -3457,12 +3457,16 @@ msgstr "Pay"
 msgid "Every editing session is kept."
 msgstr "Hər redaktə sessiyası saxlanılır."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Excluded keywords"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Excluded keywords, one per line"
 msgstr ""
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Executive"
 msgstr "Rəhbər"
 
@@ -3475,7 +3479,7 @@ msgstr ""
 msgid "Experience"
 msgstr "Təcrübə"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -3589,10 +3593,6 @@ msgstr ""
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "Şablonları süzgəcdən keçir"
-
-#: src/features/career/preferences.tsx
-msgid "Find new roles for me"
-msgstr "Mənə yeni vəzifələr tap"
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -4176,8 +4176,8 @@ msgstr "Məlumatlar"
 msgid "Interests"
 msgstr "Maraqlar"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Internship"
 msgstr "Təcrübə proqramı"
 
@@ -4295,10 +4295,6 @@ msgid "Its saved key is deleted."
 msgstr "Saxlanmış açarı silinir."
 
 #: src/features/career/preferences.tsx
-msgid "Job boards and 12 company sites"
-msgstr "İş portalları və 12 şirkət saytı"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -4487,8 +4483,8 @@ msgstr "Mətni üfüqi şəkildə yerləşdirin. Döndərilmiş sətirlər tez-t
 msgid "Layout"
 msgstr "Maket"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Lead"
 msgstr ""
 
@@ -4869,6 +4865,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/preferences.tsx
+msgid "Matches openings from tracked boards and web search"
+msgstr ""
+
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/feed.tsx
 msgid "Matches: {0}"
@@ -4911,8 +4911,8 @@ msgstr "Mesaj qaralaması"
 msgid "Messages"
 msgstr "Mesajlar"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -7068,6 +7068,15 @@ msgstr "Doğru"
 msgid "Role"
 msgstr "Vəzifə"
 
+#: src/features/career/preferences.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Role alerts"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Role discovery"
+msgstr "Vəzifə axtarışı"
+
 #: src/features/job-feed/feed.tsx
 msgid "Role dismissed"
 msgstr ""
@@ -7085,10 +7094,6 @@ msgstr ""
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "Vəzifələr"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Roles, places and what matters to you. New roles are matched against them."
@@ -7187,10 +7192,6 @@ msgstr "Parolsuz və icazə məhdudiyyəti olmayan qorunmamış nüsxə saxlayı
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save and prepare resume"
 msgstr "CV-ni yadda saxlayın və hazırlayın"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/today/FlagMailEventSheet.tsx
 msgid "Save flag"
@@ -7309,10 +7310,6 @@ msgstr "Hadisəni yaddaşınızda təzəykən danışın. Məşqçi yadda saxlam
 msgid "Schedule"
 msgstr "Cədvəl"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -7325,7 +7322,6 @@ msgstr "Planlaşdır"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "Planlaşdırılmış iş bu serverdə mövcud deyil. Server administratorunuzdan onu qurmasını xahiş edin."
 
-#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "Cədvəllər"
@@ -7475,8 +7471,8 @@ msgstr "{label} xidmətinə göndərilsin?"
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "Elanı və CV-ni ödəniş tələb edə bilən {0} xidmətinə göndərir"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Senior"
 msgstr "Senior"
 
@@ -7845,8 +7841,8 @@ msgstr "Ayı \"Mar 2022\" kimi hərflərlə yazın."
 msgid "spoken"
 msgstr "səsli"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Staff"
 msgstr ""
 
@@ -8716,7 +8712,11 @@ msgstr "Müraciətlərdə izlə"
 msgid "Track your first job"
 msgstr "İlk işinizi izləyin"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Tracked ATS boards"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
@@ -9059,6 +9059,10 @@ msgstr "Latın hərflərindən (a–z), rəqəmlərdən və tək tirelərdən is
 msgid "Use one column"
 msgstr "Bir sütundan istifadə edin"
 
+#: src/features/career/preferences.tsx
+msgid "Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
 msgstr "\"Experience\", \"Education\" və \"Skills\" kimi sadə başlıqlardan istifadə edin."
@@ -9109,10 +9113,6 @@ msgstr "Yeni vəzifələr tapmaq və uyğunluğu qiymətləndirmək üçün isti
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "İstifadəçi adı"
-
-#: src/features/career/preferences.tsx
-msgid "Uses this server's web-search connection"
-msgstr "Bu serverin veb axtarış bağlantısından istifadə edir"
 
 #: src/features/public/ats-messages.ts
 msgid "Vary the openings so the section does not read as boilerplate."
@@ -9322,10 +9322,6 @@ msgstr "Harada"
 #: src/features/applications/InsightsScreen.tsx
 msgid "Where replies came from"
 msgstr "Cavablar haradan gəldi"
-
-#: src/features/career/preferences.tsx
-msgid "Where to look"
-msgstr "Harada axtarmalı"
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx

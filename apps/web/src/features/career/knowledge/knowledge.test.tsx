@@ -52,6 +52,7 @@ vi.mock("@/libs/orpc/client", () => {
 		orpc: {
 			aiProviders: { list: endpoint("providers") },
 			documents: { list: endpoint("documents") },
+			jobFeed: { key: () => ["jobFeed"] },
 			career: Object.fromEntries(
 				[
 					"facts",
@@ -85,7 +86,11 @@ vi.mock("@tanstack/react-router", () => ({
 	useRouter: () => ({ state: { location: { pathname: "/test" } } }),
 	useSearch: () => ({}),
 	useRouteContext: () => ({ session: { user: { id: api.userId } } }),
-	Link: ({ children }: { children: ReactNode }) => <a href="#test-link">{children}</a>,
+	Link: ({ children, to, ...props }: { children: ReactNode; to?: string }) => (
+		<a href={to ?? "#test-link"} {...props}>
+			{children}
+		</a>
+	),
 }));
 vi.mock("../shared", () => ({
 	useNow: () => new Date("2026-10-08T12:00:00Z"),
@@ -1097,4 +1102,32 @@ it("keeps an amount-only job salary annual beside monthly Preferences", async ()
 	fireEvent.click(screen.getByRole("button", { name: "Add offer" }));
 	await waitFor(() => expect((screen.getByLabelText("Pay period") as HTMLSelectElement).value).toBe("year"));
 	expect((screen.getByLabelText("Base salary") as HTMLInputElement).value).toBe("120000");
+});
+
+it("links Role discovery to Roles and auto-saves inline Job discovery filters in Career preferences", async () => {
+	mount(<PreferencesPage />);
+	await currencyPrefilled();
+
+	const roleDiscoveryLink = screen.getByRole("link", { name: /Role discovery/i });
+	expect(roleDiscoveryLink).toHaveAttribute("href", "/dashboard/roles");
+
+	fireEvent.click(screen.getByRole("button", { name: "Senior" }));
+	const excludedInput = screen.getByLabelText("Excluded keywords");
+	fireEvent.change(excludedInput, { target: { value: "clearance" } });
+	fireEvent.keyDown(excludedInput, { key: "Enter" });
+
+	const boardsInput = screen.getByLabelText("Tracked ATS boards");
+	fireEvent.change(boardsInput, { target: { value: "https://boards.greenhouse.io/cloudflare" } });
+	fireEvent.keyDown(boardsInput, { key: "Enter" });
+	fireEvent.blur(boardsInput);
+
+	await waitFor(() =>
+		expect(api.saveProfile).toHaveBeenCalledWith(
+			expect.objectContaining({
+				experienceLevels: ["senior"],
+				excludedKeywords: ["clearance"],
+				trackedAtsBoards: [{ provider: "greenhouse", slug: "cloudflare" }],
+			}),
+		),
+	);
 });

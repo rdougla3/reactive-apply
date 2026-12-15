@@ -1051,6 +1051,14 @@ msgstr "Pembekal AI tidak tersedia pada pelayan ini sehingga ENCRYPTION_SECRET d
 msgid "AI providers couldn't be loaded. Reload to try again."
 msgstr "Pembekal AI tidak dapat dimuatkan. Muat semula untuk mencuba lagi."
 
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Alerts you when new roles match your preferences"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · Pereka produk · Lisbon"
@@ -1138,6 +1146,10 @@ msgstr "Satu lagi resume anda menggunakan alamat ini."
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Answers you draft for this job's form are kept here to copy."
 msgstr "Draf jawapan untuk borang jawatan ini disimpan di sini untuk disalin."
+
+#: src/features/career/preferences.tsx
+msgid "Any experience level"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Any tag"
@@ -1720,10 +1732,6 @@ msgstr "Semak e-mel anda"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "Semak maklumat yang dimasukkan dan cuba lagi."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -3015,10 +3023,6 @@ msgstr "“{0}” diputuskan."
 msgid "Discovery"
 msgstr "Penemuan jawatan"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Discovery filters"
-msgstr ""
-
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
 msgstr "Penemuan jawatan dimatikan."
@@ -3026,10 +3030,6 @@ msgstr "Penemuan jawatan dimatikan."
 #: src/features/today/screen.tsx
 msgid "Discovery is paused."
 msgstr "Penemuan jawatan dijeda."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Discovery preferences saved"
-msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
@@ -3428,8 +3428,8 @@ msgstr "Masukkan kata laluan atau gunakan passkey sebelum memadam akaun."
 msgid "Enter your password."
 msgstr "Masukkan kata laluan anda."
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Entry"
 msgstr ""
 
@@ -3457,12 +3457,16 @@ msgstr "Ekuiti"
 msgid "Every editing session is kept."
 msgstr "Setiap sesi penyuntingan disimpan."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Excluded keywords"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Excluded keywords, one per line"
 msgstr ""
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Executive"
 msgstr "Eksekutif"
 
@@ -3475,7 +3479,7 @@ msgstr ""
 msgid "Experience"
 msgstr "Pengalaman"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -3589,10 +3593,6 @@ msgstr ""
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "Tapis templat"
-
-#: src/features/career/preferences.tsx
-msgid "Find new roles for me"
-msgstr "Cari jawatan baharu untuk saya"
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -4176,8 +4176,8 @@ msgstr "Wawasan"
 msgid "Interests"
 msgstr "Minat"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Internship"
 msgstr "Latihan industri"
 
@@ -4295,10 +4295,6 @@ msgid "Its saved key is deleted."
 msgstr "Kunci tersimpannya dipadam."
 
 #: src/features/career/preferences.tsx
-msgid "Job boards and 12 company sites"
-msgstr "Portal kerja dan 12 laman syarikat"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -4487,8 +4483,8 @@ msgstr "Susun teks secara mendatar. Bahagian yang diputar sering digugurkan atau
 msgid "Layout"
 msgstr "Tataletak"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Lead"
 msgstr ""
 
@@ -4869,6 +4865,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/preferences.tsx
+msgid "Matches openings from tracked boards and web search"
+msgstr ""
+
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/feed.tsx
 msgid "Matches: {0}"
@@ -4911,8 +4911,8 @@ msgstr "Draf mesej"
 msgid "Messages"
 msgstr "Mesej"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -7068,6 +7068,15 @@ msgstr "Betul"
 msgid "Role"
 msgstr "Jawatan"
 
+#: src/features/career/preferences.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Role alerts"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Role discovery"
+msgstr "Penemuan peranan"
+
 #: src/features/job-feed/feed.tsx
 msgid "Role dismissed"
 msgstr ""
@@ -7085,10 +7094,6 @@ msgstr ""
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "Peranan"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Roles, places and what matters to you. New roles are matched against them."
@@ -7187,10 +7192,6 @@ msgstr "Simpan salinan tidak dilindungi, tanpa kata laluan dan tanpa sekatan keb
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save and prepare resume"
 msgstr "Simpan dan sediakan resume"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/today/FlagMailEventSheet.tsx
 msgid "Save flag"
@@ -7309,10 +7310,6 @@ msgstr "Ceritakan apa yang berlaku sementara masih segar dalam ingatan. Jurulati
 msgid "Schedule"
 msgstr "Jadual"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -7325,7 +7322,6 @@ msgstr "Jadualkannya"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "Kerja berjadual tidak tersedia pada pelayan ini. Minta pentadbir pelayan anda mengkonfigurasikannya."
 
-#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "Jadual"
@@ -7475,8 +7471,8 @@ msgstr "Hantar kepada {label}?"
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "Menghantar iklan jawatan dan resume kepada {0}, yang mungkin mengenakan caj"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Senior"
 msgstr "Senior"
 
@@ -7845,8 +7841,8 @@ msgstr "Eja bulan, seperti dalam \"Mar 2022\"."
 msgid "spoken"
 msgstr "dituturkan"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Staff"
 msgstr ""
 
@@ -8716,7 +8712,11 @@ msgstr "Jejak dalam Permohonan"
 msgid "Track your first job"
 msgstr "Jejaki kerja pertama anda"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Tracked ATS boards"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
@@ -9059,6 +9059,10 @@ msgstr "Gunakan huruf Latin a–z, nombor dan sempang tunggal."
 msgid "Use one column"
 msgstr "Gunakan satu lajur"
 
+#: src/features/career/preferences.tsx
+msgid "Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
 msgstr "Gunakan tajuk biasa seperti \"Experience\", \"Education\" dan \"Skills\"."
@@ -9109,10 +9113,6 @@ msgstr "Digunakan untuk mencari jawatan baharu dan menilai kesesuaian."
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "Nama pengguna"
-
-#: src/features/career/preferences.tsx
-msgid "Uses this server's web-search connection"
-msgstr "Menggunakan sambungan carian web pelayan ini"
 
 #: src/features/public/ats-messages.ts
 msgid "Vary the openings so the section does not read as boilerplate."
@@ -9322,10 +9322,6 @@ msgstr "Di mana"
 #: src/features/applications/InsightsScreen.tsx
 msgid "Where replies came from"
 msgstr "Sumber balasan"
-
-#: src/features/career/preferences.tsx
-msgid "Where to look"
-msgstr "Tempat untuk mencari"
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx

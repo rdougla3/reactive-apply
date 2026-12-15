@@ -1051,6 +1051,14 @@ msgstr "ENCRYPTION_SECRET அமைக்கப்படும் வரை AI �
 msgid "AI providers couldn't be loaded. Reload to try again."
 msgstr "AI வழங்குநர்களை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்க, மீண்டும் ஏற்றவும்."
 
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Alerts you when new roles match your preferences"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · தயாரிப்பு வடிவமைப்பாளர் · Lisbon"
@@ -1138,6 +1146,10 @@ msgstr "உங்களின் மற்றொரு ரெஸ்யூம் 
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Answers you draft for this job's form are kept here to copy."
 msgstr "இந்தப் பணியின் படிவத்திற்காக எழுதும் பதில்கள் நகலெடுக்க இங்கே சேமிக்கப்படும்."
+
+#: src/features/career/preferences.tsx
+msgid "Any experience level"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Any tag"
@@ -1720,10 +1732,6 @@ msgstr "உங்கள் மின்னஞ்சலைச் சரிபா�
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "உள்ளீடுகளைச் சரிபார்த்து மீண்டும் முயலவும்."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -3015,10 +3023,6 @@ msgstr "“{0}” இணைப்பு துண்டிக்கப்பட�
 msgid "Discovery"
 msgstr "கண்டறிதல்"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Discovery filters"
-msgstr ""
-
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
 msgstr "கண்டறிதல் முடக்கப்பட்டுள்ளது."
@@ -3026,10 +3030,6 @@ msgstr "கண்டறிதல் முடக்கப்பட்டுள�
 #: src/features/today/screen.tsx
 msgid "Discovery is paused."
 msgstr "கண்டறிதல் இடைநிறுத்தப்பட்டுள்ளது."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Discovery preferences saved"
-msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
@@ -3428,8 +3428,8 @@ msgstr "கணக்கை நீக்கும் முன் கடவுச
 msgid "Enter your password."
 msgstr "உங்கள் கடவுச்சொல்லை உள்ளிடவும்."
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Entry"
 msgstr ""
 
@@ -3457,12 +3457,16 @@ msgstr "பங்குகள்"
 msgid "Every editing session is kept."
 msgstr "ஒவ்வொரு திருத்த அமர்வும் பாதுகாக்கப்படும்."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Excluded keywords"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Excluded keywords, one per line"
 msgstr ""
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Executive"
 msgstr "உயர் நிர்வாகம்"
 
@@ -3475,7 +3479,7 @@ msgstr ""
 msgid "Experience"
 msgstr "அனுபவம்"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -3589,10 +3593,6 @@ msgstr ""
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "வார்ப்புருக்களை வடிகட்டவும்"
-
-#: src/features/career/preferences.tsx
-msgid "Find new roles for me"
-msgstr "எனக்குப் புதிய பதவிகளைக் கண்டறியவும்"
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -4176,8 +4176,8 @@ msgstr "நுண்ணறிவு"
 msgid "Interests"
 msgstr "விருப்பங்கள்"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Internship"
 msgstr "இன்டர்ன்ஷிப்"
 
@@ -4295,10 +4295,6 @@ msgid "Its saved key is deleted."
 msgstr "சேமித்த விசை நீக்கப்படும்."
 
 #: src/features/career/preferences.tsx
-msgid "Job boards and 12 company sites"
-msgstr "பணித் தளங்களும் 12 நிறுவனத் தளங்களும்"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -4487,8 +4483,8 @@ msgstr "உரையை கிடைமட்டமாக அமைக்கவ�
 msgid "Layout"
 msgstr "லேயவுட்"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Lead"
 msgstr ""
 
@@ -4869,6 +4865,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/preferences.tsx
+msgid "Matches openings from tracked boards and web search"
+msgstr ""
+
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/feed.tsx
 msgid "Matches: {0}"
@@ -4911,8 +4911,8 @@ msgstr "செய்தி வரைவு"
 msgid "Messages"
 msgstr "செய்திகள்"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -7068,6 +7068,15 @@ msgstr "சரி"
 msgid "Role"
 msgstr "பதவி"
 
+#: src/features/career/preferences.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Role alerts"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Role discovery"
+msgstr "பதவி கண்டறிதல்"
+
 #: src/features/job-feed/feed.tsx
 msgid "Role dismissed"
 msgstr ""
@@ -7085,10 +7094,6 @@ msgstr ""
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "பதவிகள்"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Roles, places and what matters to you. New roles are matched against them."
@@ -7187,10 +7192,6 @@ msgstr "கடவுச்சொல் இல்லாமல், அனுமத
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save and prepare resume"
 msgstr "சேமித்து ரெஸ்யூமே தயார் செய்யவும்"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/today/FlagMailEventSheet.tsx
 msgid "Save flag"
@@ -7309,10 +7310,6 @@ msgstr "நினைவில் இருக்கும்போதே நட�
 msgid "Schedule"
 msgstr "அட்டவணை"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -7325,7 +7322,6 @@ msgstr "அதை அட்டவணைப்படுத்து"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "இந்தச் சேவையகத்தில் திட்டமிடப்பட்ட பணி கிடைக்கவில்லை. அதை அமைக்க உங்கள் சேவையக நிர்வாகியிடம் கேளுங்கள்."
 
-#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "அட்டவணைகள்"
@@ -7475,8 +7471,8 @@ msgstr "{label} க்கு அனுப்பவா?"
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "அறிவிப்பையும் சுயவிவரத்தையும் {0} க்கு அனுப்பும்; கட்டணம் இருக்கலாம்"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Senior"
 msgstr "சீனியர்"
 
@@ -7845,8 +7841,8 @@ msgstr "\"Mar 2022\" போன்று மாதத்தை எழுத்த
 msgid "spoken"
 msgstr "பேசியது"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Staff"
 msgstr ""
 
@@ -8716,7 +8712,11 @@ msgstr "விண்ணப்பங்களில் கண்காணி"
 msgid "Track your first job"
 msgstr "உங்கள் முதல் வேலையைக் கண்காணிக்கவும்"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Tracked ATS boards"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
@@ -9059,6 +9059,10 @@ msgstr "லத்தீன் எழுத்துக்கள் a–z, எண
 msgid "Use one column"
 msgstr "ஒரு நெடுவரிசையைப் பயன்படுத்தவும்"
 
+#: src/features/career/preferences.tsx
+msgid "Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
 msgstr "\"Experience\", \"Education\" மற்றும் \"Skills\" போன்ற எளிய தலைப்புகளைப் பயன்படுத்தவும்."
@@ -9109,10 +9113,6 @@ msgstr "புதிய பதவிகளைக் கண்டறியவு�
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "பயனர் பெயர்"
-
-#: src/features/career/preferences.tsx
-msgid "Uses this server's web-search connection"
-msgstr "இந்தச் சேவையகத்தின் இணையத் தேடல் இணைப்பைப் பயன்படுத்தும்"
 
 #: src/features/public/ats-messages.ts
 msgid "Vary the openings so the section does not read as boilerplate."
@@ -9322,10 +9322,6 @@ msgstr "எங்கே"
 #: src/features/applications/InsightsScreen.tsx
 msgid "Where replies came from"
 msgstr "பதில்கள் எங்கிருந்து வந்தன"
-
-#: src/features/career/preferences.tsx
-msgid "Where to look"
-msgstr "எங்கே தேடுவது"
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx

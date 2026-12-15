@@ -1,13 +1,15 @@
-import { eq, and, sql } from "drizzle-orm";
+import { eq, and, sql, inArray } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
-import { careerProfile, careerSchedule, user } from "@reactive-resume/db/schema";
+import { careerProfile, careerSchedule, discoveryCache, jobPosting, user } from "@reactive-resume/db/schema";
 import { env } from "@reactive-resume/env/server";
-import { DISCOVERY_POLICY } from "@reactive-resume/schema/career";
-import { countryName } from "@reactive-resume/utils/region";
+import { canonicalOpportunityUrl } from "@reactive-resume/schema/applications/posting-url";
+import { careerProfileDataSchema } from "@reactive-resume/schema/career";
+import { countryForTimeZone, countryName } from "@reactive-resume/utils/region";
 import { inspectPosting, searchJobPostings, isListingUrl } from "../applications/posting";
 import { WebAccessError } from "../web-access/contracts";
 import { searchExa } from "../web-access/exa";
 import { cachedRequest, requestKey, providerRequest, postingReader } from "../web-access/shared";
+import { ingestDiscoveredPosting } from "./internal-sync";
 
 export const managedDiscoveryAvailable = () =>
 	env.DISCOVERY_ENABLED &&
@@ -17,18 +19,20 @@ const connection = () =>
 		? { provider: "exa" as const, apiKey: env.WEB_ACCESS_API_KEY }
 		: null;
 
-async function assertSubscriber(userId: string) {
+async function assertDiscoveryAccount(userId: string) {
 	const [active] = await db
-		.select({ id: careerSchedule.id })
-		.from(careerSchedule)
-		.innerJoin(user, eq(user.id, careerSchedule.userId))
+		.select({ id: user.id })
+		.from(user)
+		.leftJoin(careerProfile, eq(careerProfile.userId, user.id))
+		.leftJoin(
+			careerSchedule,
+			and(eq(careerSchedule.userId, user.id), eq(careerSchedule.kind, "discovery"), eq(careerSchedule.enabled, true)),
+		)
 		.where(
 			and(
-				eq(careerSchedule.userId, userId),
-				eq(careerSchedule.kind, "discovery"),
-				eq(careerSchedule.enabled, true),
-				eq(careerSchedule.discoveryPolicy, DISCOVERY_POLICY),
+				eq(user.id, userId),
 				sql`(${user.banned} is not true or ${user.banExpires} <= now())`,
+				sql`(jsonb_array_length(coalesce(${careerProfile.data}->'targetRoles', '[]'::jsonb)) > 0 or ${careerSchedule.id} is not null)`,
 			),
 		)
 		.limit(1);
@@ -66,13 +70,13 @@ async function searchQuery(
 				owner,
 				signal,
 				async (sharedSignal) => {
-					await assertSubscriber(userId);
+					await assertDiscoveryAccount(userId);
 					let hits: Awaited<ReturnType<typeof searchJobPostings>> = [];
 					let searchError: unknown;
 					if (env.WEB_SEARCH_SEARXNG_URL) {
 						try {
 							hits = await providerRequest("searxng", sharedSignal, async () => {
-								await assertSubscriber(userId);
+								await assertDiscoveryAccount(userId);
 								return searchJobPostings(query, {
 									userId,
 									connection: null,
@@ -102,7 +106,7 @@ async function searchQuery(
 							const queryText = `${query}${region ? ` in ${countryName(region, "en")}` : ""} job posting`;
 							return (
 								await providerRequest("exa", exaSignal, async () => {
-									await assertSubscriber(userId);
+									await assertDiscoveryAccount(userId);
 									return searchExa(queryText, { userId, connection: exa, signal: exaSignal, region });
 								})
 							)
@@ -132,7 +136,7 @@ export async function discoveryPosting(userId: string, url: string, signal: Abor
 				const exa = connection();
 				if (!exa) throw error;
 				inspected = await providerRequest("exa", signal, async () => {
-					await assertSubscriber(userId);
+					await assertDiscoveryAccount(userId);
 					return inspectPosting(url, { userId, connection: exa, signal });
 				});
 			}
@@ -164,4 +168,87 @@ export async function discoverySearch(
 	if (!found.some((row) => row.status === "fulfilled")) throw new WebAccessError("unavailable");
 	const seen = new Set<string>();
 	return completed.filter((row) => !seen.has(row.url) && Boolean(seen.add(row.url))).slice(0, 10);
+}
+
+export function defaultProfileDiscoveryQuery(
+	data: Pick<ReturnType<typeof careerProfileDataSchema.parse>, "targetRoles" | "locations">,
+) {
+	return [...data.targetRoles, ...data.locations].join(" · ");
+}
+
+/**
+ * Server-driven open-web collection from `Career → Preferences`. Populates the shared `job_posting` pool directly so
+ * `Roles` stays current even when the user has not configured a separate alert schedule.
+ */
+export async function collectProfileDiscovery(userId: string, signal: AbortSignal) {
+	if (!managedDiscoveryAvailable()) return { status: "ready" as const, ingested: 0 };
+	const [profileRow] = await db.select().from(careerProfile).where(eq(careerProfile.userId, userId));
+	const profile = careerProfileDataSchema.parse(profileRow?.data ?? {});
+	if (!profile.targetRoles.length) return { status: "ready" as const, ingested: 0 };
+	const [owner] = await db.select({ timezone: user.timezone }).from(user).where(eq(user.id, userId));
+	const country = countryForTimeZone(owner?.timezone ?? "UTC");
+	const regions = profile.searchRegions ?? (country ? [country] : []);
+	const query = defaultProfileDiscoveryQuery(profile);
+
+	let status: "ready" | "deferred" = "ready";
+	let ingested = 0;
+	let delay = 12 * 3_600_000;
+	try {
+		const hits = await discoverySearch(userId, query, { regions, locations: profile.locations }, signal);
+		const candidates = new Map<string, (typeof hits)[number]>();
+		for (const hit of hits) {
+			const canonical = canonicalOpportunityUrl(hit.url);
+			if (canonical && !candidates.has(canonical)) candidates.set(canonical, hit);
+		}
+		const urls = [...candidates.keys()];
+		const recent = urls.length
+			? await db
+					.select({ applyUrl: jobPosting.applyUrl, lastCheckedAt: jobPosting.lastCheckedAt })
+					.from(jobPosting)
+					.where(inArray(jobPosting.applyUrl, urls))
+			: [];
+		const freshCutoff = Date.now() - 86_400_000;
+		const freshUrls = new Set(
+			recent.filter((row) => (row.lastCheckedAt?.getTime() ?? 0) > freshCutoff).map((row) => row.applyUrl),
+		);
+		for (const [url, hit] of candidates) {
+			if (freshUrls.has(url)) continue;
+			const checked = await discoveryPosting(userId, url, signal).catch(() => undefined);
+			if (!checked?.posting) continue;
+			const id = await ingestDiscoveredPosting(
+				url,
+				hit.title,
+				checked.posting,
+				checked.checkedAt ?? null,
+				"provider" in hit ? String(hit.provider) : "web",
+			);
+			if (id) ingested++;
+		}
+	} catch {
+		status = "deferred";
+		delay = 30 * 60_000;
+	}
+
+	const now = Date.now();
+	const statusEntry = {
+		value: { status, checkedAt: new Date(now).toISOString() },
+		freshUntil: new Date(now + 86_400_000),
+		staleUntil: new Date(now + 7 * 86_400_000),
+	};
+	await db
+		.insert(discoveryCache)
+		.values({ key: `discovery-status:${userId}`, userId, ...statusEntry })
+		.onConflictDoUpdate({ target: discoveryCache.key, set: statusEntry });
+
+	const markerEntry = {
+		value: { ingested, completedAt: new Date(now).toISOString() },
+		freshUntil: new Date(now + delay),
+		staleUntil: new Date(now + 7 * 86_400_000),
+	};
+	await db
+		.insert(discoveryCache)
+		.values({ key: `discovery-profile-collect:${userId}`, userId, ...markerEntry })
+		.onConflictDoUpdate({ target: discoveryCache.key, set: markerEntry });
+
+	return { status, ingested };
 }

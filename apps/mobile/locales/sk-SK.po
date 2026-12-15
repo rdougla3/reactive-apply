@@ -1051,6 +1051,14 @@ msgstr "Poskytovatelia AI nie sú na tomto serveri k dispozícii, kým nie je na
 msgid "AI providers couldn't be loaded. Reload to try again."
 msgstr "Poskytovateľov AI sa nepodarilo načítať. Znova načítajte a skúste to znova."
 
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Alerts you when new roles match your preferences"
+msgstr ""
+
 #: src/features/documents/import.tsx
 msgid "Alex Morgan · Product designer · Lisbon"
 msgstr "Alex Morgan · Produktový dizajnér · Lisbon"
@@ -1138,6 +1146,10 @@ msgstr "Túto adresu používa ďalší z vašich životopisov."
 #: src/features/workspace/ApplyScreen.tsx
 msgid "Answers you draft for this job's form are kept here to copy."
 msgstr "Koncepty odpovedí do formulára tejto ponuky sa uchovávajú tu na kopírovanie."
+
+#: src/features/career/preferences.tsx
+msgid "Any experience level"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Any tag"
@@ -1720,10 +1732,6 @@ msgstr "Skontrolujte svoj e-mail"
 #: src/features/career/preferences.tsx
 msgid "Check your entries and try again."
 msgstr "Skontrolujte údaje a skúste to znova."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
 
 #: src/features/applications/DetailScreen.tsx
 msgid "Check your fit"
@@ -3015,10 +3023,6 @@ msgstr "„{0}“ odpojené."
 msgid "Discovery"
 msgstr "Objavovanie"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Discovery filters"
-msgstr ""
-
 #: src/features/today/screen.tsx
 msgid "Discovery is off."
 msgstr "Objavovanie je vypnuté."
@@ -3026,10 +3030,6 @@ msgstr "Objavovanie je vypnuté."
 #: src/features/today/screen.tsx
 msgid "Discovery is paused."
 msgstr "Objavovanie je pozastavené."
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Discovery preferences saved"
-msgstr ""
 
 #: src/api/ai-consent.ts
 msgid "Discovery sends queries and countries through SearXNG and its search engines, with Exa as a fallback. Public posting URLs may go to Exa for reading. The server funds access; no personal key is needed. Resumes and Knowledge are not sent."
@@ -3428,8 +3428,8 @@ msgstr "Pred vymazaním účtu zadajte heslo alebo použite prístupový kľúč
 msgid "Enter your password."
 msgstr "Zadajte heslo."
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Entry"
 msgstr ""
 
@@ -3457,12 +3457,16 @@ msgstr "Akcie"
 msgid "Every editing session is kept."
 msgstr "Každá relácia úprav sa uchováva."
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Excluded keywords"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Excluded keywords, one per line"
 msgstr ""
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Executive"
 msgstr "Vedúce pozície"
 
@@ -3475,7 +3479,7 @@ msgstr ""
 msgid "Experience"
 msgstr "Skúsenosti"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -3589,10 +3593,6 @@ msgstr ""
 #: src/features/builder/design/TemplateScreen.tsx
 msgid "Filter templates"
 msgstr "Filtrovať šablóny"
-
-#: src/features/career/preferences.tsx
-msgid "Find new roles for me"
-msgstr "Nájsť mi nové pozície"
 
 #: src/features/builder/assistant/assistant-screen.tsx
 msgid "Find weak bullets"
@@ -4176,8 +4176,8 @@ msgstr "Prehľady"
 msgid "Interests"
 msgstr "Záujmy"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Internship"
 msgstr "Stáž"
 
@@ -4295,10 +4295,6 @@ msgid "Its saved key is deleted."
 msgstr "Uložený kľúč sa vymaže."
 
 #: src/features/career/preferences.tsx
-msgid "Job boards and 12 company sites"
-msgstr "Pracovné portály a 12 firemných webov"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -4487,8 +4483,8 @@ msgstr "Usporiadajte text vodorovne. Otočené úseky sa často strácajú alebo
 msgid "Layout"
 msgstr "Rozloženie"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Lead"
 msgstr ""
 
@@ -4869,6 +4865,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/preferences.tsx
+msgid "Matches openings from tracked boards and web search"
+msgstr ""
+
 #. placeholder {0}: job.matches.join(" · ")
 #: src/features/job-feed/feed.tsx
 msgid "Matches: {0}"
@@ -4911,8 +4911,8 @@ msgstr "Koncept správy"
 msgid "Messages"
 msgstr "Správy"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -7068,6 +7068,15 @@ msgstr "Správne"
 msgid "Role"
 msgstr "Pozícia"
 
+#: src/features/career/preferences.tsx
+#: src/features/job-feed/RolesScreen.tsx
+msgid "Role alerts"
+msgstr ""
+
+#: src/features/career/preferences.tsx
+msgid "Role discovery"
+msgstr "Hľadanie pozícií"
+
 #: src/features/job-feed/feed.tsx
 msgid "Role dismissed"
 msgstr ""
@@ -7085,10 +7094,6 @@ msgstr ""
 #: src/features/job-feed/RolesScreen.tsx
 msgid "Roles"
 msgstr "Pozície"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
-msgstr ""
 
 #: src/features/today/screen.tsx
 msgid "Roles, places and what matters to you. New roles are matched against them."
@@ -7187,10 +7192,6 @@ msgstr "Uložte nechránenú kópiu bez hesla a bez obmedzení oprávnení."
 #: src/features/applications/SaveJobScreen.tsx
 msgid "Save and prepare resume"
 msgstr "Uložte a pripravte si životopis"
-
-#: src/features/settings/ApplicantSettingsScreen.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/today/FlagMailEventSheet.tsx
 msgid "Save flag"
@@ -7309,10 +7310,6 @@ msgstr "Opíšte, čo sa stalo, kým si to pamätáte. Kouč uchová fakty a pr�
 msgid "Schedule"
 msgstr "Plán"
 
-#: src/features/job-feed/RolesScreen.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/today/mail.tsx
 msgid "Schedule interview with {company}"
 msgstr ""
@@ -7325,7 +7322,6 @@ msgstr "Naplánovať"
 msgid "Scheduled work is not available on this server. Ask your server administrator to configure it."
 msgstr "Naplánovaná práca nie je na tomto serveri dostupná. Požiadajte správcu servera, aby ju nastavil."
 
-#: src/features/job-feed/RolesScreen.tsx
 #: src/features/today/screen.tsx
 msgid "Schedules"
 msgstr "Naplánované úlohy"
@@ -7475,8 +7471,8 @@ msgstr "Odoslať do {label}?"
 msgid "Sends the posting and resume to {0}, which may charge"
 msgstr "Odošle inzerát a životopis do {0}, ktorý môže účtovať poplatok"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Senior"
 msgstr "Senior"
 
@@ -7845,8 +7841,8 @@ msgstr "Napíšte mesiac slovom, napríklad „Mar 2022“."
 msgid "spoken"
 msgstr "hovorené"
 
+#: src/features/career/preferences.tsx
 #: src/features/job-feed/feed.tsx
-#: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Staff"
 msgstr ""
 
@@ -8716,7 +8712,11 @@ msgstr "Sledovať v Žiadostiach"
 msgid "Track your first job"
 msgstr "Sledujte svoju prvú prácu"
 
-#: src/features/settings/ApplicantSettingsScreen.tsx
+#: src/features/career/preferences.tsx
+msgid "Tracked ATS boards"
+msgstr ""
+
+#: src/features/career/preferences.tsx
 msgid "Tracked ATS boards, one provider:company per line"
 msgstr ""
 
@@ -9059,6 +9059,10 @@ msgstr "Používajte latinské písmená a–z, čísla a jednotlivé pomlčky."
 msgid "Use one column"
 msgstr "Použite jeden stĺpec"
 
+#: src/features/career/preferences.tsx
+msgid "Use one greenhouse:company, lever:company, or ashby:company board per line."
+msgstr ""
+
 #: src/features/public/ats-messages.ts
 msgid "Use plain headings such as \"Experience\", \"Education\" and \"Skills\"."
 msgstr "Použite jednoduché nadpisy ako „Experience“, „Education“ a „Skills“."
@@ -9109,10 +9113,6 @@ msgstr "Na hľadanie pozícií a posúdenie vhodnosti."
 #: src/features/settings/ApplicantSettingsScreen.tsx
 msgid "Username"
 msgstr "Používateľské meno"
-
-#: src/features/career/preferences.tsx
-msgid "Uses this server's web-search connection"
-msgstr "Používa pripojenie tohto servera na webové vyhľadávanie"
 
 #: src/features/public/ats-messages.ts
 msgid "Vary the openings so the section does not read as boilerplate."
@@ -9322,10 +9322,6 @@ msgstr "Kde"
 #: src/features/applications/InsightsScreen.tsx
 msgid "Where replies came from"
 msgstr "Odkiaľ prišli odpovede"
-
-#: src/features/career/preferences.tsx
-msgid "Where to look"
-msgstr "Kde hľadať"
 
 #. placeholder {0}: localParts(asLocal(choices[0]?.instant ?? now(), zone)).time
 #: src/features/applications/InterviewSheet.tsx

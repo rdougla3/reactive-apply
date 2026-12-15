@@ -1552,6 +1552,10 @@ msgstr "{lateDays, plural, one {# दिन ढिला} other {# दिन ढ
 msgid "{length}m"
 msgstr "{length} मि."
 
+#: src/features/job-feed/roles-page.tsx
+msgid "{levelsCount, plural, one {# experience level} other {# experience levels}}"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "{limit, plural, one {At most # office day a week} other {At most # office days a week}}"
 msgstr "{limit, plural, one {हप्तामा बढीमा # दिन अफिस} other {हप्तामा बढीमा # दिन अफिस}}"
@@ -2551,6 +2555,10 @@ msgstr "काम थप्नुहोस्"
 msgid "Add a job…"
 msgstr "काम थप्नुहोस्…"
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Add a keyword to exclude"
+msgstr ""
+
 #: src/components/input/chip-input.tsx
 msgid "Add a keyword…"
 msgstr "एक कीवर्ड थप्नुहोस्…"
@@ -2741,6 +2749,10 @@ msgstr "फिल्ड थप्नुहोस्"
 #: src/features/ats-checker/messages.ts
 msgid "Add figures where you have them: volumes, percentages, timeframes, team sizes."
 msgstr "भएसम्म अंक थप्नुहोस्: परिमाण, प्रतिशत, समयावधि, टिमको आकार।"
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "Add greenhouse:company, lever:company, or ashby:company (or paste a board link)."
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Add it to page 1"
@@ -3074,6 +3086,14 @@ msgstr "AI-सहायता प्राप्त ड्राफ्ट"
 #: src/libs/locale.ts
 msgid "Albanian"
 msgstr "अल्बानियन"
+
+#: src/features/job-feed/roles-page.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/schedules.tsx
+msgid "Alerts you in Today when new roles match your preferences"
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Align center"
@@ -4797,10 +4817,6 @@ msgstr "आफ्नो जडान जाँच गर्नुहोस् �
 msgid "Check your email"
 msgstr "आफ्नो इमेल जाँच गर्नुहोस्"
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
-
 #: src/features/career/knowledge/preferences.tsx
 msgid "Checked for {checked}."
 msgstr "{checked} का लागि जाँचियो।"
@@ -6471,10 +6487,6 @@ msgstr "कुञ्जी रद्द गर्न सकिएन। पु�
 msgid "Couldn't revoke this connection. Try again."
 msgstr "यो जडान रद्द गर्न सकिएन। पुन: प्रयास गर्नुहोस्।"
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Couldn't save discovery preferences. Try again."
-msgstr ""
-
 #: src/features/settings/link-hub.tsx
 msgid "Couldn't save Link Hub. Check the handle and links, then try again."
 msgstr ""
@@ -7667,14 +7679,6 @@ msgstr ""
 msgid "Discover roles, prepare your materials, and review employer responses in one place."
 msgstr ""
 
-#: src/features/job-feed/roles-page.tsx
-msgid "Discovery filters"
-msgstr ""
-
-#: src/features/settings/applicant-integrations.tsx
-msgid "Discovery preferences saved"
-msgstr ""
-
 #: src/features/career/shared.tsx
 #: src/features/career/today.tsx
 #: src/features/career/workspace/messages.tsx
@@ -8613,8 +8617,8 @@ msgstr "ठूला उद्यम"
 msgid "Entries"
 msgstr "प्रविष्टिहरू"
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Entry"
 msgstr ""
 
@@ -8723,12 +8727,12 @@ msgstr "ठ्याक्कै न्यूनतम"
 msgid "Example workflow"
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Excluded keywords, one per line"
+#: src/features/career/knowledge/preferences.tsx
+msgid "Excluded keywords"
 msgstr ""
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Executive"
 msgstr "कार्यकारी"
 
@@ -8755,7 +8759,7 @@ msgstr ""
 msgid "Experience"
 msgstr "अनुभव"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/career/knowledge/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -9200,7 +9204,7 @@ msgid "Focus, experience, why this role"
 msgstr "फोकस, अनुभव, यो भूमिका किन"
 
 #: src/features/homepage/page.tsx
-msgid "Follow company job boards in Settings → Preferences or run recurring searches on a schedule in Career → Schedules."
+msgid "Follow company job boards and filter experience or keywords in Career → Preferences, and set optional role alerts in Career → Schedules."
 msgstr ""
 
 #: src/routes/dashboard/applications/index.tsx
@@ -10535,8 +10539,8 @@ msgstr "रुचिहरू"
 msgid "Interface language"
 msgstr "इन्टरफेस भाषा"
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Internship"
 msgstr "इन्टर्नशिप"
 
@@ -10810,7 +10814,7 @@ msgstr "जागिर आवेदनको कार्यक्षेत्�
 msgid "Job description"
 msgstr "काम विवरण"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/career/knowledge/preferences.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -11296,8 +11300,8 @@ msgstr "पाठलाई तेर्सो रूपमा सजाउनु
 msgid "Layout"
 msgstr "लेआउट"
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Lead"
 msgstr ""
 
@@ -11861,7 +11865,6 @@ msgstr "कार्यक्षेत्र लोड गर्दै…"
 #: src/features/resume/editor/check/job-match.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
-#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/link-hub.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
@@ -11944,10 +11947,6 @@ msgstr "के खोज्ने"
 #: src/features/resume/share/download-tab.tsx
 msgid "Looks exactly like the page. For applications and email."
 msgstr "ठ्याक्कै पृष्ठजस्तै देखिन्छ। आवेदन र इमेलका लागि।"
-
-#: src/features/career/schedules.tsx
-msgid "Looks for new roles from your preferences"
-msgstr "तपाईंका प्राथमिकताबाट नयाँ पदहरू खोज्छ"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Looks like part of the entry above"
@@ -12287,6 +12286,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Matches openings from tracked boards and web search against your preferences."
+msgstr ""
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "रिजुमे ({summary}) सँग मेल खान्छ।"
@@ -12386,8 +12389,8 @@ msgstr "माथिका सन्देशहरू अब AI लाई प�
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "माइक्रोफोन अवरुद्ध छ। ब्राउजर सेटिङहरूमा अनुमति दिनुहोस्, वा आफ्नो जवाफ टाइप गर्नुहोस्।"
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -14507,6 +14510,10 @@ msgstr "ऐच्छिक"
 msgid "Optional bring-your-own AI"
 msgstr ""
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Optional filters; roles with unlisted experience or compensation stay visible"
+msgstr ""
+
 #: src/components/ui/combobox.tsx
 #: src/features/documents/documents-page.tsx
 msgid "Options"
@@ -16530,6 +16537,10 @@ msgstr "हटाउनुहोस् {chip}"
 msgid "Remove {country}"
 msgstr "हटाउनुहोस् {country}"
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Remove {label}"
+msgstr ""
+
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "Remove {label}…"
 msgstr "{label} हटाउनुहोस्…"
@@ -17266,10 +17277,6 @@ msgstr "तयारी समीक्षा गरेर आफ्नो ब�
 msgid "Review saved version"
 msgstr "सुरक्षित संस्करण समीक्षा गर्नुहोस्"
 
-#: src/features/career/schedule-sheet.tsx
-msgid "Review SearXNG and Exa sharing below, then save to resume this schedule."
-msgstr ""
-
 #: src/features/career/workspace/apply.tsx
 msgid "Review the form answers and remove anything you can't support"
 msgstr "फारमका उत्तरहरूको समीक्षा गरी तपाईंले प्रमाणित गर्न नसक्ने कुरा हटाउनुहोस्"
@@ -17344,6 +17351,10 @@ msgstr "भूमिका (वैकल्पिक)"
 msgid "Role {0}"
 msgstr "भूमिका {0}"
 
+#: src/features/job-feed/roles-page.tsx
+msgid "Role alerts"
+msgstr ""
+
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/today.tsx
@@ -17393,11 +17404,11 @@ msgid "Roles · What you're looking for"
 msgstr ""
 
 #: src/features/job-feed/roles-page.tsx
-msgid "Roles collected from tracked boards and scheduled web discovery, matched to your preferences."
+msgid "Roles collected from tracked boards and web discovery, matched to your preferences."
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+#: src/features/career/schedule-sheet.tsx
+msgid "Roles collects matching openings automatically from your preferences. This schedule delivers new matches to Today (and optional email) on your chosen cadence."
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -17601,10 +17612,6 @@ msgstr "सच्याइएका सर्तहरू नयाँ संस
 #: src/features/career/knowledge/facts.tsx
 msgid "Save correction"
 msgstr "सच्याइ सुरक्षित गर्नुहोस्"
-
-#: src/features/settings/applicant-integrations.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Save external postings from any board with the <0>Chrome extension</0>, paste a link into Save a job, or share a URL from your phone."
@@ -17961,10 +17968,6 @@ msgstr "आफ्नो प्रमाणीकरण एपले QR कोड
 msgid "Scan this with your authenticator app."
 msgstr "यसलाई आफ्नो प्रमाणीकरण एपले स्क्यान गर्नुहोस्।"
 
-#: src/features/job-feed/roles-page.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Schedule an interview"
 msgstr "एक साक्षात्कार अनुसूची"
@@ -18019,7 +18022,6 @@ msgstr "तालिकाबद्ध काम यो सर्भरमा �
 #: src/features/career/career-page.tsx
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
-#: src/features/job-feed/roles-page.tsx
 #: src/routes/dashboard/career/schedules.tsx
 msgid "Schedules"
 msgstr "तालिकाहरू"
@@ -18196,10 +18198,6 @@ msgstr "{connectedProvider} सँग पृष्ठहरू खोज्छ �
 msgid "Searches public job pages through {searchService}, your search service. Only these words are sent."
 msgstr "तपाईंको खोज सेवा {searchService} मार्फत सार्वजनिक जागिर पृष्ठहरू खोज्छ। यी शब्दहरू मात्र पठाइन्छन्।"
 
-#: src/features/career/knowledge/preferences.tsx
-msgid "Searches start from your roles, places and countries."
-msgstr "खोजहरू तपाईंका पद, स्थान र देशहरूबाट सुरु हुन्छन्।"
-
 #: src/features/career/schedule-sheet.tsx
 msgid "Searches through {searchService}, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "{searchService} मार्फत खोज्छ, जसले शुल्क लिन सक्छ। तपाईंको बायोडाटा र ज्ञानभण्डार पठाइँदैन। नतिजाहरू आजमा पर्खिन्छन्; कुनै आवेदन वा सिर्जना गरिँदैन।"
@@ -18207,10 +18205,6 @@ msgstr "{searchService} मार्फत खोज्छ, जसले शु�
 #: src/features/career/schedule-sheet.tsx
 msgid "Searches through your web search service, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "तपाईंको वेब खोज सेवा मार्फत खोज्छ, जसले शुल्क लिन सक्छ। तपाईंको बायोडाटा र ज्ञानभण्डार पठाइँदैन। नतिजाहरू आजमा पर्खिन्छन्; कुनै आवेदन वा सिर्जना गरिँदैन।"
-
-#: src/features/career/schedule-sheet.tsx
-msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
-msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Searches with your server's search and reads links with the built-in reader, whichever AI provider you use."
@@ -18476,8 +18470,8 @@ msgstr "PDF तपाईंको प्रिन्टरमा पठाउँ
 msgid "Sends the posting, your linked resume and Knowledge that's switched on to {0}. Your provider may charge."
 msgstr "जागिर पोस्टिङ, तपाईंको लिंक गरिएको बायोडाटा र सक्रिय गरिएको ज्ञानभण्डार {0} मा पठाउँछ। तपाईंको प्रदाताले शुल्क लिन सक्छ।"
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Senior"
 msgstr "सिनियर"
 
@@ -19429,8 +19423,8 @@ msgstr "एकमुनि अर्को"
 msgid "Stacked headers"
 msgstr "थाक लगाइएका हेडरहरू"
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Staff"
 msgstr ""
 
@@ -21700,8 +21694,8 @@ msgstr ""
 msgid "Track visits & replies"
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Tracked ATS boards, one provider:company per line"
+#: src/features/career/knowledge/preferences.tsx
+msgid "Tracked ATS boards"
 msgstr ""
 
 #: src/features/career/workspace/application-link-hub.tsx
@@ -22432,6 +22426,10 @@ msgstr "\"{0}\" बाट विवरणहरू प्रयोग गर्�
 #: src/features/career/knowledge/facts.tsx
 msgid "Use for all applications"
 msgstr "सबै आवेदनहरूका लागि प्रयोग गर्नुहोस्"
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "Use greenhouse:company, lever:company, or ashby:company (or paste a board URL)."
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Use in coaching: {excerpt}"

@@ -1552,6 +1552,10 @@ msgstr "{lateDays, plural, one {# jour de retard} other {# jours de retard}}"
 msgid "{length}m"
 msgstr "{length} min"
 
+#: src/features/job-feed/roles-page.tsx
+msgid "{levelsCount, plural, one {# experience level} other {# experience levels}}"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "{limit, plural, one {At most # office day a week} other {At most # office days a week}}"
 msgstr "{limit, plural, one {Au plus # jour au bureau par semaine} other {Au plus # jours au bureau par semaine}}"
@@ -2551,6 +2555,10 @@ msgstr "Ajouter un emploi"
 msgid "Add a job…"
 msgstr "Ajouter un emploi…"
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Add a keyword to exclude"
+msgstr ""
+
 #: src/components/input/chip-input.tsx
 msgid "Add a keyword…"
 msgstr "Ajouter un mot-clé…"
@@ -2741,6 +2749,10 @@ msgstr "Ajouter un champ"
 #: src/features/ats-checker/messages.ts
 msgid "Add figures where you have them: volumes, percentages, timeframes, team sizes."
 msgstr "Ajoutez des chiffres lorsque vous en avez : volumes, pourcentages, délais, tailles d'équipe."
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "Add greenhouse:company, lever:company, or ashby:company (or paste a board link)."
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Add it to page 1"
@@ -3074,6 +3086,14 @@ msgstr "Brouillon assisté par IA"
 #: src/libs/locale.ts
 msgid "Albanian"
 msgstr "Albanais"
+
+#: src/features/job-feed/roles-page.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/schedules.tsx
+msgid "Alerts you in Today when new roles match your preferences"
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Align center"
@@ -4797,10 +4817,6 @@ msgstr "Vérifiez votre connexion et réessayez."
 msgid "Check your email"
 msgstr "Consultez vos e-mails"
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
-
 #: src/features/career/knowledge/preferences.tsx
 msgid "Checked for {checked}."
 msgstr "Vérifié pour {checked}."
@@ -6471,10 +6487,6 @@ msgstr "Impossible de révoquer la clé. Réessayez."
 msgid "Couldn't revoke this connection. Try again."
 msgstr "Impossible de révoquer cette connexion. Réessayez."
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Couldn't save discovery preferences. Try again."
-msgstr ""
-
 #: src/features/settings/link-hub.tsx
 msgid "Couldn't save Link Hub. Check the handle and links, then try again."
 msgstr ""
@@ -7667,14 +7679,6 @@ msgstr ""
 msgid "Discover roles, prepare your materials, and review employer responses in one place."
 msgstr ""
 
-#: src/features/job-feed/roles-page.tsx
-msgid "Discovery filters"
-msgstr ""
-
-#: src/features/settings/applicant-integrations.tsx
-msgid "Discovery preferences saved"
-msgstr ""
-
 #: src/features/career/shared.tsx
 #: src/features/career/today.tsx
 #: src/features/career/workspace/messages.tsx
@@ -8613,8 +8617,8 @@ msgstr "Grandes entreprises"
 msgid "Entries"
 msgstr "Entrées"
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Entry"
 msgstr ""
 
@@ -8723,12 +8727,12 @@ msgstr "Exactement le minimum"
 msgid "Example workflow"
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Excluded keywords, one per line"
+#: src/features/career/knowledge/preferences.tsx
+msgid "Excluded keywords"
 msgstr ""
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Executive"
 msgstr "Cadre dirigeant"
 
@@ -8755,7 +8759,7 @@ msgstr ""
 msgid "Experience"
 msgstr "Expérience"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/career/knowledge/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -9200,7 +9204,7 @@ msgid "Focus, experience, why this role"
 msgstr "Priorités, expérience, pourquoi ce poste"
 
 #: src/features/homepage/page.tsx
-msgid "Follow company job boards in Settings → Preferences or run recurring searches on a schedule in Career → Schedules."
+msgid "Follow company job boards and filter experience or keywords in Career → Preferences, and set optional role alerts in Career → Schedules."
 msgstr ""
 
 #: src/routes/dashboard/applications/index.tsx
@@ -10535,8 +10539,8 @@ msgstr "Centres d'intérêt"
 msgid "Interface language"
 msgstr "Langue de l'interface"
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Internship"
 msgstr "Stage"
 
@@ -10810,7 +10814,7 @@ msgstr "Espace de travail de la candidature"
 msgid "Job description"
 msgstr "Description du poste"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/career/knowledge/preferences.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -11296,8 +11300,8 @@ msgstr "Disposez le texte horizontalement. Les passages pivotés sont souvent su
 msgid "Layout"
 msgstr "Mise en page"
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Lead"
 msgstr ""
 
@@ -11861,7 +11865,6 @@ msgstr "Chargement de l'espace de travail…"
 #: src/features/resume/editor/check/job-match.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
-#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/link-hub.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
@@ -11944,10 +11947,6 @@ msgstr "Rechercher"
 #: src/features/resume/share/download-tab.tsx
 msgid "Looks exactly like the page. For applications and email."
 msgstr "Identique à la page. Pour les candidatures et les e-mails."
-
-#: src/features/career/schedules.tsx
-msgid "Looks for new roles from your preferences"
-msgstr "Recherche de nouveaux postes selon vos préférences"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Looks like part of the entry above"
@@ -12287,6 +12286,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Matches openings from tracked boards and web search against your preferences."
+msgstr ""
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Correspond au curriculum vitae ({summary})."
@@ -12386,8 +12389,8 @@ msgstr "Les messages ci-dessus ne sont plus envoyés à l'IA, qui ne s'en souvie
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "Micro bloqué. Autorisez-le dans les paramètres du navigateur, ou saisissez votre réponse."
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -14507,6 +14510,10 @@ msgstr "Facultatif"
 msgid "Optional bring-your-own AI"
 msgstr ""
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Optional filters; roles with unlisted experience or compensation stay visible"
+msgstr ""
+
 #: src/components/ui/combobox.tsx
 #: src/features/documents/documents-page.tsx
 msgid "Options"
@@ -16530,6 +16537,10 @@ msgstr "Supprimer {chip}"
 msgid "Remove {country}"
 msgstr "Supprimer {country}"
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Remove {label}"
+msgstr ""
+
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "Remove {label}…"
 msgstr "Supprimer {label}…"
@@ -17266,10 +17277,6 @@ msgstr "Vérifier la préparation et enregistrer votre envoi"
 msgid "Review saved version"
 msgstr "Relire la version enregistrée"
 
-#: src/features/career/schedule-sheet.tsx
-msgid "Review SearXNG and Exa sharing below, then save to resume this schedule."
-msgstr ""
-
 #: src/features/career/workspace/apply.tsx
 msgid "Review the form answers and remove anything you can't support"
 msgstr "Relisez les réponses au formulaire et supprimez tout ce que vous ne pouvez pas étayer"
@@ -17344,6 +17351,10 @@ msgstr "Poste (facultatif)"
 msgid "Role {0}"
 msgstr "Rôle {0}"
 
+#: src/features/job-feed/roles-page.tsx
+msgid "Role alerts"
+msgstr ""
+
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/today.tsx
@@ -17393,11 +17404,11 @@ msgid "Roles · What you're looking for"
 msgstr ""
 
 #: src/features/job-feed/roles-page.tsx
-msgid "Roles collected from tracked boards and scheduled web discovery, matched to your preferences."
+msgid "Roles collected from tracked boards and web discovery, matched to your preferences."
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+#: src/features/career/schedule-sheet.tsx
+msgid "Roles collects matching openings automatically from your preferences. This schedule delivers new matches to Today (and optional email) on your chosen cadence."
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -17601,10 +17612,6 @@ msgstr "Enregistrez les conditions corrigées dans une nouvelle version. La vers
 #: src/features/career/knowledge/facts.tsx
 msgid "Save correction"
 msgstr "Enregistrer la correction"
-
-#: src/features/settings/applicant-integrations.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Save external postings from any board with the <0>Chrome extension</0>, paste a link into Save a job, or share a URL from your phone."
@@ -17961,10 +17968,6 @@ msgstr "Scannez le code QR avec votre application d'authentification, ou copiez 
 msgid "Scan this with your authenticator app."
 msgstr "Scannez ceci avec votre application d'authentification."
 
-#: src/features/job-feed/roles-page.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Schedule an interview"
 msgstr "Planifier un entretien"
@@ -18019,7 +18022,6 @@ msgstr "Les tâches planifiées ne sont pas disponibles sur ce serveur."
 #: src/features/career/career-page.tsx
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
-#: src/features/job-feed/roles-page.tsx
 #: src/routes/dashboard/career/schedules.tsx
 msgid "Schedules"
 msgstr "Planifications"
@@ -18196,10 +18198,6 @@ msgstr "Recherche et lit les pages avec {connectedProvider}, quel que soit le fo
 msgid "Searches public job pages through {searchService}, your search service. Only these words are sent."
 msgstr "Recherche les pages d'offres publiques via {searchService}, votre service de recherche. Seuls ces mots sont envoyés."
 
-#: src/features/career/knowledge/preferences.tsx
-msgid "Searches start from your roles, places and countries."
-msgstr "Les recherches partent de vos postes, lieux et pays."
-
 #: src/features/career/schedule-sheet.tsx
 msgid "Searches through {searchService}, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "Recherche via {searchService}, qui peut être payant. Votre CV et vos Connaissances ne sont pas envoyés. Les résultats attendent dans Aujourd'hui ; aucune candidature ni création n'est faite."
@@ -18207,10 +18205,6 @@ msgstr "Recherche via {searchService}, qui peut être payant. Votre CV et vos Co
 #: src/features/career/schedule-sheet.tsx
 msgid "Searches through your web search service, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "Recherche via votre service de recherche web, qui peut être payant. Votre CV et vos Connaissances ne sont pas envoyés. Les résultats attendent dans Aujourd'hui ; aucune candidature ni création n'est faite."
-
-#: src/features/career/schedule-sheet.tsx
-msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
-msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Searches with your server's search and reads links with the built-in reader, whichever AI provider you use."
@@ -18476,8 +18470,8 @@ msgstr "Envoie le PDF à votre imprimante."
 msgid "Sends the posting, your linked resume and Knowledge that's switched on to {0}. Your provider may charge."
 msgstr "Envoie l'offre d'emploi, votre CV lié et les Connaissances activées à {0}. Votre fournisseur peut facturer."
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Senior"
 msgstr "Senior"
 
@@ -19429,8 +19423,8 @@ msgstr "Empilé"
 msgid "Stacked headers"
 msgstr "En-têtes empilés"
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Staff"
 msgstr ""
 
@@ -21700,8 +21694,8 @@ msgstr ""
 msgid "Track visits & replies"
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Tracked ATS boards, one provider:company per line"
+#: src/features/career/knowledge/preferences.tsx
+msgid "Tracked ATS boards"
 msgstr ""
 
 #: src/features/career/workspace/application-link-hub.tsx
@@ -22432,6 +22426,10 @@ msgstr "Utiliser les détails de « {0} »"
 #: src/features/career/knowledge/facts.tsx
 msgid "Use for all applications"
 msgstr "Utiliser pour toutes les candidatures"
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "Use greenhouse:company, lever:company, or ashby:company (or paste a board URL)."
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Use in coaching: {excerpt}"

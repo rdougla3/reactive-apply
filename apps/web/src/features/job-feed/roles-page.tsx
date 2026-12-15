@@ -25,9 +25,7 @@ export function RolesPage({ job, q }: RolesPageProps) {
 			<PageBody>
 				<RootHeader
 					title={<Trans>Roles</Trans>}
-					subtitle={
-						<Trans>Roles collected from tracked boards and scheduled web discovery, matched to your preferences.</Trans>
-					}
+					subtitle={<Trans>Roles collected from tracked boards and web discovery, matched to your preferences.</Trans>}
 					actions={<PhoneHeaderActions />}
 				/>
 				<RolePreferencesBanner />
@@ -58,6 +56,7 @@ function RolePreferencesBanner() {
 	const minBase = data?.minBase ?? { amount: null, currency: "USD", period: "year" as const };
 	const excludedCount = data?.excludedKeywords?.length ?? 0;
 	const boardsCount = data?.trackedAtsBoards?.length ?? 0;
+	const levelsCount = data?.experienceLevels?.length ?? 0;
 	const discoverySchedule = schedules.data?.find((item) => item.kind === "discovery");
 
 	const hasAnyCriteria =
@@ -65,6 +64,7 @@ function RolePreferencesBanner() {
 		locations.length > 0 ||
 		maxOfficeDays !== null ||
 		minBase.amount !== null ||
+		levelsCount > 0 ||
 		excludedCount > 0 ||
 		boardsCount > 0;
 
@@ -118,6 +118,11 @@ function RolePreferencesBanner() {
 									{salaryChip}
 								</span>
 							) : null}
+							{levelsCount > 0 ? (
+								<span className="inline-flex items-center rounded-sm border border-line bg-bg px-2.5 py-1 text-xs text-ink-3">
+									{plural(levelsCount, { one: "# experience level", other: "# experience levels" })}
+								</span>
+							) : null}
 							{excludedCount > 0 ? (
 								<span className="inline-flex items-center rounded-sm border border-line bg-bg px-2.5 py-1 text-xs text-ink-3">
 									{plural(excludedCount, { one: "# excluded keyword", other: "# excluded keywords" })}
@@ -148,11 +153,8 @@ function RolePreferencesBanner() {
 					>
 						{hasAnyCriteria ? <Trans>Edit preferences</Trans> : <Trans>Set preferences</Trans>}
 					</Button>
-					<Button size="sm" variant="ghost" nativeButton={false} render={<Link to="/dashboard/settings/preferences" />}>
-						<Trans>Discovery filters</Trans>
-					</Button>
 					<Button size="sm" variant="ghost" nativeButton={false} render={<Link to="/dashboard/career/schedules" />}>
-						{discoverySchedule?.enabled ? <Trans>Schedule active</Trans> : <Trans>Schedules</Trans>}
+						{discoverySchedule?.enabled ? <Trans>Alerts active</Trans> : <Trans>Role alerts</Trans>}
 					</Button>
 				</div>
 			</div>

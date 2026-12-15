@@ -109,13 +109,7 @@ export function RolesScreen() {
 						onPress={() => router.push("/career/knowledge/preferences")}
 					/>
 					<Button
-						label={t`Discovery filters`}
-						size="sm"
-						tone="ghost"
-						onPress={() => router.push("/settings/applicant")}
-					/>
-					<Button
-						label={discoverySchedule?.enabled ? t`Schedule active` : t`Schedules`}
+						label={discoverySchedule?.enabled ? t`Alerts active` : t`Role alerts`}
 						size="sm"
 						tone="ghost"
 						onPress={() => router.push(discoverySchedule ? `/career/schedules/${discoverySchedule.id}` : "/career")}

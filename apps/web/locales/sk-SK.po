@@ -1552,6 +1552,10 @@ msgstr "{lateDays, plural, one {# deň po termíne} few {# dni po termíne} many
 msgid "{length}m"
 msgstr "{length} min"
 
+#: src/features/job-feed/roles-page.tsx
+msgid "{levelsCount, plural, one {# experience level} other {# experience levels}}"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "{limit, plural, one {At most # office day a week} other {At most # office days a week}}"
 msgstr "{limit, plural, one {Najviac # deň v kancelárii týždenne} few {Najviac # dni v kancelárii týždenne} many {Najviac # dňa v kancelárii týždenne} other {Najviac # dní v kancelárii týždenne}}"
@@ -2551,6 +2555,10 @@ msgstr "Pridať pracovnú ponuku"
 msgid "Add a job…"
 msgstr "Pridať pracovnú ponuku…"
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Add a keyword to exclude"
+msgstr ""
+
 #: src/components/input/chip-input.tsx
 msgid "Add a keyword…"
 msgstr "Pridajte kľúčové slovo…"
@@ -2741,6 +2749,10 @@ msgstr "Pridať pole"
 #: src/features/ats-checker/messages.ts
 msgid "Add figures where you have them: volumes, percentages, timeframes, team sizes."
 msgstr "Pridajte čísla tam, kde ich máte: objemy, percentá, časové rámce, veľkosti tímov."
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "Add greenhouse:company, lever:company, or ashby:company (or paste a board link)."
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Add it to page 1"
@@ -3074,6 +3086,14 @@ msgstr "Koncept s pomocou AI"
 #: src/libs/locale.ts
 msgid "Albanian"
 msgstr "Albánčina"
+
+#: src/features/job-feed/roles-page.tsx
+msgid "Alerts active"
+msgstr ""
+
+#: src/features/career/schedules.tsx
+msgid "Alerts you in Today when new roles match your preferences"
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Align center"
@@ -4797,10 +4817,6 @@ msgstr "Skontrolujte pripojenie a skúste to znova."
 msgid "Check your email"
 msgstr "Skontrolujte svoj e-mail"
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Check your filters. Use one greenhouse:company, lever:company, or ashby:company board per line."
-msgstr ""
-
 #: src/features/career/knowledge/preferences.tsx
 msgid "Checked for {checked}."
 msgstr "Kontroluje sa: {checked}."
@@ -6471,10 +6487,6 @@ msgstr "Kľúč sa nepodarilo odvolať. Skúste to znova."
 msgid "Couldn't revoke this connection. Try again."
 msgstr "Toto pripojenie sa nepodarilo zrušiť. Skúste to znova."
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Couldn't save discovery preferences. Try again."
-msgstr ""
-
 #: src/features/settings/link-hub.tsx
 msgid "Couldn't save Link Hub. Check the handle and links, then try again."
 msgstr ""
@@ -7667,14 +7679,6 @@ msgstr ""
 msgid "Discover roles, prepare your materials, and review employer responses in one place."
 msgstr ""
 
-#: src/features/job-feed/roles-page.tsx
-msgid "Discovery filters"
-msgstr ""
-
-#: src/features/settings/applicant-integrations.tsx
-msgid "Discovery preferences saved"
-msgstr ""
-
 #: src/features/career/shared.tsx
 #: src/features/career/today.tsx
 #: src/features/career/workspace/messages.tsx
@@ -8613,8 +8617,8 @@ msgstr "Veľké firmy"
 msgid "Entries"
 msgstr "Položky"
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Entry"
 msgstr ""
 
@@ -8723,12 +8727,12 @@ msgstr "Presne minimum"
 msgid "Example workflow"
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Excluded keywords, one per line"
+#: src/features/career/knowledge/preferences.tsx
+msgid "Excluded keywords"
 msgstr ""
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Executive"
 msgstr "Vedúce pozície"
 
@@ -8755,7 +8759,7 @@ msgstr ""
 msgid "Experience"
 msgstr "Skúsenosti"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/career/knowledge/preferences.tsx
 msgid "Experience levels"
 msgstr ""
 
@@ -9200,7 +9204,7 @@ msgid "Focus, experience, why this role"
 msgstr "Zameranie, skúsenosti, prečo táto pozícia"
 
 #: src/features/homepage/page.tsx
-msgid "Follow company job boards in Settings → Preferences or run recurring searches on a schedule in Career → Schedules."
+msgid "Follow company job boards and filter experience or keywords in Career → Preferences, and set optional role alerts in Career → Schedules."
 msgstr ""
 
 #: src/routes/dashboard/applications/index.tsx
@@ -10535,8 +10539,8 @@ msgstr "Záujmy"
 msgid "Interface language"
 msgstr "Jazyk rozhrania"
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Internship"
 msgstr "Stáž"
 
@@ -10810,7 +10814,7 @@ msgstr "Pracovný priestor žiadosti o zamestnanie"
 msgid "Job description"
 msgstr "Popis práce"
 
-#: src/features/settings/applicant-integrations.tsx
+#: src/features/career/knowledge/preferences.tsx
 msgid "Job discovery filters"
 msgstr ""
 
@@ -11296,8 +11300,8 @@ msgstr "Usporiadajte text vodorovne. Otočené úseky sa často strácajú alebo
 msgid "Layout"
 msgstr "Rozloženie"
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Lead"
 msgstr ""
 
@@ -11861,7 +11865,6 @@ msgstr "Načítava sa pracovný priestor…"
 #: src/features/resume/editor/check/job-match.tsx
 #: src/features/resume/share/feedback-links.tsx
 #: src/features/settings/ai/next-steps.tsx
-#: src/features/settings/applicant-integrations.tsx
 #: src/features/settings/link-hub.tsx
 #: src/features/settings/profile.tsx
 msgid "Loading…"
@@ -11944,10 +11947,6 @@ msgstr "Hľadať"
 #: src/features/resume/share/download-tab.tsx
 msgid "Looks exactly like the page. For applications and email."
 msgstr "Vyzerá presne ako strana. Pre žiadosti a e-mail."
-
-#: src/features/career/schedules.tsx
-msgid "Looks for new roles from your preferences"
-msgstr "Hľadá nové pozície podľa vašich preferencií"
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Looks like part of the entry above"
@@ -12287,6 +12286,10 @@ msgstr ""
 msgid "Matches {summary} · {0}"
 msgstr ""
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Matches openings from tracked boards and web search against your preferences."
+msgstr ""
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Matches the resume ({summary})."
 msgstr "Zodpovedá resumé ({summary})."
@@ -12386,8 +12389,8 @@ msgstr "Správy vyššie sa už AI neodosielajú, takže si ich nebude pamätať
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "Mikrofón je zablokovaný. Povoľte ho v nastaveniach prehliadača alebo odpoveď napíšte."
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Mid-level"
 msgstr ""
 
@@ -14507,6 +14510,10 @@ msgstr "Voliteľné"
 msgid "Optional bring-your-own AI"
 msgstr ""
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Optional filters; roles with unlisted experience or compensation stay visible"
+msgstr ""
+
 #: src/components/ui/combobox.tsx
 #: src/features/documents/documents-page.tsx
 msgid "Options"
@@ -16530,6 +16537,10 @@ msgstr "Odstránenie stránky {chip}"
 msgid "Remove {country}"
 msgstr "Odstrániť {country}"
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Remove {label}"
+msgstr ""
+
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "Remove {label}…"
 msgstr "Odstrániť {label}…"
@@ -17266,10 +17277,6 @@ msgstr "Skontrolujte pripravenosť a zaznamenajte podanie"
 msgid "Review saved version"
 msgstr "Skontrolovať uloženú verziu"
 
-#: src/features/career/schedule-sheet.tsx
-msgid "Review SearXNG and Exa sharing below, then save to resume this schedule."
-msgstr ""
-
 #: src/features/career/workspace/apply.tsx
 msgid "Review the form answers and remove anything you can't support"
 msgstr "Skontrolujte odpovede vo formulári a odstráňte všetko, čo nedokážete podložiť"
@@ -17344,6 +17351,10 @@ msgstr "Rola (voliteľné)"
 msgid "Role {0}"
 msgstr "Rola {0}"
 
+#: src/features/job-feed/roles-page.tsx
+msgid "Role alerts"
+msgstr ""
+
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/today.tsx
@@ -17393,11 +17404,11 @@ msgid "Roles · What you're looking for"
 msgstr ""
 
 #: src/features/job-feed/roles-page.tsx
-msgid "Roles collected from tracked boards and scheduled web discovery, matched to your preferences."
+msgid "Roles collected from tracked boards and web discovery, matched to your preferences."
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Roles, locations, remote preference, and minimum pay come from your career preferences. Unknown experience and compensation stay visible."
+#: src/features/career/schedule-sheet.tsx
+msgid "Roles collects matching openings automatically from your preferences. This schedule delivers new matches to Today (and optional email) on your chosen cadence."
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -17601,10 +17612,6 @@ msgstr "Uložte opravené podmienky ako novú verziu. Predchádzajúca verzia zo
 #: src/features/career/knowledge/facts.tsx
 msgid "Save correction"
 msgstr "Uložiť opravu"
-
-#: src/features/settings/applicant-integrations.tsx
-msgid "Save discovery filters"
-msgstr ""
 
 #: src/features/homepage/page.tsx
 msgid "Save external postings from any board with the <0>Chrome extension</0>, paste a link into Save a job, or share a URL from your phone."
@@ -17961,10 +17968,6 @@ msgstr "Naskenujte QR kód overovacou aplikáciou alebo skopírujte tajný kľú
 msgid "Scan this with your authenticator app."
 msgstr "Naskenujte to overovacou aplikáciou."
 
-#: src/features/job-feed/roles-page.tsx
-msgid "Schedule active"
-msgstr ""
-
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Schedule an interview"
 msgstr "Naplánujte si pohovor"
@@ -18019,7 +18022,6 @@ msgstr "Naplánované úlohy nie sú na tomto serveri k dispozícii."
 #: src/features/career/career-page.tsx
 #: src/features/career/schedules.tsx
 #: src/features/career/today.tsx
-#: src/features/job-feed/roles-page.tsx
 #: src/routes/dashboard/career/schedules.tsx
 msgid "Schedules"
 msgstr "Naplánované úlohy"
@@ -18196,10 +18198,6 @@ msgstr "Vyhľadáva a číta stránky pomocou {connectedProvider} bez ohľadu na
 msgid "Searches public job pages through {searchService}, your search service. Only these words are sent."
 msgstr "Vyhľadáva verejné stránky s ponukami cez {searchService}, vašu vyhľadávaciu službu. Odošlú sa iba tieto slová."
 
-#: src/features/career/knowledge/preferences.tsx
-msgid "Searches start from your roles, places and countries."
-msgstr "Vyhľadávanie vychádza z vašich pozícií, miest a krajín."
-
 #: src/features/career/schedule-sheet.tsx
 msgid "Searches through {searchService}, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "Vyhľadáva cez {searchService}, ktorá môže účtovať poplatky. Váš životopis a Znalosti sa neodosielajú. Výsledky čakajú v Dnes; nič sa nepodá ani nevytvorí."
@@ -18207,10 +18205,6 @@ msgstr "Vyhľadáva cez {searchService}, ktorá môže účtovať poplatky. Vá�
 #: src/features/career/schedule-sheet.tsx
 msgid "Searches through your web search service, which may charge. Your resume and Knowledge are not sent. Results wait in Today; nothing is applied for or created."
 msgstr "Vyhľadáva cez vašu webovú vyhľadávaciu službu, ktorá môže účtovať poplatky. Váš životopis a Znalosti sa neodosielajú. Výsledky čakajú v Dnes; nič sa nepodá ani nevytvorí."
-
-#: src/features/career/schedule-sheet.tsx
-msgid "Searches use SearXNG and Exa, funded by this server. Only queries, countries and public posting URLs are shared. Matches appear in Today."
-msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Searches with your server's search and reads links with the built-in reader, whichever AI provider you use."
@@ -18476,8 +18470,8 @@ msgstr "Odošle PDF do tlačiarne."
 msgid "Sends the posting, your linked resume and Knowledge that's switched on to {0}. Your provider may charge."
 msgstr "Odošle inzerát, váš prepojený životopis a zapnuté znalosti do {0}. Váš poskytovateľ môže účtovať poplatky."
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Senior"
 msgstr "Senior"
 
@@ -19429,8 +19423,8 @@ msgstr "Pod sebou"
 msgid "Stacked headers"
 msgstr "Hlavičky pod sebou"
 
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
-#: src/features/settings/applicant-integrations.tsx
 msgid "Staff"
 msgstr ""
 
@@ -21700,8 +21694,8 @@ msgstr ""
 msgid "Track visits & replies"
 msgstr ""
 
-#: src/features/settings/applicant-integrations.tsx
-msgid "Tracked ATS boards, one provider:company per line"
+#: src/features/career/knowledge/preferences.tsx
+msgid "Tracked ATS boards"
 msgstr ""
 
 #: src/features/career/workspace/application-link-hub.tsx
@@ -22432,6 +22426,10 @@ msgstr "Použiť podrobnosti z „{0}“"
 #: src/features/career/knowledge/facts.tsx
 msgid "Use for all applications"
 msgstr "Použiť pre všetky žiadosti"
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "Use greenhouse:company, lever:company, or ashby:company (or paste a board URL)."
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Use in coaching: {excerpt}"

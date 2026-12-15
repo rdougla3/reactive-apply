@@ -1,9 +1,8 @@
 import { and, asc, eq, lt, or, isNull, sql } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
-import { DISCOVERY_POLICY } from "@reactive-resume/schema/career";
 import { cachedRequest } from "../web-access/shared";
-import { discoveryPosting } from "./discovery";
+import { collectProfileDiscovery, discoveryPosting, managedDiscoveryAvailable } from "./discovery";
 import { ingestDiscoveredPosting } from "./internal-sync";
 import { reconcileAccountPostings } from "./state";
 
@@ -30,18 +29,38 @@ export async function maintainDiscovery() {
 		.where(isNull(tables.careerOpportunity.jobPostingId))
 		.limit(20);
 	for (const owner of owners) await reconcileAccountPostings(owner.userId);
+
+	if (managedDiscoveryAvailable()) {
+		const dueProfiles = await db
+			.select({ userId: tables.careerProfile.userId })
+			.from(tables.careerProfile)
+			.innerJoin(tables.user, eq(tables.user.id, tables.careerProfile.userId))
+			.where(
+				and(
+					sql`(${tables.user.banned} is not true or ${tables.user.banExpires} <= now())`,
+					sql`jsonb_array_length(coalesce(${tables.careerProfile.data}->'targetRoles', '[]'::jsonb)) > 0`,
+					sql`not exists (select 1 from discovery_cache collected where collected.key = 'discovery-profile-collect:' || ${tables.careerProfile.userId} and collected.fresh_until > now())`,
+				),
+			)
+			.orderBy(asc(tables.careerProfile.updatedAt))
+			.limit(1);
+		for (const { userId } of dueProfiles) {
+			await cachedRequest(["discovery-profile-tick-v1", userId], null, signal, (sharedSignal) =>
+				collectProfileDiscovery(userId, sharedSignal),
+			).catch(() => undefined);
+		}
+	}
+
 	const rows = await db
 		.select({ posting: tables.jobPosting, userId: tables.careerOpportunity.userId })
 		.from(tables.jobPosting)
 		.innerJoin(tables.careerOpportunity, eq(tables.careerOpportunity.jobPostingId, tables.jobPosting.id))
-		.innerJoin(tables.careerSchedule, eq(tables.careerSchedule.userId, tables.careerOpportunity.userId))
+		.innerJoin(tables.user, eq(tables.user.id, tables.careerOpportunity.userId))
 		.where(
 			and(
 				eq(tables.jobPosting.source, "web"),
+				sql`(${tables.user.banned} is not true or ${tables.user.banExpires} <= now())`,
 				sql`not exists (select 1 from discovery_cache rechecked where rechecked.key = 'posting-recheck:' || ${tables.jobPosting.id} and rechecked.fresh_until > now())`,
-				eq(tables.careerSchedule.kind, "discovery"),
-				eq(tables.careerSchedule.enabled, true),
-				eq(tables.careerSchedule.discoveryPolicy, DISCOVERY_POLICY),
 				isNull(tables.careerOpportunity.dismissedAt),
 				isNull(tables.careerOpportunity.trackedApplicationId),
 				or(
