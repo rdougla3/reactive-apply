@@ -300,6 +300,60 @@ def _resolve_with_optional_tiebreak(
     return result
 
 
+MAX_GMAIL_MESSAGES_PER_TICK = 50
+MAX_GMAIL_HISTORY_PAGES = 5
+REVOKED_OAUTH_ERRORS = frozenset({"invalid_grant", "invalid_client", "unauthorized_client", "invalid_request"})
+
+
+def _max_history_id(*values: str | None) -> str | None:
+    best_num = -1
+    best_raw: str | None = None
+    for val in values:
+        clean = str(val or "").strip()
+        if not clean:
+            continue
+        if clean.isdigit():
+            num = int(clean)
+            if num > best_num:
+                best_num = num
+                best_raw = clean
+        elif best_raw is None:
+            best_raw = clean
+    return best_raw
+
+
+def _parse_oauth_token_error(exc: urllib.error.HTTPError) -> tuple[bool, str]:
+    oauth_error = ""
+    try:
+        raw_body = exc.read().decode("utf-8", errors="replace")
+        parsed = json.loads(raw_body)
+        if isinstance(parsed, dict) and isinstance(parsed.get("error"), str):
+            oauth_error = re.sub(r"[^a-zA-Z0-9_.-]", "", parsed["error"])[:64]
+    except Exception:
+        oauth_error = ""
+
+    if exc.code == 401:
+        is_revoked = True
+    elif exc.code == 400:
+        is_revoked = (not oauth_error) or (oauth_error in REVOKED_OAUTH_ERRORS)
+    else:
+        is_revoked = False
+
+    detail = f"HTTP {exc.code}: {oauth_error}" if oauth_error else f"HTTP {exc.code}"
+    return is_revoked, f"Gmail token refresh failed ({detail})"
+
+
+def _should_skip_gmail_labels(label_ids: list[str] | None) -> bool:
+    if not label_ids:
+        return False
+    labels = {str(label).upper() for label in label_ids}
+    if "DRAFT" in labels:
+        return True
+    if "SENT" in labels and "INBOX" not in labels:
+        return True
+    return False
+
+
 def sync_gmail_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient) -> dict[str, Any]:
     creds = mailbox.get("credentials") or {}
     refresh_token = creds.get("refreshToken")
@@ -328,11 +382,11 @@ def sync_gmail_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient)
         with urllib.request.urlopen(token_req, timeout=15) as resp:
             token_json = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        is_revoked = exc.code in (400, 401)
+        is_revoked, sync_error = _parse_oauth_token_error(exc)
         return {
             "connectionId": conn_id,
             "reauthRequired": is_revoked,
-            "syncError": f"Gmail token refresh failed (HTTP {exc.code})",
+            "syncError": sync_error,
             "events": [],
         }
 
@@ -345,26 +399,57 @@ def sync_gmail_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient)
     mailbox_email = str(mailbox.get("email") or "").strip() or None
     lookback_days = int(mailbox.get("lookbackDays") or 7)
     is_backfill = bool(mailbox.get("isBackfill"))
-    sync_cursor = mailbox.get("syncCursor")
+    sync_cursor = str(mailbox.get("syncCursor") or "").strip() or None
 
     message_ids: list[str] = []
     latest_history_id: str | None = sync_cursor
 
     if sync_cursor and not is_backfill:
-        hist_url = (
-            "https://gmail.googleapis.com/gmail/v1/users/me/history?"
-            + urllib.parse.urlencode({"startHistoryId": sync_cursor, "historyTypes": "messageAdded", "maxResults": "100"})
-        )
         try:
-            req = urllib.request.Request(hist_url, headers=auth_headers)
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                hist_data = json.loads(resp.read().decode("utf-8"))
-            latest_history_id = str(hist_data.get("historyId") or sync_cursor)
-            for record in hist_data.get("history") or []:
-                for added in record.get("messagesAdded") or []:
-                    msg_id = (added.get("message") or {}).get("id")
-                    if msg_id:
-                        message_ids.append(msg_id)
+            page_token: str | None = None
+            history_ids_found: list[str] = []
+            seen_history_msgs: set[str] = set()
+            history_tip: str | None = sync_cursor
+            overflowed = False
+
+            for _ in range(MAX_GMAIL_HISTORY_PAGES):
+                params: dict[str, str] = {
+                    "startHistoryId": sync_cursor,
+                    "historyTypes": "messageAdded",
+                    "maxResults": "100",
+                }
+                if page_token:
+                    params["pageToken"] = page_token
+                hist_url = "https://gmail.googleapis.com/gmail/v1/users/me/history?" + urllib.parse.urlencode(params)
+                req = urllib.request.Request(hist_url, headers=auth_headers)
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    hist_data = json.loads(resp.read().decode("utf-8"))
+
+                history_tip = _max_history_id(history_tip, str(hist_data.get("historyId") or ""))
+                for record in hist_data.get("history") or []:
+                    for added in record.get("messagesAdded") or []:
+                        msg = added.get("message") or {}
+                        msg_id = msg.get("id")
+                        if not msg_id or msg_id in seen_history_msgs:
+                            continue
+                        if _should_skip_gmail_labels(msg.get("labelIds")):
+                            continue
+                        seen_history_msgs.add(msg_id)
+                        history_ids_found.append(msg_id)
+
+                raw_next = hist_data.get("nextPageToken")
+                page_token = str(raw_next).strip() if raw_next else None
+                if not page_token:
+                    break
+            else:
+                overflowed = True
+
+            # Fall back to targeted recruitment query if history overflowed so inbox bursts cannot crowd out recruiter mail.
+            if overflowed or len(history_ids_found) > MAX_GMAIL_MESSAGES_PER_TICK:
+                sync_cursor = None
+            else:
+                message_ids.extend(history_ids_found)
+                latest_history_id = _max_history_id(latest_history_id, history_tip)
         except urllib.error.HTTPError as exc:
             if exc.code == 404:
                 sync_cursor = None  # Expired Gmail historyId -> fall back to bounded date query
@@ -372,10 +457,22 @@ def sync_gmail_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient)
                 raise
 
     if not sync_cursor or is_backfill:
+        # Capture current mailbox tip historyId before listing messages so cursor never regresses to an old message's historyId.
+        profile_req = urllib.request.Request(
+            "https://gmail.googleapis.com/gmail/v1/users/me/profile", headers=auth_headers
+        )
+        try:
+            with urllib.request.urlopen(profile_req, timeout=15) as resp:
+                profile_data = json.loads(resp.read().decode("utf-8"))
+            latest_history_id = _max_history_id(latest_history_id, str(profile_data.get("historyId") or ""))
+        except urllib.error.HTTPError as exc:
+            if exc.code in (401, 403):
+                raise
+
         after_epoch = int((dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=lookback_days)).timestamp())
         query = f"after:{after_epoch} {GMAIL_RECRUITMENT_QUERY}"
         list_url = "https://gmail.googleapis.com/gmail/v1/users/me/messages?" + urllib.parse.urlencode(
-            {"q": query, "maxResults": "50"}
+            {"q": query, "maxResults": str(MAX_GMAIL_MESSAGES_PER_TICK)}
         )
         req = urllib.request.Request(list_url, headers=auth_headers)
         with urllib.request.urlopen(req, timeout=15) as resp:
@@ -386,18 +483,28 @@ def sync_gmail_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient)
 
     events: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
-    for msg_id in message_ids[:50]:
+    for msg_id in message_ids[:MAX_GMAIL_MESSAGES_PER_TICK]:
         if msg_id in seen_ids:
             continue
         seen_ids.add(msg_id)
 
         msg_url = f"https://gmail.googleapis.com/gmail/v1/users/me/messages/{urllib.parse.quote(msg_id)}?format=full"
         req = urllib.request.Request(msg_url, headers=auth_headers)
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            msg_json = json.loads(resp.read().decode("utf-8"))
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                msg_json = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                # Superseded Gmail draft revision or message deleted since historyId was recorded.
+                continue
+            raise
 
         if msg_json.get("historyId"):
-            latest_history_id = str(msg_json["historyId"])
+            latest_history_id = _max_history_id(latest_history_id, str(msg_json["historyId"]))
+
+        if _should_skip_gmail_labels(msg_json.get("labelIds")):
+            del msg_json
+            continue
 
         headers_list = (msg_json.get("payload") or {}).get("headers") or []
         header_map = {str(h.get("name", "")).lower(): str(h.get("value", "")) for h in headers_list}

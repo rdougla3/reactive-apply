@@ -337,6 +337,7 @@ export const mailSyncService = {
 				set: {
 					encryptedEmail,
 					encryptedCredentials,
+					syncCursor: null,
 					lookbackDays: statePayload.lookbackDays,
 					backfillRequestedDays: statePayload.lookbackDays > 7 ? statePayload.lookbackDays : null,
 					status: "active",
@@ -399,6 +400,7 @@ export const mailSyncService = {
 				set: {
 					encryptedEmail,
 					encryptedCredentials,
+					syncCursor: null,
 					lookbackDays: lookback,
 					backfillRequestedDays: lookback > 7 ? lookback : null,
 					status: "active",
@@ -454,11 +456,19 @@ export const mailSyncService = {
 	},
 
 	async requestBackfill(options: { userId: string; connectionId: string; days: 30 | 90 }) {
+		const [existing] = await db
+			.select({ id: tables.mailConnection.id, status: tables.mailConnection.status })
+			.from(tables.mailConnection)
+			.where(and(eq(tables.mailConnection.id, options.connectionId), eq(tables.mailConnection.userId, options.userId)))
+			.limit(1);
+		if (!existing) throw new ORPCError("NOT_FOUND", { message: "Mail connection not found." });
+
 		const [updated] = await db
 			.update(tables.mailConnection)
 			.set({
 				lookbackDays: options.days,
 				backfillRequestedDays: options.days,
+				...(existing.status === "active" ? { lastError: null } : {}),
 				updatedAt: new Date(),
 			})
 			.where(and(eq(tables.mailConnection.id, options.connectionId), eq(tables.mailConnection.userId, options.userId)))

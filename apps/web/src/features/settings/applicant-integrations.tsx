@@ -110,11 +110,15 @@ function MailSettings() {
 											· <Trans>Last synced {when(connection.lastSyncedAt)}</Trans>
 										</>
 									)}
-									{connection.lastError && (
+									{connection.status === "reauth_required" ? (
 										<span className="mt-1 block text-danger-text">
 											<Trans>Sync needs attention. Check mailbox credentials or reconnect.</Trans>
 										</span>
-									)}
+									) : connection.lastError ? (
+										<span className="mt-1 block text-warn-text">
+											<Trans>Last sync ran into a temporary issue and will retry automatically.</Trans>
+										</span>
+									) : null}
 								</span>
 								<div className="flex shrink-0 flex-wrap items-center gap-2">
 									<Button
