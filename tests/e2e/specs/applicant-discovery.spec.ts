@@ -131,20 +131,29 @@ test("new accounts can triage mail on Today, explore postings in Roles, and open
 			jobDescription: "Build reliable services with Python and PostgreSQL.",
 		});
 
-		await page.goto("/dashboard/settings/preferences");
-		await page.getByRole("textbox", { name: "Excluded keywords, one per line" }).fill("Travel required");
-		await page.getByRole("checkbox", { name: "Senior", exact: true }).check();
-		await page.getByRole("textbox", { name: "Tracked ATS boards, one provider:company per line" }).fill("ashby:sample");
-		await page.getByRole("button", { name: "Save discovery filters" }).click();
-		await expect(page.getByText("Discovery preferences saved", { exact: true })).toBeVisible();
+		await page.goto("/dashboard/career/knowledge/preferences");
+		await expect(page.getByRole("link", { name: /^Role discovery/ })).toHaveAttribute("href", "/dashboard/roles");
+		await page.getByRole("button", { name: "Senior", exact: true }).click();
+		await expect(page.getByRole("button", { name: "Senior", exact: true })).toHaveAttribute("aria-pressed", "true");
+
+		const excluded = page.getByRole("textbox", { name: "Excluded keywords", exact: true });
+		await excluded.fill("Travel required");
+		await excluded.press("Enter");
+		await expect(page.getByRole("button", { name: "Remove Travel required" })).toBeVisible();
+
+		const boards = page.getByRole("textbox", { name: "Tracked ATS boards", exact: true });
+		await boards.fill("ashby:sample");
+		await boards.press("Enter");
+		await expect(page.getByRole("button", { name: "Remove ashby:sample" })).toBeVisible();
+		await boards.blur();
+		await expect(page.getByRole("status").filter({ hasText: "Saved just now" })).toBeVisible();
+
 		await page.reload();
-		await expect(page.getByRole("textbox", { name: "Excluded keywords, one per line" })).toHaveValue("Travel required");
-		await expect(page.getByRole("checkbox", { name: "Senior", exact: true })).toBeChecked();
-		await page.getByRole("heading", { name: "Job discovery filters" }).scrollIntoViewIfNeeded();
-		await page
-			.locator("section")
-			.filter({ has: page.getByRole("heading", { name: "Job discovery filters" }) })
-			.screenshot({ path: info.outputPath("applicant-settings.png"), animations: "disabled" });
+		await expect(page.getByRole("button", { name: "Remove Travel required" })).toBeVisible();
+		await expect(page.getByRole("button", { name: "Remove ashby:sample" })).toBeVisible();
+		await expect(page.getByRole("button", { name: "Senior", exact: true })).toHaveAttribute("aria-pressed", "true");
+		await page.getByRole("heading", { name: /^Job discovery filters/ }).scrollIntoViewIfNeeded();
+		await page.screenshot({ path: info.outputPath("applicant-settings.png"), animations: "disabled" });
 	} finally {
 		await sql.query("DELETE FROM job_posting WHERE id = $1", [jobId]);
 		await sql.end();
