@@ -87,6 +87,11 @@ export function ApplicantSettingsScreen() {
 						{connection.lastSyncedAt && (
 							<Text>{t`Last synced ${new Date(connection.lastSyncedAt).toLocaleString()}`}</Text>
 						)}
+						{connection.status === "reauth_required" ? (
+							<Text color="dangerText">{t`Sync needs attention. Check mailbox credentials or reconnect.`}</Text>
+						) : connection.lastError ? (
+							<Text color="warnText">{t`Last sync ran into a temporary issue and will retry automatically.`}</Text>
+						) : null}
 						<Button
 							label={t`Import past 30 days`}
 							onPress={() => backfill.mutate(connection.id)}

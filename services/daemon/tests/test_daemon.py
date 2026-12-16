@@ -5,13 +5,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from classifier import classify_recruitment_email
-from hmac_client import sign_internal_sync_request
+from hmac_client import WorkerSyncClient, sign_internal_sync_request
 from mail_sync import (
     _extract_gmail_calendar_event,
     build_gmail_inbox_url,
     build_imap_inbox_url,
     normalize_rfc_message_id,
     parse_ics_vevent,
+    sync_gmail_mailbox,
 )
 
 
@@ -163,6 +164,212 @@ class TestApplicantDaemon(unittest.TestCase):
         extracted = _extract_gmail_calendar_event(gmail_payload)
         assert extracted is not None
         self.assertEqual(extracted["scheduledAtIso"], "2026-12-15T18:30:00+00:00")
+
+    def test_gmail_initial_sync_keeps_monotonic_tip_history_id(self) -> None:
+        import base64
+        import io
+        import json
+        from unittest.mock import patch
+
+        body_b64 = base64.urlsafe_b64encode(
+            b"Thank you for applying to Cloudflare for the Systems Engineer position."
+        ).decode("ascii")
+
+        def fake_urlopen(req, timeout=15):  # noqa: ANN001, ARG001
+            url = req.full_url
+            if url == "https://oauth2.googleapis.com/token":
+                payload = {"access_token": "synthetic-access-token"}
+            elif url == "https://gmail.googleapis.com/gmail/v1/users/me/profile":
+                payload = {"emailAddress": "applicant@gmail.com", "historyId": "25000"}
+            elif url.startswith("https://gmail.googleapis.com/gmail/v1/users/me/messages?"):
+                # Gmail returns newest first, oldest last
+                payload = {"messages": [{"id": "msg-newest"}, {"id": "msg-oldest"}]}
+            elif "/messages/msg-newest" in url:
+                payload = {
+                    "id": "msg-newest",
+                    "threadId": "thr-new",
+                    "historyId": "24900",
+                    "labelIds": ["INBOX"],
+                    "internalDate": "1797350000000",
+                    "payload": {
+                        "mimeType": "text/plain",
+                        "headers": [
+                            {"name": "From", "value": "Cloudflare Careers <no-reply@greenhouse.io>"},
+                            {"name": "Subject", "value": "Thank you for applying to Cloudflare!"},
+                        ],
+                        "body": {"data": body_b64},
+                    },
+                }
+            elif "/messages/msg-oldest" in url:
+                payload = {
+                    "id": "msg-oldest",
+                    "threadId": "thr-old",
+                    "historyId": "9500",
+                    "labelIds": ["INBOX"],
+                    "internalDate": "1796000000000",
+                    "payload": {
+                        "mimeType": "text/plain",
+                        "headers": [
+                            {"name": "From", "value": "News <digest@example.com>"},
+                            {"name": "Subject", "value": "Weekly update"},
+                        ],
+                        "body": {"data": ""},
+                    },
+                }
+            else:
+                raise AssertionError(f"Unexpected URL: {url}")
+
+            resp = io.BytesIO(json.dumps(payload).encode("utf-8"))
+            resp. __enter__ = lambda s=resp: s  # type: ignore[attr-defined]
+            resp.__exit__ = lambda *args: False  # type: ignore[attr-defined]
+            return resp
+
+        worker = WorkerSyncClient("https://applicant.example.test", "0123456789abcdef0123456789abcdef-secret")
+        with patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            batch = sync_gmail_mailbox(
+                {
+                    "connectionId": "conn-1",
+                    "email": "applicant@gmail.com",
+                    "credentials": {"refreshToken": "synthetic-refresh"},
+                    "googleClientId": "synthetic-client-id",
+                    "googleClientSecret": "synthetic-client-secret",
+                    "syncCursor": None,
+                    "lookbackDays": 30,
+                    "isBackfill": True,
+                    "knownTargets": [{"company": "Cloudflare"}],
+                },
+                worker,
+            )
+
+        self.assertEqual(batch["newSyncCursor"], "25000")
+        self.assertTrue(batch["backfillCompleted"])
+        self.assertEqual(len(batch["events"]), 1)
+        self.assertEqual(batch["events"][0]["detectedCompany"], "Cloudflare")
+
+    def test_gmail_history_sync_paginates_skips_drafts_and_ignores_deleted_404_messages(self) -> None:
+        import base64
+        import email.message
+        import io
+        import json
+        import urllib.error
+        from unittest.mock import patch
+
+        body_b64 = base64.urlsafe_b64encode(
+            b"We received your application to Linear for the Product Engineer role."
+        ).decode("ascii")
+
+        def fake_urlopen(req, timeout=15):  # noqa: ANN001, ARG001
+            url = req.full_url
+            if url == "https://oauth2.googleapis.com/token":
+                payload = {"access_token": "synthetic-access-token"}
+            elif url.startswith("https://gmail.googleapis.com/gmail/v1/users/me/history?"):
+                if "pageToken=page-2" in url:
+                    payload = {
+                        "historyId": "25100",
+                        "history": [
+                            {"messagesAdded": [{"message": {"id": "msg-valid", "labelIds": ["INBOX"]}}]},
+                        ],
+                    }
+                else:
+                    payload = {
+                        "historyId": "25100",
+                        "nextPageToken": "page-2",
+                        "history": [
+                            {
+                                "messagesAdded": [
+                                    {"message": {"id": "msg-draft", "labelIds": ["DRAFT"]}},
+                                    {"message": {"id": "msg-deleted", "labelIds": ["INBOX"]}},
+                                ]
+                            }
+                        ],
+                    }
+            elif "/messages/msg-deleted" in url:
+                raise urllib.error.HTTPError(
+                    url, 404, "Not Found", email.message.Message(), io.BytesIO(b'{"error":{"code":404}}')
+                )
+            elif "/messages/msg-valid" in url:
+                payload = {
+                    "id": "msg-valid",
+                    "threadId": "thr-linear",
+                    "historyId": "25099",
+                    "labelIds": ["INBOX"],
+                    "internalDate": "1797360000000",
+                    "payload": {
+                        "mimeType": "text/plain",
+                        "headers": [
+                            {"name": "From", "value": "Linear <no-reply@ashbyhq.com>"},
+                            {"name": "Subject", "value": "Application received - Linear"},
+                        ],
+                        "body": {"data": body_b64},
+                    },
+                }
+            else:
+                raise AssertionError(f"Unexpected URL: {url}")
+
+            resp = io.BytesIO(json.dumps(payload).encode("utf-8"))
+            resp.__enter__ = lambda s=resp: s  # type: ignore[attr-defined]
+            resp.__exit__ = lambda *args: False  # type: ignore[attr-defined]
+            return resp
+
+        worker = WorkerSyncClient("https://applicant.example.test", "0123456789abcdef0123456789abcdef-secret")
+        with patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            batch = sync_gmail_mailbox(
+                {
+                    "connectionId": "conn-1",
+                    "email": "applicant@gmail.com",
+                    "credentials": {"refreshToken": "synthetic-refresh"},
+                    "googleClientId": "synthetic-client-id",
+                    "googleClientSecret": "synthetic-client-secret",
+                    "syncCursor": "25000",
+                    "lookbackDays": 7,
+                    "isBackfill": False,
+                    "knownTargets": [{"company": "Linear"}],
+                },
+                worker,
+            )
+
+        self.assertEqual(batch["newSyncCursor"], "25100")
+        self.assertNotIn("syncError", batch)
+        self.assertEqual(len(batch["events"]), 1)
+        self.assertEqual(batch["events"][0]["providerMessageId"], "msg-valid")
+
+    def test_gmail_oauth_refresh_distinguishes_invalid_grant_from_transient_503(self) -> None:
+        import email.message
+        import io
+        import urllib.error
+        from unittest.mock import patch
+
+        worker = WorkerSyncClient("https://applicant.example.test", "0123456789abcdef0123456789abcdef-secret")
+        mailbox = {
+            "connectionId": "conn-1",
+            "credentials": {"refreshToken": "synthetic-refresh"},
+            "googleClientId": "synthetic-client-id",
+            "googleClientSecret": "synthetic-client-secret",
+        }
+
+        def fail_invalid_grant(req, timeout=15):  # noqa: ANN001, ARG001
+            raise urllib.error.HTTPError(
+                req.full_url,
+                400,
+                "Bad Request",
+                email.message.Message(),
+                io.BytesIO(b'{"error":"invalid_grant","error_description":"Token has been expired or revoked."}'),
+            )
+
+        with patch("urllib.request.urlopen", side_effect=fail_invalid_grant):
+            revoked = sync_gmail_mailbox(mailbox, worker)
+        self.assertTrue(revoked["reauthRequired"])
+        self.assertEqual(revoked["syncError"], "Gmail token refresh failed (HTTP 400: invalid_grant)")
+
+        def fail_503(req, timeout=15):  # noqa: ANN001, ARG001
+            raise urllib.error.HTTPError(
+                req.full_url, 503, "Service Unavailable", email.message.Message(), io.BytesIO(b"unavailable")
+            )
+
+        with patch("urllib.request.urlopen", side_effect=fail_503):
+            transient = sync_gmail_mailbox(mailbox, worker)
+        self.assertFalse(transient["reauthRequired"])
+        self.assertEqual(transient["syncError"], "Gmail token refresh failed (HTTP 503)")
 
 
 if __name__ == "__main__":

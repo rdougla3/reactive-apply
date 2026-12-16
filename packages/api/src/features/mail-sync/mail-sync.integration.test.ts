@@ -435,4 +435,69 @@ describe.skipIf(!databaseUrl)("deep email integration & encrypted inbox links wi
 		expect(resolvedReports).toHaveLength(1);
 		expect(resolvedReports[0]?.diagnostic).toBeNull();
 	});
+
+	it("resets stale syncCursor on Gmail reconnect and clears transient lastError when queueing backfill", async () => {
+		const { encodeGmailOAuthState } = await import("./service");
+		const state1 = await encodeGmailOAuthState({ userId: "alice", lookbackDays: 7, nonce: "n1" });
+		const mockGoogleFetch: typeof fetch = async (input) => {
+			const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+			if (url === "https://oauth2.googleapis.com/token") {
+				return Response.json({ access_token: "synthetic-at", refresh_token: "synthetic-rt" });
+			}
+			if (url === "https://openidconnect.googleapis.com/v1/userinfo") {
+				return Response.json({ email: "alice@gmail.com" });
+			}
+			throw new Error(`Unexpected URL: ${url}`);
+		};
+
+		const initial = await mailService.completeGmailOAuthCallback({
+			expectedUserId: "alice",
+			code: "code-1",
+			state: state1,
+			fetchImpl: mockGoogleFetch,
+		});
+
+		await ingestDaemonMailEvents({
+			connectionId: initial.connectionId,
+			newSyncCursor: "9500",
+			events: [],
+		});
+		await ingestDaemonMailEvents({
+			connectionId: initial.connectionId,
+			syncError: "HTTPError: HTTP Error 404: Not Found",
+			events: [],
+		});
+
+		const [stuckRow] = await getDb()
+			.select()
+			.from(tables.mailConnection)
+			.where(eq(tables.mailConnection.id, initial.connectionId));
+		expect(stuckRow?.status).toBe("active");
+		expect(stuckRow?.syncCursor).toBe("9500");
+		expect(stuckRow?.lastError).toContain("404");
+
+		await mailService.requestBackfill({ userId: "alice", connectionId: initial.connectionId, days: 30 });
+		const [afterBackfill] = await getDb()
+			.select()
+			.from(tables.mailConnection)
+			.where(eq(tables.mailConnection.id, initial.connectionId));
+		expect(afterBackfill?.lastError).toBeNull();
+		expect(afterBackfill?.backfillRequestedDays).toBe(30);
+
+		const state2 = await encodeGmailOAuthState({ userId: "alice", lookbackDays: 7, nonce: "n2" });
+		await mailService.completeGmailOAuthCallback({
+			expectedUserId: "alice",
+			code: "code-2",
+			state: state2,
+			fetchImpl: mockGoogleFetch,
+		});
+
+		const [reconnected] = await getDb()
+			.select()
+			.from(tables.mailConnection)
+			.where(eq(tables.mailConnection.id, initial.connectionId));
+		expect(reconnected?.status).toBe("active");
+		expect(reconnected?.syncCursor).toBeNull();
+		expect(reconnected?.lastError).toBeNull();
+	});
 });
