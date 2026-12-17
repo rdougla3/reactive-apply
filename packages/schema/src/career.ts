@@ -100,6 +100,8 @@ export const careerProfileUpdateSchema = z
 		 * time zone), [] is anywhere. No default, so a save that leaves it out keeps the stored value.
 		 */
 		searchRegions: searchRegionsSchema,
+		/** The resume Prepare starts from when an application has none selected. */
+		defaultResumeId: z.string().trim().min(1).max(255).nullable(),
 	})
 	.partial();
 export type CareerProfileUpdate = z.infer<typeof careerProfileUpdateSchema>;
@@ -116,6 +118,7 @@ export const careerProfileDataSchema = careerProfileUpdateSchema.extend({
 	maxOfficeDays: careerProfileUpdateSchema.shape.maxOfficeDays.default(null),
 	noticeWeeks: careerProfileUpdateSchema.shape.noticeWeeks.default(null),
 	memoryMode: careerProfileUpdateSchema.shape.memoryMode.default("ask"),
+	defaultResumeId: careerProfileUpdateSchema.shape.defaultResumeId.default(null),
 });
 /** Older full-save clients must leave newly added discovery preferences untouched. */
 export const careerProfileLegacySaveSchema = careerProfileDataSchema.extend({
@@ -123,6 +126,7 @@ export const careerProfileLegacySaveSchema = careerProfileDataSchema.extend({
 	excludedKeywords: careerProfileUpdateSchema.shape.excludedKeywords,
 	experienceLevels: careerProfileUpdateSchema.shape.experienceLevels,
 	trackedAtsBoards: careerProfileUpdateSchema.shape.trackedAtsBoards,
+	defaultResumeId: careerProfileUpdateSchema.shape.defaultResumeId,
 });
 export type CareerProfileData = z.infer<typeof careerProfileDataSchema>;
 

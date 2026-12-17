@@ -29,6 +29,7 @@ import {
 import { List, ListRow } from "@/components/calm/list-row";
 import { Columns } from "@/components/calm/page";
 import { SectionHeading } from "@/components/calm/section-heading";
+import { Combobox } from "@/components/ui/combobox";
 import { getAccountGeneration } from "@/libs/auth/clear-account-data";
 import { toastError } from "@/libs/error-message";
 import { client, orpc } from "@/libs/orpc/client";
@@ -334,6 +335,18 @@ function PreferencesForm({ initial }: PreferencesFormProps) {
 
 					<SectionHeading
 						className="pt-7"
+						note={<Trans>Used by Prepare drafts when an application has no resume selected</Trans>}
+					>
+						<Trans>Applying</Trans>
+					</SectionHeading>
+					<DefaultResumeField
+						id={`${id}-default-resume`}
+						value={draft.defaultResumeId}
+						onChange={(defaultResumeId) => change({ defaultResumeId })}
+					/>
+
+					<SectionHeading
+						className="pt-7"
 						note={<Trans>Optional filters; roles with unlisted experience or compensation stay visible</Trans>}
 					>
 						<Trans>Job discovery filters</Trans>
@@ -379,6 +392,44 @@ type UsedRowProps = {
 	title: ReactNode;
 	subtitle: ReactNode;
 };
+
+/** The base resume Prepare copies for a job that has none selected. A resume in Trash counts as none. */
+function DefaultResumeField({
+	id,
+	value,
+	onChange,
+}: {
+	id: string;
+	value: string | null;
+	onChange: (value: string | null) => void;
+}) {
+	const documents = useQuery(orpc.documents.list.queryOptions({ input: { trashed: false } }));
+	const resumes = (documents.data ?? []).filter((document) => document.type === "resume");
+	const missing = value !== null && documents.isSuccess && !resumes.some((resume) => resume.id === value);
+	return (
+		<div className="grid max-w-md gap-1.5">
+			<Label htmlFor={id}>
+				<Trans>Default base resume</Trans>
+			</Label>
+			<Combobox
+				id={id}
+				value={missing ? null : value}
+				options={resumes.map((resume) => ({ value: resume.id, label: resume.name }))}
+				placeholder={t`None`}
+				showClear
+				disabled={documents.isPending}
+				onValueChange={onChange}
+			/>
+			<p className="text-xs/4 text-ink-3">
+				{missing ? (
+					<Trans>The resume you chose is in Trash or was deleted. Choose another.</Trans>
+				) : (
+					<Trans>Drafts tailor a copy for each job, so this resume itself never changes.</Trans>
+				)}
+			</p>
+		</div>
+	);
+}
 
 /** Where an answer goes: a row that opens the place, with a line that may wrap. */
 function UsedRow({ to, title, subtitle }: UsedRowProps) {

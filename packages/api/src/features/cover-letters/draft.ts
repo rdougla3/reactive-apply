@@ -25,7 +25,12 @@ type DraftLetterInput = (
 			previous?: undefined;
 			includeProvenance?: boolean;
 	  }
-) & { userId: string; signal?: AbortSignal | undefined };
+) & {
+	userId: string;
+	signal?: AbortSignal | undefined;
+	/** The candidate's Knowledge block (facts, stories, Fit mapping) for Prepare's letter draft. */
+	knowledge?: string | null | undefined;
+};
 
 const REQUESTS: Record<Variant, string> = {
 	draft: "Write the body of the letter.",
@@ -39,6 +44,7 @@ type PromptInput = {
 	job?: string | undefined;
 	posting?: string | undefined;
 	resume?: string | undefined;
+	knowledge?: string | null | undefined;
 	previous?: string | undefined;
 };
 
@@ -51,6 +57,7 @@ function buildLetterDraftPrompt(input: PromptInput): string {
 		input.job && `## The job\n\n${input.job}`,
 		input.posting && `## The posting\n\n${dataBlock("POSTING", input.posting)}`,
 		input.resume && `## The resume\n\n${dataBlock("RESUME", input.resume)}`,
+		input.knowledge && `## The candidate's Knowledge\n\n${input.knowledge}`,
 		previous && `## The previous draft\n\n${dataBlock("DRAFT", previous)}`,
 	]
 		.filter(Boolean)
@@ -109,6 +116,7 @@ export async function draftLetterBody(
 		job: application ? `${application.role} at ${application.company}` : undefined,
 		posting,
 		resume: resume ? buildMarkdown(resume.data) : undefined,
+		knowledge: input.knowledge,
 		previous: input.previous,
 	});
 	await aiProvidersService.authorize({ userId, id: provider.id }, async (tx) => {

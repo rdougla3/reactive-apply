@@ -4,6 +4,7 @@ import { generateId } from "@reactive-resume/utils/string";
 import { agentService } from "../agent/service";
 import { aiProvidersService } from "../ai-providers/service";
 import { assertAgentEnvironment } from "../ai/credentials";
+import { careerService } from "../career/service";
 import { assertDocumentVersion } from "../documents/ownership";
 import { documentsService } from "../documents/service";
 import { resumeService } from "../resume/service";
@@ -17,16 +18,22 @@ type ResumeReviewInput = {
 	alwaysCopy?: boolean | undefined;
 	check?: AiUsage["check"];
 	fact?: { id: string; updatedAt: Date };
+	/** The candidate's full Knowledge block; when set, facts are shared and cited in the proposals. */
+	knowledge?: string | null | undefined;
 };
 
 /** Application entry points share the existing copy, assistant and guarded proposal owners. */
 export async function reviewApplicationResume(input: ResumeReviewInput) {
 	const application = await applicationService.getById({ id: input.id, userId: input.userId });
-	if (!application.resumeId)
-		throw new ORPCError("BAD_REQUEST", { message: "Link a resume to this application first." });
+	// No resume selected: start from the default base resume; the job copy made below becomes the selection.
+	const sourceResumeId = application.resumeId ?? (await careerService.defaultResumeId(input.userId));
+	if (!sourceResumeId)
+		throw new ORPCError("BAD_REQUEST", {
+			message: "Select a resume for this application, or set a default base resume in Career preferences.",
+		});
 	if (!application.jobDescription && application.requirements.length === 0)
 		throw new ORPCError("BAD_REQUEST", { message: "Paste the job description into this application first." });
-	const resume = await resumeService.getById({ id: application.resumeId, userId: input.userId });
+	const resume = await resumeService.getById({ id: sourceResumeId, userId: input.userId });
 	const check: AiUsage["check"] = async (tx) => {
 		await input.check?.(tx);
 		await assertApplicationVersion(tx, input.userId, application);
@@ -66,13 +73,25 @@ export async function reviewApplicationResume(input: ResumeReviewInput) {
 				parts: [
 					{
 						type: "text",
-						text:
+						text: [
 							input.request ??
-							"Propose truthful edits to tailor this resume copy for the linked job posting. Ask before assuming missing facts. Keep every edit pending for my review.",
+								"Propose truthful edits to tailor this resume copy for the linked job posting. Ask before assuming missing facts. Keep every edit pending for my review.",
+							input.knowledge
+								? `Here is everything in my Knowledge. Use these facts and stories, not only the resume, to strengthen bullets for the posting's requirements, and cite the fact IDs you rely on in factIds. A fact backs only what it says.\n\n${input.knowledge}`
+								: "",
+						]
+							.filter(Boolean)
+							.join("\n\n"),
 					},
 				],
 			},
-			context: { document: true, posting: true, applicationId: application.id, memory: false, web: false },
+			context: {
+				document: true,
+				posting: true,
+				applicationId: application.id,
+				memory: Boolean(input.knowledge),
+				web: false,
+			},
 		});
 		for await (const _chunk of stream) input.signal?.throwIfAborted();
 	} catch {

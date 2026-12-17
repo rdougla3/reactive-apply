@@ -567,6 +567,37 @@ describe.skipIf(!databaseUrl)("AI request metering through installed SDK, protec
 			expect(await api.resume.list({})).toHaveLength(1);
 		}));
 
+	it("shares every switched-on fact with tailoring and the letter, starting from the default base resume", () =>
+		run(async () => {
+			const { api, resumeId } = await reviewFixture();
+			const id = await api.applications.create({
+				company: "Fictional Birch",
+				role: "Engineer",
+				status: "saved",
+				jobDescription: "Build fictional reliable services.",
+			});
+			await expect(api.applicationAi.prepare({ id, questions: [] })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+			expect(requests).toHaveLength(0);
+			await api.career.updateProfile({ defaultResumeId: resumeId });
+			await api.career.saveFact({
+				applicationId: null,
+				text: "Ran FICTIONAL_FACT_MARKER incident reviews for nine teams.",
+				category: "accomplishment",
+				source: { kind: "manual", id: "fictional-fact", quote: "Ran incident reviews for nine teams." },
+			});
+			mode = "prepare";
+			failLetter = false;
+			const result = await api.applicationAi.prepare({ id, questions: [] });
+			expect(result.knowledge).toEqual({ factCount: 1, storyCount: 0, fitCheckedAt: null });
+			expect(result.resume.id).not.toBe(resumeId);
+			expect((await api.applications.getById({ id })).resumeId).toBe(result.resume.id);
+			const sent = requestMessages.map((message) => JSON.stringify(message));
+			expect(sent.filter((body) => body.includes("FICTIONAL_FACT_MARKER")).length).toBeGreaterThanOrEqual(2);
+			expect(
+				sent.some((body) => body.includes("The letter's language") && body.includes("FICTIONAL_FACT_MARKER")),
+			).toBe(true);
+		}));
+
 	it.each(["saved", "applied"] as const)("keeps %s MCP/REST tailoring pending until reviewed", (stage) =>
 		run(async () => {
 			const connection = await provider();

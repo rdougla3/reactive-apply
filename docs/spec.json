@@ -39698,7 +39698,7 @@
 			"post": {
 				"operationId": "prepareApplicationReview",
 				"summary": "Prepare an application for review",
-				"description": "Generates pending assistant tailoring proposals, an unsaved letter draft, and drafts for up to five pasted form questions. Existing document and answer update endpoints save explicit approvals. Nothing is submitted to an employer.",
+				"description": "Generates pending assistant tailoring proposals, an unsaved letter draft, and drafts for up to five pasted form questions. All switched-on Knowledge facts and stories are shared in full, with the newest Fit check's requirement-to-fact mapping when one exists. Without a linked resume, the default base resume (career preferences) is copied for the job. Existing document and answer update endpoints save explicit approvals. Nothing is submitted to an employer.",
 				"tags": [
 					"Applications",
 					"AI"
@@ -44894,6 +44894,36 @@
 											"items": {
 												"type": "string"
 											}
+										},
+										"knowledge": {
+											"type": "object",
+											"properties": {
+												"factCount": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"storyCount": {
+													"type": "integer",
+													"minimum": 0,
+													"maximum": 9007199254740991
+												},
+												"fitCheckedAt": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												}
+											},
+											"required": [
+												"factCount",
+												"storyCount",
+												"fitCheckedAt"
+											]
 										}
 									},
 									"required": [
@@ -54771,6 +54801,19 @@
 																	"type": "null"
 																}
 															]
+														},
+														"defaultResumeId": {
+															"anyOf": [
+																{
+																	"type": "string",
+																	"minLength": 1,
+																	"maxLength": 255
+																},
+																{
+																	"type": "null"
+																}
+															],
+															"default": null
 														}
 													},
 													"required": [
@@ -54783,7 +54826,8 @@
 														"minBase",
 														"maxOfficeDays",
 														"noticeWeeks",
-														"memoryMode"
+														"memoryMode",
+														"defaultResumeId"
 													]
 												},
 												"reviewedAnswers": {
@@ -61322,6 +61366,19 @@
 													"type": "null"
 												}
 											]
+										},
+										"defaultResumeId": {
+											"anyOf": [
+												{
+													"type": "string",
+													"minLength": 1,
+													"maxLength": 255
+												},
+												{
+													"type": "null"
+												}
+											],
+											"default": null
 										}
 									},
 									"required": [
@@ -61334,7 +61391,8 @@
 										"minBase",
 										"maxOfficeDays",
 										"noticeWeeks",
-										"memoryMode"
+										"memoryMode",
+										"defaultResumeId"
 									]
 								}
 							}
@@ -61567,6 +61625,18 @@
 												"type": "null"
 											}
 										]
+									},
+									"defaultResumeId": {
+										"anyOf": [
+											{
+												"type": "string",
+												"minLength": 1,
+												"maxLength": 255
+											},
+											{
+												"type": "null"
+											}
+										]
 									}
 								}
 							}
@@ -61750,6 +61820,19 @@
 													"type": "null"
 												}
 											]
+										},
+										"defaultResumeId": {
+											"anyOf": [
+												{
+													"type": "string",
+													"minLength": 1,
+													"maxLength": 255
+												},
+												{
+													"type": "null"
+												}
+											],
+											"default": null
 										}
 									},
 									"required": [
@@ -61762,7 +61845,8 @@
 										"minBase",
 										"maxOfficeDays",
 										"noticeWeeks",
-										"memoryMode"
+										"memoryMode",
+										"defaultResumeId"
 									]
 								}
 							}
@@ -61985,6 +62069,18 @@
 												"type": "null"
 											}
 										]
+									},
+									"defaultResumeId": {
+										"anyOf": [
+											{
+												"type": "string",
+												"minLength": 1,
+												"maxLength": 255
+											},
+											{
+												"type": "null"
+											}
+										]
 									}
 								}
 							}
@@ -62168,6 +62264,19 @@
 													"type": "null"
 												}
 											]
+										},
+										"defaultResumeId": {
+											"anyOf": [
+												{
+													"type": "string",
+													"minLength": 1,
+													"maxLength": 255
+												},
+												{
+													"type": "null"
+												}
+											],
+											"default": null
 										}
 									},
 									"required": [
@@ -62180,7 +62289,8 @@
 										"minBase",
 										"maxOfficeDays",
 										"noticeWeeks",
-										"memoryMode"
+										"memoryMode",
+										"defaultResumeId"
 									]
 								}
 							}
@@ -99246,6 +99356,16 @@
 														}
 													]
 												},
+												"linkLabel": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												},
 												"headerMode": {
 													"enum": [
 														"consolidate",
@@ -99313,6 +99433,7 @@
 												"handle",
 												"displayName",
 												"headline",
+												"linkLabel",
 												"headerMode",
 												"enabled",
 												"publicUrl",
@@ -99407,6 +99528,17 @@
 											{
 												"type": "string",
 												"maxLength": 240
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"linkLabel": {
+										"anyOf": [
+											{
+												"type": "string",
+												"maxLength": 100
 											},
 											{
 												"type": "null"
@@ -99508,6 +99640,16 @@
 												}
 											]
 										},
+										"linkLabel": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
 										"headerMode": {
 											"enum": [
 												"consolidate",
@@ -99575,6 +99717,7 @@
 										"handle",
 										"displayName",
 										"headline",
+										"linkLabel",
 										"headerMode",
 										"enabled",
 										"publicUrl",
@@ -99672,6 +99815,9 @@
 												}
 											]
 										},
+										"linkLabel": {
+											"type": "string"
+										},
 										"headerMode": {
 											"enum": [
 												"consolidate",
@@ -99715,6 +99861,7 @@
 										"mintEndpoint",
 										"hasApiKey",
 										"apiKeyPreview",
+										"linkLabel",
 										"headerMode",
 										"lastTestedAt",
 										"lastTestStatus",
@@ -99802,6 +99949,17 @@
 										"type": "string",
 										"maxLength": 512
 									},
+									"linkLabel": {
+										"anyOf": [
+											{
+												"type": "string",
+												"maxLength": 100
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
 									"headerMode": {
 										"enum": [
 											"consolidate",
@@ -99844,6 +100002,9 @@
 													"type": "null"
 												}
 											]
+										},
+										"linkLabel": {
+											"type": "string"
 										},
 										"headerMode": {
 											"enum": [
@@ -99888,6 +100049,7 @@
 										"mintEndpoint",
 										"hasApiKey",
 										"apiKeyPreview",
+										"linkLabel",
 										"headerMode",
 										"lastTestedAt",
 										"lastTestStatus",
@@ -99993,6 +100155,9 @@
 												}
 											]
 										},
+										"linkLabel": {
+											"type": "string"
+										},
 										"headerMode": {
 											"enum": [
 												"consolidate",
@@ -100036,6 +100201,7 @@
 										"mintEndpoint",
 										"hasApiKey",
 										"apiKeyPreview",
+										"linkLabel",
 										"headerMode",
 										"lastTestedAt",
 										"lastTestStatus",

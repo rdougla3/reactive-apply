@@ -665,6 +665,16 @@ export const careerService = {
 		const [row] = await db.select().from(tables.careerProfile).where(eq(tables.careerProfile.userId, userId));
 		return careerProfileDataSchema.parse(row?.data ?? {});
 	},
+	/** The default base resume, when it is still the user's and out of Trash. */
+	defaultResumeId: async (userId: string) => {
+		const { defaultResumeId } = await careerService.profile(userId);
+		if (!defaultResumeId) return null;
+		const [row] = await db
+			.select({ id: tables.resume.id })
+			.from(tables.resume)
+			.where(and(eq(tables.resume.id, defaultResumeId), eq(tables.resume.userId, userId), isLive(tables.resume)));
+		return row?.id ?? null;
+	},
 	/** Only untouched UTC accounts adopt a device country. Share the save lock so explicit choices always win. */
 	initializeSearchRegions: (userId: string, deviceTimeZone: string) =>
 		db.transaction(async (tx) => {
@@ -691,7 +701,18 @@ export const careerService = {
 				.select({ data: tables.careerProfile.data })
 				.from(tables.careerProfile)
 				.where(eq(tables.careerProfile.userId, userId));
-			const data = mergeCareerProfile(careerProfileDataSchema.parse(row?.data ?? {}), input);
+			const stored = careerProfileDataSchema.parse(row?.data ?? {});
+			// Only a newly chosen default is checked: a later trashed resume must not block unrelated preference saves.
+			if (input.defaultResumeId && input.defaultResumeId !== stored.defaultResumeId) {
+				const [owned] = await tx
+					.select({ id: tables.resume.id })
+					.from(tables.resume)
+					.where(
+						and(eq(tables.resume.id, input.defaultResumeId), eq(tables.resume.userId, userId), isLive(tables.resume)),
+					);
+				if (!owned) throw new ORPCError("NOT_FOUND", { message: "Choose one of your resumes as the default." });
+			}
+			const data = mergeCareerProfile(stored, input);
 			await tx
 				.insert(tables.careerProfile)
 				.values({ userId, data })

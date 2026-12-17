@@ -2842,6 +2842,10 @@ msgstr "{name}@example.com వంటి @ తర్వాత డొమైన్�
 msgid "Add the domain ending, like {domain}.com"
 msgstr "{domain}.com వంటి డొమైన్ ముగింపుని జోడించండి"
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Add the job posting, so drafts know what the role asks for."
+msgstr ""
+
 #: src/features/applications/components/detail/next-step-card.tsx
 #: src/features/applications/next-step.ts
 #: src/features/applications/use-application-actions.ts
@@ -3616,6 +3620,10 @@ msgstr "మొత్తం విభాగానికి వర్తిస్�
 msgid "Apply"
 msgstr "దరఖాస్తు"
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Applying"
+msgstr ""
+
 #: src/features/career/workspace/application-packet.tsx
 msgid "Approve and create packet"
 msgstr "ఆమోదించి ప్యాకెట్ సృష్టించండి"
@@ -4151,6 +4159,10 @@ msgstr ""
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "ప్రాథమికాలు"
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Before drafts can be prepared:"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -4754,6 +4766,10 @@ msgstr "ప్రతి క్లెయిమ్, తేదీ మరియు �
 #: src/features/settings/ai/next-steps.tsx
 msgid "Check fit"
 msgstr "ఫిట్‌ను తనిఖీ చేయి"
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Check fit first"
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Check it"
@@ -7336,6 +7352,10 @@ msgstr "డిఫాల్ట్"
 msgid "Default · fast, low cost"
 msgstr "డిఫాల్ట్ · వేగంగా, తక్కువ ఖరీదు"
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Default base resume"
+msgstr ""
+
 #: src/features/resume/editor/write/entries.tsx
 msgid "Degree"
 msgstr "డిగ్రీ"
@@ -7983,12 +8003,20 @@ msgstr "డ్రాఫ్టింగ్ ఆగిపోయింది. పే
 msgid "Drafts (2)"
 msgstr ""
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Drafts are stronger with a Fit check first: each requirement matched to your facts. You can review it before drafts are written, or skip it."
+msgstr ""
+
 #. placeholder {0}: application.company
 #. placeholder {1}: application.role
 #. placeholder {2}: [connection?.label, connection?.model].filter(Boolean).join(" · ")
 #: src/features/career/workspace/prepare-review.tsx
 msgid "Drafts for {0} · {1}, made by {2}. Nothing is sent to the employer."
 msgstr "{0} · {1} కోసం డ్రాఫ్ట్‌లు, {2} తయారు చేసింది. యజమానికి ఏదీ పంపబడదు."
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "Drafts tailor a copy for each job, so this resume itself never changes."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/pages.tsx
 msgid "Drag a section by its handle, or move it from its menu."
@@ -8013,6 +8041,18 @@ msgstr "స్థానాన్ని మార్చడానికి లా�
 #: src/features/resume/editor/chrome/shell.tsx
 msgid "Drag to resize. Double-click to reset."
 msgstr "పరిమాణాన్ని మార్చడానికి లాగండి. రీసెట్ చేయడానికి డబుల్-క్లిక్ చేయండి."
+
+#. placeholder {0}: review.knowledge.factCount
+#. placeholder {1}: review.knowledge.storyCount
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Drew on {0, plural, one {# fact} other {# facts}} and {1, plural, one {# story} other {# stories}} from Knowledge, guided by your Fit check."
+msgstr ""
+
+#. placeholder {0}: review.knowledge.factCount
+#. placeholder {1}: review.knowledge.storyCount
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Drew on {0, plural, one {# fact} other {# facts}} and {1, plural, one {# story} other {# stories}} from Knowledge."
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Drop a file here"
@@ -9127,6 +9167,18 @@ msgstr "ఫిట్"
 
 #: src/features/homepage/page.tsx
 msgid "Fit a one-page resume and pair it with a matching cover letter"
+msgstr ""
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Fit check"
+msgstr ""
+
+#. placeholder {0}: time.date(fit.createdAt)
+#. placeholder {1}: fitCounts.supported
+#. placeholder {2}: fitCounts.partial
+#. placeholder {3}: fitCounts.missing
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Fit check from {0}: {1} supported · {2} partial · {3} not shown yet"
 msgstr ""
 
 #: src/features/career/workspace/saved.tsx
@@ -11152,6 +11204,10 @@ msgstr "నాలెడ్జ్ లోడ్ కాలేదు. పంపే �
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "Knowledge is off for this message: the coach doesn't read it or remember anything you say"
 msgstr "ఈ మెసేజ్‌కు Knowledge ఆఫ్‌లో ఉంది: కోచ్ దాన్ని చదవదు, మీరు చెప్పేది ఏదీ గుర్తుంచుకోదు"
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Knowledge or the posting changed since"
+msgstr ""
 
 #: src/features/career/role-suggestions.tsx
 msgid "Knowledge that's switched on"
@@ -13246,6 +13302,10 @@ msgstr "ఇంకా వాస్తవాలు లింక్ చేయలే
 msgid "No facts match"
 msgstr "ఏ వాస్తవాలు సరిపోలేదు"
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "No facts or stories in <0>Knowledge</0> yet, so drafts use only your resume and the posting."
+msgstr ""
+
 #: src/features/career/knowledge/stories.tsx
 msgid "No facts to link yet. Add them in Facts."
 msgstr "లింక్ చేయడానికి ఇంకా వాస్తవాలు లేవు. వాటిని వాస్తవాలు విభాగంలో జోడించండి."
@@ -13398,6 +13458,11 @@ msgstr "ఏ ఫలితాలు లభించలేదు."
 msgid "No resume"
 msgstr "రెజ్యూమే లేదు"
 
+#. placeholder {0}: defaultResume.name
+#: src/features/career/workspace/prepare-review.tsx
+msgid "No resume is selected, so drafts start from a copy of your default base resume, “{0}”."
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "No resume selected"
 msgstr "రెజ్యూమ్ ఎంచుకోలేదు"
@@ -13502,6 +13567,7 @@ msgid "none"
 msgstr "ఏదీ లేదు"
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/resume/editor/write/section-view.tsx
 msgid "None"
 msgstr "ఏదీ లేదు"
@@ -17268,6 +17334,10 @@ msgstr ""
 msgid "Review my answer"
 msgstr "నా సమాధానాన్ని సమీక్షించు"
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Review or add evidence in Fit"
+msgstr ""
+
 #: src/features/career/workspace/application-packet.tsx
 msgid "Review packet"
 msgstr "ప్యాకెట్ సమీక్షించు"
@@ -18336,6 +18406,10 @@ msgstr "{1} వద్ద {0}ని ఎంచుకోండి"
 msgid "Select a font…"
 msgstr "ఫాంట్ ఎంచుకోండి…"
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Select a resume under What you'll send, or set a <0>default base resume</0>. Drafts tailor a copy of it."
+msgstr ""
+
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
 msgstr "మొత్తం {total} ఎంచుకోండి"
@@ -18471,8 +18545,8 @@ msgstr "PDF ను మీ ప్రింటర్‌కు పంపుతు�
 
 #. placeholder {0}: connection.label
 #: src/features/career/workspace/prepare-review.tsx
-msgid "Sends the posting, your linked resume and Knowledge that's switched on to {0}. Your provider may charge."
-msgstr "ఉద్యోగ ప్రకటన, లింక్ చేసిన రెజ్యూమ్ మరియు ఆన్ చేసిన నాలెడ్జ్‌ను {0}కి పంపుతుంది. మీ ప్రొవైడర్ ఛార్జ్ చేయవచ్చు."
+msgid "Sends the posting, your resume and all Knowledge that's switched on to {0}. Your provider may charge."
+msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
@@ -18760,8 +18834,8 @@ msgid "Shares only the selected Knowledge statement, resume and posting. Other K
 msgstr "ఎంచుకున్న జ్ఞాన ప్రకటన, రెజ్యూమే, ఉద్యోగ ప్రకటన మాత్రమే పంచబడతాయి. ఇతర జ్ఞానం, వ్యక్తిగత గమనికలు, వెబ్ యాక్సెస్ మినహాయించబడతాయి. అంగీకరించే ముందు అంశాన్ని సమీక్షించండి."
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Shares resume, posting and pasted questions. Answer drafts also use your letter, career preferences, application notes and contacts, and enabled Knowledge facts and stories. Context may be excerpted. Web access is off. Review before saving; nothing is submitted."
-msgstr "రెజ్యూమే, ఉద్యోగ ప్రకటన, అతికించిన ప్రశ్నలు పంచబడతాయి. జవాబు చిత్తుప్రతులు లేఖ, వృత్తి ప్రాధాన్యతలు, దరఖాస్తు గమనికలు మరియు పరిచయాలు, సక్రియ జ్ఞాన వాస్తవాలు మరియు కథలను కూడా ఉపయోగిస్తాయి. సందర్భాన్ని సంక్షిప్తం చేయవచ్చు. వెబ్ యాక్సెస్ ఆఫ్‌లో ఉంది. సేవ్ చేసే ముందు సమీక్షించండి; ఏదీ సమర్పించబడదు."
+msgid "Shares resume, posting, pasted questions, and all enabled Knowledge facts and stories, with your latest Fit check when there is one. Answer drafts also use your letter, career preferences, application notes and contacts. Web access is off. Review before saving; nothing is submitted."
+msgstr ""
 
 #: src/features/documents/documents-page.tsx
 #: src/libs/resume/section.tsx
@@ -19219,6 +19293,10 @@ msgstr "దాటవేయి"
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Skip and upload"
 msgstr "తెరవండి మరియు అప్‌లోడ్ చేయండి"
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Skip fit check"
+msgstr ""
 
 #: src/features/homepage/marketing-layout.tsx
 #: src/features/homepage/page.tsx
@@ -20823,6 +20901,10 @@ msgstr "రెజ్యూమ్ ఎడిటర్."
 #: src/features/career/workspace/fit-local.tsx
 msgid "The resume linked to this job"
 msgstr "ఈ ఉద్యోగానికి లింక్ చేసిన రెజ్యూమ్"
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "The resume you chose is in Trash or was deleted. Choose another."
+msgstr ""
 
 #: src/features/career/workspace/fit-local.tsx
 msgid "The resume you sent {sent}"
@@ -22543,6 +22625,10 @@ msgstr "ఉపయోగించినవి: {used}"
 #: src/features/career/knowledge/facts.tsx
 msgid "Used by"
 msgstr "ఉపయోగిస్తున్నవి"
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "Used by Prepare drafts when an application has no resume selected"
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Used for"

@@ -217,7 +217,7 @@ export async function authorizeAiRequest(
 			throw new Error(t`Set up web search in Settings before enabling discovery. AI is not required.`);
 		const reviewData =
 			operation === "applications.ai.prepare"
-				? t`Shares resume, posting and pasted questions. Answer drafts also use your letter, career preferences, application notes and contacts, and enabled Knowledge facts and stories. Context may be excerpted. Web access is off. Review before saving; nothing is submitted.`
+				? t`Shares resume, posting, pasted questions, and all enabled Knowledge facts and stories, with your latest Fit check when there is one. Answer drafts also use your letter, career preferences, application notes and contacts. Web access is off. Review before saving; nothing is submitted.`
 				: operation === "applications.ai.proposeEvidence"
 					? t`Shares only the selected Knowledge statement, resume and posting. Other Knowledge, private notes and web access are excluded. Review the bullet before accepting.`
 					: operation === "applications.ai.tailorResume"

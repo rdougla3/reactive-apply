@@ -2842,6 +2842,10 @@ msgstr "{name}@example.com ನಂತಹ @ ನಂತರ ಡೊಮೇನ್ ಸೇ
 msgid "Add the domain ending, like {domain}.com"
 msgstr "{domain}.com ನಂತಹ ಡೊಮೇನ್ ಅಂತ್ಯವನ್ನು ಸೇರಿಸಿ"
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Add the job posting, so drafts know what the role asks for."
+msgstr ""
+
 #: src/features/applications/components/detail/next-step-card.tsx
 #: src/features/applications/next-step.ts
 #: src/features/applications/use-application-actions.ts
@@ -3616,6 +3620,10 @@ msgstr "ಇಡೀ ವಿಭಾಗಕ್ಕೆ ಅನ್ವಯಿಸುತ್ತ�
 msgid "Apply"
 msgstr "ಅರ್ಜಿ ಸಲ್ಲಿಸಿ"
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Applying"
+msgstr ""
+
 #: src/features/career/workspace/application-packet.tsx
 msgid "Approve and create packet"
 msgstr "ಅನುಮೋದಿಸಿ ಮತ್ತು ಪ್ಯಾಕೆಟ್ ರಚಿಸಿ"
@@ -4151,6 +4159,10 @@ msgstr ""
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "ಮೂಲಭೂತಗಳು"
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Before drafts can be prepared:"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -4754,6 +4766,10 @@ msgstr "ಪ್ರತಿ ಹೇಳಿಕೆ, ದಿನಾಂಕ ಮತ್ತು �
 #: src/features/settings/ai/next-steps.tsx
 msgid "Check fit"
 msgstr "ಫಿಟ್ ಪರಿಶೀಲಿಸಿ"
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Check fit first"
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Check it"
@@ -7336,6 +7352,10 @@ msgstr "ಡೀಫಾಲ್ಟ್"
 msgid "Default · fast, low cost"
 msgstr "ಡೀಫಾಲ್ಟ್ · ವೇಗ, ಕಡಿಮೆ ವೆಚ್ಚ"
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Default base resume"
+msgstr ""
+
 #: src/features/resume/editor/write/entries.tsx
 msgid "Degree"
 msgstr "ಪದವಿ"
@@ -7983,12 +8003,20 @@ msgstr "ಡ್ರಾಫ್ಟಿಂಗ್ ನಿಲ್ಲಿಸಲಾಗಿದ�
 msgid "Drafts (2)"
 msgstr ""
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Drafts are stronger with a Fit check first: each requirement matched to your facts. You can review it before drafts are written, or skip it."
+msgstr ""
+
 #. placeholder {0}: application.company
 #. placeholder {1}: application.role
 #. placeholder {2}: [connection?.label, connection?.model].filter(Boolean).join(" · ")
 #: src/features/career/workspace/prepare-review.tsx
 msgid "Drafts for {0} · {1}, made by {2}. Nothing is sent to the employer."
 msgstr "{0} · {1} ಗಾಗಿ ಡ್ರಾಫ್ಟ್‌ಗಳು, {2} ಮಾಡಿದ್ದು. ಉದ್ಯೋಗದಾತರಿಗೆ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ."
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "Drafts tailor a copy for each job, so this resume itself never changes."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/pages.tsx
 msgid "Drag a section by its handle, or move it from its menu."
@@ -8013,6 +8041,18 @@ msgstr "ಮರುಸ್ಥಾನಗೊಳಿಸಲು ಎಳೆಯಿರಿ ಮ�
 #: src/features/resume/editor/chrome/shell.tsx
 msgid "Drag to resize. Double-click to reset."
 msgstr "ಗಾತ್ರ ಬದಲಿಸಲು ಎಳೆಯಿರಿ. ಮರುಹೊಂದಿಸಲು ಎರಡು ಬಾರಿ ಕ್ಲಿಕ್ ಮಾಡಿ."
+
+#. placeholder {0}: review.knowledge.factCount
+#. placeholder {1}: review.knowledge.storyCount
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Drew on {0, plural, one {# fact} other {# facts}} and {1, plural, one {# story} other {# stories}} from Knowledge, guided by your Fit check."
+msgstr ""
+
+#. placeholder {0}: review.knowledge.factCount
+#. placeholder {1}: review.knowledge.storyCount
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Drew on {0, plural, one {# fact} other {# facts}} and {1, plural, one {# story} other {# stories}} from Knowledge."
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Drop a file here"
@@ -9127,6 +9167,18 @@ msgstr "ಫಿಟ್"
 
 #: src/features/homepage/page.tsx
 msgid "Fit a one-page resume and pair it with a matching cover letter"
+msgstr ""
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Fit check"
+msgstr ""
+
+#. placeholder {0}: time.date(fit.createdAt)
+#. placeholder {1}: fitCounts.supported
+#. placeholder {2}: fitCounts.partial
+#. placeholder {3}: fitCounts.missing
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Fit check from {0}: {1} supported · {2} partial · {3} not shown yet"
 msgstr ""
 
 #: src/features/career/workspace/saved.tsx
@@ -11152,6 +11204,10 @@ msgstr "ಜ್ಞಾನವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "Knowledge is off for this message: the coach doesn't read it or remember anything you say"
 msgstr "ಈ ಸಂದೇಶಕ್ಕೆ ಜ್ಞಾನ ಆಫ್ ಆಗಿದೆ: ಅದನ್ನು ಕೋಚ್ ಓದುವುದಿಲ್ಲ ಅಥವಾ ನೀವು ಹೇಳುವುದನ್ನು ನೆನಪಿಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ"
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Knowledge or the posting changed since"
+msgstr ""
 
 #: src/features/career/role-suggestions.tsx
 msgid "Knowledge that's switched on"
@@ -13246,6 +13302,10 @@ msgstr "ಇನ್ನೂ ಯಾವುದೇ ಸಂಗತಿ ಲಿಂಕ್ ಆ�
 msgid "No facts match"
 msgstr "ಯಾವುದೇ ಸಂಗತಿ ಹೊಂದುತ್ತಿಲ್ಲ"
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "No facts or stories in <0>Knowledge</0> yet, so drafts use only your resume and the posting."
+msgstr ""
+
 #: src/features/career/knowledge/stories.tsx
 msgid "No facts to link yet. Add them in Facts."
 msgstr "ಲಿಂಕ್ ಮಾಡಲು ಇನ್ನೂ ಸಂಗತಿಗಳಿಲ್ಲ. ಅವುಗಳನ್ನು “ಸಂಗತಿಗಳು” ನಲ್ಲಿ ಸೇರಿಸಿ."
@@ -13398,6 +13458,11 @@ msgstr "ಯಾವುದೇ ಫಲಿತಾಂಶಗಳು ಕಂಡುಬರ�
 msgid "No resume"
 msgstr "ರೆಸ್ಯೂಮೆ ಇಲ್ಲ"
 
+#. placeholder {0}: defaultResume.name
+#: src/features/career/workspace/prepare-review.tsx
+msgid "No resume is selected, so drafts start from a copy of your default base resume, “{0}”."
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "No resume selected"
 msgstr "ಯಾವುದೇ ಸ್ವವಿವರ ಆಯ್ಕೆಯಾಗಿಲ್ಲ"
@@ -13502,6 +13567,7 @@ msgid "none"
 msgstr "ಯಾವುದೂ ಇಲ್ಲ"
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/resume/editor/write/section-view.tsx
 msgid "None"
 msgstr "ಯಾವುದೂ ಇಲ್ಲ"
@@ -17268,6 +17334,10 @@ msgstr ""
 msgid "Review my answer"
 msgstr "ನನ್ನ ಉತ್ತರವನ್ನು ಪರಿಶೀಲಿಸಿ"
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Review or add evidence in Fit"
+msgstr ""
+
 #: src/features/career/workspace/application-packet.tsx
 msgid "Review packet"
 msgstr "ಪ್ಯಾಕೆಟ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ"
@@ -18336,6 +18406,10 @@ msgstr "{1} ನಲ್ಲಿ {0} ಆಯ್ಕೆಮಾಡಿ"
 msgid "Select a font…"
 msgstr "ಫಾಂಟ್ ಆರಿಸಿ…"
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Select a resume under What you'll send, or set a <0>default base resume</0>. Drafts tailor a copy of it."
+msgstr ""
+
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
 msgstr "ಎಲ್ಲಾ {total} ಆಯ್ಕೆಮಾಡಿ"
@@ -18471,8 +18545,8 @@ msgstr "PDF ಅನ್ನು ನಿಮ್ಮ ಪ್ರಿಂಟರ್‌ಗೆ �
 
 #. placeholder {0}: connection.label
 #: src/features/career/workspace/prepare-review.tsx
-msgid "Sends the posting, your linked resume and Knowledge that's switched on to {0}. Your provider may charge."
-msgstr "ಉದ್ಯೋಗ ಪೋಸ್ಟಿಂಗ್, ನಿಮ್ಮ ಲಿಂಕ್ ಮಾಡಿದ ರೆಸ್ಯೂಮ್ ಮತ್ತು ಆನ್ ಆಗಿರುವ ಜ್ಞಾನವನ್ನು {0} ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ನಿಮ್ಮ ಪೂರೈಕೆದಾರರು ಶುಲ್ಕ ವಿಧಿಸಬಹುದು."
+msgid "Sends the posting, your resume and all Knowledge that's switched on to {0}. Your provider may charge."
+msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
@@ -18760,8 +18834,8 @@ msgid "Shares only the selected Knowledge statement, resume and posting. Other K
 msgstr "ಆಯ್ದ ಜ್ಞಾನದ ಹೇಳಿಕೆ, ರೆಸ್ಯೂಮ್ ಮತ್ತು ಉದ್ಯೋಗ ಜಾಹೀರಾತನ್ನು ಮಾತ್ರ ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತದೆ. ಇತರ ಜ್ಞಾನ, ಖಾಸಗಿ ಟಿಪ್ಪಣಿಗಳು ಮತ್ತು ವೆಬ್ ಪ್ರವೇಶವನ್ನು ಹೊರಗಿಡಲಾಗುತ್ತದೆ. ಒಪ್ಪುವ ಮೊದಲು ಅಂಶವನ್ನು ಪರಿಶೀಲಿಸಿ."
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Shares resume, posting and pasted questions. Answer drafts also use your letter, career preferences, application notes and contacts, and enabled Knowledge facts and stories. Context may be excerpted. Web access is off. Review before saving; nothing is submitted."
-msgstr "ರೆಸ್ಯೂಮ್, ಉದ್ಯೋಗ ಜಾಹೀರಾತು ಮತ್ತು ಅಂಟಿಸಿದ ಪ್ರಶ್ನೆಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತದೆ. ಉತ್ತರದ ಕರಡುಗಳು ಪತ್ರ, ವೃತ್ತಿ ಆದ್ಯತೆಗಳು, ಅರ್ಜಿ ಟಿಪ್ಪಣಿಗಳು ಮತ್ತು ಸಂಪರ್ಕಗಳು ಹಾಗೂ ಸಕ್ರಿಯ ಜ್ಞಾನದ ಸಂಗತಿಗಳು ಮತ್ತು ಕಥೆಗಳನ್ನೂ ಬಳಸುತ್ತವೆ. ಸಂದರ್ಭವನ್ನು ಸಂಕ್ಷಿಪ್ತಗೊಳಿಸಬಹುದು. ವೆಬ್ ಪ್ರವೇಶ ಆಫ್ ಆಗಿದೆ. ಉಳಿಸುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ; ಏನನ್ನೂ ಸಲ್ಲಿಸಲಾಗುವುದಿಲ್ಲ."
+msgid "Shares resume, posting, pasted questions, and all enabled Knowledge facts and stories, with your latest Fit check when there is one. Answer drafts also use your letter, career preferences, application notes and contacts. Web access is off. Review before saving; nothing is submitted."
+msgstr ""
 
 #: src/features/documents/documents-page.tsx
 #: src/libs/resume/section.tsx
@@ -19219,6 +19293,10 @@ msgstr "ಬಿಟ್ಟುಬಿಡಿ"
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Skip and upload"
 msgstr "ಬಿಟ್ಟುಬಿಡಿ ಮತ್ತು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ"
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Skip fit check"
+msgstr ""
 
 #: src/features/homepage/marketing-layout.tsx
 #: src/features/homepage/page.tsx
@@ -20823,6 +20901,10 @@ msgstr "ರೆಸ್ಯೂಮ್ ಎಡಿಟರ್."
 #: src/features/career/workspace/fit-local.tsx
 msgid "The resume linked to this job"
 msgstr "ಈ ಉದ್ಯೋಗಕ್ಕೆ ಲಿಂಕ್ ಮಾಡಿದ ರೆಸ್ಯೂಮ್"
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "The resume you chose is in Trash or was deleted. Choose another."
+msgstr ""
 
 #: src/features/career/workspace/fit-local.tsx
 msgid "The resume you sent {sent}"
@@ -22543,6 +22625,10 @@ msgstr "ಬಳಸಿದ್ದು: {used}"
 #: src/features/career/knowledge/facts.tsx
 msgid "Used by"
 msgstr "ಬಳಸುವವು"
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "Used by Prepare drafts when an application has no resume selected"
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Used for"

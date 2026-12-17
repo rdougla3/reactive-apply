@@ -107,6 +107,7 @@ describe("generateOpenApiSpec", () => {
 								"maxOfficeDays",
 								"noticeWeeks",
 								"memoryMode",
+								"defaultResumeId",
 							],
 						},
 					},
@@ -118,7 +119,7 @@ describe("generateOpenApiSpec", () => {
 			const request = getRequestSchema(view, "/career/profile", method);
 			expect(request).toHaveProperty("properties.searchRegions");
 			expect(request).not.toHaveProperty("required");
-			for (const field of ["excludedKeywords", "experienceLevels", "trackedAtsBoards"])
+			for (const field of ["excludedKeywords", "experienceLevels", "trackedAtsBoards", "defaultResumeId"])
 				expect(request).not.toHaveProperty(`properties.${field}.default`);
 			const validator = z.fromJSONSchema(request as Parameters<typeof z.fromJSONSchema>[0]);
 			for (const field of ["targetRoles", "locations"]) {
