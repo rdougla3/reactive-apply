@@ -2842,6 +2842,10 @@ msgstr "Agregue el dominio después de @, como {name}@example.com"
 msgid "Add the domain ending, like {domain}.com"
 msgstr "Agregue la terminación del dominio, como {domain}.com"
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Add the job posting, so drafts know what the role asks for."
+msgstr ""
+
 #: src/features/applications/components/detail/next-step-card.tsx
 #: src/features/applications/next-step.ts
 #: src/features/applications/use-application-actions.ts
@@ -3616,6 +3620,10 @@ msgstr "se aplica a toda la sección"
 msgid "Apply"
 msgstr "Solicitar"
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Applying"
+msgstr ""
+
 #: src/features/career/workspace/application-packet.tsx
 msgid "Approve and create packet"
 msgstr "Aprobar y crear el paquete"
@@ -4151,6 +4159,10 @@ msgstr ""
 #: src/libs/resume/section.tsx
 msgid "Basics"
 msgstr "Lo esencial"
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Before drafts can be prepared:"
+msgstr ""
 
 #: src/features/resume/share/format.ts
 msgid "Before restore"
@@ -4754,6 +4766,10 @@ msgstr "Comprueba cada afirmación, fecha y resultado con tu experiencia"
 #: src/features/settings/ai/next-steps.tsx
 msgid "Check fit"
 msgstr "Comprobar ajuste"
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Check fit first"
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Check it"
@@ -7336,6 +7352,10 @@ msgstr "Predeterminado"
 msgid "Default · fast, low cost"
 msgstr "Predeterminado · rápido y económico"
 
+#: src/features/career/knowledge/preferences.tsx
+msgid "Default base resume"
+msgstr ""
+
 #: src/features/resume/editor/write/entries.tsx
 msgid "Degree"
 msgstr "Título académico"
@@ -7983,12 +8003,20 @@ msgstr "Se detuvo la redacción. Nada en la página cambió."
 msgid "Drafts (2)"
 msgstr ""
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Drafts are stronger with a Fit check first: each requirement matched to your facts. You can review it before drafts are written, or skip it."
+msgstr ""
+
 #. placeholder {0}: application.company
 #. placeholder {1}: application.role
 #. placeholder {2}: [connection?.label, connection?.model].filter(Boolean).join(" · ")
 #: src/features/career/workspace/prepare-review.tsx
 msgid "Drafts for {0} · {1}, made by {2}. Nothing is sent to the employer."
 msgstr "Borradores para {0} · {1}, creados por {2}. No se envía nada a la empresa."
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "Drafts tailor a copy for each job, so this resume itself never changes."
+msgstr ""
 
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/pages.tsx
 msgid "Drag a section by its handle, or move it from its menu."
@@ -8013,6 +8041,18 @@ msgstr "Arrastra para cambiar la posición y usa el control deslizante para hace
 #: src/features/resume/editor/chrome/shell.tsx
 msgid "Drag to resize. Double-click to reset."
 msgstr "Arrastra para cambiar el tamaño. Haz doble clic para restablecerlo."
+
+#. placeholder {0}: review.knowledge.factCount
+#. placeholder {1}: review.knowledge.storyCount
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Drew on {0, plural, one {# fact} other {# facts}} and {1, plural, one {# story} other {# stories}} from Knowledge, guided by your Fit check."
+msgstr ""
+
+#. placeholder {0}: review.knowledge.factCount
+#. placeholder {1}: review.knowledge.storyCount
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Drew on {0, plural, one {# fact} other {# facts}} and {1, plural, one {# story} other {# stories}} from Knowledge."
+msgstr ""
 
 #: src/features/documents/import/import-page.tsx
 msgid "Drop a file here"
@@ -9127,6 +9167,18 @@ msgstr "Ajuste"
 
 #: src/features/homepage/page.tsx
 msgid "Fit a one-page resume and pair it with a matching cover letter"
+msgstr ""
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Fit check"
+msgstr ""
+
+#. placeholder {0}: time.date(fit.createdAt)
+#. placeholder {1}: fitCounts.supported
+#. placeholder {2}: fitCounts.partial
+#. placeholder {3}: fitCounts.missing
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Fit check from {0}: {1} supported · {2} partial · {3} not shown yet"
 msgstr ""
 
 #: src/features/career/workspace/saved.tsx
@@ -11152,6 +11204,10 @@ msgstr "No se pudo cargar Conocimiento. Vuelve a intentarlo o desactiva Conocimi
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "Knowledge is off for this message: the coach doesn't read it or remember anything you say"
 msgstr "El Conocimiento está desactivado para este mensaje: el coach no lo lee ni recuerda nada de lo que digas"
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Knowledge or the posting changed since"
+msgstr ""
 
 #: src/features/career/role-suggestions.tsx
 msgid "Knowledge that's switched on"
@@ -13246,6 +13302,10 @@ msgstr "Aún no hay hechos vinculados"
 msgid "No facts match"
 msgstr "Ningún dato coincide"
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "No facts or stories in <0>Knowledge</0> yet, so drafts use only your resume and the posting."
+msgstr ""
+
 #: src/features/career/knowledge/stories.tsx
 msgid "No facts to link yet. Add them in Facts."
 msgstr "Aún no hay hechos que vincular. Añádelos en Hechos."
@@ -13398,6 +13458,11 @@ msgstr "No se han encontrado resultados."
 msgid "No resume"
 msgstr "Sin currículum"
 
+#. placeholder {0}: defaultResume.name
+#: src/features/career/workspace/prepare-review.tsx
+msgid "No resume is selected, so drafts start from a copy of your default base resume, “{0}”."
+msgstr ""
+
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "No resume selected"
 msgstr "No se ha seleccionado un currículum"
@@ -13502,6 +13567,7 @@ msgid "none"
 msgstr "ninguno"
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/features/career/knowledge/preferences.tsx
 #: src/features/resume/editor/write/section-view.tsx
 msgid "None"
 msgstr "Ninguno"
@@ -17268,6 +17334,10 @@ msgstr ""
 msgid "Review my answer"
 msgstr "Revisar mi respuesta"
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Review or add evidence in Fit"
+msgstr ""
+
 #: src/features/career/workspace/application-packet.tsx
 msgid "Review packet"
 msgstr "Revisar paquete"
@@ -18336,6 +18406,10 @@ msgstr "Seleccione {0} en {1}"
 msgid "Select a font…"
 msgstr "Selecciona una fuente…"
 
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Select a resume under What you'll send, or set a <0>default base resume</0>. Drafts tailor a copy of it."
+msgstr ""
+
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
 msgstr "Seleccionar los {total}"
@@ -18471,8 +18545,8 @@ msgstr "Envía el PDF a tu impresora."
 
 #. placeholder {0}: connection.label
 #: src/features/career/workspace/prepare-review.tsx
-msgid "Sends the posting, your linked resume and Knowledge that's switched on to {0}. Your provider may charge."
-msgstr "Envía el anuncio, tu currículum vinculado y el Conocimiento activado a {0}. Tu proveedor puede cobrarte."
+msgid "Sends the posting, your resume and all Knowledge that's switched on to {0}. Your provider may charge."
+msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/job-feed/recommended-feed.tsx
@@ -18760,8 +18834,8 @@ msgid "Shares only the selected Knowledge statement, resume and posting. Other K
 msgstr "Solo se comparten el dato seleccionado de Conocimientos, el currículum y la oferta. Se excluyen los demás conocimientos, las notas privadas y el acceso web. Revisa la viñeta antes de aceptarla."
 
 #: src/libs/orpc/ai-consent.ts
-msgid "Shares resume, posting and pasted questions. Answer drafts also use your letter, career preferences, application notes and contacts, and enabled Knowledge facts and stories. Context may be excerpted. Web access is off. Review before saving; nothing is submitted."
-msgstr "Se comparten el currículum, la oferta y las preguntas pegadas. Los borradores de respuesta también usan la carta, las preferencias profesionales, las notas y contactos de la candidatura y los hechos e historias activos de Conocimientos. El contexto puede abreviarse. Acceso web desactivado. Revisa antes de guardar; no se envía nada."
+msgid "Shares resume, posting, pasted questions, and all enabled Knowledge facts and stories, with your latest Fit check when there is one. Answer drafts also use your letter, career preferences, application notes and contacts. Web access is off. Review before saving; nothing is submitted."
+msgstr ""
 
 #: src/features/documents/documents-page.tsx
 #: src/libs/resume/section.tsx
@@ -19219,6 +19293,10 @@ msgstr "Omitir"
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Skip and upload"
 msgstr "Omitir y subir"
+
+#: src/features/career/workspace/prepare-review.tsx
+msgid "Skip fit check"
+msgstr ""
 
 #: src/features/homepage/marketing-layout.tsx
 #: src/features/homepage/page.tsx
@@ -20823,6 +20901,10 @@ msgstr "El editor de currículums."
 #: src/features/career/workspace/fit-local.tsx
 msgid "The resume linked to this job"
 msgstr "El currículum vinculado a este empleo"
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "The resume you chose is in Trash or was deleted. Choose another."
+msgstr ""
 
 #: src/features/career/workspace/fit-local.tsx
 msgid "The resume you sent {sent}"
@@ -22543,6 +22625,10 @@ msgstr "usó {used}"
 #: src/features/career/knowledge/facts.tsx
 msgid "Used by"
 msgstr "Usado por"
+
+#: src/features/career/knowledge/preferences.tsx
+msgid "Used by Prepare drafts when an application has no resume selected"
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Used for"

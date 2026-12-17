@@ -7,6 +7,7 @@ import { generateCareer } from "../career/generate";
 import { draftLetterBody } from "../cover-letters/draft";
 import { coverLetterService } from "../cover-letters/service";
 import { resumeService } from "../resume/service";
+import { loadPrepareKnowledge } from "./prepare-knowledge";
 import { reviewApplicationResume } from "./resume-review";
 import { applicationService } from "./service";
 
@@ -21,7 +22,13 @@ export async function prepareApplication(
 	input: z.infer<typeof prepareInput> & { userId: string; locale: string; signal?: AbortSignal | undefined },
 ) {
 	const signal = AbortSignal.any([AbortSignal.timeout(240_000), ...(input.signal ? [input.signal] : [])]);
-	const tailoring = await reviewApplicationResume({ userId: input.userId, id: input.id, signal });
+	const knowledge = await loadPrepareKnowledge(input.userId, input.id);
+	const tailoring = await reviewApplicationResume({
+		userId: input.userId,
+		id: input.id,
+		signal,
+		knowledge: knowledge.block,
+	});
 	const [application, resume] = await Promise.all([
 		applicationService.getById({ id: input.id, userId: input.userId }),
 		resumeService.getById({ id: tailoring.resumeId, userId: input.userId }),
@@ -66,6 +73,7 @@ export async function prepareApplication(
 			id: draftLetter.id,
 			variant: "draft",
 			includeProvenance: true,
+			knowledge: knowledge.block,
 			signal,
 		});
 		let text = "";
@@ -131,5 +139,6 @@ export async function prepareApplication(
 		letter,
 		answers: answers.filter((answer) => answer !== null),
 		failed,
+		knowledge: knowledge.summary,
 	};
 }

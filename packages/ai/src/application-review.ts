@@ -43,5 +43,13 @@ export const applicationReviewSchema = z.object({
 		}),
 	),
 	failed: z.array(z.string()),
+	/** What Knowledge the drafts used. Absent on drafts prepared by older servers. */
+	knowledge: z
+		.object({
+			factCount: z.number().int().nonnegative(),
+			storyCount: z.number().int().nonnegative(),
+			fitCheckedAt: z.string().nullable(),
+		})
+		.optional(),
 });
 export type ApplicationReview = z.infer<typeof applicationReviewSchema>;

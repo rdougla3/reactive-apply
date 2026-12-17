@@ -529,7 +529,7 @@ export const aiRouter = {
 			operationId: "prepareApplicationReview",
 			summary: "Prepare an application for review",
 			description:
-				"Generates pending assistant tailoring proposals, an unsaved letter draft, and drafts for up to five pasted form questions. Existing document and answer update endpoints save explicit approvals. Nothing is submitted to an employer.",
+				"Generates pending assistant tailoring proposals, an unsaved letter draft, and drafts for up to five pasted form questions. All switched-on Knowledge facts and stories are shared in full, with the newest Fit check's requirement-to-fact mapping when one exists. Without a linked resume, the default base resume (career preferences) is copied for the job. Existing document and answer update endpoints save explicit approvals. Nothing is submitted to an employer.",
 			...reserved,
 		})
 		.input(prepareInput)

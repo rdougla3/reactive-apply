@@ -181,6 +181,54 @@ function PreferencesContent() {
 		["lead", t`Lead`],
 		["executive", t`Executive`],
 	] as const;
+	if (edit === "resume") {
+		const choose = async (defaultResumeId: string | null) => {
+			if (saving) return;
+			setSaving(true);
+			setFailure(null);
+			try {
+				await actions.write("profile", "career.updateProfile", { defaultResumeId });
+				router.back();
+			} catch {
+				setFailure(t`Couldn't save your preferences. Try again.`);
+			} finally {
+				setSaving(false);
+			}
+		};
+		const resumes = (documents.data ?? []).filter((doc) => doc.type === "resume");
+		return (
+			<PushScreen
+				title={t`Default base resume`}
+				subtitle={t`Prepare drafts tailor a copy of it when a job has no resume selected.`}
+			>
+				<View style={{ marginTop: 20 }}>
+					<ListRow
+						top
+						title={t`None`}
+						trailing={profile?.defaultResumeId ? undefined : <Icon name="check" />}
+						last={resumes.length === 0}
+						onPress={saving ? undefined : () => void choose(null)}
+					/>
+					{resumes.map((resume, index) => (
+						<ListRow
+							key={resume.id}
+							title={resume.name}
+							trailing={profile?.defaultResumeId === resume.id ? <Icon name="check" /> : undefined}
+							last={index === resumes.length - 1}
+							onPress={saving ? undefined : () => void choose(resume.id)}
+						/>
+					))}
+				</View>
+				{failure ? (
+					<View style={{ padding: 24 }}>
+						<Text variant="body" color="dangerText">
+							{failure}
+						</Text>
+					</View>
+				) : null}
+			</PushScreen>
+		);
+	}
 	if (edit)
 		return (
 			<PushScreen
@@ -340,6 +388,18 @@ function PreferencesContent() {
 								onPress={() => router.push("/career/knowledge/priorities")}
 							/>
 						</View>
+						<SectionHeading title={t`Applying`} />
+						<ListRow
+							top
+							last
+							title={t`Default base resume`}
+							secondary={
+								documents.data?.find((doc) => doc.type === "resume" && doc.id === profile.defaultResumeId)?.name ??
+								t`None`
+							}
+							trailing="caret"
+							onPress={() => open("resume", "")}
+						/>
 						<SectionHeading title={t`Job discovery filters`} />
 						<ListRow
 							top

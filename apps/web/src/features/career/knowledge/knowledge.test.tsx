@@ -155,6 +155,7 @@ const profile = (): CareerProfileData => ({
 	maxOfficeDays: 2,
 	noticeWeeks: 8,
 	memoryMode: "auto",
+	defaultResumeId: null,
 });
 const clients: QueryClient[] = [];
 const mount = (children: ReactNode) => {

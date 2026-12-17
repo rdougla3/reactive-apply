@@ -2,6 +2,7 @@ import type { Application } from "@/features/applications/types";
 import type { Proposal, ProposalApplications } from "@reactive-resume/resume/proposals";
 import { plural, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { applicationReviewSchema, type ApplicationReview } from "@reactive-resume/ai/application-review";
@@ -13,11 +14,12 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { Label } from "@reactive-resume/ui/components/label";
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { generateId } from "@reactive-resume/utils/string";
-import { useDefaultProvider, useSessionDraft, useWorkspace } from "../hooks";
+import { latest, useDefaultProvider, useGenerate, useSavedItems, useSessionDraft, useWorkspace } from "../hooks";
+import { useCareerTime, Working, workingSteps } from "../shared";
 import { ChangeSet } from "@/features/resume/editor/proposals/proposal-list";
 import { getAccountGeneration } from "@/libs/auth/account-scope";
 import { toastError } from "@/libs/error-message";
-import { client } from "@/libs/orpc/client";
+import { client, orpc } from "@/libs/orpc/client";
 
 type Review = ApplicationReview;
 type PrepareReviewProps = { application: Application; disabled: boolean };
@@ -65,6 +67,25 @@ function ReviewForm({ application, disabled, onClose }: PrepareReviewProps & { o
 	const [stoppable, setStoppable] = useState(false);
 	const [undo, setUndo] = useState<(() => Promise<void>) | null>(null);
 	const controller = useRef<AbortController | null>(null);
+	const time = useCareerTime();
+	const saved = useSavedItems(application.id);
+	const fit = latest(saved.data, "fit");
+	const checkFit = useGenerate(application.id);
+	const [fitJustChecked, setFitJustChecked] = useState(false);
+	const evidence = useQuery(orpc.career.fitEvidence.queryOptions({ input: { applicationId: application.id } }));
+	const profile = useQuery(orpc.career.profile.queryOptions());
+	const documents = useQuery(orpc.documents.list.queryOptions({ input: { trashed: false } }));
+	const defaultResume = application.resumeId
+		? undefined
+		: documents.data?.find((item) => item.type === "resume" && item.id === profile.data?.defaultResumeId);
+	const hasResume = Boolean(application.resumeId || defaultResume);
+	const hasPosting = Boolean(application.jobDescription || application.requirements.length);
+	const needsFitStep = !fit && evidence.data?.usable === true && !saved.isPending;
+	const countFit = (status: "supported" | "partial" | "missing") =>
+		fit?.data.requirements.filter((requirement) => requirement.status === status).length ?? 0;
+	const fitCounts = fit
+		? { supported: countFit("supported"), partial: countFit("partial"), missing: countFit("missing") }
+		: null;
 	const generation = getAccountGeneration();
 	useEffect(
 		() => () => {
@@ -256,11 +277,107 @@ function ReviewForm({ application, disabled, onClose }: PrepareReviewProps & { o
 							<Trans>Separate questions with a blank line. Up to five questions, 2,000 characters each.</Trans>
 						</p>
 					)}
+					{(!hasResume || !hasPosting) && (
+						<div role="alert" className="grid gap-1 rounded-lg bg-warn-soft px-3 py-2.5 text-sm text-warn-text">
+							<p className="font-medium">
+								<Trans>Before drafts can be prepared:</Trans>
+							</p>
+							<ul className="list-disc ps-5">
+								{!hasResume && (
+									<li>
+										<Trans>
+											Select a resume under What you'll send, or set a{" "}
+											<Link to="/dashboard/career/knowledge/preferences" className="font-medium underline">
+												default base resume
+											</Link>
+											. Drafts tailor a copy of it.
+										</Trans>
+									</li>
+								)}
+								{!hasPosting && (
+									<li>
+										<Trans>Add the job posting, so drafts know what the role asks for.</Trans>
+									</li>
+								)}
+							</ul>
+						</div>
+					)}
+					{defaultResume && (
+						<p className="t-small text-ink-2">
+							<Trans>
+								No resume is selected, so drafts start from a copy of your default base resume, “{defaultResume.name}”.
+							</Trans>
+						</p>
+					)}
+					<section aria-label={t`Fit check`} className="grid gap-1.5 border-y border-line py-3 text-sm">
+						{checkFit.isPending ? (
+							<p role="status" className="text-ink-2">
+								<Working steps={workingSteps("fit")} />
+							</p>
+						) : fit && fitCounts ? (
+							<>
+								<p className="font-medium">{fit.data.headline}</p>
+								<p className="t-small text-ink-3">
+									{t`Fit check from ${time.date(fit.createdAt)}: ${fitCounts.supported} supported · ${fitCounts.partial} partial · ${fitCounts.missing} not shown yet`}
+									{fit.outdated ? ` · ${t`Knowledge or the posting changed since`}` : ""}
+								</p>
+								{fitJustChecked && (
+									<ul className="grid gap-1 pt-1">
+										{fit.data.requirements.map((requirement) => (
+											<li key={requirement.text} className="flex gap-2 t-small">
+												<Icon
+													name={
+														requirement.status === "supported"
+															? "check-circle"
+															: requirement.status === "partial"
+																? "circle-half"
+																: "circle-dashed"
+													}
+													size={16}
+													className="mt-0.5 shrink-0 text-ink-3"
+												/>
+												<span>{requirement.text}</span>
+											</li>
+										))}
+									</ul>
+								)}
+								<Link
+									to="/dashboard/applications/$applicationId/{-$tab}"
+									params={{ applicationId: application.id, tab: "fit" }}
+									className="w-fit t-small font-medium text-accent-text hover:underline"
+								>
+									<Trans>Review or add evidence in Fit</Trans>
+								</Link>
+							</>
+						) : needsFitStep ? (
+							<p className="text-ink-2">
+								<Trans>
+									Drafts are stronger with a Fit check first: each requirement matched to your facts. You can review it
+									before drafts are written, or skip it.
+								</Trans>
+							</p>
+						) : (
+							<p className="text-ink-3">
+								<Trans>
+									No facts or stories in{" "}
+									<Link to="/dashboard/career/knowledge" className="font-medium text-accent-text hover:underline">
+										Knowledge
+									</Link>{" "}
+									yet, so drafts use only your resume and the posting.
+								</Trans>
+							</p>
+						)}
+						{checkFit.failure && (
+							<p role="alert" className="t-small text-danger-text">
+								{checkFit.failure}
+							</p>
+						)}
+					</section>
 					{connection && (
 						<p className="t-small text-ink-3">
 							<Trans>
-								Sends the posting, your linked resume and Knowledge that's switched on to {connection.label}. Your
-								provider may charge.
+								Sends the posting, your resume and all Knowledge that's switched on to {connection.label}. Your provider
+								may charge.
 							</Trans>
 						</p>
 					)}
@@ -268,21 +385,41 @@ function ReviewForm({ application, disabled, onClose }: PrepareReviewProps & { o
 						<Button variant="ghost" onClick={onClose}>
 							<Trans>Cancel</Trans>
 						</Button>
-						<Button
-							disabled={
-								busy
-									? !stoppable
-									: disabled ||
-										review !== null ||
-										!valid ||
-										!application.resumeId ||
-										(!application.jobDescription && !application.requirements.length)
-							}
-							onClick={() => (busy && stoppable ? controller.current?.abort() : void prepare())}
-						>
-							{!busy && <Icon name="sparkle" size={18} />}
-							{busy && stoppable ? t`Stop` : busy ? t`Preparing…` : t`Prepare drafts`}
-						</Button>
+						{needsFitStep && !busy && (
+							<Button
+								variant="secondary"
+								disabled={disabled || checkFit.isPending || !valid || !hasResume || !hasPosting}
+								onClick={() => void prepare()}
+							>
+								<Trans>Skip fit check</Trans>
+							</Button>
+						)}
+						{needsFitStep && !busy ? (
+							<Button
+								disabled={disabled || checkFit.isPending || !hasPosting}
+								onClick={() =>
+									void checkFit
+										.run({ task: "fit" })
+										.then(() => setFitJustChecked(true))
+										.catch(() => undefined)
+								}
+							>
+								<Icon name="list-checks" size={18} />
+								<Trans>Check fit first</Trans>
+							</Button>
+						) : (
+							<Button
+								disabled={
+									busy
+										? !stoppable
+										: disabled || checkFit.isPending || review !== null || !valid || !hasResume || !hasPosting
+								}
+								onClick={() => (busy && stoppable ? controller.current?.abort() : void prepare())}
+							>
+								{!busy && <Icon name="sparkle" size={18} />}
+								{busy && stoppable ? t`Stop` : busy ? t`Preparing…` : t`Prepare drafts`}
+							</Button>
+						)}
 						{undo && (
 							<Button variant="secondary" disabled={busy} onClick={() => void run(undo)}>
 								<Trans>Undo</Trans>
@@ -294,6 +431,13 @@ function ReviewForm({ application, disabled, onClose }: PrepareReviewProps & { o
 			{review && (
 				<>
 					<p className="t-small text-ink-2">{t`Drafts for ${application.company} · ${application.role}, made by ${[connection?.label, connection?.model].filter(Boolean).join(" · ")}. Nothing is sent to the employer.`}</p>
+					{review.knowledge && (
+						<p className="t-small text-ink-3">
+							{review.knowledge.fitCheckedAt
+								? t`Drew on ${plural(review.knowledge.factCount, { one: "# fact", other: "# facts" })} and ${plural(review.knowledge.storyCount, { one: "# story", other: "# stories" })} from Knowledge, guided by your Fit check.`
+								: t`Drew on ${plural(review.knowledge.factCount, { one: "# fact", other: "# facts" })} and ${plural(review.knowledge.storyCount, { one: "# story", other: "# stories" })} from Knowledge.`}
+						</p>
+					)}
 					{review.failed.length > 0 && (
 						<p role="status">
 							<Trans>Some drafts couldn't finish. Keep completed drafts before trying again.</Trans>{" "}
