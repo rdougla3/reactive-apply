@@ -46,6 +46,8 @@ export function useDocumentActions() {
 			actions.write(input.type === "letter" ? "letters" : "documents", "documents.setTags", input),
 		setLocked: (input: MutationInputs["documents.setLocked"]) =>
 			actions.write(input.type === "letter" ? "letters" : "documents", "documents.setLocked", input),
+		/** One default resume per account: choosing one replaces the last, null clears it. */
+		setDefaultResume: (id: string | null) => actions.write("profile", "career.updateProfile", { defaultResumeId: id }),
 		linkApplication: (input: MutationInputs["documents.linkApplication"]) =>
 			actions.write(input.type === "letter" ? "letters" : "documents", "documents.linkApplication", input),
 		async batchTags(documents: MutationInputs["documents.setTags"][]) {

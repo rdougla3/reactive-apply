@@ -85648,6 +85648,10 @@
 												],
 												"description": "A resume's public address, /{username}/{slug}; null for letters."
 											},
+											"isDefault": {
+												"type": "boolean",
+												"description": "Whether this is the account's default base resume (set in career preferences). Only a live resume can be the default; always false for letters. Listings put it first."
+											},
 											"trashedAt": {
 												"anyOf": [
 													{
@@ -86018,6 +86022,10 @@
 															}
 														],
 														"description": "A resume's public address, /{username}/{slug}; null for letters."
+													},
+													"isDefault": {
+														"type": "boolean",
+														"description": "Whether this is the account's default base resume (set in career preferences). Only a live resume can be the default; always false for letters. Listings put it first."
 													},
 													"trashedAt": {
 														"anyOf": [

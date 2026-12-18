@@ -7,6 +7,7 @@ import { afterEach, expect, it, vi } from "vite-plus/test";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { isolate } from "@reactive-resume/utils/string";
 import { TagsDialog, useBatchActions, useDocumentActions } from "./document-actions";
 import { ConfirmDialogProvider } from "@/hooks/use-confirm";
 
@@ -21,6 +22,7 @@ const api = vi.hoisted(() => ({
 	toast: vi.fn(),
 	suggestName: vi.fn(),
 	duplicate: vi.fn(),
+	updateProfile: vi.fn(),
 }));
 const mutation = vi.hoisted(() => (mutationFn: unknown) => ({
 	mutationOptions: (options: object = {}) => ({ ...options, mutationFn }),
@@ -56,6 +58,7 @@ vi.mock("@/libs/orpc/client", async (importOriginal) => {
 			},
 			resume: { list: { key: () => ["resumes"] }, duplicate: mutation(api.duplicate), update: mutation(vi.fn()) },
 			coverLetters: { duplicate: mutation(vi.fn()) },
+			career: { updateProfile: mutation(api.updateProfile), profile: { key: () => ["profile"] } },
 		},
 	};
 });
@@ -201,6 +204,33 @@ it("duplicates at once under the suggested name, without asking for one", async 
 		description: "Duplicated “Fictional resume”",
 		actionProps: { children: "Rename" },
 	});
+});
+
+// One default per account: the server keeps a single id, so choosing a resume replaces the last one.
+it("sets a resume as the default, and its Undo puts the default back to none", async () => {
+	api.updateProfile.mockResolvedValue({});
+	renderActions(useDocumentActions).setDefault(document(), true);
+	await waitFor(() => expect(api.updateProfile).toHaveBeenCalledWith({ defaultResumeId: "r1" }, expect.anything()));
+	await waitFor(() =>
+		expect(api.toast.mock.lastCall?.[0]).toMatchObject({
+			description: `“${isolate("Fictional resume")}” is now your default resume`,
+			actionProps: { children: "Undo" },
+		}),
+	);
+	const toastCall = api.toast.mock.lastCall?.[0] as { actionProps?: { onClick: () => void } } | undefined;
+	toastCall?.actionProps?.onClick();
+	await waitFor(() => expect(api.updateProfile).toHaveBeenLastCalledWith({ defaultResumeId: null }, expect.anything()));
+});
+
+it("unsets the default with no id and offers Undo", async () => {
+	api.updateProfile.mockResolvedValue({});
+	renderActions(useDocumentActions).setDefault(document({ isDefault: true }), false);
+	await waitFor(() => expect(api.updateProfile).toHaveBeenCalledWith({ defaultResumeId: null }, expect.anything()));
+	await waitFor(() =>
+		expect(api.toast.mock.lastCall?.[0]).toMatchObject({
+			description: `“${isolate("Fictional resume")}” is no longer your default resume`,
+		}),
+	);
 });
 
 function renderActions<T>(hook: () => T) {

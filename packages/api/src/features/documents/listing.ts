@@ -3,7 +3,7 @@ import type { DbOrTx } from "@reactive-resume/db/client";
 import type { SQLWrapper } from "drizzle-orm";
 import { and, arrayContains, asc, desc, eq, gte, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
-import { application, coverLetter, resume } from "@reactive-resume/db/schema";
+import { application, careerProfile, coverLetter, resume } from "@reactive-resume/db/schema";
 import { coverLetterRecipientText } from "../cover-letters/html";
 import { isLive } from "./live";
 
@@ -31,6 +31,11 @@ function library(database: DbOrTx, input: ListInput) {
 			// Whether the link asks for a password; the hash itself never leaves the database.
 			hasPassword: sql<boolean>`${resume.password} is not null`.as("has_password"),
 			slug: sql<string | null>`${resume.slug}`.as("slug"),
+			// The default base resume: set in career preferences, and only while the resume is live.
+			isDefault:
+				sql<boolean>`coalesce(${resume.trashedAt} is null and ${resume.archivedAt} is null and ${resume.id} = (select ${careerProfile.data}->>'defaultResumeId' from ${careerProfile} where ${careerProfile.userId} = ${input.userId}), false)`.as(
+					"is_default",
+				),
 			trashedAt: resume.trashedAt,
 			archivedAt: resume.archivedAt,
 			createdAt: resume.createdAt,
@@ -63,6 +68,7 @@ function library(database: DbOrTx, input: ListInput) {
 			isPublic: sql<boolean>`false`.as("is_public"),
 			hasPassword: sql<boolean>`false`.as("has_password"),
 			slug: sql<string | null>`null`.as("slug"),
+			isDefault: sql<boolean>`false`.as("is_default"),
 			trashedAt: coverLetter.trashedAt,
 			archivedAt: coverLetter.archivedAt,
 			createdAt: coverLetter.createdAt,
@@ -125,7 +131,13 @@ async function readDocuments(database: DbOrTx, input: ListInput) {
 			: input.sort === "archived"
 				? sql`${rows.archivedAt} desc nulls last`
 				: desc(input.sort === "created" ? rows.createdAt : rows.editedAt);
-	const query = database.select().from(rows).where(where).orderBy(order, asc(rows.type), asc(rows.id)).$dynamic();
+	// The default resume leads the library, whatever the sort; filters that exclude it leave it out as usual.
+	const query = database
+		.select()
+		.from(rows)
+		.where(where)
+		.orderBy(desc(rows.isDefault), order, asc(rows.type), asc(rows.id))
+		.$dynamic();
 	const paginated = input.limit !== undefined || input.offset !== undefined;
 	const items = await (paginated ? query.limit(input.limit ?? 20).offset(input.offset ?? 0) : query);
 	const totals = paginated

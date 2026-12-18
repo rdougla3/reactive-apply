@@ -2,7 +2,7 @@ import type { Application } from "@/features/applications/types";
 import type { Proposal, ProposalApplications } from "@reactive-resume/resume/proposals";
 import { plural, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { applicationReviewSchema, type ApplicationReview } from "@reactive-resume/ai/application-review";
@@ -67,6 +67,17 @@ function ReviewForm({ application, disabled, onClose }: PrepareReviewProps & { o
 	const [stoppable, setStoppable] = useState(false);
 	const [undo, setUndo] = useState<(() => Promise<void>) | null>(null);
 	const controller = useRef<AbortController | null>(null);
+	const queryClient = useQueryClient();
+	const refreshLinkedDocuments = () => {
+		if (orpc.applications?.key) void queryClient.invalidateQueries({ queryKey: orpc.applications.key() });
+		if (orpc.applications?.getById?.queryKey)
+			void queryClient.invalidateQueries({
+				queryKey: orpc.applications.getById.queryKey({ input: { id: application.id } }),
+			});
+		if (orpc.documents?.key) void queryClient.invalidateQueries({ queryKey: orpc.documents.key() });
+		if (orpc.resume?.key) void queryClient.invalidateQueries({ queryKey: orpc.resume.key() });
+		if (orpc.coverLetters?.key) void queryClient.invalidateQueries({ queryKey: orpc.coverLetters.key() });
+	};
 	const time = useCareerTime();
 	const saved = useSavedItems(application.id);
 	const fit = latest(saved.data, "fit");
@@ -123,6 +134,7 @@ function ReviewForm({ application, disabled, onClose }: PrepareReviewProps & { o
 			await workspace.settled();
 			const result = await client.applications.ai.prepare({ id: application.id, questions: pasted }, { signal });
 			if (!current() || controller.current?.signal.aborted) return;
+			refreshLinkedDocuments();
 			setReview(result);
 			setDecisions({});
 			setKeptAnswers([]);
@@ -144,6 +156,7 @@ function ReviewForm({ application, disabled, onClose }: PrepareReviewProps & { o
 				proposalSafety: "v1",
 			});
 			if (!current()) return;
+			refreshLinkedDocuments();
 			setReview({ ...review, resume: { ...before, ...saved } });
 			setDecisions({ ...decisions, ...applied });
 			setUndo(() => async () => {
@@ -156,6 +169,7 @@ function ReviewForm({ application, disabled, onClose }: PrepareReviewProps & { o
 					proposalSafety: "v1",
 				});
 				if (current()) {
+					refreshLinkedDocuments();
 					setReview((value) => (value ? { ...value, resume: { ...before, ...restored } } : value));
 					setDecisions(decisions);
 					setUndo(null);
@@ -209,8 +223,12 @@ function ReviewForm({ application, disabled, onClose }: PrepareReviewProps & { o
 				content: coverLetterTextToHtml(review.letter.text),
 				aiOperationIds: review.letter.aiOperationIds,
 				proposalSafety: "v1",
+				...(application.status === "saved" && application.coverLetterId !== before.id
+					? { applicationId: application.id }
+					: {}),
 			});
 			if (!current()) return;
+			refreshLinkedDocuments();
 			setReview({ ...review, letter: null });
 			setUndo(() => async () => {
 				const restored = await client.coverLetters.update({
@@ -221,6 +239,7 @@ function ReviewForm({ application, disabled, onClose }: PrepareReviewProps & { o
 					proposalSafety: "v1",
 				});
 				if (current()) {
+					refreshLinkedDocuments();
 					setReview((value) =>
 						value ? { ...value, letter: { ...draft, document: { ...before, revision: restored.revision } } } : value,
 					);

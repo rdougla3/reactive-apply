@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from backend import Deployment, atomic_json, database_input, fingerprints, image_input, router_config
+from backend import Deployment, atomic_json, daemon_input, database_input, fingerprints, image_input, router_config
 from backend_agent import validate
 
 
@@ -27,6 +27,10 @@ class InputsTests(unittest.TestCase):
         self.assertTrue(database_input("apps/server/src/startup/checks.ts"))
         self.assertFalse(database_input("packages/db/src/migrations.integration.test.ts"))
         self.assertFalse(database_input("apps/server/src/http/health.ts"))
+        self.assertTrue(daemon_input("services/daemon/mail_sync.py"))
+        self.assertTrue(daemon_input("services/daemon/daemon.py"))
+        self.assertFalse(daemon_input("services/daemon/tests/test_daemon.py"))
+        self.assertFalse(daemon_input("apps/server/src/index.ts"))
 
     def test_fingerprints_detect_removals_and_do_not_depend_on_commit_message(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -264,6 +268,59 @@ class RolloutTests(unittest.TestCase):
         with patch("backend.time.time", return_value=1200):
             self.controller.recover_health()
         self.assertFalse(any(event[:2] == ("docker", "restart") for event in self.events))
+
+    def test_daemon_only_change_syncs_bind_mount_restarts_daemon_and_keeps_backend_revision(self):
+        src_root = Path(self.temp.name, "src")
+        src_daemon = src_root / "services" / "daemon"
+        src_daemon.mkdir(parents=True)
+        (src_daemon / "daemon.py").write_text("# updated daemon\n")
+        (src_daemon / "mail_sync.py").write_text("# fixed 404\n")
+        mount_dir = Path(self.temp.name, "mounted-daemon")
+        mount_dir.mkdir()
+        (mount_dir / "daemon.py").write_text("# old daemon\n")
+        (mount_dir / "mail_sync.py").write_text("# old mail sync\n")
+        self.controller.inspect = lambda name: {
+            "Mounts": [{"Type": "bind", "Source": str(mount_dir), "Destination": "/opt/applicant-daemon"}]
+        }
+        self.inputs = {
+            "image_fingerprint": "old-image",
+            "database_fingerprint": "old-database",
+            "daemon_fingerprint": "new-daemon",
+        }
+        outcome = self.controller.deploy(src_root, self.sha, self.inputs)
+        self.assertEqual(outcome, "Deployed daemon update")
+        self.assertEqual((mount_dir / "mail_sync.py").read_text(), "# fixed 404\n")
+        self.assertFalse(any(event[0] == "command" for event in self.events))
+        self.assertIn(("docker", "restart", "--time", "30", "daemon"), self.events)
+        # Backend revision stays at the running container's APP_REVISION so future health checks pass.
+        self.assertEqual(self.controller.state()["revision"], self.old["revision"])
+        self.assertEqual(self.controller.state()["daemon_fingerprint"], "new-daemon")
+        self.assertEqual(self.controller.state()["daemon_revision"], self.sha)
+
+    def test_combined_backend_and_daemon_change_updates_daemon_after_backend_activation(self):
+        src_root = Path(self.temp.name, "src-combined")
+        src_daemon = src_root / "services" / "daemon"
+        src_daemon.mkdir(parents=True)
+        (src_daemon / "daemon.py").write_text("# combined daemon\n")
+        (src_daemon / "mail_sync.py").write_text("# combined mail sync\n")
+        mount_dir = Path(self.temp.name, "mounted-combined")
+        mount_dir.mkdir()
+        (mount_dir / "daemon.py").write_text("# old\n")
+        self.controller.inspect = lambda name: {
+            "Mounts": [{"Type": "bind", "Source": str(mount_dir), "Destination": "/opt/applicant-daemon"}]
+        }
+        self.inputs = {
+            "image_fingerprint": "new-image",
+            "database_fingerprint": "old-database",
+            "daemon_fingerprint": "new-daemon",
+        }
+        outcome = self.controller.deploy(src_root, self.sha, self.inputs)
+        self.assertIn("alongside", outcome)
+        self.assertIn("daemon update", outcome)
+        self.assertEqual((mount_dir / "mail_sync.py").read_text(), "# combined mail sync\n")
+        self.assertLess(self.index(("route", self.candidate)), self.index(("docker", "restart", "--time", "30", "daemon")))
+        self.assertEqual(self.controller.state()["revision"], self.sha)
+        self.assertEqual(self.controller.state()["daemon_fingerprint"], "new-daemon")
 
 
 if __name__ == "__main__":

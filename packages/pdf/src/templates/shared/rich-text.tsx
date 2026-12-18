@@ -41,6 +41,7 @@ const richListItemContentStackStyle = {
 type RichTextProps = {
 	children: string;
 	semanticField?: string | undefined;
+	style?: Style | undefined;
 };
 
 // react-pdf textkit reads BiDi base direction from each run's own `direction` attribute
@@ -78,7 +79,7 @@ const applyRtlDirectionRecursively = (
 	return cloneElement(element, { style: nextStyle }, nextChildren);
 };
 
-export const RichText = ({ children, semanticField }: RichTextProps) => {
+export const RichText = ({ children, semanticField, style }: RichTextProps) => {
 	const { metadata, rtl } = useRender();
 	const parentNodeKey = useSemanticNodeKey();
 	const fieldNodeKey =
@@ -166,7 +167,7 @@ export const RichText = ({ children, semanticField }: RichTextProps) => {
 	return (
 		<Html
 			{...resolvedPdfFlowProps(richTextResolved)}
-			style={composeStyles(fieldResolved.style, richTextResolved.style)}
+			style={composeStyles(style, fieldResolved.style, richTextResolved.style)}
 			renderers={{
 				h1: renderText,
 				h2: renderText,
