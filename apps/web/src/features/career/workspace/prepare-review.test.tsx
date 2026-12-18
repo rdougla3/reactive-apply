@@ -17,6 +17,7 @@ const state = vi.hoisted(() => ({
 		return true;
 	}),
 	prepare: vi.fn(),
+	updateLetter: vi.fn(),
 	checkFit: vi.fn(async () => ({})),
 	fit: null as null | Record<string, unknown>,
 	usable: true,
@@ -37,8 +38,15 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 vi.mock("@/features/resume/editor/proposals/proposal-list", () => ({ ChangeSet: () => null }));
 vi.mock("@/libs/orpc/client", () => ({
-	client: { applications: { ai: { prepare: state.prepare } } },
+	client: {
+		applications: { ai: { prepare: state.prepare } },
+		coverLetters: { update: state.updateLetter },
+	},
 	orpc: {
+		applications: {
+			key: () => ["applications"],
+			getById: { queryKey: ({ input }: { input: { id: string } }) => ["applications", "getById", input.id] },
+		},
 		career: {
 			fitEvidence: {
 				queryOptions: () => ({ queryKey: ["fitEvidence"], queryFn: async () => ({ usable: state.usable }) }),
@@ -50,7 +58,12 @@ vi.mock("@/libs/orpc/client", () => ({
 				}),
 			},
 		},
-		documents: { list: { queryOptions: () => ({ queryKey: ["documents"], queryFn: async () => state.documents }) } },
+		coverLetters: { key: () => ["coverLetters"] },
+		documents: {
+			key: () => ["documents"],
+			list: { queryOptions: () => ({ queryKey: ["documents"], queryFn: async () => state.documents }) },
+		},
+		resume: { key: () => ["resume"] },
 	},
 }));
 
@@ -82,6 +95,7 @@ beforeEach(() => {
 	state.defaultResumeId = null;
 	state.documents = [];
 	state.prepare.mockReset();
+	state.updateLetter.mockReset();
 	state.checkFit.mockClear();
 });
 afterEach(() => {
@@ -176,4 +190,46 @@ it("reuses an existing Fit check and goes straight to Prepare drafts", async () 
 	expect(await screen.findByText("A strong match with one gap")).toBeVisible();
 	expect(screen.getByText(/1 supported · 0 partial · 1 not shown yet/)).toBeVisible();
 	expect(screen.queryByRole("button", { name: "Check fit first" })).not.toBeInTheDocument();
+});
+
+it("links the kept cover letter to the application and refreshes linked document caches", async () => {
+	const review: ApplicationReview = {
+		threadId: null,
+		assistantText: "",
+		generationStatus: "ready",
+		resume: { id: "tailored-res", data: defaultResumeData, updatedAt: new Date(), isLocked: false },
+		sets: [],
+		letter: {
+			document: { id: "tailored-letter", revision: 1, content: "" },
+			text: "I am excited to build reliable systems.",
+			aiOperationIds: ["op-1"],
+		},
+		answers: [],
+		failed: [],
+	};
+	state.updateLetter.mockResolvedValue({ id: "tailored-letter", revision: 2 });
+	sessionStorage.setItem("career-draft:owner:prepare-review:job", JSON.stringify(review));
+	const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+	const invalidateSpy = vi.spyOn(queryClient, "invalidateQueries");
+	render(
+		<QueryClientProvider client={queryClient}>
+			<I18nProvider i18n={i18n}>
+				<PrepareReview application={job({ status: "saved", coverLetterId: null })} disabled={false} />
+			</I18nProvider>
+		</QueryClientProvider>,
+	);
+	fireEvent.click(screen.getByRole("button", { name: "Prepare drafts" }));
+	fireEvent.click(await screen.findByRole("button", { name: "Keep letter" }));
+	await waitFor(() =>
+		expect(state.updateLetter).toHaveBeenCalledWith(
+			expect.objectContaining({
+				id: "tailored-letter",
+				expectedRevision: 1,
+				applicationId: "job",
+			}),
+		),
+	);
+	expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ["applications"] });
+	expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ["documents"] });
+	expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ["coverLetters"] });
 });

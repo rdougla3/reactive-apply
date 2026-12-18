@@ -1819,16 +1819,22 @@ const ReferencesSection = ({ sectionId = "references", sectionData }: ItemSectio
 };
 
 const CoverLetterSection = ({ section }: CoverLetterSectionProps) => {
+	const { metadata } = useRender();
 	const items = getVisibleItems(section);
 
 	if (items.length === 0) return null;
+
+	// Separate the recipient/date block from the opening greeting by one body line height.
+	const recipientGap = metadata.typography.body.fontSize * metadata.typography.body.lineHeight;
 
 	return (
 		<SectionShell sectionId={section.id} title={section.title} showHeading={false}>
 			<SectionItems>
 				{items.map((item) => (
 					<SectionItem key={item.id} itemId={item.id}>
-						<RichText semanticField="recipient">{item.recipient}</RichText>
+						<RichText semanticField="recipient" style={item.content ? { marginBottom: recipientGap } : undefined}>
+							{item.recipient}
+						</RichText>
 						<RichText semanticField="content">{item.content}</RichText>
 					</SectionItem>
 				))}
