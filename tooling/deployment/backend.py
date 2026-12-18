@@ -49,9 +49,15 @@ def database_input(path):
         "apps/server/src/startup/checks.ts", "apps/server/src/startup/schema-check.ts"))
 
 
+def daemon_input(path):
+    return (path.startswith("services/daemon/")
+            and not path.startswith("services/daemon/tests/")
+            and not path.endswith(".pyc"))
+
+
 def fingerprints(repository, revision):
     tree = subprocess.check_output(["git", "ls-tree", "-r", "-z", revision], cwd=repository)
-    image, database = hashlib.sha256(), hashlib.sha256()
+    image, database, daemon = hashlib.sha256(), hashlib.sha256(), hashlib.sha256()
     for entry in tree.split(b"\0"):
         if not entry:
             continue
@@ -60,7 +66,13 @@ def fingerprints(repository, revision):
             image.update(entry + b"\0")
         if database_input(path):
             database.update(entry + b"\0")
-    return {"image_fingerprint": image.hexdigest(), "database_fingerprint": database.hexdigest()}
+        if daemon_input(path):
+            daemon.update(entry + b"\0")
+    return {
+        "image_fingerprint": image.hexdigest(),
+        "database_fingerprint": database.hexdigest(),
+        "daemon_fingerprint": daemon.hexdigest(),
+    }
 
 
 def router_config(backend, maintenance=False):
@@ -136,6 +148,39 @@ class Deployment:
 
     def running(self, name):
         return self.inspect(name)["State"]["Running"]
+
+    def daemon_mount_dir(self):
+        if self.config.get("daemon_source_dir"):
+            return Path(self.config["daemon_source_dir"])
+        daemon_name = self.config.get("daemon")
+        if not daemon_name:
+            return None
+        mounts = self.inspect(daemon_name).get("Mounts") or []
+        for mount in mounts:
+            if mount.get("Type") == "bind" and mount.get("Destination") == "/opt/applicant-daemon" and mount.get("Source"):
+                return Path(mount["Source"])
+        return None
+
+    def sync_daemon(self, source, restart=True):
+        src_dir = Path(source) / "services" / "daemon"
+        dst_dir = self.daemon_mount_dir()
+        if dst_dir is None or not dst_dir.is_dir() or not (dst_dir / "daemon.py").is_file() or not (src_dir / "daemon.py").is_file():
+            raise RuntimeError("Daemon mount directory not found or invalid")
+        for entry in sorted(src_dir.iterdir()):
+            if not entry.is_file() or entry.suffix not in (".py", ".sh"):
+                continue
+            target = dst_dir / entry.name
+            temporary = target.with_suffix(target.suffix + ".tmp")
+            data = entry.read_bytes()
+            with temporary.open("wb") as stream:
+                stream.write(data)
+                stream.flush()
+                os.fsync(stream.fileno())
+            temporary.chmod(0o755 if entry.suffix == ".sh" else 0o644)
+            temporary.replace(target)
+        daemon_name = self.config.get("daemon")
+        if restart and daemon_name and self.running(daemon_name):
+            self.docker("restart", "--time", "30", daemon_name)
 
     def health(self, url, revision, timeout=None):
         deadline = time.monotonic() + (timeout or self.config.get("health_timeout", 180))
@@ -339,9 +384,18 @@ class Deployment:
     def deploy(self, source, revision, inputs):
         self.recover()
         old = self.state()
-        if inputs["image_fingerprint"] == old.get("image_fingerprint"):
+        image_changed = inputs["image_fingerprint"] != old.get("image_fingerprint")
+        daemon_changed = bool(inputs.get("daemon_fingerprint")) and inputs.get("daemon_fingerprint") != old.get("daemon_fingerprint")
+        if not image_changed and not daemon_changed:
             self.health(self.config["health_url"], old["revision"])
-            return "Skipped: Docker image inputs unchanged; existing backend healthy"
+            return "Skipped: Docker image and daemon inputs unchanged; existing backend healthy"
+        if not image_changed and daemon_changed:
+            self.verify_head(revision)
+            self.health(self.config["health_url"], old["revision"])
+            self.sync_daemon(source, restart=True)
+            atomic_json(self.state_path, {**old, "daemon_fingerprint": inputs["daemon_fingerprint"],
+                                          "daemon_revision": revision, "deployed_at": time.time()})
+            return "Deployed daemon update"
         image = f'{self.config["image_repository"]}:{revision}'
         # No traffic or writer changes until the complete image has built.
         build_log = self.directory / "build.log"
@@ -388,6 +442,11 @@ class Deployment:
                 self.health(self.config["public_health_url"], revision)
             new = {**inputs, "revision": revision, "image": image, "container": transaction["candidate"],
                    "previous_container": old["container"], "deployed_at": time.time()}
+            if daemon_changed:
+                if "daemon_fingerprint" in old:
+                    new["daemon_fingerprint"] = old["daemon_fingerprint"]
+                else:
+                    new.pop("daemon_fingerprint", None)
             atomic_json(self.state_path, new)
             transaction["committed"] = True
             self.journal(transaction)
@@ -396,6 +455,13 @@ class Deployment:
                 self.rollback(transaction)
             raise
         self.cleanup(transaction)
+        if daemon_changed:
+            self.sync_daemon(source, restart=True)
+            new["daemon_fingerprint"] = inputs["daemon_fingerprint"]
+            new["daemon_revision"] = revision
+            atomic_json(self.state_path, new)
+            return ("Deployed with database backup and daemon update" if transaction["database"]
+                    else "Deployed alongside previous backend with daemon update")
         return "Deployed with database backup" if transaction["database"] else "Deployed alongside previous backend"
 
 
