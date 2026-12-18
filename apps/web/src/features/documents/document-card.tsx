@@ -15,7 +15,7 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { IconButton } from "@reactive-resume/ui/components/icon-button";
 import { cn } from "@reactive-resume/utils/style";
 import { DocumentMenuContent, useDocumentActions } from "./document-actions";
-import { DocumentStatusBadge, useDocumentSentAt } from "./document-status";
+import { DefaultResumeBadge, DocumentStatusBadge, useDocumentSentAt } from "./document-status";
 import { documentKey, formatEdited } from "./filter";
 import { InlineNameInput } from "./inline-name-input";
 import { letterBodyLines, letterGreeting } from "./letter-preview";
@@ -348,6 +348,7 @@ export function DocumentCard({
 				)}
 				<span className="mt-0.5 truncate t-small text-ink-3">{meta}</span>
 				<span className="mt-2 flex min-h-5 min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
+					<DefaultResumeBadge document={document} />
 					<DocumentStatusBadge document={document} />
 					<DocumentNotes document={document} isNew={isNew} showFor />
 				</span>
@@ -445,6 +446,7 @@ export function DocumentRow({
 						{/* Phones have no columns: the kind, the edit and the job go under the name (M1). */}
 						<span className="t-small text-ink-3 sm:hidden">{meta}</span>
 						<span className="flex max-w-full shrink-0 items-center gap-2.5 max-sm:mt-1">
+							<DefaultResumeBadge document={document} />
 							<DocumentStatusBadge document={document} />
 							<DocumentNotes document={document} isNew={isNew} showFor={false} />
 							<ForNote document={document} className="sm:hidden" />

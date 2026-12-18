@@ -61,3 +61,14 @@ export function DocumentStatusBadge({ document }: { document: StatusDocument }) 
 		</Badge>
 	);
 }
+
+/** Marks the account's default base resume, which Prepare drafts copies for a job with none selected. */
+export function DefaultResumeBadge({ document }: { document: Pick<DocumentSummary, "isDefault"> }) {
+	if (!document.isDefault) return null;
+	return (
+		<Badge variant="accent" title={t`Your default base resume`}>
+			<Icon name="star" />
+			<Trans>Default</Trans>
+		</Badge>
+	);
+}

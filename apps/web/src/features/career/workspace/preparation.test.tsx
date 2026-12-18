@@ -153,3 +153,39 @@ it("renders Cover letter with a selectable document title and 3-dot copy menu ma
 		}),
 	);
 });
+
+it("shows the default base resume under What you'll send when the job has no resume of its own", async () => {
+	mocks.documents.mockResolvedValue([
+		{ id: "res-1", type: "resume", name: "Master Resume", isLocked: false, editedAt: "2026-12-12T10:00:00Z" },
+		{
+			id: "res-2",
+			type: "resume",
+			name: "Base Resume",
+			isLocked: false,
+			isDefault: true,
+			editedAt: "2026-12-12T10:00:00Z",
+		},
+	]);
+	renderPreparation({ ...baseApplication, status: "saved", resumeId: null } as unknown as Application);
+	expect(await screen.findByText("Resume · default · tailored as a copy for this job")).toBeVisible();
+	expect(screen.getByRole("combobox", { name: "Resume" })).toHaveTextContent("Base Resume");
+	// It is the base itself, so there is nothing to edit or clear here.
+	expect(screen.queryByRole("link", { name: "Edit resume" })).toBeNull();
+});
+
+it("prefers the application's own resume over the default", async () => {
+	mocks.documents.mockResolvedValue([
+		{ id: "res-1", type: "resume", name: "Master Resume", isLocked: false, editedAt: "2026-12-12T10:00:00Z" },
+		{
+			id: "res-2",
+			type: "resume",
+			name: "Base Resume",
+			isLocked: false,
+			isDefault: true,
+			editedAt: "2026-12-12T10:00:00Z",
+		},
+	]);
+	renderPreparation({ ...baseApplication, status: "saved", resumeId: "res-1" } as unknown as Application);
+	expect(await screen.findByRole("combobox", { name: "Resume" })).toHaveTextContent("Master Resume");
+	expect(screen.queryByText(/default · tailored/)).toBeNull();
+});

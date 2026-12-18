@@ -92,6 +92,35 @@ describe.skipIf(!process.env.COVER_LETTER_TEST_DATABASE_URL)("document SQL pages
 		});
 	});
 
+	it("pins the live default resume first, whatever the sort, and flags only that one", async () => {
+		const order = async (input = {}) =>
+			(await api.list(input)).map((row) => `${row.type}:${row.id}${row.isDefault ? "*" : ""}`);
+		expect(await order()).toEqual(["letter:same", "resume:foreign-link", "resume:same"]);
+		await pool.query(
+			`INSERT INTO career_profile (user_id, data) VALUES ('owner', '{"defaultResumeId":"same"}')
+			 ON CONFLICT (user_id) DO UPDATE SET data = EXCLUDED.data`,
+		);
+		try {
+			expect(await order()).toEqual(["resume:same*", "letter:same", "resume:foreign-link"]);
+			expect(await order({ sort: "name" })).toEqual(["resume:same*", "resume:foreign-link", "letter:same"]);
+			// A filter that excludes it leaves it out; it is not forced into the results.
+			expect(await order({ type: "letter" })).toEqual(["letter:same"]);
+			// Another account's default never flags this account's documents.
+			await pool.query(
+				`INSERT INTO career_profile (user_id, data) VALUES ('stranger', '{"defaultResumeId":"foreign-link"}')`,
+			);
+			expect((await api.list()).filter((row) => row.isDefault).map((row) => row.id)).toEqual(["same"]);
+			// A default in Trash or Archive stops being the default.
+			await pool.query(`UPDATE resume SET archived_at = now() WHERE id = 'same'`);
+			expect((await api.list()).some((row) => row.isDefault)).toBe(false);
+			await pool.query(`UPDATE resume SET archived_at = NULL WHERE id = 'same'`);
+			await pool.query(`UPDATE career_profile SET data = '{}' WHERE user_id = 'owner'`);
+			expect((await api.list()).some((row) => row.isDefault)).toBe(false);
+		} finally {
+			await pool.query(`DELETE FROM career_profile WHERE user_id IN ('owner', 'stranger')`);
+		}
+	});
+
 	it("says which public links ask for a password, without the password itself", async () => {
 		await pool.query(`UPDATE resume SET password = 'hash' WHERE id = 'same' AND user_id = 'owner'`);
 		try {

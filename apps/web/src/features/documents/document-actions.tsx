@@ -101,6 +101,27 @@ export function useDocumentActions() {
 	);
 	const duplicateResume = useMutation(orpc.resume.duplicate.mutationOptions({ onSettled: refresh }));
 	const duplicateLetter = useMutation(orpc.coverLetters.duplicate.mutationOptions({ onSettled: refresh }));
+	const queryClient = useQueryClient();
+	// One default per account: choosing a resume replaces the previous one, and choosing none clears it.
+	const saveDefault = useMutation(
+		orpc.career.updateProfile.mutationOptions({
+			onSettled: () => Promise.all([refresh(), queryClient.invalidateQueries({ queryKey: orpc.career.profile.key() })]),
+		}),
+	);
+	const setDefault = (document: DocumentSummary, makeDefault: boolean, undo = true) =>
+		void saveDefault
+			.mutateAsync({ defaultResumeId: makeDefault ? document.id : null })
+			.then(() =>
+				toast.add({
+					description: makeDefault
+						? t`“${isolate(document.name)}” is now your default resume`
+						: t`“${isolate(document.name)}” is no longer your default resume`,
+					...(undo
+						? { actionProps: { children: t`Undo`, onClick: () => setDefault(document, !makeDefault, false) } }
+						: {}),
+				}),
+			)
+			.catch((error: unknown) => toastError(error, t`Couldn't change the default resume. Try again.`));
 
 	// Reversible, so it happens at once and its toast offers the way back (ruling P3). The menu that called this
 	// unmounts on select, and a mutation's per-call callbacks with it: catch the promise.
@@ -165,6 +186,7 @@ export function useDocumentActions() {
 			openDialog("document.new", { step: "copy", sourceResumeId: document.id }),
 
 		setLocked: lock,
+		setDefault,
 
 		/** Undoable, so it doesn't ask first. */
 		trash: async (document: DocumentSummary) => {
@@ -662,6 +684,21 @@ export function DocumentMenuContent({
 		{
 			label: t`Organize`,
 			entries: [
+				...(isResume
+					? ([
+							document.isDefault
+								? {
+										icon: "star",
+										label: t`Unset as default resume`,
+										onSelect: () => actions.setDefault(document, false),
+									}
+								: {
+										icon: "star",
+										label: t`Set as default resume`,
+										onSelect: () => actions.setDefault(document, true),
+									},
+						] satisfies MenuEntry[])
+					: []),
 				{ icon: "pencil-simple", label: t`Rename`, onSelect: onRename, disabled: document.isLocked },
 				{ icon: "copy", label: t`Duplicate`, onSelect: () => void actions.duplicate(document) },
 				{ icon: "tag", label: t`Tags…`, onSelect: onTags, disabled: document.isLocked },

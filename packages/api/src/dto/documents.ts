@@ -37,6 +37,12 @@ const documentSchema = z.object({
 			"Whether a resume has a password set. Visitors need it while the resume is public (isPublic); always false for letters.",
 		),
 	slug: z.string().nullable().describe("A resume's public address, /{username}/{slug}; null for letters."),
+	isDefault: z
+		.boolean()
+		.optional()
+		.describe(
+			"Whether this is the account's default base resume (set in career preferences). Only a live resume can be the default; always false for letters. Listings put it first.",
+		),
 	trashedAt: z.date().nullable().describe("When the document moved to Trash; null while it's live."),
 	archivedAt: z
 		.date()

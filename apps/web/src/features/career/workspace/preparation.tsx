@@ -170,7 +170,11 @@ export function Preparation({ application, disabled }: PreparationProps) {
 					(["resume", "letter"] as const).map((kind) => {
 						const selected = kind === "resume" ? application.resumeId : application.coverLetterId;
 						const choices = documents.data.filter((document) => document.type === kind);
-						const document = choices.find((item) => item.id === selected);
+						// With no resume of its own, the job shows the default base resume; Prepare copies it for the job.
+						const fallback =
+							kind === "resume" && editing && !selected ? choices.find((item) => item.isDefault) : undefined;
+						const shown = selected ?? fallback?.id ?? null;
+						const document = choices.find((item) => item.id === shown);
 						const combinedPair =
 							application.resumeId &&
 							application.coverLetterId &&
@@ -202,7 +206,7 @@ export function Preparation({ application, disabled }: PreparationProps) {
 									{editing ? (
 										<Combobox
 											id={fieldId}
-											value={selected}
+											value={shown}
 											options={choices.map((item) => ({ value: item.id, label: item.name }))}
 											placeholder={kind === "letter" ? t`None selected` : t`None selected`}
 											caret="up-down"
@@ -217,7 +221,11 @@ export function Preparation({ application, disabled }: PreparationProps) {
 										</span>
 									)}
 									<p className="truncate text-[13px]/[18px] text-ink-3">
-										{document ? (
+										{fallback ? (
+											<>
+												{label} · <Trans>default · tailored as a copy for this job</Trans>
+											</>
+										) : document ? (
 											<>
 												{label} · {document.isLocked ? t`locked` : t`draft`} ·{" "}
 												{time.date(document.editedAt) === time.date(now)

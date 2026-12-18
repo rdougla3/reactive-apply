@@ -10,7 +10,7 @@ import { View } from "react-native";
 import { useWorkspace } from "./shared";
 import { client } from "@/api/client";
 import { getAccountScope } from "@/auth/session";
-import { useApplicationWorkspace, useLetter, useResumeVersions } from "@/data";
+import { useApplicationWorkspace, useDocuments, useLetter, useResumeVersions } from "@/data";
 import { sentStepHref } from "@/features/applications/actions";
 import { LinkDocumentSheet } from "@/features/applications/detail-sheets";
 import { clockTime, dayMonth, longDay, longWeekday, stageDate } from "@/features/applications/model";
@@ -44,6 +44,7 @@ export function ApplyScreen() {
 	const workspace = useApplicationWorkspace(id);
 	const app = ws.app;
 	const versions = useResumeVersions(app?.resumeId ?? "");
+	const resumes = useDocuments({ type: "resume" });
 	const letter = useLetter(app?.coverLetterId ?? "");
 	const more = useBarMenu();
 	const [answersOpen, setAnswersOpen] = useState(false);
@@ -52,6 +53,8 @@ export function ApplyScreen() {
 	if (!app) return <PushScreen title={t`Apply`}>{null}</PushScreen>;
 
 	const sent = app.status !== "saved";
+	const defaultResume =
+		!sent && !app.resumeId ? resumes.data?.find((doc) => doc.type === "resume" && doc.isDefault) : undefined;
 	const sentOn = stageDate(app, "applied");
 	const sentVersion =
 		versions.data?.find((v) => v.id === app.sentResumeVersionId) ?? versions.data?.find((v) => v.kind === "sent");
@@ -143,7 +146,9 @@ export function ApplyScreen() {
 								: t`No resume recorded`
 							: app.resumeId
 								? t`Ready`
-								: t`None selected · tap to choose`
+								: defaultResume
+									? t`${defaultResume.name} · Default resume`
+									: t`None selected · tap to choose`
 					}
 					leading={<DocThumb />}
 					trailing="caret"

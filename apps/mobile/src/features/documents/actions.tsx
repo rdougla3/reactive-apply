@@ -222,6 +222,31 @@ function ScopedDocumentActionsScreen() {
 								leading={<IconTile icon="check-square" />}
 								onPress={() => navigate("/documents?select=1")}
 							/>
+							{document.type === "resume" && backend.kind === "real" ? (
+								<ListRow
+									wrapTitle
+									wrapSecondary
+									title={document.isDefault ? t`Unset as default resume` : t`Set as default resume`}
+									secondary={
+										document.isDefault
+											? undefined
+											: t`Jobs with no resume start from a copy of it. Replaces the current default.`
+									}
+									leading={<IconTile icon="bookmark-simple" />}
+									onPress={() => {
+										void actions
+											.setDefaultResume(document.isDefault ? null : id)
+											.then(() =>
+												showToast({
+													message: document.isDefault
+														? t`No default resume`
+														: t`“${document.name}” is now your default resume`,
+												}),
+											)
+											.catch(() => setError(t`Couldn't save your changes. Try again.`));
+									}}
+								/>
+							) : null}
 							<ListRow
 								wrapTitle
 								wrapSecondary

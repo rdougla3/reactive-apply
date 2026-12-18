@@ -12,6 +12,7 @@ export function editedLabel(date: Date, now: Date): string {
 
 export function documentDetail(document: Document, now: Date): string {
 	const edited = editedLabel(document.editedAt, now);
+	if (document.isDefault) return t`${edited} · Default resume`;
 	if (document.isLocked) return t`${edited} · Locked`;
 	if (document.isPublic) return document.hasPassword ? t`${edited} · Public with a password` : t`${edited} · Public`;
 	if (document.application) return t`${edited} · For ${document.application.company}`;
