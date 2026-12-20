@@ -106,7 +106,7 @@ services:
     volumes:
       - /home/dougl/applicant-dashboard/services/daemon:/opt/applicant-daemon:ro
     tmpfs:
-      - /run/applicant-daemon:rw,noexec,nosuid,size=4m
+      - /run/applicant-daemon:rw,noexec,nosuid,size=4m,uid=1000,gid=1000,mode=0700
       - /tmp:rw,noexec,nosuid,size=32m
     networks:
       - applicant_net
