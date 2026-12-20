@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from backend import Deployment, atomic_json, daemon_input, database_input, fingerprints, image_input, router_config
-from backend_agent import validate
+from backend_agent import automerge_pull_requests, owner_authorized, validate
 
 
 class InputsTests(unittest.TestCase):
@@ -65,6 +65,53 @@ class TrustTests(unittest.TestCase):
             self.assertFalse(validate(deployment, {**run, **changes}, "fixture/app", "main", sha), changes)
         self.assertFalse(validate(deployment, run, "fixture/app", "main", "b" * 40))
         self.assertFalse(validate({**deployment, "creator": {"login": "stranger"}}, run, "fixture/app", "main", sha))
+
+    def test_automerge_requires_owner_authorship_or_exact_head_approval_and_owner_status(self):
+        sha = "a" * 40
+        owner_pr = {"number": 10, "draft": False, "auto_merge": None, "user": {"login": "rdougla3"},
+                    "head": {"sha": sha, "repo": {"fork": False}}}
+        fork_pr = {"number": 11, "draft": False, "auto_merge": None, "user": {"login": "contributor"},
+                   "head": {"sha": sha, "repo": {"fork": True}}}
+        self.assertTrue(owner_authorized(owner_pr, [], "rdougla3"))
+        self.assertFalse(owner_authorized(fork_pr, [], "rdougla3"))
+        self.assertTrue(owner_authorized(
+            fork_pr, [{"user": {"login": "rdougla3"}, "state": "APPROVED", "commit_id": sha}], "rdougla3"))
+        self.assertFalse(owner_authorized(
+            fork_pr, [{"user": {"login": "rdougla3"}, "state": "APPROVED", "commit_id": "b" * 40}], "rdougla3"))
+        self.assertFalse(owner_authorized(
+            fork_pr, [
+                {"user": {"login": "rdougla3"}, "state": "APPROVED", "commit_id": sha},
+                {"user": {"login": "rdougla3"}, "state": "CHANGES_REQUESTED", "commit_id": sha},
+            ], "rdougla3"))
+
+        calls = []
+        def fake_api(repo, path, body=None, paginate=False):
+            if path.startswith("pulls?"):
+                return [
+                    owner_pr,
+                    {**fork_pr, "number": 12, "auto_merge": {"enabled_by": {"login": "rdougla3"}}},
+                ]
+            if path.startswith("pulls/12/reviews"):
+                return [{"user": {"login": "rdougla3"}, "state": "APPROVED", "commit_id": "b" * 40}]
+            if path == f"commits/{sha}/status":
+                return {"statuses": [{"context": "Owner Authorization", "state": "success"}]}
+            raise AssertionError(path)
+
+        def record_cmd(cmd, **kw):
+            calls.append(tuple(cmd))
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+
+        with tempfile.TemporaryDirectory() as temp_dir, \
+             patch("backend_agent.api", side_effect=fake_api), \
+             patch("backend_agent.subprocess.run", side_effect=record_cmd):
+            automerge_pull_requests({"repository": "rdougla3/reactive-apply", "branch": "main"}, Path(temp_dir))
+            # Second poll with same head SHA skips re-invoking gh pr merge on already-attempted SHA.
+            automerge_pull_requests({"repository": "rdougla3/reactive-apply", "branch": "main"}, Path(temp_dir))
+
+        self.assertIn(("gh", "pr", "merge", "10", "-R", "rdougla3/reactive-apply",
+                       "--auto", "--merge", "--match-head-commit", sha), calls)
+        self.assertIn(("gh", "pr", "merge", "12", "-R", "rdougla3/reactive-apply", "--disable-auto"), calls)
+        self.assertEqual(len([c for c in calls if "--auto" in c]), 1)
 
 
 class RolloutTests(unittest.TestCase):
@@ -140,6 +187,7 @@ class RolloutTests(unittest.TestCase):
         self.assertLess(self.index(("start", self.candidate)), self.index(("route", self.candidate)))
         self.assertLess(self.index(("health", "direct:" + self.candidate)), self.index(("route", self.candidate)))
         self.assertLess(self.index(("health", self.config["public_health_url"], self.sha)), self.index(("stop", "old")))
+        self.assertLess(self.index(("stop", "old")), self.index(("docker", "rm", "-f", "old")))
         self.assertNotIn(("stop", "daemon"), self.events)
         self.assertEqual(self.controller.state()["revision"], self.sha)
 
@@ -148,6 +196,7 @@ class RolloutTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "unhealthy"):
             self.deploy()
         self.assertNotIn(("stop", "old"), self.events)
+        self.assertNotIn(("docker", "rm", "-f", "old"), self.events)
         self.assertIn(("route", "old", False), self.events)
         self.assertEqual(self.controller.state(), self.old)
 
@@ -156,6 +205,7 @@ class RolloutTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.deploy()
         self.assertLess(self.index(("route", self.candidate)), self.index(("route", "old")))
+        self.assertNotIn(("docker", "rm", "-f", "old"), self.events)
         self.assertEqual(self.controller.state(), self.old)
 
     def test_database_build_finishes_before_writers_stop_and_backup_precedes_migrations(self):
@@ -169,6 +219,7 @@ class RolloutTests(unittest.TestCase):
         self.assertIn(("route", self.candidate, True), self.events)
         self.assertLess(self.index(("health", self.config["public_health_url"], self.sha)),
                         self.index(("route", self.candidate, False)))
+        self.assertLess(self.index(("route", self.candidate, False)), self.index(("docker", "rm", "-f", "old")))
         self.assertIn(("docker", "start", "daemon"), self.events)
 
     def test_failed_database_release_restores_backup_before_old_image_and_reopens_only_when_healthy(self):
@@ -223,7 +274,20 @@ class RolloutTests(unittest.TestCase):
         self.controller.journal(transaction)
         self.controller.recover()
         self.assertIn(("route", self.candidate, False), self.events)
+        self.assertIn(("docker", "rm", "-f", "old"), self.events)
         self.assertFalse(any(event[0] == "restore" for event in self.events))
+
+    def test_committed_cleanup_tolerates_already_removed_old_container_on_retry(self):
+        new = {**self.old, "revision": self.sha, "container": self.candidate}
+        atomic_json(self.controller.state_path, new)
+        self.controller.exists = lambda name: False
+        transaction = {"previous": self.old, "candidate": self.candidate, "database": False, "committed": True}
+        self.controller.journal(transaction)
+        self.controller.recover()
+        self.assertIn(("route", self.candidate, False), self.events)
+        self.assertNotIn(("stop", "old"), self.events)
+        self.assertNotIn(("docker", "rm", "-f", "old"), self.events)
+        self.assertFalse(self.controller.journal_path.exists())
 
     def test_retry_after_completed_rollback_never_restores_over_new_user_writes(self):
         transaction = {"previous": self.old, "candidate": self.candidate, "database": True,

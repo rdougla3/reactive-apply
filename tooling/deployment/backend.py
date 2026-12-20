@@ -146,6 +146,10 @@ class Deployment:
     def inspect(self, name):
         return json.loads(self.docker("inspect", name))[0]
 
+    def exists(self, name):
+        return subprocess.run(["docker", "inspect", name], stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL).returncode == 0
+
     def running(self, name):
         return self.inspect(name)["State"]["Running"]
 
@@ -237,7 +241,7 @@ class Deployment:
         self.docker("stop", "--time", "120", name)
 
     def remove(self, name):
-        # Only controller-created candidates are removed. Previous release is retained stopped.
+        # Save recent diagnostics before removing a failed candidate container.
         with (self.directory / f"candidate-{name}.log").open("wb") as log:
             subprocess.run(["docker", "logs", "--tail", "200", name], stdout=log, stderr=subprocess.STDOUT)
         self.docker("rm", "-f", name)
@@ -299,10 +303,12 @@ class Deployment:
         self.direct_health(transaction["candidate"], self.state()["revision"])
         self.route(transaction["candidate"])
         old = transaction["previous"]["container"]
-        if self.running(old):
-            # Reload drains old proxy workers; stop then drains HTTP and scheduler work in Node.
-            time.sleep(self.config.get("drain_seconds", 5))
-            self.stop(old)
+        if old != transaction["candidate"] and self.exists(old):
+            if self.running(old):
+                # Reload drains old proxy workers; stop then drains HTTP and scheduler work in Node.
+                time.sleep(self.config.get("drain_seconds", 5))
+                self.stop(old)
+            self.docker("rm", "-f", old)
         if transaction.get("daemon_was_running"):
             self.docker("start", self.config["daemon"])
         self.journal_path.unlink()
@@ -322,8 +328,7 @@ class Deployment:
         if transaction["database"]:
             self.route(None)
             # Candidate may have crashed or never started. Use an existence check, not a forced assumption.
-            if subprocess.run(["docker", "inspect", candidate], stdout=subprocess.DEVNULL,
-                              stderr=subprocess.DEVNULL).returncode == 0:
+            if self.exists(candidate):
                 self.remove(candidate)
             if transaction.get("backup_ready") and transaction.get("candidate_started"):
                 self.restore(Path(transaction["backup"]))
@@ -334,8 +339,7 @@ class Deployment:
         else:
             self.docker("start", old["container"])
             self.route(old["container"])
-            if subprocess.run(["docker", "inspect", candidate], stdout=subprocess.DEVNULL,
-                              stderr=subprocess.DEVNULL).returncode == 0:
+            if self.exists(candidate):
                 self.remove(candidate)
         self.health(self.config["health_url"], old["revision"])
         if transaction["database"] and self.config.get("public_health_url"):
