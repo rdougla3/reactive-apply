@@ -148,9 +148,9 @@ CMD ["node", "/app/simulate.mjs"]
             print("PASS: unchanged inputs skip image build/replacement", flush=True)
             parallel = commit("healthy")
             controller.deploy(source, parallel, fingerprints(source, parallel))
-            assert not controller.running(old)
+            assert not controller.exists(old)
             controller.health(config["health_url"], parallel)
-            print("PASS: real image starts alongside old, proxy switches, previous container drains", flush=True)
+            print("PASS: real image starts alongside old, proxy switches, previous container drains and is removed", flush=True)
 
             failed = commit("db-fail")
             db_inputs = {**fingerprints(source, failed), "database_fingerprint": "failed-migration-fixture"}
@@ -169,9 +169,11 @@ CMD ["node", "/app/simulate.mjs"]
             assert controller.running(config["daemon"])
             print("PASS: failed schema/data mutation restored from pg_dump, old image healthy, writer resumed", flush=True)
 
+            previous_parallel = controller.state()["container"]
             success = commit("db-good")
             db_inputs = {**fingerprints(source, success), "database_fingerprint": "successful-migration-fixture"}
             controller.deploy(source, success, db_inputs)
+            assert not controller.exists(previous_parallel)
             assert sql("SELECT string_agg(value, ',' ORDER BY value) FROM deployment_fixture") == "baseline,candidate"
             controller.health(config["health_url"], success)
             assert controller.running(config["daemon"])

@@ -14,13 +14,16 @@ import time
 from backend import Deployment, atomic_json
 
 
-def api(repository, path, body=None):
-    command = ["gh", "api", f"repos/{repository}/{path}"]
+def api(repository, path, body=None, paginate=False):
+    command = ["gh", "api", *(["--paginate", "--slurp"] if paginate else []), f"repos/{repository}/{path}"]
     if body is not None:
         command += ["--method", "POST", "--input", "-"]
     result = subprocess.run(command, input=json.dumps(body) if body is not None else None,
                             text=True, capture_output=True, check=True)
-    return json.loads(result.stdout)
+    parsed = json.loads(result.stdout)
+    if paginate and isinstance(parsed, list):
+        return [item for page in parsed if isinstance(page, list) for item in page]
+    return parsed
 
 
 def validate(deployment, run, repository, branch, head):
@@ -40,12 +43,101 @@ def status(config, deployment_id, state, description):
     })
 
 
+def owner_authorized(pr, reviews, owner):
+    head_sha = (pr.get("head") or {}).get("sha") or ""
+    if not head_sha:
+        return False
+    author = ((pr.get("user") or {}).get("login") or "").strip().lower()
+    is_fork = bool(((pr.get("head") or {}).get("repo") or {}).get("fork", True))
+    if author == owner and not is_fork:
+        return True
+    decisive = [
+        review for review in reviews
+        if ((review.get("user") or {}).get("login") or "").strip().lower() == owner
+        and review.get("state") in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED")
+    ]
+    latest = decisive[-1] if decisive else None
+    return bool(latest and latest.get("state") == "APPROVED" and latest.get("commit_id") == head_sha)
+
+
+def owner_status_passed(combined_status):
+    for entry in (combined_status or {}).get("statuses") or []:
+        if entry.get("context") == "Owner Authorization":
+            return entry.get("state") == "success"
+    return False
+
+
+def automerge_pull_requests(config, directory):
+    if not config.get("automerge", True):
+        return
+    repository = config["repository"]
+    branch = config.get("branch", "main")
+    owner = (config.get("owner") or repository.split("/", 1)[0]).strip().lower()
+    attempts_path = directory / "automerge-attempts.json"
+    attempts = json.loads(attempts_path.read_text()) if attempts_path.exists() else {}
+    pulls = api(repository, f"pulls?state=open&base={branch}&per_page=30")
+    changed = False
+    open_keys = set()
+    for pr in pulls:
+        number = pr.get("number")
+        head_sha = ((pr.get("head") or {}).get("sha") or "").strip()
+        if not number or not head_sha:
+            continue
+        key = str(number)
+        open_keys.add(key)
+        author = ((pr.get("user") or {}).get("login") or "").strip().lower()
+        is_fork = bool(((pr.get("head") or {}).get("repo") or {}).get("fork", True))
+        reviews = [] if (author == owner and not is_fork) else api(
+            repository, f"pulls/{number}/reviews?per_page=100", paginate=True
+        )
+        authorized = owner_authorized(pr, reviews, owner)
+        if pr.get("auto_merge") is not None:
+            if not authorized:
+                subprocess.run(["gh", "pr", "merge", key, "-R", repository, "--disable-auto"],
+                               capture_output=True, text=True)
+            continue
+        if pr.get("draft") or not authorized or attempts.get(key) == head_sha:
+            continue
+        if not owner_status_passed(api(repository, f"commits/{head_sha}/status")):
+            continue
+        result = subprocess.run(
+            ["gh", "pr", "merge", key, "-R", repository, "--auto", "--merge", "--match-head-commit", head_sha],
+            capture_output=True, text=True,
+        )
+        if result.returncode != 0 and "clean status" in (result.stderr or "").lower():
+            result = subprocess.run(
+                ["gh", "pr", "merge", key, "-R", repository, "--merge", "--match-head-commit", head_sha],
+                capture_output=True, text=True,
+            )
+        if result.returncode != 0 and "clean status" in (result.stderr or "").lower():
+            result = subprocess.run(
+                ["gh", "pr", "merge", key, "-R", repository, "--merge", "--match-head-commit", head_sha],
+                capture_output=True, text=True,
+            )
+        transient = result.returncode != 0 and any(
+            phrase in (result.stderr or "").lower() for phrase in ("try again", "mergeability", "timed out")
+        )
+        if not transient:
+            attempts[key] = head_sha
+            changed = True
+    stale = [key for key in attempts if key not in open_keys]
+    for key in stale:
+        del attempts[key]
+        changed = True
+    if changed:
+        atomic_json(attempts_path, attempts)
+
+
 def process(config, config_path):
     controller = Deployment(config)
     with (controller.directory / "deploy.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         controller.recover()
         controller.recover_health()
+    try:
+        automerge_pull_requests(config, controller.directory)
+    except Exception as error:
+        print(f"PR automerge poll failed ({type(error).__name__}); continuing.", flush=True)
     repository = config["repository"]
     completed_path = controller.directory / "completed-requests.json"
     completed = json.loads(completed_path.read_text()) if completed_path.exists() else []
