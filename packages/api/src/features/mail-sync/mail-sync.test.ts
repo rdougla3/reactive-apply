@@ -15,6 +15,7 @@ vi.mock("@reactive-resume/env/server", () => ({
 
 import {
 	computeApplicationTransition,
+	extractRegistrableDomainRoot,
 	matchEmailToApplication,
 	normalizeCompanySlug,
 	sanitizeInboxUrl,
@@ -147,6 +148,67 @@ describe("mailSyncService & Draft->Applied transition engine", () => {
 			closedReason: "not-selected",
 			isInquiryAlert: false,
 		});
+	});
+
+	it("separates distinct roles at the same employer and strips mail subdomains when matching", () => {
+		expect(extractRegistrableDomainRoot("jobalerts.cisco.com")).toBe("cisco");
+		expect(extractRegistrableDomainRoot("news.paypal.com")).toBe("paypal");
+		expect(extractRegistrableDomainRoot("e.sixt.com")).toBe("sixt");
+		expect(extractRegistrableDomainRoot("careers.deliveroo.co.uk")).toBe("deliveroo");
+
+		const candidates: CandidateApplicationForMatch[] = [
+			{
+				id: "cf-systems-applied",
+				company: "Cloudflare",
+				role: "Systems Engineer",
+				status: "applied",
+				sourceUrl: null,
+				updatedAt: new Date("2026-12-14T12:00:00Z"),
+			},
+			{
+				id: "cisco-ai-draft",
+				company: "Cisco",
+				role: "Software Engineer - AI Platform",
+				status: "saved",
+				sourceUrl: null,
+				updatedAt: new Date("2026-12-18T12:00:00Z"),
+			},
+		];
+
+		// Disjoint role at Cloudflare ("Network Engineer" vs "Systems Engineer") must not collide with Systems Engineer
+		const networkReceipt = matchEmailToApplication(candidates, {
+			classification: "application_received",
+			detectedCompany: "Cloudflare",
+			detectedRole: "Network Engineer",
+			senderDomain: "cloudflare.com",
+		});
+		expect(networkReceipt).toBeNull();
+		expect(
+			computeApplicationTransition(networkReceipt, {
+				classification: "application_received",
+				detectedCompany: "Cloudflare",
+				summary: "Application Received - Network Engineer",
+			}),
+		).toEqual({ kind: "unmatched_receipt" });
+
+		// Distinct scoped specialty receipt ("Senior Systems Engineer, AI Gateway") when "Systems Engineer" is already applied
+		// surfaces as a new unmatched receipt instead of silently swallowing onto Systems Engineer
+		const aiGatewayReceipt = matchEmailToApplication(candidates, {
+			classification: "application_received",
+			detectedCompany: "Cloudflare",
+			detectedRole: "Senior Systems Engineer, AI Gateway",
+			senderDomain: "cloudflare.com",
+		});
+		expect(aiGatewayReceipt).toBeNull();
+
+		// Subdomain sender `jobalerts.cisco.com` matches Cisco draft cleanly even if detectedCompany is omitted
+		const ciscoMatch = matchEmailToApplication(candidates, {
+			classification: "application_received",
+			detectedCompany: null,
+			detectedRole: "Software Engineer - AI Platform",
+			senderDomain: "jobalerts.cisco.com",
+		});
+		expect(ciscoMatch?.id).toBe("cisco-ai-draft");
 	});
 
 	it("accepts only HTTPS and RFC-2392 message: inbox links and strips unsafe schemes", () => {

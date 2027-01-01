@@ -64,6 +64,115 @@ export function sanitizeInboxUrl(raw: string | null | undefined): string | null 
 const COMPANY_SUFFIXES =
 	/\b(?:inc|incorporated|llc|ltd|limited|corp|corporation|co|company|technologies|labs|group|holdings)\b/gi;
 
+const MULTI_PART_PUBLIC_SUFFIXES = new Set([
+	"co.uk",
+	"org.uk",
+	"ac.uk",
+	"com.au",
+	"net.au",
+	"org.au",
+	"co.jp",
+	"co.nz",
+	"com.br",
+	"co.in",
+	"com.sg",
+	"co.kr",
+	"co.za",
+	"com.mx",
+]);
+
+const MAIL_SUBDOMAIN_PREFIXES = new Set([
+	"mail",
+	"email",
+	"e",
+	"news",
+	"newsletter",
+	"updates",
+	"notify",
+	"notifications",
+	"alerts",
+	"jobalerts",
+	"jobs",
+	"careers",
+	"talent",
+	"recruiting",
+	"no-reply",
+	"noreply",
+	"accounts",
+	"info",
+	"hello",
+	"support",
+	"mg",
+	"em",
+]);
+
+const SHORT_ROLE_SPECIALTIES = new Set(["ai", "ml", "qa", "ui", "ux", "it", "vp", "bi", "db", "os", "rf"]);
+
+const GENERIC_ROLE_TOKENS = new Set([
+	"engineer",
+	"engineering",
+	"developer",
+	"development",
+	"manager",
+	"management",
+	"specialist",
+	"analyst",
+	"associate",
+	"director",
+	"architect",
+	"consultant",
+	"coordinator",
+	"administrator",
+	"admin",
+	"technician",
+	"intern",
+	"internship",
+	"senior",
+	"junior",
+	"staff",
+	"principal",
+	"lead",
+	"head",
+	"chief",
+	"member",
+	"technical",
+	"tech",
+	"iii",
+	"for",
+	"and",
+	"the",
+	"with",
+]);
+
+export function extractRegistrableDomainRoot(domain: string | null | undefined): string {
+	const clean = (domain ?? "")
+		.toLowerCase()
+		.trim()
+		.replace(/^\.+|\.+$/g, "");
+	if (!clean || !clean.includes(".")) return "";
+	const parts = clean.split(".").filter(Boolean);
+	while (parts.length > 2 && parts[0] && MAIL_SUBDOMAIN_PREFIXES.has(parts[0])) {
+		parts.shift();
+	}
+	if (parts.length < 2) return "";
+	const tail = `${parts.at(-2)}.${parts.at(-1)}`;
+	const rawRoot = parts.length >= 3 && MULTI_PART_PUBLIC_SUFFIXES.has(tail) ? parts.at(-3) : parts.at(-2);
+	const slug = (rawRoot ?? "").replaceAll(/[^a-z0-9]+/g, "");
+	if (slug.length <= 1 || MAIL_SUBDOMAIN_PREFIXES.has(slug)) return "";
+	return slug;
+}
+
+export function extractDistinguishingRoleTokens(role: string | null | undefined): Set<string> {
+	const out = new Set<string>();
+	for (const token of (role ?? "").toLowerCase().split(/[^a-z0-9]+/)) {
+		if (!token) continue;
+		if ((token.length >= 3 || SHORT_ROLE_SPECIALTIES.has(token)) && !GENERIC_ROLE_TOKENS.has(token)) {
+			out.add(token);
+		}
+	}
+	return out;
+}
+
 export function normalizeCompanySlug(value: string): string {
 	return value
 		.toLowerCase()
@@ -109,16 +218,12 @@ export function matchEmailToApplication(
 	event: Pick<IncomingClassifiedMailEvent, "classification" | "detectedCompany" | "detectedRole" | "senderDomain">,
 ): CandidateApplicationForMatch | null {
 	const targetCompanySlug = normalizeCompanySlug(event.detectedCompany ?? "");
-	const domainRoot =
-		(event.senderDomain ?? "")
-			.toLowerCase()
-			.replace(/^(?:mail|jobs|careers|talent|recruiting|no-reply|noreply)\./, "")
-			.split(".")[0]
-			?.replaceAll(/[^a-z0-9]+/g, "") ?? "";
+	const domainRoot = extractRegistrableDomainRoot(event.senderDomain);
 
-	// Generic ATS sender domains don't uniquely identify an employer on their own.
+	// Generic ATS and consumer mail domains don't uniquely identify an employer on their own.
 	const GENERIC_ATS_ROOTS = new Set([
 		"greenhouse",
+		"greenhousemail",
 		"lever",
 		"ashbyhq",
 		"myworkday",
@@ -129,11 +234,26 @@ export function matchEmailToApplication(
 		"jobvite",
 		"bamboohr",
 		"workable",
+		"workablemail",
+		"recruitee",
+		"teamtailor",
 		"hackerrank",
+		"hackerrankforwork",
 		"codesignal",
 		"codility",
+		"coderpad",
+		"karat",
+		"qualified",
 		"gmail",
+		"googlemail",
 		"google",
+		"yahoo",
+		"outlook",
+		"hotmail",
+		"icloud",
+		"fastmail",
+		"proton",
+		"protonmail",
 	]);
 	const usableDomainSlug = GENERIC_ATS_ROOTS.has(domainRoot) ? "" : domainRoot;
 
@@ -143,8 +263,9 @@ export function matchEmailToApplication(
 		(event.detectedRole ?? "")
 			.toLowerCase()
 			.split(/[^a-z0-9]+/)
-			.filter((token) => token.length >= 3),
+			.filter((token) => token.length >= 3 || SHORT_ROLE_SPECIALTIES.has(token)),
 	);
+	const eventDistinguishing = extractDistinguishingRoleTokens(event.detectedRole);
 
 	let best: { app: CandidateApplicationForMatch; score: number } | null = null;
 	for (const candidate of candidates) {
@@ -168,6 +289,26 @@ export function matchEmailToApplication(
 		}
 
 		if (companyScore === 0) continue;
+
+		if (eventDistinguishing.size > 0) {
+			const candidateDistinguishing = extractDistinguishingRoleTokens(candidate.role);
+			if (candidateDistinguishing.size > 0) {
+				let overlapCount = 0;
+				for (const token of eventDistinguishing) {
+					if (candidateDistinguishing.has(token)) overlapCount++;
+				}
+				// Disjoint specialties at the same employer (e.g. Network Engineer vs Systems Engineer) are separate roles.
+				if (overlapCount === 0) continue;
+				// A new receipt for a differently-scoped specialty when an application is already submitted is a separate application.
+				if (
+					event.classification === "application_received" &&
+					candidate.status !== "saved" &&
+					(overlapCount < eventDistinguishing.size || overlapCount < candidateDistinguishing.size)
+				) {
+					continue;
+				}
+			}
+		}
 
 		let stageBonus = 0;
 		if (event.classification === "application_received") {
