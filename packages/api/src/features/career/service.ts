@@ -2029,7 +2029,7 @@ export const careerService = {
 			return { applicationId: result.applicationId };
 		}
 		// The opportunity row is the lock: a double click or a second tab returns the same application.
-		return db.transaction(async (tx) => {
+		const tracked = await db.transaction(async (tx) => {
 			await lockUser(tx, userId);
 			const [opportunity] = await tx
 				.select()
@@ -2069,6 +2069,9 @@ export const careerService = {
 				.where(eq(tables.careerOpportunity.id, id));
 			return { applicationId };
 		});
+		const { ensureApplicationDraftResume } = await import("../applications/draft-copy");
+		await ensureApplicationDraftResume(userId, tracked.applicationId);
+		return tracked;
 	},
 	exportData: async (userId: string) => {
 		const [

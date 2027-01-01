@@ -47,6 +47,9 @@ export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSec
 		await Promise.all([
 			cache.invalidateQueries({ queryKey: orpc.jobFeed?.key?.() ?? ["jobFeed"] }),
 			cache.invalidateQueries({ queryKey: orpc.applications?.key?.() ?? ["applications"] }),
+			...(orpc.documents?.key ? [cache.invalidateQueries({ queryKey: orpc.documents.key() })] : []),
+			...(orpc.resume?.key ? [cache.invalidateQueries({ queryKey: orpc.resume.key() })] : []),
+			...(orpc.linkHub?.key ? [cache.invalidateQueries({ queryKey: orpc.linkHub.key() })] : []),
 		]);
 	};
 

@@ -78,13 +78,22 @@ export function RecommendedFeed({
 		element?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
 	}, [focusedJobId, jobs.data]);
 
+	const refreshAfterTailor = async () => {
+		await Promise.all([
+			cache.invalidateQueries({ queryKey: orpc.applications.key() }),
+			refresh(),
+			...(orpc.documents?.key ? [cache.invalidateQueries({ queryKey: orpc.documents.key() })] : []),
+			...(orpc.resume?.key ? [cache.invalidateQueries({ queryKey: orpc.resume.key() })] : []),
+			...(orpc.linkHub?.key ? [cache.invalidateQueries({ queryKey: orpc.linkHub.key() })] : []),
+		]);
+	};
+
 	const tailor = useMutation({
 		...orpc.jobFeed.tailor.mutationOptions(),
 		onMutate: () => getAccountGeneration(),
 		onSuccess: async ({ applicationId }, _input, generation) => {
 			if (generation !== getAccountGeneration()) return;
-			await cache.invalidateQueries({ queryKey: orpc.applications.key() });
-			await refresh();
+			await refreshAfterTailor();
 			if (generation !== getAccountGeneration()) return;
 			await navigate({ to: "/dashboard/applications/$applicationId/{-$tab}", params: { applicationId, tab: "apply" } });
 		},
@@ -131,8 +140,7 @@ export function RecommendedFeed({
 		}
 		if (generation !== getAccountGeneration()) return;
 		setSelected(failed);
-		await refresh();
-		await cache.invalidateQueries({ queryKey: orpc.applications.key() });
+		await refreshAfterTailor();
 		if (generation !== getAccountGeneration()) return;
 		setBulkPending(false);
 		if (failed.length)

@@ -4,10 +4,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from classifier import classify_recruitment_email
+from classifier import ClassificationResult, classify_recruitment_email, extract_registrable_domain_root
 from hmac_client import WorkerSyncClient, sign_internal_sync_request
 from mail_sync import (
     _extract_gmail_calendar_event,
+    _resolve_with_optional_tiebreak,
+    _should_skip_gmail_labels,
     build_gmail_inbox_url,
     build_imap_inbox_url,
     normalize_rfc_message_id,
@@ -70,6 +72,167 @@ class TestApplicantDaemon(unittest.TestCase):
             known_companies=["Cloudflare"],
         )
         self.assertEqual(noise.classification, "ignore")
+
+    def test_classifier_rejects_non_job_false_positives_and_resolves_receipt_vs_prescreen(self) -> None:
+        non_job_cases = [
+            # Auto service promotion with "schedule" + "availability"
+            {
+                "from_header": '"Auto Care Shop" <promo@satsemail.com>',
+                "subject": "Road trip this week? $69.99 full synthetic + FREE safety check",
+                "body_text": "SCHEDULE AN APPOINTMENT CALL YOUR LOCAL SHOP. Limited holiday availability.",
+            },
+            # Rent payment reminder mentioning fee "assessment"
+            {
+                "from_header": '"Flex Billing" <notify@updates.getflex.com>',
+                "subject": "Reminder: Rent is coming due soon",
+                "body_text": "Act quickly for a new option to pay rent before late fee assessment. Unsubscribe.",
+            },
+            # Car rental discount promo with "availability"
+            {
+                "from_header": "SIXT <info@e.sixt.com>",
+                "subject": "2027. Up to 27% off. Fresh year, fresh ride?",
+                "body_text": "Unlock savings and exclusive rewards. Subject to vehicle availability.",
+            },
+            # Customer support / survey reply with "availability"
+            {
+                "from_header": "Web Experience <web.experience@mouser.com>",
+                "subject": "Re: Customer Akamai Form",
+                "body_text": "Thank you for taking the time to complete our survey regarding site availability.",
+            },
+            # Credit card "invited to apply" solicitation
+            {
+                "from_header": "PayPal <noreply@news.paypal.com>",
+                "subject": "Confirmed: You’ve been Invited to apply for a Cashback Mastercard®",
+                "body_text": "Earn up to 3% cash back. By applying, your credit application has no score impact if declined.",
+            },
+            # Membership newsletter containing grant application / thank you for your interest copy
+            {
+                "from_header": "AMA Publications <ama-publications@modelaircraft.org>",
+                "subject": "Flying Site Improvement Grants and Seasonal Updates",
+                "body_text": (
+                    "Your weekly newsletter about model aviation. View this message as a webpage. "
+                    "Thank you for your interest! Grant application submitted before Friday will be considered."
+                ),
+            },
+            # Account security alert with "You received this email..." footer
+            {
+                "from_header": "Google <no-reply@accounts.google.com>",
+                "subject": "Security alert",
+                "body_text": (
+                    "A new sign-in on Linux. We noticed a new sign-in to your Google Account. "
+                    "You received this email to let you know about important changes."
+                ),
+            },
+            # Apartment maintenance work order with "received" + "team will review"
+            {
+                "from_header": "Property Management <no-reply@rentcafe.com>",
+                "subject": "Work Order Pending Review",
+                "body_text": "We want to confirm that we received your work order request. Our maintenance team will review it.",
+            },
+            # Apartment maintenance submission & completion with "received" + "submitted"
+            {
+                "from_header": "<cdr@yardi.com>",
+                "subject": "We Received your Maintenance Request",
+                "body_text": "Thank you for contacting the maintenance team. We received the maintenance request you submitted.",
+            },
+            {
+                "from_header": "<office@cwsapartments.com>",
+                "subject": "Maintenance Request Complete",
+                "body_text": "A member of our maintenance team addressed the maintenance request you submitted. Closing request.",
+            },
+            # Autopay setup confirmation with "received", "submitted", "schedule"
+            {
+                "from_header": "Resident Portal <no-reply@rentcafe.com>",
+                "subject": "Auto-payment Confirmation",
+                "body_text": "Thank you for setting up AutoPay and establishing an automatic monthly payment schedule.",
+            },
+        ]
+        for case in non_job_cases:
+            res = classify_recruitment_email(
+                from_header=case["from_header"],
+                subject=case["subject"],
+                body_text=case["body_text"],
+                known_companies=["Cloudflare", "Cisco", "Google"],
+            )
+            self.assertEqual(res.classification, "ignore", f"Expected ignore for {case['subject']!r}, got {res}")
+
+        # Cisco receipt with "Next Steps for Your Application" subject must be application_received, not pre_screen
+        cisco_receipt = classify_recruitment_email(
+            from_header="Cisco <hiring@jobalerts.cisco.com>",
+            subject="Your Cisco Journey Begins Here – Next Steps for Your Application",
+            body_text=(
+                "Thank you for taking the first step towards a career at Cisco by applying! "
+                "Our recruiting team is reviewing your application and will reach out if there is a match."
+            ),
+            known_companies=["Cisco"],
+        )
+        self.assertEqual(cisco_receipt.classification, "application_received")
+        self.assertEqual(cisco_receipt.detected_company, "Cisco")
+        self.assertEqual(cisco_receipt.stage, "ats_rule")
+
+        # Cloudflare receipts extract exact role from subject/body and stay application_received even if hiring stages are described
+        cf_receipt = classify_recruitment_email(
+            from_header="no-reply@cloudflare.com",
+            subject="Cloudflare Recruiting | Application Received - Vulnerability Defense Software Engineer, Cloudforce One",
+            body_text=(
+                "Thank you for applying to Cloudflare, we wanted to let you know that we have received your application "
+                "for the Vulnerability Defense Software Engineer, Cloudforce One position! "
+                "Our hiring team will review your application and share next steps in your application, such as a recruiter screen."
+            ),
+            known_companies=["Cloudflare"],
+        )
+        self.assertEqual(cf_receipt.classification, "application_received")
+        self.assertEqual(cf_receipt.detected_company, "Cloudflare")
+        self.assertEqual(cf_receipt.detected_role, "Vulnerability Defense Software Engineer, Cloudforce One")
+        self.assertEqual(cf_receipt.stage, "ats_rule")
+
+        # Registrable domain helper strips mail subdomains instead of returning "E", "News", "Updates", "Accounts", "Jobalerts"
+        self.assertEqual(extract_registrable_domain_root("jobalerts.cisco.com"), "cisco")
+        self.assertEqual(extract_registrable_domain_root("e.sixt.com"), "sixt")
+        self.assertEqual(extract_registrable_domain_root("news.paypal.com"), "paypal")
+        self.assertEqual(extract_registrable_domain_root("updates.getflex.com"), "getflex")
+        self.assertEqual(extract_registrable_domain_root("accounts.google.com"), "google")
+        self.assertEqual(extract_registrable_domain_root("careers.deliveroo.co.uk"), "deliveroo")
+
+    def test_gmail_label_skip_and_unavailable_tiebreak_fallback(self) -> None:
+        from unittest.mock import MagicMock
+
+        self.assertTrue(_should_skip_gmail_labels(["INBOX", "CATEGORY_PROMOTIONS"]))
+        self.assertTrue(_should_skip_gmail_labels(["INBOX", "CATEGORY_SOCIAL"]))
+        self.assertTrue(_should_skip_gmail_labels(["INBOX", "CATEGORY_FORUMS"]))
+        self.assertTrue(_should_skip_gmail_labels(["SPAM"]))
+        self.assertTrue(_should_skip_gmail_labels(["TRASH"]))
+        self.assertFalse(_should_skip_gmail_labels(["INBOX", "CATEGORY_UPDATES"]))
+        self.assertFalse(_should_skip_gmail_labels(["INBOX", "CATEGORY_PERSONAL"]))
+
+        uncertain = ClassificationResult(
+            classification="application_received",
+            detected_company="Acme",
+            detected_role=None,
+            sender_domain="acme.example",
+            summary="Application confirmation received — Acme",
+            confidence=64,
+            needs_tiebreak=True,
+            stage="heuristic",
+            rule_id="stage2_logodds_application_received",
+        )
+        worker = MagicMock(spec=WorkerSyncClient)
+        worker.classify_tiebreak.return_value = {
+            "classification": "ignore",
+            "company": None,
+            "role": None,
+            "summary": None,
+            "confidence": 0,
+            "available": False,
+        }
+        resolved = _resolve_with_optional_tiebreak(
+            uncertain,
+            subject="Acme",
+            snippet="Your application",
+            known_companies=[],
+            worker_client=worker,
+        )
+        self.assertEqual(resolved.classification, "ignore")
 
     def test_inbox_deep_links_for_gmail_and_imap_never_expose_body(self) -> None:
         msgid = normalize_rfc_message_id("  <CABc123+xyz@mail.gmail.com> (added comment) ")

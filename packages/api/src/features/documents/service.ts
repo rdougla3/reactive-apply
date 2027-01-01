@@ -7,6 +7,7 @@ import { and, asc, count, eq, gte, inArray, isNotNull, isNull, lt, sql } from "d
 import { db } from "@reactive-resume/db/client";
 import * as schema from "@reactive-resume/db/schema";
 import { activeApplications } from "../applications/access";
+import { injectApplicationLinkHub, suggestJobCopyName } from "../applications/draft-copy";
 import { applicationService, insertApplication } from "../applications/service";
 import { coverLetterService } from "../cover-letters/service";
 import { notifyResumeUpdated, resumeService, writeResumeFields } from "../resume/service";
@@ -27,12 +28,6 @@ const locked = (type: DocumentType) =>
 	type === "resume"
 		? new ORPCError("RESUME_LOCKED", { status: 403 })
 		: new ORPCError("DOCUMENT_LOCKED", { status: 400, message: "Unlock the letter first." });
-
-/** "{source} · {company}" for a copy made for a job, "{source} (copy)" without one. Older copies used " — ". */
-function suggestCopyName(sourceName: string, company?: string) {
-	const base = sourceName.split(/ [·—] /)[0]?.trim() || sourceName;
-	return (company ? `${base} · ${company}` : `${base} (copy)`).slice(0, 100);
-}
 
 async function assertOwnedApplication(userId: string, applicationId: string, reader: DbOrTx = db) {
 	const [application] = await reader
@@ -562,14 +557,16 @@ export const documentsService = {
 		let id = retried && created ? created.id : undefined;
 		if (!id) {
 			const source = await resumeService.getById({ id: resumeId, userId });
+			const copyData = application ? await injectApplicationLinkHub(userId, application.id, source.data) : source.data;
+			let createdJobId: string | undefined;
 			try {
 				id = await resumeService.create({
 					...(created ? { id: created.id } : {}),
 					userId,
-					name: name ?? suggestCopyName(source.name, application?.company ?? newJob?.company),
+					name: name ?? suggestJobCopyName(source.name, application?.company ?? newJob?.company),
 					tags: source.tags,
 					locale: source.data.metadata.page.locale as never,
-					data: source.data,
+					data: copyData,
 					aiOperationIds: source.aiOperationIds,
 					...(created || newJob
 						? {
@@ -577,6 +574,7 @@ export const documentsService = {
 									if (created) await recordCreateRequest(tx, created);
 									if (!newJob) return;
 									const jobId = await insertApplication(tx, { userId, fields: { ...newJob, resumeId: copyId } });
+									createdJobId = jobId;
 									await tx.update(schema.resume).set({ applicationId: jobId }).where(eq(schema.resume.id, copyId));
 									if (created)
 										await tx
@@ -587,6 +585,12 @@ export const documentsService = {
 							}
 						: {}),
 				});
+				if (createdJobId) {
+					const withHub = await injectApplicationLinkHub(userId, createdJobId, source.data);
+					if (withHub !== source.data) {
+						await writeResumeFields({ id, userId, set: { data: withHub }, unlockedOnly: false, mutation: "update" });
+					}
+				}
 			} catch (error) {
 				// Two presses at once: the first made the copy, the second returns it.
 				if (!created || !(await isRetriedCreate(db, created))) throw error;
