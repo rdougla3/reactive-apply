@@ -2,7 +2,7 @@ import type { Application } from "@/features/applications/types";
 import type { ApplicationPacket, PacketReview, PacketSelection } from "@reactive-resume/schema/applications/autofill";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useId, useState } from "react";
 import { packetTargetSchema } from "@reactive-resume/schema/applications/autofill";
@@ -68,8 +68,19 @@ export function ApplicationPacketPanel({ application }: ApplicationPacketPanelPr
 
 function PacketForm({ application, onClose }: ApplicationPacketPanelProps & { onClose: () => void }) {
 	const id = useId();
+	const queryClient = useQueryClient();
 	const workspace = useWorkspace(application.id);
 	const answers = useQuery(orpc.career.answers.list.queryOptions({ input: { applicationId: application.id } }));
+	const documents = useQuery(
+		orpc.documents?.list?.queryOptions?.({ input: { trashed: false } }) ?? {
+			queryKey: ["documents", "list"],
+			queryFn: () => Promise.resolve([]),
+			enabled: false,
+		},
+	);
+	const defaultResume = !application.resumeId
+		? documents.data?.find((item) => item.type === "resume" && item.isDefault)
+		: undefined;
 	const [targetUrl, setTargetUrl] = useState(application.sourceUrl ?? "");
 	const [includeContact, setIncludeContact] = useState(false);
 	const [answerIds, setAnswerIds] = useState<string[]>([]);
@@ -135,6 +146,24 @@ function PacketForm({ application, onClose }: ApplicationPacketPanelProps & { on
 			cancelled = true;
 		};
 	}, [application.id, application.resumeId, application.coverLetterId, targetUrl, includeContact, answerIds]);
+	const makeDefaultCopy = () =>
+		run(async () => {
+			if (!defaultResume) return;
+			await client.documents.copyForJob({ resumeId: defaultResume.id, applicationId: application.id });
+			await Promise.all([
+				...(orpc.applications?.key ? [queryClient.invalidateQueries({ queryKey: orpc.applications.key() })] : []),
+				...(orpc.applications?.getById?.queryKey
+					? [
+							queryClient.invalidateQueries({
+								queryKey: orpc.applications.getById.queryKey({ input: { id: application.id } }),
+							}),
+						]
+					: []),
+				...(orpc.documents?.key ? [queryClient.invalidateQueries({ queryKey: orpc.documents.key() })] : []),
+				...(orpc.resume?.key ? [queryClient.invalidateQueries({ queryKey: orpc.resume.key() })] : []),
+				...(orpc.linkHub?.key ? [queryClient.invalidateQueries({ queryKey: orpc.linkHub.key() })] : []),
+			]);
+		});
 	const approve = () =>
 		run(async () => {
 			if (!review || !reviewed || busy) return;
@@ -186,6 +215,28 @@ function PacketForm({ application, onClose }: ApplicationPacketPanelProps & { on
 								<Trans>Review</Trans>
 							</Link>
 						</label>
+						{!application.resumeId && (
+							<div role="alert" className="flex min-h-[52px] items-center gap-3 border-b border-line py-2">
+								<Checkbox disabled checked={false} />
+								<span className="min-w-0 flex-1">
+									<span className="block">{defaultResume ? defaultResume.name : <Trans>Resume</Trans>}</span>
+									<span className="t-small text-warn-text">
+										<Trans>No resume selected</Trans>
+									</span>
+								</span>
+								{defaultResume && (
+									<Button
+										variant="link"
+										size="sm"
+										disabled={busy}
+										className="h-auto p-0 t-small text-accent-text"
+										onClick={() => void makeDefaultCopy()}
+									>
+										<Trans>Make a copy for this job</Trans>
+									</Button>
+								)}
+							</div>
+						)}
 						{review?.documents.map((document) => (
 							<div key={document.kind} className="flex min-h-[52px] items-center gap-3 border-b border-line py-2">
 								<Checkbox checked readOnly aria-label={t`${document.name} included`} />
@@ -271,7 +322,7 @@ function PacketForm({ application, onClose }: ApplicationPacketPanelProps & { on
 								</div>
 							))}
 					</div>
-					{!review && !error && packetTargetSchema.safeParse(targetUrl).success && (
+					{Boolean(application.resumeId) && !review && !error && packetTargetSchema.safeParse(targetUrl).success && (
 						<p role="status" className="t-small text-ink-3">
 							<Trans>Preparing review…</Trans>
 						</p>

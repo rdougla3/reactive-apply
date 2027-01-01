@@ -152,8 +152,12 @@ export function ApplyScreen() {
 					}
 					leading={<DocThumb />}
 					trailing="caret"
-					// The board's edge: Versions (B15), where the sent version is kept by name.
-					onPress={app.resumeId ? () => router.push(`/builder/${app.resumeId}/versions`) : () => setPicker("resume")}
+					// Before applying, open the resume copy in the editor; after applying, Versions (B15) holds the sent version.
+					onPress={
+						app.resumeId
+							? () => router.push(sent ? `/builder/${app.resumeId}/versions` : `/builder/${app.resumeId}`)
+							: () => setPicker("resume")
+					}
 				/>
 				<ListRow
 					title={t`Cover letter`}

@@ -13,6 +13,8 @@ const mocks = vi.hoisted(() => ({
 	reviewPacket: vi.fn(),
 	exportPacket: vi.fn(),
 	getLetter: vi.fn(),
+	copyForJob: vi.fn(),
+	documents: vi.fn(),
 	downloadWithAnchor: vi.fn(),
 }));
 
@@ -44,6 +46,7 @@ vi.mock("@/features/letters/compose", () => ({
 vi.mock("@/libs/orpc/client", () => ({
 	client: {
 		coverLetters: { getById: mocks.getLetter },
+		documents: { copyForJob: mocks.copyForJob },
 		applications: {
 			packet: {
 				review: mocks.reviewPacket,
@@ -52,6 +55,18 @@ vi.mock("@/libs/orpc/client", () => ({
 		},
 	},
 	orpc: {
+		applications: {
+			key: () => ["applications"],
+		},
+		documents: {
+			key: () => ["documents"],
+			list: {
+				queryOptions: () => ({
+					queryKey: ["documents", "list"],
+					queryFn: () => mocks.documents(),
+				}),
+			},
+		},
 		career: {
 			answers: {
 				list: {
@@ -110,6 +125,8 @@ beforeEach(() => {
 	mocks.reviewPacket.mockReset();
 	mocks.exportPacket.mockReset();
 	mocks.getLetter.mockReset();
+	mocks.copyForJob.mockReset().mockResolvedValue("res-copy");
+	mocks.documents.mockReset().mockResolvedValue([]);
 	mocks.downloadWithAnchor.mockReset();
 });
 
@@ -218,4 +235,33 @@ it("exports a merged Cover letter + resume PDF packet with letter pages followed
 	expect(downloadedBlob.type).toBe("application/pdf");
 	const mergedBytes = new Uint8Array(await downloadedBlob.arrayBuffer());
 	expect(await countPdfPages(mergedBytes)).toBe(3);
+});
+
+it("shows a missing-resume alert and one-click default copy action instead of hanging on Preparing review…", async () => {
+	const user = userEvent.setup();
+	mocks.documents.mockResolvedValue([
+		{ id: "res-default", type: "resume", name: "Ross Master", isDefault: true, isLocked: false },
+	]);
+
+	const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+	render(
+		<QueryClientProvider client={queryClient}>
+			<I18nProvider i18n={i18n}>
+				<ApplicationPacketPanel application={{ ...baseApplication, resumeId: null } as unknown as Application} />
+			</I18nProvider>
+		</QueryClientProvider>,
+	);
+
+	await user.click(screen.getByRole("button", { name: "Review packet" }));
+	expect(await screen.findByText("No resume selected")).toBeVisible();
+	expect(screen.queryByText("Preparing review…")).toBeNull();
+
+	const copyBtn = await screen.findByRole("button", { name: "Make a copy for this job" });
+	await user.click(copyBtn);
+	await waitFor(() =>
+		expect(mocks.copyForJob).toHaveBeenCalledWith({
+			resumeId: "res-default",
+			applicationId: "app-1",
+		}),
+	);
 });

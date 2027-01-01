@@ -4,15 +4,14 @@ import { ORPCError } from "@orpc/server";
 import { and, desc, eq, gt, ilike, inArray, not, notExists, or, sql, isNull } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import * as tables from "@reactive-resume/db/schema";
-import { env } from "@reactive-resume/env/server";
 import { canonicalOpportunityUrl } from "@reactive-resume/schema/applications/posting-url";
 import { careerProfileDataSchema } from "@reactive-resume/schema/career";
 import { rankJobPosting, postingEvidence, roleSynonyms } from "@reactive-resume/schema/job-feed-ranking";
 import { countryForTimeZone } from "@reactive-resume/utils/region";
 import { activeApplications } from "../applications/access";
+import { ensureApplicationDraftResume } from "../applications/draft-copy";
 import { findTrackedPosting } from "../applications/duplicates";
 import { ensureApplicationPipeline } from "../applications/lanes";
-import { inspectPosting } from "../applications/posting";
 import { matchPosting } from "../career/matching";
 import { lockUser } from "../documents/ownership";
 import { cachedRequest } from "../web-access/shared";
@@ -265,28 +264,7 @@ export const jobFeedService = {
 			const { careerService } = await import("../career/service");
 			return { ...(await careerService.trackOpportunity(userId, opportunityId)), created: !alreadyTracked };
 		}
-		if (env.DISCOVERY_ENABLED) {
-			const [stale] = await db.select().from(j).where(eq(j.id, jobPostingId));
-			if (stale && (!stale.lastCheckedAt || stale.lastCheckedAt.getTime() < Date.now() - 86_400_000)) {
-				try {
-					const checked = await inspectPosting(stale.applyUrl, {
-						userId,
-						connection: null,
-						signal: AbortSignal.timeout(15_000),
-					});
-					await db
-						.update(j)
-						.set({
-							availability: checked.availability,
-							...(checked.availability === "open" ? { lastCheckedAt: new Date() } : {}),
-						})
-						.where(eq(j.id, stale.id));
-				} catch {
-					await db.update(j).set({ availability: "unknown" }).where(eq(j.id, stale.id));
-				}
-			}
-		}
-		return await db.transaction(async (tx) => {
+		const saved = await db.transaction(async (tx) => {
 			await lockUser(tx, userId);
 			const [posting] = await tx.select().from(j).where(eq(j.id, jobPostingId));
 			if (!posting) throw new ORPCError("NOT_FOUND", { message: "Posting unavailable. Refresh the job feed." });
@@ -353,6 +331,8 @@ export const jobFeedService = {
 				);
 			return { applicationId: created.id, created: true };
 		});
+		await ensureApplicationDraftResume(userId, saved.applicationId);
+		return saved;
 	},
 	async dismiss(userId: string, jobPostingId: string) {
 		await reconcileAccountPostings(userId);

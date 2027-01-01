@@ -154,4 +154,39 @@ describe("modular excerpts schema & 1-page budget fitter", () => {
 			text: "applicant.observalabs.link/u/dougl/k7m9x2",
 		});
 	});
+
+	it("stays idempotent across re-exports and replaces prior Link Hub tokens when copying a copy", () => {
+		const fixture = buildFixtureResume();
+		const initialCustomFieldCount = fixture.basics.customFields.length;
+		fixture.basics.website = { url: "", label: "" };
+		const first = injectLinkHubIntoResume(fixture, {
+			url: "https://applicant.observalabs.link/u/dougl/token001",
+			displayText: "Portfolio & GitHub",
+			mode: "alongside",
+		});
+		expect(first.basics.website).toEqual({
+			url: "https://applicant.observalabs.link/u/dougl/token001",
+			label: "Portfolio & GitHub",
+		});
+		expect(first.basics.customFields).toHaveLength(initialCustomFieldCount);
+
+		const reexported = injectLinkHubIntoResume(first, {
+			url: "https://applicant.observalabs.link/u/dougl/token001",
+			displayText: "Portfolio & GitHub",
+			mode: "alongside",
+		});
+		expect(reexported.basics.website).toEqual(first.basics.website);
+		expect(reexported.basics.customFields).toHaveLength(initialCustomFieldCount);
+
+		const secondJobCopy = injectLinkHubIntoResume(first, {
+			url: "https://applicant.observalabs.link/u/dougl/token002",
+			displayText: "Portfolio & GitHub",
+			mode: "alongside",
+		});
+		expect(secondJobCopy.basics.website).toEqual({
+			url: "https://applicant.observalabs.link/u/dougl/token002",
+			label: "Portfolio & GitHub",
+		});
+		expect(secondJobCopy.basics.customFields).toHaveLength(initialCustomFieldCount);
+	});
 });

@@ -13,10 +13,14 @@ const fixture = vi.hoisted(() => ({
 	enabled: false,
 	searxng: undefined as string | undefined,
 	db: undefined as ReturnType<typeof drizzle> | undefined,
+	pool: undefined as Pool | undefined,
 }));
 vi.mock("@reactive-resume/db/client", () => ({
 	get db() {
 		return fixture.db;
+	},
+	getPool() {
+		return fixture.pool;
 	},
 }));
 vi.mock("@reactive-resume/env/server", async (importOriginal) => {
@@ -65,6 +69,7 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 		admin = new Pool({ connectionString: databaseUrl });
 		await admin.query(`CREATE SCHEMA ${schema}`);
 		pool = new Pool({ connectionString: databaseUrl, options: `-c search_path=${schema} -c statement_timeout=10000` });
+		fixture.pool = pool;
 		fixture.db = drizzle({ client: pool });
 		const root = new URL("../../../../../migrations/", import.meta.url);
 		for (const dir of (await readdir(root)).filter((name) => /^\d+_/.test(name)).sort()) {
@@ -172,6 +177,58 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 		expect(application?.laneId).toBeTruthy();
 		expect(await service.recommended("alice", { limit: 20 })).toHaveLength(0);
 		expect(await service.recommended("bob", { limit: 20 })).toHaveLength(1);
+	});
+	it("creates a single tailored resume copy with Link Hub tracking in basics on Tailor & draft", async () => {
+		const { resumeService } = await import("../resume/service");
+		const { defaultResumeData } = await import("@reactive-resume/schema/resume/default");
+		const baseId = await resumeService.create({
+			userId: "alice",
+			name: "Alice Master",
+			tags: ["systems"],
+			data: defaultResumeData,
+		});
+		await setProfile({ defaultResumeId: baseId });
+		await getDb().insert(tables.linkHub).values({
+			userId: "alice",
+			handle: "alice-dev",
+			displayName: "Alice",
+			enabled: true,
+			headerMode: "alongside",
+			linkLabel: "Alice Portfolio",
+		});
+		await sync.ingestJobPostingsBatch({ postings: [posting("databricks-role", { company: "Databricks" })] });
+		const [job] = await getDb().select().from(tables.jobPosting);
+		if (!job) throw new Error("Fixture job missing.");
+
+		const results = await Promise.all([
+			service.tailor("alice", job.id),
+			service.tailor("alice", job.id),
+			service.tailor("alice", job.id),
+		]);
+		expect(new Set(results.map((r) => r.applicationId)).size).toBe(1);
+		const applicationId = results[0]?.applicationId ?? "";
+
+		const [application] = await getDb()
+			.select()
+			.from(tables.application)
+			.where(eq(tables.application.id, applicationId));
+		expect(application?.resumeId).toBeTruthy();
+		expect(application?.resumeId).not.toBe(baseId);
+
+		const allResumes = await getDb().select().from(tables.resume).where(eq(tables.resume.userId, "alice"));
+		expect(allResumes).toHaveLength(2);
+
+		const copy = await resumeService.getById({ id: application?.resumeId ?? "", userId: "alice" });
+		expect(copy.name).toBe("Alice Master · Databricks");
+		expect(copy.applicationId).toBe(applicationId);
+
+		const [ref] = await getDb()
+			.select()
+			.from(tables.applicationRef)
+			.where(eq(tables.applicationRef.applicationId, applicationId));
+		expect(ref?.token).toBeTruthy();
+		expect(copy.data.basics.website.url).toContain(`/u/alice-dev/${ref?.token}`);
+		expect(copy.data.basics.website.label).toBe("Alice Portfolio");
 	});
 	it("preserves omitted discovery preferences in legacy full saves", () => {
 		const input = careerProfileLegacySaveSchema.parse({ targetRoles: ["Engineer"] });

@@ -2,7 +2,7 @@ import type { Application } from "@/features/applications/types";
 import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useId, useRef, useState } from "react";
 import { nextPreparationStep } from "@reactive-resume/schema/applications/preparation";
@@ -29,7 +29,7 @@ import { FileAttachmentField } from "@/features/applications/components/file-att
 import { useInvalidateApplications } from "@/features/applications/use-application-actions";
 import { useDocumentDownload } from "@/features/applications/use-document-download";
 import { toastError } from "@/libs/error-message";
-import { orpc } from "@/libs/orpc/client";
+import { client, orpc } from "@/libs/orpc/client";
 
 type PreparationProps = { application: Application; disabled: boolean };
 
@@ -42,6 +42,7 @@ export function Preparation({ application, disabled }: PreparationProps) {
 	const time = useCareerTime();
 	const now = useNow();
 	const openDialog = useDialogStore((state) => state.openDialog);
+	const queryClient = useQueryClient();
 	const invalidate = useInvalidateApplications();
 	const documents = useQuery(orpc.documents.list.queryOptions({ input: { trashed: false } }));
 	const connection = useDefaultProvider();
@@ -56,9 +57,23 @@ export function Preparation({ application, disabled }: PreparationProps) {
 		onSuccess: () => invalidate(application.id),
 		onError: (error) => toastError(error, t`Couldn't save that change. Try again.`),
 	});
+	const makeJobCopy = useMutation({
+		...(orpc.documents.copyForJob?.mutationOptions?.() ?? {
+			mutationFn: (input: { resumeId: string; applicationId: string }) => client.documents.copyForJob(input),
+		}),
+		onSuccess: async () => {
+			invalidate(application.id);
+			await Promise.all([
+				...(orpc.documents?.key ? [queryClient.invalidateQueries({ queryKey: orpc.documents.key() })] : []),
+				...(orpc.resume?.key ? [queryClient.invalidateQueries({ queryKey: orpc.resume.key() })] : []),
+				...(orpc.linkHub?.key ? [queryClient.invalidateQueries({ queryKey: orpc.linkHub.key() })] : []),
+			]);
+		},
+		onError: (error) => toastError(error, t`Couldn't copy the resume. Try again.`),
+	});
 	const next = nextPreparationStep(application, workspace.data, documents.data);
 	const editing = application.status === "saved" && next !== "submitted";
-	const busy = disabled || update.isPending;
+	const busy = disabled || update.isPending || makeJobCopy.isPending;
 	const copyResume = () =>
 		openDialog("document.new", {
 			...(documents.data?.some((document) => document.type === "resume") ? { step: "copy" as const } : {}),
@@ -244,6 +259,16 @@ export function Preparation({ application, disabled }: PreparationProps) {
 									</p>
 								</div>
 								<div className="flex items-center gap-3">
+									{fallback && !selected && (
+										<Button
+											variant="link"
+											disabled={busy}
+											className="touch-target relative h-auto p-0 text-sm/5 text-accent-text"
+											onClick={() => makeJobCopy.mutate({ resumeId: fallback.id, applicationId: application.id })}
+										>
+											<Trans>Make a copy</Trans>
+										</Button>
+									)}
 									{selected &&
 										document &&
 										(kind === "resume" ? (

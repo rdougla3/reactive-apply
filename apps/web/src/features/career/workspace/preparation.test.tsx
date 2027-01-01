@@ -9,6 +9,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 const mocks = vi.hoisted(() => ({
 	openDialog: vi.fn(),
 	update: vi.fn(),
+	copyForJob: vi.fn(),
 	documents: vi.fn(),
 	navigate: vi.fn(),
 }));
@@ -39,12 +40,23 @@ vi.mock("@/features/applications/use-document-download", () => ({
 	useDocumentDownload: () => ({ download: vi.fn(), downloadCombined: vi.fn(), downloading: null }),
 }));
 vi.mock("@/libs/orpc/client", () => ({
+	client: {
+		documents: {
+			copyForJob: (...args: unknown[]) => mocks.copyForJob(...args),
+		},
+	},
 	orpc: {
 		documents: {
+			key: () => ["documents"],
 			list: {
 				queryOptions: () => ({
 					queryKey: ["documents", "list"],
 					queryFn: () => mocks.documents(),
+				}),
+			},
+			copyForJob: {
+				mutationOptions: () => ({
+					mutationFn: mocks.copyForJob,
 				}),
 			},
 		},
@@ -96,6 +108,7 @@ beforeEach(() => {
 	i18n.loadAndActivate({ locale: "en-US", messages: {} });
 	mocks.openDialog.mockReset();
 	mocks.update.mockReset().mockResolvedValue(undefined);
+	mocks.copyForJob.mockReset().mockResolvedValue("res-copy");
 	mocks.navigate.mockReset();
 	mocks.documents.mockReset().mockResolvedValue([
 		{
@@ -169,8 +182,15 @@ it("shows the default base resume under What you'll send when the job has no res
 	renderPreparation({ ...baseApplication, status: "saved", resumeId: null } as unknown as Application);
 	expect(await screen.findByText("Resume · default · tailored as a copy for this job")).toBeVisible();
 	expect(screen.getByRole("combobox", { name: "Resume" })).toHaveTextContent("Base Resume");
-	// It is the base itself, so there is nothing to edit or clear here.
+	// It is the base itself, so there is nothing to edit directly; Make a copy creates the job's working copy.
 	expect(screen.queryByRole("link", { name: "Edit resume" })).toBeNull();
+	fireEvent.click(screen.getByRole("button", { name: "Make a copy" }));
+	await waitFor(() =>
+		expect(mocks.copyForJob).toHaveBeenCalledWith(
+			{ resumeId: "res-2", applicationId: "app-linear" },
+			expect.anything(),
+		),
+	);
 });
 
 it("prefers the application's own resume over the default", async () => {

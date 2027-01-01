@@ -159,6 +159,26 @@ export function scoreExcerptAgainstJob(
  * - `"alongside"` preserves existing links and adds/updates a dedicated Link Hub entry in `basics.customFields`
  *   (or `basics.website` if `website.url` is currently blank).
  */
+function sameLinkHubAddress(existingUrl: string, targetUrl: string): boolean {
+	if (existingUrl === targetUrl) return true;
+	try {
+		const a = new URL(existingUrl);
+		const b = new URL(targetUrl);
+		const aParts = a.pathname.split("/").filter(Boolean);
+		const bParts = b.pathname.split("/").filter(Boolean);
+		return (
+			a.origin === b.origin &&
+			aParts.length === 3 &&
+			bParts.length === 3 &&
+			aParts[0] === "u" &&
+			bParts[0] === "u" &&
+			aParts[1]?.toLowerCase() === bParts[1]?.toLowerCase()
+		);
+	} catch {
+		return false;
+	}
+}
+
 export function injectLinkHubIntoBasics(basics: Basics, hub: LinkHubHeaderInjection): Basics {
 	const next = structuredClone(basics);
 	const visibleLabel = hub.displayText?.trim() || hub.url.replace(/^https?:\/\//i, "");
@@ -170,7 +190,7 @@ export function injectLinkHubIntoBasics(basics: Basics, hub: LinkHubHeaderInject
 		return next;
 	}
 
-	if (!next.website.url.trim()) {
+	if (!next.website.url.trim() || sameLinkHubAddress(next.website.url.trim(), hub.url.trim())) {
 		next.website = { url: hub.url, label: visibleLabel };
 	} else {
 		next.customFields.push({

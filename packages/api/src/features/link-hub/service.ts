@@ -588,14 +588,38 @@ export const linkHubService = {
 					})
 					.where(eq(tables.applicationRef.token, existing.token));
 			} else {
-				await db.insert(tables.applicationRef).values({
-					token,
-					userId: options.userId,
-					applicationId: options.applicationId,
-					externalUrl: minted.url,
-					externalDisplayText: minted.displayText ?? null,
-					pinnedItemIds: options.pinnedItemIds ?? [],
-				});
+				const [inserted] = await db
+					.insert(tables.applicationRef)
+					.values({
+						token,
+						userId: options.userId,
+						applicationId: options.applicationId,
+						externalUrl: minted.url,
+						externalDisplayText: minted.displayText ?? null,
+						pinnedItemIds: options.pinnedItemIds ?? [],
+					})
+					.onConflictDoNothing({ target: [tables.applicationRef.userId, tables.applicationRef.applicationId] })
+					.returning({ token: tables.applicationRef.token });
+				if (!inserted) {
+					const [winner] = await db
+						.select()
+						.from(tables.applicationRef)
+						.where(
+							and(
+								eq(tables.applicationRef.userId, options.userId),
+								eq(tables.applicationRef.applicationId, options.applicationId),
+							),
+						)
+						.limit(1);
+					if (winner?.externalUrl) {
+						return {
+							token: winner.token,
+							url: winner.externalUrl,
+							displayText: configuredLabel ?? winner.externalDisplayText ?? undefined,
+							headerMode: provider.headerMode,
+						};
+					}
+				}
 			}
 
 			return {
@@ -625,15 +649,34 @@ export const linkHubService = {
 		}
 
 		const token = mintOpaqueRefToken(8);
-		await db.insert(tables.applicationRef).values({
-			token,
-			userId: options.userId,
-			applicationId: options.applicationId,
-			pinnedItemIds: options.pinnedItemIds ?? [],
-		});
+		const [inserted] = await db
+			.insert(tables.applicationRef)
+			.values({
+				token,
+				userId: options.userId,
+				applicationId: options.applicationId,
+				pinnedItemIds: options.pinnedItemIds ?? [],
+			})
+			.onConflictDoNothing({ target: [tables.applicationRef.userId, tables.applicationRef.applicationId] })
+			.returning({ token: tables.applicationRef.token });
+		const resolvedToken =
+			inserted?.token ??
+			(
+				await db
+					.select({ token: tables.applicationRef.token })
+					.from(tables.applicationRef)
+					.where(
+						and(
+							eq(tables.applicationRef.userId, options.userId),
+							eq(tables.applicationRef.applicationId, options.applicationId),
+						),
+					)
+					.limit(1)
+			)[0]?.token ??
+			token;
 		return {
-			token,
-			url: buildLinkHubUrl(hub.handle, token),
+			token: resolvedToken,
+			url: buildLinkHubUrl(hub.handle, resolvedToken),
 			...(hubLabel ? { displayText: hubLabel } : {}),
 			headerMode: hub.headerMode,
 		};
