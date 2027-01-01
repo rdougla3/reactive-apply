@@ -12,6 +12,11 @@ import { AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { latestOfferHints } from "@reactive-resume/schema/applications/next-step";
 import { applicationSentAt } from "@reactive-resume/schema/applications/outcomes";
+import {
+	selectRecentSavedApplications,
+	summarizeApplicationPipeline,
+	type TodayActiveStage,
+} from "@reactive-resume/schema/applications/today";
 import { upcomingApplicationEvents } from "@reactive-resume/schema/applications/upcoming";
 import { Button } from "@reactive-resume/ui/components/button";
 import { EmptyState } from "@reactive-resume/ui/components/empty-state";
@@ -19,14 +24,13 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { IconButton } from "@reactive-resume/ui/components/icon-button";
 import { Skeleton } from "@reactive-resume/ui/components/skeleton";
 import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
-import { isolate } from "@reactive-resume/utils/string";
+import { getInitials, isolate } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
 import { CareerLoadError } from "./load-state";
 import { MailEventContextMenu } from "./mail-classification-flag";
 import { useApplicationsNeedingAttention, useMailNeedsYou } from "./needs-you";
 import { ScheduleSheet } from "./schedule-sheet";
 import { CollapseRow, useCareerTime, useNow, withQueryUndo } from "./shared";
-import { DocumentThumb } from "@/components/calm/document-thumb";
 import { HeroCard } from "@/components/calm/hero-card";
 import { DateColumn, IconTile, List, ListRow, rowLinkClassName } from "@/components/calm/list-row";
 import { SectionHeading } from "@/components/calm/section-heading";
@@ -35,7 +39,6 @@ import { interviewCalendarAction } from "@/features/applications/calendar";
 import { interviewStepTitle } from "@/features/applications/next-step";
 import { applicationsListQueryOptions, savedOffersQueryOptions } from "@/features/applications/queries";
 import { useApplicationActions } from "@/features/applications/use-application-actions";
-import { DocumentStatusBadge } from "@/features/documents/document-status";
 import { DropToImport } from "@/features/documents/documents-page";
 import { formatEdited } from "@/features/documents/filter";
 import { useStartDocument } from "@/features/documents/use-start-document";
@@ -47,7 +50,6 @@ import { toastError } from "@/libs/error-message";
 import { client, orpc, prepareRpc } from "@/libs/orpc/client";
 
 type Notification = RouterOutput["career"]["notifications"][number];
-type DocumentSummary = RouterOutput["documents"]["list"][number];
 
 type TodayPageProps = { schedule: string | undefined; onScheduleChange: (schedule: string | undefined) => void };
 
@@ -83,10 +85,11 @@ function useStamp() {
 }
 
 /**
- * Today, the tile-based dashboard home:
- * 1. Today: Progressive initial setup tile + imminent interview hero + Needs you & Coming up tiles (or compact caught-up bar).
- * 2. Opportunities for you: Curated editorial role cards linking to Roles.
- * 3. In progress: Active applications stage breakdown tile + recent documents tile.
+ * Today, the dashboard home:
+ * 1. Combined date + active Applications pipeline row under Today, followed by progressive setup, imminent interview hero,
+ *    and Needs you & Coming up tiles (or compact caught-up bar).
+ * 2. Pick up where you left off: Tiled rows for your most recent saved applications.
+ * 3. Opportunities for you: Curated editorial role cards linking to Roles.
  */
 export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 	useShortcutsPage(t`Today`);
@@ -96,12 +99,10 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 	const now = useNow();
 	const queryClient = useQueryClient();
 	const notifications = useQuery(orpc.career.notifications.queryOptions({ input: {} }));
-	const documents = useQuery(orpc.documents.list.queryOptions({ input: { sort: "edited", limit: 2 } }));
 	const documentCounts = useQuery(
 		orpc.documents?.counts?.queryOptions?.() ?? {
 			queryKey: ["documents", "counts"],
-			queryFn: () => Promise.resolve(null),
-			enabled: false,
+			queryFn: () => Promise.resolve({ resume: 0, letter: 0, trash: 0, archive: 0 }),
 		},
 	);
 	const profile = useQuery(
@@ -156,29 +157,42 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 		/>
 	);
 
-	if (notifications.isError || documents.isError || applications.isError)
+	const dateSubline = (
+		<p className="min-w-0 text-sm text-ink-3">
+			{i18n.date(now, { weekday: "long", day: "numeric", month: "long", timeZone })}
+			<TodayTimezoneNote />
+		</p>
+	);
+
+	if (notifications.isError || documentCounts.isError || applications.isError)
 		return (
-			<div className="pt-5">
-				<CareerLoadError
-					onRetry={() => {
-						void notifications.refetch();
-						void documents.refetch();
-						void applications.refetch();
-					}}
-				/>
-				{sheet}
-			</div>
-		);
-	if (!notifications.data || !documents.data || !applications.data)
-		return (
-			<div className="flex flex-col gap-5 pt-5">
-				<Skeleton className="h-44 rounded-xl" />
-				<div className="grid gap-5 xl:grid-cols-12">
-					<Skeleton className="h-56 rounded-xl xl:col-span-7" />
-					<Skeleton className="h-56 rounded-xl xl:col-span-5" />
+			<>
+				<div className="pt-0.5">{dateSubline}</div>
+				<div className="pt-5">
+					<CareerLoadError
+						onRetry={() => {
+							void notifications.refetch();
+							void documentCounts.refetch();
+							void applications.refetch();
+						}}
+					/>
+					{sheet}
 				</div>
-				{sheet}
-			</div>
+			</>
+		);
+	if (!notifications.data || !documentCounts.data || !applications.data)
+		return (
+			<>
+				<div className="pt-0.5">{dateSubline}</div>
+				<div className="flex flex-col gap-5 pt-5">
+					<Skeleton className="h-44 rounded-xl" />
+					<div className="grid gap-5 xl:grid-cols-12">
+						<Skeleton className="h-56 rounded-xl xl:col-span-7" />
+						<Skeleton className="h-56 rounded-xl xl:col-span-5" />
+					</div>
+					{sheet}
+				</div>
+			</>
 		);
 
 	const isUnread = (row: Notification) => !row.readAt && !pending.includes(row.id);
@@ -186,7 +200,7 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 	const visibleNotices = showRead ? notifications.data.filter((row) => !pending.includes(row.id)) : unread;
 	const readCount = notifications.data.length - unread.length;
 
-	const resumeCount = documentCounts.data?.resume ?? documents.data.filter((doc) => doc.type === "resume").length;
+	const resumeCount = documentCounts.data.resume;
 	const hasMailConnected = (mail.connections.data?.length ?? 0) > 0;
 	const hasSavedJob = applications.data.length > 0;
 	const hasPreferences = Boolean(
@@ -196,7 +210,7 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 			profile.data.maxOfficeDays !== null ||
 			profile.data.minBase.amount !== null),
 	);
-	const showInProgress = applications.data.length > 0 || documents.data.length > 0;
+	const showPickUp = resumeCount > 0 || applications.data.length > 0;
 	const setupShowsMailLink = resumeCount === 0 || (!setupDismissed && !hasMailConnected);
 
 	// Select the next imminent interview (<= 7 days) once so InterviewHero and ComingUp never duplicate it.
@@ -235,6 +249,11 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 
 	return (
 		<>
+			<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-1">
+				{dateSubline}
+				{!isFirstRunQuiet && <ApplicationsPipelineRow applications={applications.data} />}
+			</div>
+
 			<InitialSetupTile
 				resumeCount={resumeCount}
 				hasMailConnected={hasMailConnected}
@@ -284,26 +303,9 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 				</div>
 			)}
 
-			<OpportunitiesSection hideWhenEmpty={resumeCount === 0} />
+			{showPickUp && <PickUpSection applications={applications.data} now={now} />}
 
-			{showInProgress && (
-				<section aria-labelledby="in-progress-heading">
-					<SectionHeading id="in-progress-heading">
-						<Trans>In progress</Trans>
-					</SectionHeading>
-					<p className="-mt-1 pb-4 text-sm text-ink-3">
-						<Trans>Active applications across your pipeline and the documents you edited most recently.</Trans>
-					</p>
-					<div className="grid items-stretch gap-5 xl:grid-cols-12">
-						<div className="min-w-0 xl:col-span-5">
-							<ApplicationsPipelineTile applications={applications.data} />
-						</div>
-						<div className="min-w-0 xl:col-span-7">
-							<PickUpTile documents={documents.data} />
-						</div>
-					</div>
-				</section>
-			)}
+			<OpportunitiesSection hideWhenEmpty={resumeCount === 0} />
 
 			{sheet}
 		</>
@@ -1052,7 +1054,7 @@ export function NeedsYou({
 						data-testid="needs-you-scroll"
 						className={cn(
 							"-mx-3 scroll-py-3 overflow-x-hidden overflow-y-auto px-3",
-							tile ? "calm-surface-scroll max-h-[min(38rem,68svh)]" : "calm-scroll max-h-[38rem]",
+							tile ? "calm-surface-scroll max-h-[min(18rem,34svh)]" : "calm-scroll max-h-[18rem]",
 						)}
 					>
 						<List>
@@ -1563,11 +1565,11 @@ export function ComingUp({
 	);
 }
 
-// ---- In progress Chapter: Applications Pipeline Tile + Recent Documents Tile ----
+// ---- Applications Pipeline Full Row (Today / Needs you section) & Pick up where you left off (Recent Saved Applications) ----
 
 type ApplicationStatus = ApplicationSummary["status"];
 
-const ACTIVE_STAGES: { status: Exclude<ApplicationStatus, "closed">; label: () => string }[] = [
+const ACTIVE_STAGES: { status: TodayActiveStage; label: () => string }[] = [
 	{ status: "saved", label: () => t`Saved` },
 	{ status: "applied", label: () => t`Applied` },
 	{ status: "screening", label: () => t`Screening` },
@@ -1575,113 +1577,134 @@ const ACTIVE_STAGES: { status: Exclude<ApplicationStatus, "closed">; label: () =
 	{ status: "offer", label: () => t`Offer` },
 ];
 
-function ApplicationsPipelineTile({ applications }: { applications: ApplicationSummary[] }) {
-	const counts = new Map<ApplicationStatus, number>();
-	for (const app of applications) {
-		counts.set(app.status, (counts.get(app.status) ?? 0) + 1);
-	}
-	const activeTotal = ACTIVE_STAGES.reduce((sum, stage) => sum + (counts.get(stage.status) ?? 0), 0);
+type ApplicationsPipelineRowProps = {
+	applications: ApplicationSummary[];
+};
+
+export function ApplicationsPipelineRow({ applications }: ApplicationsPipelineRowProps) {
+	const { activeTotal, counts } = summarizeApplicationPipeline(applications);
 
 	return (
-		<section
-			aria-labelledby="applications-tile-heading"
-			className="flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-5"
+		<div
+			role="group"
+			aria-label={t`Applications`}
+			data-testid="today-applications-row"
+			className="flex min-w-0 flex-wrap items-center gap-1.5"
 		>
-			<div>
-				<div className="flex items-baseline justify-between gap-2">
-					<h3 id="applications-tile-heading" className="t-section-heading text-ink">
-						<Trans>Applications</Trans>
-					</h3>
+			<span className="me-1 text-xs text-ink-3">
+				<span className="font-mono font-medium text-ink-2">{i18n.number(activeTotal)}</span>{" "}
+				<Trans>active in pipeline</Trans>
+			</span>
+			{ACTIVE_STAGES.map(({ status, label }) => {
+				const stageCount = counts[status];
+				return (
 					<Link
+						key={status}
 						to="/dashboard/applications"
-						className="touch-target relative text-sm font-medium text-accent-text hover:underline"
+						search={{ stage: status }}
+						className={cn(
+							"touch-target relative inline-flex items-center gap-1.5 rounded-sm border border-line bg-surface px-2 py-0.5 text-xs text-ink-2 transition-colors duration-quick hover:border-line-2 hover:text-ink",
+							stageCount === 0 && "opacity-60",
+						)}
 					>
-						<Trans>Open board</Trans>
+						<StageDot status={status}>{null}</StageDot>
+						<span>{label()}</span>
+						<span className="font-mono text-ink-3">{i18n.number(stageCount)}</span>
 					</Link>
-				</div>
-
-				<div className="mt-3 flex items-baseline gap-2">
-					<span className="t-big-number text-ink">{i18n.number(activeTotal)}</span>
-					<span className="text-sm text-ink-3">
-						<Trans>active in pipeline</Trans>
-					</span>
-				</div>
-			</div>
-
-			<div className="mt-4 flex flex-wrap gap-1.5">
-				{ACTIVE_STAGES.map(({ status, label }) => {
-					const stageCount = counts.get(status) ?? 0;
-					return (
-						<Link
-							key={status}
-							to="/dashboard/applications"
-							search={{ stage: status }}
-							className={cn(
-								"touch-target relative inline-flex items-center gap-1.5 rounded-sm border border-line bg-bg px-2.5 py-1 text-xs text-ink-2 transition-colors duration-quick hover:border-line-2 hover:text-ink",
-								stageCount === 0 && "opacity-60",
-							)}
-						>
-							<StageDot status={status}>{null}</StageDot>
-							<span>{label()}</span>
-							<span className="font-mono text-ink-3">{i18n.number(stageCount)}</span>
-						</Link>
-					);
-				})}
-			</div>
-		</section>
+				);
+			})}
+		</div>
 	);
 }
 
-function PickUpTile({ documents }: { documents: DocumentSummary[] }) {
-	return (
-		<section
-			aria-labelledby="pick-up"
-			className="flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-5"
-		>
-			<div>
-				<div className="flex items-baseline justify-between gap-2 pb-2">
-					<h3 id="pick-up" className="t-section-heading text-ink">
-						<Trans>Pick up where you left off</Trans>
-					</h3>
-					<Link
-						to="/dashboard/documents"
-						className="touch-target relative text-sm font-medium text-accent-text hover:underline"
-					>
-						<Trans>All documents</Trans>
-					</Link>
-				</div>
+type PickUpSectionProps = {
+	applications: ApplicationSummary[];
+	now: Date;
+};
 
-				{documents.length === 0 ? (
-					<p className="pt-2 text-sm text-ink-3">
-						<Trans>Your most recently edited resumes and cover letters appear here.</Trans>
-					</p>
-				) : (
-					<List>
-						{documents.map((document) => {
-							const edited = formatEdited(document.editedAt, i18n.locale);
-							return (
-								<ListRow
-									key={`${document.type}:${document.id}`}
-									leading={<DocumentThumb kind={document.type} />}
-									title={isolate(document.name)}
-									subtitle={
-										document.type === "resume" ? t`Resume · edited ${edited}` : t`Cover letter · edited ${edited}`
-									}
-									value={<DocumentStatusBadge document={document} />}
-									caret
-									render={
-										document.type === "resume" ? (
-											<Link to="/builder/$resumeId" params={{ resumeId: document.id }} />
-										) : (
-											<Link to="/builder/letter/$coverLetterId" params={{ coverLetterId: document.id }} />
-										)
-									}
-								/>
-							);
-						})}
-					</List>
-				)}
-			</div>
+export function PickUpSection({ applications, now }: PickUpSectionProps) {
+	const { items: recentSaved, totalSaved } = selectRecentSavedApplications(applications, 3);
+
+	return (
+		<section aria-labelledby="pick-up">
+			<SectionHeading
+				id="pick-up"
+				note={totalSaved > 0 ? i18n.number(totalSaved) : undefined}
+				action={
+					<Link
+						to="/dashboard/applications"
+						search={totalSaved > 0 ? { drafts: true } : undefined}
+						className="inline-flex items-center gap-1 hover:underline"
+					>
+						<Trans>All applications</Trans>
+						<Icon name="arrow-right" size={15} />
+					</Link>
+				}
+			>
+				<Trans>Pick up where you left off</Trans>
+			</SectionHeading>
+			<p className="-mt-1 pb-4 text-sm text-ink-3">
+				<Trans>Your most recent saved applications, ready to tailor and submit.</Trans>
+			</p>
+
+			{recentSaved.length === 0 ? (
+				<div className="rounded-xl border border-line bg-surface px-5 py-2">
+					<EmptyState
+						variant="compact"
+						title={<Trans>No saved applications</Trans>}
+						description={<Trans>Jobs you save or start tailoring appear here until you apply.</Trans>}
+						action={
+							<Button
+								size="sm"
+								variant="secondary"
+								nativeButton={false}
+								render={<Link to="/dashboard/applications" search={{ create: true }} />}
+							>
+								<Trans>Save a job</Trans>
+							</Button>
+						}
+					/>
+				</div>
+			) : (
+				<div
+					data-testid="pickup-scroll"
+					className="calm-scroll flex max-h-[min(15.5rem,30svh)] flex-col gap-2.5 overflow-x-hidden overflow-y-auto"
+				>
+					{recentSaved.map((application) => {
+						const edited = formatEdited(application.updatedAt, i18n.locale, now.getTime());
+						const subtitle = [
+							isolate(application.role),
+							application.location ? isolate(application.location) : null,
+							t`Saved ${edited}`,
+						]
+							.filter(Boolean)
+							.join(" · ");
+
+						return (
+							<Link
+								key={application.id}
+								to="/dashboard/applications/$applicationId/{-$tab}"
+								params={{ applicationId: application.id, tab: "apply" }}
+								className="group flex min-w-0 items-center gap-3.5 rounded-xl border border-line bg-surface px-4 py-3 transition-colors duration-quick hover:border-line-2"
+							>
+								<IconTile aria-hidden="true">{getInitials(application.company)}</IconTile>
+								<span className="flex min-w-0 flex-1 flex-col gap-px">
+									<span className="truncate t-row-title text-ink">{isolate(application.company)}</span>
+									<span title={subtitle} className="truncate text-[13px]/[18px] text-ink-3">
+										{subtitle}
+									</span>
+								</span>
+								<span className="flex shrink-0 items-center gap-2.5">
+									<StageDot status="saved" className="text-[13px]/[18px] text-ink-3">
+										<Trans>Saved</Trans>
+									</StageDot>
+									<Icon name="caret-right" size={18} className="text-ink-3" />
+								</span>
+							</Link>
+						);
+					})}
+				</div>
+			)}
 		</section>
 	);
 }

@@ -1082,6 +1082,10 @@ msgstr "Alex Morgan · Nhà thiết kế sản phẩm · Lisbon"
 msgid "All"
 msgstr "Tất cả"
 
+#: src/features/today/screen.tsx
+msgid "All applications"
+msgstr "Tất cả hồ sơ ứng tuyển"
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "All day"
 msgstr "Cả ngày"
@@ -1248,7 +1252,6 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
-#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "Hồ sơ ứng tuyển"
 
@@ -4168,10 +4171,6 @@ msgstr "Cải thiện…"
 msgid "in {days} days"
 msgstr "sau {days} ngày"
 
-#: src/features/today/screen.tsx
-msgid "In progress"
-msgstr "Đang tiến hành"
-
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "Ở giai đoạn Lời đề nghị, chưa thêm điều khoản"
@@ -4339,6 +4338,10 @@ msgstr "Tìm việc"
 
 #: src/features/documents/actions.tsx
 msgid "Jobs with no resume start from a copy of it. Replaces the current default."
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Jobs you save or start tailoring appear here until you apply."
 msgstr ""
 
 #: src/features/builder/download/download-screen.tsx
@@ -5890,10 +5893,6 @@ msgstr "Mở một CV không khóa trước."
 msgid "Open application"
 msgstr "Mở hồ sơ ứng tuyển"
 
-#: src/features/today/screen.tsx
-msgid "Open board"
-msgstr ""
-
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
@@ -7295,8 +7294,10 @@ msgstr "Đã lưu · gửi đội tuyển dụng tại {0}"
 
 #. placeholder {0}: dayMonth(new Date(app.createdAt), zone)
 #. placeholder {0}: dayMonth(savedOn, zone)
+#. placeholder {0}: format(new Date(app.updatedAt), { day: "numeric", month: "short" })
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Saved {0}"
 msgstr "Đã lưu {0}"
 

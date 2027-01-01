@@ -1082,6 +1082,10 @@ msgstr "Alex Morgan · ಉತ್ಪನ್ನ ವಿನ್ಯಾಸಕ · Lisbon"
 msgid "All"
 msgstr "ಎಲ್ಲಾ"
 
+#: src/features/today/screen.tsx
+msgid "All applications"
+msgstr "ಎಲ್ಲಾ ಅರ್ಜಿಗಳು"
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "All day"
 msgstr "ಇಡೀ ದಿನ"
@@ -1248,7 +1252,6 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
-#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "ಅರ್ಜಿಗಳು"
 
@@ -4168,10 +4171,6 @@ msgstr "ಸುಧಾರಿಸುತ್ತಿದೆ..."
 msgid "in {days} days"
 msgstr "{days} ದಿನಗಳಲ್ಲಿ"
 
-#: src/features/today/screen.tsx
-msgid "In progress"
-msgstr "ಪ್ರಗತಿಯಲ್ಲಿದೆ"
-
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "ಆಫರ್ ಹಂತದಲ್ಲಿ, ಷರತ್ತುಗಳನ್ನು ಸೇರಿಸಿಲ್ಲ"
@@ -4339,6 +4338,10 @@ msgstr "ಉದ್ಯೋಗ ಹುಡುಕಾಟ"
 
 #: src/features/documents/actions.tsx
 msgid "Jobs with no resume start from a copy of it. Replaces the current default."
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Jobs you save or start tailoring appear here until you apply."
 msgstr ""
 
 #: src/features/builder/download/download-screen.tsx
@@ -5890,10 +5893,6 @@ msgstr "ಮೊದಲು ಅನ್‌ಲಾಕ್ ಆದ ರೆಸ್ಯೂಮೆ
 msgid "Open application"
 msgstr "ಅರ್ಜಿ ತೆರೆಯಿರಿ"
 
-#: src/features/today/screen.tsx
-msgid "Open board"
-msgstr ""
-
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
@@ -7295,8 +7294,10 @@ msgstr "ಉಳಿಸಲಾಗಿದೆ · {0} ನೇಮಕಾತಿ ತಂಡಕ
 
 #. placeholder {0}: dayMonth(new Date(app.createdAt), zone)
 #. placeholder {0}: dayMonth(savedOn, zone)
+#. placeholder {0}: format(new Date(app.updatedAt), { day: "numeric", month: "short" })
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Saved {0}"
 msgstr "{0} ಉಳಿಸಲಾಗಿದೆ"
 

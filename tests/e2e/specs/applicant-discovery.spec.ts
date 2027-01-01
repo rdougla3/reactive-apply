@@ -103,7 +103,8 @@ test("new accounts can triage mail on Today, explore postings in Roles, and open
 		// Confirm unmatched receipt in Needs you.
 		await page.getByRole("button", { name: "Add as applied" }).click();
 		await expect(page.getByRole("button", { name: "Add as applied" })).toHaveCount(0);
-		await expect(page.getByRole("region", { name: "In progress" })).toBeVisible();
+		await expect(page.getByTestId("today-applications-row")).toBeVisible();
+		await expect(page.getByRole("region", { name: "Pick up where you left off" })).toBeVisible();
 
 		// View posting from Today's Opportunity Card navigates to Roles with the job focused & expanded.
 		await opportunities.getByRole("link", { name: "View posting" }).first().click();

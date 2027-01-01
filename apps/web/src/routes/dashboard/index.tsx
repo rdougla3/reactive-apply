@@ -1,13 +1,13 @@
 import { t } from "@lingui/core/macro";
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { legacyDocumentsSearch } from "./-documents-search";
 import { Page, PageBody, RootHeader } from "@/components/calm/page";
 import { PhoneHeaderActions } from "@/components/layout/phone-header-actions";
 import { applicationsListQueryOptions } from "@/features/applications/queries";
 import { useOverlayHistory } from "@/features/career/hooks";
-import { useCareerTime, useNow, ZoneNamedOnPage } from "@/features/career/shared";
-import { TodayPage, TodayTimezoneNote } from "@/features/career/today";
+import { ZoneNamedOnPage } from "@/features/career/shared";
+import { TodayPage } from "@/features/career/today";
 import { orpc } from "@/libs/orpc/client";
 import { getPageTitle } from "@/libs/seo";
 
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/dashboard/")({
 	loader: async ({ context }) => {
 		const queries = [
 			context.queryClient.ensureQueryData(orpc.career.notifications.queryOptions({ input: {} })),
-			context.queryClient.ensureQueryData(orpc.documents.list.queryOptions({ input: { sort: "edited", limit: 2 } })),
+			context.queryClient.ensureQueryData(orpc.documents.counts.queryOptions()),
 			context.queryClient.ensureQueryData(applicationsListQueryOptions()),
 			...(orpc.jobFeed?.recommended
 				? [context.queryClient.ensureQueryData(orpc.jobFeed.recommended.queryOptions({ input: { limit: 6 } }))]
@@ -45,12 +45,9 @@ export const Route = createFileRoute("/dashboard/")({
 });
 
 function RouteComponent() {
-	const { i18n } = useLingui();
 	const { schedule } = Route.useSearch();
 	const navigate = Route.useNavigate();
 	const overlay = useOverlayHistory();
-	const { timeZone } = useCareerTime();
-	const now = useNow();
 	const onScheduleChange = (next: string | undefined) => {
 		if (!next) return overlay.close(() => void navigate({ search: {}, replace: true }));
 		if (!schedule) overlay.open();
@@ -60,16 +57,7 @@ function RouteComponent() {
 	return (
 		<Page>
 			<PageBody>
-				<RootHeader
-					title={<Trans>Today</Trans>}
-					subtitle={
-						<>
-							{i18n.date(now, { weekday: "long", day: "numeric", month: "long", timeZone })}
-							<TodayTimezoneNote />
-						</>
-					}
-					actions={<PhoneHeaderActions />}
-				/>
+				<RootHeader title={<Trans>Today</Trans>} actions={<PhoneHeaderActions />} />
 				<ZoneNamedOnPage>
 					<TodayPage schedule={schedule} onScheduleChange={onScheduleChange} />
 				</ZoneNamedOnPage>

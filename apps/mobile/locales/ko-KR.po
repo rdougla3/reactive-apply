@@ -1082,6 +1082,10 @@ msgstr "Alex Morgan · 제품 디자이너 · Lisbon"
 msgid "All"
 msgstr "모두"
 
+#: src/features/today/screen.tsx
+msgid "All applications"
+msgstr "모든 지원 내역"
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "All day"
 msgstr "종일"
@@ -1248,7 +1252,6 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
-#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "지원 목록"
 
@@ -4168,10 +4171,6 @@ msgstr "개선 중…"
 msgid "in {days} days"
 msgstr "{days}일 후"
 
-#: src/features/today/screen.tsx
-msgid "In progress"
-msgstr "진행 중"
-
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "오퍼 단계, 조건 미입력"
@@ -4339,6 +4338,10 @@ msgstr "구직"
 
 #: src/features/documents/actions.tsx
 msgid "Jobs with no resume start from a copy of it. Replaces the current default."
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Jobs you save or start tailoring appear here until you apply."
 msgstr ""
 
 #: src/features/builder/download/download-screen.tsx
@@ -5890,10 +5893,6 @@ msgstr "먼저 잠금 해제된 이력서를 여세요."
 msgid "Open application"
 msgstr "지원 내역 열기"
 
-#: src/features/today/screen.tsx
-msgid "Open board"
-msgstr ""
-
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
@@ -7295,8 +7294,10 @@ msgstr "저장됨 · {0} 채용 팀에"
 
 #. placeholder {0}: dayMonth(new Date(app.createdAt), zone)
 #. placeholder {0}: dayMonth(savedOn, zone)
+#. placeholder {0}: format(new Date(app.updatedAt), { day: "numeric", month: "short" })
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Saved {0}"
 msgstr "{0} 저장됨"
 
