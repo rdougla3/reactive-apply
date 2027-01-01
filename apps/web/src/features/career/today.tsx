@@ -395,7 +395,7 @@ function CaughtUpStrip({
 }
 
 /** "times in Lisbon · this device is on Berlin time · Use Berlin time": said once, under the date, when they differ. */
-export function TodayTimezoneNote() {
+function TodayTimezoneNote() {
 	const { timeZone, deviceTimeZone } = useCareerTime();
 	const save = useSaveTimezone();
 	const [saving, setSaving] = useState(false);
