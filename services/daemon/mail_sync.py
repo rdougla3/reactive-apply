@@ -278,6 +278,7 @@ def _resolve_with_optional_tiebreak(
             known_companies=known_companies,
         )
         tb_class = tb.get("classification")
+        tb_conf = int(tb.get("confidence") or 0)
         if tb.get("available") and tb_class in {
             "application_received",
             "rejection",
@@ -286,17 +287,41 @@ def _resolve_with_optional_tiebreak(
             "interview_invite",
             "ignore",
         }:
+            if tb_class == "ignore" or tb_conf < 70:
+                return ClassificationResult(
+                    classification="ignore",
+                    detected_company=None,
+                    detected_role=None,
+                    sender_domain=result.sender_domain,
+                    summary=None,
+                    confidence=tb_conf or result.confidence,
+                    needs_tiebreak=False,
+                )
             return ClassificationResult(
                 classification=tb_class,
                 detected_company=tb.get("company") or result.detected_company,
                 detected_role=tb.get("role") or result.detected_role,
                 sender_domain=result.sender_domain,
                 summary=tb.get("summary") or result.summary,
-                confidence=int(tb.get("confidence") or result.confidence),
+                confidence=tb_conf or result.confidence,
                 needs_tiebreak=False,
+                stage="workers_ai_tiebreak",
+                rule_id="workers_ai_tiebreak",
             )
     except Exception:
         pass
+
+    # When Workers AI tie-break is unavailable (e.g. Node/Docker runtime), never emit uncertain Stage-2 guesses.
+    if result.classification == "ignore" or result.confidence < 78:
+        return ClassificationResult(
+            classification="ignore",
+            detected_company=None,
+            detected_role=None,
+            sender_domain=result.sender_domain,
+            summary=None,
+            confidence=result.confidence,
+            needs_tiebreak=False,
+        )
     return result
 
 
@@ -343,11 +368,23 @@ def _parse_oauth_token_error(exc: urllib.error.HTTPError) -> tuple[bool, str]:
     return is_revoked, f"Gmail token refresh failed ({detail})"
 
 
+SKIPPED_GMAIL_LABELS = frozenset(
+    {
+        "DRAFT",
+        "SPAM",
+        "TRASH",
+        "CATEGORY_PROMOTIONS",
+        "CATEGORY_SOCIAL",
+        "CATEGORY_FORUMS",
+    }
+)
+
+
 def _should_skip_gmail_labels(label_ids: list[str] | None) -> bool:
     if not label_ids:
         return False
     labels = {str(label).upper() for label in label_ids}
-    if "DRAFT" in labels:
+    if labels & SKIPPED_GMAIL_LABELS:
         return True
     if "SENT" in labels and "INBOX" not in labels:
         return True
@@ -510,6 +547,7 @@ def sync_gmail_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient)
         header_map = {str(h.get("name", "")).lower(): str(h.get("value", "")) for h in headers_list}
         subject = header_map.get("subject", "")
         from_hdr = header_map.get("from", "")
+        list_id_hdr = header_map.get("list-id", "")
         rfc_message_id = normalize_rfc_message_id(header_map.get("message-id"))
         thread_id = str(msg_json.get("threadId") or "").strip() or None
         inbox_url = build_gmail_inbox_url(mailbox_email, thread_id, msg_id, rfc_message_id)
@@ -525,6 +563,7 @@ def sync_gmail_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient)
             subject=subject,
             body_text=body_text,
             known_companies=known_companies,
+            list_id=list_id_hdr,
         )
         classified = _resolve_with_optional_tiebreak(
             classified,
@@ -545,6 +584,8 @@ def sync_gmail_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient)
                 "detectedCompany": classified.detected_company,
                 "detectedRole": classified.detected_role,
                 "senderDomain": classified.sender_domain,
+                "classifierStage": classified.stage,
+                "classifierRuleId": classified.rule_id,
                 "summary": classified.summary,
                 "confidence": classified.confidence,
                 "receivedAtIso": received_iso,
@@ -605,6 +646,7 @@ def sync_imap_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient) 
             parsed = email.message_from_bytes(raw_bytes)
             subject = _decode_mime_header(parsed.get("Subject"))
             from_hdr = _decode_mime_header(parsed.get("From"))
+            list_id_hdr = _decode_mime_header(parsed.get("List-Id"))
             rfc_message_id = normalize_rfc_message_id(parsed.get("Message-ID"))
             inbox_url = build_imap_inbox_url(host, mailbox_email, rfc_message_id)
             date_tuple = email.utils.parsedate_to_datetime(parsed.get("Date") or "") if parsed.get("Date") else None
@@ -654,6 +696,7 @@ def sync_imap_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient) 
                 subject=subject,
                 body_text=body_text,
                 known_companies=known_companies,
+                list_id=list_id_hdr,
             )
             classified = _resolve_with_optional_tiebreak(
                 classified,
@@ -674,6 +717,8 @@ def sync_imap_mailbox(mailbox: dict[str, Any], worker_client: WorkerSyncClient) 
                     "detectedCompany": classified.detected_company,
                     "detectedRole": classified.detected_role,
                     "senderDomain": classified.sender_domain,
+                    "classifierStage": classified.stage,
+                    "classifierRuleId": classified.rule_id,
                     "summary": classified.summary,
                     "confidence": classified.confidence,
                     "receivedAtIso": received_dt.isoformat(),
