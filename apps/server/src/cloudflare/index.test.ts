@@ -48,6 +48,7 @@ vi.mock("@formepdf/core/pkg-web/forme_bg.wasm", () => ({ default: new Uint8Array
 vi.mock("@formepdf/core/worker", () => ({ init: mocks.wasm }));
 vi.mock("@reactive-resume/auth/config", () => ({ initializeAuth: mocks.auth }));
 vi.mock("@reactive-resume/api/features/career/jobs", () => ({ runCareerJobs: mocks.run }));
+vi.mock("@reactive-resume/api/features/job-feed", () => ({ configureJobFeedBackgroundLifetime: vi.fn() }));
 vi.mock("@reactive-resume/api/features/storage/cleanup", () => ({
 	runStorageCleanup: mocks.cleanup,
 	reportStorageCleanupSummary: vi.fn(),

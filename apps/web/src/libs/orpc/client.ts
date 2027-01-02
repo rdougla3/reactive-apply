@@ -21,6 +21,7 @@ export type ClientContext = {
 	defer?: DeferredFetch;
 	accountId?: string;
 	bound?: boolean;
+	noKeepalive?: boolean;
 	aiDestination?: string;
 	webDestination?: string;
 	nativeSearchFallback?: boolean;
@@ -44,9 +45,10 @@ export const client: RouterClient<typeof router, ClientContext> = createORPCClie
 			new BatchLinkPlugin<ClientContext>({
 				mode: "streaming",
 				groups: [{ condition: () => true, context: {} }],
-				// A consent-scoped AI call and an explicitly bound call must each keep their own request envelope.
-				exclude: ({ context }) =>
+				// A consent-scoped AI call, an explicitly bound call, and ranked job-feed reads each keep their own envelope.
+				exclude: ({ context, path }) =>
 					context.bound === true ||
+					(path[0] === "jobFeed" && path[1] === "recommended") ||
 					Boolean(context.defer || context.aiDestination || context.webDestination || context.nativeSearchFallback),
 			}),
 		],
@@ -56,9 +58,15 @@ export const client: RouterClient<typeof router, ClientContext> = createORPCClie
 			(options) => {
 				const bound = options.context.accountId !== undefined;
 				const accountId = options.context.accountId ?? getAccountId() ?? undefined;
+				const noKeepalive =
+					options.context.noKeepalive ?? (options.path[0] === "jobFeed" && options.path[1] === "recommended");
 				return options.next({
 					...options,
-					context: accountId ? { ...options.context, accountId, ...(bound ? { bound: true } : {}) } : options.context,
+					context: {
+						...options.context,
+						...(accountId ? { accountId, ...(bound ? { bound: true } : {}) } : {}),
+						...(noKeepalive ? { noKeepalive: true } : {}),
+					},
 				});
 			},
 			async (options) => {

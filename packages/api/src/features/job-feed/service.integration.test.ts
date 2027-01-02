@@ -629,6 +629,56 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 		expect(await service.recommended("bob", { limit: 20 })).toHaveLength(1);
 	});
 
+	it("shares the ranked SWR cache across Today and Roles limits, overlays seen/dismissed live, and serves stale during refresh", async () => {
+		await setProfile({
+			targetRoles: ["Platform Engineer"],
+			maxOfficeDays: 0,
+		});
+		await sync.ingestJobPostingsBatch({
+			postings: [
+				posting("swr-1", { title: "Senior Platform Engineer", company: "Alpha" }),
+				posting("swr-2", { title: "Platform Engineer", company: "Beta" }),
+			],
+		});
+
+		const todaySlice = await service.recommended("alice", { limit: 1 });
+		expect(todaySlice).toHaveLength(1);
+		expect(todaySlice[0]?.unseen).toBe(true);
+
+		// Roles (limit: 30) reuses the exact same ranked cache row populated by Today (limit: 1).
+		const rankedRowsBefore = (await getDb().select().from(tables.discoveryCache)).filter((row) =>
+			row.key.startsWith("job-feed-ranked-v2:"),
+		);
+		expect(rankedRowsBefore).toHaveLength(1);
+
+		const rolesSlice = await service.recommended("alice", { limit: 30 });
+		expect(rolesSlice).toHaveLength(2);
+		const rankedRowsAfter = (await getDb().select().from(tables.discoveryCache)).filter((row) =>
+			row.key.startsWith("job-feed-ranked-v2:"),
+		);
+		expect(rankedRowsAfter).toHaveLength(1);
+
+		// markSeen and dismiss apply immediately via live overlay without invalidating the ranked cache row.
+		const firstId = rolesSlice[0]?.id ?? "";
+		const secondId = rolesSlice[1]?.id ?? "";
+		await service.markSeen("alice", [firstId]);
+		const afterSeen = await service.recommended("alice", { limit: 30 });
+		expect(afterSeen.find((item) => item.id === firstId)?.unseen).toBe(false);
+
+		await service.dismiss("alice", secondId);
+		const afterDismiss = await service.recommended("alice", { limit: 30 });
+		expect(afterDismiss.map((item) => item.id)).toEqual([firstId]);
+
+		// Expire freshUntil while keeping staleUntil valid: stale items return immediately and background SWR refreshes freshUntil.
+		const cacheKey = rankedRowsAfter[0]?.key ?? "";
+		await getDb()
+			.update(tables.discoveryCache)
+			.set({ freshUntil: new Date(0), staleUntil: new Date(Date.now() + 3_600_000) })
+			.where(eq(tables.discoveryCache.key, cacheKey));
+		const staleServed = await service.recommended("alice", { limit: 30 });
+		expect(staleServed.map((item) => item.id)).toEqual([firstId]);
+	});
+
 	it("collects managed web postings directly from Career preferences without requiring an alert schedule", async () => {
 		await getDb()
 			.insert(tables.careerProfile)
