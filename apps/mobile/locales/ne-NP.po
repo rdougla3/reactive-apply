@@ -1082,6 +1082,10 @@ msgstr "Alex Morgan · उत्पादन डिजाइनर · Lisbon"
 msgid "All"
 msgstr "सबै"
 
+#: src/features/today/screen.tsx
+msgid "All applications"
+msgstr "सबै आवेदनहरू"
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "All day"
 msgstr "दिनभरि"
@@ -1248,7 +1252,6 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
-#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "आवेदनहरू"
 
@@ -4168,10 +4171,6 @@ msgstr "सुधार गर्दै…"
 msgid "in {days} days"
 msgstr "{days} दिनमा"
 
-#: src/features/today/screen.tsx
-msgid "In progress"
-msgstr "प्रगतिमा"
-
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "प्रस्ताव स्टेजमा, सर्तहरू थपिएका छैनन्"
@@ -4339,6 +4338,10 @@ msgstr "जागिर खोज"
 
 #: src/features/documents/actions.tsx
 msgid "Jobs with no resume start from a copy of it. Replaces the current default."
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Jobs you save or start tailoring appear here until you apply."
 msgstr ""
 
 #: src/features/builder/download/download-screen.tsx
@@ -5890,10 +5893,6 @@ msgstr "पहिले अनलक बायोडाटा खोल्नु
 msgid "Open application"
 msgstr "आवेदन खोल्नुहोस्"
 
-#: src/features/today/screen.tsx
-msgid "Open board"
-msgstr ""
-
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
@@ -7295,8 +7294,10 @@ msgstr "सुरक्षित · {0} को भर्ती टोलीक�
 
 #. placeholder {0}: dayMonth(new Date(app.createdAt), zone)
 #. placeholder {0}: dayMonth(savedOn, zone)
+#. placeholder {0}: format(new Date(app.updatedAt), { day: "numeric", month: "short" })
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Saved {0}"
 msgstr "सुरक्षित {0}"
 

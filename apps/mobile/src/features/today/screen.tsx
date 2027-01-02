@@ -3,7 +3,13 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { View } from "react-native";
 import Animated from "react-native-reanimated";
-import { AccountAvatar, CollectionState, DocumentPlaceholders, useOpenDocument } from "../documents/shared";
+import {
+	TODAY_ACTIVE_STAGES,
+	selectRecentSavedApplications,
+	summarizeApplicationPipeline,
+	type TodayActiveStage,
+} from "@reactive-resume/schema/applications/today";
+import { AccountAvatar, CollectionState, DocumentPlaceholders } from "../documents/shared";
 import { zoneCity } from "../settings/PreferencesScreen";
 import { FlagMailEventSheet, type MobileFlaggableMailEvent, useIsMobileAdmin } from "./FlagMailEventSheet";
 import { TodayMailNeedsRows, TodayMailUpcomingRow, useTodayMail } from "./mail";
@@ -33,7 +39,6 @@ import {
 	Chip,
 	showToast,
 	Card,
-	DocThumb,
 	HeroCard,
 	Icon,
 	IconButton,
@@ -83,8 +88,6 @@ function FirstRunPart({ index, children }: FirstRunPartProps) {
 	return <Animated.View style={style}>{children}</Animated.View>;
 }
 
-const ACTIVE_STAGES = ["saved", "applied", "screening", "interview", "offer"] as const;
-
 export function TodayScreen() {
 	const { colors } = useTheme();
 	const today = useToday();
@@ -103,7 +106,6 @@ export function TodayScreen() {
 	const session = useSession();
 	const { backend } = useDataBackend();
 	const router = useRouter();
-	const openDocument = useOpenDocument();
 	const fake = backend.kind === "fake";
 	const mail = useTodayMail(!fake && session.status === "signed-in");
 	// Storyboard flows reach T1's states: `preset=up-to-date`, `discovery-off`, `discovery-paused` or `offline`.
@@ -252,12 +254,12 @@ export function TodayScreen() {
 			? plural(activeSchedulesCount, { one: "# schedule active", other: "# schedules active" })
 			: t`No active schedules`;
 
-	const stageCounts = new Map<string, number>();
-	for (const app of applications) {
-		stageCounts.set(app.status, (stageCounts.get(app.status) ?? 0) + 1);
-	}
-	const activePipelineTotal = ACTIVE_STAGES.reduce((sum, stage) => sum + (stageCounts.get(stage) ?? 0), 0);
-	const stageLabel = (stage: (typeof ACTIVE_STAGES)[number]) => {
+	const { activeTotal: activePipelineTotal, counts: stageCounts } = summarizeApplicationPipeline(applications);
+	const { items: recentSavedApplications, totalSaved: totalSavedApplications } = selectRecentSavedApplications(
+		applications,
+		3,
+	);
+	const stageLabel = (stage: TodayActiveStage) => {
 		switch (stage) {
 			case "saved":
 				return t`Saved`;
@@ -452,6 +454,32 @@ export function TodayScreen() {
 					</>
 				) : (
 					<>
+						{!fake && (hasResume || applications.length > 0) ? (
+							<View
+								testID="today-applications-row"
+								style={{
+									marginHorizontal: 24,
+									marginTop: 8,
+									flexDirection: "row",
+									alignItems: "center",
+									flexWrap: "wrap",
+									gap: 6,
+								}}
+							>
+								<Text variant="caption" color="ink3" style={{ marginRight: 4 }}>
+									{`${activePipelineTotal} `}
+									{t`active in pipeline`}
+								</Text>
+								{TODAY_ACTIVE_STAGES.map((stage) => (
+									<Chip
+										key={stage}
+										label={`${stageLabel(stage)} ${stageCounts[stage]}`}
+										onPress={() => router.push({ pathname: "/applications", params: { stage } })}
+									/>
+								))}
+							</View>
+						) : null}
+
 						{!fake && hasResume && !setupDismissed.dismissed && remainingSetupSteps.length > 0 ? (
 							<Card style={{ marginHorizontal: 24, marginTop: 16 }} padding={16} gap={8}>
 								<View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
@@ -685,6 +713,50 @@ export function TodayScreen() {
 							</>
 						) : null}
 
+						<SectionHeading
+							title={t`Pick up where you left off`}
+							count={totalSavedApplications > 0 ? String(totalSavedApplications) : undefined}
+							action={t`All applications`}
+							onAction={() =>
+								router.push(
+									totalSavedApplications > 0
+										? { pathname: "/applications", params: { stage: "saved" } }
+										: "/applications",
+								)
+							}
+						/>
+						{recentSavedApplications.length > 0 ? (
+							<View style={{ marginHorizontal: 24, gap: 10 }}>
+								{recentSavedApplications.map((app) => (
+									<Card key={app.id} padding={0}>
+										<ListRow
+											wrapTitle
+											wrapSecondary
+											title={app.company}
+											secondary={[
+												app.role,
+												app.location,
+												t`Saved ${format(new Date(app.updatedAt), { day: "numeric", month: "short" })}`,
+											]
+												.filter(Boolean)
+												.join(" · ")}
+											leading={<Monogram letters={monogram(app.company)} />}
+											trailing="caret"
+											last
+											onPress={() => router.push(`/applications/${app.id}/apply`)}
+											testID={`today-pickup-${app.id}`}
+										/>
+									</Card>
+								))}
+							</View>
+						) : (
+							<CollectionState
+								message={t`Jobs you save or start tailoring appear here until you apply.`}
+								action={t`Save a job`}
+								onPress={() => router.push("/applications/new")}
+							/>
+						)}
+
 						{fake ? (
 							<>
 								<SectionHeading
@@ -764,49 +836,6 @@ export function TodayScreen() {
 						) : session.status === "signed-in" ? (
 							<OpportunitiesSection />
 						) : null}
-
-						{!fake && (applications.length > 0 || (documents.data?.length ?? 0) > 0) ? (
-							<>
-								<SectionHeading title={t`In progress`} />
-								<Card style={{ marginHorizontal: 24, marginTop: 4 }} gap={10}>
-									<View style={{ flexDirection: "row", alignItems: "baseline", justifyContent: "space-between" }}>
-										<Text variant="label">{t`Applications`}</Text>
-										<TextLink label={t`Open board`} variant="linkSmall" onPress={() => router.push("/applications")} />
-									</View>
-									<View style={{ flexDirection: "row", alignItems: "baseline", gap: 8 }}>
-										<Text variant="bigNumber">{String(activePipelineTotal)}</Text>
-										<Text variant="small" color="ink3">
-											{t`active in pipeline`}
-										</Text>
-									</View>
-									<View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
-										{ACTIVE_STAGES.map((stage) => (
-											<Chip
-												key={stage}
-												label={`${stageLabel(stage)} ${stageCounts.get(stage) ?? 0}`}
-												onPress={() => router.push({ pathname: "/applications", params: { stage } })}
-											/>
-										))}
-									</View>
-								</Card>
-							</>
-						) : null}
-
-						<SectionHeading title={t`Pick up where you left off`} />
-						{documents.data?.slice(0, 3).map((doc, index, list) => (
-							<ListRow
-								wrapTitle
-								wrapSecondary
-								key={doc.id}
-								title={doc.name}
-								leading={<DocThumb letter={doc.type === "letter"} />}
-								trailing="caret"
-								last={index === list.length - 1}
-								onPress={() => {
-									void openDocument(doc);
-								}}
-							/>
-						))}
 					</>
 				)}
 				{today.notifications.data

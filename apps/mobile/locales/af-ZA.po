@@ -1082,6 +1082,10 @@ msgstr "Alex Morgan · Produkontwerper · Lisbon"
 msgid "All"
 msgstr "Almal"
 
+#: src/features/today/screen.tsx
+msgid "All applications"
+msgstr "Alle aansoeke"
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "All day"
 msgstr "Heeldag"
@@ -1248,7 +1252,6 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
-#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "Aansoeke"
 
@@ -4168,10 +4171,6 @@ msgstr "Verbeter tans …"
 msgid "in {days} days"
 msgstr "oor {days} dae"
 
-#: src/features/today/screen.tsx
-msgid "In progress"
-msgstr "Aan die gang"
-
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "In die Aanbodfase, voorwaardes nie bygevoeg nie"
@@ -4339,6 +4338,10 @@ msgstr "Werksoektog"
 
 #: src/features/documents/actions.tsx
 msgid "Jobs with no resume start from a copy of it. Replaces the current default."
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Jobs you save or start tailoring appear here until you apply."
 msgstr ""
 
 #: src/features/builder/download/download-screen.tsx
@@ -5890,10 +5893,6 @@ msgstr "Maak eers 'n ongeslote CV oop."
 msgid "Open application"
 msgstr "Oop aansoek"
 
-#: src/features/today/screen.tsx
-msgid "Open board"
-msgstr ""
-
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
@@ -7295,8 +7294,10 @@ msgstr "Gestoor · aan die aanstellingspan by {0}"
 
 #. placeholder {0}: dayMonth(new Date(app.createdAt), zone)
 #. placeholder {0}: dayMonth(savedOn, zone)
+#. placeholder {0}: format(new Date(app.updatedAt), { day: "numeric", month: "short" })
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Saved {0}"
 msgstr "Gestoor {0}"
 

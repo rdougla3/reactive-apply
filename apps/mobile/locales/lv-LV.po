@@ -1082,6 +1082,10 @@ msgstr "Alex Morgan · Produktu dizainers · Lisbon"
 msgid "All"
 msgstr "Visi"
 
+#: src/features/today/screen.tsx
+msgid "All applications"
+msgstr "Visi pieteikumi"
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "All day"
 msgstr "Visu dienu"
@@ -1248,7 +1252,6 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
-#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "Pieteikumi"
 
@@ -4168,10 +4171,6 @@ msgstr "Notiek uzlabošana…"
 msgid "in {days} days"
 msgstr "pēc {days} dienām"
 
-#: src/features/today/screen.tsx
-msgid "In progress"
-msgstr "Tiek veikts"
-
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "Posmā Piedāvājums nosacījumi nav pievienoti"
@@ -4339,6 +4338,10 @@ msgstr "Darba meklēšana"
 
 #: src/features/documents/actions.tsx
 msgid "Jobs with no resume start from a copy of it. Replaces the current default."
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Jobs you save or start tailoring appear here until you apply."
 msgstr ""
 
 #: src/features/builder/download/download-screen.tsx
@@ -5890,10 +5893,6 @@ msgstr "Vispirms atveriet atbloķētu CV."
 msgid "Open application"
 msgstr "Atvērt pieteikumu"
 
-#: src/features/today/screen.tsx
-msgid "Open board"
-msgstr ""
-
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
@@ -7295,8 +7294,10 @@ msgstr "Saglabāts · {0} atlases komandai"
 
 #. placeholder {0}: dayMonth(new Date(app.createdAt), zone)
 #. placeholder {0}: dayMonth(savedOn, zone)
+#. placeholder {0}: format(new Date(app.updatedAt), { day: "numeric", month: "short" })
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Saved {0}"
 msgstr "Saglabāts {0}"
 

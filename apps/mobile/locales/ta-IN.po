@@ -1082,6 +1082,10 @@ msgstr "Alex Morgan · தயாரிப்பு வடிவமைப்ப�
 msgid "All"
 msgstr "அனைத்து"
 
+#: src/features/today/screen.tsx
+msgid "All applications"
+msgstr "எல்லா விண்ணப்பங்களும்"
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "All day"
 msgstr "நாள் முழுவதும்"
@@ -1248,7 +1252,6 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
-#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "விண்ணப்பங்கள்"
 
@@ -4168,10 +4171,6 @@ msgstr "மேம்படுத்துகிறது…"
 msgid "in {days} days"
 msgstr "{days} நாட்களில்"
 
-#: src/features/today/screen.tsx
-msgid "In progress"
-msgstr "நடைபெறுகிறது"
-
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "ஆஃபர் நிலையில், விதிமுறைகள் சேர்க்கப்படவில்லை"
@@ -4339,6 +4338,10 @@ msgstr "பணித் தேடல்"
 
 #: src/features/documents/actions.tsx
 msgid "Jobs with no resume start from a copy of it. Replaces the current default."
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Jobs you save or start tailoring appear here until you apply."
 msgstr ""
 
 #: src/features/builder/download/download-screen.tsx
@@ -5890,10 +5893,6 @@ msgstr "முதலில் பூட்டப்படாத சுயவி�
 msgid "Open application"
 msgstr "விண்ணப்பத்தைத் திற"
 
-#: src/features/today/screen.tsx
-msgid "Open board"
-msgstr ""
-
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
@@ -7295,8 +7294,10 @@ msgstr "சேமிக்கப்பட்டது · {0} பணியமர�
 
 #. placeholder {0}: dayMonth(new Date(app.createdAt), zone)
 #. placeholder {0}: dayMonth(savedOn, zone)
+#. placeholder {0}: format(new Date(app.updatedAt), { day: "numeric", month: "short" })
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Saved {0}"
 msgstr "சேமிக்கப்பட்டது {0}"
 

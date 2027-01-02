@@ -1082,6 +1082,10 @@ msgstr "Alex Morgan · עיצוב מוצר · Lisbon"
 msgid "All"
 msgstr "כֹּל"
 
+#: src/features/today/screen.tsx
+msgid "All applications"
+msgstr "כל המועמדויות"
+
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "All day"
 msgstr "כל היום"
@@ -1248,7 +1252,6 @@ msgstr ""
 #: src/features/career/coach.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
-#: src/features/today/screen.tsx
 msgid "Applications"
 msgstr "מועמדויות"
 
@@ -4168,10 +4171,6 @@ msgstr "משפר..."
 msgid "in {days} days"
 msgstr "בעוד {days} ימים"
 
-#: src/features/today/screen.tsx
-msgid "In progress"
-msgstr "בתהליך"
-
 #: src/features/career/offers.tsx
 msgid "In the Offer stage, terms not added"
 msgstr "בשלב ההצעה, התנאים לא נוספו"
@@ -4339,6 +4338,10 @@ msgstr "חיפוש עבודה"
 
 #: src/features/documents/actions.tsx
 msgid "Jobs with no resume start from a copy of it. Replaces the current default."
+msgstr ""
+
+#: src/features/today/screen.tsx
+msgid "Jobs you save or start tailoring appear here until you apply."
 msgstr ""
 
 #: src/features/builder/download/download-screen.tsx
@@ -5890,10 +5893,6 @@ msgstr "יש לפתוח תחילה קורות חיים שאינם נעולים."
 msgid "Open application"
 msgstr "פתח מועמדות"
 
-#: src/features/today/screen.tsx
-msgid "Open board"
-msgstr ""
-
 #: src/features/applications/DetailScreen.tsx
 #: src/features/system/content.ts
 #: src/features/today/screen.tsx
@@ -7295,8 +7294,10 @@ msgstr "נשמר · לצוות הגיוס ב־{0}"
 
 #. placeholder {0}: dayMonth(new Date(app.createdAt), zone)
 #. placeholder {0}: dayMonth(savedOn, zone)
+#. placeholder {0}: format(new Date(app.updatedAt), { day: "numeric", month: "short" })
 #: src/features/applications/DetailScreen.tsx
 #: src/features/applications/model.ts
+#: src/features/today/screen.tsx
 msgid "Saved {0}"
 msgstr "נשמר ב־{0}"
 

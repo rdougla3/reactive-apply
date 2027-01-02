@@ -82,7 +82,7 @@ vi.mock("@/libs/orpc/client", () => ({
 	},
 }));
 
-import { ComingUp, NeedsYou } from "./today";
+import { ApplicationsPipelineRow, ComingUp, NeedsYou, PickUpSection } from "./today";
 
 beforeEach(() => {
 	i18n.loadAndActivate({ locale: "en-US", messages: {} });
@@ -230,6 +230,86 @@ it("counts unread notifications in Needs you, sanitizes unreadable mailbox fallb
 	expect(screen.getByRole("heading", { name: /Needs you\s+2/ })).toBeTruthy();
 	const scrollContainer = screen.getByTestId("needs-you-scroll");
 	expect(scrollContainer.className).toContain("overflow-y-auto");
-	expect(scrollContainer.className).toContain("max-h-[min(38rem,68svh)]");
+	expect(scrollContainer.className).toContain("max-h-[min(18rem,34svh)]");
 	expect(screen.getByText("No interviews or offer deadlines on your calendar.")).toBeTruthy();
+});
+
+it("renders Applications inline without borders or Open board, and styles Pick up where you left off rows as tiles", () => {
+	const now = new Date("2026-12-30T12:00:00Z");
+	const baseApp = {
+		laneId: null,
+		closedReason: null,
+		resumeId: null,
+		coverLetterId: null,
+		resumeFileUrl: null,
+		coverLetterUrl: null,
+		salary: null,
+		source: null,
+		tags: [],
+		sourceUrl: null,
+		matchScore: null,
+		followUpAt: null,
+		followUpNote: null,
+		contacts: [],
+		activity: [],
+		appliedAt: new Date("2026-12-20T10:00:00Z"),
+	};
+
+	const apps = [
+		{
+			...baseApp,
+			id: "saved-old",
+			company: "Cedar Systems",
+			role: "Platform Engineer",
+			location: "Remote",
+			status: "saved" as const,
+			createdAt: new Date("2026-12-20T10:00:00Z"),
+			updatedAt: new Date("2026-12-22T10:00:00Z"),
+		},
+		{
+			...baseApp,
+			id: "applied-active",
+			company: "Northwind",
+			role: "Staff Engineer",
+			location: "Austin",
+			status: "applied" as const,
+			createdAt: new Date("2026-12-25T10:00:00Z"),
+			updatedAt: new Date("2026-12-29T10:00:00Z"),
+		},
+		{
+			...baseApp,
+			id: "saved-new",
+			company: "Alder Labs",
+			role: "Systems Engineer",
+			location: "New York",
+			status: "saved" as const,
+			createdAt: new Date("2026-12-26T10:00:00Z"),
+			updatedAt: new Date("2026-12-30T09:00:00Z"),
+		},
+	];
+
+	render(
+		<I18nProvider i18n={i18n}>
+			<ApplicationsPipelineRow applications={apps} />
+			<PickUpSection applications={apps} now={now} />
+		</I18nProvider>,
+	);
+
+	const pipelineRow = screen.getByTestId("today-applications-row");
+	expect(pipelineRow.className).not.toContain("border-y");
+	expect(pipelineRow.textContent).toContain("3");
+	expect(pipelineRow.textContent).toContain("active in pipeline");
+	expect(pipelineRow.textContent).not.toContain("Open board");
+
+	const pickupScroll = screen.getByTestId("pickup-scroll");
+	expect(pickupScroll.className).toContain("max-h-[min(15.5rem,30svh)]");
+
+	const pickUpRegion = screen.getByRole("region", { name: /Pick up where you left off/ });
+	expect(pickUpRegion.textContent).toContain("All applications");
+	expect(pickUpRegion.textContent).toContain("Alder Labs");
+	expect(pickUpRegion.textContent).toContain("Cedar Systems");
+	expect(pickUpRegion.textContent).not.toContain("Northwind");
+	expect(pickUpRegion.textContent?.indexOf("Alder Labs")).toBeLessThan(
+		pickUpRegion.textContent?.indexOf("Cedar Systems") ?? 0,
+	);
 });
