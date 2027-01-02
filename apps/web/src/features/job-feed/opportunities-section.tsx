@@ -35,12 +35,24 @@ export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSec
 	const navigate = useNavigate();
 	const [savedMap, setSavedMap] = useState<Record<string, string>>({});
 
+	const baseOptions = orpc.jobFeed?.recommended?.queryOptions({ input: { limit: 6 } });
 	const jobs = useQuery(
-		orpc.jobFeed?.recommended?.queryOptions({ input: { limit: 6 } }) ?? {
-			queryKey: ["jobFeed", "recommended", "today"],
-			queryFn: () => Promise.resolve([]),
-			enabled: false,
-		},
+		baseOptions
+			? {
+					...baseOptions,
+					placeholderData: (previousData) => {
+						if (previousData) return previousData;
+						const rolesCached = orpc.jobFeed?.recommended?.queryKey
+							? cache.getQueryData(orpc.jobFeed.recommended.queryKey({ input: { limit: 30 } }))
+							: undefined;
+						return rolesCached ? rolesCached.slice(0, 6) : undefined;
+					},
+				}
+			: {
+					queryKey: ["jobFeed", "recommended", "today"],
+					queryFn: () => Promise.resolve([]),
+					enabled: false,
+				},
 	);
 
 	const refresh = async () => {
@@ -98,7 +110,7 @@ export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSec
 	const featured = (jobs.data ?? []).slice(0, 3);
 	const showBadges = shouldShowOpportunityBadge(featured);
 
-	if (hideWhenEmpty && !jobs.isPending && !jobs.isError && featured.length === 0) return null;
+	if (hideWhenEmpty && !jobs.isPending && !(jobs.isError && !jobs.data) && featured.length === 0) return null;
 
 	return (
 		<section id="new-roles" aria-labelledby="opportunities-heading">
@@ -118,7 +130,7 @@ export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSec
 				<Trans>Curated roles that match your experience, goals, and preferences.</Trans>
 			</p>
 
-			{jobs.isError ? (
+			{jobs.isError && !jobs.data ? (
 				<CareerLoadError onRetry={() => void jobs.refetch()} />
 			) : jobs.isPending ? (
 				<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

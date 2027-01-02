@@ -10,7 +10,7 @@ import { canonicalOpportunityUrl } from "@reactive-resume/schema/applications/po
 import { careerProfileDataSchema } from "@reactive-resume/schema/career";
 import { normalizedJobPostingSchema } from "@reactive-resume/schema/job-feed";
 import { internalJobsBatchSchema } from "@reactive-resume/schema/job-feed";
-import { upsertPosting } from "./postings";
+import { bumpJobPostingPoolRevision, upsertPosting } from "./postings";
 
 export { internalJobsBatchSchema };
 
@@ -112,6 +112,7 @@ export async function ingestJobPostingsBatch(input: z.input<typeof internalJobsB
 				sql`${tables.jobPosting.expiresAt} < ${now} and not exists (select 1 from job_posting_dismissal d where d.job_posting_id = ${tables.jobPosting.id}) and not exists (select 1 from career_opportunity o where o.job_posting_id = ${tables.jobPosting.id}) and not exists (select 1 from application a where a.source_url = ${tables.jobPosting.applyUrl} or exists (select 1 from job_posting_alias u where u.posting_id = ${tables.jobPosting.id} and u.key = 'url:' || a.source_url))`,
 			)
 			.returning({ id: tables.jobPosting.id });
+		if (scan?.complete || pruned.length > 0) await bumpJobPostingPoolRevision(tx);
 		return { upsertedCount: unique.length, prunedCount: pruned.length };
 	});
 }

@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { type SQL, sql } from "drizzle-orm";
 import * as pg from "drizzle-orm/pg-core";
 import { generateId } from "@reactive-resume/utils/string";
 import { application } from "./applications";
@@ -338,10 +338,16 @@ export const linkHubEvent = pg.pgTable(
 	(t) => [pg.index().on(t.token, t.createdAt.desc()), pg.index().on(t.itemId)],
 );
 
+const tsvector = pg.customType<{ data: string }>({
+	dataType() {
+		return "tsvector";
+	},
+});
+
 /**
  * Shared job discovery pool populated by `python-jobspy` + direct ATS board fetchers
- * (Greenhouse, Lever, Ashby, Remotive), indexed with a PostgreSQL GIN `tsvector` expression
- * for fast ranked keyword + preference matching on the Home Page.
+ * (Greenhouse, Lever, Ashby, Remotive), indexed with a stored PostgreSQL `tsvector` column
+ * and GIN index for fast ranked keyword + preference matching on Today and Roles.
  */
 export const jobPosting = pg.pgTable(
 	"job_posting",
@@ -375,19 +381,20 @@ export const jobPosting = pg.pgTable(
 		discoveredVia: pg.text("discovered_via"),
 		ingestedAt: pg.timestamp("ingested_at", { withTimezone: true }).notNull().defaultNow(),
 		expiresAt: pg.timestamp("expires_at", { withTimezone: true }).notNull(),
-	},
-	(t) => [
-		pg.index().on(t.postedAt.desc()),
-		pg.index().on(t.expiresAt),
-		pg.index("job_posting_search_gin_idx").using(
-			"gin",
-			sql`(
-				setweight(to_tsvector('english', coalesce(${t.title}, '')), 'A') ||
-				setweight(to_tsvector('english', coalesce(${t.company}, '')), 'B') ||
-				setweight(to_tsvector('english', coalesce(${t.location}, '')), 'C') ||
-				setweight(to_tsvector('english', coalesce(${t.description}, '')), 'D')
+		searchVector: tsvector("search_vector").generatedAlwaysAs(
+			(): SQL => sql`(
+				setweight(to_tsvector('english', coalesce("title", '')), 'A') ||
+				setweight(to_tsvector('english', coalesce("company", '')), 'B') ||
+				setweight(to_tsvector('english', coalesce("location", '')), 'C') ||
+				setweight(to_tsvector('english', coalesce("description", '')), 'D')
 			)`,
 		),
+	},
+	(t) => [
+		pg.index().on(t.applyUrl),
+		pg.index().on(t.postedAt.desc()),
+		pg.index().on(t.expiresAt),
+		pg.index("job_posting_search_vector_gin_idx").using("gin", t.searchVector),
 	],
 );
 

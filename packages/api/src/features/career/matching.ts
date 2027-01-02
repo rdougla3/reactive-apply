@@ -26,13 +26,9 @@ const words = (text: string) =>
 		.filter((word) => word.length > 1)
 		.map((word) => (word.length > 3 && word.endsWith("s") ? word.slice(0, -1) : word));
 
-/**
- * Matches a posting against the user's preference phrases in their own words: a phrase matches when every one of its
- * significant words appears in the posting. Also names the facts the posting leaves out.
- */
-export function matchOpportunity(text: string, phrases: string[]) {
-	const present = new Set(words(text));
-	const matches = [
+function matchPhrases(present: Set<string>, phrases: string[]): string[] {
+	if (!phrases.length) return [];
+	return [
 		...new Set(
 			phrases.filter((phrase) => {
 				const significant = words(phrase).filter((word) => !STOP_WORDS.has(word));
@@ -40,10 +36,22 @@ export function matchOpportunity(text: string, phrases: string[]) {
 			}),
 		),
 	];
+}
+
+function detectUnknowns(text: string): Unknown[] {
 	const unknowns: Unknown[] = [];
 	if (!SALARY.test(text)) unknowns.push("salary");
 	if (!OFFICE.test(text)) unknowns.push("office");
-	return { matches, unknowns };
+	return unknowns;
+}
+
+/**
+ * Matches a posting against the user's preference phrases in their own words: a phrase matches when every one of its
+ * significant words appears in the posting. Also names the facts the posting leaves out.
+ */
+export function matchOpportunity(text: string, phrases: string[]) {
+	const present = new Set(words(text));
+	return { matches: matchPhrases(present, phrases), unknowns: detectUnknowns(text) };
 }
 
 type Posting = { role: string; location: string; snippet: string; description: string };
@@ -54,14 +62,12 @@ type Posting = { role: string; location: string; snippet: string; description: s
  */
 export function matchPosting(posting: Posting, preferences: { targetRoles: string[]; locations: string[] }) {
 	const text = [posting.role, posting.location, posting.description].join("\n");
-	const significant = preferences.targetRoles.flatMap(words).filter((word) => !STOP_WORDS.has(word));
+	const rolePresent = preferences.targetRoles.length ? new Set(words(posting.role)) : new Set<string>();
 	const present = new Set(words(text));
+	const significant = preferences.targetRoles.flatMap(words).filter((word) => !STOP_WORDS.has(word));
 	return {
-		matches: [
-			...matchOpportunity(posting.role, preferences.targetRoles).matches,
-			...matchOpportunity(text, preferences.locations).matches,
-		],
+		matches: [...matchPhrases(rolePresent, preferences.targetRoles), ...matchPhrases(present, preferences.locations)],
 		keywordOverlap: [...new Set(significant.filter((word) => present.has(word)))],
-		unknowns: matchOpportunity(text, []).unknowns,
+		unknowns: detectUnknowns(text),
 	};
 }

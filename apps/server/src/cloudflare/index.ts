@@ -16,6 +16,7 @@ import { init } from "@formepdf/core/worker";
 import { Pool } from "pg";
 import { configureAgentStreamLifetime } from "@reactive-resume/api/features/agent/streams";
 import { runCareerJobs } from "@reactive-resume/api/features/career/jobs";
+import { configureJobFeedBackgroundLifetime } from "@reactive-resume/api/features/job-feed";
 import { configureStorageService, getStorageService, isPublicUploadOwner } from "@reactive-resume/api/features/storage";
 import { reportStorageCleanupSummary, runStorageCleanup } from "@reactive-resume/api/features/storage/cleanup";
 import { initializeAuth } from "@reactive-resume/auth/config";
@@ -46,6 +47,11 @@ const requests = new AsyncLocalStorage<RequestStore>();
 
 configureCloudflareWorkersAi(() => requests.getStore()?.bindings.AI);
 configureAgentStreamLifetime((promise) => {
+	const store = requests.getStore();
+	store?.background.push(promise);
+	store?.ctx.waitUntil(promise);
+});
+configureJobFeedBackgroundLifetime((promise) => {
 	const store = requests.getStore();
 	store?.background.push(promise);
 	store?.ctx.waitUntil(promise);
@@ -139,7 +145,7 @@ function createInvocation(bindings: CloudflareBindings, ctx: ExecutionContext) {
 	configureStorageService(new R2StorageService(bindings.BUCKET, env.DEPLOYMENT_NAMESPACE));
 	const pool = new Pool({
 		connectionString: bindings.HYPERDRIVE.connectionString,
-		max: 1,
+		max: 3,
 		connectionTimeoutMillis: 10_000,
 	});
 	const logError = (error: Error) => {

@@ -1,10 +1,23 @@
 import type { DbOrTx } from "@reactive-resume/db/client";
 import type { normalizedJobPostingSchema } from "@reactive-resume/schema/job-feed";
 import type z from "zod";
+import { randomUUID } from "node:crypto";
 import { eq, inArray, sql } from "drizzle-orm";
 import * as tables from "@reactive-resume/db/schema";
 import { canonicalOpportunityUrl } from "@reactive-resume/schema/applications/posting-url";
 import { postingEvidence } from "@reactive-resume/schema/job-feed-ranking";
+
+export const JOB_POSTING_POOL_REV_KEY = "job-posting-pool-rev-v1";
+
+/** O(1) pool watermark bumped when postings enter, leave, or change content/availability (skipping no-op rechecks). */
+export async function bumpJobPostingPoolRevision(tx: DbOrTx) {
+	const expiry = new Date(Date.now() + 30 * 86_400_000);
+	const values = { value: randomUUID(), freshUntil: expiry, staleUntil: expiry };
+	await tx
+		.insert(tables.discoveryCache)
+		.values({ key: JOB_POSTING_POOL_REV_KEY, ...values })
+		.onConflictDoUpdate({ target: tables.discoveryCache.key, set: values });
+}
 
 export function postingAliases(address: string) {
 	const canonical = canonicalOpportunityUrl(address);
@@ -62,15 +75,29 @@ export async function upsertPosting(
 		expiresAt: new Date(Math.min(posting.expiresAt.getTime(), Date.now() + 45 * 86_400_000)),
 	};
 	let id = existing?.id;
+	let poolChanged = !existing;
 	if (existing) {
+		const isWebShadowOfEmployerFeed = posting.source === "web" && existing.source !== "web";
+		const nextAvailability = checkedAt ? "open" : existing.availability;
+		if (isWebShadowOfEmployerFeed) {
+			poolChanged = existing.availability !== nextAvailability;
+		} else {
+			poolChanged =
+				existing.title !== values.title ||
+				existing.company !== values.company ||
+				existing.location !== values.location ||
+				existing.description !== values.description ||
+				existing.isRemote !== values.isRemote ||
+				existing.experienceLevel !== values.experienceLevel ||
+				existing.salaryMin !== values.salaryMin ||
+				existing.salaryMax !== values.salaryMax ||
+				existing.currency !== values.currency ||
+				existing.availability !== values.availability;
+		}
 		// An employer feed is more authoritative than a search copy; preserve its structured fields.
 		await tx
 			.update(tables.jobPosting)
-			.set(
-				posting.source === "web" && existing.source !== "web"
-					? { lastCheckedAt: checkedAt, availability: checkedAt ? "open" : existing.availability }
-					: values,
-			)
+			.set(isWebShadowOfEmployerFeed ? { lastCheckedAt: checkedAt, availability: nextAvailability } : values)
 			.where(eq(tables.jobPosting.id, existing.id));
 	} else {
 		const [row] = await tx
@@ -85,5 +112,6 @@ export async function upsertPosting(
 		.insert(tables.jobPostingAlias)
 		.values(keys.map((key) => ({ key, postingId: id })))
 		.onConflictDoNothing();
+	if (poolChanged) await bumpJobPostingPoolRevision(tx);
 	return id;
 }

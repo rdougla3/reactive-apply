@@ -112,10 +112,45 @@ it("submits search and displays the saved remote preference", async () => {
 	fireEvent.click(screen.getByRole("button", { name: "Search" }));
 	await waitFor(() => expect(mocks.jobs).toHaveBeenCalledWith(expect.objectContaining({ query: "systems" })));
 });
-it("shows a retry action when the job feed cannot load", async () => {
-	mocks.jobs.mockRejectedValue(new Error("Offline"));
+it("shows a retry action when the job feed cannot load initially, but preserves cached roles if a background refetch fails", async () => {
+	mocks.jobs.mockRejectedValueOnce(new Error("Offline"));
 	mount();
 	expect(await screen.findByRole("button", { name: "Try again" })).toBeTruthy();
+
+	cleanup();
+	mocks.jobs.mockReset();
+	mocks.jobs
+		.mockResolvedValueOnce([
+			{
+				id: "job",
+				company: "Sample Labs",
+				title: "Software engineer",
+				location: "Chicago",
+				source: "lever",
+				currency: null,
+				salaryMin: null,
+				salaryMax: null,
+				unseen: true,
+				newToday: true,
+				matches: ["Software engineer"],
+				applyUrl: "https://example.test/job",
+			},
+		])
+		.mockRejectedValueOnce(new Error("Transient timeout"));
+	const cache = mount();
+	const title = await screen.findByRole("button", { name: "Software engineer" });
+	expect(screen.getByText("New")).toBeTruthy();
+
+	// Expanding marks seen optimistically without firing a redundant recommended query.
+	fireEvent.click(title);
+	expect(screen.queryByText("New")).toBeNull();
+	expect(mocks.jobs).toHaveBeenCalledTimes(1);
+
+	// Simulate a failed background refetch: cached roles must remain visible on screen.
+	await cache.invalidateQueries({ queryKey: ["jobs"] });
+	await waitFor(() => expect(mocks.jobs).toHaveBeenCalledTimes(2));
+	expect(screen.getByRole("button", { name: "Software engineer" })).toBeTruthy();
+	expect(screen.queryByText("Couldn't load this. Your saved data hasn't changed.")).toBeNull();
 });
 
 it("bulk saves selected jobs without navigating away from review", async () => {

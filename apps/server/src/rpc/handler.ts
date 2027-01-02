@@ -55,6 +55,7 @@ export async function handleRpc(request: Request, trustedClient: string) {
 			reqHeaders: request.headers,
 			resHeaders,
 			trustedClient,
+			authMemo: new Map(),
 		},
 	});
 
