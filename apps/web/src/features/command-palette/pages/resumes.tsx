@@ -5,7 +5,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useRouteContext } from "@tanstack/react-router";
 import { CommandLoading, useCommandState } from "cmdk";
 import { useEffect, useState } from "react";
-import { useDebounceValue } from "usehooks-ts";
 import { CommandGroup, CommandItem } from "@reactive-resume/ui/components/command";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { useCommandPaletteStore } from "../store";
@@ -13,6 +12,7 @@ import { BaseCommandGroup, RowNote } from "./base";
 import { CreateItems } from "./navigation";
 import { useDialogStore } from "@/dialogs/store";
 import { applicationsListQueryOptions } from "@/features/applications/queries";
+import { useDebounceValue } from "@/hooks/use-debounce-value";
 import { orpc } from "@/libs/orpc/client";
 
 type Application = RouterOutput["applications"]["listSummary"][number];

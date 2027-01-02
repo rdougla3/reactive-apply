@@ -3,7 +3,6 @@ import type { ResumeData } from "@reactive-resume/schema/resume/data";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
-import { useDebounceValue } from "usehooks-ts";
 import { renderResumeWebPage, webPageImageUrl } from "@reactive-resume/pdf/web-page";
 import { renderWebPageDocument, webPageMessages } from "@reactive-resume/pdf/web-page-document";
 import { removeContactDetails } from "@reactive-resume/resume/contact-details";
@@ -18,6 +17,7 @@ import { useCurrentResume, useResumeData } from "@/features/resume/builder/draft
 import { ZoomBar } from "@/features/resume/editor/chrome";
 import { useEditorStore } from "@/features/resume/editor/store";
 import { createResumePdfBlob } from "@/features/resume/export/pdf-document";
+import { useDebounceValue } from "@/hooks/use-debounce-value";
 import { authClient } from "@/libs/auth/client";
 import { getFontMirrorUrl } from "@/libs/font-source";
 // The page's own text, declared for translators; see the module.
