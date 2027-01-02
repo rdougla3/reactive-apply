@@ -275,8 +275,8 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 					onShowRead={() => setShowRead(true)}
 				/>
 			) : (
-				<div className="mt-5 grid items-start gap-5 xl:grid-cols-12">
-					<div className="min-w-0 xl:col-span-7">
+				<div data-testid="today-primary-tiles" className="mt-5 grid items-stretch gap-5 xl:grid-cols-12">
+					<div className="flex min-w-0 flex-col xl:col-span-7">
 						<NeedsYou
 							now={now}
 							tile
@@ -292,7 +292,7 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 							onRestoreNotification={(id) => setPending((current) => current.filter((item) => item !== id))}
 						/>
 					</div>
-					<aside className="min-w-0 xl:col-span-5">
+					<aside className="flex min-w-0 flex-col xl:col-span-5">
 						<ComingUp
 							now={now}
 							tile
@@ -1013,9 +1013,9 @@ export function NeedsYou({
 	return (
 		<section
 			aria-labelledby="needs-you"
-			className={cn(tile && "flex flex-col justify-between rounded-xl border border-line bg-surface p-5")}
+			className={cn(tile && "flex h-full flex-1 flex-col justify-between rounded-xl border border-line bg-surface p-5")}
 		>
-			<div>
+			<div className="min-w-0">
 				<SectionHeading
 					id="needs-you"
 					first={tile}
@@ -1448,7 +1448,7 @@ export function ComingUp({
 	return (
 		<section
 			aria-labelledby="coming-up"
-			className={cn(tile && "flex flex-col rounded-xl border border-line bg-surface p-5")}
+			className={cn(tile && "flex h-full flex-1 flex-col rounded-xl border border-line bg-surface p-5")}
 		>
 			<SectionHeading
 				id="coming-up"
@@ -1481,85 +1481,93 @@ export function ComingUp({
 					}
 				/>
 			) : (
-				<List>
-					{combined.map((item) => {
-						const clock = plainTime(item.at);
-						const leading = (
-							<DateColumn day={format(item.at, { day: "numeric" })} label={format(item.at, { weekday: "short" })} />
-						);
-						if (item.source === "mail") {
-							const { mail } = item;
-							const kindLabel =
-								mail.classification === "coding_challenge"
-									? t`Assessment`
-									: mail.classification === "pre_screen"
-										? t`Screening call`
-										: t`Interview`;
-							const company = isolate(mail.detectedCompany ?? t`Employer`);
-							return (
-								<MailEventContextMenu key={item.key} event={mail}>
-									<ListRow
-										interactive={Boolean(mail.applicationId)}
-										leading={leading}
-										trailing={
-											mail.inboxUrl ? (
-												<Button
-													size="sm"
-													variant="ghost"
-													nativeButton={false}
-													render={<a href={mail.inboxUrl} target="_blank" rel="noopener noreferrer" />}
-												>
-													<Trans>Open email</Trans>
-												</Button>
-											) : undefined
-										}
-									>
-										<span className="flex min-w-0 flex-1 flex-col gap-px">
-											{mail.applicationId ? (
-												<Link
-													to="/dashboard/applications/$applicationId/{-$tab}"
-													params={{ applicationId: mail.applicationId, tab: undefined }}
-													className={cn("truncate t-row-title", rowLinkClassName)}
-												>
-													{company}
-												</Link>
-											) : (
-												<span className="truncate t-row-title">{company}</span>
-											)}
-											<span className="truncate text-[13px]/[18px] text-ink-3">{`${kindLabel} · ${clock}`}</span>
-										</span>
-									</ListRow>
-								</MailEventContextMenu>
+				<div
+					data-testid="coming-up-scroll"
+					className={cn(
+						"-mx-3 scroll-py-3 overflow-x-hidden overflow-y-auto px-3",
+						tile ? "calm-surface-scroll max-h-[min(21rem,40svh)]" : "calm-scroll max-h-[21rem]",
+					)}
+				>
+					<List>
+						{combined.map((item) => {
+							const clock = plainTime(item.at);
+							const leading = (
+								<DateColumn day={format(item.at, { day: "numeric" })} label={format(item.at, { weekday: "short" })} />
 							);
-						}
-						const { event } = item;
-						const subtitle =
-							event.kind === "interview"
-								? `${interviewStepTitle(event.interview.kind)} · ${clock}`
-								: clock === "23:59"
-									? t`Offer deadline · end of day`
-									: t`Offer deadline · ${clock}`;
-						return (
-							<ListRow
-								key={event.key}
-								leading={leading}
-								title={isolate(event.application.company)}
-								subtitle={subtitle}
-								render={
-									event.kind === "offer" ? (
-										<Link to="/dashboard/career/offers" />
-									) : (
-										<Link
-											to="/dashboard/applications/$applicationId/{-$tab}"
-											params={{ applicationId: event.application.id, tab: "prepare" }}
-											search={{ round: event.interview.id }}
-										/>
-									)
-								}
-							/>
-						);
-					})}
-				</List>
+							if (item.source === "mail") {
+								const { mail } = item;
+								const kindLabel =
+									mail.classification === "coding_challenge"
+										? t`Assessment`
+										: mail.classification === "pre_screen"
+											? t`Screening call`
+											: t`Interview`;
+								const company = isolate(mail.detectedCompany ?? t`Employer`);
+								return (
+									<MailEventContextMenu key={item.key} event={mail}>
+										<ListRow
+											interactive={Boolean(mail.applicationId)}
+											leading={leading}
+											trailing={
+												mail.inboxUrl ? (
+													<Button
+														size="sm"
+														variant="ghost"
+														nativeButton={false}
+														render={<a href={mail.inboxUrl} target="_blank" rel="noopener noreferrer" />}
+													>
+														<Trans>Open email</Trans>
+													</Button>
+												) : undefined
+											}
+										>
+											<span className="flex min-w-0 flex-1 flex-col gap-px">
+												{mail.applicationId ? (
+													<Link
+														to="/dashboard/applications/$applicationId/{-$tab}"
+														params={{ applicationId: mail.applicationId, tab: undefined }}
+														className={cn("truncate t-row-title", rowLinkClassName)}
+													>
+														{company}
+													</Link>
+												) : (
+													<span className="truncate t-row-title">{company}</span>
+												)}
+												<span className="truncate text-[13px]/[18px] text-ink-3">{`${kindLabel} · ${clock}`}</span>
+											</span>
+										</ListRow>
+									</MailEventContextMenu>
+								);
+							}
+							const { event } = item;
+							const subtitle =
+								event.kind === "interview"
+									? `${interviewStepTitle(event.interview.kind)} · ${clock}`
+									: clock === "23:59"
+										? t`Offer deadline · end of day`
+										: t`Offer deadline · ${clock}`;
+							return (
+								<ListRow
+									key={event.key}
+									leading={leading}
+									title={isolate(event.application.company)}
+									subtitle={subtitle}
+									render={
+										event.kind === "offer" ? (
+											<Link to="/dashboard/career/offers" />
+										) : (
+											<Link
+												to="/dashboard/applications/$applicationId/{-$tab}"
+												params={{ applicationId: event.application.id, tab: "prepare" }}
+												search={{ round: event.interview.id }}
+											/>
+										)
+									}
+								/>
+							);
+						})}
+					</List>
+				</div>
 			)}
 		</section>
 	);
