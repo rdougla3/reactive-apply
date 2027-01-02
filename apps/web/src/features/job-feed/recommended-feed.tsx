@@ -78,24 +78,22 @@ export function RecommendedFeed({
 		element?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
 	}, [focusedJobId, jobs.data]);
 
-	const refreshAfterTailor = async () => {
-		await Promise.all([
+	const refreshAfterTailor = (leavingFeed = false) =>
+		Promise.all([
 			cache.invalidateQueries({ queryKey: orpc.applications.key() }),
-			refresh(),
+			leavingFeed ? cache.invalidateQueries({ queryKey: orpc.jobFeed.key(), refetchType: "none" }) : refresh(),
 			...(orpc.documents?.key ? [cache.invalidateQueries({ queryKey: orpc.documents.key() })] : []),
 			...(orpc.resume?.key ? [cache.invalidateQueries({ queryKey: orpc.resume.key() })] : []),
 			...(orpc.linkHub?.key ? [cache.invalidateQueries({ queryKey: orpc.linkHub.key() })] : []),
 		]);
-	};
 
 	const tailor = useMutation({
 		...orpc.jobFeed.tailor.mutationOptions(),
 		onMutate: () => getAccountGeneration(),
-		onSuccess: async ({ applicationId }, _input, generation) => {
+		onSuccess: ({ applicationId }, _input, generation) => {
 			if (generation !== getAccountGeneration()) return;
-			await refreshAfterTailor();
-			if (generation !== getAccountGeneration()) return;
-			await navigate({ to: "/dashboard/applications/$applicationId/{-$tab}", params: { applicationId, tab: "apply" } });
+			void refreshAfterTailor(true);
+			void navigate({ to: "/dashboard/applications/$applicationId/{-$tab}", params: { applicationId, tab: "apply" } });
 		},
 		onError: (error) => toastError(error, t`Couldn't draft this role. Refresh the feed and try again.`),
 	});

@@ -42,10 +42,12 @@ export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSec
 
 	const tailor = useMutation({
 		mutationFn: (id: string) => client.jobFeed.tailor({ id }, { context: { scope: scope ?? undefined } }),
-		onSuccess: async ({ applicationId }) => {
+		onSuccess: ({ applicationId }) => {
 			if (scope !== getAccountScope()) return;
-			await cache.invalidateQueries();
-			if (scope !== getAccountScope()) return;
+			void cache.invalidateQueries({
+				predicate: (q) => q.queryKey[0] !== "discovery",
+			});
+			void cache.invalidateQueries({ queryKey: ["discovery", scope], refetchType: "none" });
 			router.push(`/applications/${applicationId}/apply`);
 		},
 		onError: () => showToast({ message: t`Couldn't save this job. Refresh the feed and try again.` }),
@@ -53,11 +55,10 @@ export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSec
 
 	const bookmark = useMutation({
 		mutationFn: (id: string) => client.jobFeed.tailor({ id }, { context: { scope: scope ?? undefined } }),
-		onSuccess: async ({ applicationId }, id) => {
+		onSuccess: ({ applicationId }, id) => {
 			if (scope !== getAccountScope()) return;
 			setSavedMap((current) => ({ ...current, [id]: applicationId }));
-			await cache.invalidateQueries();
-			if (scope !== getAccountScope()) return;
+			void cache.invalidateQueries();
 			showToast({
 				message: t`Saved to Applications`,
 				action: {

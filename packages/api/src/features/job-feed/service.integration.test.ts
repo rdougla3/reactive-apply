@@ -311,23 +311,60 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 	});
 
 	it("reconciles old private dismissals and restores both API entry points", async () => {
-		await sync.ingestJobPostingsBatch({ postings: [posting("legacy")] });
-		const [publicJob] = await getDb().select().from(tables.jobPosting);
-		if (!publicJob) throw new Error("Missing fixture");
+		await sync.ingestJobPostingsBatch({
+			postings: [
+				posting("legacy"),
+				posting("gh-batch", {
+					source: "greenhouse",
+					applyUrl: "https://boards.greenhouse.io/acme/jobs/777111222",
+				}),
+			],
+		});
+		const publicJobs = await getDb().select().from(tables.jobPosting);
+		const publicJob = publicJobs.find((row) => row.externalKey === "legacy");
+		const ghJob = publicJobs.find((row) => row.externalKey === "gh-batch");
+		if (!publicJob || !ghJob) throw new Error("Missing fixture");
+		const preservedUpdatedAt = new Date("2026-10-01T12:00:00Z");
 		const [privateJob] = await getDb()
 			.insert(tables.careerOpportunity)
-			.values({
-				userId: "alice",
-				url: publicJob.applyUrl,
-				role: publicJob.title,
-				snippet: "Public fixture",
-				dismissedAt: new Date(),
-			})
+			.values([
+				{
+					userId: "alice",
+					url: publicJob.applyUrl,
+					role: publicJob.title,
+					snippet: "Public fixture",
+					dismissedAt: new Date(),
+					updatedAt: preservedUpdatedAt,
+				},
+				{
+					userId: "alice",
+					url: "https://acme.example/careers/open?gh_jid=777111222",
+					role: ghJob.title,
+					snippet: "Employer alias fixture",
+					updatedAt: preservedUpdatedAt,
+				},
+				{
+					userId: "alice",
+					url: "https://unmatched.example/careers/private-only",
+					role: "Unmatched role",
+					snippet: "Stays private",
+					updatedAt: preservedUpdatedAt,
+				},
+			])
 			.returning();
-		expect(await service.recommended("alice", { limit: 20 })).toHaveLength(0);
+		const visible = await service.recommended("alice", { limit: 20 });
+		expect(visible.map((row) => row.id)).toContain(ghJob.id);
+		expect(visible.map((row) => row.id)).not.toContain(publicJob.id);
 		expect(await getDb().select().from(tables.jobPostingDismissal)).toHaveLength(1);
+		const reconciledRows = await getDb().select().from(tables.careerOpportunity);
+		expect(reconciledRows.find((row) => row.id === privateJob?.id)?.jobPostingId).toBe(publicJob.id);
+		expect(reconciledRows.find((row) => row.id === privateJob?.id)?.updatedAt.toISOString()).toBe(
+			preservedUpdatedAt.toISOString(),
+		);
+		expect(reconciledRows.find((row) => row.url.includes("gh_jid=777111222"))?.jobPostingId).toBe(ghJob.id);
+		expect(reconciledRows.find((row) => row.url.includes("unmatched.example"))?.jobPostingId).toBeNull();
 		await service.undismiss("alice", `career:${privateJob?.id}`);
-		expect(await service.recommended("alice", { limit: 20 })).toHaveLength(1);
+		expect((await service.recommended("alice", { limit: 20 })).map((row) => row.id)).toContain(publicJob.id);
 		expect(await getDb().select().from(tables.jobPostingDismissal)).toHaveLength(0);
 	});
 	it("coalesces ATS URL aliases and prevents a manual/save race", async () => {

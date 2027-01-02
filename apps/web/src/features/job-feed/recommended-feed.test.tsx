@@ -82,10 +82,13 @@ function mount() {
 	return cache;
 }
 
-it("saves a Draft and navigates directly to its Apply workspace", async () => {
+it("saves a Draft and navigates directly to its Apply workspace without blocking on feed refetch", async () => {
 	const cache = mount();
 	const invalidate = vi.spyOn(cache, "invalidateQueries");
-	fireEvent.click(await screen.findByRole("button", { name: "Tailor & draft" }));
+	const button = await screen.findByRole("button", { name: "Tailor & draft" });
+	// Simulate a slow/hanging feed rebuild after initial load: navigation must not wait on it.
+	mocks.jobs.mockImplementation(() => new Promise(() => {}));
+	fireEvent.click(button);
 	await waitFor(() => expect(mocks.tailor).toHaveBeenCalledWith({ id: "job" }, expect.anything()));
 	await waitFor(() =>
 		expect(mocks.navigate).toHaveBeenCalledWith({
@@ -94,6 +97,7 @@ it("saves a Draft and navigates directly to its Apply workspace", async () => {
 		}),
 	);
 	expect(invalidate).toHaveBeenCalledWith({ queryKey: ["applications"] });
+	expect(invalidate).toHaveBeenCalledWith({ queryKey: ["jobs"], refetchType: "none" });
 });
 it("dismisses a job and offers an undo action that restores it", async () => {
 	mount();

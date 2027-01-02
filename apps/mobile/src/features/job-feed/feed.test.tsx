@@ -82,12 +82,21 @@ function wrap(child: React.ReactNode) {
 		</I18nProvider>
 	);
 }
-test("native feed creates a Draft in the initiating account and opens Apply", async () => {
+test("native feed creates a Draft in the initiating account and opens Apply without blocking on feed refetch", async () => {
+	const recommended = client.jobFeed.recommended as jest.Mock;
+	const original = recommended.getMockImplementation();
 	const view = await render(wrap(<DiscoveryFeed />));
 	const button = await view.findByLabelText("Tailor & draft");
-	await fireEvent.press(button);
-	await waitFor(() => expect(mockPush).toHaveBeenCalledWith("/applications/application/apply"));
-	expect(client.jobFeed.tailor).toHaveBeenCalledWith({ id: "job" }, { context: { scope: "synthetic-account" } });
+	expect(recommended).toHaveBeenCalledTimes(1);
+	recommended.mockImplementation(() => new Promise(() => {}));
+	try {
+		await fireEvent.press(button);
+		await waitFor(() => expect(mockPush).toHaveBeenCalledWith("/applications/application/apply"));
+		expect(client.jobFeed.tailor).toHaveBeenCalledWith({ id: "job" }, { context: { scope: "synthetic-account" } });
+		expect(recommended).toHaveBeenCalledTimes(1);
+	} finally {
+		recommended.mockImplementation(original);
+	}
 });
 
 it("bulk saves selected jobs while keeping the review screen open", async () => {

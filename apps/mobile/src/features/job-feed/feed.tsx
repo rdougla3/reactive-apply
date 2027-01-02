@@ -72,10 +72,12 @@ export function DiscoveryFeed({ focusedJobId, defaultExpanded = false }: Discove
 
 	const tailor = useMutation({
 		mutationFn: (id: string) => client.jobFeed.tailor({ id }, { context: { scope: scope ?? undefined } }),
-		onSuccess: async ({ applicationId }) => {
+		onSuccess: ({ applicationId }) => {
 			if (scope !== getAccountScope()) return;
-			await cache.invalidateQueries();
-			if (scope !== getAccountScope()) return;
+			void cache.invalidateQueries({
+				predicate: (q) => q.queryKey[0] !== "discovery",
+			});
+			void cache.invalidateQueries({ queryKey: ["discovery", scope], refetchType: "none" });
 			router.push(`/applications/${applicationId}/apply`);
 		},
 		onError: () => showToast({ message: t`Couldn't draft this role. Refresh the feed and try again.` }),

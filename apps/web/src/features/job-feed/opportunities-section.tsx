@@ -43,24 +43,25 @@ export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSec
 		},
 	);
 
-	const refresh = async () => {
-		await Promise.all([
-			cache.invalidateQueries({ queryKey: orpc.jobFeed?.key?.() ?? ["jobFeed"] }),
+	const refresh = (leavingFeed = false) =>
+		Promise.all([
+			cache.invalidateQueries({
+				queryKey: orpc.jobFeed?.key?.() ?? ["jobFeed"],
+				...(leavingFeed ? { refetchType: "none" as const } : {}),
+			}),
 			cache.invalidateQueries({ queryKey: orpc.applications?.key?.() ?? ["applications"] }),
 			...(orpc.documents?.key ? [cache.invalidateQueries({ queryKey: orpc.documents.key() })] : []),
 			...(orpc.resume?.key ? [cache.invalidateQueries({ queryKey: orpc.resume.key() })] : []),
 			...(orpc.linkHub?.key ? [cache.invalidateQueries({ queryKey: orpc.linkHub.key() })] : []),
 		]);
-	};
 
 	const tailor = useMutation({
 		...orpc.jobFeed?.tailor?.mutationOptions(),
 		onMutate: () => getAccountGeneration(),
-		onSuccess: async ({ applicationId }, _input, generation) => {
+		onSuccess: ({ applicationId }, _input, generation) => {
 			if (generation !== getAccountGeneration()) return;
-			await refresh();
-			if (generation !== getAccountGeneration()) return;
-			await navigate({
+			void refresh(true);
+			void navigate({
 				to: "/dashboard/applications/$applicationId/{-$tab}",
 				params: { applicationId, tab: "apply" },
 			});
@@ -71,11 +72,10 @@ export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSec
 	const bookmark = useMutation({
 		...orpc.jobFeed?.tailor?.mutationOptions(),
 		onMutate: () => getAccountGeneration(),
-		onSuccess: async ({ applicationId }, { id }, generation) => {
+		onSuccess: ({ applicationId }, { id }, generation) => {
 			if (generation !== getAccountGeneration()) return;
 			setSavedMap((current) => ({ ...current, [id]: applicationId }));
-			await refresh();
-			if (generation !== getAccountGeneration()) return;
+			void refresh();
 			toast.add({
 				description: t`Saved to Applications`,
 				actionProps: {
