@@ -52,6 +52,25 @@ describe("RPC account binding", () => {
 		expect(bound?.headers.get("x-orpc-batch")).toBeNull();
 		expect(bound?.url).not.toContain("__batch__");
 	});
+
+	it("isolates jobFeed.recommended from batching and disables keepalive on it", async () => {
+		const { setAccountScope } = await import("@/libs/auth/account-scope");
+		const { client } = await import("./client");
+		setAccountScope("alice");
+		await Promise.allSettled([
+			client.jobFeed.recommended({ limit: 6 }),
+			client.career.profile(),
+			client.jobFeed.status({}),
+		]);
+		const calls = fetchMock.mock.calls.map(([input, init]) => ({
+			url: String(input),
+			keepalive: init?.keepalive,
+		}));
+		const recommendedCall = calls.find((call) => call.url.includes("/jobFeed/recommended"));
+		expect(recommendedCall).toBeTruthy();
+		expect(recommendedCall?.url).not.toContain("__batch__");
+		expect(recommendedCall?.keepalive).toBe(false);
+	});
 });
 
 // An expired session must offer "sign in again" instead of failing every save silently.

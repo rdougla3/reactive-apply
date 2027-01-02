@@ -311,23 +311,60 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 	});
 
 	it("reconciles old private dismissals and restores both API entry points", async () => {
-		await sync.ingestJobPostingsBatch({ postings: [posting("legacy")] });
-		const [publicJob] = await getDb().select().from(tables.jobPosting);
-		if (!publicJob) throw new Error("Missing fixture");
+		await sync.ingestJobPostingsBatch({
+			postings: [
+				posting("legacy"),
+				posting("gh-batch", {
+					source: "greenhouse",
+					applyUrl: "https://boards.greenhouse.io/acme/jobs/777111222",
+				}),
+			],
+		});
+		const publicJobs = await getDb().select().from(tables.jobPosting);
+		const publicJob = publicJobs.find((row) => row.externalKey === "legacy");
+		const ghJob = publicJobs.find((row) => row.externalKey === "gh-batch");
+		if (!publicJob || !ghJob) throw new Error("Missing fixture");
+		const preservedUpdatedAt = new Date("2026-10-01T12:00:00Z");
 		const [privateJob] = await getDb()
 			.insert(tables.careerOpportunity)
-			.values({
-				userId: "alice",
-				url: publicJob.applyUrl,
-				role: publicJob.title,
-				snippet: "Public fixture",
-				dismissedAt: new Date(),
-			})
+			.values([
+				{
+					userId: "alice",
+					url: publicJob.applyUrl,
+					role: publicJob.title,
+					snippet: "Public fixture",
+					dismissedAt: new Date(),
+					updatedAt: preservedUpdatedAt,
+				},
+				{
+					userId: "alice",
+					url: "https://acme.example/careers/open?gh_jid=777111222",
+					role: ghJob.title,
+					snippet: "Employer alias fixture",
+					updatedAt: preservedUpdatedAt,
+				},
+				{
+					userId: "alice",
+					url: "https://unmatched.example/careers/private-only",
+					role: "Unmatched role",
+					snippet: "Stays private",
+					updatedAt: preservedUpdatedAt,
+				},
+			])
 			.returning();
-		expect(await service.recommended("alice", { limit: 20 })).toHaveLength(0);
+		const visible = await service.recommended("alice", { limit: 20 });
+		expect(visible.map((row) => row.id)).toContain(ghJob.id);
+		expect(visible.map((row) => row.id)).not.toContain(publicJob.id);
 		expect(await getDb().select().from(tables.jobPostingDismissal)).toHaveLength(1);
+		const reconciledRows = await getDb().select().from(tables.careerOpportunity);
+		expect(reconciledRows.find((row) => row.id === privateJob?.id)?.jobPostingId).toBe(publicJob.id);
+		expect(reconciledRows.find((row) => row.id === privateJob?.id)?.updatedAt.toISOString()).toBe(
+			preservedUpdatedAt.toISOString(),
+		);
+		expect(reconciledRows.find((row) => row.url.includes("gh_jid=777111222"))?.jobPostingId).toBe(ghJob.id);
+		expect(reconciledRows.find((row) => row.url.includes("unmatched.example"))?.jobPostingId).toBeNull();
 		await service.undismiss("alice", `career:${privateJob?.id}`);
-		expect(await service.recommended("alice", { limit: 20 })).toHaveLength(1);
+		expect((await service.recommended("alice", { limit: 20 })).map((row) => row.id)).toContain(publicJob.id);
 		expect(await getDb().select().from(tables.jobPostingDismissal)).toHaveLength(0);
 	});
 	it("coalesces ATS URL aliases and prevents a manual/save race", async () => {
@@ -590,6 +627,56 @@ describe.skipIf(!databaseUrl)("job discovery with PostgreSQL", () => {
 		expect(await service.recommended("alice", { limit: 20 })).toHaveLength(0);
 		// Other users still see the public posting.
 		expect(await service.recommended("bob", { limit: 20 })).toHaveLength(1);
+	});
+
+	it("shares the ranked SWR cache across Today and Roles limits, overlays seen/dismissed live, and serves stale during refresh", async () => {
+		await setProfile({
+			targetRoles: ["Platform Engineer"],
+			maxOfficeDays: 0,
+		});
+		await sync.ingestJobPostingsBatch({
+			postings: [
+				posting("swr-1", { title: "Senior Platform Engineer", company: "Alpha" }),
+				posting("swr-2", { title: "Platform Engineer", company: "Beta" }),
+			],
+		});
+
+		const todaySlice = await service.recommended("alice", { limit: 1 });
+		expect(todaySlice).toHaveLength(1);
+		expect(todaySlice[0]?.unseen).toBe(true);
+
+		// Roles (limit: 30) reuses the exact same ranked cache row populated by Today (limit: 1).
+		const rankedRowsBefore = (await getDb().select().from(tables.discoveryCache)).filter((row) =>
+			row.key.startsWith("job-feed-ranked-v2:"),
+		);
+		expect(rankedRowsBefore).toHaveLength(1);
+
+		const rolesSlice = await service.recommended("alice", { limit: 30 });
+		expect(rolesSlice).toHaveLength(2);
+		const rankedRowsAfter = (await getDb().select().from(tables.discoveryCache)).filter((row) =>
+			row.key.startsWith("job-feed-ranked-v2:"),
+		);
+		expect(rankedRowsAfter).toHaveLength(1);
+
+		// markSeen and dismiss apply immediately via live overlay without invalidating the ranked cache row.
+		const firstId = rolesSlice[0]?.id ?? "";
+		const secondId = rolesSlice[1]?.id ?? "";
+		await service.markSeen("alice", [firstId]);
+		const afterSeen = await service.recommended("alice", { limit: 30 });
+		expect(afterSeen.find((item) => item.id === firstId)?.unseen).toBe(false);
+
+		await service.dismiss("alice", secondId);
+		const afterDismiss = await service.recommended("alice", { limit: 30 });
+		expect(afterDismiss.map((item) => item.id)).toEqual([firstId]);
+
+		// Expire freshUntil while keeping staleUntil valid: stale items return immediately and background SWR refreshes freshUntil.
+		const cacheKey = rankedRowsAfter[0]?.key ?? "";
+		await getDb()
+			.update(tables.discoveryCache)
+			.set({ freshUntil: new Date(0), staleUntil: new Date(Date.now() + 3_600_000) })
+			.where(eq(tables.discoveryCache.key, cacheKey));
+		const staleServed = await service.recommended("alice", { limit: 30 });
+		expect(staleServed.map((item) => item.id)).toEqual([firstId]);
 	});
 
 	it("collects managed web postings directly from Career preferences without requiring an alert schedule", async () => {

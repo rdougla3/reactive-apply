@@ -85,7 +85,8 @@ export function postingEvidence(location: string, description: string, remote: b
 /** Preference relevance, not hiring probability. Missing evidence retains its configured weight. */
 export function rankJobPosting(job: Posting, profile: CareerProfileData, now = new Date()) {
 	const titleWords = new Set(words(job.title));
-	const descriptionWords = new Set(words(job.description));
+	let descriptionWords: Set<string> | undefined;
+	const getDescriptionWords = () => (descriptionWords ??= new Set(words(job.description)));
 	let points = 0;
 	let weight = 10;
 	let knownWeight = 0;
@@ -96,26 +97,27 @@ export function rankJobPosting(job: Posting, profile: CareerProfileData, now = n
 		evidenceWeight += 40;
 		knownWeight += 40;
 		for (const role of profile.targetRoles) {
-			const terms = words(role);
-			const overlap = terms.filter((term) => titleWords.has(term)).length;
+			const exact = hasPhrase(job.title, role);
+			if (exact) {
+				titleScore = 40;
+				break;
+			}
 			const synonym = roleSynonyms(role)
 				.slice(1)
 				.some((term) => hasPhrase(job.title, term));
-			const descriptionHit = terms.length > 0 && terms.every((term) => descriptionWords.has(term));
-			titleScore = Math.max(
-				titleScore,
-				hasPhrase(job.title, role)
-					? 40
-					: synonym
-						? 32
-						: terms.length && overlap === terms.length
-							? 28
-							: overlap
-								? Math.round((20 * overlap) / terms.length)
-								: descriptionHit
-									? 8
-									: 0,
-			);
+			if (synonym) {
+				titleScore = Math.max(titleScore, 32);
+				continue;
+			}
+			const terms = words(role);
+			const overlap = terms.filter((term) => titleWords.has(term)).length;
+			if (terms.length && overlap === terms.length) {
+				titleScore = Math.max(titleScore, 28);
+			} else if (overlap) {
+				titleScore = Math.max(titleScore, Math.round((20 * overlap) / terms.length));
+			} else if (terms.length > 0 && terms.every((term) => getDescriptionWords().has(term))) {
+				titleScore = Math.max(titleScore, 8);
+			}
 		}
 		points += titleScore;
 	}
@@ -171,6 +173,9 @@ export function rankJobPosting(job: Posting, profile: CareerProfileData, now = n
 	const age = job.lastCheckedAt ? now.getTime() - new Date(job.lastCheckedAt).getTime() : Infinity;
 	points += age <= 2 * 86_400_000 ? 10 : age <= 7 * 86_400_000 ? 7 : age <= 14 * 86_400_000 ? 3 : 0;
 	const score = Math.round((100 * points) / weight);
+	const haystackLower = profile.excludedKeywords.length
+		? `${job.title} ${job.company ?? ""} ${job.description}`.toLowerCase()
+		: "";
 	return {
 		score: profile.targetRoles.length && titleScore <= 8 ? Math.min(30, score) : score,
 		scoreVersion: JOB_SCORE_VERSION,
@@ -178,9 +183,7 @@ export function rankJobPosting(job: Posting, profile: CareerProfileData, now = n
 		evidenceCoverage: evidenceWeight ? Math.round((100 * knownWeight) / evidenceWeight) : 0,
 		uncertainties: unknowns,
 		eligible:
-			!profile.excludedKeywords.some((word) =>
-				`${job.title} ${job.company ?? ""} ${job.description}`.toLowerCase().includes(word.toLowerCase()),
-			) &&
+			!profile.excludedKeywords.some((word) => haystackLower.includes(word.toLowerCase())) &&
 			!(
 				minimum !== null &&
 				job.currency === profile.minBase.currency &&

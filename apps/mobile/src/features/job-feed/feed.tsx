@@ -9,6 +9,18 @@ import { client } from "@/api/client";
 import { getAccountScope } from "@/auth/session";
 import { Button, ListRow, SectionHeading, TextField, Switch, Text, showToast, Chip } from "@/ui";
 
+function markMobileJobsSeen(cache: ReturnType<typeof useQueryClient>, scope: string | null, ids: string[]) {
+	if (!scope) return;
+	const seenSet = new Set(ids);
+	cache.setQueriesData<Awaited<ReturnType<typeof client.jobFeed.recommended>>>(
+		{ queryKey: ["discovery", scope] },
+		(current) =>
+			Array.isArray(current)
+				? current.map((item) => (seenSet.has(item.id) ? { ...item, unseen: false } : item))
+				: current,
+	);
+}
+
 export type DiscoveryFeedProps = {
 	focusedJobId?: string | undefined;
 	defaultExpanded?: boolean | undefined;
@@ -51,6 +63,15 @@ export function DiscoveryFeed({ focusedJobId, defaultExpanded = false }: Discove
 				},
 				{ context: { scope: scope ?? undefined } },
 			),
+		placeholderData: (previousData) => {
+			if (previousData) return previousData;
+			if (query || remoteOnly !== undefined || experienceLevel) return undefined;
+			return cache.getQueryData<Awaited<ReturnType<typeof client.jobFeed.recommended>>>([
+				"discovery",
+				scope,
+				"today-featured",
+			]);
+		},
 		enabled: Boolean(scope),
 	});
 	const status = useQuery({
@@ -64,18 +85,18 @@ export function DiscoveryFeed({ focusedJobId, defaultExpanded = false }: Discove
 
 	useEffect(() => {
 		if (!focusedJobId || !scope) return;
-		void client.jobFeed
-			.markSeen({ ids: [focusedJobId] }, { context: { scope } })
-			.then(() => cache.invalidateQueries({ queryKey: ["discovery", scope] }))
-			.catch(() => undefined);
+		markMobileJobsSeen(cache, scope, [focusedJobId]);
+		void client.jobFeed.markSeen({ ids: [focusedJobId] }, { context: { scope } }).catch(() => undefined);
 	}, [cache, focusedJobId, scope]);
 
 	const tailor = useMutation({
 		mutationFn: (id: string) => client.jobFeed.tailor({ id }, { context: { scope: scope ?? undefined } }),
-		onSuccess: async ({ applicationId }) => {
+		onSuccess: ({ applicationId }) => {
 			if (scope !== getAccountScope()) return;
-			await cache.invalidateQueries();
-			if (scope !== getAccountScope()) return;
+			void cache.invalidateQueries({
+				predicate: (q) => q.queryKey[0] !== "discovery",
+			});
+			void cache.invalidateQueries({ queryKey: ["discovery", scope], refetchType: "none" });
 			router.push(`/applications/${applicationId}/apply`);
 		},
 		onError: () => showToast({ message: t`Couldn't draft this role. Refresh the feed and try again.` }),
@@ -187,7 +208,7 @@ export function DiscoveryFeed({ focusedJobId, defaultExpanded = false }: Discove
 						/>
 					</View>
 				)}
-				{jobs.isError ? (
+				{jobs.isError && !jobs.data ? (
 					<>
 						<Text>{t`Couldn't load roles. Try again.`}</Text>
 						<Button label={t`Retry`} onPress={() => void jobs.refetch()} />
@@ -219,9 +240,9 @@ export function DiscoveryFeed({ focusedJobId, defaultExpanded = false }: Discove
 										tone="ghost"
 										onPress={() => {
 											setOpen(open === job.id ? null : job.id);
+											markMobileJobsSeen(cache, scope, [job.id]);
 											void client.jobFeed
 												.markSeen({ ids: [job.id] }, { context: { scope: scope ?? undefined } })
-												.then(refresh)
 												.catch(() => undefined);
 										}}
 									/>

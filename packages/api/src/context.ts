@@ -23,6 +23,8 @@ interface ORPCContext {
 	trustedClient?: string;
 	/** Set only by a server adapter after authenticating this request. */
 	authentication?: RequestAuthentication | null;
+	/** Per-HTTP-envelope memo map so concurrent items in one oRPC batch share a single DB session lookup. */
+	authMemo?: Map<string, Promise<RequestAuthentication | null>>;
 	/** The account expectation of this batch item (or whole request), mapped by the RPC adapter. */
 	rpcItemAccountId?: string;
 }
@@ -118,10 +120,26 @@ const base = os.$context<ORPCContext>();
 export const publicProcedure = base
 	.route({ spec: (operation) => ({ ...operation, security: [] }) })
 	.use(async ({ context, next }) => {
-		const authentication =
-			context.authentication === undefined
-				? await resolveAuthenticationFromRequestHeaders(context.reqHeaders)
-				: context.authentication;
+		let authentication: RequestAuthentication | null;
+		if (context.authentication !== undefined) {
+			authentication = context.authentication;
+		} else if (context.authMemo) {
+			const cacheKey = [
+				context.reqHeaders.get("x-api-key") ?? "",
+				context.reqHeaders.get("authorization") ?? "",
+				context.reqHeaders.get("cookie") ?? "",
+				context.reqHeaders.get("origin") ?? "",
+				context.reqHeaders.get("sec-fetch-site") ?? "",
+			].join("\0");
+			let pending = context.authMemo.get(cacheKey);
+			if (!pending) {
+				pending = resolveAuthenticationFromRequestHeaders(context.reqHeaders);
+				context.authMemo.set(cacheKey, pending);
+			}
+			authentication = await pending;
+		} else {
+			authentication = await resolveAuthenticationFromRequestHeaders(context.reqHeaders);
+		}
 
 		return next({
 			context: {

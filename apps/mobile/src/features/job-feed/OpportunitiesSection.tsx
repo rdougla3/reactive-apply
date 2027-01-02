@@ -33,19 +33,28 @@ export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSec
 	const jobs = useQuery({
 		queryKey: ["discovery", scope, "today-featured"],
 		queryFn: () => client.jobFeed.recommended({ limit: 4 }, { context: { scope: scope ?? undefined } }),
+		placeholderData: (previousData) => {
+			if (previousData) return previousData;
+			const rolesCached = cache.getQueryData<Awaited<ReturnType<typeof client.jobFeed.recommended>>>([
+				"discovery",
+				scope,
+				"",
+				undefined,
+				undefined,
+			]);
+			return rolesCached ? rolesCached.slice(0, 4) : undefined;
+		},
 		enabled: Boolean(scope),
 	});
 
-	const refresh = async () => {
-		await cache.invalidateQueries({ queryKey: ["discovery", scope] });
-	};
-
 	const tailor = useMutation({
 		mutationFn: (id: string) => client.jobFeed.tailor({ id }, { context: { scope: scope ?? undefined } }),
-		onSuccess: async ({ applicationId }) => {
+		onSuccess: ({ applicationId }) => {
 			if (scope !== getAccountScope()) return;
-			await cache.invalidateQueries();
-			if (scope !== getAccountScope()) return;
+			void cache.invalidateQueries({
+				predicate: (q) => q.queryKey[0] !== "discovery",
+			});
+			void cache.invalidateQueries({ queryKey: ["discovery", scope], refetchType: "none" });
 			router.push(`/applications/${applicationId}/apply`);
 		},
 		onError: () => showToast({ message: t`Couldn't save this job. Refresh the feed and try again.` }),
@@ -53,11 +62,10 @@ export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSec
 
 	const bookmark = useMutation({
 		mutationFn: (id: string) => client.jobFeed.tailor({ id }, { context: { scope: scope ?? undefined } }),
-		onSuccess: async ({ applicationId }, id) => {
+		onSuccess: ({ applicationId }, id) => {
 			if (scope !== getAccountScope()) return;
 			setSavedMap((current) => ({ ...current, [id]: applicationId }));
-			await cache.invalidateQueries();
-			if (scope !== getAccountScope()) return;
+			void cache.invalidateQueries();
 			showToast({
 				message: t`Saved to Applications`,
 				action: {
@@ -75,7 +83,7 @@ export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSec
 	const featured = (jobs.data ?? []).slice(0, 3);
 	const showBadges = shouldShowOpportunityBadge(featured);
 
-	if (hideWhenEmpty && !jobs.isPending && !jobs.isError && featured.length === 0) return null;
+	if (hideWhenEmpty && !jobs.isPending && !(jobs.isError && !jobs.data) && featured.length === 0) return null;
 
 	return (
 		<>
@@ -91,7 +99,7 @@ export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSec
 				</Text>
 			</View>
 
-			{jobs.isError ? (
+			{jobs.isError && !jobs.data ? (
 				<Card style={{ marginHorizontal: 24, marginTop: 4 }}>
 					<Text variant="ui" color="ink2">
 						{t`Couldn't load opportunities right now.`}
@@ -188,7 +196,6 @@ export function OpportunitiesSection({ hideWhenEmpty = false }: OpportunitiesSec
 									<TextLink
 										label={t`View posting`}
 										onPress={() => {
-											void refresh();
 											router.push({ pathname: "/roles", params: { job: job.id } });
 										}}
 									/>
