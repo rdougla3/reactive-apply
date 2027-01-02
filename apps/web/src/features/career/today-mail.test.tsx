@@ -165,6 +165,7 @@ it("folds unmatched receipts, inquiries, calendar invites, and direct inbox link
 		"https://mail.google.com/mail/?authuser=me%40gmail.com#all/thread-2",
 		"https://app.fastmail.com/mail/search:msgid%3Acal-1%40oxide.computer",
 	]);
+	expect(screen.getByTestId("coming-up-scroll").className).toContain("overflow-y-auto");
 
 	fireEvent.click(screen.getByRole("button", { name: "Add as applied" }));
 	await waitFor(() =>
@@ -232,6 +233,13 @@ it("counts unread notifications in Needs you, sanitizes unreadable mailbox fallb
 	expect(scrollContainer.className).toContain("overflow-y-auto");
 	expect(scrollContainer.className).toContain("max-h-[min(18rem,34svh)]");
 	expect(screen.getByText("No interviews or offer deadlines on your calendar.")).toBeTruthy();
+
+	const needsYouSection = screen.getByRole("region", { name: /Needs you/ });
+	const comingUpSection = screen.getByRole("region", { name: /Coming up/ });
+	expect(needsYouSection.className).toContain("h-full");
+	expect(needsYouSection.className).toContain("flex-1");
+	expect(comingUpSection.className).toContain("h-full");
+	expect(comingUpSection.className).toContain("flex-1");
 });
 
 it("renders Applications inline without borders or Open board, and styles Pick up where you left off rows as tiles", () => {
